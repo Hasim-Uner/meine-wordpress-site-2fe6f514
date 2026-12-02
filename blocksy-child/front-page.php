@@ -327,6 +327,10 @@ $faqs = [
 	[
 		'q' => 'Arbeiten Sie nur mit Unternehmen aus Hannover?',
 		'a' => 'Nein. Ich sitze in Pattensen bei Hannover und arbeite remote mit Unternehmen in Deutschland, Österreich und der Schweiz.',
+		'link' => [
+			'url'  => $routes['agentur_local'],
+			'text' => 'WordPress-Projekt in der Region Hannover',
+		],
 	],
 ];
 
@@ -606,7 +610,15 @@ get_header();
 			<h2 class="st-h2" id="fragen-h">Was sonst noch vor einer Anfrage gefragt wird.</h2>
 			<div class="fragen">
 				<?php foreach ( $faqs as $faq ) : ?>
-					<details name="home-faq"><summary><?php echo esc_html( $faq['q'] ); ?></summary><div class="huelle"><div><p class="antwort"><?php echo esc_html( $faq['a'] ); ?></p></div></div></details>
+					<details name="home-faq">
+						<summary><?php echo esc_html( $faq['q'] ); ?></summary>
+						<div class="huelle"><div>
+							<p class="antwort"><?php echo esc_html( $faq['a'] ); ?></p>
+							<?php if ( isset( $faq['link'] ) ) : ?>
+								<p><a class="st-link" href="<?php echo esc_url( $faq['link']['url'] ); ?>" data-track-action="home_faq_agentur_hannover" data-track-category="navigation" data-track-section="faq"><?php echo esc_html( $faq['link']['text'] ); ?></a></p>
+							<?php endif; ?>
+						</div></div>
+					</details>
 				<?php endforeach; ?>
 			</div>
 		</div>
