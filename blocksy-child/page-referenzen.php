@@ -73,7 +73,7 @@ get_header();
 			<div>
 				<p class="gegenstand">Zusammenarbeit</p>
 				<h2 class="kopf" id="zusammenarbeit-title">Was soll Ihre Website als Nächstes können?</h2>
-				<p class="vorspann">Beschreiben Sie kurz die Website, die Aufgabe und Ihr Ziel. Bei einem <a class="satzlink" href="<?php echo esc_url( $routes['agentur_local'] ); ?>" data-track-action="references_local_wordpress" data-track-category="navigation" data-track-section="references_close">WordPress-Projekt in der Region Hannover</a> können wir den Umfang auch vor Ort klären.</p>
+				<p class="vorspann">Beschreiben Sie kurz die Website, die Aufgabe und Ihr Ziel. Bei einem <a class="satzlink" href="<?php echo esc_url( $routes['agentur_local'] . '#hannover' ); ?>" data-track-action="references_local_wordpress" data-track-category="navigation" data-track-section="references_close">WordPress-Projekt in der Region Hannover</a> können wir den Umfang auch vor Ort klären.</p>
 			</div>
 			<div class="referenzen-aktionen">
 				<a class="tun" href="<?php echo esc_url( $routes['project_request'] ); ?>" data-track-action="references_request_project" data-track-category="lead_gen" data-track-section="references_close">Projekt beschreiben <span aria-hidden="true">→</span></a>

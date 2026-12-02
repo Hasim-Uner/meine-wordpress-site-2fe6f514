@@ -327,6 +327,10 @@ $faqs = [
 	[
 		'q' => 'Arbeiten Sie nur mit Unternehmen aus Hannover?',
 		'a' => 'Nein. Ich sitze in Pattensen bei Hannover und arbeite remote mit Unternehmen in Deutschland, Österreich und der Schweiz.',
+		'link' => [
+			'url'  => $routes['agentur_local'],
+			'text' => 'WordPress-Projekt in der Region Hannover',
+		],
 	],
 ];
 
@@ -512,7 +516,6 @@ get_header();
 				<h2 class="st-h2" id="uebergabe-h">Nach der Übergabe können Sie mich ersetzen. <span class="st-leise">Das ist Absicht.</span></h2>
 				<p class="st-vorspann">Hosting, Tag Manager und Tracking-Server richte ich ein, aber sie laufen von Anfang an auf Ihren Namen. Eine Website, deren Zugänge und Eigenheiten nur eine Person kennt, kostet bei jedem Wechsel noch einmal. Deshalb liegt nach dem Projekt diese Liste bei Ihnen.</p>
 				<p class="st-einwand"><strong>Und wenn Sie als Freelancer ausfallen?</strong> Dann sage ich es Ihnen am selben Tag. Zugänge und Code liegen bei Ihnen, und die Dokumentation ist für einen anderen Entwickler geschrieben. Ihre Website hängt nicht an mir.</p>
-				<p><a class="st-link" href="<?php echo esc_url( $routes['agentur_local'] . '#technik' ); ?>" data-track-action="home_compare_agentur_hannover" data-track-category="navigation" data-track-section="uebergabe">Braucht Ihr WordPress-Projekt in Hannover ein Agenturteam? <span aria-hidden="true">→</span></a></p>
 			</div>
 			<ol class="st-liste">
 				<?php foreach ( $handover as $i => $item ) : ?>
@@ -607,7 +610,15 @@ get_header();
 			<h2 class="st-h2" id="fragen-h">Was sonst noch vor einer Anfrage gefragt wird.</h2>
 			<div class="fragen">
 				<?php foreach ( $faqs as $faq ) : ?>
-					<details name="home-faq"><summary><?php echo esc_html( $faq['q'] ); ?></summary><div class="huelle"><div><p class="antwort"><?php echo esc_html( $faq['a'] ); ?></p></div></div></details>
+					<details name="home-faq">
+						<summary><?php echo esc_html( $faq['q'] ); ?></summary>
+						<div class="huelle"><div>
+							<p class="antwort"><?php echo esc_html( $faq['a'] ); ?></p>
+							<?php if ( isset( $faq['link'] ) ) : ?>
+								<p><a class="st-link" href="<?php echo esc_url( $faq['link']['url'] ); ?>" data-track-action="home_faq_agentur_hannover" data-track-category="navigation" data-track-section="faq"><?php echo esc_html( $faq['link']['text'] ); ?></a></p>
+							<?php endif; ?>
+						</div></div>
+					</details>
 				<?php endforeach; ?>
 			</div>
 		</div>

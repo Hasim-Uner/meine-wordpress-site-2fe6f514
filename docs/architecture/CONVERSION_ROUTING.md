@@ -44,9 +44,9 @@ Nur dessen konkrete Anfrage führt über `hu_get_contact_intake_url()` zu
 CTAs behalten ihren offenen Fokus. Keine Shop-Neubauten, neue Shop-Route oder
 Änderung der vorhandenen Freelancer-301 nach `/`.
 
-Die Startseite verlinkt bei der Frage zur Vertretung auf den Teamvergleich
-unter `/wordpress-agentur-hannover/#technik`. Die Referenzübersicht verweist
-bei der Projektklärung vor Ort auf die lokale Seite. Im Hero der Hannover-Seite
+Die Startseite verlinkt aus der FAQ „Arbeiten Sie nur mit Unternehmen aus Hannover?“
+auf `/wordpress-agentur-hannover/`. Die Referenzübersicht verweist bei der
+Projektklärung vor Ort auf `/wordpress-agentur-hannover/#hannover`. Im Hero der Hannover-Seite
 führt der sekundäre Website-Link direkt zum vorhandenen Konfigurator unter
 `/wordpress-website-erstellen-lassen/#angebot`.
 
