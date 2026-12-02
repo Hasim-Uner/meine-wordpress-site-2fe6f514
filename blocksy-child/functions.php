@@ -70,7 +70,8 @@ $modules = [
 	'blog-pillar-posts.php', // Einmalige Live-Anlage strategischer Pillar-Beiträge
 	'robots-txt.php',     // Dynamische /robots.txt-Route für Search- und KI-Crawler
 	'llms-txt.php',       // Dynamische /llms.txt-Route für KI-Agenten und Entitätskontext
-	'seo-cockpit/seo-cockpit.php',    // Search Console basiertes SEO-Cockpit mit optionaler Koko-Erkennung
+	'seo-cockpit/seo-cockpit-indexnow.php', // IndexNow-Schlüsseldatei und automatische Meldungen
+	'seo-cockpit-retirement.php', // Einmalige Migration des ehemaligen SEO-Cockpits
 	'enqueue.php',        // CSS/JS Asset-Management
 	'homepage-wow.php',   // Noindex-Testseite fuer visuelle Homepage-Variante
 	'seo-meta.php',       // OG Tags, Canonical, Indexierungssteuerung

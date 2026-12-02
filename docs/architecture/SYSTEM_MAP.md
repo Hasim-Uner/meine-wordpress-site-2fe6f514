@@ -14,7 +14,7 @@ Stand: 2026-10-21. Diese Karte beschreibt Systemgrenzen und Abhängigkeiten nach
 | Website-Kalkulation für Browser-Agenten | WebMCP-Werkzeug `calculate_website_quote` für unverbindlichen Preis, Produktionszeit und Anfragelink | `blocksy-child/assets/js/anfrage-website.js`, `blocksy-child/inc/canon/pricing-canon.php` | experimentelles `document.modelContext`; PHP-gerenderte Preisregeln; bestehende Kontaktstrecke | im Repo implementiert; Livegang ausstehend; rein lokale Berechnung, keine Speicherung oder Anfrageübermittlung |
 | Growth-Audit-Legacypfad | keine eigene UI mehr; geschützte Audit-Einstiege führen per 301 zum Marktcheck, alte Tools liefern 410 | `blocksy-child/inc/system-diagnose-page.php`, `blocksy-child/inc/helpers.php`, `docs/systems/audit-funnel.md` | WordPress | öffentlich retired; nur Redirect-/Kompatibilitätsvertrag |
 | Nexus CRM & Blog Notify | gemeinsames CRM für Projekt-, White-Label- und Marktcheck-Anfragen mit Sales-Pipeline, Aktivitätsverlauf, Herkunft und Antwortfrist-Wächter, plus DOI- und Artikel-Mail-Logik | `blocksy-child/inc/crm.php`, `blocksy-child/inc/crm-sales/`, `blocksy-child/inc/contact-page.php`, `blocksy-child/inc/whitelabel-request.php`, `blocksy-child/inc/review-crm.php`, `blocksy-child/inc/blog-notify.php`, `docs/systems/nexus-crm-sales.md`, `docs/systems/blog-notify.md` | WordPress CPT/Meta, WordPress REST, wp_mail, Brevo, WP-Cron | repo-seitig live; `analysis-submit` (`inc/analysis-intake.php`) standardmäßig abgeschaltet |
-| SEO Cockpit | operatives SEO-/Revenue-Dashboard mit First-Party-Performance, CRM-Attribution, externer Market Intelligence, strategischer Wettbewerber-Ebene, Market-CSV und gemeinsamer Content-Decision-Layer | `blocksy-child/inc/seo-cockpit/`, `blocksy-child/assets/css/seo-cockpit-admin.css`, `blocksy-child/assets/css/seo-cockpit-content-decisions.css`, `docs/systems/seo-cockpit.md`, `docs/systems/seo-cockpit-market-intelligence.md`, `docs/systems/seo-cockpit-content-intelligence.md` | Google Search Console API, optional Koko Analytics, Nexus CRM / Audit-CRM, optional DataForSEO, Research-Provider | repo-seitig implementiert; Content-Chancen vereint direkte Market- und Research-Signale aus bestehenden Snapshots/lokalen Daten; automatische SERP-Konkurrenz und strategische Vergleichsgruppe bleiben getrennt; Market CSV ist read-only; strategische Domain-Metriken und Live-SERPs nur manuell |
+| SEO-Ausgabe und IndexNow | SEO-Metadaten, strukturierte Daten, Sitemap, robots.txt und Benachrichtigung bei Änderungen | `blocksy-child/inc/seo-meta.php`, `blocksy-child/inc/org-schema.php`, `blocksy-child/inc/sitemap.php`, `blocksy-child/inc/robots-txt.php`, `blocksy-child/inc/seo-cockpit/seo-cockpit-indexnow.php` | Theme-SEO-Felder, native WordPress-Sitemap, IndexNow | Search-Console-Berichte gehen ins externe Dashboard. [Details](../systems/seo-cockpit.md) |
 | Messung | `data-track-*`-Hooks, cookiefreie Anfrage-Herkunft im CRM, SEO-/Schema-Layer | `blocksy-child/assets/js/nexus-core.js`, `blocksy-child/inc/crm.php`, `blocksy-child/inc/seo-meta.php`, `blocksy-child/inc/org-schema.php`, Templates mit `data-track-*` | Koko Analytics (Plugin), Google Search Console | live; kein GTM, GA4 oder Pixel auf dieser Website |
 | CTA- und Leadflow | CTA-Hierarchie vom ersten Besuch bis zur Diagnose, Folgeeinordnung und Qualifizierung | `blocksy-child/inc/shortcodes.php`, `blocksy-child/template-parts/footer-cta.php`, `blocksy-child/template-parts/trust-section.php`, Service-Templates | WordPress-Editor, Audit-Funnel, Cal.com, CRM | live |
 | Technisches SEO für WordPress | Befund, vereinbarte Korrektur und technische Abnahme als eigener Leistungseinstieg | `blocksy-child/page-technisches-seo-wordpress.php`, `blocksy-child/assets/css/technisches-seo.css`, `blocksy-child/page-seo-cornerstone.php`, `blocksy-child/inc/commercial-routing.php`, `blocksy-child/inc/helpers.php`, `blocksy-child/inc/contact-page.php`, `blocksy-child/inc/seo-meta.php`, `blocksy-child/inc/org-schema.php` | native Seiten-Provisionierung, bestehender Kontakt-/CRM-Vertrag mit SEO-Fokus | Paket 4: Repo-Stand, Live-Abnahme ausstehend |
@@ -178,32 +178,15 @@ Im Repo:
 Außerhalb des Repos:
 
 - Koko Analytics als Plugin (admin-owned) für Seitenaufrufe
-- Google Search Console, angebunden über das SEO-Cockpit
-- DataForSEO optional als Admin-/Background-Datenquelle für Suchmarkt und Wettbewerb
+- Google Search Console für die Auswertung im externen Dashboard
 
 GTM, sGTM, GA4, Consent Mode und Meta CAPI sind Leistungen für Kunden, keine Abhängigkeiten dieser Website.
 
-## SEO Cockpit
+## SEO-Ausgabe und IndexNow
 
-Neu im Repo:
-
-- eigener Admin-Bereich `SEO Cockpit`
-- kompaktes Snapshot-Widget im WordPress-Dashboard
-- Search-Console-Anbindung per OAuth-Flow direkt im Theme
-- gecachte Kernmetriken fuer Klicks, Impressionen, CTR, Position, Top Pages und Top Queries
-- automatischer Snapshot-Refresh per WP-Cron
-- optionale Koko-Erkennung als lokaler Traffic-Layer fuer spaetere Zusammenfuehrung
-- Audit-Lead-Layer aus `nexus_review_request` mit dem gemeinsamen Statusvertrag `qualified|nurture`, qualifizierter Anzahl, Source-Mix und intern attribuierten Seiten für neue Leads
-- Market-Intelligence-Layer aus DataForSEO Labs mit eigenem Snapshot, Kostenledger, Wettbewerbern und manueller Organic-/Maps-Live-Watchlist
-
-Systemische Rolle:
-
-- Search Console liefert die externe SEO-Sicht
-- Koko liefert optional die lokale Seiten- und Traffic-Sicht
-- das Audit-CRM liefert zusätzlich Lead-Signale, qualifizierte Anfragen und interne Attributionsdaten; der sessionbasierte Frontend-Helper übernimmt `utm_source`/`utm_term` als Quelle bzw. Suchbegriff, erkennt Google-/Meta-Klickparameter nur als Quellensignal und speichert keine rohe Klick-ID
-- DataForSEO liefert optional den externen Suchmarkt; seine Schätzwerte werden nicht als GSC- oder CRM-Messwerte ausgegeben
-- WordPress bleibt der Ort, an dem diese Perspektiven in einem operativen Cockpit zusammenlaufen
-- Der CSV-Vertrag exportiert Query×URL- und Page-Total-Zeilen getrennt, vereinigt aktuelle und vorherige Perioden und kennzeichnet vollständig verschwundene Rankings explizit für Gap-/Drift-Auswertungen
+- Das Theme liefert Metadaten, strukturierte Daten, Sitemap und robots.txt. Die SEO-Felder werden im WordPress-Editor gepflegt.
+- IndexNow meldet Änderungen an veröffentlichten Inhalten und liefert die Schlüsseldatei über das Theme aus.
+- Search-Console-Daten, Rankings und Indexierungsberichte werden außerhalb von WordPress ausgewertet. Details zum Übergang stehen in der [Systemdokumentation](../systems/seo-cockpit.md).
 
 ## CTA- und Leadflow
 
@@ -254,8 +237,8 @@ Risiko:
 
 - Website -> CTA-Layer -> Marktcheck -> Fitentscheidung -> Umsetzung / CRM / Sales
 - Website -> Anfrage-Formulare -> WordPress REST -> CRM mit Herkunft -> Sales-Pipeline / Antwortfrist-Wächter
-- Website -> `data-track-*` / Koko Analytics / Search Console -> SEO-Cockpit
-- DataForSEO -> Market-Intelligence-Snapshot -> Join mit GSC / CRM -> SEO-Cockpit-Priorisierung
+- WordPress-Editor → Theme → SEO-Signale, Sitemap und IndexNow
+- Search Console → externes Dashboard
 - Blog / SEO -> interne Verlinkung -> Service-Seiten / Audit -> Leadflow
 - WordPress-Editor -> Theme-Struktur -> Live-Seiten
 - `npm run check` / GitHub Actions CI → gemeinsame Prüfauswahl (`scripts/check.py`) → bei Runtime-Änderungen Build-Paket aus `blocksy-child/` → erfolgreicher main-Lauf → GitHub Actions Deploy → Live-Theme
@@ -272,7 +255,7 @@ Risiko:
 - Native WordPress-Sitemap (/wp-sitemap.xml)
 - Theme-eigene Crawl-Signale für `/robots.txt` und `/llms.txt`
 - Brevo-API für Transaktionsmails (über `wp_mail`, Zugangsdaten außerhalb des Repos)
-- WP-Cron für Follow-ups, Antwortfrist-Wächter, SEO-Cockpit-Snapshots und den optionalen wöchentlichen DataForSEO-Labs-Refresh; wegen des Seiten-Caches sollte ein Server-Cron `wp-cron.php` aufrufen
+- WP-Cron für Follow-ups, den Antwortfrist-Wächter und IndexNow; wegen des Seiten-Caches sollte ein Server-Cron `wp-cron.php` aufrufen
 - Cal.com fuer direkte Gespraechsbuchung
 - SSH-Deploy auf Basis des gebauten `blocksy-child/`-Pakets
 

@@ -2,7 +2,18 @@
 /** Prüft die 301 von /beitrag/<autor>/ auf den Beitrag gegen isolierte WordPress-Doubles. */
 define( 'ABSPATH', __DIR__ . '/' );
 define( 'OBJECT', 'OBJECT' );
-class WP_Post { public function __construct( array $data ) { foreach ( $data as $key => $value ) { $this->$key = $value; } } }
+class WP_Post {
+	public int $ID;
+	public string $post_name;
+	public string $post_status;
+	public int $post_author;
+
+	public function __construct( array $data ) {
+		foreach ( $data as $key => $value ) {
+			$this->$key = $value;
+		}
+	}
+}
 $GLOBALS['permalink_test'] = [];
 function permalink_reset( $structure = '/%postname%/' ) {
 	$GLOBALS['permalink_test'] = [
@@ -10,6 +21,7 @@ function permalink_reset( $structure = '/%postname%/' ) {
 		'users'     => [ 'hasim' => (object) [ 'ID' => 1 ], 'gast' => (object) [ 'ID' => 2 ] ],
 		'posts'     => [
 			'checkfox-solar-waermepumpe-einordnung' => new WP_Post( [ 'ID' => 15276, 'post_name' => 'checkfox-solar-waermepumpe-einordnung', 'post_status' => 'publish', 'post_author' => 1 ] ),
+			'meta-ads-fuer-b2b' => new WP_Post( [ 'ID' => 15277, 'post_name' => 'meta-ads-fuer-b2b', 'post_status' => 'publish', 'post_author' => 1 ] ),
 			'entwurf'                               => new WP_Post( [ 'ID' => 20, 'post_name' => 'entwurf', 'post_status' => 'draft', 'post_author' => 1 ] ),
 		],
 	];
@@ -33,6 +45,7 @@ function run_case( $name, $structure, $path, $expected ) {
 
 $post_url = 'https://hasimuener.de/checkfox-solar-waermepumpe-einordnung/';
 run_case( 'Autoren-Suffix fuehrt auf den Beitrag', '/%postname%/', '/checkfox-solar-waermepumpe-einordnung/hasim/', $post_url );
+run_case( 'Meta-Ads-Autoren-Suffix fuehrt auf den Beitrag', '/%postname%/', '/meta-ads-fuer-b2b/hasim/', 'https://hasimuener.de/meta-ads-fuer-b2b/' );
 run_case( 'Ohne Schlussstrich ebenso', '/%postname%/', '/checkfox-solar-waermepumpe-einordnung/hasim', $post_url );
 run_case( 'Struktur mit %author% bleibt unangetastet', '/%postname%/%author%/', '/checkfox-solar-waermepumpe-einordnung/hasim/', '' );
 run_case( 'Beitrag selbst leitet nicht weiter', '/%postname%/', '/checkfox-solar-waermepumpe-einordnung/', '' );
