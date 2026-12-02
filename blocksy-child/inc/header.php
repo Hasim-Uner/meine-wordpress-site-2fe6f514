@@ -118,15 +118,7 @@ function nexus_is_primary_header_menu_args( $args ) {
 /**
  * Provide a sane navigation fallback if no WordPress menu is assigned.
  *
- * Reads the one canonical navigation contract instead of keeping a second
- * list. The hand-maintained copy here still carried the pre-repositioning
- * navigation — "WordPress Agentur" as a main entry and one of the retired
- * marketcheck labels (see hu_retired_cta_labels()) as the CTA. The header
- * stopped calling it, but
- * inc/seo-cockpit/seo-cockpit-links.php still reads it and turns it into
- * internal link suggestions, so the retired navigation kept propagating from
- * there.
- *
+ * Reads the canonical navigation contract.
  * The shape (label/url/active/class/track) is kept for existing callers.
  *
  * @return array<int, array<string, mixed>>

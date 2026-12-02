@@ -151,7 +151,7 @@ Contract und Abnahme: `CHAT_ASSISTANT.md`.
   Punkte ist `hu_get_site_header_navigation_contract()` in
   `inc/commercial-routing.php`; Klappblatt, 404-Seite, gespeichertes
   WordPress-Menü (`inc/menu-setup.php`, nur Backend-Zustand, nirgends
-  gerendert) und SEO Cockpit lesen denselben Contract.
+  gerendert) lesen denselben Contract.
   `aria-current="page"` nur auf dem Link, der die Seite ist;
   `aria-current="true"` nur für einen tatsächlich verlinkten Bereich.
   Referenzen und Person markieren ihre jeweils eigene Seite mit `page`. Unter 1081 px bleibt die Tür in der Zeile
@@ -234,40 +234,14 @@ Contract und Abnahme: `CHAT_ASSISTANT.md`.
   zitierfähige Primärsubstanz und Retrieval-Zugänglichkeit; kein eigener
   Sonder-Markup-Pfad neben klassischer SEO.
 
-## SEO Cockpit
+## SEO-Cockpit-Rückbau
 
-- Die operative Content-Arbeitsfläche heißt `Content-Chancen`. Sie setzt auf
-  Content Intelligence V1.1 auf, verändert die Research-/GSC-Matchinglogik aber
-  nicht. Pro Signal werden jetzt `Jetzt tun`, `Prüfen & planen` oder
-  `Beobachten`, `Warum jetzt`, Zielseite und ein deterministischer nächster
-  Schritt ausgegeben.
-- Die Decision Layer liest Research/GSC sowie lokale WordPress-, DataForSEO-
-  Snapshot- und CRM-Signale. Sie führt jetzt sowohl primärdatengetriebene
-  Content-Signale als auch direkte, business-segmentierte Market-Intelligence-
-  Keyword-Chancen in derselben Queue. Beim bloßen Rendern von `Content-Chancen`
-  wird kein neuer Research- oder DataForSEO-Netzwerkrequest ausgelöst.
-- Dashboard V3 zeigt vor den analytischen Detailsektionen maximal drei
-  handlungsfähige Entscheidungen aus `Jetzt tun` und `Prüfen & planen`;
-  Beobachtungssignale bleiben in der vollständigen Content-Chancen-Ansicht.
-- Audit-Titel mit Präfix `TEST` (case-insensitive) bleiben gespeichert und
-  sind aus Lead-Zählern, Attribution und Action-Hub-/Revenue-Priorisierung
-  ausgeschlossen. `/whitelabel-retainer/` hat die Rolle `Service`; der
-  Maßnahmenhinweis nennt das Agentur-Angebot und die Aufgabenanfrage.
-  Performance Pulse nutzt den letzten tatsächlich gelieferten Datentag
-  statt der Nullwerte eines ergänzten fehlenden Tages.
-- `Research` heißt im Menü `Datenbasis` und steht hinter den operativen
-  Bereichen. Dort bleiben CrUX, Energy-Charts, Destatis und Eurostat als
-  Primär-/Felddaten vollständig zugänglich.
-- `Markt & Wettbewerb` trennt jetzt automatische organische Wettbewerber von
-  einer strategischen WordPress-/B2B-Vergleichsgruppe. Die strategischen Domains
-  können nur per explizitem Admin-Klick mit DataForSEO Domain Rank Overview
-  geprüft werden (maximal acht Domains pro Klick); der Wochen-Cron startet diese
-  Einzelabfragen nicht.
-- Der separate `Market CSV`-Download exportiert den bestehenden Market-Snapshot,
-  Keyword-/Wettbewerberdaten, Opportunities und vorhandene Live-SERPs. Der
-  Download selbst ist read-only und löst keinen DataForSEO-Request aus.
-- Operative Reihenfolge im unteren Cockpit-Menü: Content-Chancen, Markt &
-  Wettbewerb, Site Audit, Datenbasis.
+- Der PR entfernt Reporting, Search-Console-Zugriffe und Cockpit-Cron-Jobs aus
+  der Theme-Laufzeit. Title, Meta, Schema, Sitemap, robots.txt und IndexNow
+  werden weiterhin vom Theme ausgeliefert.
+- Live-Abnahme der neuen Theme-Version steht aus. Die bisherige
+  Reporting-Architektur ist in der [V3-Dokumentation](SEO_COCKPIT_DASHBOARD_V3.md)
+  beschrieben.
 
 ## Routen
 
@@ -1047,13 +1021,9 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   `utm_source` vom Varnish-/Seitencache ausnehmen und Cache leeren. Die
   Beispiel-URL war am 29.10.2026 vor dieser Änderung ein Cache-HIT; ein
   PHP-Hook allein zählt solche Treffer nicht. Details: `PRIVACY.md`.
-- Auswertung: Koko Analytics (Plugin, admin-owned, Tracking-Methode
-  `fingerprint`, cookielos) und das SEO-Cockpit im Admin (Search Console per
-  OAuth, Linkgraph, Lead-Attribution aus dem CRM). Das Cockpit besitzt zusätzlich
-  einen optionalen DataForSEO-Market-Intelligence-Layer für externe Keyword-,
-  Wettbewerber- und manuelle Live-SERP-Daten. Automatisch laufen nur gebündelte
-  Labs-Abfragen im Wochenrhythmus; Organic-/Maps-Live-Checks erfordern einen
-  expliziten Admin-Klick und erzeugen keinen Frontend-Footprint.
+- Koko Analytics (Plugin, admin-owned) misst Seitenaufrufe cookielos per
+  `fingerprint`. Die Search-Console-Auswertung wechselt mit dem
+  Cockpit-Rückbau ins externe Dashboard.
 - Öffentliche Besuche setzen keine Cookies und schreiben nichts in
   `localStorage` oder `sessionStorage`; kein Cookie-Banner. Formulare lesen die
   Herkunft erst beim Absenden aus der Formularseite (Adresse, utm-Parameter,
@@ -1130,6 +1100,8 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
 - 301 von `/<beitrag>/<autoren-slug>/` auf den Beitrag
   (`inc/post-permalink-author-redirect.php`, geprüft mit `npm run test:permalinks`).
   Greift nur, solange die Permalink-Struktur kein `%author%` enthält.
+  Am 2026-12-02 für `/checkfox-solar-waermepumpe-einordnung/hasim/` und
+  `/meta-ads-fuer-b2b/hasim/` live als direkte 301 auf die Elternseite bestätigt.
 - `410 Gone` (`nexus_get_retired_gone_paths()`): `/wordpress-seo-hannover/`,
   `/core-web-vitals/`, `/conversion-rate-optimization/`,
   `/wordpress-wartung-hannover/`, `/seo/`, `/kostenlose-tools/`, `/tools/`,
