@@ -1024,6 +1024,11 @@ return [
 		'measurement_label' => 'Worauf kommt es an?',
 		'example' => [
 			'text' => 'Ein Betrieb testet ein Plugin-Update auf einer geschützten Kopie seiner WordPress-Seite. Formulare werden mit einem Testpostfach geprüft; echte Kundennachrichten werden nicht versendet. Erst nach der Prüfung werden die benötigten Änderungen auf die öffentliche Website übertragen.',
+			'context_link' => [
+				'sentence' => 'Bei einem %s lässt sich so auch der gesamte Anfrageweg vor der Veröffentlichung prüfen.',
+				'label'    => 'WordPress-Relaunch in Hannover',
+				'url'      => '/wordpress-agentur-hannover/',
+			],
 		],
 		'mistakes' => [ 'Eine komplette Testdatenbank über inzwischen eingegangene Live-Anfragen schreiben.', 'Eine öffentlich erreichbare Kopie mit echten Kundendaten als harmlose Vorschau behandeln.' ],
 		'primary_url_key' => 'home',
@@ -1052,6 +1057,11 @@ return [
 		'measurement_label' => 'Worauf kommt es an?',
 		'example' => [
 			'text' => 'Ein Betrieb nutzt ein bestehendes Theme, benötigt jedoch eine eigene Leistungsseiten-Vorlage. Diese liegt im Child-Theme. Das Eltern-Theme kann aktualisiert werden, ohne die eigene Datei direkt zu ersetzen. Danach wird trotzdem geprüft, ob die Vorlage mit der neuen Version weiter funktioniert.',
+			'context_link' => [
+				'sentence' => 'Ob eine eigene Vorlage genügt, lässt sich bei der %s vorab klären.',
+				'label'    => 'individuellen WordPress-Entwicklung im Raum Hannover',
+				'url'      => '/wordpress-agentur-hannover/',
+			],
 		],
 		'mistakes' => [ 'Das gesamte Eltern-Theme kopieren und dadurch spätere Änderungen schwer nachvollziehbar machen.', 'Annehmen, dass ein Child-Theme jede Inkompatibilität bei Updates verhindert.' ],
 		'primary_url_key' => 'home',

@@ -327,7 +327,7 @@ if ( is_singular( 'post' ) ) {
 					<li><strong>Content-Intent-Fit:</strong> Deckt die Seite kaufnahe Suchintention ab oder nur Informationsintention ohne nächsten Schritt?</li>
 					<li><strong>CRM-Übergabe:</strong> Werden Daten so übergeben, dass Vertrieb priorisieren kann, statt manuell zu sortieren?</li>
 				</ul>
-				<p>Diese Bausteine sollten nicht als starre Checkliste, sondern als Priorisierungsboard ausgegeben werden. Das heißt: Jede Maßnahme bekommt eine Kombination aus Aufwand, Risiko und Ergebnishebel (CPL, SQL-Rate, Abschlusswahrscheinlichkeit). Erst dadurch entsteht eine umsetzbare Roadmap für Technik und Marketing gemeinsam.</p>
+				<p>Diese Bausteine sollten nicht als starre Checkliste, sondern als Priorisierungsboard ausgegeben werden. Das heißt: Jede Maßnahme bekommt eine Kombination aus Aufwand, Risiko und Ergebnishebel (CPL, SQL-Rate, Abschlusswahrscheinlichkeit). Erst dadurch entsteht eine umsetzbare Roadmap für Technik und Marketing gemeinsam. Wenn Sie für einen Umbau <a href="/wordpress-agentur-hannover/">WordPress-Entwicklung und technisches SEO in Hannover</a> suchen, können Sie mit dieser Reihenfolge den Auftrag eingrenzen.</p>
 				<p>Praktisch bewährt hat sich ein Ampelmodell:</p>
 				<ul>
 					<li><strong>Rot:</strong> blockiert direkte Nachfragewirkung, sofort bearbeiten</li>

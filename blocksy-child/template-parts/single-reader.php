@@ -201,15 +201,42 @@ get_template_part( 'template-parts/blog-header' );
 			];
 		}
 
-		$article_next_links = [];
-		if ( $category_url ) {
-			$article_next_links[] = [
-				'label' => sprintf( __( 'Mehr aus %s', 'blocksy-child' ), function_exists( 'hu_get_public_category_label' ) ? hu_get_public_category_label( $primary_cat ) : $primary_cat->name ),
-				'url'   => $category_url,
-			];
+		$hannover_article_links = [
+			'core-web-vitals-wachstum-seo-und-roas' => [
+				'paragraph_end' => 'bevor Plugins oder Hosting gewechselt werden.',
+				'sentence'      => 'Liegen die Engpässe im Theme oder in den Vorlagen, kann die %s gezielt an diesen Stellen ansetzen.',
+				'label'         => 'WordPress-Entwicklung in Hannover',
+			],
+			'b2b-landingpage-optimieren' => [
+				'paragraph_end' => 'Prüfen Sie vorher, ob sich diese Absichten schon im Einstieg unterscheiden lassen.',
+				'sentence'      => 'Steht danach ein Neuaufbau an, können Sie Seitenstruktur, Formular und Tracking gemeinsam mit einer %s planen.',
+				'label'         => 'WordPress-Agentur in Hannover',
+			],
+			'wordpress-ttfb-google-ads-ladezeit' => [
+				'paragraph_end' => 'Bevor Plugins, Hosting oder Server getauscht werden, braucht es eine belastbare Ausgangslage.',
+				'sentence'      => 'Bei %s helfen diese Messungen zu entscheiden, ob zuerst Hosting oder WordPress selbst untersucht werden sollte.',
+				'label'         => 'WordPress-Projekten in der Region Hannover',
+			],
+			'wordpress-wartung-kosten' => [
+				'paragraph_end' => 'Wer ohne Blick auf die Installation sofort einen Festpreis nennt, rechnet mit Ausnahmen im Kleingedruckten.',
+				'sentence'      => 'Zeigt die Prüfung größeren Änderungsbedarf, lässt sich die %s getrennt von der laufenden Wartung planen.',
+				'label'         => 'Weiterentwicklung Ihrer WordPress-Website in Hannover',
+			],
+			'website-relaunch' => [
+				'paragraph_end' => 'Dann fehlt die Vergleichsbasis, und sie lässt sich nicht nachholen.',
+				'sentence'      => 'Wer eine %s beauftragt, sollte diese Ausgangswerte und die Kriterien für die Abnahme ins Briefing aufnehmen.',
+				'label'         => 'WordPress-Agentur für einen Relaunch in Hannover',
+			],
+		];
+		$hannover_article_link = $hannover_article_links[ $post_slug ] ?? null;
+		$hannover_path = '/wordpress-agentur-hannover/';
+		$replace_hannover_next_link = $hannover_article_link
+			&& 'website-relaunch' !== $post_slug
+			&& $agentur_url === $article_context['primary_url'];
+		$has_hannover_article_link = false;
+		if ( $replace_hannover_next_link ) {
+			$article_context['primary_url'] = $hannover_path;
 		}
-		$article_next_links[] = [ 'label' => $article_context['primary_label'], 'url' => $article_context['primary_url'] ];
-		$article_next_links[] = [ 'label' => $article_context['secondary_label'], 'url' => $article_context['secondary_url'] ];
 		?>
 
 		<header class="nexus-article-hero nexus-article-hero--editorial<?php echo esc_attr( $is_design_aesthetics ? ' hu-design-hero' : '' ); ?>" data-track-section="article_hero" aria-labelledby="nexus-article-title">
@@ -322,13 +349,44 @@ get_template_part( 'template-parts/blog-header' );
 				</div>
 			<?php else : ?>
 				<article class="nexus-article-content" id="article-content" data-track-section="article_content">
-					<?php the_content(); ?>
+					<?php
+					if ( $hannover_article_link ) {
+						// Editor-owned articles keep their stored content and the regular WordPress filters.
+						ob_start();
+						the_content();
+						$article_html = (string) ob_get_clean();
+						$paragraph_end = $hannover_article_link['paragraph_end'] . '</p>';
+						if ( 1 === substr_count( $article_html, $paragraph_end ) ) {
+							$link = sprintf( '<a href="%s">%s</a>', esc_url( $hannover_path ), esc_html( $hannover_article_link['label'] ) );
+							$sentence = sprintf( esc_html( $hannover_article_link['sentence'] ), $link );
+							$article_html = str_replace( $paragraph_end, $hannover_article_link['paragraph_end'] . ' ' . $sentence . '</p>', $article_html );
+							$has_hannover_article_link = true;
+						}
+						echo $article_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_content() output plus the escaped link sentence.
+					} else {
+						the_content();
+					}
+					?>
 
 				</article>
 			<?php endif; ?>
 		</div>
 
 		<?php if ( ! $is_design_aesthetics ) : ?>
+		<?php
+		$article_next_links = [];
+		if ( $category_url ) {
+			$article_next_links[] = [
+				'label' => sprintf( __( 'Mehr aus %s', 'blocksy-child' ), function_exists( 'hu_get_public_category_label' ) ? hu_get_public_category_label( $primary_cat ) : $primary_cat->name ),
+				'url'   => $category_url,
+			];
+		}
+		// Keep the existing link if an editor has changed the destination paragraph.
+		if ( ! ( $replace_hannover_next_link && $has_hannover_article_link ) ) {
+			$article_next_links[] = [ 'label' => $article_context['primary_label'], 'url' => $article_context['primary_url'] ];
+		}
+		$article_next_links[] = [ 'label' => $article_context['secondary_label'], 'url' => $article_context['secondary_url'] ];
+		?>
 		<section class="nexus-article-next" data-track-section="article_next_steps" aria-labelledby="nexus-article-next-heading">
 			<span class="nexus-article-next__eyebrow"><?php esc_html_e( 'Weiterarbeiten', 'blocksy-child' ); ?></span>
 			<h2 id="nexus-article-next-heading" class="nexus-article-next__title"><?php esc_html_e( 'Nächster sinnvoller Schritt.', 'blocksy-child' ); ?></h2>

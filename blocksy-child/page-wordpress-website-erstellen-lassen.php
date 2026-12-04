@@ -131,7 +131,7 @@ get_header();
         </ol>
       </div>
       <div class="aw-pruefung">
-        <p><strong>Vor der Abnahme:</strong> Mobile Darstellung, technische SEO-Basis, Anfrage-Strecke, Daten-Cockpit und Übergabe werden gemeinsam geprüft.</p>
+        <p><strong>Vor der Abnahme:</strong> Mobile Darstellung, technische SEO-Basis, Anfrage-Strecke, Daten-Cockpit und Übergabe werden gemeinsam geprüft. Wenn Sie Ihre <a href="/wordpress-agentur-hannover/">WordPress-Website in Hannover umsetzen lassen</a> möchten, finden Sie in der regionalen Leistungsübersicht passende Referenzen und Informationen zur Zusammenarbeit.</p>
         <div class="aktion">
           <a class="btn" href="#angebot" data-track-action="website_offer_system_to_scope" data-track-category="navigation" data-track-section="website_offer_system">Umfang und Preis wählen <span aria-hidden="true">→</span></a>
           <a class="btn btn--sekundaer" href="#lieferumfang" data-track-action="website_offer_quality_checklist" data-track-category="navigation">Lieferumfang ansehen <span aria-hidden="true">→</span></a>
