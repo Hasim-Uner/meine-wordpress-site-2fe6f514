@@ -2,11 +2,8 @@
 /**
  * Aroundhome: Kosten für Handwerker — Entscheidungsseite.
  *
- * Aufbau nach Bauplan Oktober 2026, bewusst schlicht: Live-Rechnung mit
- * Beispielwerten zuerst, dann vier Vertragsfragen, dann FAQ, Quellen und
- * ein Abschluss. Die H1 und die Zwei-Satz-Antwort trägt der Redaktionskopf
- * (single-reader.php). Sofortkontakt-Brücke oben und Türen-Register im Fuß
- * bleiben im Leserlayout und werden hier nicht dupliziert.
+ * The reader supplies the H1 and opening answer. This article contains the
+ * calculator, the Sofortkontakt offer, the contract details and the FAQs.
  *
  * @package Blocksy_Child
  */
@@ -24,7 +21,7 @@ $aroundhome_terms   = 'https://www.aroundhome.de/legal/';
 $aroundhome_faqs    = function_exists( 'nexus_get_aroundhome_faq_items' ) ? nexus_get_aroundhome_faq_items() : [];
 $case_cpl_before    = function_exists( 'hu_e3_metric' ) ? hu_e3_metric( 'cpl_before', 'display', '150 €' ) : '150 €';
 $case_cpl_after     = function_exists( 'hu_e3_metric' ) ? hu_e3_metric( 'cpl_after', 'display', '22 €' ) : '22 €';
-$source_date        = '29. Oktober 2026';
+$source_date        = '4. Dezember 2026';
 
 $contract_items = [
 	[
@@ -35,7 +32,7 @@ $contract_items = [
 	[
 		'key'   => 'verteilung',
 		'title' => 'Wie viele Betriebe bekommen dieselbe Anfrage?',
-		'text'  => 'Aroundhome nennt bis zu drei. Was steht in Ihrem Vertrag?',
+		'text'  => 'Verteilung und mögliche Mitbewerber schriftlich festhalten.',
 	],
 	[
 		'key'   => 'region',
@@ -59,8 +56,8 @@ $contract_items = [
 >
 	<section class="hu-aroundhome__band hu-aroundhome__lead" id="kostenrechner" tabindex="-1" data-track-section="aroundhome_cpo">
 		<div class="hu-aroundhome__inner">
-			<h2 class="hu-aroundhome__lead-title">Aus 60 € pro Anfrage werden 850 € pro Auftrag.</h2>
-			<p class="hu-aroundhome__lead-text">Ein Rechenbeispiel: Nicht jede Anfrage wird ein Auftrag, und jede kostet Vertriebszeit. Ersetzen Sie die Beispielwerte durch Ihre eigenen.</p>
+			<h2 class="hu-aroundhome__lead-title">Was ein gewonnener Auftrag wirklich kostet</h2>
+			<p class="hu-aroundhome__lead-text">(Anfragen × Preis pro Anfrage + Vertriebsstunden × Stundensatz) ÷ gewonnene Aufträge.</p>
 
 			<?php if ( function_exists( 'hu_render_portal_cpo_calculator' ) ) : ?>
 				<?php
@@ -69,17 +66,9 @@ $contract_items = [
 						'provider_label'   => 'Aroundhome',
 						'tracking_prefix'  => 'aroundhome',
 						'tracking_section' => 'aroundhome_cpo',
-						'defaults'         => [
-							'cpl'           => 60,
-							'leads'         => 20,
-							'close_rate'    => 10,
-							'sales_minutes' => 30,
-							'hourly_rate'   => 50,
-						],
-						'require_complete' => false,
 						'heading'          => 'Was kostet Sie ein gewonnener Auftrag?',
-						'description'      => 'Anfragekosten plus Vertriebszeit, geteilt durch die Aufträge, die wirklich zustande kommen.',
-						'example_text'     => 'Beispielwerte, keine Aroundhome-Preise. Ihre Eingaben bleiben im Browser.',
+						'description'      => 'Der Rechner schätzt anhand Ihrer Abschlussquote, wie viele Aufträge aus den Anfragen entstehen.',
+						'example_text'     => 'Verwenden Sie den Preis aus Ihrem Angebot und eigene Vertriebswerte. Ihre Eingaben bleiben im Browser.',
 						'cta_label'        => 'Mit meinen Zahlen einordnen lassen',
 						'cta_note'         => 'Marktcheck: Wir prüfen Region, Projektwert und Vertriebskapazität und geben eine Grün-, Gelb- oder Rot-Einordnung.',
 					]
@@ -87,8 +76,36 @@ $contract_items = [
 				?>
 			<?php endif; ?>
 			<noscript>
-				<p class="hu-aroundhome__noscript">Ohne JavaScript bleibt das Beispiel stehen: 20 Anfragen × 60 € = 1.200 €, plus 10 Stunden Vertrieb à 50 € = 500 €. Bei 2 Aufträgen sind das 850 € pro Auftrag.</p>
+				<p class="hu-aroundhome__noscript">Für die automatische Berechnung muss JavaScript aktiviert sein. Mit der Formel oben können Sie von Hand rechnen.</p>
 			</noscript>
+		</div>
+	</section>
+
+	<?php if ( ! empty( $args['context_bridge'] ) ) : ?>
+		<div class="hu-aroundhome__inner">
+			<?php get_template_part( 'template-parts/article-context-bridge', null, $args['context_bridge'] ); ?>
+		</div>
+	<?php endif; ?>
+
+	<section class="hu-aroundhome__band hu-aroundhome__band--paper" id="abrechnung-verteilung-laufzeit" tabindex="-1" data-track-section="aroundhome_terms">
+		<div class="hu-aroundhome__inner">
+			<div class="hu-aroundhome__section-head">
+				<h2>Aroundhome-Leads kaufen: Abrechnung, Verteilung, Laufzeit</h2>
+			</div>
+			<dl class="hu-aroundhome__contract-facts">
+				<div>
+					<dt>Abrechnung</dt>
+					<dd>Aroundhome berechnet jede übermittelte Anfrage und stellt alle zwei Wochen eine Sammelrechnung. <a href="#quelle-aroundhome-partner">Partnerseite</a>. Laut AGB ist die Gebühr auch ohne Auftrag fällig. Sofern nichts anderes vereinbart wurde, sind Rechnungen binnen zwei Wochen zu zahlen. <a href="#quelle-aroundhome-agb">Partner-AGB, Ziffer 8</a>.</dd>
+				</div>
+				<div>
+					<dt>Verteilung</dt>
+					<dd>Die Partnerseite nennt bis zu drei Fachbetriebe je qualifizierter Anfrage. <a href="#quelle-aroundhome-partner">Partnerseite</a>. Laut AGB kann Aroundhome eine Anfrage je nach Verfügbarkeit, Eignung und vertraglicher Vereinbarung auch anderen Partnern anbieten. <a href="#quelle-aroundhome-agb">Partner-AGB, Ziffer 2.7</a>.</dd>
+				</div>
+				<div>
+					<dt>Laufzeit und Kündigung</dt>
+					<dd>Nach den AGB läuft der Vertrag auf unbestimmte Zeit. Beide Seiten können ihn mit einem Monat Frist zum Monatsende kündigen, sofern sie keine individuelle Frist vereinbart haben. Partner richten die Kündigung an die Geschäftsanschrift oder per E-Mail an contract@aroundhome.de. <a href="#quelle-aroundhome-agb">Partner-AGB, Ziffer 12</a>.</dd>
+				</div>
+			</dl>
 		</div>
 	</section>
 
@@ -133,20 +150,22 @@ $contract_items = [
 			<div class="hu-aroundhome__faq-list">
 				<?php foreach ( $aroundhome_faqs as $faq_item ) : ?>
 					<details id="faq-<?php echo esc_attr( $faq_item['key'] ); ?>" data-track-action="toggle_aroundhome_faq" data-track-category="engagement" data-track-section="aroundhome_faq">
-						<summary><strong><?php echo esc_html( $faq_item['question'] ); ?></strong></summary>
+						<summary><h3><?php echo esc_html( $faq_item['question'] ); ?></h3></summary>
 						<div class="hu-aroundhome__faq-answer"><p><?php echo esc_html( $faq_item['answer'] ); ?></p></div>
 					</details>
 				<?php endforeach; ?>
 			</div>
 		</div>
 
-		<div class="hu-aroundhome__inner hu-aroundhome__method-wrap">
+		<div class="hu-aroundhome__inner hu-aroundhome__method-wrap" id="quellen" tabindex="-1">
 			<div class="hu-aroundhome__method" data-track-section="aroundhome_methodology">
 				<h2>Quellen und Stand</h2>
 				<ul>
-					<li>Abrechnungsmodell, Verteilung und Laufzeit: <a href="<?php echo esc_url( $aroundhome_partner ); ?>" rel="noopener noreferrer" target="_blank" data-track-action="source_aroundhome_partner_method" data-track-category="external_link" data-track-section="aroundhome_methodology">Aroundhome-Partnerseite</a>, abgerufen am <?php echo esc_html( $source_date ); ?>.</li>
-					<li>Vertragsmechanik: <a href="<?php echo esc_url( $aroundhome_terms ); ?>" rel="noopener noreferrer" target="_blank" data-track-action="source_aroundhome_terms" data-track-category="external_link" data-track-section="aroundhome_methodology">AGB für Partnerunternehmen</a>. Ihr konkreter Vertrag kann abweichen.</li>
-					<li>Der Rechner nutzt nur Ihre Eingaben bzw. markierte Beispielwerte. Keine Rechtsberatung.</li>
+					<li id="quelle-aroundhome-partner" tabindex="-1"><a href="<?php echo esc_url( $aroundhome_partner ); ?>" rel="noopener noreferrer" target="_blank" data-track-action="source_aroundhome_partner_method" data-track-category="external_link" data-track-section="aroundhome_methodology">Aroundhome-Partnerseite</a> für Preis, Abrechnung und Verteilung. Abgerufen am <?php echo esc_html( $source_date ); ?>.</li>
+					<li id="quelle-aroundhome-agb" tabindex="-1"><a href="<?php echo esc_url( $aroundhome_terms ); ?>" rel="noopener noreferrer" target="_blank" data-track-action="source_aroundhome_terms" data-track-category="external_link" data-track-section="aroundhome_methodology">AGB für Partnerunternehmen</a> für Verteilung, Vergütung und Kündigung. Ihr konkreter Vertrag kann abweichen.</li>
+					<li>Der Zeitraum in der Antwort zu Erfahrungsberichten ist eine redaktionelle Empfehlung für die Auswertung eigener CRM-Daten.</li>
+					<li>Rückrufziel, Preis und Umsetzungszeit beziehen sich auf das eigene <a href="<?php echo esc_url( home_url( '/solar-waermepumpen-leadgenerierung/#sofortkontakt' ) ); ?>">Sofortkontakt-Setup</a>. Die Referenzwerte zu Anfragekosten stammen aus der <a href="<?php echo esc_url( $case_url ); ?>">dokumentierten PV-Fallstudie</a>.</li>
+					<li>Der Rechner nutzt Ihre eigenen Eingaben. Keine Rechtsberatung.</li>
 				</ul>
 			</div>
 		</div>

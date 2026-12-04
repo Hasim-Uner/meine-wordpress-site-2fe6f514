@@ -44,8 +44,8 @@ get_template_part( 'template-parts/blog-header' );
 			$article_summary = wp_trim_words( wp_strip_all_tags( get_the_content() ), 30, '...' );
 		}
 		if ( $is_aroundhome_decision_request ) {
-			// Zwei-Satz-Antwort laut Bauplan; Quelle: Aroundhome-Partnerseite, Stand 29.10.2026.
-			$article_summary = 'Aroundhome nennt keinen festen Preis: Sie zahlen pro übermittelter Anfrage, der Betrag hängt vom Produkt ab und steht erst im Vertrag. Entscheidend ist, was Sie ein gewonnener Auftrag kostet, und das rechnen Sie unten in einer Minute aus.';
+			// Quelle: Aroundhome-Partnerseite, im Artikel unter „Quellen und Stand“ verlinkt.
+			$article_summary = 'Aroundhome veröffentlicht keinen Preis für Handwerker. Fachbetriebe zahlen einen Festpreis je übermittelter Anfrage. Die Höhe hängt vom angebotenen Produkt ab und ist erst im digitalen Vertragsprozess einsehbar. Eine Provision auf den Auftragsumsatz fällt nicht an. Der Preis für die Anfrage wird auch fällig, wenn daraus kein Auftrag entsteht.';
 		}
 		$reading_time = function_exists( 'nexus_get_reading_time' ) ? (int) nexus_get_reading_time() : 0;
 
@@ -95,7 +95,7 @@ get_template_part( 'template-parts/blog-header' );
 
 		if ( $is_provider_post ) {
 			$article_context = [
-				'eyebrow'         => __( 'Kurz beantwortet', 'blocksy-child' ),
+				'eyebrow'         => $is_aroundhome_decision_request ? __( 'Eigenes Angebot', 'blocksy-child' ) : __( 'Kurz beantwortet', 'blocksy-child' ),
 				'title'           => __( 'Seriosität und wirtschaftliche Eignung sind zwei verschiedene Fragen.', 'blocksy-child' ),
 				'text'            => __( 'Der Beitrag ordnet beides getrennt ein. Für Ihren Betrieb entscheidet am Ende der reale Preis pro gewonnenem Auftrag.', 'blocksy-child' ),
 				'primary_label'   => __( 'Portal-Zukauf und eigenen Anfrageweg vergleichen', 'blocksy-child' ),
@@ -237,6 +237,11 @@ get_template_part( 'template-parts/blog-header' );
 		if ( $replace_hannover_next_link ) {
 			$article_context['primary_url'] = $hannover_path;
 		}
+		$context_bridge = [
+			'context'          => $article_context,
+			'is_provider_post' => $is_provider_post,
+			'is_solar_portal'  => $is_solar_portal_cta,
+		];
 		?>
 
 		<header class="nexus-article-hero nexus-article-hero--editorial<?php echo esc_attr( $is_design_aesthetics ? ' hu-design-hero' : '' ); ?>" data-track-section="article_hero" aria-labelledby="nexus-article-title">
@@ -309,18 +314,8 @@ get_template_part( 'template-parts/blog-header' );
 		</figure>
 		<?php endif; ?>
 
-		<?php if ( ! $is_design_aesthetics ) : ?>
-		<section class="nexus-article-context nexus-reveal<?php echo esc_attr( $is_provider_post ? ' nexus-article-context--provider' : '' ); ?>" data-track-section="article_context_bridge" aria-labelledby="nexus-article-context-title">
-			<div class="nexus-article-context__copy">
-				<span class="nexus-article-context__eyebrow"><?php echo esc_html( $article_context['eyebrow'] ); ?></span>
-				<h2 id="nexus-article-context-title" class="nexus-article-context__title"><?php echo esc_html( $article_context['title'] ); ?></h2>
-				<p class="nexus-article-context__text"><?php echo esc_html( $article_context['text'] ); ?></p>
-			</div>
-			<div class="nexus-article-context__actions">
-				<a class="nexus-article-context__link nexus-article-context__link--primary" href="<?php echo esc_url( $article_context['primary_url'] ); ?>"<?php if ( $is_solar_portal_cta ) : ?> data-track-action="cta_portal_to_sofortkontakt" data-track-category="lead_gen" data-track-section="article_context_bridge"<?php endif; ?>><?php echo esc_html( $article_context['primary_label'] ); ?></a>
-				<a class="nexus-article-context__link" href="<?php echo esc_url( $article_context['secondary_url'] ); ?>"<?php if ( $is_solar_portal_cta ) : ?> data-track-action="cta_portal_to_marktcheck" data-track-category="lead_gen" data-track-section="article_context_bridge"<?php endif; ?>><?php echo esc_html( $article_context['secondary_label'] ); ?></a>
-			</div>
-		</section>
+		<?php if ( ! $is_design_aesthetics && ! $is_aroundhome_decision_request ) : ?>
+			<?php get_template_part( 'template-parts/article-context-bridge', null, $context_bridge ); ?>
 		<?php endif; ?>
 
 		<div class="nexus-post-layout<?php echo esc_attr( $is_design_aesthetics ? ' nexus-post-layout--design-essay' : '' ); ?>">
@@ -344,7 +339,7 @@ get_template_part( 'template-parts/blog-header' );
 					<?php if ( $is_checkfox_decision_request ) : ?>
 						<?php get_template_part( 'template-parts/checkfox-decision-cockpit' ); ?>
 					<?php else : ?>
-						<?php get_template_part( 'template-parts/aroundhome-decision-cockpit' ); ?>
+						<?php get_template_part( 'template-parts/aroundhome-decision-cockpit', null, [ 'context_bridge' => $context_bridge ] ); ?>
 					<?php endif; ?>
 				</div>
 			<?php else : ?>
