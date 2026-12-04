@@ -9,9 +9,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$article_context = $args['context'];
-$is_provider_post = $args['is_provider_post'];
-$is_solar_portal_cta = $args['is_solar_portal'];
+$article_context = $args['context'] ?? [];
+if ( ! $article_context ) {
+	return;
+}
+
+$is_provider_post    = ! empty( $args['is_provider_post'] );
+$is_solar_portal_cta = ! empty( $args['is_solar_portal'] );
 ?>
 <section class="nexus-article-context nexus-reveal<?php echo esc_attr( $is_provider_post ? ' nexus-article-context--provider' : '' ); ?>" data-track-section="article_context_bridge" aria-labelledby="nexus-article-context-title">
 	<div class="nexus-article-context__copy">
