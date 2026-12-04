@@ -1021,6 +1021,11 @@
 	margin: 0;
 }
 
+.nexus-article-content .hu-aroundhome .hu-aroundhome__contract-facts a:any-link {
+	color: var(--tinte);
+	text-decoration-color: var(--stempel);
+}
+
 /* Final decision CTA */
 
 .hu-aroundhome__final {
