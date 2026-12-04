@@ -514,7 +514,16 @@ function nexus_get_glossary_term_content_html( $term, $include_definition = true
 	<?php if ( ! empty( $example['text'] ) ) : ?>
 		<section class="tafel glossary-example">
 			<h2>Ein Beispiel</h2>
-			<p><?php echo esc_html( $example['text'] ); ?></p>
+			<p><?php
+			echo esc_html( $example['text'] );
+			if ( ! empty( $example['context_link'] ) ) {
+				$context_link = $example['context_link'];
+				printf(
+					' ' . esc_html( $context_link['sentence'] ),
+					sprintf( '<a href="%s">%s</a>', esc_url( $context_link['url'] ), esc_html( $context_link['label'] ) )
+				);
+			}
+			?></p>
 			<?php if ( ! empty( $example['code'] ) ) : ?>
 				<pre><code><?php echo esc_html( $example['code'] ); ?></code></pre>
 			<?php endif; ?>

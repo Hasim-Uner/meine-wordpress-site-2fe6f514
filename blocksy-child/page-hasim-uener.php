@@ -240,7 +240,7 @@ get_header();
 					<div class="about-copy">
 						<p class="about-section-kicker">Direkter Weg, saubere Übergabe</p>
 						<h2 class="kopf" id="zugaenge-h">Bei mir gibt es keine stille Post.</h2>
-						<p>Sie sprechen mit dem, der plant, baut und prüft. Keine Übergabe an ein Team, das den Anfang nicht kennt.</p>
+						<p>Sie sprechen mit dem, der plant, baut und prüft. Keine Übergabe an ein Team, das den Anfang nicht kennt. Bei <a class="satzlink" href="/wordpress-agentur-hannover/">WordPress-Projekten rund um Hannover</a> klären wir zu Beginn, welche Aufgaben ich übernehme und wie die Übergabe aussieht.</p>
 						<p id="gestaltung"><strong id="ueberzeugen">Überzeugen: ja. Täuschen: nein.</strong> Keine erfundene Knappheit, keine versteckten Kosten, keine künstlichen Hürden. Sie sollen selbst beurteilen können, ob ein Angebot zu Ihnen passt.</p>
 						<p>KI nutze ich, wo sie die Arbeit besser macht. Die Verantwortung für das Ergebnis bleibt bei mir.</p>
 						<p>Und falls Sie sich fragen, was passiert, wenn ich ausfalle: Domain, Konten und Daten liegen von Anfang an bei Ihnen. Code und Entscheidungen sind so dokumentiert, dass ein anderer Entwickler weiterarbeiten kann. Wie das aussieht, sehen Sie an dieser Website: Ihr Code und jede Änderung sind öffentlich. <a class="satzlink" href="<?php echo esc_url( $repo_url . '/commits/main/' ); ?>" target="_blank" rel="noopener noreferrer" data-track-action="about_code_history" data-track-category="trust" data-track-section="about_handover">Änderungen ansehen ↗</a></p>

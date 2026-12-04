@@ -126,7 +126,7 @@ get_header();
 				</div>
 				<div class="wartung-uebernahme">
 					<h3>Übernahme-Check vor dem Start</h3>
-					<p><strong><?php echo esc_html( $check_price ); ?> netto, einmalig.</strong> Bei Buchung der Wartung rechne ich den Betrag vollständig an. Den schriftlichen Befund erhalten Sie in jedem Fall.</p>
+					<p><strong><?php echo esc_html( $check_price ); ?> netto, einmalig.</strong> Bei Buchung der Wartung rechne ich den Betrag vollständig an. Den schriftlichen Befund erhalten Sie in jedem Fall. Zeigt der Check, dass die Website grundlegend überarbeitet werden muss, lässt sich ein <a class="satzlink" href="/wordpress-agentur-hannover/">WordPress-Umbau in Hannover</a> als eigenes Projekt planen.</p>
 					<div class="ausgang">
 						<a class="tun" href="<?php echo esc_url( $request_url ); ?>" data-track-action="maintenance_request_price" data-track-category="lead_gen" data-track-section="maintenance_price">Wartung anfragen <span aria-hidden="true">→</span></a>
 						<a class="textlink" href="<?php echo esc_url( $routes['takeover'] ); ?>" data-track-action="maintenance_to_takeover" data-track-category="navigation" data-track-section="maintenance_price">Was der Check klärt</a>
