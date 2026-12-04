@@ -19,6 +19,23 @@
   max-width: 27ch;
 }
 .glossary .glossary-intro { max-width: 59ch; color: var(--grau); }
+.glossary .glossary-relaunch {
+  margin-block-end: var(--s3);
+  padding: var(--s3);
+  background: var(--zone);
+  border-inline-start: 2px solid var(--stempel);
+}
+.glossary-relaunch h2 { font-size: var(--grad-h2-leise); line-height: 1.2; }
+.glossary .glossary-relaunch-topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+  margin: var(--s2) 0;
+  padding: 0;
+  list-style: none;
+}
+.glossary-relaunch-topics a { font-weight: 600; }
+.glossary-relaunch-topics p { color: var(--grau); }
 .glossary-controls {
   display: grid;
   gap: var(--s2);
@@ -139,6 +156,8 @@
 .glossary .glossary-sources { padding-block: var(--s2); font-size: 0.875rem; color: var(--grau); }
 @media (max-width: 640px) {
   .glossary-wide-break { display: none; }
+  .glossary .glossary-relaunch { padding: var(--s2); }
+  .glossary .glossary-relaunch-topics { grid-template-columns: 1fr; gap: var(--s1); }
   .glossary .glossary-entry { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s2); }
   .glossary-entry-copy { grid-row: 2; grid-column: 1; }
   .glossary-arrow { grid-column: 2; grid-row: 1 / 3; }
