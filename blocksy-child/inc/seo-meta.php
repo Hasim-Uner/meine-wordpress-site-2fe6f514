@@ -379,11 +379,15 @@ function hu_get_forced_singular_seo_map() {
 			// Queries bleiben beim Owner /server-side-tracking-b2b/.
 			'server-side-tracking-gtm' => [
 				'title'       => 'Server-Side Tracking mit GTM: Architektur & Paralleltest',
-				'description' => 'Technischer Leitfaden zu Web-GTM, Server-GTM, Consent, Deduplizierung und Paralleltest. Umsetzung und Preise bleiben auf der Server-Side-Leistungsseite.',
+				'description' => 'So arbeiten Web-GTM und Server-GTM zusammen. Prüfen Sie im Paralleltest, welche Events ankommen, wie Consent greift und wo Duplikate entstehen.',
+			],
+			'wordpress-ttfb-google-ads-ladezeit' => [
+				'title'       => 'WordPress TTFB messen & optimieren: Was für Google Ads zählt',
+				'description' => 'So messen Sie die Server-Antwortzeit in WordPress, finden Engpässe bei Cache und Hosting und ordnen TTFB für Google Ads und den Qualitätsfaktor ein.',
 			],
 			'core-web-vitals-wachstum-seo-und-roas' => [
-				'title'       => 'Core Web Vitals in WordPress: messen & optimieren',
-				'description' => 'LCP, INP und CLS in WordPress mit Feld- und Labordaten einordnen, Engpässe priorisieren und Optimierungen ohne Ranking- oder Umsatzversprechen prüfen.',
+				'title'       => 'Core Web Vitals in WordPress: LCP, INP & CLS optimieren',
+				'description' => 'So messen Sie Ladezeit, Reaktionsfähigkeit und Layoutstabilität in WordPress mit Feld- und Labordaten und prüfen, welche Optimierung wirkt.',
 			],
 			// Diese Seite besitzt laut docs/seo/query-ownership.csv ausschliesslich
 			// Gewerbe-PV-Intent: "pv termine b2b", "pv leads gewerbe", "b2b
