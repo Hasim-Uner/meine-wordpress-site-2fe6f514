@@ -945,7 +945,8 @@ function hu_maybe_migrate_provider_editor_claims() {
 
 	global $wpdb;
 	// A connection-scoped lock prevents simultaneous first requests from saving twice.
-	$lock = 'hu_provider_hygiene_' . md5( DB_NAME . '|' . $wpdb->options );
+	$db_name = defined( 'DB_NAME' ) ? (string) DB_NAME : '';
+	$lock    = 'hu_provider_hygiene_' . md5( $db_name . '|' . $wpdb->options );
 	if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 0)', $lock ) ) ) {
 		return;
 	}
