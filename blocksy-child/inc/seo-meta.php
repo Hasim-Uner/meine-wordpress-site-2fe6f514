@@ -414,18 +414,22 @@ function hu_get_forced_singular_seo_map() {
 			// Seed-Version zu heben — ein Bump wuerde Live-Inhalte ueberschreiben.
 			'checkfox-solar-waermepumpe-einordnung' => [
 				'title'       => 'Checkfox seriös? Erfahrungen & Kosten für Solar-Betriebe',
-				'description' => 'Ist Checkfox seriös? Unabhängige Einordnung für Solar- & Wärmepumpen-Betriebe: Portal-Mechanik, Kosten-Logik und die Alternative zu gekauften Leads.',
+				'description' => 'Was steht im Checkfox-Vertrag? Prüfen Sie als Solar- oder Wärmepumpenbetrieb Verteilung, Reklamationsregeln und Kosten pro gewonnenem Auftrag.',
 			],
 			// Zweite Seite-1-URL ohne Klicks: 45 Impressionen auf Pos. 4,5–13,4
 			// (GSC 28d 2026-07-30), 0 Klicks. Der Seeder-Titel setzte "für
 			// Handwerker" vor den Klickgrund. Jetzt steht die staerkste Query
-			// vorn ("aroundhome kosten für handwerker", Pos. 4,5), dann
-			// Erfahrungen als zweiter Suchgrund. Ueberschreibt den Seeder-Wert
+			// vorn ("aroundhome kosten für handwerker", Pos. 4,5), gefolgt von
+			// Rechner und Vertragscheck. Ueberschreibt den Seeder-Wert
 			// aus blog-provider-posts.php, ohne die Seed-Version zu heben — ein
 			// Bump wuerde veroeffentlichte Editor-Copy ueberschreiben.
 			'aroundhome-solar-einordnung' => [
-				'title'       => 'Aroundhome Kosten für Handwerker: Lohnt sich das?',
-				'description' => 'Was kostet Aroundhome für Handwerker? Rechnen Sie Kosten pro Auftrag mit eigenen Zahlen und prüfen Sie Vertrag, Erfahrungen und Portal-Fit.',
+				'title'       => 'Aroundhome Kosten für Handwerker: Rechner & Vertragscheck',
+				'description' => 'Was zahlen Handwerker für Aroundhome-Anfragen? Berechnen Sie mit Anfragepreis, Abschlussquote und Vertriebszeit Ihre Kosten pro gewonnenem Auftrag.',
+			],
+			'wattfox-solar-leads-einordnung' => [
+				'title'       => 'Wattfox Erfahrungen für Solarteure: Lead-Kosten & Verteilung',
+				'description' => 'Wattfox für Solarteure eingeordnet: Prüfen Sie, wie Anfragen verteilt werden, welche Konditionen im Vertrag stehen und was ein gewonnener Auftrag kostet.',
 			],
 			// Die Agenturseite hat keine Editor-Copy (Template-Route mit leerem
 			// post_content), lieferte also bis hierher weder Title noch

@@ -33,7 +33,7 @@ function hu_get_blog_pillar_posts_seed_version() {
  * @return array<int, array<string, mixed>>
  */
 function hu_get_blog_pillar_posts_seed_data() {
-	$ttfb_cover = hu_get_article_technical_covers()['wordpress-ttfb-google-ads-ladezeit'];
+	$ttfb_cover = hu_get_article_covers()['wordpress-ttfb-google-ads-ladezeit'];
 
 	return [
 		[

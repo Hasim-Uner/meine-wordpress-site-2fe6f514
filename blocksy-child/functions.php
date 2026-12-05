@@ -67,7 +67,7 @@ $modules = [
 	'cpo-calculator.php', // CPO-Rechner für Photovoltaik-Anfragen
 	'wartung-rechner.php', // Rechner stiller Formularausfall (Wartungsartikel)
 	'blog-provider-posts.php', // Einmalige Live-Anlage der Lead-Anbieter-Markteinordnungen
-	'article-technical-covers.php', // Beitragsbilder für technische Fachartikel
+	'article-covers.php',    // Beitragsbilder für Fachartikel
 	'blog-pillar-posts.php', // Einmalige Live-Anlage strategischer Pillar-Beiträge
 	'robots-txt.php',     // Dynamische /robots.txt-Route für Search- und KI-Crawler
 	'llms-txt.php',       // Dynamische /llms.txt-Route für KI-Agenten und Entitätskontext
