@@ -1,9 +1,5 @@
 /**
- * Design essay V4
- *
- * Motion is used for hierarchy and orientation only:
- * hero choreography, restrained pointer depth, figure reveals and a reading
- * rail that mirrors the article's top-level structure.
+ * Number the essay chapters, track reading progress and reveal figures.
  *
  * No storage, analytics or network requests.
  *
@@ -12,11 +8,10 @@
 (function () {
 	'use strict';
 
-	var hero = document.querySelector('.hu-design-hero');
 	var essay = document.querySelector('.hu-design-essay');
 	var container = document.querySelector('.nexus-single-container--design-essay');
 
-	if (!hero || !essay || !container) {
+	if (!essay || !container) {
 		return;
 	}
 
@@ -24,42 +19,7 @@
 		window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	if (!reduceMotion) {
-		hero.classList.add('has-design-motion');
 		essay.classList.add('has-design-motion');
-	}
-
-	window.requestAnimationFrame(function () {
-		hero.classList.add('is-ready');
-	});
-
-	/* Small depth cue: the diagram reacts, but never becomes a toy. */
-	if (!reduceMotion && window.matchMedia &&
-		window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-		var visual = hero.querySelector('[data-design-hero-visual]');
-
-		if (visual) {
-			var pointerRaf = 0;
-
-			visual.addEventListener('pointermove', function (event) {
-				var rect = visual.getBoundingClientRect();
-				var x = ((event.clientX - rect.left) / rect.width - 0.5) * 8;
-				var y = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
-
-				if (pointerRaf) {
-					window.cancelAnimationFrame(pointerRaf);
-				}
-
-				pointerRaf = window.requestAnimationFrame(function () {
-					visual.style.setProperty('--hero-x', x.toFixed(2) + 'px');
-					visual.style.setProperty('--hero-y', y.toFixed(2) + 'px');
-				});
-			}, { passive: true });
-
-			visual.addEventListener('pointerleave', function () {
-				visual.style.setProperty('--hero-x', '0px');
-				visual.style.setProperty('--hero-y', '0px');
-			}, { passive: true });
-		}
 	}
 
 	/* Top-level TOC = reading architecture. Subsections stay in the document. */

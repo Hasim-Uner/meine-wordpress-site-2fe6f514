@@ -83,6 +83,7 @@
      tabellarischen Ziffern von IBM Plex Mono. */
   --serif: var(--theme-font-family, "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
   --serif-display: var(--theme-font-heading, "Satoshi", "Figtree", sans-serif);
+  --essay-display-font: Georgia, ui-serif, serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
 
   /* ── Mass ──────────────────────────────────────────────────────
