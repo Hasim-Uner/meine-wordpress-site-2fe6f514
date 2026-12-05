@@ -49,6 +49,16 @@ for (const route of retainedRoutes) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       const links = await page.locator('main a[href]').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')));
       expect(links.filter(href => retired.test(href))).toEqual([]);
+      if (route.slug === 'solar-leads-kaufen-alternative') {
+        const cover = page.locator('#vergleich .hu-buy__cover img');
+        await expect(cover).toHaveAttribute('loading', 'lazy');
+        await expect(cover).toHaveAttribute('alt', /Vom Lead zum Auftrag/);
+        await cover.scrollIntoViewIfNeeded();
+        await expect.poll(() => cover.evaluate(img => img.naturalWidth)).toBe(1600);
+        const coverTop = await cover.evaluate(img => img.getBoundingClientRect().top);
+        const compareBottom = await page.locator('#vergleich .hu-buy__compare-grid').evaluate(el => el.getBoundingClientRect().bottom);
+        expect(coverTop).toBeGreaterThan(compareBottom);
+      }
       fs.mkdirSync(output, { recursive: true });
       await page.screenshot({ path: path.join(output, `${route.slug}-${width}.png`), fullPage: true });
     });
