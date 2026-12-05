@@ -116,7 +116,7 @@ function hu_maybe_import_article_covers() : void {
 
 		foreach ( hu_get_article_covers() as $slug => $cover ) {
 			if ( isset( $cover['post_type'] ) ) {
-				$target  = get_page_by_path( $slug, OBJECT, $cover['post_type'] );
+				$target  = get_page_by_path( $slug, 'OBJECT', $cover['post_type'] );
 				$post_id = $target instanceof WP_Post ? $target->ID : 0;
 			} else {
 				$post_id = hu_article_content_hygiene_find_post_id( $slug );
