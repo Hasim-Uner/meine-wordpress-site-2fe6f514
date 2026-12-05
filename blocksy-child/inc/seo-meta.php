@@ -237,10 +237,13 @@ function hu_get_forced_singular_seo_map() {
 			// bzw. mit doppelter Description ausgeliefert wurden (Semrush Site
 			// Audit 2026-07-08). Nur 'description' gesetzt: Titel bleiben unberührt.
 			'owned-leads-statt-ad-miete' => [
-				'description' => 'Von gemieteter Ad-Nachfrage zu eigenen Leads: Warum Owned-Lead-Infrastruktur B2B-Anbieter unabhängiger macht als Dauer-Budget bei Meta und Google Ads.',
+				'description' => 'Von gemieteter Reichweite zum eigenen B2B-Anfrageweg. Prüfen Sie, welche Kundendaten, Konten und Kontaktwege nach einer Kampagne bei Ihnen bleiben.',
 			],
 			'meta-ads-fuer-b2b' => [
-				'description' => 'Meta Ads für B2B: fünf Kampagnenstrukturen für planbare Anfragen statt teurer Reichweite — mit Consent, sauberem Tracking und CRM-Rückführung.',
+				'description' => 'Fünf Kampagnenstrukturen für B2B-Anfragen mit Meta Ads. Dazu die Voraussetzungen für sauberes Tracking und die Auswertung qualifizierter Leads.',
+			],
+			'wordpress-seo-keine-anfragen' => [
+				'description' => 'Sichtbarkeit ohne Anfragen? Finden Sie sieben typische Brüche zwischen Suchintention, Landingpage, Formular, Tracking und Vertriebsübergabe.',
 			],
 			'kontakt' => [
 				'title'       => hu_get_contact_offer_title(),
@@ -326,7 +329,7 @@ function hu_get_forced_singular_seo_map() {
 			],
 			'solar-leads-kaufen-alternative' => [
 				'title'       => 'Photovoltaik & Solar Leads kaufen? Alternative ohne Portale',
-				'description' => sprintf( 'Photovoltaik-, PV- oder Solar-Leads kaufen — oder eigene Anfragen aufbauen? Portal-Leads gehen an mehrere Betriebe. Case Study: %s niedrigerer CPL.', $e3_cpl_reduction ),
+				'description' => 'Vergleichen Sie gekaufte Solar-Leads und eigene Anfragen von der Vorqualifizierung bis zum Auftrag. Prüfen Sie Übergabe, Vertriebsaufwand und Kosten.',
 			],
 			'waermepumpen-leads' => [
 				'title'       => 'Wärmepumpen Leads kaufen? Alternative ohne Portale',
@@ -730,7 +733,7 @@ function hu_get_seo_cornerstone_identity() {
 	return [
 		'headline'    => 'Technisches SEO für B2B: Performance, Tracking und Landingpages',
 		'title'       => 'Technisches B2B-SEO: Ladezeit, Tracking & Landingpages',
-		'description' => 'Technisches SEO im B2B: Crawlability, Core Web Vitals, Landingpage-Erfahrung und Tracking gemeinsam prüfen — ohne direkte SEO-zu-CPC-Versprechen.',
+		'description' => 'Das Hausmodell für technisches B2B-SEO. Prüfen Sie Crawlbarkeit, Ladezeit, Landingpages und Tracking zusammen und priorisieren Sie die technische Basis.',
 	];
 }
 

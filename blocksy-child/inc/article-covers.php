@@ -12,9 +12,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Return the cover artwork and media-library metadata by article slug.
  *
- * @return array<string, array{asset: string, title: string, alt: string}>
+ * @return array<string, array{asset: string, title: string, alt: string, post_type?: 'page'}>
  */
 function hu_get_article_covers() : array {
+	$solar_cover = [
+		'asset' => 'assets/img/blog/solar-leads-vom-lead-zum-auftrag.webp',
+		'title' => 'Solar-Leads: Vom Lead zum Auftrag',
+		'alt'   => 'Vom Lead zum Auftrag. Ein kupferfarbener Weg führt von einer Kontaktkarte zu einem Dachmodell mit Solarmodulen.',
+	];
+
 	return [
 		'wordpress-ttfb-google-ads-ladezeit' => [
 			'asset' => 'assets/img/blog/wordpress-ttfb-server-antwortzeit.webp',
@@ -61,6 +67,28 @@ function hu_get_article_covers() : array {
 			'title' => 'Leadfluss: Was bleibt nach dem Video?',
 			'alt'   => 'Leadfluss: Was bleibt nach dem Video? Ein gewellter kupferfarbener Filmstreifen endet in einer hellen Kontaktkarte.',
 		],
+		'wordpress-seo-keine-anfragen' => [
+			'asset' => 'assets/img/blog/website-sichtbarkeit-keine-anfragen.webp',
+			'title' => 'B2B-Website: Viel Sichtbarkeit. Keine Anfragen.',
+			'alt'   => 'Viel Sichtbarkeit. Keine Anfragen. Hinter einer leeren kupferfarbenen Eingangsschale fächern sich helle Papierstreifen auf.',
+		],
+		'technisches-seo-performance-fundament' => [
+			'asset' => 'assets/img/blog/technisches-seo-website-fundament.webp',
+			'title' => 'Technisches SEO: Was trägt Ihre Website?',
+			'alt'   => 'Was trägt Ihre Website? Ein Hausmodell aus Schiefer und hellem Papier steht auf einem breiten kupferfarbenen Fundament.',
+		],
+		'meta-ads-fuer-b2b' => [
+			'asset' => 'assets/img/blog/meta-ads-b2b-fuenf-kampagnen.webp',
+			'title' => 'Meta Ads für B2B: Fünf Wege zur Anfrage',
+			'alt'   => 'Fünf Wege zur Anfrage. Fünf Keramikplatten mit unterschiedlichen Rillen führen zu einer kupferfarbenen Kartenöffnung.',
+		],
+		'solar-leads-kaufen-lohnt-sich' => $solar_cover,
+		'solar-leads-kaufen-alternative' => $solar_cover + [ 'post_type' => 'page' ],
+		'owned-leads-statt-ad-miete' => [
+			'asset' => 'assets/img/blog/owned-leads-eigener-anfrageweg.webp',
+			'title' => 'Ad-Miete und Owned Leads: Wem gehört der Anfrageweg?',
+			'alt'   => 'Wem gehört der Anfrageweg? Ein heller Weg führt durch ein dunkles Tor, ein kupferfarbener Weg endet in einer eigenen Kartenöffnung.',
+		],
 	];
 }
 
@@ -68,7 +96,7 @@ function hu_get_article_covers() : array {
  * Update only cover metadata on the existing posts, keeping editor-owned copy.
  */
 function hu_maybe_import_article_covers() : void {
-	$version = '2026-12-05-3';
+	$version = '2026-12-05-4';
 
 	// Retain the first import's stored keys so previously assigned covers are not replayed.
 	$option_key = 'hu_article_technical_covers_version';
@@ -87,7 +115,12 @@ function hu_maybe_import_article_covers() : void {
 		$complete = true;
 
 		foreach ( hu_get_article_covers() as $slug => $cover ) {
-			$post_id = hu_article_content_hygiene_find_post_id( $slug );
+			if ( isset( $cover['post_type'] ) ) {
+				$target  = get_page_by_path( $slug, OBJECT, $cover['post_type'] );
+				$post_id = $target instanceof WP_Post ? $target->ID : 0;
+			} else {
+				$post_id = hu_article_content_hygiene_find_post_id( $slug );
+			}
 			if ( ! $post_id || 'publish' !== get_post_status( $post_id ) ) {
 				$complete = false;
 				continue;

@@ -11,9 +11,8 @@
 
 .seo-cornerstone.nexus-single-container .nexus-article-cover .nexus-hero-image img {
 	display: block;
-	inline-size: min(100%, 600px);
-	max-block-size: 32rem;
-	margin-inline: auto;
+	inline-size: 100%;
+	block-size: auto;
 	object-fit: contain;
 }
 

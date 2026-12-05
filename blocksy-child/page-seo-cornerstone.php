@@ -83,7 +83,7 @@ if ( is_singular( 'post' ) ) {
 							'loading'       => 'eager',
 							'fetchpriority' => 'high',
 							'decoding'      => 'async',
-							'sizes'         => '(max-width: 600px) 100vw, 600px',
+							'sizes'         => '(max-width: 720px) calc(100vw - 2.2rem), (max-width: 1156px) calc(100vw - 3.5rem), 1100px',
 						]
 					);
 					?>

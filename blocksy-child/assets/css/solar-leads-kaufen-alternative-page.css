@@ -99,6 +99,17 @@
 	width: min(100%, var(--buy-narrow));
 }
 
+.hu-buy .hu-buy__cover {
+	inline-size: min(100%, 46rem);
+	margin: var(--s4) auto 0;
+}
+
+.hu-buy .hu-buy__cover img {
+	display: block;
+	inline-size: 100%;
+	block-size: auto;
+}
+
 .hu-buy .hu-buy__eyebrow {
 	margin: 0 0 0.9rem;
 	font-size: 0.78rem;
