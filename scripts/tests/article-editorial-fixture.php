@@ -72,12 +72,20 @@ if ( in_array( $slug, [ 'wordpress-projekte-auslagern', 'b2b-landingpage-optimie
 }
 
 $wartung = 'wordpress-wartung-kosten' === $slug;
-$seed_path = get_stylesheet_directory() . '/inc/article-' . ( $wartung ? 'wordpress-wartung-kosten' : 'website-relaunch' ) . '.php';
-$seed = file_get_contents( $seed_path );
-preg_match( "~'post_excerpt'\\s*=>\\s*'([^']*)'~", $seed, $excerpt );
+if ( $wartung ) {
+	require_once get_stylesheet_directory() . '/inc/article-wordpress-wartung-kosten.php';
+	$identity = hu_wartung_kosten_editorial_post_data();
+} else {
+	$seed = file_get_contents( get_stylesheet_directory() . '/inc/article-website-relaunch.php' );
+	preg_match( "~'post_excerpt'\\s*=>\\s*'([^']*)'~", $seed, $excerpt );
+	$identity = [
+		'post_title'   => 'Website-Relaunch: Wann die neue Website wirklich besser ist',
+		'post_excerpt' => $excerpt[1],
+	];
+}
 $GLOBALS['article_test'] = [
-	'title' => $wartung ? 'WordPress-Wartung: Was sie kostet und was es kostet, wenn sie fehlt' : 'Website-Relaunch: Wann die neue Website wirklich besser ist',
-	'excerpt' => $excerpt[1],
+	'title' => $identity['post_title'],
+	'excerpt' => $identity['post_excerpt'],
 	'content' => do_shortcode( file_get_contents( get_stylesheet_directory() . '/assets/content/blog/' . $slug . '.html' ) ),
 	'source' => file_get_contents( get_stylesheet_directory() . '/assets/content/blog/' . $slug . '.html' ),
 	'image' => $wartung ? 'wordpress-wartung-kosten-hero.png' : 'website-relaunch-hero-v2.png',

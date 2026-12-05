@@ -729,9 +729,9 @@ function hu_is_seo_cornerstone_article() {
  */
 function hu_get_seo_cornerstone_identity() {
 	return [
-		'headline'    => 'Technisches SEO für B2B: Performance, Tracking und Landingpages',
-		'title'       => 'Technisches B2B-SEO: Ladezeit, Tracking & Landingpages',
-		'description' => 'Das Hausmodell für technisches B2B-SEO. Prüfen Sie Crawlbarkeit, Ladezeit, Landingpages und Tracking zusammen und priorisieren Sie die technische Basis.',
+		'headline'    => 'Technisches SEO im B2B: Was ein Audit prüft und wie Technik zu Anfragen führt',
+		'title'       => 'Technisches SEO im B2B: Audit-Umfang, Technik & Tracking',
+		'description' => 'Technisches SEO für B2B-Websites: Crawlability, Vorlagen, Core Web Vitals und Conversion-Tracking systematisch prüfen. Ohne Ranking-Versprechen.',
 	];
 }
 
