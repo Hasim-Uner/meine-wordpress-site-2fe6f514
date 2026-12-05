@@ -694,13 +694,26 @@ test('technical SEO guide: service link, typed enquiry and cost FAQ remain consi
   await open(page, 'seo_guide', { width: 1280, height: 900 });
   await expect(page.locator('[data-track-action="cta_seo_cornerstone_audit"]')).toHaveAttribute('href', 'https://hasimuener.de/technisches-seo-wordpress/');
   await expect(page.locator('[data-track-action="cta_seo_cornerstone_project"]')).toHaveAttribute('href', 'https://hasimuener.de/kontakt/?type=project&focus=seo');
-  const visibleAnswer = await page.locator('details').filter({ has: page.locator('summary', { hasText: 'Was kostet technisches SEO' }) }).locator('.seo-cornerstone__answer').textContent();
-  const schemaAnswer = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts => {
+  const visibleFaq = await page.locator('.seo-cornerstone__faq').evaluateAll(items => items.map(item => [
+    item.querySelector('summary').textContent, item.querySelector('.seo-cornerstone__answer').textContent,
+  ]));
+  const schemaFaq = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts => {
     const faq = scripts.map(s => JSON.parse(s.textContent)).find(s => s['@type'] === 'FAQPage');
-    return faq.mainEntity.find(q => q.name === 'Was kostet technisches SEO für den Mittelstand?').acceptedAnswer.text;
+    return faq.mainEntity.map(q => [q.name, q.acceptedAnswer.text]);
   });
-  expect(schemaAnswer).toBe(visibleAnswer);
-  expect(visibleAnswer).toContain('Abnahmekriterien');
+  expect(visibleFaq).toHaveLength(5);
+  expect(schemaFaq).toEqual(visibleFaq);
+  expect(visibleFaq[0][1]).toContain(seoFindingPrice);
+  expect(visibleFaq[0][1]).toContain('Abnahmekriterien');
+  await expect(page.locator('.seo-cornerstone__cta-box')).toContainText(`für ${seoFindingPrice}`);
+  const sections = ['problem', 'pruefbereiche', 'cwv-ads', 'seo-tracking', 'praxisfall', 'reihenfolge', 'checkliste', 'fazit', 'faq'];
+  expect(await page.locator('#article-content h2').evaluateAll(headings => headings.map(h => h.id))).toEqual(sections);
+  const toc = page.locator('#toc-list a');
+  const labels = await toc.allTextContents();
+  await page.addScriptTag({ url: 'https://hasimuener.de/wp-content/themes/blocksy-child/assets/js/nexus-core.js' });
+  await page.evaluate(() => window.NexusCore.initToc('#article-content', '#toc-list'));
+  expect(await toc.evaluateAll(links => links.map(a => a.hash.slice(1)))).toEqual(sections);
+  expect(await toc.allTextContents()).toEqual(labels);
 });
 
 for (const width of [320, 390, 768, 1440]) {

@@ -65,7 +65,7 @@ test.describe('design essay masthead', () => {
 });
 
 for (const slug of ['wordpress-wartung-kosten', 'website-relaunch']) {
-  for (const width of [390, 1440]) {
+  for (const width of [slug === 'wordpress-wartung-kosten' ? 360 : 390, 1440]) {
     test(`reader ${slug} ${width}: image, chapter navigation and content modules`, async ({ page }) => {
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
@@ -115,17 +115,37 @@ for (const slug of ['wordpress-wartung-kosten', 'website-relaunch']) {
       expect(await shell.locator('.hu-toc__link').first().evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
       await page.screenshot({ path: test.info().outputPath(`${slug}-${width}-reader.png`) });
       if (slug === 'wordpress-wartung-kosten') {
-        const slider = page.locator('[data-wr-feld="anfragen"]');
-        const before = await page.locator('[data-wr-out="verlust"]').textContent();
-        await slider.press('ArrowRight');
-        await expect(page.locator('[data-wr-out="verlust"]')).not.toHaveText(before);
+        const calculator = page.locator('[data-hu-wartung-rechner]');
+        const result = calculator.locator('[data-wr-results]');
+        const loss = calculator.locator('[data-wr-out="verlust"]');
+        const field = name => calculator.locator(`[data-wr-feld="${name}"]`);
+        await expect(page.locator('h1')).toHaveText('WordPress-Wartung Kosten: Was sie kostet und was ein stiller Ausfall kostet');
+        await expect(page.locator('#article-content a[href="/wordpress-wartung/"]').filter({ hasNotText: 'ansehen' })).toHaveCount(3);
+        await expect(result).toBeHidden();
+        await expect(loss).toBeEmpty();
+        for (const [name, value] of Object.entries({ anfragen: '30', quote: '25', db: '1000', tage: '8' })) {
+          await expect(field(name)).toHaveValue('');
+          if (name === 'tage') await expect(result).toBeHidden();
+          await field(name).fill(value);
+        }
+        await expect(result).toBeVisible();
+        await expect(loss).toHaveText('2.000 €');
+        await field('quote').fill('101');
+        await expect(result).toBeHidden();
+        await field('quote').fill('0');
+        await expect(loss).toHaveText('0 €');
+        await expect(calculator.locator('[data-wr-out="satz"]')).toContainText('kein verlorener Deckungsbeitrag');
+        await field('tage').fill('');
+        await expect(result).toBeHidden();
+        await field('quote').fill('25');
+        await field('tage').fill('8');
         const contrast = await page.locator('.hu-wartung-rechner__ergebnis').evaluate(el => {
           const luminance = color => {
             const rgb = color.match(/[\d.]+/g).slice(0, 3).map(v => Number(v) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
             return rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722;
           };
           const background = luminance(getComputedStyle(el).backgroundColor);
-          return [...el.querySelectorAll('p')].map(p => (luminance(getComputedStyle(p).color) + .05) / (background + .05));
+          return [...el.querySelectorAll('p')].filter(p => p.getClientRects().length).map(p => (luminance(getComputedStyle(p).color) + .05) / (background + .05));
         });
         expect(Math.min(...contrast)).toBeGreaterThanOrEqual(4.5);
         await page.locator('[data-hu-wartung-rechner]').screenshot({ path: test.info().outputPath(`wartung-${width}-calculator.png`) });
@@ -150,7 +170,9 @@ test('reader: without JavaScript the actual article, cover and calculator remain
   await open(page, 'wordpress-wartung-kosten', 390);
   await expect(page.locator('#article-content h2').first()).toBeVisible();
   await expect(page.locator('.nexus-hero-image img')).toBeVisible();
-  await expect(page.locator('[data-wr-out="verlust"]')).not.toBeEmpty();
+  await expect(page.locator('[data-wr-out="verlust"]')).toBeEmpty();
+  await expect(page.locator('[data-wr-results]')).toBeHidden();
+  await expect(page.getByText('Für die automatische Berechnung muss JavaScript aktiviert sein.')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await context.close();
 });

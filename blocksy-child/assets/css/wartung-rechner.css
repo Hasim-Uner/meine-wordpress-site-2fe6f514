@@ -47,28 +47,24 @@
 }
 
 .hu-wartung-rechner__feld label {
-	display: flex;
-	justify-content: space-between;
-	gap: var(--s2);
 	font-size: var(--grad-klein);
 	line-height: 1.35;
 }
 
-.hu-wartung-rechner__feld output {
-	flex: none;
-	font-family: var(--mono);
-	font-size: var(--mono-l);
-	font-variant-numeric: tabular-nums;
-}
-
-.hu-wartung-rechner__feld input[type="range"] {
+.hu-wartung-rechner__feld input[type="number"] {
+	box-sizing: border-box;
 	width: 100%;
+	min-width: 0;
 	min-height: 44px;
-	margin: 0;
-	accent-color: var(--stempel);
+	padding: var(--s0) var(--s1);
+	border: 1px solid var(--haar);
+	border-radius: var(--r0);
+	background: var(--papier);
+	color: var(--tinte);
+	font: inherit;
 }
 
-.hu-wartung-rechner__feld input[type="range"]:focus-visible {
+.hu-wartung-rechner__feld input[type="number"]:focus-visible {
 	outline: 2px solid var(--stempel);
 	outline-offset: 2px;
 }
@@ -85,6 +81,12 @@
 	gap: var(--s2);
 	background: var(--geraet-papier);
 	color: var(--geraet-tinte);
+}
+
+.hu-wartung-rechner__werte:not([hidden]) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--s2);
 }
 
 /* The reader's general paragraph color must not override this dark module. */

@@ -96,6 +96,24 @@ function hu_wartung_kosten_article_source() : string {
 }
 
 /**
+ * Editorial identity shared by the initial seed and the targeted update.
+ *
+ * @return array<string, mixed>
+ */
+function hu_wartung_kosten_editorial_post_data() : array {
+	return [
+		'post_title'   => 'WordPress-Wartung Kosten: Was sie kostet und was ein stiller Ausfall kostet',
+		'post_excerpt' => 'Marktpreise für WordPress-Wartung, die Leistungsstufen im Vergleich und woran sich seriöse Wartungsverträge unterscheiden, mit Fokus auf funktionierende Kontaktformulare und Tracking nach jedem Update.',
+		'meta_input'   => [
+			'seo_title'        => 'WordPress-Wartung Kosten: Preise, Stufen & Ausfallrisiko',
+			'_seo_title'       => 'field_seo_title',
+			'seo_description'  => 'Was kostet WordPress-Wartung pro Monat? Vier Leistungsstufen, Vertrags-Warnsignale und was ein unbemerkter Formularausfall kostet. Mit eigenem Rechner.',
+			'_seo_description' => 'field_seo_description',
+		],
+	];
+}
+
+/**
  * Seed the reviewed article once per managed content version.
  *
  * Existing editor-owned content at the same slug is never overwritten.
@@ -132,29 +150,18 @@ function hu_maybe_seed_wartung_kosten_article() : void {
 		return;
 	}
 
-	$title = 'WordPress-Wartung: Was sie kostet und was es kostet, wenn sie fehlt';
-
-	$post_data = [
+	$post_data = hu_wartung_kosten_editorial_post_data() + [
 		'post_type'      => 'post',
 		'post_status'    => 'publish',
-		'post_title'     => $title,
 		'post_name'      => hu_wartung_kosten_article_slug(),
 		'post_content'   => $content,
-		'post_excerpt'   => 'Einstiegspakete für WordPress-Wartung sind günstig. Teuer wird, was sie nicht prüfen: ein Kontaktformular, das „Danke“ zeigt und nichts zustellt. Dieser Artikel zeigt, was den Preis bestimmt, was in einen Wartungsvertrag gehört und was ein stiller Ausfall Ihr Unternehmen kostet, mit Rechner für Ihre Zahlen.',
 		'post_author'    => function_exists( 'hu_blog_pillar_seed_author_id' ) ? hu_blog_pillar_seed_author_id() : 1,
 		'comment_status' => 'closed',
 		'ping_status'    => 'closed',
-		// Vor save_post gesetzt, damit hu_update_post_faq_schema_cache() die
-		// Frage-Ueberschriften schon beim ersten Speichern auswertet.
-		'meta_input'     => [
-			'enable_faq_schema'  => '1',
-			'_enable_faq_schema' => 'field_enable_faq_schema',
-			'seo_title'          => 'WordPress-Wartung: Kosten 2026 und was ohne sie kostet',
-			'_seo_title'         => 'field_seo_title',
-			'seo_description'    => 'Was WordPress-Wartung 2026 kostet, was im Preis stecken muss und was ein unbemerkter Formularausfall kostet. Mit Rechner für Ihre Zahlen.',
-			'_seo_description'   => 'field_seo_description',
-		],
 	];
+	// Set before save_post so the FAQ cache sees the seed's own questions.
+	$post_data['meta_input']['enable_faq_schema'] = '1';
+	$post_data['meta_input']['_enable_faq_schema'] = 'field_enable_faq_schema';
 
 	if ( $existing_id > 0 ) {
 		$post_data['ID'] = $existing_id;
@@ -186,7 +193,7 @@ function hu_maybe_seed_wartung_kosten_article() : void {
 		? (int) hu_blog_pillar_ensure_featured_image(
 			$post_id,
 			'assets/img/blog/wordpress-wartung-kosten-hero.png',
-			$title,
+			$post_data['post_title'],
 			'Titelbild: ein Monatstest mit vier grünen Prüfpunkten für Updates, Backup und Erreichbarkeit, darunter zwei rote: Die Anfrage kommt nicht im Postfach an und wird nicht gezählt.'
 		)
 		: 0;
@@ -209,3 +216,101 @@ function hu_maybe_seed_wartung_kosten_article() : void {
 	update_option( $option_key, $version, false );
 }
 add_action( 'init', 'hu_maybe_seed_wartung_kosten_article', 33 );
+
+/**
+ * Update only the reviewed passages in the stored editor copy.
+ *
+ * @param string $content Raw post content.
+ * @return string
+ */
+function hu_migrate_wartung_kosten_passages( string $content ) : string {
+	$content = strtr(
+		$content,
+		[
+			'Was kostet WordPress-Wartung?</h2>' => 'Was kostet WordPress-Wartung im Monat?</h2>',
+			'Was gehört zu einer WordPress-Wartung?</h2>' => 'Was im Preis einer WordPress-Wartung stecken muss</h2>',
+			'Worauf achten Sie bei einem WordPress-Wartungsvertrag?</h2>' => 'WordPress-Wartungsvertrag: Sechs Stellen, die den Preis erklären</h2>',
+			'darüber, bei mir [hu_price key="maintenance_price"] netto</td>' => 'darüber, bei mir <a href="/wordpress-wartung/">WordPress-Wartung</a> für [hu_price key="maintenance_price"] netto</td>',
+			'Shops wegen des Kassentests noch einmal mehr.</p>' => 'Shops wegen des Kassentests noch einmal mehr. Den Umfang und Preis meiner <a href="/wordpress-wartung/">WordPress-Wartung mit Anfrage-Test</a> finden Sie auf der Leistungsseite.</p>',
+		]
+	);
+
+	$content = preg_replace_callback(
+		'~\[hu_kurz\](.*?)\[/hu_kurz\]~s',
+		static function ( $match ) {
+			$lead = '<li>Wer ein konkretes Angebot statt einer Marktübersicht sucht: Umfang und Preis meiner <a href="/wordpress-wartung/">WordPress-Wartung mit monatlichem Anfrage-Test</a> stehen auf der Leistungsseite.</li>';
+			if ( str_contains( $match[1], '/wordpress-wartung/' ) ) {
+				return $match[0];
+			}
+
+			$updated = str_replace( '<li>Teuer wird der Ausfall, den niemand sieht.', $lead . "\n" . '<li>Teuer wird der Ausfall, den niemand sieht.', $match[0], $count );
+			return $count ? $updated : str_replace( '</ol>', $lead . "\n</ol>", $match[0] );
+		},
+		$content,
+		1
+	) ?? $content;
+
+	return preg_replace(
+		'~<p>\s*Ein Beispiel mit vorsichtigen Werten:[^<]*</p>~u',
+		'<p>Die Rechnung dahinter: entgangene Anfragen im unbemerkten Zeitraum mal Abschlussquote mal Deckungsbeitrag je Auftrag. Rechnen Sie mit dem Deckungsbeitrag nach Material und Fremdleistung, nicht mit dem Umsatz. Dann sehen Sie, ob sich eine Wartung für [hu_price key="maintenance_price"] netto im Monat gegen einen einzigen stillen Ausfall rechnet.</p>',
+		$content,
+		1
+	) ?? $content;
+}
+
+/** Apply the brief to the existing article with the normal WordPress revision hooks. */
+function hu_maybe_migrate_wartung_kosten_article() : void {
+	$option = 'hu_wartung_kosten_intent_2026_12';
+	if ( wp_installing() || wp_doing_ajax() || wp_doing_cron() || get_option( $option ) ) {
+		return;
+	}
+
+	$id = hu_find_wartung_kosten_article_id();
+	if ( ! $id ) {
+		return;
+	}
+
+	global $wpdb;
+	$db_name = defined( 'DB_NAME' ) ? (string) DB_NAME : '';
+	$lock    = 'hu_wartung_kosten_' . md5( $db_name . '|' . $wpdb->options );
+	if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 0)', $lock ) ) ) {
+		return;
+	}
+
+	try {
+		$before = (string) get_post_field( 'post_content', $id, 'raw' );
+		$after  = hu_migrate_wartung_kosten_passages( $before );
+		$update = hu_wartung_kosten_editorial_post_data();
+
+		if ( $after !== $before ) {
+			$update['post_content'] = $after;
+		}
+
+		foreach ( [ 'post_title', 'post_excerpt' ] as $field ) {
+			if ( $update[ $field ] === get_post_field( $field, $id, 'raw' ) ) {
+				unset( $update[ $field ] );
+			}
+		}
+		foreach ( $update['meta_input'] as $key => $value ) {
+			if ( $value === get_post_meta( $id, $key, true ) ) {
+				unset( $update['meta_input'][ $key ] );
+			}
+		}
+		if ( empty( $update['meta_input'] ) ) {
+			unset( $update['meta_input'] );
+		}
+
+		if ( $update ) {
+			$result = wp_update_post( wp_slash( [ 'ID' => $id ] + $update ), true );
+			if ( is_wp_error( $result ) || ! $result ) {
+				error_log( '[HU Wartungskosten] Aktualisierung fehlgeschlagen: wordpress-wartung-kosten' );
+				return;
+			}
+		}
+
+		update_option( $option, '1', false );
+	} finally {
+		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
+	}
+}
+add_action( 'init', 'hu_maybe_migrate_wartung_kosten_article', 45 );

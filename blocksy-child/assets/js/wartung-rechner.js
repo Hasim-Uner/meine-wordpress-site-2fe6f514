@@ -1,63 +1,69 @@
 /**
  * Rechner „Was kostet ein Formular, das still ausfällt?“ ([hu_wartung_rechner]).
- * Spiegelt hu_wartung_rechner_compute() in inc/wartung-rechner.php. Ohne JS
- * bleibt das serverseitig gerenderte Ergebnis der Voreinstellungen stehen.
+ * Zeigt Ergebnisse erst, wenn alle Eingaben gültig sind.
  */
 (function () {
 	'use strict';
 
 	var eur = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 	var eins = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 });
-	var NBSP = ' ';
-
-	function anzeige(key, v) {
-		if (key === 'quote') { return v + NBSP + '%'; }
-		if (key === 'db' || key === 'wartung') { return eur.format(v).replace(/\s€$/, NBSP + '€'); }
-		if (key === 'tage') { return v + (v === 1 ? ' Tag' : ' Tage'); }
-		return String(v);
-	}
 
 	function init(root) {
-		var felder = root.querySelectorAll('[data-wr-feld]');
-		var out = {};
-		root.querySelectorAll('[data-wr-out]').forEach(function (el) { out[el.getAttribute('data-wr-out')] = el; });
-
-		function wert(key) {
-			var el = root.querySelector('[data-wr-feld="' + key + '"]');
-			return el ? Number(el.value) : 0;
-		}
+		var felder = Array.from(root.querySelectorAll('[data-wr-feld]'));
+		var ergebnis = root.querySelector('[data-wr-results]');
+		var hinweis = root.querySelector('[data-wr-prompt]');
+		var ausgabe = {};
+		root.querySelectorAll('[data-wr-out]').forEach(function (el) { ausgabe[el.getAttribute('data-wr-out')] = el; });
+		hinweis.textContent = 'Füllen Sie alle Felder mit Ihren eigenen Werten aus, um den möglichen Verlust zu berechnen.';
 
 		function rechne() {
-			var a = wert('anfragen'), q = wert('quote') / 100, db = wert('db'), t = wert('tage'), w = wert('wartung');
-			var proTag = a / 30 * q * db, req = a / 30 * t, jobs = req * q, verlust = proTag * t, jahr = w * 12;
-			var satz;
+			var werte = {};
+			var vollstaendig = felder.every(function (feld) {
+				var wert = feld.valueAsNumber;
+				if (!feld.validity.valid || !Number.isFinite(wert)) return false;
+				werte[feld.getAttribute('data-wr-feld')] = wert;
+				return true;
+			});
+			ergebnis.hidden = !vollstaendig;
+			hinweis.hidden = vollstaendig;
+			if (!vollstaendig) return;
 
-			if (w <= 0) {
+			var quote = werte.quote / 100;
+			var anfragenProTag = werte.anfragen / 30;
+			var verlustProTag = anfragenProTag * quote * werte.db;
+			var anfragen = anfragenProTag * werte.tage;
+			var auftraege = anfragen * quote;
+			var verlust = verlustProTag * werte.tage;
+			var jahrespreis = werte.wartung * 12;
+			if (![anfragen, auftraege, verlust, jahrespreis].every(Number.isFinite)) {
+				ergebnis.hidden = true;
+				hinweis.hidden = false;
+				return;
+			}
+
+			var satz;
+			if (jahrespreis === 0) {
 				satz = 'Ohne Wartungskosten gibt es nichts gegenzurechnen.';
+			} else if (verlustProTag === 0) {
+				satz = 'Aus diesen Angaben ergibt sich kein verlorener Deckungsbeitrag pro Ausfalltag.';
 			} else {
-				var be = Math.ceil(jahr / proTag);
-				if (be > 365) {
+				var tageBisAmortisation = Math.ceil(jahrespreis / verlustProTag);
+				if (tageBisAmortisation > 365) {
 					satz = 'Mit diesen Zahlen trägt sich die Wartung über stille Ausfälle nicht. Dann zählen eher Sicherheit und Ihre eingesparte Zeit.';
 				} else {
-					satz = 'Die Wartung hat sich bezahlt gemacht, wenn sie einmal im Jahr ' + be + (be === 1 ? ' Tag' : ' Tage') + ' stillen Ausfall verhindert.';
-					if (be <= t) { satz += ' Dieser eine Ausfall kostet mehr als ein Jahr Wartung.'; }
+					satz = 'Die Wartung hat sich bezahlt gemacht, wenn sie einmal im Jahr ' + tageBisAmortisation + (tageBisAmortisation === 1 ? ' Tag' : ' Tage') + ' stillen Ausfall verhindert.';
+					if (verlust > jahrespreis) { satz += ' Dieser eine Ausfall kostet mehr als ein Jahr Wartung.'; }
 				}
 			}
 
-			out.verlust.textContent = eur.format(verlust);
-			out.anfragen.textContent = eins.format(req);
-			out.auftraege.textContent = eins.format(jobs);
-			out.jahr.textContent = eur.format(jahr);
-			out.satz.textContent = satz;
-
-			felder.forEach(function (el) {
-				var key = el.getAttribute('data-wr-feld');
-				var ziel = root.querySelector('[data-wr-anzeige="' + key + '"]');
-				if (ziel) { ziel.textContent = anzeige(key, Number(el.value)); }
-			});
+			ausgabe.verlust.textContent = eur.format(verlust);
+			ausgabe.anfragen.textContent = eins.format(anfragen);
+			ausgabe.auftraege.textContent = eins.format(auftraege);
+			ausgabe.jahr.textContent = eur.format(jahrespreis);
+			ausgabe.satz.textContent = satz;
 		}
 
-		felder.forEach(function (el) { el.addEventListener('input', rechne); });
+		felder.forEach(function (feld) { feld.addEventListener('input', rechne); });
 		rechne();
 	}
 

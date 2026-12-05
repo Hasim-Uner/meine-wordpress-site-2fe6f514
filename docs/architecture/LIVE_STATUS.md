@@ -847,13 +847,15 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   Größe über das Feld „Open Graph Bild“. Kontextbrücke und Abschluss führen in
   die Projektanfrage mit Fokus `relaunch` bzw. in die Ersteinschätzung
   (`docs/architecture/CONVERSION_ROUTING.md`).
-- **`/wordpress-wartung-kosten/`** (Dossier `wordpress-performance`): „WordPress-Wartung:
-  Was sie kostet und was es kostet, wenn sie fehlt“. Fachartikel auf den
+- **`/wordpress-wartung-kosten/`** (Dossier `wordpress-performance`): „WordPress-Wartung
+  Kosten: Was sie kostet und was ein stiller Ausfall kostet“. Fachartikel auf den
   Bausteinen, aus `assets/content/blog/wordpress-wartung-kosten.html` mit
   Seed-Version `2026-10-26-wartung-kosten-v1` angelegt
   (`inc/article-wordpress-wartung-kosten.php`), danach im Editor gepflegt.
+  Welle 3 aktualisiert ausgewählte Passagen und Metadaten per einmaliger Migration.
   Rechner `[hu_wartung_rechner]` (`inc/wartung-rechner.php`, eigenes CSS/JS,
-  nur auf Beiträgen mit dem Shortcode), Prüfliste `wartung-selbst`,
+  nur auf Beiträgen mit dem Shortcode), Ergebnis nach Eingabe der eigenen Werte,
+  Prüfliste `wartung-selbst`,
   FAQ-Schema mit fünf Fragen, Marktpreise über `hu_markt`, eigene Preise über
   `hu_price`. Titelbild `wordpress-wartung-kosten-hero.png`. Abschluss führt in
   die Projektanfrage mit Fokus `wartung`, Fließtext auf `/wordpress-wartung/`
