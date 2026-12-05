@@ -33,6 +33,8 @@ function hu_get_blog_pillar_posts_seed_version() {
  * @return array<int, array<string, mixed>>
  */
 function hu_get_blog_pillar_posts_seed_data() {
+	$ttfb_cover = hu_get_article_technical_covers()['wordpress-ttfb-google-ads-ladezeit'];
+
 	return [
 		[
 			'title'             => 'Solar-Leads kaufen: Warum die billigen Anfragen am Ende die teuersten sind',
@@ -63,8 +65,8 @@ function hu_get_blog_pillar_posts_seed_data() {
 			],
 			'tags'              => [ 'WordPress Performance', 'TTFB', 'Google Ads', 'Qualitätsfaktor', 'Page Speed', 'Conversion-Rate', 'Managed Hosting' ],
 			'markdown_file'     => 'assets/content/blog/wordpress-ttfb-google-ads-ladezeit.md',
-			'featured_image'    => 'assets/img/blog/wordpress-ttfb-google-ads-ladezeit-hero.png',
-			'featured_alt_text' => 'Einordnung von Server-Antwortzeit, Ladephasen und Google Ads.',
+			'featured_image'    => $ttfb_cover['asset'],
+			'featured_alt_text' => $ttfb_cover['alt'],
 		],
 	];
 }
