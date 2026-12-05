@@ -419,16 +419,14 @@ function hu_get_forced_singular_seo_map() {
 				'title'       => 'Checkfox seriös? Erfahrungen & Kosten für Solar-Betriebe',
 				'description' => 'Was steht im Checkfox-Vertrag? Prüfen Sie als Solar- oder Wärmepumpenbetrieb Verteilung, Reklamationsregeln und Kosten pro gewonnenem Auftrag.',
 			],
-			// Zweite Seite-1-URL ohne Klicks: 45 Impressionen auf Pos. 4,5–13,4
-			// (GSC 28d 2026-07-30), 0 Klicks. Der Seeder-Titel setzte "für
-			// Handwerker" vor den Klickgrund. Jetzt steht die staerkste Query
-			// vorn ("aroundhome kosten für handwerker", Pos. 4,5), gefolgt von
-			// Rechner und Vertragscheck. Ueberschreibt den Seeder-Wert
-			// aus blog-provider-posts.php, ohne die Seed-Version zu heben — ein
-			// Bump wuerde veroeffentlichte Editor-Copy ueberschreiben.
+			// GSC 90 Tage (02.09.–02.12.2026), Erfahrungs-Queries ohne Klicks:
+			// "aroundhome erfahrungen handwerker" (83 Impressionen, Pos. 11,8),
+			// "aroundhome solar erfahrungen" (37), "aroundhome erfahrung" (33)
+			// und "aroundhome erfahrungen" (23). "Erfahrungen" fehlte im Titel.
+			// Die Hauptquery "aroundhome kosten" (395 Impressionen, Pos. 6,7) bleibt vorn.
 			'aroundhome-solar-einordnung' => [
-				'title'       => 'Aroundhome Kosten für Handwerker: Rechner & Vertragscheck',
-				'description' => 'Was zahlen Handwerker für Aroundhome-Anfragen? Berechnen Sie mit Anfragepreis, Abschlussquote und Vertriebszeit Ihre Kosten pro gewonnenem Auftrag.',
+				'title'       => 'Aroundhome Kosten & Erfahrungen für Handwerker im Check',
+				'description' => 'Was kostet Aroundhome für Solar- und SHK-Betriebe wirklich? Erfahrungen einordnen, 4 Vertragsfragen prüfen und Kosten pro Auftrag selbst berechnen.',
 			],
 			'wattfox-solar-leads-einordnung' => [
 				'title'       => 'Wattfox Erfahrungen für Solarteure: Lead-Kosten & Verteilung',
