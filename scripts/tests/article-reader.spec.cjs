@@ -151,6 +151,18 @@ for (const slug of ['wordpress-wartung-kosten', 'website-relaunch']) {
         await page.locator('[data-hu-wartung-rechner]').screenshot({ path: test.info().outputPath(`wartung-${width}-calculator.png`) });
       } else {
         await expect(page.locator('.hu-abb')).not.toHaveCount(0);
+        await expect(page.locator('h1')).toHaveText('Website-Relaunch im B2B: Planung, SEO-Absicherung und Checkliste');
+        await expect(shell.locator('.hu-toc__link .hu-toc__text')).toHaveText([
+          'Ausgangslage', 'Übergänge', 'Ziele messen', 'Fünf Hebel',
+          'SEO-Absicherung', 'Checkliste & Ablauf', 'Fragen & Kosten', 'Fazit',
+        ]);
+        for (const [label, href] of [
+          ['technische SEO-Prüfung vor dem Relaunch', '/technisches-seo-wordpress/'],
+          ['Conversion-Tracking sauber aufsetzen und abnehmen lassen', '/ga4-tracking-setup/'],
+          ['Übernahme-Check', '/wordpress-website-uebernehmen/'],
+        ]) {
+          await expect(page.locator('#article-content').getByRole('link', { name: label, exact: true })).toHaveAttribute('href', href);
+        }
       }
       // Read the whole real seed, including its individual diagrams/tables.
       for (const heading of await page.locator('#article-content h2').all()) {

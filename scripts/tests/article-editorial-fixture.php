@@ -76,12 +76,7 @@ if ( $wartung ) {
 	require_once get_stylesheet_directory() . '/inc/article-wordpress-wartung-kosten.php';
 	$identity = hu_wartung_kosten_editorial_post_data();
 } else {
-	$seed = file_get_contents( get_stylesheet_directory() . '/inc/article-website-relaunch.php' );
-	preg_match( "~'post_excerpt'\\s*=>\\s*'([^']*)'~", $seed, $excerpt );
-	$identity = [
-		'post_title'   => 'Website-Relaunch: Wann die neue Website wirklich besser ist',
-		'post_excerpt' => $excerpt[1],
-	];
+	$identity = hu_website_relaunch_editorial_post_data();
 }
 $GLOBALS['article_test'] = [
 	'title' => $identity['post_title'],

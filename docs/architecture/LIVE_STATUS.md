@@ -834,14 +834,16 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   Abschluss-Tafel und Quellen tragen `data-hu-schema-skip` und landen nie im
   FAQ-Schema. Referenz:
   `agents/skills/pillar-cornerstone-writer/references/bausteine.md`.
-- **`/website-relaunch/`** (Dossier `cro`): „Website-Relaunch: Wann die neue
-  Website wirklich besser ist“. Kernaussage seit Fassung 2: Besser ist die
+- **`/website-relaunch/`** (Dossier `cro`): „Website-Relaunch im B2B:
+  Planung, SEO-Absicherung und Checkliste“. Kernaussage seit Fassung 2: Besser ist die
   neue Website, wenn an jedem Übergang mehr der richtigen Besucher
   weiterkommen, festgelegt als heutiger Wert und Ziel vor dem Relaunch; was
   heute trägt, darf dabei nicht verloren gehen. Erster Beitrag auf den
-  Bausteinen, aus `assets/content/blog/website-relaunch.html` angelegt und
-  mit Seed-Version `2026-09-24-website-relaunch-v2` einmal überschrieben
-  (`inc/article-website-relaunch.php`), danach im Editor gepflegt. Zwei
+  Bausteinen, aus `assets/content/blog/website-relaunch.html` angelegt.
+  Welle 4 aktualisiert die Metadaten, Überschriften und internen Links. Der gemanagte
+  Originaltext erhält Seed-Version `2026-12-05-website-relaunch-v5`.
+  Redaktionell geänderte oder nicht gemanagte Fassungen erhalten dieselben
+  Änderungen per gezielter Migration (`inc/article-website-relaunch.php`). Zwei
   Abbildungen (Kette, schematisches Vorher/Nachher), FAQ-Schema mit sechs
   Fragen, Titelbild und og:image `website-relaunch-hero-v2.png` in voller
   Größe über das Feld „Open Graph Bild“. Kontextbrücke und Abschluss führen in

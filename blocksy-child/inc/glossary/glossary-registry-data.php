@@ -1756,6 +1756,11 @@ return [
 		'measurement_label' => 'Worauf kommt es an?',
 		'example' => [
 			'text' => 'Eine Leistungsseite zieht von /leistung-alt/ nach /leistung-neu/ um. Die alte Adresse liefert 301 und verweist direkt auf die neue, inhaltlich passende Seite. Bereits vorhandene interne Links werden ebenfalls aktualisiert, damit der Umweg künftig entfällt.',
+			'context_link' => [
+				'sentence' => 'Wie Sie alte und neue URLs für einen Umzug zuordnen und die Weiterleitungen prüfen, zeigt die %s.',
+				'label'    => 'Anleitung zur SEO-Absicherung beim Website-Relaunch',
+				'url'      => '/website-relaunch/#pflicht',
+			],
 			'items' => [
 				'Abnahme beim Relaunch' => 'Prüfen Sie nach dem Livegang die geänderten Adressen aus der URL-Liste. Die alte Adresse liefert 301 und führt direkt zur vorgesehenen neuen Seite. Diese ist erreichbar und liefert HTTP 200.',
 			],
