@@ -750,299 +750,102 @@
 	}
 }
 
-/* ══════════════════════════════════════════════════════════════
-   V4 — EDITORIAL ARCHITECTURE
-
-   Der Beitrag über Design muss seine eigenen Kriterien sichtbar erfüllen:
-   Wahrnehmung, Orientierung, Vertrauen, Handlung und Messbarkeit.
-   V4 reduziert sichtbare UI-Chrome, verbindet Hero und Systemgrafik stärker
-   und macht den TOC zu einem ruhigen Lesewerkzeug statt zu einer Sidebar.
-   ══════════════════════════════════════════════════════════════ */
-
-/* ── Hero: eine Komposition statt Textblock + Bild ─────────── */
+/* ── Essay-Auftakt und Bildmotiv ──────────────────────────── */
 
 .nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero {
-	position: relative;
-	display: grid;
-	grid-template-columns: minmax(0, 1.16fr) minmax(25rem, .84fr);
-	gap: clamp(3rem, 5vw, 5.75rem);
-	align-items: stretch;
-	inline-size: min(100% - (var(--s3) * 2), 1320px);
-	min-block-size: clamp(31rem, 55vw, 43rem);
-	margin: 0 auto clamp(3.75rem, 7vw, 6rem);
-	padding: clamp(4.3rem, 7vw, 5.8rem) 0 clamp(2.4rem, 4vw, 3.4rem);
-	border-bottom: 1px solid var(--strich);
+	inline-size: min(100% - (var(--s3) * 2), 1240px);
+	margin-block-end: var(--s5);
+	padding-block-end: var(--s4);
+	border-bottom-color: var(--haar);
 }
 
 .nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero::before {
-	position: absolute;
-	inset: 0 auto auto 0;
-	display: block;
-	margin: 0;
-	font-family: var(--mono);
-	font-size: var(--mono-m);
-	font-weight: 500;
-	letter-spacing: .14em;
-	text-transform: uppercase;
-	color: var(--stempel);
-}
-
-.nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero::after {
-	content: "";
-	position: absolute;
-	inset: 2.15rem 0 auto;
-	display: block;
-	block-size: 1px;
-	background:
-		linear-gradient(
-			90deg,
-			var(--stempel) 0 4.5rem,
-			var(--haar) 4.5rem 100%
-		);
+	content: none;
 }
 
 .nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero .nexus-hero-content {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	min-inline-size: 0;
-	padding-block: clamp(.5rem, 2vw, 1.5rem);
+	display: grid;
+	grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+	gap: var(--s2) var(--s4);
+	align-items: end;
 }
 
 .nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero .nexus-meta-top {
-	margin-bottom: clamp(1.25rem, 2vw, 1.8rem);
+	grid-column: 1 / -1;
+	margin: 0;
 }
 
 .nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero .nexus-title {
-	max-inline-size: 14.5ch;
-	margin: 0;
-	font-size: clamp(3.75rem, 3.15rem + 1.8vw, 5.15rem);
-	line-height: .91;
-	letter-spacing: -.058em;
-	text-wrap: initial;
+	grid-column: 1;
+	grid-row: 2 / span 2;
+	max-inline-size: none;
+	font-family: var(--essay-display-font);
+	font-size: clamp(2.4rem, .5rem + 4.1vw, 4.65rem);
+	font-weight: 400;
+	line-height: .98;
+	letter-spacing: -.05em;
+	hyphens: manual;
+	text-wrap: wrap;
 }
 
-.hu-design-title__line {
+.hu-design-title > span,
+.hu-design-title > em {
 	display: block;
-	white-space: nowrap;
-}
-
-.hu-design-hero.has-design-motion .hu-design-title__line {
-	opacity: 0;
-	transform: translateY(.18em);
-}
-
-.hu-design-hero.has-design-motion.is-ready .hu-design-title__line {
-	opacity: 1;
-	transform: translateY(0);
-	transition:
-		opacity 520ms var(--ease-aus),
-		transform 760ms var(--ease-aus);
-}
-
-.hu-design-hero.has-design-motion.is-ready .hu-design-title__line:nth-child(2) {
-	transition-delay: 90ms;
+	font-weight: inherit;
 }
 
 .nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero .nexus-subtitle {
-	max-inline-size: 50ch;
-	margin: clamp(1.55rem, 2.6vw, 2.1rem) 0 0;
-	font-size: clamp(1.12rem, 1.02rem + .42vw, 1.4rem);
-	line-height: 1.48;
-	color: var(--grau);
+	grid-column: 2;
+	max-inline-size: 34ch;
+	margin: 0;
+	font-size: clamp(1.05rem, .95rem + .35vw, 1.3rem);
+	line-height: 1.52;
 }
 
 .nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero .nexus-hero-footer {
-	max-inline-size: 50ch;
-	margin-top: clamp(1.9rem, 3vw, 2.5rem);
-	padding-top: var(--s2);
-	border-top: 1px solid var(--haar);
+	grid-column: 2;
+	margin: 0;
+	padding: 0;
+	border: 0;
 }
 
-/* Systemgrafik: exakt dieselben fünf Kriterien wie im Artikel. */
-.hu-design-hero__visual {
-	--hero-x: 0px;
-	--hero-y: 0px;
-	position: relative;
-	align-self: stretch;
-	min-block-size: 29rem;
-	overflow: hidden;
-	border: 1px solid var(--strich);
-	background: var(--tinte);
-	color: var(--papier);
-	isolation: isolate;
+.hu-design-hero__art {
+	margin: var(--s3) 0 0;
 }
 
-.hu-design-hero.has-design-motion .hu-design-hero__visual {
-	clip-path: inset(0 0 100% 0);
-}
-
-.hu-design-hero.has-design-motion.is-ready .hu-design-hero__visual {
-	clip-path: inset(0);
-	transition: clip-path 920ms var(--ease-aus) 90ms;
-}
-
-.hu-design-hero__grid {
-	position: absolute;
-	inset: -6%;
-	opacity: .15;
-	background-image:
-		linear-gradient(to right, color-mix(in srgb, var(--papier) 42%, transparent) 1px, transparent 1px),
-		linear-gradient(to bottom, color-mix(in srgb, var(--papier) 42%, transparent) 1px, transparent 1px);
-	background-size: 20% 100%, 100% 20%;
-	transform: translate3d(calc(var(--hero-x) * .28), calc(var(--hero-y) * .28), 0);
-	transition: transform 180ms linear;
-}
-
-.hu-design-hero__axis {
-	position: absolute;
-	top: clamp(1.25rem, 2.7vw, 2rem);
-	left: clamp(1.25rem, 2.7vw, 2rem);
-	font-family: var(--mono);
-	font-size: .64rem;
-	letter-spacing: .16em;
-	text-transform: uppercase;
-	color: color-mix(in srgb, var(--papier) 58%, transparent);
-}
-
-.hu-design-hero__core {
-	position: absolute;
-	z-index: 4;
-	left: clamp(1.65rem, 4vw, 3rem);
-	top: 45%;
-	max-inline-size: 18rem;
-	transform: translate3d(var(--hero-x), calc(-50% + var(--hero-y)), 0);
-	transition: transform 180ms linear;
-}
-
-.hu-design-hero__core > span {
+.hu-design-hero__art img {
 	display: block;
-	margin-bottom: .6rem;
-	font-family: var(--mono);
-	font-size: .67rem;
-	letter-spacing: .18em;
-	text-transform: uppercase;
-	color: var(--stempel);
+	inline-size: 100%;
+	block-size: auto;
 }
 
-.hu-design-hero__core > strong {
-	display: block;
-	font-family: var(--serif-display);
-	font-size: clamp(2.3rem, 2.05rem + 1vw, 3.15rem);
-	font-weight: 500;
-	line-height: .94;
-	letter-spacing: -.045em;
-	color: var(--papier);
+@media (max-width: 860px) {
+	.nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero .nexus-hero-content {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero .nexus-title {
+		grid-row: auto;
+	}
+
+	.nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero .nexus-subtitle,
+	.nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero .nexus-hero-footer {
+		grid-column: 1;
+	}
+
+	.nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero .nexus-subtitle {
+		max-inline-size: 42ch;
+	}
 }
 
-.hu-design-hero__core > em {
-	display: block;
-	max-inline-size: 26ch;
-	margin-top: 1.15rem;
-	font-family: var(--serif);
-	font-size: .83rem;
-	font-style: normal;
-	line-height: 1.45;
-	color: color-mix(in srgb, var(--papier) 62%, transparent);
-}
+@media (max-width: 680px) {
+	.nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero {
+		inline-size: calc(100% - (var(--s2) * 2));
+	}
 
-.hu-design-hero__node {
-	position: absolute;
-	z-index: 5;
-	display: grid;
-	place-items: center;
-	inline-size: 2.35rem;
-	aspect-ratio: 1;
-	border: 1px solid color-mix(in srgb, var(--papier) 32%, transparent);
-	background: var(--tinte);
-	font-family: var(--mono);
-	font-size: .62rem;
-	color: var(--papier);
-}
-
-.hu-design-hero.has-design-motion .hu-design-hero__node {
-	opacity: 0;
-	transform: scale(.82);
-}
-
-.hu-design-hero__node--a { left: 10%; top: 24%; }
-.hu-design-hero__node--b { left: 34%; top: 17%; border-color: var(--stempel); color: var(--stempel); }
-.hu-design-hero__node--c { right: 31%; top: 38%; }
-.hu-design-hero__node--d { right: 14%; top: 27%; border-color: color-mix(in srgb, var(--stempel) 70%, var(--papier)); }
-.hu-design-hero__node--e { right: 11%; bottom: 23%; color: var(--stempel); }
-
-.hu-design-hero.has-design-motion.is-ready .hu-design-hero__node {
-	opacity: 1;
-	transform: scale(1);
-	transition:
-		opacity 380ms var(--ease-aus),
-		transform 620ms var(--ease-aus);
-}
-
-.hu-design-hero.has-design-motion.is-ready .hu-design-hero__node--b { transition-delay: 90ms; }
-.hu-design-hero.has-design-motion.is-ready .hu-design-hero__node--c { transition-delay: 150ms; }
-.hu-design-hero.has-design-motion.is-ready .hu-design-hero__node--d { transition-delay: 220ms; }
-.hu-design-hero.has-design-motion.is-ready .hu-design-hero__node--e { transition-delay: 290ms; }
-
-.hu-design-hero__path {
-	position: absolute;
-	z-index: 2;
-	display: block;
-	block-size: 1px;
-	transform-origin: 0 50%;
-}
-
-.hu-design-hero.has-design-motion .hu-design-hero__path {
-	transform: scaleX(0);
-}
-
-.hu-design-hero__path--a {
-	left: 13%;
-	top: 29%;
-	inline-size: 59%;
-	rotate: 12deg;
-	background: color-mix(in srgb, var(--papier) 46%, transparent);
-}
-
-.hu-design-hero__path--b {
-	left: 57%;
-	top: 46%;
-	inline-size: 36%;
-	rotate: 34deg;
-	background: var(--stempel);
-}
-
-.hu-design-hero.has-design-motion.is-ready .hu-design-hero__path {
-	transform: scaleX(1);
-	transition: transform 980ms var(--ease-aus) 170ms;
-}
-
-.hu-design-hero__legend {
-	position: absolute;
-	z-index: 4;
-	left: clamp(1.25rem, 2.7vw, 2rem);
-	right: clamp(1.25rem, 2.7vw, 2rem);
-	bottom: clamp(1.25rem, 2.7vw, 2rem);
-	display: grid;
-	grid-template-columns: repeat(5, minmax(0, 1fr));
-	gap: .45rem;
-	padding-top: .9rem;
-	border-top: 1px solid color-mix(in srgb, var(--papier) 22%, transparent);
-	font-family: var(--mono);
-	font-size: .56rem;
-	line-height: 1.3;
-	color: color-mix(in srgb, var(--papier) 62%, transparent);
-}
-
-.hu-design-hero__legend span {
-	display: grid;
-	gap: .18rem;
-	min-inline-size: 0;
-}
-
-.hu-design-hero__legend b {
-	font-weight: 500;
-	color: var(--stempel);
+	.nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero .nexus-title {
+		font-size: clamp(2.15rem, 8.6vw, 3.6rem);
+	}
 }
 
 /* ── Share rail: Annotation statt schwebender Werkzeugkasten ── */
@@ -1431,29 +1234,6 @@
 /* ── Responsive ─────────────────────────────────────────────── */
 
 @media (max-width: 1160px) {
-	.nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero {
-		grid-template-columns: 1fr;
-		min-block-size: 0;
-		gap: var(--s4);
-	}
-
-	.nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero .nexus-hero-content {
-		padding-block: 0;
-	}
-
-	.nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero .nexus-title {
-		max-inline-size: 15ch;
-		font-size: clamp(3.5rem, 7vw, 5rem);
-	}
-
-	.hu-design-title__line {
-		white-space: normal;
-	}
-
-	.hu-design-hero__visual {
-		min-block-size: 27rem;
-	}
-
 	.hu-design-essay .hu-dv,
 	.hu-dv--flow {
 		inline-size: 100% !important;
@@ -1493,41 +1273,6 @@
 }
 
 @media (max-width: 680px) {
-	.nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero {
-		padding-top: 4rem;
-	}
-
-	.nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-hero .nexus-title {
-		font-size: clamp(3.05rem, 13vw, 4.55rem);
-		line-height: .92;
-	}
-
-	.hu-design-title__line {
-		display: inline;
-	}
-
-	.hu-design-title__line + .hu-design-title__line::before {
-		content: " ";
-	}
-
-	.hu-design-hero__visual {
-		min-block-size: 24rem;
-	}
-
-	.hu-design-hero__core {
-		top: 41%;
-	}
-
-	.hu-design-hero__legend {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		row-gap: .5rem;
-	}
-
-	.hu-design-hero__node--d,
-	.hu-design-hero__node--e {
-		display: none;
-	}
-
 	.hu-design-essay__answer::after {
 		display: none;
 	}
@@ -1547,12 +1292,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.hu-design-hero__visual,
-	.hu-design-title__line,
-	.hu-design-hero__node,
-	.hu-design-hero__path,
-	.hu-design-hero__grid,
-	.hu-design-hero__core,
 	.hu-dv-flow__step,
 	.hu-dv-matrix__cell,
 	.hu-dv-history__step,

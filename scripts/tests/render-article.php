@@ -49,9 +49,9 @@ $GLOBALS['article_test'] = [
 	'served'  => false,
 ];
 
-// The two reviewed reader references use their actual versioned content,
+// The reviewed reader references use their actual versioned content,
 // shortcode callbacks, canon and modules instead of an empty article double.
-if ( in_array( $slug, [ 'wordpress-wartung-kosten', 'website-relaunch', 'wordpress-projekte-auslagern', 'b2b-landingpage-optimieren' ], true ) ) {
+if ( in_array( $slug, [ 'wordpress-wartung-kosten', 'website-relaunch', 'wordpress-projekte-auslagern', 'b2b-landingpage-optimieren', 'design-ist-mehr-als-aesthetik' ], true ) ) {
 	require __DIR__ . '/article-editorial-fixture.php';
 }
 

@@ -6,7 +6,8 @@ const theme = path.resolve(__dirname, '../../blocksy-child');
 const sheets = ['system', 'single', 'single-editorial', 'editorial-bausteine', 'wartung-rechner', 'article-reader-body', 'article-reader-toc', 'single-reader-unified'].map(s => `assets/css/${s}.css`).join(',');
 async function open(page, slug, width) {
   await page.setViewportSize({ width, height: 1000 });
-  const html = execFileSync('php', [path.join(__dirname, 'render-article.php'), slug, sheets], { encoding: 'utf8' });
+  const articleSheets = slug === 'design-ist-mehr-als-aesthetik' ? `${sheets},assets/css/article-design-aesthetics.css` : sheets;
+  const html = execFileSync('php', [path.join(__dirname, 'render-article.php'), slug, articleSheets], { encoding: 'utf8' });
   expect(html).not.toContain('Fatal error');
   await page.route('https://hasimuener.de/**', route => {
     const url = new URL(route.request().url());
@@ -14,7 +15,7 @@ async function open(page, slug, width) {
     const prefix = '/wp-content/themes/blocksy-child/';
     if (url.pathname.startsWith(prefix)) {
       const file = path.join(theme, url.pathname.slice(prefix.length));
-      const types = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml' };
+      const types = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
       return fs.existsSync(file) ? route.fulfill({ path: file, contentType: types[path.extname(file)] }) : route.fulfill({ status: 404 });
     }
     return route.request().isNavigationRequest() ? route.fulfill({ body: html, contentType: 'text/html' }) : route.fulfill({ status: 404 });
@@ -22,6 +23,47 @@ async function open(page, slug, width) {
   await page.goto(`https://hasimuener.de/${slug}/`);
   await page.evaluate(() => document.fonts.ready);
 }
+test.describe('design essay masthead', () => {
+  test.use({ javaScriptEnabled: false });
+
+  for (const width of [320, 768, 1440, 1920]) {
+    test(`design essay fits ${width}px and renders its full artwork without JavaScript`, async ({ page }) => {
+      await open(page, 'design-ist-mehr-als-aesthetik', width);
+      const hero = page.locator('.hu-design-hero');
+      const title = hero.locator('h1');
+      const artwork = hero.locator('figure img');
+
+      await expect(title).toHaveText('Design ist kein Geschmack. Es ist Architektur.');
+      await expect(hero.locator('.nexus-subtitle')).toContainText('Bevor wir einen Weg wählen');
+      await expect(artwork).toHaveAttribute('fetchpriority', 'high');
+      await expect(artwork).toHaveAttribute('alt', /kobaltblauen Raum/);
+      await expect.poll(() => artwork.evaluate(img => img.naturalWidth)).toBe(1600);
+
+      const layout = await hero.evaluate(element => {
+        const headline = element.querySelector('h1');
+        const titleBox = headline.getBoundingClientRect();
+        const deck = element.querySelector('.nexus-subtitle').getBoundingClientRect();
+        const art = element.querySelector('figure img').getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(headline);
+        const titleFits = [...range.getClientRects()].every(line =>
+          line.left >= titleBox.left - 1 && line.right <= titleBox.right + 1
+        );
+        return {
+          titleFits,
+          deckClear: titleBox.right <= deck.left + 1 || titleBox.bottom <= deck.top + 1,
+          artBelow: art.top >= Math.max(titleBox.bottom, deck.bottom),
+          artAspectRatio: art.width / art.height,
+        };
+      });
+
+      expect(layout.titleFits && layout.deckClear && layout.artBelow).toBe(true);
+      expect(layout.artAspectRatio).toBeCloseTo(40 / 21, 2);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    });
+  }
+});
+
 for (const slug of ['wordpress-wartung-kosten', 'website-relaunch']) {
   for (const width of [390, 1440]) {
     test(`reader ${slug} ${width}: image, chapter navigation and content modules`, async ({ page }) => {

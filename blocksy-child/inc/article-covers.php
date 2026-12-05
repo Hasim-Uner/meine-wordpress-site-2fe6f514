@@ -46,6 +46,21 @@ function hu_get_article_covers() : array {
 			'title' => 'Wattfox: Wer bekommt die Anfrage?',
 			'alt'   => 'Wattfox: Wer bekommt die Anfrage? Hinter einem geöffneten kupferfarbenen Umschlag fächern sich helle Umschläge auf.',
 		],
+		'design-ist-mehr-als-aesthetik' => [
+			'asset' => 'assets/img/blog/design-aesthetik-lichtspur.webp',
+			'title' => 'Lichtspur: Design ist Architektur',
+			'alt'   => 'Ein Lichtstreifen verschwindet hinter einer schwarzen Wand und führt durch einen kobaltblauen Raum zu einer hellen Öffnung.',
+		],
+		'daa-photovoltaik-leads-einordnung' => [
+			'asset' => 'assets/img/blog/daa-photovoltaik-leads.webp',
+			'title' => 'DAA: Was bringt der PV-Fokus?',
+			'alt'   => 'DAA: Was bringt der PV-Fokus? Eine kupferfarbene Karte steckt unter einem Dachmodell mit Photovoltaikmodulen.',
+		],
+		'leadfluss-pv-leads-einordnung' => [
+			'asset' => 'assets/img/blog/leadfluss-videomarketing-solar.webp',
+			'title' => 'Leadfluss: Was bleibt nach dem Video?',
+			'alt'   => 'Leadfluss: Was bleibt nach dem Video? Ein gewellter kupferfarbener Filmstreifen endet in einer hellen Kontaktkarte.',
+		],
 	];
 }
 
@@ -53,7 +68,7 @@ function hu_get_article_covers() : array {
  * Update only cover metadata on the existing posts, keeping editor-owned copy.
  */
 function hu_maybe_import_article_covers() : void {
-	$version = '2026-12-05-2';
+	$version = '2026-12-05-3';
 
 	// Retain the first import's stored keys so previously assigned covers are not replayed.
 	$option_key = 'hu_article_technical_covers_version';

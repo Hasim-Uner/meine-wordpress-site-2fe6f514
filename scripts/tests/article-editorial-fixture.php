@@ -20,12 +20,33 @@ function do_shortcode( $content ) {
 function the_post_thumbnail( $size = '', $attrs = [] ) {
 	$image = $GLOBALS['article_test'];
 	$src = $image['image_src'] ?? get_stylesheet_directory_uri() . '/assets/img/blog/' . $image['image'];
-	echo '<img width="' . (int) ( $image['image_width'] ?? 2400 ) . '" height="' . (int) ( $image['image_height'] ?? 1260 ) . '" src="' . esc_url( $src ) . '" alt="' . esc_attr( $GLOBALS['article_test']['title'] ) . '"';
+	echo '<img width="' . (int) ( $image['image_width'] ?? 2400 ) . '" height="' . (int) ( $image['image_height'] ?? 1260 ) . '" src="' . esc_url( $src ) . '" alt="' . esc_attr( $image['image_alt'] ?? $image['title'] ) . '"';
 	foreach ( $attrs as $key => $value ) { echo ' ' . esc_attr( $key ) . '="' . esc_attr( $value ) . '"'; }
 	echo '>';
 }
 foreach ( [ 'canon/market-canon', 'shortcodes', 'editorial-bausteine', 'wartung-rechner', 'article-website-relaunch' ] as $module ) {
 	require_once get_stylesheet_directory() . '/inc/' . $module . '.php';
+}
+if ( 'design-ist-mehr-als-aesthetik' === $slug ) {
+	require_once get_stylesheet_directory() . '/inc/article-covers.php';
+	$cover  = hu_get_article_covers()[ $slug ];
+	$source = file_get_contents( get_stylesheet_directory() . '/assets/content/blog/design-ist-mehr-als-aesthetik-v2.html' );
+	$GLOBALS['article_test'] = [
+		'title'        => 'Design ist kein Geschmack. Es ist Architektur.',
+		'excerpt'      => '',
+		'content'      => $source,
+		'source'       => $source,
+		'image'        => basename( $cover['asset'] ),
+		'image_alt'    => $cover['alt'],
+		'image_width'  => 1600,
+		'image_height' => 840,
+		'date'         => '10. September 2025',
+		'served'       => false,
+		'scripts'      => [ 'leiste', 'nexus-core', 'single-editorial', 'article-reader-toc', 'article-design-aesthetics' ],
+	];
+	$GLOBALS['nav_test']['path']               = '/' . $slug . '/';
+	$GLOBALS['nav_test']['post']['categories'] = [ 'cro' ];
+	return;
 }
 if ( in_array( $slug, [ 'wordpress-projekte-auslagern', 'b2b-landingpage-optimieren' ], true ) ) {
 	$agency = 'wordpress-projekte-auslagern' === $slug;

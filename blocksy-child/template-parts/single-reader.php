@@ -40,7 +40,9 @@ get_template_part( 'template-parts/blog-header' );
 		$is_design_aesthetics = $is_design_aesthetics_request;
 		$has_hero_image  = has_post_thumbnail();
 		$article_summary = wp_strip_all_tags( get_the_excerpt() );
-		if ( '' === $article_summary ) {
+		if ( $is_design_aesthetics ) {
+			$article_summary = 'Bevor wir einen Weg wählen, hat der Raum uns längst gezeigt, welche Wege wir sehen. Auf einer Website übernehmen Schrift, Kontrast und Abstand diese Aufgabe.';
+		} elseif ( '' === $article_summary ) {
 			$article_summary = wp_trim_words( wp_strip_all_tags( get_the_content() ), 30, '...' );
 		}
 		if ( $is_aroundhome_decision_request ) {
@@ -252,8 +254,8 @@ get_template_part( 'template-parts/blog-header' );
 				</div>
 				<?php if ( $is_design_aesthetics ) : ?>
 					<h1 id="nexus-article-title" class="nexus-title hu-design-title">
-						<span class="hu-design-title__line">Design ist kein Geschmack.</span>
-						<span class="hu-design-title__line">Es ist Architektur.</span>
+						<span>Design ist kein Geschmack.</span>
+						<em>Es ist Architektur.</em>
 					</h1>
 				<?php elseif ( $is_aroundhome_decision_request ) : ?>
 					<h1 id="nexus-article-title" class="nexus-title">Aroundhome: Kosten für Handwerker</h1>
@@ -269,30 +271,10 @@ get_template_part( 'template-parts/blog-header' );
 				</div>
 			</div>
 
-			<?php if ( $is_design_aesthetics ) : ?>
-				<div class="hu-design-hero__visual" data-design-hero-visual aria-hidden="true">
-					<span class="hu-design-hero__grid"></span>
-					<span class="hu-design-hero__axis">FORM ↔ FUNKTION</span>
-					<span class="hu-design-hero__path hu-design-hero__path--a"></span>
-					<span class="hu-design-hero__path hu-design-hero__path--b"></span>
-					<span class="hu-design-hero__node hu-design-hero__node--a">01</span>
-					<span class="hu-design-hero__node hu-design-hero__node--b">02</span>
-					<span class="hu-design-hero__node hu-design-hero__node--c">03</span>
-					<span class="hu-design-hero__node hu-design-hero__node--d">04</span>
-					<span class="hu-design-hero__node hu-design-hero__node--e">05</span>
-					<div class="hu-design-hero__core">
-						<span>DESIGN</span>
-						<strong>Entscheidungs&shy;architektur</strong>
-						<em>Ästhetik wird wertvoll, wenn sie Orientierung erzeugt.</em>
-					</div>
-					<div class="hu-design-hero__legend">
-						<span><b>01</b> Wahrnehmung</span>
-						<span><b>02</b> Orientierung</span>
-						<span><b>03</b> Vertrauen</span>
-						<span><b>04</b> Handlung</span>
-						<span><b>05</b> Messung</span>
-					</div>
-				</div>
+			<?php if ( $is_design_aesthetics && $has_hero_image ) : ?>
+				<figure class="hu-design-hero__art" data-track-section="article_cover">
+					<?php the_post_thumbnail( 'full', [ 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async', 'sizes' => '(max-width: 680px) calc(100vw - 2.2rem), (max-width: 1296px) calc(100vw - 3.5rem), 1240px' ] ); ?>
+				</figure>
 			<?php endif; ?>
 		</header>
 

@@ -431,6 +431,17 @@ function hu_get_forced_singular_seo_map() {
 				'title'       => 'Wattfox Erfahrungen für Solarteure: Lead-Kosten & Verteilung',
 				'description' => 'Wattfox für Solarteure eingeordnet: Prüfen Sie, wie Anfragen verteilt werden, welche Konditionen im Vertrag stehen und was ein gewonnener Auftrag kostet.',
 			],
+			'daa-photovoltaik-leads-einordnung' => [
+				'title'       => 'DAA Photovoltaik-Leads: Kosten, Qualität & Verteilung',
+				'description' => 'DAA-Leads für Solarteure eingeordnet: Was die PV-Spezialisierung bringt und wie Sie Vorqualifizierung, Verteilung und Kosten pro Auftrag prüfen.',
+			],
+			'leadfluss-pv-leads-einordnung' => [
+				'title'       => 'Leadfluss für Solarteure: Video, Anfragen & Datenzugriff',
+				'description' => 'Wie Leadfluss mit regionalen Videos Anfragen gewinnt und was Solarteure zu Werbekonto, Landingpage und Kundendaten vorab klären sollten.',
+			],
+			'design-ist-mehr-als-aesthetik' => [
+				'description' => 'Wie Form den Blick lenkt, Orientierung schafft und Entscheidungen prägt. Ein Essay über Ästhetik und Funktion im Design von Websites und Interfaces.',
+			],
 			// Die Agenturseite hat keine Editor-Copy (Template-Route mit leerem
 			// post_content), lieferte also bis hierher weder Title noch
 			// Description. Beide stehen jetzt hier, weil die Route indexierbar
