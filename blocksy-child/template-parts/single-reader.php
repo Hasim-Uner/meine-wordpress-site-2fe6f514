@@ -258,7 +258,7 @@ get_template_part( 'template-parts/blog-header' );
 						<em>Es ist Architektur.</em>
 					</h1>
 				<?php elseif ( $is_aroundhome_decision_request ) : ?>
-					<h1 id="nexus-article-title" class="nexus-title">Aroundhome: Kosten für Handwerker</h1>
+					<h1 id="nexus-article-title" class="nexus-title">Aroundhome für Handwerker: Kosten, Erfahrungen und Vertragscheck</h1>
 				<?php else : ?>
 					<h1 id="nexus-article-title" class="nexus-title"><?php echo esc_html( get_the_title() ); ?></h1>
 				<?php endif; ?>
