@@ -1,6 +1,6 @@
 <?php
 /**
- * Import the technical article covers as native WordPress featured images.
+ * Import article covers as native WordPress featured images.
  *
  * @package Blocksy_Child
  */
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return array<string, array{asset: string, title: string, alt: string}>
  */
-function hu_get_article_technical_covers() : array {
+function hu_get_article_covers() : array {
 	return [
 		'wordpress-ttfb-google-ads-ladezeit' => [
 			'asset' => 'assets/img/blog/wordpress-ttfb-server-antwortzeit.webp',
@@ -31,14 +31,31 @@ function hu_get_article_technical_covers() : array {
 			'title' => 'Core Web Vitals: Was Nutzer wirklich spüren',
 			'alt'   => 'Was Nutzer wirklich spüren: Helle Flächen und eine kupferfarbene Schaltfläche bilden ein Seitenlayout.',
 		],
+		'aroundhome-solar-einordnung' => [
+			'asset' => 'assets/img/blog/aroundhome-kosten-handwerker.webp',
+			'title' => 'Aroundhome: Was kostet ein Auftrag?',
+			'alt'   => 'Aroundhome: Was kostet ein Auftrag? Neben gestapelten Auftragskarten liegen Münzen.',
+		],
+		'checkfox-solar-waermepumpe-einordnung' => [
+			'asset' => 'assets/img/blog/checkfox-vertragscheck-solar.webp',
+			'title' => 'Checkfox: Was steht im Vertrag?',
+			'alt'   => 'Checkfox: Was steht im Vertrag? Eine kupferfarbene Lasche markiert eine Zeile auf einem Vertragsblatt.',
+		],
+		'wattfox-solar-leads-einordnung' => [
+			'asset' => 'assets/img/blog/wattfox-leads-solarteure.webp',
+			'title' => 'Wattfox: Wer bekommt die Anfrage?',
+			'alt'   => 'Wattfox: Wer bekommt die Anfrage? Hinter einem geöffneten kupferfarbenen Umschlag fächern sich helle Umschläge auf.',
+		],
 	];
 }
 
 /**
  * Update only cover metadata on the existing posts, keeping editor-owned copy.
  */
-function hu_maybe_import_article_technical_covers() : void {
-	$version    = '2026-12-05-1';
+function hu_maybe_import_article_covers() : void {
+	$version = '2026-12-05-2';
+
+	// Retain the first import's stored keys so previously assigned covers are not replayed.
 	$option_key = 'hu_article_technical_covers_version';
 	$marker     = '_hu_article_technical_cover_asset';
 
@@ -54,7 +71,7 @@ function hu_maybe_import_article_technical_covers() : void {
 	try {
 		$complete = true;
 
-		foreach ( hu_get_article_technical_covers() as $slug => $cover ) {
+		foreach ( hu_get_article_covers() as $slug => $cover ) {
 			$post_id = hu_article_content_hygiene_find_post_id( $slug );
 			if ( ! $post_id || 'publish' !== get_post_status( $post_id ) ) {
 				$complete = false;
@@ -91,4 +108,4 @@ function hu_maybe_import_article_technical_covers() : void {
 		nexus_release_route_pages_lock();
 	}
 }
-add_action( 'init', 'hu_maybe_import_article_technical_covers', 100 );
+add_action( 'init', 'hu_maybe_import_article_covers', 100 );
