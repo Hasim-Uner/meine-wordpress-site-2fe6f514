@@ -392,15 +392,15 @@ function hu_get_forced_singular_seo_map() {
 				'title'       => 'Core Web Vitals in WordPress: LCP, INP & CLS optimieren',
 				'description' => 'So messen Sie Ladezeit, Reaktionsfähigkeit und Layoutstabilität in WordPress mit Feld- und Labordaten und prüfen, welche Optimierung wirkt.',
 			],
-			// Diese Seite besitzt laut docs/seo/query-ownership.csv ausschliesslich
-			// Gewerbe-PV-Intent: "pv termine b2b", "pv leads gewerbe", "b2b
-			// photovoltaik". Das generische "Photovoltaik Leads" bleibt draussen,
-			// weil es der Solar-Money-Page gehoert. GSC 90d bis 2026-08-05 zeigt
-			// fuer "pv termine b2b" 148 Impressionen bei Ø-Position 7,95, aber
-			// keinen Klick; deshalb schaerfen Title und H1 Nutzen und Qualifizierung.
+			// GSC, 90 Tage (02.09.–02.12.2026): 873 Impressionen, 0 Klicks insgesamt.
+			// "pv termine b2b": 91 Impressionen auf Ø-Position 3,3, 0 Klicks.
+			// 90 Tage bis 05.08.2026: 148 Impressionen auf Pos. 7,95, ebenfalls ohne Klick.
+			// Das Snippet greift den Kauf-Intent auf und verspricht eine Qualitätsprüfung
+			// wie bei den Einordnungen zu Checkfox und Aroundhome.
+			// Zuständig nur für Gewerbe-PV. "Photovoltaik Leads" gehört der Solar-Money-Page.
 			'b2b-solar-leads' => [
-				'title'       => 'PV-Termine B2B: qualifizierte Gewerbe-PV-Anfragen',
-				'description' => 'PV-Termine B2B für Gewerbe-PV: Projektwert, Technik und Buying-Center vorqualifizieren. Eigener Anfrageweg statt Termine ohne Projektsubstanz.',
+				'title'       => 'PV-Termine B2B kaufen: Qualität prüfen, Alternative kennen',
+				'description' => 'Gekaufte Gewerbe-PV-Termine prüfen: welche Angaben vorab vorliegen müssen, woran schwache Termine erkennbar sind und wann ein eigener Anfrageweg trägt.',
 			],
 			'solar-leads-kosten-studie' => [
 				'title'       => 'Solar-Leads Kosten: CPL & Kosten pro Auftrag',
