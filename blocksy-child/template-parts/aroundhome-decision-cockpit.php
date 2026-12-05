@@ -14,6 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $primary_urls       = function_exists( 'nexus_get_primary_public_url_map' ) ? nexus_get_primary_public_url_map() : [];
 $analysis_url       = function_exists( 'hu_get_request_analysis_url' ) ? hu_get_request_analysis_url() : home_url( '/' );
+$energy_url         = function_exists( 'nexus_get_energy_systems_url' ) ? nexus_get_energy_systems_url() : home_url( '/solar-waermepumpen-leadgenerierung/' );
+$heatpump_url       = home_url( '/waermepumpen-leads/' );
 $tco_url            = $primary_urls['solar_leads_tco'] ?? home_url( '/solar-leads-kaufen-alternative/#vergleich' );
 $case_url           = $primary_urls['e3'] ?? home_url( '/case-study-solar-leadgenerierung/' );
 $aroundhome_partner = 'https://www.aroundhome.de/partner-werden/';
@@ -56,7 +58,7 @@ $contract_items = [
 >
 	<section class="hu-aroundhome__band hu-aroundhome__lead" id="kostenrechner" tabindex="-1" data-track-section="aroundhome_cpo">
 		<div class="hu-aroundhome__inner">
-			<h2 class="hu-aroundhome__lead-title">Was ein gewonnener Auftrag wirklich kostet</h2>
+			<h2 class="hu-aroundhome__lead-title">Aroundhome Kosten für Handwerker: pro Auftrag rechnen, nicht pro Anfrage</h2>
 			<p class="hu-aroundhome__lead-text">(Anfragen × Preis pro Anfrage + Vertriebsstunden × Stundensatz) ÷ gewonnene Aufträge.</p>
 
 			<?php if ( function_exists( 'hu_render_portal_cpo_calculator' ) ) : ?>
@@ -109,6 +111,23 @@ $contract_items = [
 		</div>
 	</section>
 
+	<section class="hu-aroundhome__band hu-aroundhome__band--paper" id="erfahrungen" tabindex="-1" data-track-section="aroundhome_experiences" data-toc-anchor>
+		<div class="hu-aroundhome__inner">
+			<div class="hu-aroundhome__section-head">
+				<h2>Aroundhome Erfahrungen aus Sicht von Handwerksbetrieben</h2>
+			</div>
+			<p>Diese Einordnung richtet sich an Solar-, Wärmepumpen- und SHK-Betriebe, die Anfragen über Aroundhome beziehen wollen. Wer als Endkunde ein Angebot sucht oder Fragen zum eigenen Aroundhome-Konto hat, findet die Antworten direkt bei Aroundhome.</p>
+			<p>Öffentliche Bewertungen mischen Endkunden, Partnerbetriebe und verschiedene Gewerke. Sie sagen nichts darüber, wie schnell ein Betrieb zurückgerufen hat, welche Region er bedient und wie viele Anfragen zu Aufträgen wurden. Eine Erfahrung wird erst belastbar, wenn diese drei Punkte bekannt sind.</p>
+			<p>Was Ihre eigene Erfahrung aussagekräftig macht:</p>
+			<ul>
+				<li><strong>Reaktionszeit messen.</strong> Eine Anfrage kann laut <a href="#quelle-aroundhome-partner">Partnerseite</a> an bis zu drei Fachbetriebe gehen. Messen Sie die Zeit vom Eingang bis zum ersten Anruf.</li>
+				<li><strong>Quelle im CRM trennen.</strong> Erfassen Sie Aroundhome-Anfragen getrennt von Anfragen über Ihre Website. Sonst lässt sich die Abschlussquote je Kanal nicht vergleichen.</li>
+				<li><strong>Testzeitraum vorher festlegen.</strong> Bestimmen Sie vor dem Start Dauer und Budget des Tests und bewerten Sie das Ergebnis danach mit dem Rechner oben.</li>
+			</ul>
+			<p>Rechnet sich der Kanal nicht, ist die Alternative ein <a href="<?php echo esc_url( $energy_url ); ?>" data-track-action="aroundhome_to_energy_hub" data-track-category="internal_link" data-track-section="aroundhome_experiences">eigenes Anfragesystem für Photovoltaik und Wärmepumpe</a>. Für das Heizungsgewerk gibt es eine eigene Einordnung: <a href="<?php echo esc_url( $heatpump_url ); ?>" data-track-action="aroundhome_to_heatpump" data-track-category="internal_link" data-track-section="aroundhome_experiences">Wärmepumpen-Anfragen ohne Portal</a>.</p>
+		</div>
+	</section>
+
 	<section class="hu-aroundhome__band hu-aroundhome__band--paper" id="vertragscheck" tabindex="-1" data-track-section="aroundhome_contract">
 		<div class="hu-aroundhome__inner">
 			<div class="hu-aroundhome__section-head">
@@ -144,7 +163,7 @@ $contract_items = [
 	<section class="hu-aroundhome__band hu-aroundhome__band--paper" id="faq" tabindex="-1" data-track-section="aroundhome_faq">
 		<div class="hu-aroundhome__inner">
 			<div class="hu-aroundhome__section-head">
-				<h2>Häufige Fragen</h2>
+				<h2>Häufige Fragen zu Aroundhome für Fachbetriebe</h2>
 			</div>
 
 			<div class="hu-aroundhome__faq-list">
