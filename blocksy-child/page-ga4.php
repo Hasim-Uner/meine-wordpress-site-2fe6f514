@@ -120,7 +120,7 @@ get_header();
 			<div>
 				<p class="gegenstand">Tracking-Freelancer für B2B · GA4 · GTM · Google Ads</p>
 				<h1>Conversion Tracking einrichten lassen. Damit klar ist, welche Anfrage zählt.</h1>
-				<p class="aufriss">Als Freelancer richte ich Conversion-Tracking für B2B-Websites ein. Ich definiere Ihre Haupt-Conversions, binde GA4, Google Tag Manager und Google Ads an Ihr Consent-Tool an und prüfe die Messung mit Testfällen. Sie erhalten einen Messplan und eine dokumentierte Übergabe.</p>
+				<p class="aufriss">Stehen in Google Ads mehr Anfragen, als in Ihrem Postfach ankommen? Dann zählt das Konto etwas anderes als Ihr Vertrieb. Als Freelancer richte ich Conversion-Tracking für B2B-Websites ein. Ich definiere Ihre Haupt-Conversions, binde GA4, Google Tag Manager und Google Ads an Ihr Consent-Tool an und prüfe die Messung mit Testfällen. Sie erhalten einen Messplan und eine dokumentierte Übergabe.</p>
 				<div class="ausgang">
 					<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cta_tracking_project" data-track-category="lead_gen">Tracking anfragen <span class="pf" aria-hidden="true">→</span></a>
 					<a class="textlink" href="#umfang" data-track-action="tracking_hero_scope" data-track-category="navigation">Die fünf Lieferbausteine</a>
@@ -163,7 +163,7 @@ get_header();
 			<div class="haupt">
 				<p class="mono stempelfarbe">Qualität am Testfall prüfen</p>
 				<h2 class="kopf">Sie bekommen ein Protokoll, das sich nachprüfen lässt.</h2>
-				<p class="vorspann">Für die vereinbarten Conversions werden Auslöser, Consent-Zustand, erwartetes Signal und Prüfergebnis festgehalten. Bekannte Grenzen stehen mit in der Übergabe.</p>
+				<p class="vorspann">Hier zeigt sich, ob Google Ads und Postfach zusammenpassen: Eine Anfrage soll genau einmal zählen, und nur, wenn sie wirklich angenommen wurde. Für die vereinbarten Conversions werden Auslöser, Consent-Zustand, erwartetes Signal und Prüfergebnis festgehalten. Bekannte Grenzen stehen mit in der Übergabe.</p>
 				<div class="hu-tracking-proof-ledger" aria-label="Beispielstruktur der technischen Abnahme">
 					<p class="hu-tracking-proof-ledger__eyebrow">Muster-Abnahme · erwartete Prüfergebnisse</p>
 					<div class="protokoll">
