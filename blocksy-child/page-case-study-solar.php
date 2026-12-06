@@ -96,7 +96,7 @@ $offer_rows = [
 	[
 		'title'  => 'Anfragestrecke mit CRM',
 		'price'  => $offer_crm,
-		'note'   => 'netto · wie in diesem Fall',
+		'note'   => 'netto · Technik wie in diesem Fall',
 		'items'  => [ 'alles aus der Anfragestrecke' ],
 		'plus'   => [ 'CRM-Anbindung mit Herkunft', 'serverseitige Messung', 'Rückmeldung an Google Ads' ],
 		'action' => 'case_offer_anfragestrecke_crm',
@@ -167,7 +167,7 @@ get_header();
 				<section class="fs-kapitel fs-kapitel--start" id="fall" aria-labelledby="fs-titel" <?php echo $chapter( [ 'wert' => $meter_max, 'phase' => 'Portal-Einkauf, vorher. Dieselbe Anfrage geht an mehrere Betriebe.', 'monat' => '0' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<p class="fs-label">Fallstudie · <?php echo esc_html( $e3_case_label ); ?> · DACH</p>
 					<h1 id="fs-titel">Von gekauften Leads zum eigenen Anfrage&shy;system.</h1>
-					<p class="fs-lead">Der Betrieb kaufte seine Anfragen bei Portalen, zu <?php echo esc_html( $e3_cpl_before ); ?> pro Stück. Ich habe ihm eine eigene Strecke gebaut: von der Anzeige über Landingpage und Formular bis ins CRM und von dort als Signal zurück in die Werbekonten. Am Ende kostete eine Anfrage <?php echo esc_html( $e3_cpl_after ); ?>.</p>
+					<p class="fs-lead">Der Betrieb kaufte seine Anfragen bei Portalen, zu <?php echo esc_html( $e3_cpl_before ); ?> pro Stück. Ich habe ihm eine eigene Strecke gebaut: von der Anzeige über Landingpage und Formular bis ins CRM und von dort als Signal zurück in die Werbekonten. <?php echo esc_html( ucfirst( $e3_reached ) ); ?> kostete eine Anfrage aus den eigenen Kampagnen rund <?php echo esc_html( $e3_cpl_after ); ?>.</p>
 					<div class="fs-fakten">
 						<div><b><?php echo esc_html( $e3_cpl_after ); ?></b><span>Werbekosten pro Anfrage <?php echo esc_html( $e3_reached ); ?></span></div>
 						<div><b><?php echo esc_html( $e3_lead_count ); ?></b><span>Anfragen in <?php echo esc_html( $e3_timeframe_dt ); ?></span></div>
@@ -304,6 +304,7 @@ get_header();
 							</ul>
 						</div>
 					<?php endforeach; ?>
+					<p class="fs-klein">Die Kampagnen bei Google und Meta aus dem Fall sind in beiden Preisen nicht enthalten. Für Solar- und Wärmepumpenbetriebe gibt es das Anfragesystem mit Kampagnenstruktur ab <?php echo esc_html( hu_foundation_price_display() ); ?> netto.</p>
 				</div>
 			</section>
 

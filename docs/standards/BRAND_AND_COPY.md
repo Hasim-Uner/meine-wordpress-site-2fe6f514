@@ -499,7 +499,11 @@ Eigentum), ein kompakter Drei-Stufen-Ablauf und sechs Kauf-Fragen.
 
 Die Solar-Money-Page benennt Solar-/SHK-Betriebe mit eigenem Vertrieb.
 Die konkrete Lieferung wird als Landingpage, Formular mit Projektangaben,
-CRM-Übergabe und Tracking beschrieben. Eigentum am System bedeutet keine
+CRM-Übergabe und Tracking beschrieben. Seit 06.12.2026 nennt der Preisabsatz
+zusätzlich Kampagnenstruktur und technische SEO-Basis und grenzt das System
+gegen die Anfragestrecke ab, die keine Kampagnen enthält. Die Fallstudie sagt
+das an ihren Preisen ebenfalls und nennt den 22-€-Wert mit Bezug (eigene
+Kampagnen, ab dem dritten Projektmonat). Eigentum am System bedeutet keine
 Exklusivität des Interessenten. Vorqualifizierung ersetzt keine Prüfung
 im Vertrieb. Geteilte und exklusiv gekaufte Portal-Kontakte unterscheiden;
 keine pauschale Unfähigkeit der Portal-Anbieter oder automatischen

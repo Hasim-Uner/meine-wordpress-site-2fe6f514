@@ -634,7 +634,7 @@ get_header();
 				<?php $render_chapter( $chapter_by_id['einstieg'] ); ?>
 				<div class="voll">
 					<h2 class="kopf" id="leiter">Ihr Anfragesystem beginnt bei <?php echo esc_html( $foundation_price ); ?> netto.</h2>
-					<p class="vorspann">Enthalten ist der Anfrageweg für ein Produkt: eigene Landingpage, Formular, CRM-Übergabe und Tracking. Jede weitere Produktstrecke kostet <?php echo esc_html( $extra_product_price ); ?> netto zusätzlich. Wählen Sie, ob Sie Anfragen für Photovoltaik, Wärmepumpen oder Speicher gewinnen möchten.</p>
+					<p class="vorspann">Enthalten ist der Anfrageweg für ein Produkt: eigene Landingpage, Formular, CRM-Übergabe, Server-Side-Tracking, Kampagnenstruktur und technische SEO-Basis. Die Anfragestrecke aus der Fallstudie (ab <?php echo esc_html( hu_anfragestrecke_price() ); ?> netto) baut Seite, Formular und Messung, aber keine Kampagnen. Jede weitere Produktstrecke kostet <?php echo esc_html( $extra_product_price ); ?> netto zusätzlich. Wählen Sie, ob Sie Anfragen für Photovoltaik, Wärmepumpen oder Speicher gewinnen möchten.</p>
 
 					<div class="system-konfigurator tafel"
 						data-system-konfigurator
