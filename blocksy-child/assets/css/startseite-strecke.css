@@ -1478,9 +1478,15 @@
   .st[data-st-final] .st-hero--messflaeche .st-inhalt { display: flex; flex-direction: column; }
   .st[data-st-final] .st-hero--messflaeche .st-hero__titel { display: contents; }
   .st[data-st-final] .st-hero--messflaeche .st-hero__h1 { order: 1; font-size: clamp(2.5rem, 10.5vw, 3.625rem); }
-  .st[data-st-final] .st-hero--messflaeche .st-hero__unten { order: 2; margin-top: var(--s2); }
-  .st[data-st-final] .st-hero--messflaeche .st-inhalt > .st-hero__meta { order: 4; }
-  .st[data-st-final] .st-hero--messflaeche .st-inhalt > .st-belege { order: 3; }
+  .st[data-st-final] .st-hero--messflaeche .st-hero__unten { order: 2; margin-top: var(--s1); gap: var(--s2); }
+  .st[data-st-final] .st-hero--messflaeche .st-inhalt > .st-hero__meta { order: 4; margin-top: var(--s3); }
+  .st[data-st-final] .st-hero--messflaeche .st-inhalt > .st-belege {
+    order: 3;
+    margin-top: var(--s3);
+    padding-top: var(--s2);
+    gap: var(--s2);
+  }
+  .st[data-st-final] .st-hero--messflaeche .st-hero__wege { margin-top: var(--s0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .st .st-messflaeche .st-messwort { transform: none !important; transition: none !important; }
