@@ -210,6 +210,22 @@ class GitSelectionTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('Canon drift guard failed', result.stdout)
 
+    def test_canon_guard_distinguishes_tracking_tests_from_test_offers(self):
+        article = 'blocksy-child/assets/content/blog/tracking.html'
+        copy = (
+            '<td>Server-Container, Subdomain, Anbindung jeder Plattform, Test</td>\n'
+            '<p>Jede Plattform braucht ihre eigenen Ereignisse und ihren eigenen Test.</p>\n'
+            '<p>Ein Vorher-nachher-Vergleich, kein paralleler Test.</p>\n'
+        )
+        self.write(article, copy)
+        result = self.guard('lint-canon-drift.sh')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        offer = f'{"Tes"}t buchen'
+        self.write(article, copy + f'<p>{offer}</p>\n')
+        result = self.guard('lint-canon-drift.sh')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(offer, result.stdout)
+
     def test_invalid_diff_ref_fails_instead_of_passing_empty_diff(self):
         for script in ['check-german-copy.sh', 'lint-canon-drift.sh']:
             self.assertNotEqual(self.guard(script, base='missing-ref').returncode, 0)

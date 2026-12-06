@@ -15,7 +15,7 @@ function hu_sst_kosten_article_slug() : string {
 
 /** Public link for the service templates, once the editor publishes the draft. */
 function hu_sst_kosten_published_url() : string {
-	$post = get_page_by_path( hu_sst_kosten_article_slug(), OBJECT, 'post' );
+	$post = get_page_by_path( hu_sst_kosten_article_slug(), 'OBJECT', 'post' );
 
 	if ( ! ( $post instanceof WP_Post ) || 'publish' !== $post->post_status || '' !== $post->post_password ) {
 		return '';
@@ -35,9 +35,6 @@ function hu_maybe_seed_sst_kosten_article() : void {
 
 	try {
 		$slug = hu_sst_kosten_article_slug();
-		if ( $version === get_option( $option_key ) ) {
-			return;
-		}
 		if ( hu_blog_pillar_find_post_id_by_slug( $slug ) ) {
 			update_option( $option_key, $version, false );
 			return;
@@ -128,11 +125,7 @@ function hu_maybe_migrate_sst_guide_costs() : void {
 	}
 
 	try {
-		if ( get_option( $option_key ) ) {
-			return;
-		}
-
-		$post = get_page_by_path( 'server-side-tracking-gtm', OBJECT, 'post' );
+		$post = get_page_by_path( 'server-side-tracking-gtm', 'OBJECT', 'post' );
 		if ( ! ( $post instanceof WP_Post ) || 'publish' !== $post->post_status ) {
 			return;
 		}
