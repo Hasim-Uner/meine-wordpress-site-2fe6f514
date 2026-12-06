@@ -1210,6 +1210,15 @@ Live-Verifikation und CI gehören zur Abnahme dieses Änderungspakets; dieser
 Abschnitt beschreibt bis dahin den Repository-Stand.
 
 
+## Server-Side Tracking Kosten · 06.12.2026
+
+Der Theme-Stand legt `/server-side-tracking-kosten/` als WordPress-Entwurf an.
+Die redaktionelle Freigabe und Veröffentlichung erfolgen im WordPress-Editor.
+Sobald der Beitrag öffentlich ist, verweisen die beiden Tracking-Angebotsseiten
+auf den Kostenvergleich. Eine einmalige Migration ersetzt den Abschnitt
+„Was die Umsetzung kostet“ im GTM-Leitfaden durch den Verweis auf den Artikel.
+Der GTM-Leitfaden bleibt unter seinem bisherigen Pfad erreichbar.
+
 ## Artikel-Konsistenz — 30.10.2026
 
 - `/wordpress-wartung-kosten/` bleibt der informationelle Query-Owner.

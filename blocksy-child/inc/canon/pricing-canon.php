@@ -50,6 +50,13 @@ function hu_pricing_canon() {
 		'freelancer_retainer_display'     => hu_freelancer_retainer_display(),
 		'maintenance_price'               => HU_MAINTENANCE_PRICE,
 		'maintenance_shop_price'          => HU_MAINTENANCE_SHOP_PRICE,
+		'tracking_measurement_price'      => HU_TRACKING_MEASUREMENT_SETUP,
+		'tracking_standard_setup'         => HU_TRACKING_STANDARD_SETUP,
+		'tracking_standard_care_price'    => HU_TRACKING_STANDARD_CARE_MONTHLY,
+		'tracking_pro_setup'              => HU_TRACKING_PRO_SETUP,
+		'tracking_pro_care_price'         => HU_TRACKING_PRO_CARE_MONTHLY,
+		'tracking_custom_setup'           => HU_TRACKING_CUSTOM_SETUP_MIN,
+		'tracking_custom_care_price'      => HU_TRACKING_CUSTOM_CARE_MONTHLY_MIN,
 		'guarantee_scope'                 => 'Funktionsfähiges Anfragesystem, kein Anfrage-Volumen.',
 	];
 }

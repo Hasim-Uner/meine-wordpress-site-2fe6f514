@@ -12,13 +12,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Return the cover artwork and media-library metadata by article slug.
  *
- * @return array<string, array{asset: string, title: string, alt: string, post_type?: 'page'}>
+ * @return array<string, array{asset: string, title: string, alt: string, post_type?: 'page', allow_draft?: bool}>
  */
 function hu_get_article_covers() : array {
 	$solar_cover = [
 		'asset' => 'assets/img/blog/solar-leads-vom-lead-zum-auftrag.webp',
 		'title' => 'Solar-Leads: Vom Lead zum Auftrag',
 		'alt'   => 'Vom Lead zum Auftrag. Ein kupferfarbener Weg führt von einer Kontaktkarte zu einem Dachmodell mit Solarmodulen.',
+	];
+	$tracking_cover = [
+		'asset' => 'assets/img/blog/server-side-gtm-paralleltest.webp',
+		'title' => 'Server-Side GTM: Was kommt wirklich an?',
+		'alt'   => 'Was kommt wirklich an? Zwei kupferfarbene Marken liegen am Ende paralleler Testbahnen.',
 	];
 
 	return [
@@ -27,11 +32,8 @@ function hu_get_article_covers() : array {
 			'title' => 'WordPress TTFB: Wann antwortet der Server?',
 			'alt'   => 'Wann antwortet der Server? Eine kupferfarbene Platte tritt aus einer dunklen Öffnung.',
 		],
-		'server-side-tracking-gtm' => [
-			'asset' => 'assets/img/blog/server-side-gtm-paralleltest.webp',
-			'title' => 'Server-Side GTM: Was kommt wirklich an?',
-			'alt'   => 'Was kommt wirklich an? Zwei kupferfarbene Marken liegen am Ende paralleler Testbahnen.',
-		],
+		'server-side-tracking-gtm' => $tracking_cover,
+		'server-side-tracking-kosten' => $tracking_cover + [ 'allow_draft' => true ],
 		'core-web-vitals-wachstum-seo-und-roas' => [
 			'asset' => 'assets/img/blog/core-web-vitals-wordpress.webp',
 			'title' => 'Core Web Vitals: Was Nutzer wirklich spüren',
@@ -96,7 +98,7 @@ function hu_get_article_covers() : array {
  * Update only cover metadata on the existing posts, keeping editor-owned copy.
  */
 function hu_maybe_import_article_covers() : void {
-	$version = '2026-12-05-4';
+	$version = '2026-12-06-1';
 
 	// Retain the first import's stored keys so previously assigned covers are not replayed.
 	$option_key = 'hu_article_technical_covers_version';
@@ -121,7 +123,8 @@ function hu_maybe_import_article_covers() : void {
 			} else {
 				$post_id = hu_article_content_hygiene_find_post_id( $slug );
 			}
-			if ( ! $post_id || 'publish' !== get_post_status( $post_id ) ) {
+			$statuses = ! empty( $cover['allow_draft'] ) ? [ 'publish', 'draft' ] : [ 'publish' ];
+			if ( ! $post_id || ! in_array( get_post_status( $post_id ), $statuses, true ) ) {
 				$complete = false;
 				continue;
 			}
