@@ -359,6 +359,12 @@ function hu_enqueue_assets() {
 	// ── E2) Kontakt ───────────────────────────────────────────────
 	if ( $is_contact_route ) {
 		hu_enqueue_css( 'nexus-contact-css', 'contact.css', [ 'nexus-system-css' ] );
+		// Vor contact.js, damit der Zuhoerer steht, bevor das Formular den ersten Schritt meldet.
+		hu_enqueue_js( 'nexus-contact-events-js', 'contact-events.js', [] );
+		wp_localize_script( 'nexus-contact-events-js', 'NexusContactEventsConfig', [
+			'endpoint' => esc_url_raw( rest_url( 'nexus/v1/solar-events' ) ),
+			'page'     => nexus_contact_event_page(),
+		] );
 		hu_enqueue_js( 'nexus-contact-js', 'contact.js', [ 'nexus-core-js' ] );
 		$contact_requested_type = isset( $_GET['type'] ) ? sanitize_key( wp_unslash( $_GET['type'] ) ) : '';
 		$contact_type_options   = function_exists( 'nexus_get_contact_request_type_options' ) ? nexus_get_contact_request_type_options() : [];

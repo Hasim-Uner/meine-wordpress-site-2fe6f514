@@ -746,6 +746,8 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   Analyse- oder Sofortkontakt-Formulare. Der Kopf bleibt im Modus `fokus`;
   `solar-events.js` zählt die vorhandenen CTA-/Formularereignisse über anonyme
   UTC-Tageszähler (`nexus/v1/solar-events`, Details in `PRIVACY.md`).
+  Seit 06.12.2026 (Code, Live-Abnahme offen) zählt `contact-events.js` über
+  denselben Endpunkt die Schritte des Kontaktformulars je Formularvariante.
 
 
 - **Energie-Cluster** (`.hu-intercept`, Pfade in
