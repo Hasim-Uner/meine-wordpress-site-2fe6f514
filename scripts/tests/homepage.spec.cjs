@@ -24,7 +24,7 @@ async function open(page, { width = 1440, height = 900, off = false, search = ''
   // Native assertions wait for their DOM and actual stylesheet instead.
   if (awaitFonts) await page.evaluate(() => document.fonts.ready);
 }
-const sections = ['klick', 'angebote', 'strecke', 'arbeiten', 'uebergabe', 'pruefstand', 'fragen', 'anfrage'];
+const sections = ['klick', 'angebote', 'arbeiten', 'strecke', 'uebergabe', 'pruefstand', 'fragen', 'anfrage'];
 
 for (const width of [360, 768, 1024, 1440]) {
   test(`homepage ${width}: complete route, gutter, keyboard and proportional proof`, async ({ page }) => {
@@ -38,12 +38,13 @@ for (const width of [360, 768, 1024, 1440]) {
     await expect(page.locator('.st-hero__ctas .tun')).toHaveCount(1);
     await expect(page.locator('.st-hero__ctas .st-link')).toHaveText('Leistungsumfang & Preise ↓');
     await expect(page.locator('.st-hero__kopfzeile a')).toHaveCount(0);
-    // The case link left the action group; the -85 % figure itself leads to the case study.
+    // The project result links to the full case and the preview opens its CRM example.
     await expect(page.locator('.st-hero__beleg')).toHaveCount(0);
     await expect(page.locator('#klick .st-belege li').first().locator('a')).toHaveAttribute('data-track-action', 'home_hero_case_proof');
     await expect(page.locator('#klick .st-belege li').first().locator('a')).toHaveAttribute('href', /^https:\/\/hasimuener\.de\/.+/);
+    await expect(page.locator('[data-track-action="home_case_crm_demo"]')).toHaveAttribute('href', 'https://hasimuener.de/case-study-solar-leadgenerierung/#uebergabe');
     // Direct visit: no origin line at all.
-    await expect(page.locator('.st-hero__herkunft')).toHaveCount(0);
+    await expect(page.locator('.st-livegang__herkunft')).toHaveCount(0);
     await expect(page.locator('#angebote .st-erstcheck')).toContainText('Drei Befunde');
     await expect(page.locator('#angebote .st-erstcheck form')).toHaveAttribute('action', 'https://hasimuener.de/kontakt/');
     await expect(page.locator('#angebote .st-erstcheck input[name="focus"]')).toHaveValue('ersteinschaetzung');
@@ -61,8 +62,8 @@ for (const width of [360, 768, 1024, 1440]) {
     await expect(portrait).not.toHaveAttribute('loading', /.*/);
     expect(await portrait.getAttribute('alt')).toContain('Haşim Üner');
     await expect(page.locator('#anfrage img')).toHaveCount(0);
-    // Three own ways directly below the hero actions.
-    const ways = page.locator('.st-hero__ctas + .st-hero__wege a');
+    // The three specialist routes remain reachable after the project proof.
+    const ways = page.locator('#klick .st-hero__wege a');
     await expect(ways).toHaveText(['WordPress-Wartung →', 'Für Agenturen →', 'Solar & Wärmepumpe →']);
     expect(await ways.evaluateAll(els => els.map(el => el.dataset.trackAction))).toEqual(['home_door_maintenance', 'home_door_whitelabel', 'home_door_energy']);
     // One filled action: offers and the assessment stay quiet, the project request leads.
@@ -70,8 +71,8 @@ for (const width of [360, 768, 1024, 1440]) {
     await expect(page.locator('#angebote .st-angebot .tun.still')).toHaveCount(3);
     // Two starting points as tabs: new build active, existing website hidden but in the DOM.
     await expect(page.locator('#angebote [role="tablist"]')).toBeVisible();
-    await expect(page.locator('#angebote [role="tab"]')).toHaveText(['Neue Website', 'Website steht schon']);
-    await expect(page.locator('#angebote [role="tab"][aria-selected="true"]')).toHaveText('Neue Website');
+    await expect(page.locator('#angebote [role="tab"]')).toHaveText(['Neu bauen', 'Bestehende Website verbessern']);
+    await expect(page.locator('#angebote [role="tab"][aria-selected="true"]')).toHaveText('Neu bauen');
     await expect(page.locator('#neubau')).toBeVisible();
     await expect(page.locator('#bestand')).toBeHidden();
     expect(await page.locator('#angebote [role="tab"]').evaluateAll(els => els.map(el => el.dataset.trackAction))).toEqual(['home_offers_tab_new', 'home_offers_tab_existing']);
@@ -138,7 +139,7 @@ for (const width of [360, 768, 1024, 1440]) {
     await expect(page.locator('#klick .st-hero__portrait')).toBeVisible();
     await expect(page.locator('.st-hero__wege a')).toHaveCount(3);
     // Without JavaScript: no origin line, no tab bar, both starting points stacked.
-    await expect(page.locator('.st-hero__herkunft')).toHaveCount(0);
+    await expect(page.locator('.st-livegang__herkunft')).toHaveCount(0);
     await expect(page.locator('#angebote [role="tablist"]')).toBeHidden();
     await expect(page.locator('#neubau')).toBeVisible();
     await expect(page.locator('#bestand')).toBeVisible();
@@ -153,26 +154,26 @@ for (const width of [360, 768, 1024, 1440]) {
 
 test('homepage: origin line names the detected source and nothing else', async ({ page }) => {
   await open(page, { referer: 'https://www.google.de/' });
-  await expect(page.locator('[data-st-aktionen] > .st-hero__herkunft')).toHaveText('Ihr Besuch kam über Google · zugeordnet ohne Cookie');
-  expect(await page.locator('.st-hero__herkunft').evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(12);
-  expect(await page.locator('.st-hero__herkunft').evaluate(el => getComputedStyle(el).position)).toBe('absolute');
+  await expect(page.locator('[data-st-besuch] > .st-livegang__herkunft')).toHaveText('Ihr Besuch kam über Google · zugeordnet ohne Cookie');
+  expect(await page.locator('.st-livegang__herkunft').evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(12);
+  expect(await page.locator('.st-livegang__herkunft').evaluate(el => getComputedStyle(el).position)).toBe('static');
 });
 
 test('homepage: origin line prefers campaign parameters and ignores the own domain', async ({ page }) => {
   await open(page, { search: '?utm_source=chatgpt.com', referer: 'https://www.bing.com/' });
-  await expect(page.locator('.st-hero__quelle')).toHaveText('ChatGPT');
+  await expect(page.locator('.st-livegang__quelle-wert')).toHaveText('ChatGPT');
   await page.unrouteAll();
   await open(page, { search: '?utm_source=<b>x</b>&utm_medium=mail' });
-  await expect(page.locator('.st-hero__quelle')).toHaveText('Kampagne: <b>x</b> / mail');
-  await expect(page.locator('.st-hero__herkunft b')).toHaveCount(0);
+  await expect(page.locator('.st-livegang__quelle-wert')).toHaveText('Kampagne: <b>x</b> / mail');
+  await expect(page.locator('.st-livegang__herkunft b')).toHaveCount(0);
   await page.unrouteAll();
   await open(page, { referer: 'https://hasimuener.de/kontakt/' });
-  await expect(page.locator('.st-hero__herkunft')).toHaveCount(0);
+  await expect(page.locator('.st-livegang__herkunft')).toHaveCount(0);
 });
 
 test('homepage: offer tabs follow WAI-ARIA keys and open from an anchor', async ({ page }) => {
   await open(page, { search: '#angebot-tracking' });
-  await expect(page.locator('#angebote [role="tab"][aria-selected="true"]')).toHaveText('Website steht schon');
+  await expect(page.locator('#angebote [role="tab"][aria-selected="true"]')).toHaveText('Bestehende Website verbessern');
   await expect(page.locator('#bestand')).toBeVisible();
   await expect(page.locator('#neubau')).toBeHidden();
   await expect(page.locator('#bestand')).toHaveAttribute('role', 'tabpanel');
@@ -189,6 +190,9 @@ test('homepage: offer tabs follow WAI-ARIA keys and open from an anchor', async 
   await expect(tabs.nth(1)).toBeFocused();
   await expect(page.locator('#bestand')).toBeVisible();
   await page.screenshot({ path: path.resolve(__dirname, '../../.build/home-tabs-bestand.png') });
+  await page.locator('[data-track-action="home_existing_anfragestrecke"]').click();
+  await expect(page.locator('#angebot-anfragestrecke')).toBeInViewport();
+  await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
 });
 
 test('homepage: disabled assessment has project routing at every remaining entry', async ({ page }) => {
@@ -236,7 +240,8 @@ for (const [width, height] of [[390, 844], [768, 900], [1100, 900], [1280, 800],
       return {
         firstScreen: ['.st-hero__kopfzeile', '.st-hero__h1', '.tun'].every(selector => rect(selector).top >= 0 && rect(selector).bottom <= innerHeight),
         waysBelowActions: rect('.st-hero__wege').top >= rect('.st-hero__ctas').bottom,
-        portraitBelowWays: rect('.st-hero__portrait').top >= rect('.st-hero__wege').bottom,
+        proofBeforePortrait: rect('.st-belege').bottom <= rect('.st-hero__portrait').top,
+        proofOnScreen: rect('.st-belege li:first-child a').bottom <= innerHeight,
         portraitBesideH1: rect('.st-hero__portrait').left >= Math.max(...Array.from(hero.querySelectorAll('h1 .st-messwort')).map(el => el.getBoundingClientRect().right)) && rect('.st-hero__portrait').top < rect('.st-hero__h1').bottom,
         portraitOnScreen: rect('.st-hero__portrait').bottom <= innerHeight,
         h1Size: parseFloat(getComputedStyle(hero.querySelector('h1')).fontSize),
@@ -246,12 +251,13 @@ for (const [width, height] of [[390, 844], [768, 900], [1100, 900], [1280, 800],
     });
     expect(geometry.overflow).toBe(false);
     expect(geometry.waysBelowActions).toBe(true);
-    // From 1100 px the portrait fills the space beside the H1; below it follows the ways.
+    // From 1100 px the portrait fills the space beside the H1; on smaller screens the project proof comes first.
     if (width >= 1100) {
       expect(geometry.portraitBesideH1).toBe(true);
       if (height >= 800) expect(geometry.portraitOnScreen).toBe(true);
     } else {
-      expect(geometry.portraitBelowWays).toBe(true);
+      expect(geometry.proofBeforePortrait).toBe(true);
+      if (width === 390) expect(geometry.proofOnScreen).toBe(true);
     }
     expect(geometry.lines).toHaveLength(4);
     expect(Math.max(...geometry.lines) - Math.min(...geometry.lines)).toBeLessThan(2);

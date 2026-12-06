@@ -328,23 +328,15 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   Anfragestrecke für andere Branchen. Vier FAQ. `startseite-strecke.js` misst
   nur noch die Ladezeit für Station „Seite“ und Prüfstand; White-Label nutzt
   dasselbe Skript unverändert (Linie, Ende-Zeit).
-  **Nachtrag 2026-11-19 (Hero-Feinschliff, Branch
-  `claude/hero-feinschliff-2026-11-19`, live erst nach Merge):** Portrait ab
-  1100 px rechts neben der H1 (oben bündig, rechts bündig mit dem Preis), darunter
-  gestapelt nach den Sonderwegen. Der Link „−85 % Kosten pro Anfrage“ unter den
-  Aktionen entfällt; die −85-%-Kennzahl der Belege-Leiste führt jetzt selbst zur
-  Fallstudie (`home_hero_case_proof`, ersetzt `home_proof_strip_case` → `#arbeiten`).
-  Herkunftszeile „Ihr Besuch kam über {Quelle} · zugeordnet ohne Cookie“ unter den
-  Sonderwegen, nur bei erkannter Quelle (`utm_source` vor `document.referrer`;
-  direkt/eigene Domain: nichts), rein clientseitig, ohne JS kein Element.
-  Nebenelemente des Heros blenden gestaffelt ein (CSS, 420 ms, aus bei reduzierter
-  Bewegung); die H1 (LCP) steht sofort. Preise: „Neue Website“ | „Website steht
-  schon“ als WAI-ARIA-Tabs (`home_offers_tab_new`, `home_offers_tab_existing`),
-  Gruppen `#neubau` / `#bestand`; ohne JS beide untereinander. Anker in eine
-  Gruppe (`#bestand`, `#angebot-tracking` …) öffnen ihren Tab.
-  Die bestehende Strecke (`assets/css/startseite-strecke.css/.js`) hat acht
-  Abschnitte: Klick, Angebote (`#angebote`, mit Preisen), Strecke, Fall,
-  Übergabe, Prüfstand, Fragen, Anfrage (Reihenfolge seit 2026-10-30).
+  **Startseitenentwurf vom 06.12.2026 (Livegang nach Merge).** Auf Projektanfrage
+  und Preise folgt der PV-Fallbeleg mit den Werbekosten je eigener Anfrage
+  und dem erreichten Zeitraum. Mobil folgen danach Person und Spezialwege.
+  Die Herkunft wird bei identifizierbarer Quelle lokal im Prüfstand gezeigt.
+  Die Angebotswahl „Neu bauen“ / „Bestehende Website verbessern“ unterstützt
+  Tastatur und Direktanker. Ohne JavaScript stehen beide Angebote untereinander.
+  Aus dem Bestandsangebot führt ein Link zur Anfragestrecke.
+  Reihenfolge: Einstieg, Angebote, Fall mit verlinkter Formular-/CRM-Demo,
+  sechs Stationen, Übergabe, Prüfstand, Fragen, Anfrage.
   CTA-Hierarchie seit 2026-10-30: gefüllt ist nur „Projekt anfragen“ (Hero,
   Abschluss); die sechs Angebots-Buttons, Fall-CTA und alle
   Ersteinschätzungs-Buttons sind still (`.tun.still`). Im Abschluss steht die
@@ -378,7 +370,7 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   Die frühere Hero-Seitennavigation entfällt. Bestehende Angebots-, Stations-,
   Beleg- und Anfrageanker bleiben trotz der neuen Reihenfolge erhalten.
   Sechs Stationen sind native exklusive Akkordeons, die erste ist offen.
-  Der dokumentierte Fall (`#arbeiten`, `#systemprojekt`) folgt auf die Strecke:
+  Der dokumentierte Fall (`#arbeiten`, `#systemprojekt`) folgt auf die Angebote:
   heller Hintergrund, Drei-Phasen-Verlauf aus dem E3-Kanon und eine dunkle
   Messtafel mit maßstäblichen CPL-Balken. Diese wachsen einmal beim Sichtkontakt
   ausschließlich per Transform. Der Prüfstand enthält das Livegang-Protokoll,
