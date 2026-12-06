@@ -67,6 +67,8 @@ Server zählt sowohl `form_validation_error` als auch `form_submit_error`.
 Weitere Seiten mit `page-kontakt.php` zählen unter `/kontakt/`. Solar und
 Kontakt teilen das globale Minutenlimit; eine Seitenladung sendet höchstens
 sieben Ereignisse.
+Hasim hat die cookiefreie Kontaktzählung und den Absatz in der
+Datenschutzerklärung am 06.12.2026 bestätigt.
 Die Spalte `door` trägt die Formularvariante aus dem Server-Markup (`kurz`,
 `mit_thema`, `ohne_thema`). `inc/solar-events.php` prüft Seite, Ereignis und
 Variante gegen ein eigenes Vokabular (`nexus_counter_event_rules()`); Solar-
