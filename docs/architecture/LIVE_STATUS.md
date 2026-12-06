@@ -330,7 +330,8 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   dasselbe Skript unverändert (Linie, Ende-Zeit).
   **Startseitenentwurf vom 06.12.2026 (Livegang nach Merge).** Auf Projektanfrage
   und Preise folgt der PV-Fallbeleg mit den Werbekosten je eigener Anfrage
-  und dem erreichten Zeitraum. Mobil folgen danach Person und Spezialwege.
+  und dem erreichten Zeitraum; daneben steht der Einkaufspreis je
+  Portal-Anfrage als Vergleich. Mobil folgen danach Person und Spezialwege.
   Die Herkunft wird bei identifizierbarer Quelle lokal im Prüfstand gezeigt.
   Die Angebotswahl „Neu bauen“ / „Bestehende Website verbessern“ unterstützt
   Tastatur und Direktanker. Ohne JavaScript stehen beide Angebote untereinander.

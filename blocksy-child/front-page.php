@@ -306,7 +306,7 @@ $project_steps = [
 	[ 'Übergeben und erklären', 'Sie erhalten Code, Zugänge und Dokumentation. Danach entscheiden Sie, ob und mit wem es weitergeht.' ],
 ];
 $request_steps = [
-	[ 'Heute', 'Sie schicken das kurze Formular ab. Mehr als die Angaben auf der Karte oben braucht es nicht.' ],
+	[ 'Heute', 'Sie schicken das kurze Formular ab. Für die Projektanfrage reichen Ausgangslage, Engpass und Ziel.' ],
 	[ 'Antwort ' . $response_short, 'Ich lese Ihre Angaben selbst und antworte schriftlich mit einer Einordnung.' ],
 	[ 'Danach', 'Sie entscheiden, ob ein Projekt daraus wird. Ohne Verpflichtung.' ],
 ];
@@ -377,7 +377,7 @@ get_header();
 
 			<?php // Die Kennzahl selbst fuehrt zur Fallstudie (frueher ein eigener Link unter den Aktionen, Hook home_hero_case_proof). ?>
 			<ul class="st-belege" aria-label="Belege">
-				<li><a href="<?php echo esc_url( $e3_case_url ); ?>" data-track-action="home_hero_case_proof" data-track-category="proof" data-track-section="hero"><span class="st-belege__zahl st-belege__zahl--messwert"><?php echo $zahl( hu_e3_metric( 'cpl_after' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?></span> <span class="st-belege__text">Werbekosten je eigener Anfrage <?php echo esc_html( $e3['cpl_reached_label'] ); ?> · Zum PV-Projekt</span></a></li>
+				<li><a href="<?php echo esc_url( $e3_case_url ); ?>" data-track-action="home_hero_case_proof" data-track-category="proof" data-track-section="hero"><span class="st-belege__zahl st-belege__zahl--messwert"><?php echo $zahl( hu_e3_metric( 'cpl_after' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?></span> <span class="st-belege__text">Werbekosten je eigener Anfrage <?php echo esc_html( $e3['cpl_reached_label'] ); ?>, statt <?php echo esc_html( $fest( hu_e3_metric( 'cpl_before' ) ) ); ?> je gekaufter Portal-Anfrage · Zum PV-Projekt</span></a></li>
 				<li><a href="#pruefstand" data-track-action="home_proof_strip_pruefstand" data-track-category="proof" data-track-section="hero"><?php if ( $deploy_clean ) : ?><span class="st-belege__zahl st-belege__zahl--mono"><?php echo esc_html( $deploy['checks_passed'] . '/' . $deploy['checks_total'] ); ?></span> <span class="st-belege__text">Prüfläufe vor dem letzten Livegang bestanden, der Code liegt offen</span><?php else : ?><span class="st-belege__zahl st-belege__zahl--mono">Code</span> <span class="st-belege__text">liegt offen, jede Änderung wird vor dem Livegang geprüft</span><?php endif; ?></a></li>
 			</ul>
 			<div class="st-hero__meta">
