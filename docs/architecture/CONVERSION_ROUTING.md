@@ -228,8 +228,10 @@ Im Hero steht daneben „Leistungsumfang & Preise“ (`home_hero_prices`).
 Der Kanonpreis im Kicker ist Klartext. `home_hero_price_line` und
 `home_head_ersteinschaetzung` sind stillgelegt. Unter den Angeboten erklärt
 eine bedingte Ersteinschätzungs-Tafel Eingabe, drei Befunde und die Antwortzeit.
-`home_hero_case_proof` liegt seit 2026-11-19 auf der −85-%-Kennzahl der
+`home_hero_case_proof` liegt seit 2026-11-19 auf der Fall-Kennzahl der
 Belege-Leiste (Ziel Fallstudie) statt als eigener Link unter der Hauptaktion;
+seit 06.12.2026 zeigt sie die Werbekosten je eigener Anfrage mit Zeitpunkt und
+nennt daneben den Portal-Einkaufspreis als Vergleich;
 `home_proof_strip_case` (→ `#arbeiten`) entfällt damit.
 Die frühere Hero-Seitennavigation mit `home_nav_prices`, `home_nav_case` und
 `home_nav_pruefstand` entfällt. Fall und Referenzen bleiben in der Belege-Leiste.
