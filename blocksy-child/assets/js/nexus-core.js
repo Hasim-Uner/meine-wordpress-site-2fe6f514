@@ -643,36 +643,46 @@
 
             if (!content || !tocList) return;
 
-            var headings = content.querySelectorAll('h2, h3');
-            if (!headings.length) {
-                if (!tocList.children.length) {
+            var headings;
+            if (tocList.hasAttribute('data-toc-static')) {
+                headings = Array.prototype.map.call(tocList.querySelectorAll('a[href^="#"]'), function (link) {
+                    return document.getElementById(link.getAttribute('href').slice(1));
+                }).filter(function (heading) {
+                    return heading && content.contains(heading);
+                });
+                if (!headings.length) return;
+            } else {
+                headings = content.querySelectorAll('h2, h3');
+                if (!headings.length) {
+                    if (!tocList.children.length) {
+                        var li = document.createElement('li');
+                        li.textContent = 'Inhaltsverzeichnis wird geladen...';
+                        tocList.appendChild(li);
+                    }
+                    return;
+                }
+
+                tocList.innerHTML = '';
+                headings.forEach(function (heading, index) {
+                    if (!heading.id) {
+                        heading.id = 'section-' + index;
+                    }
+
                     var li = document.createElement('li');
-                    li.textContent = 'Inhaltsverzeichnis wird geladen...';
+                    var link = document.createElement('a');
+                    link.href = '#' + heading.id;
+                    link.textContent = heading.textContent;
+                    link.className = 'toc-link';
+
+                    if (heading.tagName === 'H3') {
+                        li.style.marginLeft = '15px';
+                        li.style.fontSize = '0.9em';
+                    }
+
+                    li.appendChild(link);
                     tocList.appendChild(li);
-                }
-                return;
+                });
             }
-
-            tocList.innerHTML = '';
-            headings.forEach(function (heading, index) {
-                if (!heading.id) {
-                    heading.id = 'section-' + index;
-                }
-
-                var li = document.createElement('li');
-                var link = document.createElement('a');
-                link.href = '#' + heading.id;
-                link.textContent = heading.textContent;
-                link.className = 'toc-link';
-
-                if (heading.tagName === 'H3') {
-                    li.style.marginLeft = '15px';
-                    li.style.fontSize = '0.9em';
-                }
-
-                li.appendChild(link);
-                tocList.appendChild(li);
-            });
 
             // Scroll-Spy für TOC Links
             var tocLinks = tocList.querySelectorAll('a');

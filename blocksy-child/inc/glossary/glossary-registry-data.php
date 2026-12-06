@@ -1024,6 +1024,14 @@ return [
 		'measurement_label' => 'Worauf kommt es an?',
 		'example' => [
 			'text' => 'Ein Betrieb testet ein Plugin-Update auf einer geschützten Kopie seiner WordPress-Seite. Formulare werden mit einem Testpostfach geprüft; echte Kundennachrichten werden nicht versendet. Erst nach der Prüfung werden die benötigten Änderungen auf die öffentliche Website übertragen.',
+			'context_link' => [
+				'sentence' => 'Bei einem %s lässt sich so auch der gesamte Anfrageweg vor der Veröffentlichung prüfen.',
+				'label'    => 'WordPress-Relaunch in Hannover',
+				'url'      => '/wordpress-agentur-hannover/',
+			],
+			'items' => [
+				'Abnahme beim Relaunch' => 'Senden Sie im Staging eine gekennzeichnete Testanfrage. Kommt sie im vorgesehenen Testpostfach oder im getrennten Test-CRM an? Wiederholen Sie die Prüfung nach dem Livegang auf der öffentlichen Website.',
+			],
 		],
 		'mistakes' => [ 'Eine komplette Testdatenbank über inzwischen eingegangene Live-Anfragen schreiben.', 'Eine öffentlich erreichbare Kopie mit echten Kundendaten als harmlose Vorschau behandeln.' ],
 		'primary_url_key' => 'home',
@@ -1052,6 +1060,11 @@ return [
 		'measurement_label' => 'Worauf kommt es an?',
 		'example' => [
 			'text' => 'Ein Betrieb nutzt ein bestehendes Theme, benötigt jedoch eine eigene Leistungsseiten-Vorlage. Diese liegt im Child-Theme. Das Eltern-Theme kann aktualisiert werden, ohne die eigene Datei direkt zu ersetzen. Danach wird trotzdem geprüft, ob die Vorlage mit der neuen Version weiter funktioniert.',
+			'context_link' => [
+				'sentence' => 'Ob eine eigene Vorlage genügt, lässt sich bei der %s vorab klären.',
+				'label'    => 'individuellen WordPress-Entwicklung im Raum Hannover',
+				'url'      => '/wordpress-agentur-hannover/',
+			],
 		],
 		'mistakes' => [ 'Das gesamte Eltern-Theme kopieren und dadurch spätere Änderungen schwer nachvollziehbar machen.', 'Annehmen, dass ein Child-Theme jede Inkompatibilität bei Updates verhindert.' ],
 		'primary_url_key' => 'home',
@@ -1122,6 +1135,9 @@ return [
 		'measurement_label' => 'Worauf kommt es an?',
 		'example' => [
 			'text' => 'Ein Besucher klickt auf den Formularbutton, bekommt aber einen Pflichtfeldfehler. Das Ereignis für eine erfolgreiche Anfrage darf hier noch nicht auslösen. Es wird erst gesendet, wenn die Anwendung die erfolgreiche Übermittlung bestätigt hat.',
+			'items' => [
+				'Abnahme beim Relaunch' => 'Prüfen Sie bei einer erfolgreichen Testanfrage den Eingang im vorgesehenen Postfach oder CRM und die Messung. Wenn Sie GA4 einsetzen und die Einwilligung erteilt ist, aktivieren Sie den Debug-Modus. In DebugView sehen Sie, ob das Erfolgsereignis genau einmal erfasst wurde.',
+			],
 		],
 		'mistakes' => [ 'Jeden Buttonklick als abgeschlossene Anfrage zählen.', 'Dasselbe Ereignis gleichzeitig über mehrere Einbindungen senden.' ],
 		'primary_url_key' => 'tracking',
@@ -1140,6 +1156,10 @@ return [
 			[
 				'label' => 'Google Analytics: Ereignisse',
 				'url' => 'https://support.google.com/analytics/answer/9322688?hl=de',
+			],
+			[
+				'label' => 'Google Analytics: Ereignisse in DebugView prüfen',
+				'url' => 'https://support.google.com/analytics/answer/7201382?hl=de',
 			],
 		],
 	],
@@ -1736,6 +1756,14 @@ return [
 		'measurement_label' => 'Worauf kommt es an?',
 		'example' => [
 			'text' => 'Eine Leistungsseite zieht von /leistung-alt/ nach /leistung-neu/ um. Die alte Adresse liefert 301 und verweist direkt auf die neue, inhaltlich passende Seite. Bereits vorhandene interne Links werden ebenfalls aktualisiert, damit der Umweg künftig entfällt.',
+			'context_link' => [
+				'sentence' => 'Wie Sie alte und neue URLs für einen Umzug zuordnen und die Weiterleitungen prüfen, zeigt die %s.',
+				'label'    => 'Anleitung zur SEO-Absicherung beim Website-Relaunch',
+				'url'      => '/website-relaunch/#pflicht',
+			],
+			'items' => [
+				'Abnahme beim Relaunch' => 'Prüfen Sie nach dem Livegang die geänderten Adressen aus der URL-Liste. Die alte Adresse liefert 301 und führt direkt zur vorgesehenen neuen Seite. Diese ist erreichbar und liefert HTTP 200.',
+			],
 		],
 		'mistakes' => [ 'Alle entfernten Unterseiten pauschal zur Startseite umleiten.', 'Mehrere Weiterleitungen hintereinander aufbauen, obwohl ein direktes Ziel möglich wäre.' ],
 		'primary_url_key' => 'seo',

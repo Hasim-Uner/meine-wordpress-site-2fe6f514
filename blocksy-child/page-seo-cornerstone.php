@@ -13,15 +13,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $seo_url          = hu_get_commercial_route( 'technical_seo' );
 $cornerstone_seo  = hu_get_seo_cornerstone_identity();
-$cwv_url          = function_exists( 'nexus_get_primary_public_url' ) ? nexus_get_primary_public_url( 'cwv', home_url( '/technisches-seo-wordpress/#pruefumfang' ) ) : home_url( '/technisches-seo-wordpress/#pruefumfang' );
 $tracking_url     = function_exists( 'nexus_get_primary_public_url' ) ? nexus_get_primary_public_url( 'tracking', home_url( '/ga4-tracking-setup/' ) ) : home_url( '/ga4-tracking-setup/' );
-$cro_url          = function_exists( 'nexus_get_primary_public_url' ) ? nexus_get_primary_public_url( 'cro', home_url( '/#angebot-funnel' ) ) : home_url( '/#angebot-funnel' );
+$tracking_b2b_url  = hu_get_commercial_route( 'tracking_b2b' );
+$landingpage_url   = hu_get_commercial_route( 'landingpage' );
+$cro_url           = hu_get_commercial_route( 'conversion' );
 $seo_category_url = function_exists( 'nexus_get_primary_public_url' ) ? nexus_get_primary_public_url( 'seo_category', home_url( '/category/seo/' ) ) : home_url( '/category/seo/' );
 // Fachartikel und Leistungsseite behalten getrennte Rollen. Konkrete
 // Projektanfragen tragen den bestehenden SEO-Fokus bis ins CRM.
 $project_url      = hu_get_contact_intake_url( 'project', 'seo' );
 $project_cta_label = 'SEO-Projekt anfragen';
-$seo_cost_answer = 'Der Preis richtet sich nach betroffenen Seiten, Prüffragen und nötiger Umsetzung. Befund und Korrekturen werden getrennt vereinbart. Umfang, Preis und Abnahmekriterien stehen vor der Beauftragung fest.';
+$seo_price         = hu_seo_finding_price( true );
+$seo_cost_answer   = sprintf(
+	'Der schriftliche SEO-Befund für eine bestehende WordPress-Website liegt bei %s und prüft Indexierung, Vorlagen, Ladezeit sowie betroffene URLs. Daraus abgeleitete Korrekturen werden nach Befund mit festem Umfang, Preis und Abnahmekriterien separat vereinbart.',
+	$seo_price
+);
+$faq_items = [
+	'Was kostet ein technisches SEO-Audit für WordPress?' => $seo_cost_answer,
+	'Verbessern gute Core Web Vitals automatisch Rankings und Google-Ads-Klickpreise?' => 'Nein, es gibt weder eine Rankinggarantie noch eine direkte Formel zwischen Core Web Vitals und Klickpreisen. Gute Lade- und Stabilitätswerte verhindern jedoch technische Absprünge auf mobilen Zielseiten und unterstützen eine saubere Nutzererfahrung, auf der Inhalt, Relevanz und Conversion-Führung aufbauen.',
+	'Worin unterscheidet sich ein B2B-Audit von einem automatischen Tool-Report?' => 'Ein Tool-Report listet viele theoretische Hinweise unabhängig von ihrer geschäftlichen Bedeutung. Ein belastbares B2B-Audit prüft gezielt die umsatznahen Einstiegsseiten, deren Template-Logik, Indexierung, mobile Nutzbarkeit und die komplette Messkette bis zur Formularübergabe und ordnet jeden Punkt nach tatsächlicher Auswirkung.',
+	'Wie schnell zeigen technische SEO-Korrekturen Wirkung?' => 'Behobene Tracking-, Formular- und Statuscode-Fehler sind unmittelbar nach der Abnahme im Live-Betrieb messbar. Änderungen an Indexierung, internen Signalen und Vorlagen brauchen je nach Crawl-Frequenz und Wettbewerb mehrere Wochen bis Monate, bis Suchmaschinen sie stabil neu bewerten.',
+	'Wann lohnt sich technisches SEO im Vergleich zur Conversion-Optimierung?' => 'Technisches SEO hat Vorrang, wenn wichtige Seiten nicht sauber indexiert werden, Weiterleitungen brechen, Vorlagen Duplikate erzeugen oder das Tracking falsche Zahlen meldet. Kommen bereits passende Besucher auf die richtige Seite und brechen erst dort ab, setzt die Conversion-Optimierung der Anfragestrecke direkt an.',
+];
 
 get_header();
 // Einzelbeitraege betreten denselben Lesekopf wie der gemeinsame Reader.
@@ -43,20 +55,18 @@ if ( is_singular( 'post' ) ) {
 
 				<div class="nexus-meta-top">
 					<span class="nexus-date"><?php echo esc_html( get_the_date( 'd. M Y' ) ); ?></span>
-					<span class="separator">|</span>
-					<span class="nexus-reading-time">8 Min. Lesezeit</span>
 				</div>
 
 				<h1 id="nexus-article-title" class="nexus-title"><?php echo esc_html( $cornerstone_seo['headline'] ); ?></h1>
 
 				<p class="nexus-subtitle">
-					Technisches SEO als Infrastruktur: Crawlability, Page Experience, Tracking und Conversion gemeinsam prüfen — ohne Kanal-Kausalitäten zu erfinden.
+					Wie Indexierung, WordPress-Vorlagen, Core Web Vitals und Conversion-Tracking zusammenspielen und in welcher Reihenfolge ein technisches SEO-Audit vorgeht.
 				</p>
 
 				<div class="seo-cornerstone__meta">
-					<span>Zielgruppe: Entscheider in Wachstumsunternehmen</span>
+					<span>Zielgruppe: B2B-Unternehmen &amp; Entscheider</span>
 					<span class="seo-cornerstone__meta-sep">|</span>
-					<span>Technisches SEO, CRO und Performance Ads</span>
+					<span>Technisches SEO, WordPress &amp; Tracking</span>
 				</div>
 
 				<div class="nexus-hero-footer">
@@ -83,7 +93,7 @@ if ( is_singular( 'post' ) ) {
 							'loading'       => 'eager',
 							'fetchpriority' => 'high',
 							'decoding'      => 'async',
-							'sizes'         => '(max-width: 600px) 100vw, 600px',
+							'sizes'         => '(max-width: 720px) calc(100vw - 2.2rem), (max-width: 1156px) calc(100vw - 3.5rem), 1100px',
 						]
 					);
 					?>
@@ -98,316 +108,109 @@ if ( is_singular( 'post' ) ) {
 			<aside class="nexus-sidebar nexus-reader-toc" aria-label="Inhaltsverzeichnis">
 				<div class="sticky-toc nexus-reader-toc__shell">
 					<h2>Inhalt</h2>
-					<ul id="toc-list">
-						<li><a href="#problem">Das eigentliche Problem</a></li>
-						<li><a href="#rechnung">Rechenbeispiel: Der stille Verlust</a></li>
-						<li><a href="#hausmodell">Das Haus-Modell</a></li>
-						<li><a href="#mythos">Mythos vs. Realität</a></li>
-						<li><a href="#quality-score">Landingpage-Erfahrung, Core Web Vitals und Ads</a></li>
-						<li><a href="#seo-sea">SEO und SEA Zusammenspiel</a></li>
-						<li><a href="#qualifizierung">Lead-Qualifizierung und CRM</a></li>
-						<li><a href="#ownership">Eigentum statt Miete</a></li>
-						<li><a href="#praxisfall">Praxisfall: CPL-Reduktion</a></li>
-						<li><a href="#kpi-board">KPI-Board für Entscheider</a></li>
-						<li><a href="#roadmap">90-Tage-Roadmap</a></li>
-						<li><a href="#fehler">Häufige Umsetzungsfehler</a></li>
-						<li><a href="#audit-scope">Was ein technisches SEO Audit enthalten muss</a></li>
-						<li><a href="#cfo">CFO-Perspektive: Budgetlogik</a></li>
-						<li><a href="#checkliste">Entscheider-Checkliste</a></li>
-						<li><a href="#fazit">Fazit</a></li>
+					<ul id="toc-list" data-toc-static>
+						<li><a class="toc-link" href="#problem">Ausgangslage</a></li>
+						<li><a class="toc-link" href="#pruefbereiche">Sechs Prüfbereiche</a></li>
+						<li><a class="toc-link" href="#cwv-ads">Core Web Vitals &amp; Ads</a></li>
+						<li><a class="toc-link" href="#seo-tracking">Messung &amp; Zielseiten</a></li>
+						<li><a class="toc-link" href="#praxisfall">Praxisfall</a></li>
+						<li><a class="toc-link" href="#reihenfolge">Umsetzungsreihenfolge</a></li>
+						<li><a class="toc-link" href="#checkliste">Checkliste</a></li>
+						<li><a class="toc-link" href="#fazit">Fazit</a></li>
+						<li><a class="toc-link" href="#faq">Häufige Fragen</a></li>
 					</ul>
 				</div>
 			</aside>
 
 			<article class="nexus-article-content seo-cornerstone__content" id="article-content" data-track-section="article_content">
 
-				<h2 id="problem">Das eigentliche Problem: Mehr Budget, gleiche Reibung</h2>
-				<p>Viele Unternehmen erhöhen jedes Jahr den Media-Spend in Ads. Trotzdem verbessert sich die Lead-Qualität nicht proportional. Die Ursache liegt meist nicht in der Kampagnenidee, sondern in der Zielseite und im technischen Fundament dahinter.</p>
-				<p>Wenn Landingpages langsam laden, mobil unklar sind und Tracking-Lücken enthalten, wird jedes weitere Budget ineffizient eingesetzt. In der Praxis bedeutet das: Das Marketing meldet mehr Klicks, der Vertrieb meldet gleichbleibende oder schlechtere Gesprächsqualität.</p>
-				<p>Technisches SEO ist deshalb kein redaktionelles Nebenthema, sondern Infrastruktur. Eine schwache technische Basis kann mehrere Probleme gleichzeitig verstärken:</p>
-				<ul>
-					<li>schlechtere Nutzbarkeit auf wichtigen Einstiegsseiten</li>
-					<li>mehr Reibung zwischen Klick, Inhalt und Formular</li>
-					<li>Messfehler, die Kampagnen- und Vertriebsentscheidungen erschweren</li>
-				</ul>
-				<p>Genau hier beginnt das Zusammenspiel aus <a href="<?php echo esc_url( $seo_url ); ?>">technischem SEO Audit</a>, <a href="<?php echo esc_url( $cwv_url ); ?>">Core Web Vitals</a> und sauberem <a href="<?php echo esc_url( $tracking_url ); ?>">Tracking</a>.</p>
+				<h2 id="problem">Warum technisches SEO im B2B vor Content und Anzeigen steht</h2>
+				<p>Viele B2B-Websites veröffentlichen neue Leistungsseiten und erhöhen Werbebudgets, während Indexierung, Templates und Formularmessung aus mehreren Umbauten stammen. Das Ergebnis ist technisch erklärbar: Wichtige Angebotsseiten stehen wegen falscher Canonical-Signale oder interner Konflikte hinter unwichtigen Archiven, mobile Zielseiten verzögern den Aufbau des Anfrageformulars und erfolgreiche Absendungen werden im Tracking doppelt oder gar nicht erfasst.</p>
+				<p>Technisches SEO im B2B ist deshalb keine redaktionelle Nachpflege, sondern die technische Grundlage dafür, dass Suchmaschinen die richtigen Seiten finden, Besucher ohne Reibung anfragen können und jede Auswertung verlässliche Zahlen liefert. Wer konkrete Umsetzungsfehler an einer bestehenden Installation sucht, findet den abgegrenzten Prüfumfang unter <a href="<?php echo esc_url( $seo_url ); ?>">Technisches SEO für WordPress</a>.</p>
 
-				<h2 id="rechnung">Rechenbeispiel: Der stille Verlust hinter guten Kampagnen</h2>
-				<p>Ein einfaches Szenario zeigt, warum die Reihenfolge entscheidend ist. Angenommen, ein Unternehmen investiert monatlich 10.000 EUR in Performance Ads. Bei einem durchschnittlichen CPC von 2,50 EUR entstehen 4.000 Klicks.</p>
+				<h2 id="pruefbereiche">Was ein technisches SEO-Audit im B2B wirklich prüfen muss</h2>
+				<p>Ein brauchbares B2B-Audit liefert keine exportierte Fehlerliste mit pauschal gewichteten Warnungen aus einem Crawler-Tool. Es prüft sechs Ebenen, die direkt darüber entscheiden, ob kaufnahe Seiten indexiert werden und Anfragen auslösen:</p>
 				<ul>
-					<li>bei 3,0 Prozent Conversion Rate: 120 Leads</li>
-					<li>bei 5,0 Prozent Conversion Rate: 200 Leads</li>
+					<li><strong>Crawlability und Indexsteuerung:</strong> <?php echo nexus_glossary_link( 'indexierung', 'Indexierung' ); ?>, <code>robots.txt</code>, XML-Sitemaps, <?php echo nexus_glossary_link( 'canonical-url', 'Canonical-Tags' ); ?>, Weiterleitungsketten und klare Abgrenzung zwischen gewollten Angebotsseiten und internen Archiv- oder Testpfaden.</li>
+					<li><strong>Vorlagen und Überschriften-Hierarchie:</strong> Eindeutige H1 je URL, konsistente semantische Auszeichnung in WordPress-Templates, fehlende Duplikate bei paginierten Archiven oder Parameter-URLs und fehlerfreie strukturierte Daten.</li>
+					<li><strong>Ladezeit und Core Web Vitals auf Geldseiten:</strong> Server-Antwortzeit (<?php echo nexus_glossary_link( 'ttfb', 'TTFB' ); ?>), blockierende Skripte, Bildgrößen und Layout-Stabilität gezielt auf Einstiegs-, Leistungs- und Formularseiten statt auf globalen Durchschnittswerten.</li>
+					<li><strong>Suchintention und interne Verlinkung:</strong> Führt jede kaufnahe Suchanfrage genau auf eine zuständige Leistungsseite oder konkurrieren mehrere Blogbeiträge und alte Unterseiten um denselben Begriff?</li>
+					<li><strong>Conversion-Tracking und Consent-Verhalten:</strong> Löst das Mess-Event ausschließlich bei erfolgreicher Formularübermittlung aus, respektiert es den <?php echo nexus_glossary_link( 'consent-mode', 'Consent Mode' ); ?> ohne Tag-Auslösung vor Einwilligung und verhindert es Mehrfachzählungen beim Neuladen der Dankeseite?</li>
+					<li><strong>Formular- und CRM-Übergabe:</strong> Kommen Einstiegsseite, <?php echo nexus_glossary_link( 'utm-parameter', 'UTM-Parameter' ); ?> und Qualifizierungsfelder fehlerfrei im Zielpostfach oder im <?php echo nexus_glossary_link( 'crm', 'CRM' ); ?> an?</li>
 				</ul>
-				<p>Die Differenz liegt bei 80 Leads pro Monat, ohne dass das Budget steigt. Wenn nur ein Teil davon zu qualifizierten SQLs wird, verändert sich die Pipeline-Qualität massiv. Genau deshalb ist Conversion Rate Optimierung kein Design-Detail, sondern ein Ergebnishebel für Cost per Lead und Abschlussquote.</p>
-				<p>Wer zuerst das Fundament repariert, kann später die gleiche Reichweite deutlich effizienter monetarisieren. Wer zuerst skaliert, skaliert meist Streuverlust.</p>
-
-				<h2 id="hausmodell">Das Haus-Modell: Ein Framework für robuste Nachfrage</h2>
-				<p>Sie können Ihr digitales Wachstum wie ein Haus lesen:</p>
-				<ul>
-					<li><strong>Fundament:</strong> technisches SEO und Tracking-Integrität</li>
-					<li><strong>Wände:</strong> Seitenstruktur, Conversion Rate Optimierung und Nutzersignale</li>
-					<li><strong>Dach:</strong> Performance Marketing und Kampagnenskalierung</li>
-				</ul>
-				<p>Fehlt das Fundament, wird das Dach teuer. Fehlen Wände, wird Nachfrage nicht in qualifizierte Anfragen überführt. Erst wenn alle Ebenen zusammenarbeiten, entsteht planbares Wachstum.</p>
-					<p>Dieses Modell hilft auch intern in der Priorisierung: Technik und UX sind keine "Vorarbeit", sondern direkte Voraussetzungen für profitable Kampagnen.</p>
 
 				<div class="seo-cornerstone__inline-cta">
-					<p>Wie tragfähig ist Ihr Fundament heute?</p>
+					<p>Sie möchten wissen, welche technischen Blocker Ihre WordPress-Website heute bremsen?</p>
 					<a class="nexus-btn seo-cornerstone__button" href="<?php echo esc_url( $project_url ); ?>" data-track-action="cta_inline_cornerstone_project" data-track-category="lead_gen">
 						<?php echo esc_html( $project_cta_label ); ?>
 					</a>
 				</div>
 
-				<h2 id="mythos">Mythos vs. Realität: SEO ist Infrastruktur, nicht Textkosmetik</h2>
-				<p><strong>Mythos 1:</strong> SEO bedeutet vor allem Keywords in Texte zu schreiben.<br>
-				<strong>Realität:</strong> SEO beginnt mit Crawlability, Ladezeit, Informationsarchitektur und Datensauberkeit.</p>
-				<p><strong>Mythos 2:</strong> Ads und technisches SEO sind zwei vollständig getrennte Systeme.<br>
-				<strong>Realität:</strong> Beide können dieselbe Landingpage nutzen. Ladezeit, mobile Nutzbarkeit, Inhalt und Messung beeinflussen deshalb die Qualität der Zielseite — ohne dass daraus eine direkte SEO-zu-CPC-Formel folgt.</p>
-				<p><strong>Mythos 3:</strong> Technisches SEO ist nur für Konzerne relevant.<br>
-				<strong>Realität:</strong> Gerade im Mittelstand wirkt es stark, weil jede unproduktive Stunde im Vertrieb und jeder teure Klick direkt auf Marge und Kapazität drückt.</p>
-				<p>Eine belastbare SEO Strategie Mittelstand beantwortet deshalb keine Vanity-Fragen, sondern Management-Fragen:</p>
+				<h2 id="cwv-ads">Core Web Vitals, Feld- und Labordaten und Google Ads sauber trennen</h2>
+				<p>Rund um Ladezeit und Anzeigenkosten kursieren viele vereinfachte Kausalketten. Technisch sauber eingeordnet greifen drei getrennte Mechanismen:</p>
 				<ul>
-					<li>wo verlieren wir qualifizierte Nachfrage im Funnel?</li>
-					<li>welche Seiten erzeugen Umsatzbeitrag statt nur Reichweite?</li>
-					<li>welche technischen Engpässe treiben Cost per Lead nach oben?</li>
+					<li><strong><?php echo nexus_glossary_link( 'lcp', 'LCP' ); ?> (Largest Contentful Paint):</strong> Misst, wann das größte sichtbare Inhaltselement im ersten Bildschirmbereich vollständig gerendert ist.</li>
+					<li><strong><?php echo nexus_glossary_link( 'inp', 'INP' ); ?> (Interaction to Next Paint):</strong> Zeigt, wie verzögerungsfrei Menüs, Akkordeons oder Formularschritte auf Eingaben reagieren.</li>
+					<li><strong><?php echo nexus_glossary_link( 'cls', 'CLS' ); ?> (Cumulative Layout Shift):</strong> Bewertet unerwartete Layoutsprünge durch spät nachgeladene Schriften, Banner oder Bilder.</li>
 				</ul>
+				<p>Wichtig ist die strikte Unterscheidung der Datenquellen: Werkzeuge wie Lighthouse oder PageSpeed-Einzeltests liefern <strong>Labordaten</strong> unter simulierten Bedingungen, während der Chrome User Experience Report (CrUX) echte <strong>Felddaten</strong> realer Besucher abbildet. Stabile Core Web Vitals sind Teil einer sauberen Nutzererfahrung, aber weder eine Rankinggarantie noch ein direkter Hebel, über den sich niedrigere Klickpreise in Google Ads rechnerisch versprechen ließen.</p>
+				<p>Für bezahlte Kampagnen zählt das Zusammenspiel auf der konkreten Zielseite: schnelle Auslieferung auf Mobilgeräten, unmittelbare inhaltliche Klarheit passend zur Anzeige und ein Formular ohne unnötige Skript-Last. Wenn eine Kampagne eine eigene fokussierte Zielseite braucht, finden Sie den abgegrenzten Aufbau unter <a href="<?php echo esc_url( $landingpage_url ); ?>">Landingpage mit Text und Formular</a>.</p>
 
-				<h2 id="quality-score">Landingpage-Erfahrung, Core Web Vitals und Google Ads sauber einordnen</h2>
-				<p>Google Ads bewertet die Qualität einer Anzeige unter anderem anhand der erwarteten Klickrate, Anzeigenrelevanz und Landingpage-Erfahrung. Der Quality Score ist dabei ein Diagnosewert und kein direkter Eingabefaktor der Auktion.</p>
-				<p>Core Web Vitals beschreiben reale Nutzungserfahrungen rund um Laden, Reaktionsfähigkeit und visuelle Stabilität. Sie sind ein Teil der gesamten Page Experience — aber weder eine Rankinggarantie noch eine direkte Formel für CPC oder Conversion.</p>
-				<p>Für die Praxis bedeutet das: technische Performance wird auf der konkreten Einstiegsseite gemessen und gemeinsam mit Suchintention, Inhalt und Conversion-Weg bewertet.</p>
-				<ul>
-					<li><strong>LCP</strong> zeigt, wie schnell der Hauptinhalt sichtbar wird</li>
-					<li><strong>INP</strong> zeigt, wie reaktionsfähig die Seite auf Interaktionen ist</li>
-					<li><strong>CLS</strong> zeigt visuelle Stabilität während des Ladens</li>
-				</ul>
-				<p>Wenn <?php echo nexus_glossary_link( 'lcp', 'LCP' ); ?>, <?php echo nexus_glossary_link( 'inp', 'INP' ); ?> und <?php echo nexus_glossary_link( 'cls', 'CLS' ); ?> stabil im guten Bereich liegen, ist ein technischer Teil der Nutzungserfahrung sauber. Ob dadurch weniger Absprünge, bessere Conversion oder bessere Kampagnenwerte entstehen, muss jedoch auf der konkreten Seite gemessen werden.</p>
-				<p>Wenn Ihr Ziel niedrigere Akquisekosten sind, prüfen Sie deshalb nicht nur Targeting und Gebot, sondern auch Ladeverhalten, Relevanz, Formularweg und Messqualität der Landingpage.</p>
-				<p>Für eine eigene Kampagnen-Zielseite beschreibt das Angebot <a href="<?php echo esc_url( hu_get_commercial_route( 'landingpage' ) ); ?>">Landingpage mit Text und Formular</a> den Umfang und die Voraussetzungen der Umsetzung.</p>
-
-				<h2 id="seo-sea">SEO und SEA Zusammenspiel: Zwei Kanäle, ein System</h2>
-				<p>Das klassische Silodenken trennt organische Sichtbarkeit und Paid Traffic organisatorisch. Nutzer verhalten sich jedoch kanalunabhängig. Sie vergleichen, springen, kommen wieder, wechseln Endgeräte und treffen Entscheidungen in Wellen.</p>
-				<p>Deshalb braucht es ein gemeinsames System aus SEO und SEA:</p>
-				<ul>
-					<li>einheitliche Seitenlogik für organische und bezahlte Einstiege</li>
-					<li>gemeinsame Keyword- und Intent-Signale für Inhalte und Anzeigen</li>
-					<li>ein Tracking-Modell, das den Beitrag je Touchpoint sauber abbildet</li>
-				</ul>
-				<p>Wenn Paid Activation und technisches SEO dieselben Zielseiten nutzen, steigen Relevanz, Conversion-Wahrscheinlichkeit und Datenqualität. Gleichzeitig bauen Sie mit organischer Sichtbarkeit B2B ein Asset auf, das auch bei schwankendem Ad-Budget weiter wirkt.</p>
-
-				<h2 id="qualifizierung">Lead-Qualifizierung und CRM: Vom MQL zum SQL ohne Reibung</h2>
-				<p>Viele Teams sprechen über Lead-Volumen, aber zu selten über Übergabequalität. Genau dort entscheidet sich, ob Marketing und Vertrieb wirtschaftlich zusammenspielen.</p>
-				<p>Ein belastbarer Prozess unterscheidet mindestens:</p>
-				<ul>
-					<li><strong>MQL:</strong> Marketing Qualified Lead mit klarem Intent-Signal</li>
-					<li><strong>SQL:</strong> Sales Qualified Lead mit hoher Abschlusswahrscheinlichkeit</li>
-				</ul>
-				<p>Die Brücke dazwischen entsteht nicht im Telefonat, sondern auf der Seite und im Formular. Relevante Felder, klare Angebotskategorien, saubere <?php echo nexus_glossary_link( 'utm-parameter', 'UTM-Parameter' ); ?> und ein nachvollziehbarer Scoring-Mechanismus im CRM reduzieren manuelle Nacharbeit massiv.</p>
-				<p>Ein Beispiel für saubere Vorqualifizierung:</p>
-				<ul>
-					<li>Intent-Abfrage: Erstberatung, konkretes Projekt, Anbieterwechsel</li>
-					<li>Zeitfenster: kurzfristig, dieses Quartal, später</li>
-					<li>Projektkontext: Branche, Teamgröße, Budgetkorridor</li>
-				</ul>
-				<p>Mit dieser Struktur wird aus "mehr Leads" ein steuerbarer Qualitätsprozess. Die operative Grundlage entsteht im Zusammenspiel aus <a href="<?php echo esc_url( $cro_url ); ?>">Conversion Rate Optimierung</a> und <a href="<?php echo esc_url( $tracking_url ); ?>">Tracking</a>.</p>
+				<h2 id="seo-tracking">Warum technisches SEO ohne sauberes Tracking blind bleibt</h2>
+				<p>Technische Bereinigungen und Seitenumbauten zeigen ihren wirtschaftlichen Effekt erst dann, wenn organische Einstiegsseiten eindeutig mit echten Anfragen verbunden sind. Zählt ein Tracking-Setup lediglich Seitenaufrufe oder reagiert bereits auf Klicks auf den Sende-Button statt auf die serverseitige Bestätigung, meldet die Auswertung Scheinerfolge.</p>
+				<p>Umgekehrt sorgt ein sauber geprüfter Messaufbau dafür, dass Sie Suchintention, Einstiegs-URL und Anfragequalität zusammen auswerten können. Die technische Basis dafür bildet ein <a href="<?php echo esc_url( $tracking_url ); ?>">Conversion-Tracking mit GA4, Google Tag Manager und Abnahmeprotokoll</a>; bei stark eingeschränkter Browser-Messung oder komplexen CRM-Rückführungen ergänzt durch <a href="<?php echo esc_url( $tracking_b2b_url ); ?>">Server-Side Tracking</a>. Wo Besucher auf einer bereits rankenden Seite vor dem Formular abspringen, setzt anschließend eine gezielte <a href="<?php echo esc_url( $cro_url ); ?>">Conversion-Optimierung für B2B</a> an den konkreten Übergängen an.</p>
 
 				<div class="seo-cornerstone__inline-cta">
-					<p>Sie wollen sehen, wo Ihre Lead-Reibung entsteht? <?php echo esc_html( hu_response_promise( 'sentence' ) ); ?></p>
+					<p>Technik, Indexierung und Messkette an Ihrer Website sauber abgrenzen. <?php echo esc_html( hu_response_promise( 'sentence' ) ); ?></p>
 					<a class="nexus-btn seo-cornerstone__button" href="<?php echo esc_url( $project_url ); ?>" data-track-action="cta_inline_cornerstone_reibung" data-track-category="lead_gen">
-						Lead-Reibung analysieren
+						Technisches Problem beschreiben
 					</a>
 				</div>
 
-				<h2 id="ownership">Eigentum statt Miete: Organische Sichtbarkeit als Nachfragekapital</h2>
-				<p>Gekaufte Leads können taktisch sinnvoll sein. Als Primärstrategie bleiben sie jedoch extern gesteuert: Preis, Verfügbarkeit und Qualität liegen nicht voll in Ihrer Hand.</p>
-				<p>Organische Sichtbarkeit funktioniert anders. Sie ist ein Unternehmensasset. Sie sinkt nicht sofort auf null, wenn Kampagnen pausieren, und verbessert die Verhandlungsposition gegen steigende Klickpreise.</p>
-				<p>Ein vereinfachtes 12-Monats-Bild:</p>
-				<table class="seo-cornerstone__table">
-					<thead>
-						<tr>
-							<th>Modell</th>
-							<th>Monat 1</th>
-							<th>Monat 6</th>
-							<th>Monat 12</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<td>Nur Paid Leads</td>
-							<td>CPL 180 EUR</td>
-							<td>CPL 185 EUR</td>
-							<td>CPL 195 EUR</td>
-						</tr>
-						<tr>
-							<td>SEO + SEA System</td>
-							<td>CPL 170 EUR</td>
-							<td>CPL 120 EUR</td>
-							<td>CPL 85 EUR</td>
-						</tr>
-					</tbody>
-				</table>
-				<p>Die Zahlen variieren je Markt, aber das Muster ist stabil: Wer Nachfragebesitz aufbaut, senkt langfristig Akquisekosten und erhöht Forecast-Sicherheit.</p>
-
-				<h2 id="praxisfall">Praxisfall: Von <?php echo esc_html( hu_e3_metric( 'cpl_before' ) ); ?> auf <?php echo esc_html( hu_e3_metric( 'cpl_after' ) ); ?> pro Anfrage</h2>
-				<p>Der dokumentierte Fall betrifft einen <?php echo esc_html( hu_e3_canon()['case_label_accusative'] ); ?> in DACH.</p>
+				<h2 id="praxisfall">Eingeordneter Praxisfall: Zusammenspiel von Zielseite, Messung und Übergabe</h2>
+				<p>Wie technische Basis, Zielseitenführung und Messung in einem realen Projekt zusammenwirken, zeigt der dokumentierte Fall eines <?php echo esc_html( hu_e3_canon()['case_label_genitive'] ); ?> im DACH-Raum.</p>
 				<p><?php echo esc_html( hu_e3_canon()['timeline']['comparison'] ); ?></p>
-				<p>Zum Aufbau gehörten Landingpages, Messung, Vorqualifizierung und die Übergabe ins CRM. Der erreichte Kampagnenwert ist kein Durchschnitt über den gesamten Projektzeitraum und kein isolierter Effekt des technischen SEO oder einer bestimmten Ladezeit.</p>
-				<p>Der Fall beschreibt ein einzelnes Projekt, keine Benchmark oder Ergebniszusage. Die <a href="<?php echo esc_url( hu_e3_canon()['url'] ); ?>">Fallstudie mit Verlauf und Bezugsgrößen</a> ordnet die Zahlen ein.</p>
+				<p>Zum Gesamtprojekt gehörten neben technischem SEO von Beginn an eigene Zielseiten, mehrstufige Formular-Vorqualifizierung, serverseitige Messung und die Anbindung an das CRM. Der erreichte Wert ist ausdrücklich ein dokumentierter Einzelfall, keine allgemeine Prognose und kein isolierter Effekt einzelner Ladezeit-Optimierungen. Alle Zahlen samt Projektverlauf und Bezugsgrößen stehen in der <a href="<?php echo esc_url( hu_e3_canon()['url'] ); ?>">anonymisierten Fallstudie</a>.</p>
 
-				<h2 id="kpi-board">KPI-Board für Entscheider: Welche Kennzahlen wirklich führen</h2>
-				<p>Viele Dashboards zeigen sehr viele Zahlen, aber zu wenig Steuerbarkeit. Für C-Level und Bereichsleitung braucht es ein reduziertes KPI-Board mit klarer Logik zwischen Marketing und Vertrieb.</p>
-				<p>Empfohlene Struktur in drei Ebenen:</p>
-				<ul>
-					<li><strong>Effizienz:</strong> CPC, Cost per Lead, Quality Score pro Kampagnencluster</li>
-					<li><strong>Qualität:</strong> MQL-zu-SQL-Rate, Terminquote, No-Show-Quote</li>
-					<li><strong>Ergebnis:</strong> SQL-zu-Abschluss-Rate, Akquisekostenquote, Deckungsbeitrag je Kanal</li>
-				</ul>
-				<p>Ergänzend für technisches SEO:</p>
-				<ul>
-					<li>LCP, INP und CLS auf den Top-10-Einstiegsseiten</li>
-					<li>Indexierungsstatus der kaufnahen Kernseiten</li>
-					<li>Fehlerquote bei wichtigen Tracking-Events</li>
-				</ul>
-				<p>Das Zusammenspiel entscheidet: Wenn Core Web Vitals stabil, Tracking sauber und SQL-Quote steigend ist, kann Budget verantwortbar erhöht werden. Wenn eine dieser Bedingungen kippt, skaliert das System Verlust.</p>
-				<p>Praxisregel: Führen Sie ein monatliches "Demand Review" ein, in dem Marketing, Vertrieb und Technik dieselben Zahlen sehen. Solange jede Abteilung in eigenen Reports arbeitet, bleiben Ursachen unsichtbar und Debatten politisch statt datenbasiert.</p>
-
-				<h2 id="roadmap">90-Tage-Roadmap: Reihenfolge vor Geschwindigkeit</h2>
-				<p>Der häufigste Fehler in Transformationsprojekten ist nicht fehlendes Wissen, sondern falsche Reihenfolge. Die folgenden 90 Tage schaffen eine belastbare Grundlage für sichtbares Wachstum.</p>
-				<h3>Phase 1 (Woche 1-4): Fundament stabilisieren</h3>
-				<ul>
-					<li>Technisches SEO Audit mit Fokus auf Money Pages und Lead-Pfade</li>
-					<li>Tracking-Mapping für alle kritischen Conversion-Events</li>
-					<li>Core Web Vitals Priorisierung nach Umsatzhebel statt nach Gesamttraffic</li>
-					<li>Fehlerbereinigung in Formularen, Tags, Consent und UTM-Logik</li>
-				</ul>
-				<p>Messkriterium: Nach dieser Phase müssen definierte Events reproduzierbar auslösen, Consent-Zustände nachvollziehbar sein und technische Abweichungen dokumentiert werden. Ob sich daraus bessere Geschäftskennzahlen ergeben, wird anschließend separat gemessen.</p>
-				<h3>Phase 2 (Woche 5-8): Conversion-Logik und Qualifizierung aufbauen</h3>
-				<ul>
-					<li>Seitenstruktur nach Suchintention und Reifegrad neu ordnen</li>
-					<li>Copy, Proof und CTA-Führung je Zielseitencluster anpassen</li>
-					<li>MQL/SQL-Definition mit Vertrieb vereinheitlichen</li>
-					<li>CRM-Übergabe inkl. Scoring, Pflichtfeldern und Routing umsetzen</li>
-				</ul>
-				<p>Erwartbarer Effekt: Mehr Kontext pro Lead, weniger unpassende Erstgespräche, bessere Terminqualität.</p>
-				<h3>Phase 3 (Woche 9-12): Skalierung kontrolliert ausrollen</h3>
-				<ul>
-					<li>SEA-Budgets auf stabile Landingpage-Cluster konzentrieren</li>
-					<li>Keyword-Cluster mit SEO- und SEA-Signalen gemeinsam steuern</li>
-					<li>Wöchentliche Performance-Reviews auf KPI-Board-Basis</li>
-					<li>Kontinuierliche Tests für Formulare, CTA-Positionierung und Angebotslogik</li>
-				</ul>
-				<p>Erwartbarer Effekt: Skalierung ohne Blindflug, weil technische und vertriebliche Basis bereits belastbar ist.</p>
-
-				<h2 id="fehler">Häufige Umsetzungsfehler in Unternehmen mit > 5 Mio. Umsatz</h2>
-				<p>In größeren Organisationen scheitert die Umsetzung selten am Tool, sondern am Prozess. Diese Fehler kosten am meisten:</p>
-				<ul>
-					<li><strong>Kanal-Silos:</strong> SEO, SEA und CRM werden getrennt gesteuert und widersprechen sich in Prioritäten.</li>
-					<li><strong>Falsche KPI-Führung:</strong> Reichweite wird belohnt, Qualität nicht. Das fördert Volumen statt Ergebnis.</li>
-					<li><strong>Kein technisches Gate:</strong> Neue Kampagnen gehen live, obwohl Zielseiten keine stabilen Core Web Vitals haben.</li>
-					<li><strong>Unklare Verantwortungen:</strong> Niemand besitzt den End-to-End-Funnel von Klick bis SQL.</li>
-					<li><strong>Zu späte CRO-Arbeit:</strong> Erst wird skaliert, dann wird die Seite verbessert.</li>
-				</ul>
-				<p>Wie Sie diese Fehler vermeiden:</p>
-				<ul>
-					<li>ein gemeinsames Funnel-Owner-Modell mit klarer Entscheidungskompetenz</li>
-					<li>Go-Live-Kriterien für Kampagnen auf Basis technischer Mindeststandards</li>
-					<li>einheitliche Definitionen für MQL, SQL und qualifizierte Conversion</li>
-					<li>monatliches Review mit Marketing, Vertrieb und Technik im gleichen Raum</li>
-				</ul>
-				<p>Wenn diese vier Punkte gesetzt sind, wird aus "mehr Marketing" ein belastbares Wachstumssystem.</p>
-
-				<h2 id="audit-scope">Was ein technisches SEO Audit im Mittelstand enthalten muss</h2>
-				<p>Viele Audits scheitern daran, dass sie nur technische Fehlerlisten liefern, aber keinen wirtschaftlichen Priorisierungsrahmen. Für Unternehmen mit skalierendem Demand-System ist entscheidend, dass ein Audit nicht nur "richtig", sondern auch umsetzbar und businessnah ist.</p>
-				<p>Ein belastbarer Audit-Umfang besteht aus sechs Bausteinen:</p>
-				<ul>
-					<li><strong>Technische Integrität:</strong> Crawlability, Indexierung, Weiterleitungen, Canonicals, Rendering, Logik der URL-Struktur.</li>
-					<li><strong>Leistungsprofil:</strong> Core Web Vitals auf den geldnahen Seiten, nicht nur auf globalen Durchschnittswerten.</li>
-					<li><strong>Tracking-Qualität:</strong> Event-Konsistenz, Consent-Flows, Attributionsgrundlage, UTM-Disziplin, Plausibilität der wichtigsten Conversion-Events.</li>
-					<li><strong>Conversion-Pfade:</strong> Reibung im Formularprozess, CTA-Führung, Trust-Signale, Plausibilität der Einstiegsseiten je Kampagnencluster.</li>
-					<li><strong>Content-Intent-Fit:</strong> Deckt die Seite kaufnahe Suchintention ab oder nur Informationsintention ohne nächsten Schritt?</li>
-					<li><strong>CRM-Übergabe:</strong> Werden Daten so übergeben, dass Vertrieb priorisieren kann, statt manuell zu sortieren?</li>
-				</ul>
-				<p>Diese Bausteine sollten nicht als starre Checkliste, sondern als Priorisierungsboard ausgegeben werden. Das heißt: Jede Maßnahme bekommt eine Kombination aus Aufwand, Risiko und Ergebnishebel (CPL, SQL-Rate, Abschlusswahrscheinlichkeit). Erst dadurch entsteht eine umsetzbare Roadmap für Technik und Marketing gemeinsam.</p>
-				<p>Praktisch bewährt hat sich ein Ampelmodell:</p>
-				<ul>
-					<li><strong>Rot:</strong> blockiert direkte Nachfragewirkung, sofort bearbeiten</li>
-					<li><strong>Gelb:</strong> reduziert Effizienz, in die nächste Iteration</li>
-					<li><strong>Grün:</strong> stabil, nur Monitoring und Feintuning</li>
-				</ul>
-				<p>Wenn Ihr Audit diesen Priorisierungsgrad nicht liefert, ist es für Entscheidungsrunden zu schwach. Dann sehen Teams zwar viele Befunde, aber keine Reihenfolge für wirksame Umsetzung.</p>
-
-				<h2 id="cfo">CFO-Perspektive: Warum die Reihenfolge ein Margenthema ist</h2>
-				<p>Aus Finance-Sicht ist die Frage nicht "SEO oder Ads", sondern: Wie verlässlich ist der Ertrag je eingesetztem Marketing-Euro? Genau hier wird technisches SEO zum Steuerungsinstrument.</p>
-				<p>Ein CFO bewertet kein Kanalversprechen, sondern drei Dinge:</p>
-				<ul>
-					<li>Wie stabil ist der Cost per Lead über die Zeit?</li>
-					<li>Wie hoch ist die Konversionswahrscheinlichkeit im Vertrieb?</li>
-					<li>Wie planbar ist die Pipeline bei Budgetveränderungen?</li>
-				</ul>
-				<p>Wenn Sie nur Paid skalieren, steigt die Exponierung gegen Plattformkosten, Auktionseffekte und Wettbewerb. Ohne eigene organische Substanz wird diese Abhängigkeit jedes Quartal teurer. Das ist kein Marketingdetail, sondern ein strukturelles Margenrisiko.</p>
-				<p>Wird dagegen ein technisches Fundament aufgebaut, verbessert sich die Budgetelastizität. Sie können Budget hochtakten, ohne sofort unproportionale CPL-Sprünge zu sehen. Gleichzeitig sinkt das Risiko bei kurzfristigen Spend-Anpassungen, weil organische Nachfrage weiterträgt.</p>
-				<p>Übersetzt für Management-Entscheidungen:</p>
-				<ul>
-					<li><strong>kurzfristig:</strong> Reibung rausnehmen, damit bestehendes Budget mehr SQL liefert</li>
-					<li><strong>mittelfristig:</strong> organische Sichtbarkeit in kaufnahen Clustern systematisch ausbauen</li>
-					<li><strong>langfristig:</strong> Abhängigkeit von reinem Paid-Spend reduzieren und Forecast stabilisieren</li>
-				</ul>
-				<p>Wenn dieser Dreiklang funktioniert, wird Marketing vom Kostenblock zur steuerbaren Ergebnisfunktion. Genau darum geht es in Unternehmen oberhalb von 5 Mio. Umsatz: nicht um mehr Aktivität, sondern um mehr Kontrolle über Nachfragequalität und Marge.</p>
-
-				<h2 id="checkliste">Entscheider-Checkliste: Ist Ihr Fundament tragfähig?</h2>
+				<h2 id="reihenfolge">Priorisierung statt Fehlerlisten: Die sinnvolle Umsetzungsreihenfolge</h2>
+				<p>In der Praxis scheitert technisches SEO selten am Wissen über einzelne HTML-Tags, sondern an falscher Priorisierung. Sinnvoll ist eine dreistufige Reihenfolge nach wirtschaftlicher Auswirkung:</p>
 				<ol>
-					<li>Sind die wichtigsten Conversion-Ziele technisch sauber messbar?</li>
-					<li>Liegt die Ladezeit Ihrer Money Pages mobil im wettbewerbsfähigen Bereich?</li>
-					<li>Arbeiten SEO, SEA und CRO auf denselben Zielseiten und Signalen?</li>
-					<li>Erhält der Vertrieb qualifizierende Kontextdaten im CRM statt Rohtraffic?</li>
-					<li>Gibt es eine klare Priorisierung für technische SEO-Maßnahmen je Umsatzhebel?</li>
-					<li>Bleibt die Pipeline stabil, wenn Paid-Spend acht Wochen reduziert wird?</li>
+					<li><strong>Indexierungs- und Messblocker zuerst beseitigen:</strong> Versehentliches <code>noindex</code>, defekte Canonicals, Weiterleitungsschleifen auf wichtigen Angebotsseiten, fehlerhafte Formular-Conversions und blockierte Sitemaps sofort beheben.</li>
+					<li><strong>Vorlagen, Semantik und Ladezeit auf Geldseiten bereinigen:</strong> Überschriftenstruktur, doppelte Titel in Archiven, mobile Ladezeit auf den einstiegstärksten Zielseiten sowie strukturierte Daten ohne Widerspruch zwischen sichtbarem Inhalt und JSON-LD korrigieren.</li>
+					<li><strong>Prüfkriterien bei jedem Update festhalten:</strong> Vor jedem Relaunch oder Theme-Update Statuscodes, Weiterleitungen, Formularversand und Event-Auslösung gegen einen dokumentierten Ausgangszustand prüfen.</li>
 				</ol>
-				<p>Wenn mehrere Antworten unklar sind, ist das kein Problem. Es ist ein Priorisierungssignal für die nächsten 90 Tage.</p>
-				<p>Wichtig für die Praxis: Diese Checkliste ist kein Audit-Ersatz, sondern ein Entscheidungsfilter für die nächste Managementrunde. Wenn zwei oder mehr Punkte kritisch sind, sollte die nächste Budgetdiskussion nicht bei der Reichweitenfrage beginnen, sondern bei der Systemfrage: Welche technische und prozessuale Reibung verhindert aktuell die wirtschaftliche Skalierung?</p>
+				<p>Als einfaches Entscheidungsraster für die Aufgabenliste genügt ein Ampelprinzip: <strong>Rot</strong> für direkte Indexierungs- oder Formularfehler auf Umsatzseiten, <strong>Gelb</strong> für Ladezeit- und Template-Schulden mit messbarem Reibungseffekt, <strong>Grün</strong> für kosmetische Meldungen ohne Auswirkung auf Crawling oder Conversion.</p>
 
-				<h2 id="fazit">Fazit: Technische Hindernisse benennen und gezielt beheben</h2>
-                <p>Technisches SEO prüft, ob Seiten erreichbar und ihre Angaben widerspruchsfrei sind. Befunde zu Indexierung, Vorlagen und Ladezeit brauchen betroffene URLs, einen Nachweis und eine nachvollziehbare Priorität.</p>
-                <p>Die technische Korrektur lässt sich anschließend prüfen. Ob Sichtbarkeit und Anfragen steigen, hängt auch von Inhalt, Nachfrage, Wettbewerb und weiteren Faktoren ab. Ein guter Labortestwert ist keine Rankinggarantie und keine Zusage für niedrigere Anzeigenkosten.</p>
+				<h2 id="checkliste">Sechs Prüf-Fragen für Ihre B2B-Website</h2>
+				<ol>
+					<li>Sind alle kaufnahen Leistungsseiten mit eindeutigem Canonical indexierbar und ohne Weiterleitungsketten erreichbar?</li>
+					<li>Besitzt jede wichtige Suchintention genau eine zuständige URL statt konkurrierender Beiträge oder Duplikat-Pfade?</li>
+					<li>Laden Ihre wichtigsten Einstiegsseiten mobil ohne blockierende Skripte und springende Formularbereiche?</li>
+					<li>Zählt Ihr Conversion-Tracking nachweislich nur echte Formularübermittlungen bei erteilter Einwilligung?</li>
+					<li>Bleiben Einstiegsseite und Kampagnenparameter bis ins Postfach oder CRM an jeder Anfrage erhalten?</li>
+					<li>Gibt es eine dokumentierte Abnahmeprüfung, bevor Änderungen am Theme oder an Plugins live gehen?</li>
+				</ol>
+
+				<h2 id="fazit">Fazit: Befund, Korrektur und Abnahme gehören getrennt</h2>
+				<p>Technisches SEO prüft, ob Seiten auffindbar, widerspruchsfrei ausgezeichnet und technisch stabil bedienbar sind. Belastbare Arbeit beginnt mit einem schriftlichen Befund samt betroffenen URLs, reproduzierbarem Nachweis und klarer Priorität nach Auswirkung.</p>
+				<p>Die technische Korrektur lässt sich anschließend objektiv gegen diesen Prüfkatalog abnehmen. Ob darauf aufbauend Sichtbarkeit und Anfragen wachsen, hängt zusätzlich von Suchnachfrage, Angebot, Wettbewerb und Inhalt ab. Saubere Technik schafft die verlässliche Grundlage, ersetzt aber weder Angebotsklarheit noch Vertriebsarbeit.</p>
 
 				<div class="seo-cornerstone__cta-box">
-					<h2>Nächster Schritt</h2>
-					<p>Beschreiben Sie Ihre Website und das beobachtete technische Problem. Auf der Leistungsseite sehen Sie den möglichen Prüfumfang und wie Befund, Korrektur und Abnahme getrennt vereinbart werden.</p>
+					<h3>Nächster Schritt: Technischen SEO-Befund prüfen</h3>
+					<p>Beschreiben Sie Ihre WordPress-Website und das beobachtete technische Problem. Auf der Leistungsseite sehen Sie den genauen Prüfumfang des technischen SEO-Befunds für <?php echo esc_html( $seo_price ); ?> und wie Befund, Korrektur und Abnahme getrennt vereinbart werden.</p>
 					<div class="seo-cornerstone__cta-buttons">
 						<a class="nexus-btn seo-cornerstone__button seo-cornerstone__button--primary" href="<?php echo esc_url( $seo_url ); ?>" data-track-action="cta_seo_cornerstone_audit" data-track-category="lead_gen">Technischen SEO-Leistungsumfang ansehen</a>
-							<a class="nexus-btn seo-cornerstone__button" href="<?php echo esc_url( $project_url ); ?>" data-track-action="cta_seo_cornerstone_project" data-track-category="lead_gen">SEO-Projekt anfragen</a>
+						<a class="nexus-btn seo-cornerstone__button" href="<?php echo esc_url( $project_url ); ?>" data-track-action="cta_seo_cornerstone_project" data-track-category="lead_gen">SEO-Projekt anfragen</a>
 					</div>
 				</div>
 
-				<h2>FAQ</h2>
-				<details class="seo-cornerstone__faq" name="hu-faq-cornerstone">
-					<summary>Was kostet technisches SEO für den Mittelstand?</summary>
-					<div class="seo-cornerstone__answer"><?php echo esc_html( $seo_cost_answer ); ?></div>
-				</details>
-				<details class="seo-cornerstone__faq" name="hu-faq-cornerstone">
-					<summary>Wie hängen Quality Score und Ladezeit zusammen?</summary>
-					<div class="seo-cornerstone__answer">Die Landingpage-Erfahrung ist ein zentraler Bestandteil der Anzeigenqualität. Langsame oder instabile Seiten verschlechtern Nutzersignale, was den Quality Score belastet und CPC-Druck erhöht. Bessere Ladezeiten und klare Seitenstruktur verbessern Relevanz und Wirtschaftlichkeit gleichzeitig.</div>
-				</details>
-				<details class="seo-cornerstone__faq" name="hu-faq-cornerstone">
-					<summary>Was bringt technisches SEO konkret für Google Ads?</summary>
-					<div class="seo-cornerstone__answer">Technisches SEO verbessert die Grundlage, auf der Ads konvertieren: schnellere Zielseiten, stabilere mobile Erfahrung, sauberes Tracking und klarere Informationsarchitektur. Das führt typischerweise zu besserer Seitenerfahrung, geringerer Reibung im Funnel und dadurch zu besserem Cost per Lead.</div>
-				</details>
-				<details class="seo-cornerstone__faq" name="hu-faq-cornerstone">
-					<summary>Wie schnell sind erste Effekte sichtbar?</summary>
-					<div class="seo-cornerstone__answer">Technik- und Tracking-Effekte sind häufig in wenigen Wochen messbar. Organische Sichtbarkeit und belastbare Inbound-Effekte bauen sich über Monate auf. Entscheidend ist, früh die richtigen KPI-Signale zu definieren und die Umsetzung in kurzen Iterationen zu steuern.</div>
-				</details>
-				<details class="seo-cornerstone__faq" name="hu-faq-cornerstone">
-					<summary>Ist das nur für große Konzerne relevant?</summary>
-					<div class="seo-cornerstone__answer">Nein. Gerade Unternehmen im Mittelstand profitieren stark, weil Budgeteffizienz und Vertriebszeit besonders eng getaktet sind. Je kleiner die Fehlertoleranz, desto wichtiger ist ein sauberes technisches Fundament vor jeder aggressiven Kampagnenskalierung.</div>
-				</details>
-				<details class="seo-cornerstone__faq" name="hu-faq-cornerstone">
-					<summary>Welche Rolle spielt CRO im SEO-und-SEA-System?</summary>
-					<div class="seo-cornerstone__answer">CRO sorgt dafür, dass vorhandener Traffic besser in qualifizierte Anfragen übersetzt wird. Ohne CRO bleibt Reichweite teuer. Mit CRO sinkt Reibung im Formularprozess, Lead-Qualität steigt und die Wirkung von SEO wie SEA wird deutlich besser messbar.</div>
-				</details>
-				<details class="seo-cornerstone__faq" name="hu-faq-cornerstone">
-					<summary>Welche internen Teams sollten eingebunden werden?</summary>
-					<div class="seo-cornerstone__answer">Marketing, Vertrieb und Technik sollten gemeinsam priorisieren. Marketing steuert Nachfrage, Vertrieb bewertet Qualität, Technik sichert Umsetzbarkeit und Datensauberkeit. Erst diese Verbindung macht aus Einzelmaßnahmen ein skalierbares Wachstumssystem mit klarer Verantwortung.</div>
-				</details>
+				<h2 id="faq">Häufige Fragen zu technischem SEO im B2B</h2>
+				<?php foreach ( $faq_items as $question => $answer ) : ?>
+					<details class="seo-cornerstone__faq" name="hu-faq-cornerstone">
+						<summary><?php echo esc_html( $question ); ?></summary>
+						<div class="seo-cornerstone__answer"><?php echo esc_html( $answer ); ?></div>
+					</details>
+				<?php endforeach; ?>
 
 			</article>
 		</div>
@@ -455,11 +258,11 @@ if ( is_singular( 'post' ) ) {
 			'articleSection'    => 'SEO und Sichtbarkeit',
 			'keywords'          => [
 				'Technisches SEO',
-				'Performance Marketing Synergie',
-				'Lead Qualifizierung',
-				'SEO Strategie Mittelstand',
+				'B2B',
+				'Indexierung',
+				'WordPress',
 				'Core Web Vitals',
-				'Google Ads Quality Score',
+				'Conversion-Tracking',
 				'Conversion Rate Optimierung',
 			],
 		];
@@ -471,68 +274,22 @@ if ( is_singular( 'post' ) ) {
 			}
 		}
 
-			$faq_schema = [
-				'@context'   => 'https://schema.org',
-				'@type'      => 'FAQPage',
-				'mainEntity' => [
-				[
-					'@type'          => 'Question',
-					'name'           => 'Was kostet technisches SEO für den Mittelstand?',
-					'acceptedAnswer' => [
-						'@type' => 'Answer',
-						'text'  => $seo_cost_answer,
-					],
-				],
-				[
-					'@type'          => 'Question',
-					'name'           => 'Wie hängen Quality Score und Ladezeit zusammen?',
-					'acceptedAnswer' => [
-						'@type' => 'Answer',
-						'text'  => 'Die Landingpage-Erfahrung ist Teil der Anzeigenqualität. Langsame oder instabile Seiten verschlechtern Nutzersignale, belasten den Quality Score und erhöhen den CPC-Druck. Bessere Ladezeiten und klare Seitenstruktur verbessern Effizienz und Conversion gleichzeitig.',
-					],
-				],
-				[
-					'@type'          => 'Question',
-					'name'           => 'Was bringt technisches SEO konkret für Google Ads?',
-					'acceptedAnswer' => [
-						'@type' => 'Answer',
-						'text'  => 'Technisches SEO verbessert die Grundlage, auf der Ads konvertieren: schnellere Zielseiten, stabilere mobile Erfahrung, sauberes Tracking und klare Informationsarchitektur. Das senkt Reibung im Funnel und verbessert Cost per Lead.',
-					],
-				],
-					[
-						'@type'          => 'Question',
-						'name'           => 'Wie schnell sind erste Effekte sichtbar?',
-						'acceptedAnswer' => [
-							'@type' => 'Answer',
-							'text'  => 'Technik- und Tracking-Effekte sind oft in wenigen Wochen messbar. Organische Sichtbarkeit und stabile Inbound-Effekte bauen sich über Monate auf. Wichtig sind klare KPI-Signale und iterative Umsetzung.',
-						],
-					],
-					[
-						'@type'          => 'Question',
-						'name'           => 'Ist das nur für große Konzerne relevant?',
-						'acceptedAnswer' => [
-							'@type' => 'Answer',
-							'text'  => 'Nein. Gerade Unternehmen im Mittelstand profitieren stark, weil Budgeteffizienz und Vertriebszeit besonders eng getaktet sind. Je kleiner die Fehlertoleranz, desto wichtiger ist ein sauberes technisches Fundament vor jeder aggressiven Kampagnenskalierung.',
-						],
-					],
-					[
-						'@type'          => 'Question',
-						'name'           => 'Welche Rolle spielt CRO im SEO-und-SEA-System?',
-						'acceptedAnswer' => [
-							'@type' => 'Answer',
-							'text'  => 'CRO sorgt dafür, dass vorhandener Traffic besser in qualifizierte Anfragen übersetzt wird. Ohne CRO bleibt Reichweite teuer. Mit CRO sinkt Reibung im Formularprozess, Lead-Qualität steigt und die Wirkung von SEO wie SEA wird deutlich besser messbar.',
-						],
-					],
-					[
-						'@type'          => 'Question',
-						'name'           => 'Welche internen Teams sollten eingebunden werden?',
-						'acceptedAnswer' => [
-							'@type' => 'Answer',
-							'text'  => 'Marketing, Vertrieb und Technik sollten gemeinsam priorisieren. Marketing steuert Nachfrage, Vertrieb bewertet Qualität, Technik sichert Umsetzbarkeit und Datensauberkeit. Erst diese Verbindung macht aus Einzelmaßnahmen ein skalierbares Wachstumssystem mit klarer Verantwortung.',
-						],
-					],
+		$faq_schema = [
+			'@context'   => 'https://schema.org',
+			'@type'      => 'FAQPage',
+			'mainEntity' => [],
+		];
+
+		foreach ( $faq_items as $question => $answer ) {
+			$faq_schema['mainEntity'][] = [
+				'@type'          => 'Question',
+				'name'           => $question,
+				'acceptedAnswer' => [
+					'@type' => 'Answer',
+					'text'  => $answer,
 				],
 			];
+		}
 
 		$breadcrumb_schema = [
 			'@context'        => 'https://schema.org',

@@ -11,12 +11,10 @@ parameters:
     analyse:
       - blocksy-child/assets
       - blocksy-child/fonts
+      # Preserved adapter for the retired reporting code. WordPress no longer loads it.
+      - blocksy-child/inc/seo-cockpit/seo-cockpit-koko.php
   scanFiles:
     - vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
     - stubs/acf-stubs.php
     - stubs/theme-runtime-stubs.php
   treatPhpDocTypesAsCertain: false
-  ignoreErrors:
-    -
-      message: "#^Unreachable statement \\- code above always terminates\\.$#"
-      path: blocksy-child/inc/seo-cockpit/seo-cockpit-dashboard-v3.php

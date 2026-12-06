@@ -57,7 +57,7 @@ wordpress wartungsvertrag;/wordpress-wartung/;transactional;owned;Entscheidung 2
 wordpress wartung kosten;/wordpress-wartung-kosten/;informational;owned;SERP-Pruefung 2026-10-26 (WPBeginner, Seahawk Media, Codeable, hosttest);wordpress wartung|wordpress wartungsvertrag
 wordpress betreuung;/wordpress-wartung/;commercial;owned;Entscheidung 2026-10-24: nationale Wartungsroute mit eigenem Angebot, keine Volumenbehauptung im Repo;wordpress wartung hannover|wordpress website uebernehmen|wordpress weiterentwicklung
 wordpress pflege;/wordpress-wartung/;commercial;owned;Entscheidung 2026-10-24: nationale Wartungsroute mit eigenem Angebot, keine Volumenbehauptung im Repo;wordpress wartung hannover|wordpress website uebernehmen|wordpress weiterentwicklung
-seo white label;/whitelabel-retainer/;commercial;owned;GSC 90d bis 2026-10-22: 78 Impr., Pos. 2,3, 0 Klicks — Title nennt seit 2026-10-25 technisches SEO;technisches seo wordpress
+seo white label;/whitelabel-retainer/;commercial;owned;GSC Web (90 Tage bis 2026-10-22) meldet 78 Impr. vom 2026-09-24 bis 2026-09-30, Pos. 2,3 und 0 Klicks. Seit 2026-11-03 lautet der Title „White-Label WordPress & Tracking für Agenturen“ (cddb81b7), technisches SEO steht in der Description;technisches seo wordpress
 wordpress referenzen;/referenzen/;commercial;owned;Paket 2 vom 2026-10-21: Projektübersicht mit eigenem Beitrag, keine Suchvolumenbehauptung;wordpress freelancer|wordpress agentur hannover
 leadgenerierung photovoltaik;/solar-waermepumpen-leadgenerierung/;transactional;owned;gsc-verlauf-2026-07-20.md#kannibalisierungs-karte — GSC 28d 2026-07-30: /b2b-solar-leads/ rankt Pos. 46,2 (Owner-Entscheidung offen);
 leadgenerierung waermepumpe;/solar-waermepumpen-leadgenerierung/;transactional;owned;seo-meta.php forced-map;
@@ -137,6 +137,7 @@ performance marketing b2b;/performance-marketing/;commercial;owned;service-clust
 # Kopfpunkts "Tracking" und verkauft ein clientseitiges Grundprodukt mit fünf
 # Lieferbausteinen; Server-Side/Meta/CRM werden nach Bedarf ergänzt. Die
 # Server-Side-Terme bleiben bei /server-side-tracking-b2b/, ohne Ownershipwechsel.
+wordpress formular tracking pruefen;/wordpress-formular-tracking-pruefen/;informational;owned;content/blog-drafts/wordpress-formular-tracking-pruefen.md (Entwurf: Zustellung und Zaehlung einer angenommenen Anfrage pruefen);conversion tracking einrichten lassen
 conversion tracking einrichten lassen;/ga4-tracking-setup/;commercial;owned;page-ga4.php meta_title (2026-09-26), docs/decisions/tracking-preisleiter.md;server side tracking
 landingpage erstellen lassen;/landingpage-erstellen-lassen/;transactional;owned;seo-research/2026-09/reports/seo-audit-2026-09-26.md (DataForSEO DE 260/Monat, SERP mit Anbieterpreisen), docs/decisions/preise-website-landingpage.md;landingpage bedeutung
 ga4 setup agentur;/ga4-tracking-setup/;commercial;owned;gsc-export-90d-2026-09-22.csv (Pos. 60,0, 3 Impr.);server side tracking agentur

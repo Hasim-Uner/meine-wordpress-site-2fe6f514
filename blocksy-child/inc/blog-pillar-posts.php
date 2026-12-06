@@ -33,6 +33,10 @@ function hu_get_blog_pillar_posts_seed_version() {
  * @return array<int, array<string, mixed>>
  */
 function hu_get_blog_pillar_posts_seed_data() {
+	$covers      = hu_get_article_covers();
+	$ttfb_cover  = $covers['wordpress-ttfb-google-ads-ladezeit'];
+	$solar_cover = $covers['solar-leads-kaufen-lohnt-sich'];
+
 	return [
 		[
 			'title'             => 'Solar-Leads kaufen: Warum die billigen Anfragen am Ende die teuersten sind',
@@ -47,8 +51,8 @@ function hu_get_blog_pillar_posts_seed_data() {
 			],
 			'tags'              => [ 'Solar Leads kaufen', 'Photovoltaik Leads', 'Lead-Portale', 'Anfragen kaufen', 'eigene Leadgenerierung', 'Anfragesystem' ],
 			'markdown_file'     => 'assets/content/blog/photovoltaik-leads-tco-rechnung.md',
-			'featured_image'    => 'assets/img/blog/photovoltaik-leads-kaufen-alternative-hero.png',
-			'featured_alt_text' => 'Vergleich von gekauften Solar-Leads und eigenen Anfragen mit ehrlicher Kosten-pro-Auftrag-Rechnung.',
+			'featured_image'    => $solar_cover['asset'],
+			'featured_alt_text' => $solar_cover['alt'],
 		],
 		[
 			'title'             => 'WordPress TTFB optimieren: Was Server-Antwortzeit für Google Ads wirklich bedeutet',
@@ -63,8 +67,8 @@ function hu_get_blog_pillar_posts_seed_data() {
 			],
 			'tags'              => [ 'WordPress Performance', 'TTFB', 'Google Ads', 'Qualitätsfaktor', 'Page Speed', 'Conversion-Rate', 'Managed Hosting' ],
 			'markdown_file'     => 'assets/content/blog/wordpress-ttfb-google-ads-ladezeit.md',
-			'featured_image'    => 'assets/img/blog/wordpress-ttfb-google-ads-ladezeit-hero.png',
-			'featured_alt_text' => 'Einordnung von Server-Antwortzeit, Ladephasen und Google Ads.',
+			'featured_image'    => $ttfb_cover['asset'],
+			'featured_alt_text' => $ttfb_cover['alt'],
 		],
 	];
 }

@@ -151,7 +151,7 @@ Contract und Abnahme: `CHAT_ASSISTANT.md`.
   Punkte ist `hu_get_site_header_navigation_contract()` in
   `inc/commercial-routing.php`; Klappblatt, 404-Seite, gespeichertes
   WordPress-Menü (`inc/menu-setup.php`, nur Backend-Zustand, nirgends
-  gerendert) und SEO Cockpit lesen denselben Contract.
+  gerendert) lesen denselben Contract.
   `aria-current="page"` nur auf dem Link, der die Seite ist;
   `aria-current="true"` nur für einen tatsächlich verlinkten Bereich.
   Referenzen und Person markieren ihre jeweils eigene Seite mit `page`. Unter 1081 px bleibt die Tür in der Zeile
@@ -165,7 +165,7 @@ Contract und Abnahme: `CHAT_ASSISTANT.md`.
   `/kontakt/?type=project&focus=sofortkontakt`.
   `/whitelabel-retainer/` hat eine eigene Seitennavigation aus derselben
   `.leiste` (`template-parts/whitelabel-header.php`), ohne Klappblatt, mit der
-  Tür „Test-Sprint anfragen“ aus `hu_funnel_doors()` (Action
+  Tür „Projekt einschätzen lassen“ ohne Betrag (Action
   `cta_whitelabel_header_task_brief` bleibt, `data-door="aufgabe"`).
   Auf der Startseite (über `startseite-strecke.css/.js`) ist „Leistungen“ nur
   aktiv, solange `#angebote` im Blick ist (`aria-current="location"`), ohne
@@ -234,40 +234,14 @@ Contract und Abnahme: `CHAT_ASSISTANT.md`.
   zitierfähige Primärsubstanz und Retrieval-Zugänglichkeit; kein eigener
   Sonder-Markup-Pfad neben klassischer SEO.
 
-## SEO Cockpit
+## SEO-Cockpit-Rückbau
 
-- Die operative Content-Arbeitsfläche heißt `Content-Chancen`. Sie setzt auf
-  Content Intelligence V1.1 auf, verändert die Research-/GSC-Matchinglogik aber
-  nicht. Pro Signal werden jetzt `Jetzt tun`, `Prüfen & planen` oder
-  `Beobachten`, `Warum jetzt`, Zielseite und ein deterministischer nächster
-  Schritt ausgegeben.
-- Die Decision Layer liest Research/GSC sowie lokale WordPress-, DataForSEO-
-  Snapshot- und CRM-Signale. Sie führt jetzt sowohl primärdatengetriebene
-  Content-Signale als auch direkte, business-segmentierte Market-Intelligence-
-  Keyword-Chancen in derselben Queue. Beim bloßen Rendern von `Content-Chancen`
-  wird kein neuer Research- oder DataForSEO-Netzwerkrequest ausgelöst.
-- Dashboard V3 zeigt vor den analytischen Detailsektionen maximal drei
-  handlungsfähige Entscheidungen aus `Jetzt tun` und `Prüfen & planen`;
-  Beobachtungssignale bleiben in der vollständigen Content-Chancen-Ansicht.
-- Audit-Titel mit Präfix `TEST` (case-insensitive) bleiben gespeichert und
-  sind aus Lead-Zählern, Attribution und Action-Hub-/Revenue-Priorisierung
-  ausgeschlossen. `/whitelabel-retainer/` hat die Rolle `Service`; der
-  Maßnahmenhinweis nennt das Agentur-Angebot und die Aufgabenanfrage.
-  Performance Pulse nutzt den letzten tatsächlich gelieferten Datentag
-  statt der Nullwerte eines ergänzten fehlenden Tages.
-- `Research` heißt im Menü `Datenbasis` und steht hinter den operativen
-  Bereichen. Dort bleiben CrUX, Energy-Charts, Destatis und Eurostat als
-  Primär-/Felddaten vollständig zugänglich.
-- `Markt & Wettbewerb` trennt jetzt automatische organische Wettbewerber von
-  einer strategischen WordPress-/B2B-Vergleichsgruppe. Die strategischen Domains
-  können nur per explizitem Admin-Klick mit DataForSEO Domain Rank Overview
-  geprüft werden (maximal acht Domains pro Klick); der Wochen-Cron startet diese
-  Einzelabfragen nicht.
-- Der separate `Market CSV`-Download exportiert den bestehenden Market-Snapshot,
-  Keyword-/Wettbewerberdaten, Opportunities und vorhandene Live-SERPs. Der
-  Download selbst ist read-only und löst keinen DataForSEO-Request aus.
-- Operative Reihenfolge im unteren Cockpit-Menü: Content-Chancen, Markt &
-  Wettbewerb, Site Audit, Datenbasis.
+- Der PR entfernt Reporting, Search-Console-Zugriffe und Cockpit-Cron-Jobs aus
+  der Theme-Laufzeit. Title, Meta, Schema, Sitemap, robots.txt und IndexNow
+  werden weiterhin vom Theme ausgeliefert.
+- Live-Abnahme der neuen Theme-Version steht aus. Die bisherige
+  Reporting-Architektur ist in der [V3-Dokumentation](SEO_COCKPIT_DASHBOARD_V3.md)
+  beschrieben.
 
 ## Routen
 
@@ -337,8 +311,37 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
 
 - **`/`** (`front-page.php`): Money Page für direkte WordPress-Projekte.
   Schichtenfolge am 2026-10-09 umgesetzt und auf der normalen Live-URL geprüft.
-  Title „WordPress Freelancer: Websites & Tracking | Haşim Üner“,
+  Title „WordPress Freelancer Hannover: Websites & Tracking | Haşim Üner“,
   Query-Owner für `wordpress freelancer` und `wordpress freelancer hannover`.
+  **Stand 2026-11-19 (Entschlackung, ersetzt die älteren Angaben unten, wo sie
+  widersprechen):** Das Besuchsprotokoll im Hero (Herkunft, LCP, Klick,
+  Abschnitte, Scrolltiefe, Etikett „Ihr Besuch kam über“, Signal,
+  `home_hero_station`, `home_protocol_privacy`) und seine FAQ sind entfallen;
+  an seiner Stelle steht das Portrait (480×600, `fetchpriority="high"`, ohne
+  Lazy-Load), das bisher im Abschluss stand. Direkt unter den Hero-Aktionen
+  stehen die drei Sonderwege Wartung, Agenturen, Solar & Wärmepumpe
+  (`home_door_*`, Sektion `hero`); der Block „Drei Fälle mit eigenem Weg“
+  (`#eignung`) entfällt. Preise: Neubau bleibt drei Karten, „Ihre Website steht
+  schon“ ist eine Liste mit fünf Zeilen (Conversion-Analyse, Conversion-Tracking,
+  Übernahme-Check, Weiterentwicklung, SEO-Befund; Name · Kanonpreis ·
+  Unterseite). Fall: primär Marktcheck (`home_work_marktcheck`), sekundär
+  Anfragestrecke für andere Branchen. Vier FAQ. `startseite-strecke.js` misst
+  nur noch die Ladezeit für Station „Seite“ und Prüfstand; White-Label nutzt
+  dasselbe Skript unverändert (Linie, Ende-Zeit).
+  **Nachtrag 2026-11-19 (Hero-Feinschliff, Branch
+  `claude/hero-feinschliff-2026-11-19`, live erst nach Merge):** Portrait ab
+  1100 px rechts neben der H1 (oben bündig, rechts bündig mit dem Preis), darunter
+  gestapelt nach den Sonderwegen. Der Link „−85 % Kosten pro Anfrage“ unter den
+  Aktionen entfällt; die −85-%-Kennzahl der Belege-Leiste führt jetzt selbst zur
+  Fallstudie (`home_hero_case_proof`, ersetzt `home_proof_strip_case` → `#arbeiten`).
+  Herkunftszeile „Ihr Besuch kam über {Quelle} · zugeordnet ohne Cookie“ unter den
+  Sonderwegen, nur bei erkannter Quelle (`utm_source` vor `document.referrer`;
+  direkt/eigene Domain: nichts), rein clientseitig, ohne JS kein Element.
+  Nebenelemente des Heros blenden gestaffelt ein (CSS, 420 ms, aus bei reduzierter
+  Bewegung); die H1 (LCP) steht sofort. Preise: „Neue Website“ | „Website steht
+  schon“ als WAI-ARIA-Tabs (`home_offers_tab_new`, `home_offers_tab_existing`),
+  Gruppen `#neubau` / `#bestand`; ohne JS beide untereinander. Anker in eine
+  Gruppe (`#bestand`, `#angebot-tracking` …) öffnen ihren Tab.
   Die bestehende Strecke (`assets/css/startseite-strecke.css/.js`) hat acht
   Abschnitte: Klick, Angebote (`#angebote`, mit Preisen), Strecke, Fall,
   Übergabe, Prüfstand, Fragen, Anfrage (Reihenfolge seit 2026-10-30).
@@ -425,6 +428,11 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   unverändert per 301 hierher. Beobachtung nach sechs Wochen ab Livegang:
   Fall-CTA gegen Hero-CTA und Qualität der Einsendungen, siehe Experiment-Doku.
 - **`/kontakt/`** (`page-kontakt.php`): Anfrage-Intake, siehe „Anfragewege“.
+  Seit 2026-11-19 sechs Vorhaben statt fünfzehn; alte `?focus=`/`?type=`-Links
+  wählen die passende Option vor (Mapping in `CONVERSION_ROUTING.md`, „Kontakt:
+  sechs Vorhaben“). Fallstudie: Messgerät führt primär zum Marktcheck,
+  sekundär zur Anfragestrecke; CRM-Preis ohne „wie in diesem Fall“.
+  Website- und Landingpage-Seite zeigen im Fußregister keinen Agenturweg.
   Vorausgewählte Kontaktvarianten skalieren ihre H1 in der schmalen
   Einleitungsspalte kleiner und nutzen die verfügbare Breite. Der Titel
   passt bei normaler Schriftgröße mit ganzen Wörtern in die Spalte.
@@ -447,22 +455,20 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   Button „Drei Befunde anfordern“, ohne Name; `request_type=ersteinschaetzung`
   bleibt das Unterscheidungsmerkmal im Backend.
 - **`/whitelabel-retainer/`** (`page-whitelabel-retainer.php`): Agentur-Einstieg
-  und Landeseite der Akquise-Mails. Finale Fassung im Repo vom 2026-10-02,
-  Live-Abnahme nach dem Deploy. Basis bleibt `startseite-strecke.css/.js`,
+  und Landeseite der Akquise-Mails. Basis bleibt `startseite-strecke.css/.js`,
   `whitelabel.css/.js` ergänzt nur die lokalen Komponenten. Acht Stationen:
   Auftrag (`#hero`), Felder (`#lieferfelder`), Belege (`#proof`, `#pruefstand`,
   `#referenzen`), Ablauf (`#zusammenarbeit`), Preise (`#einstieg`), Absicherung
   (`#absicherung`, `#eignung`), Fragen (`#faq`), Anfrage (`#naechster-schritt`,
   Formular `#aufgabe`). Seitennavigation: Leistungen/Belege/Ablauf/Preise/Fragen;
-  Aufbau und Tür des Kopfes bleiben, Kopf und Hero bilden eine dunkle Fläche.
-  H1 „Gebaut. Gemessen. Abgenommen.“; ein Hauptbutton von Anfang an bedienbar,
-  Preise als Link. Der Hero prüft lokal sieben echte Befunde (Überschriften,
-  Bilder, Pflichtfelder, neue Tabs, LCP mit ausdrücklich benanntem Dokument-
-  Fallback, lesbare Cookies, JSON-LD). Messmarken in der Randspalte ab 768 px,
-  Protokoll daneben ab 1280 px. Stempel und Füllung zeigen die echte Punktzahl;
-  ein Cookie bei eingeloggten Admins bleibt ein Befund. Ohne JS stehen alle
-  Wörter, es läuft keine Prüfung. Reduzierte Bewegung zeigt Ergebnisse ohne
-  Staffelung. Keine Kopplung mehr zwischen Protokoll und Ablaufstationen.
+  Kopf und Hero bilden eine dunkle Fläche. „Projekt einschätzen lassen“ führt
+  zum Aufgabenbriefing, der sekundäre Link zu den Agenturpreisen.
+  Das kompakte Live-Protokoll im Hero zeigt den aktuellen Prüflauf. Die
+  Einzelbefunde sind aufklappbar. Gemessen werden Überschriften, Bilder,
+  Pflichtfelder, neue Tabs, LCP mit Dokument-Fallback, lesbare Cookies und
+  JSON-LD. Jeder Wert stammt aus dem aktuellen Browser. Ohne JavaScript
+  bleibt die Erläuterung sichtbar. E3 und die öffentlichen Projektbeispiele
+  stehen vor den Links zu Code, Prüfläufen und PageSpeed.
   Die vier Felder sind native exklusive Akkordeons. Belege sind hell; dunkel
   sind nur Hero-Prüfstand und Margen-Tafel (`#marge`). Vier Preiszeilen mit
   eigenen Anfrage-CTAs; Monatskontingent danach. `hu_whitelabel_margin_rows()`
@@ -470,7 +476,7 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   Server-Side-Setup mit gleichem Umfang. Die Landingpage bleibt wegen des
   abweichenden Endkundenumfangs außerhalb des Vergleichs. Fehler/Änderung
   steht im Ablauf, Ausstieg in der Absicherung; die fünf übrigen FAQ-Antworten
-  einschließlich `kapazitaet` bleiben unverändert.
+  einschließlich `kapazitaet` stammen aus dem gemeinsamen FAQ-Kanon.
   Formular-Markup und Formular-JS bleiben unverändert: REST
   `nexus/v1/whitelabel-request`, Honeypot, Fehlerliste, Zugänge, Mail-Fallback,
   `?case=aufgabe`, `angebotsphase`, `vormerken`. Mobiler Sticky-CTA nach dem
@@ -560,9 +566,12 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   Wartungs-Intent auf `system.css` plus `wordpress-wartung.css`. Preise und
   Zusagen aus `canon/pricing-canon.php` (`HU_MAINTENANCE_*`), Antwortzeit aus
   `hu_response_promise()`, Fragen aus `inc/wordpress-wartung.php` (zugleich
-  FAQPage-Quelle). Alle CTAs → `/kontakt/?type=project&focus=wartung`. Verlinkt
-  `/anfrage-monitor/` als Live-Beleg; zeigt dessen Status nur, wenn der
-  Monitor eingerichtet ist. Ortsbezogene Wartungs-Queries bleiben auf
+  FAQPage-Quelle). Anfrage-CTAs → `/kontakt/?type=project&focus=wartung`.
+  Der Einstieg zeigt den Anfrageweg als umschaltbares Beispiel, gefolgt von
+  Preisen für Website und WooCommerce, Ablauf und privatem Monatsbericht.
+  Den letzten Status des wöchentlichen Tests für hasimuener.de lädt die
+  Seite über die öffentliche Status-API und verlinkt `/anfrage-monitor/`.
+  Ortsbezogene Wartungs-Queries bleiben auf
   `/wordpress-agentur-hannover/`; `/wordpress-wartung-hannover/` bleibt 410.
 - **`/wordpress-website-erstellen-lassen/`** (`page-wordpress-website-erstellen-lassen.php`,
   Die Anfrage-Website, finale Gestaltung 06.10.2026, Produktmodell 14.11.2026):
@@ -825,26 +834,30 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   Abschluss-Tafel und Quellen tragen `data-hu-schema-skip` und landen nie im
   FAQ-Schema. Referenz:
   `agents/skills/pillar-cornerstone-writer/references/bausteine.md`.
-- **`/website-relaunch/`** (Dossier `cro`): „Website-Relaunch: Wann die neue
-  Website wirklich besser ist“. Kernaussage seit Fassung 2: Besser ist die
+- **`/website-relaunch/`** (Dossier `cro`): „Website-Relaunch im B2B:
+  Planung, SEO-Absicherung und Checkliste“. Kernaussage seit Fassung 2: Besser ist die
   neue Website, wenn an jedem Übergang mehr der richtigen Besucher
   weiterkommen, festgelegt als heutiger Wert und Ziel vor dem Relaunch; was
   heute trägt, darf dabei nicht verloren gehen. Erster Beitrag auf den
-  Bausteinen, aus `assets/content/blog/website-relaunch.html` angelegt und
-  mit Seed-Version `2026-09-24-website-relaunch-v2` einmal überschrieben
-  (`inc/article-website-relaunch.php`), danach im Editor gepflegt. Zwei
+  Bausteinen, aus `assets/content/blog/website-relaunch.html` angelegt.
+  Welle 4 aktualisiert die Metadaten, Überschriften und internen Links. Der gemanagte
+  Originaltext erhält Seed-Version `2026-12-05-website-relaunch-v5`.
+  Redaktionell geänderte oder nicht gemanagte Fassungen erhalten dieselben
+  Änderungen per gezielter Migration (`inc/article-website-relaunch.php`). Zwei
   Abbildungen (Kette, schematisches Vorher/Nachher), FAQ-Schema mit sechs
   Fragen, Titelbild und og:image `website-relaunch-hero-v2.png` in voller
   Größe über das Feld „Open Graph Bild“. Kontextbrücke und Abschluss führen in
   die Projektanfrage mit Fokus `relaunch` bzw. in die Ersteinschätzung
   (`docs/architecture/CONVERSION_ROUTING.md`).
-- **`/wordpress-wartung-kosten/`** (Dossier `wordpress-performance`): „WordPress-Wartung:
-  Was sie kostet und was es kostet, wenn sie fehlt“. Fachartikel auf den
+- **`/wordpress-wartung-kosten/`** (Dossier `wordpress-performance`): „WordPress-Wartung
+  Kosten: Was sie kostet und was ein stiller Ausfall kostet“. Fachartikel auf den
   Bausteinen, aus `assets/content/blog/wordpress-wartung-kosten.html` mit
   Seed-Version `2026-10-26-wartung-kosten-v1` angelegt
   (`inc/article-wordpress-wartung-kosten.php`), danach im Editor gepflegt.
+  Welle 3 aktualisiert ausgewählte Passagen und Metadaten per einmaliger Migration.
   Rechner `[hu_wartung_rechner]` (`inc/wartung-rechner.php`, eigenes CSS/JS,
-  nur auf Beiträgen mit dem Shortcode), Prüfliste `wartung-selbst`,
+  nur auf Beiträgen mit dem Shortcode), Ergebnis nach Eingabe der eigenen Werte,
+  Prüfliste `wartung-selbst`,
   FAQ-Schema mit fünf Fragen, Marktpreise über `hu_markt`, eigene Preise über
   `hu_price`. Titelbild `wordpress-wartung-kosten-hero.png`. Abschluss führt in
   die Projektanfrage mit Fokus `wartung`, Fließtext auf `/wordpress-wartung/`
@@ -1012,13 +1025,9 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   `utm_source` vom Varnish-/Seitencache ausnehmen und Cache leeren. Die
   Beispiel-URL war am 29.10.2026 vor dieser Änderung ein Cache-HIT; ein
   PHP-Hook allein zählt solche Treffer nicht. Details: `PRIVACY.md`.
-- Auswertung: Koko Analytics (Plugin, admin-owned, Tracking-Methode
-  `fingerprint`, cookielos) und das SEO-Cockpit im Admin (Search Console per
-  OAuth, Linkgraph, Lead-Attribution aus dem CRM). Das Cockpit besitzt zusätzlich
-  einen optionalen DataForSEO-Market-Intelligence-Layer für externe Keyword-,
-  Wettbewerber- und manuelle Live-SERP-Daten. Automatisch laufen nur gebündelte
-  Labs-Abfragen im Wochenrhythmus; Organic-/Maps-Live-Checks erfordern einen
-  expliziten Admin-Klick und erzeugen keinen Frontend-Footprint.
+- Koko Analytics (Plugin, admin-owned) misst Seitenaufrufe cookielos per
+  `fingerprint`. Die Search-Console-Auswertung wechselt mit dem
+  Cockpit-Rückbau ins externe Dashboard.
 - Öffentliche Besuche setzen keine Cookies und schreiben nichts in
   `localStorage` oder `sessionStorage`; kein Cookie-Banner. Formulare lesen die
   Herkunft erst beim Absenden aus der Formularseite (Adresse, utm-Parameter,
@@ -1095,6 +1104,8 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
 - 301 von `/<beitrag>/<autoren-slug>/` auf den Beitrag
   (`inc/post-permalink-author-redirect.php`, geprüft mit `npm run test:permalinks`).
   Greift nur, solange die Permalink-Struktur kein `%author%` enthält.
+  Am 2026-12-02 für `/checkfox-solar-waermepumpe-einordnung/hasim/` und
+  `/meta-ads-fuer-b2b/hasim/` live als direkte 301 auf die Elternseite bestätigt.
 - `410 Gone` (`nexus_get_retired_gone_paths()`): `/wordpress-seo-hannover/`,
   `/core-web-vitals/`, `/conversion-rate-optimization/`,
   `/wordpress-wartung-hannover/`, `/seo/`, `/kostenlose-tools/`, `/tools/`,

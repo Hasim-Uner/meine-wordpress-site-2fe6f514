@@ -15,6 +15,16 @@ get_header();
 $terms       = nexus_get_glossary_directory_items();
 $areas       = nexus_get_glossary_area_catalog();
 $project_url = hu_get_commercial_route( 'project_request', home_url( '/kontakt/' ) );
+
+$terms_by_slug = array_column( $terms, null, 'slug' );
+$relaunch_questions = array_intersect_key(
+	[
+		'staging'           => 'Wo testen Sie die neue Website vor dem Livegang?',
+		'301-weiterleitung' => 'Was passiert mit den alten Seitenadressen?',
+		'tracking-ereignis' => 'Wie prüfen Sie, ob Anfragen richtig gezählt werden?',
+	],
+	$terms_by_slug
+);
 ?>
 <div class="site-main doku glossary">
 	<div class="blatt">
@@ -23,6 +33,20 @@ $project_url = hu_get_commercial_route( 'project_request', home_url( '/kontakt/'
 			<h1>WordPress, SEO und Tracking<br class="glossary-wide-break"> einfach erklärt<span class="stempelfarbe">.</span></h1>
 			<p class="glossary-intro">Was bedeutet der Begriff? Wofür ist er wichtig? Kurze Erklärungen und Beispiele aus der Website-Praxis.</p>
 		</header>
+		<?php if ( $relaunch_questions ) : ?>
+			<section class="glossary-relaunch" aria-labelledby="glossary-relaunch-title">
+				<h2 id="glossary-relaunch-title">Sie planen einen WordPress-Relaunch?</h2>
+				<ul class="glossary-relaunch-topics" role="list">
+					<?php foreach ( $relaunch_questions as $slug => $question ) : ?>
+						<li>
+							<a class="satzlink" href="<?php echo esc_url( $terms_by_slug[ $slug ]['url'] ); ?>"><?php echo esc_html( $terms_by_slug[ $slug ]['title'] ); ?></a>
+							<p><?php echo esc_html( $question ); ?></p>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+				<p><a class="satzlink" href="<?php echo esc_url( home_url( '/website-relaunch/' ) ); ?>">Ratgeber zum Website-Relaunch</a></p>
+			</section>
+		<?php endif; ?>
 		<div class="glossary-directory" data-glossary-directory>
 			<div class="glossary-controls" data-glossary-controls hidden>
 				<div class="glossary-search">

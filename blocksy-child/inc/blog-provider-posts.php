@@ -37,7 +37,7 @@ function hu_get_lead_provider_posts_seed_data() {
 			'excerpt'          => 'Aroundhome aus Handwerker-Sicht eingeordnet: Erfahrungs-Recherche, Kosten-Logik, Verteilungsmechanik, Markenwirkung und die Alternative durch eigene Anfragesysteme.',
 			'tags'             => [ 'Solar Leads', 'Aroundhome', 'Photovoltaik', 'Vergleichsportal', 'Markteinordnung' ],
 			'markdown_content' => <<<'MD'
-> Hinweis: Dieser Beitrag ist eine eigene Markteinordnung aus Sicht eines Systemarchitekten für Anfragesysteme im Solar-/SHK-Markt. Er ist kein Erfahrungsbericht, keine Rechtsberatung und keine abschließende Bewertung einzelner Vertragsbedingungen. Alle Angaben beruhen auf öffentlich zugänglichen Informationen, marktüblichen Mechaniken und wirtschaftlicher Systemanalyse. Markenrechte verbleiben bei den jeweiligen Inhabern.
+> Dieser Beitrag ist eine eigene, anbieterunabhängige Markteinordnung für Solar- und SHK-Betriebe. Er ist kein Erfahrungsbericht, keine Rechtsberatung und keine abschließende Bewertung einzelner Vertragsbedingungen. Alle Angaben beruhen auf öffentlich zugänglichen Informationen. Markenrechte verbleiben bei den jeweiligen Inhabern.
 
 # Aroundhome Erfahrungen für Handwerker: Kosten und Einordnung des Vergleichsportal-Modells
 
@@ -65,9 +65,9 @@ Für Fachbetriebe ist die Einzelbewertung deshalb weniger aussagekräftig als di
 
 ## Was kostet Aroundhome für Handwerker?
 
-Konkrete Konditionen ergeben sich immer aus dem individuellen Vertrag – nach Gewerk, Region und Modell. Zur wirtschaftlichen Einordnung helfen die marktüblichen Spannen im PV-/Wärmepumpen-Segment, unabhängig vom konkreten Anbieter: **25 – 60 € pro geteiltem Datensatz** und **80 – 150 € pro exklusiver Anfrage**.
+Konkrete Konditionen ergeben sich immer aus dem individuellen Vertrag – nach Gewerk, Region und Modell.
 
-Entscheidend ist aber nicht der Stückpreis, sondern der **Preis pro Auftrag**: Bei 80 € pro Anfrage und 3 % Abschlussquote liegen die reinen Lead-Kosten bei rund 2.667 € pro gewonnenem Auftrag – Vertriebszeit nicht eingerechnet. Diese Rechnung sollte jeder Betrieb vor der Registrierung mit eigenen Zahlen durchspielen.
+Wirtschaftlich relevant ist der Preis pro Auftrag: Anfragepreis geteilt durch Ihre Abschlussquote, dazu die Vertriebszeit je Anfrage. Diese Rechnung gehört vor jede Registrierung, mit Ihren eigenen Zahlen.
 
 ## Wie das Vergleichsportal-Modell funktioniert
 
@@ -118,7 +118,7 @@ Das ist der zentrale Unterschied zu einem eigenen Anfragesystem: Bei eigener Sic
 ## Warnsignale, auf die Solarteure achten sollten
 
 - **Datensatz ohne ausreichende technische Information** (Dachgröße, Heizart)
-- **Reaktionszeit > 4 Stunden** – Auftrag faktisch verloren
+- **Verzögerte Rückmeldung** – erschwert den Erstkontakt
 - **Generische Projektbeschreibung** ohne klaren Kaufintent
 - **Vertrag mit Mindestabnahme** ohne Volumengarantie für qualifizierte Anfragen
 - **Keine klare Trennung zwischen exklusiven und geteilten Anfragen**
@@ -164,7 +164,7 @@ MD,
 			'excerpt'          => 'Wattfox aus Solarteur-Sicht eingeordnet: Erfahrungs-Recherche, Verteilungslogik, Kosten pro Auftrag, Reaktionszeit und die Ownership-Frage.',
 			'tags'             => [ 'Solar Leads', 'Wattfox', 'Photovoltaik', 'Lead-Anbieter', 'Markteinordnung' ],
 			'markdown_content' => <<<'MD'
-> Hinweis: Dieser Beitrag ist eine eigene Markteinordnung aus Sicht eines Systemarchitekten für Anfragesysteme im Solar-/SHK-Markt. Er ist kein Erfahrungsbericht, keine Rechtsberatung und keine abschließende Bewertung einzelner Vertragsbedingungen. Alle Angaben beruhen auf öffentlich zugänglichen Informationen, marktüblichen Mechaniken und wirtschaftlicher Systemanalyse. Markenrechte verbleiben bei den jeweiligen Inhabern.
+> Dieser Beitrag ist eine eigene, anbieterunabhängige Markteinordnung für Solar- und SHK-Betriebe. Er ist kein Erfahrungsbericht, keine Rechtsberatung und keine abschließende Bewertung einzelner Vertragsbedingungen. Alle Angaben beruhen auf öffentlich zugänglichen Informationen. Markenrechte verbleiben bei den jeweiligen Inhabern.
 
 # Wattfox Erfahrungen für Solarteure: Leads, Kosten und Markteinordnung
 
@@ -190,7 +190,7 @@ Statt Einzelrezensionen zu gewichten, sollten Solarteure drei Dinge prüfen, bev
 
 ## Was kosten Wattfox-Leads?
 
-Konkrete Preise ergeben sich aus dem individuellen Vertrag und lassen sich seriös nur dort klären. Zur Einordnung dienen die marktüblichen Spannen im PV-Segment, unabhängig vom konkreten Anbieter: **25 – 60 € pro geteiltem** und **80 – 150 € pro exklusivem Datensatz**. Wirtschaftlich relevant ist der Preis pro Auftrag: Bei 80 € pro Anfrage und 3 % Abschlussquote kostet ein gewonnener Auftrag allein an Lead-Kosten rund 2.667 €.
+Konkrete Preise ergeben sich aus dem individuellen Vertrag und lassen sich seriös nur dort klären. Wirtschaftlich relevant ist der Preis pro Auftrag: Anfragepreis geteilt durch Ihre Abschlussquote, dazu die Vertriebszeit je Anfrage. Diese Rechnung gehört vor jede Registrierung, mit Ihren eigenen Zahlen.
 
 ## Wie das Modell funktioniert (Markteinordnung)
 
@@ -199,7 +199,7 @@ Lead-Portale wie Wattfox sammeln Endkunden-Interessenten über eigene Marketing-
 - **Geteilte Datensätze**: Eine Anfrage wird an mehrere Fachbetriebe parallel verkauft. Niedrigerer Stückpreis, höherer Wettbewerb pro Endkunde.
 - **Exklusive Datensätze**: Eine Anfrage wird nur an einen Fachbetrieb weitergegeben. Höherer Stückpreis, weniger Wettbewerb pro Endkunde.
 
-Welches Modell ein konkreter Anbieter fährt, lässt sich nur durch den Vertrag im Einzelfall klären. Marktbreit werden im PV-Segment **80 – 150 € pro exklusivem Datensatz** und **25 – 60 € pro geteiltem Datensatz** als typische Spannen genannt. Entscheidend ist aber nicht der Stückpreis, sondern der Cost per Auftrag nach Reaktionszeit, Abschlussquote und Marge.
+Welches Modell ein konkreter Anbieter fährt, lässt sich nur durch den Vertrag im Einzelfall klären. Entscheidend ist aber nicht der Stückpreis, sondern der Cost per Auftrag nach Reaktionszeit, Abschlussquote und Marge.
 
 ## Drei Bewertungs-Dimensionen
 
@@ -209,7 +209,7 @@ Die zentrale Frage lautet: An wie viele Fachbetriebe wird derselbe Datensatz par
 
 ### 2. Preisstruktur
 
-Der reine Stückpreis ist nur die halbe Wahrheit. Wirtschaftlich relevant ist der **Cost per Auftrag** – also CPL geteilt durch Abschlussquote. Bei 80 € CPL und 3 % Abschlussquote liegen die reinen Lead-Kosten bei rund 2.667 € pro Auftrag.
+Der reine Stückpreis ist nur die halbe Wahrheit. Wirtschaftlich relevant ist der Preis pro Auftrag: Anfragepreis geteilt durch Ihre Abschlussquote, dazu die Vertriebszeit je Anfrage. Diese Rechnung gehört vor jede Registrierung, mit Ihren eigenen Zahlen.
 
 ### 3. Reaktionszeit
 
@@ -258,7 +258,7 @@ MD,
 			'excerpt'          => 'Sachliche Markteinordnung zu DAA im PV-Segment: Spezialisierung, Vorqualifizierung, Verteilungsmodell und Ownership-Frage.',
 			'tags'             => [ 'Solar Leads', 'DAA', 'Photovoltaik', 'Lead-Anbieter', 'Erneuerbare Energien' ],
 			'markdown_content' => <<<'MD'
-> Hinweis: Dieser Beitrag ist eine eigene Markteinordnung aus Sicht eines Systemarchitekten für Anfragesysteme im Solar-/SHK-Markt. Er ist kein Erfahrungsbericht, keine Rechtsberatung und keine abschließende Bewertung einzelner Vertragsbedingungen. Alle Angaben beruhen auf öffentlich zugänglichen Informationen, marktüblichen Mechaniken und wirtschaftlicher Systemanalyse. Markenrechte verbleiben bei den jeweiligen Inhabern.
+> Dieser Beitrag ist eine eigene, anbieterunabhängige Markteinordnung für Solar- und SHK-Betriebe. Er ist kein Erfahrungsbericht, keine Rechtsberatung und keine abschließende Bewertung einzelner Vertragsbedingungen. Alle Angaben beruhen auf öffentlich zugänglichen Informationen. Markenrechte verbleiben bei den jeweiligen Inhabern.
 
 # DAA Photovoltaik Leads: Markteinordnung des Branchen-Portal-Modells
 
@@ -301,7 +301,7 @@ Sobald derselbe Datensatz an mehrere Fachbetriebe verteilt wird, entsteht wieder
 
 ### 3. Cost per Auftrag (CPO) prüfen
 
-Wirtschaftlich relevant ist der **Cost per Auftrag**, nicht der reine Stückpreis. Bei einem CPL von 100 € und einer Abschlussquote von 4 % liegen die reinen Lead-Kosten bei rund 2.500 € pro Auftrag.
+Wirtschaftlich relevant ist der Preis pro Auftrag: Anfragepreis geteilt durch Ihre Abschlussquote, dazu die Vertriebszeit je Anfrage. Diese Rechnung gehört vor jede Registrierung, mit Ihren eigenen Zahlen.
 
 Bei geteilten Datensätzen kann ein fachlich guter Lead trotzdem teuer werden, wenn Reaktionsdruck, parallele Angebote und Vertriebsaufwand die Abschlussquote senken. Deshalb sollte jeder Lead-Kanal nicht nur nach CPL, sondern nach CPO, Marge und Vertriebszeit bewertet werden.
 
@@ -347,7 +347,7 @@ MD,
 			'excerpt'          => 'Checkfox aus Sicht von Solar- und Wärmepumpen-Betrieben eingeordnet: Seriositäts-Frage, Portal-Mechanik über viele Produktkategorien, Kosten-Logik und Ownership.',
 			'tags'             => [ 'Checkfox', 'Solar Leads', 'Wärmepumpe', 'Vergleichsportal', 'Markteinordnung' ],
 			'markdown_content' => <<<'MD'
-> Hinweis: Dieser Beitrag ist eine eigene Markteinordnung aus Sicht eines Systemarchitekten für Anfragesysteme im Solar-/SHK-Markt. Er ist kein Erfahrungsbericht, keine Rechtsberatung und keine abschließende Bewertung einzelner Vertragsbedingungen. Alle Angaben beruhen auf öffentlich zugänglichen Informationen, marktüblichen Mechaniken und wirtschaftlicher Systemanalyse. Markenrechte verbleiben bei den jeweiligen Inhabern.
+> Dieser Beitrag ist eine eigene, anbieterunabhängige Markteinordnung für Solar- und SHK-Betriebe. Er ist kein Erfahrungsbericht, keine Rechtsberatung und keine abschließende Bewertung einzelner Vertragsbedingungen. Alle Angaben beruhen auf öffentlich zugänglichen Informationen. Markenrechte verbleiben bei den jeweiligen Inhabern.
 
 # Checkfox für Solar- und Wärmepumpen-Betriebe: Seriosität, Mechanik und Markteinordnung
 
@@ -378,12 +378,12 @@ Diese Einordnung ersetzt keine eigene Prüfung des konkreten Vertrags. Sie liefe
 Breite Vergleichsportale bündeln Endkunden-Nachfrage über viele Produktkategorien und monetarisieren die Anfragen durch Vermittlung an angeschlossene Anbieter. Aus Sicht eines Solar- oder Wärmepumpen-Betriebs ergeben sich daraus drei strukturelle Eigenheiten:
 
 - **Breite statt Tiefe:** Die Reichweite entsteht kategorieübergreifend. Die technische Vorqualifizierung einer Solar- oder Wärmepumpen-Anfrage (Dachfläche, Bestandsheizung, Sanierungsstand) ist bei breiten Portalen strukturell schwerer abzubilden als bei branchenspezialisierten Anbietern.
-- **Verteilungslogik pro Vertrag:** Ob Anfragen exklusiv oder geteilt weitergegeben werden, klärt nur der Einzelvertrag. Marktüblich sind im PV-/Wärmepumpen-Segment **25 – 60 € pro geteiltem** und **80 – 150 € pro exklusivem Datensatz** – unabhängig vom konkreten Anbieter.
+- **Verteilungslogik pro Vertrag:** Ob Anfragen exklusiv oder geteilt weitergegeben werden, klärt nur der Einzelvertrag.
 - **Markenwirkung beim Portal:** Der Endkunde startet seine Reise beim Vergleichsportal. Vertrauen, Daten und Optimierungs-Learnings sammeln sich dort – nicht beim Fachbetrieb.
 
 ## Die Rechnung, die vor jedem Vertrag stehen sollte
 
-Wirtschaftlich relevant ist nicht der Stückpreis, sondern der **Preis pro Auftrag**. Bei 80 € pro Anfrage und einer marktüblichen Abschlussquote von 1 – 5 % auf geteilte Portal-Leads liegen die reinen Lead-Kosten schnell im vierstelligen Bereich pro gewonnenem Auftrag – Vertriebszeit nicht eingerechnet. Gerade beim beratungsintensiven Heizungstausch kommt die Qualifizierungsarbeit (Bestandsheizung, Gebäude, Fördersituation) oft nachgelagert auf den Betrieb zu.
+Wirtschaftlich relevant ist der Preis pro Auftrag: Anfragepreis geteilt durch Ihre Abschlussquote, dazu die Vertriebszeit je Anfrage. Diese Rechnung gehört vor jede Registrierung, mit Ihren eigenen Zahlen. Gerade beim beratungsintensiven Heizungstausch kommt die Qualifizierungsarbeit (Bestandsheizung, Gebäude, Fördersituation) oft nachgelagert auf den Betrieb zu.
 
 Wie diese Rechnung für Wärmepumpen-Anfragen im Detail aussieht, zeigt die Seite [Wärmepumpen-Leads kaufen – die Alternative](/waermepumpen-leads/); für Photovoltaik-Anfragen die Seite [Photovoltaik & Solar Leads kaufen – die Alternative](/solar-leads-kaufen-alternative/).
 
@@ -424,7 +424,7 @@ MD,
 			'excerpt'          => 'Sachliche Einordnung des regionalen Videomarketing-Modells am Beispiel Leadfluss: Markenwirkung, Exklusivität, Datenbesitz und eigene Infrastruktur.',
 			'tags'             => [ 'Solar Leads', 'Leadfluss', 'Photovoltaik', 'Regionalmarketing', 'Videomarketing' ],
 			'markdown_content' => <<<'MD'
-> Hinweis: Dieser Beitrag ist eine eigene Markteinordnung aus Sicht eines Systemarchitekten für Anfragesysteme im Solar-/SHK-Markt. Er ist kein Erfahrungsbericht, keine Rechtsberatung und keine abschließende Bewertung einzelner Vertragsbedingungen. Alle Angaben beruhen auf öffentlich zugänglichen Informationen, marktüblichen Mechaniken und wirtschaftlicher Systemanalyse. Markenrechte verbleiben bei den jeweiligen Inhabern.
+> Dieser Beitrag ist eine eigene, anbieterunabhängige Markteinordnung für Solar- und SHK-Betriebe. Er ist kein Erfahrungsbericht, keine Rechtsberatung und keine abschließende Bewertung einzelner Vertragsbedingungen. Alle Angaben beruhen auf öffentlich zugänglichen Informationen. Markenrechte verbleiben bei den jeweiligen Inhabern.
 
 # Leadfluss für Solarteure: Markteinordnung des regionalen Videomarketing-Modells
 
@@ -875,3 +875,114 @@ function hu_maybe_migrate_solar_provider_editor_content() {
 	}
 }
 add_action( 'init', 'hu_maybe_migrate_solar_provider_editor_content', 44 );
+
+/**
+ * Replace legacy provider claims without reserializing the article HTML.
+ *
+ * @param string   $content Stored post content.
+ * @param string[] $changes Log labels for the changed sentences.
+ * @return string
+ */
+function hu_clean_provider_editor_claims( $content, &$changes ) {
+	$notice = 'Dieser Beitrag ist eine eigene, anbieterunabhängige Markteinordnung für Solar- und SHK-Betriebe. Er ist kein Erfahrungsbericht, keine Rechtsberatung und keine abschließende Bewertung einzelner Vertragsbedingungen. Alle Angaben beruhen auf öffentlich zugänglichen Informationen. Markenrechte verbleiben bei den jeweiligen Inhabern.';
+	$cost   = 'Wirtschaftlich relevant ist der Preis pro Auftrag: Anfragepreis geteilt durch Ihre Abschlussquote, dazu die Vertriebszeit je Anfrage. Diese Rechnung gehört vor jede Registrierung, mit Ihren eigenen Zahlen.';
+
+	// Preserve Gutenberg comments, block tags and separators in Classic Editor copy.
+	$blocks = preg_split( '~(<!--.*?-->|</?(?:p|li|h[1-6]|blockquote|div|section|figure|figcaption|td|th|br)\b[^>]*>|\R{2,})~is', $content, -1, PREG_SPLIT_DELIM_CAPTURE );
+	if ( false === $blocks ) {
+		return $content;
+	}
+
+	$plain = static function ( $sentence ) {
+		return trim( html_entity_decode( strip_tags( $sentence ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	};
+	for ( $block = 0; $block < count( $blocks ); $block += 2 ) {
+		// Split at sentence whitespace, skipping inline HTML and dots within numbers.
+		$sentences = preg_split( '~<[^>]*>(*SKIP)(*F)|[.!?](?:</[a-z][a-z0-9]*\s*>)*\K((?:\s|&nbsp;|&#160;|&#x0*a0;)+)~iu', $blocks[ $block ], -1, PREG_SPLIT_DELIM_CAPTURE );
+		if ( false === $sentences ) {
+			continue;
+		}
+
+		for ( $i = 0; $i < count( $sentences ); $i += 2 ) {
+			$text = $plain( $sentences[ $i ] );
+			if ( preg_match( '~\bSystemarchitekt\p{L}*\b~iu', $text ) ) {
+				$sentences[ $i ] = $notice;
+				$changes[]       = 'Rollenhinweis';
+				// Replace the existing notice once, including its known follow-up sentences.
+				while ( isset( $sentences[ $i + 2 ] ) && preg_match( '~^(?:Er ist kein Erfahrungsbericht|Alle Angaben beruhen auf öffentlich zugänglichen Informationen|Markenrechte verbleiben bei den jeweiligen Inhabern)\b~u', $plain( $sentences[ $i + 2 ] ) ) ) {
+					array_splice( $sentences, $i + 1, 2 );
+				}
+			} elseif ( preg_match( '~(?<![\d.,])2[.,\h]?(?:667|500)\h*(?:€|Euro)~iu', $text ) ) {
+				$sentences[ $i ] = $cost;
+				$changes[]       = 'Beispielrechnung';
+				// Fold the former formula introduction into its replacement.
+				if ( $i >= 2 && preg_match( '~^Wirtschaftlich relevant ist der (?:Cost per Auftrag|Preis pro Auftrag)(?:[,\h.!?]|$)~u', $plain( $sentences[ $i - 2 ] ) ) ) {
+					array_splice( $sentences, $i - 2, 2 );
+					$i -= 2;
+				}
+			} elseif ( preg_match( '~(?<![\d.,])(?:25\h*[-–—−]\h*60|80\h*[-–—−]\h*150)\h*(?:€|Euro)~iu', $text ) ) {
+				$changes[] = 'Preisspanne';
+				if ( isset( $sentences[ $i + 1 ] ) ) {
+					array_splice( $sentences, $i, 2 );
+					$i -= 2;
+				} else {
+					array_splice( $sentences, max( 0, $i - 1 ) );
+				}
+			}
+		}
+		$blocks[ $block ] = implode( '', $sentences );
+	}
+
+	return implode( '', $blocks );
+}
+
+/** Apply the provider copy corrections once, via the regular post revision hooks. */
+function hu_maybe_migrate_provider_editor_claims() {
+	$option = 'hu_provider_posts_hygiene_2026_12';
+	if ( wp_installing() || wp_doing_ajax() || wp_doing_cron() || get_option( $option ) ) {
+		return;
+	}
+
+	global $wpdb;
+	// A connection-scoped lock prevents simultaneous first requests from saving twice.
+	$db_name = defined( 'DB_NAME' ) ? (string) DB_NAME : '';
+	$lock    = 'hu_provider_hygiene_' . md5( $db_name . '|' . $wpdb->options );
+	if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 0)', $lock ) ) ) {
+		return;
+	}
+
+	try {
+		$failed = false;
+		foreach ( [ 'wattfox-solar-leads-einordnung', 'daa-photovoltaik-leads-einordnung', 'leadfluss-pv-leads-einordnung' ] as $slug ) {
+			$id = hu_lead_provider_find_post_id_by_slug( $slug );
+			if ( ! $id ) {
+				continue;
+			}
+
+			$before  = (string) get_post_field( 'post_content', $id, 'raw' );
+			$changes = [];
+			$after   = hu_clean_provider_editor_claims( $before, $changes );
+			if ( $before === $after ) {
+				continue;
+			}
+
+			$result = wp_update_post( wp_slash( [ 'ID' => $id, 'post_content' => $after ] ), true );
+			if ( is_wp_error( $result ) || ! $result ) {
+				$failed = true;
+				error_log( '[HU Provider Hygiene] ' . $slug . ' – Speichern fehlgeschlagen' );
+				continue;
+			}
+
+			foreach ( $changes as $change ) {
+				error_log( '[HU Provider Hygiene] ' . $slug . ' – ' . $change );
+			}
+		}
+
+		if ( ! $failed ) {
+			update_option( $option, '1', false );
+		}
+	} finally {
+		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
+	}
+}
+add_action( 'init', 'hu_maybe_migrate_provider_editor_claims', 45 );

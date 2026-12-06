@@ -53,10 +53,10 @@ add_filter( 'document_title_parts', 'hu_document_title_overrides' );
  * @return string
  */
 function hu_get_homepage_title() {
-	// Rolle und Leistung vorn; Hannover bleibt in Metazeile, FAQ und Schema.
+	// Primärer Query-Owner "wordpress freelancer hannover" vorn im Title; H1 bleibt nutzenorientiert ohne Ortsnamen.
 	return (string) apply_filters(
 		'hu_homepage_seo_title',
-		'WordPress Freelancer: Websites & Tracking | Haşim Üner'
+		'WordPress Freelancer Hannover: Websites & Tracking | Haşim Üner'
 	);
 }
 
@@ -82,10 +82,12 @@ function hu_get_homepage_description() {
  * @return string
  */
 function hu_get_blog_archive_title() {
-	return (string) apply_filters(
-		'hu_blog_archive_seo_title',
-		'Blog: WordPress, Tracking, SEO & Conversion | Haşim Üner'
-	);
+	$paged = max( 1, (int) get_query_var( 'paged', 1 ) );
+	$title = $paged > 1
+		? sprintf( 'Blog — Seite %d: WordPress, Tracking, SEO & Conversion | Haşim Üner', $paged )
+		: 'Blog: WordPress, Tracking, SEO & Conversion | Haşim Üner';
+
+	return (string) apply_filters( 'hu_blog_archive_seo_title', $title, $paged );
 }
 
 /**
@@ -94,10 +96,12 @@ function hu_get_blog_archive_title() {
  * @return string
  */
 function hu_get_blog_archive_description() {
-	return (string) apply_filters(
-		'hu_blog_archive_seo_description',
-		'Analysen zu WordPress, technischem SEO, Tracking, Conversion und Leadökonomie. Dazu technische Praxis, Messmethoden und dokumentierte Projektarbeit.'
-	);
+	$paged       = max( 1, (int) get_query_var( 'paged', 1 ) );
+	$description = $paged > 1
+		? sprintf( 'Seite %d im Blog-Archiv: weitere Analysen zu WordPress, technischem SEO, Tracking, Conversion und dokumentierter Projektarbeit.', $paged )
+		: 'Analysen zu WordPress, technischem SEO, Tracking, Conversion und Leadökonomie. Dazu technische Praxis, Messmethoden und dokumentierte Projektarbeit.';
+
+	return (string) apply_filters( 'hu_blog_archive_seo_description', $description, $paged );
 }
 
 /**
@@ -233,10 +237,13 @@ function hu_get_forced_singular_seo_map() {
 			// bzw. mit doppelter Description ausgeliefert wurden (Semrush Site
 			// Audit 2026-07-08). Nur 'description' gesetzt: Titel bleiben unberührt.
 			'owned-leads-statt-ad-miete' => [
-				'description' => 'Von gemieteter Ad-Nachfrage zu eigenen Leads: Warum Owned-Lead-Infrastruktur B2B-Anbieter unabhängiger macht als Dauer-Budget bei Meta und Google Ads.',
+				'description' => 'Von gemieteter Reichweite zum eigenen B2B-Anfrageweg. Prüfen Sie, welche Kundendaten, Konten und Kontaktwege nach einer Kampagne bei Ihnen bleiben.',
 			],
 			'meta-ads-fuer-b2b' => [
-				'description' => 'Meta Ads für B2B: fünf Kampagnenstrukturen für planbare Anfragen statt teurer Reichweite — mit Consent, sauberem Tracking und CRM-Rückführung.',
+				'description' => 'Fünf Kampagnenstrukturen für B2B-Anfragen mit Meta Ads. Dazu die Voraussetzungen für sauberes Tracking und die Auswertung qualifizierter Leads.',
+			],
+			'wordpress-seo-keine-anfragen' => [
+				'description' => 'Sichtbarkeit ohne Anfragen? Finden Sie sieben typische Brüche zwischen Suchintention, Landingpage, Formular, Tracking und Vertriebsübergabe.',
 			],
 			'kontakt' => [
 				'title'       => hu_get_contact_offer_title(),
@@ -265,8 +272,8 @@ function hu_get_forced_singular_seo_map() {
 				'description' => sprintf( 'Bestehende WordPress-Website übernehmen und weiterentwickeln: Übernahme-Check für %s netto mit schriftlichem Befund, Prioritäten und Festpreis.', hu_freelancer_takeover_check_price() ),
 			],
 			'wordpress-wartung' => [
-				'title'       => sprintf( 'WordPress-Wartung mit Formularprüfung | %s/Monat', hu_maintenance_price() ),
-				'description' => sprintf( 'WordPress-Wartung für %1$s netto im Monat: Updates, Backups und monatlich eine echte Testanfrage. Reaktion bei Ausfall in %2$s, %3$s.', hu_maintenance_price(), hu_maintenance_outage_promise( 'short' ), hu_maintenance_outage_promise( 'window' ) ),
+				'title'       => sprintf( 'WordPress-Wartung mit Anfrage-Test | ab %s/Monat', hu_maintenance_price() ),
+				'description' => sprintf( 'WordPress-Wartung ab %s netto im Monat. Mit Updates, Backups und echter Testanfrage inklusive Prüfung von Zustellung und Tracking. Monatlich kündbar.', hu_maintenance_price() ),
 			],
 			'technisches-seo-wordpress' => [
 				'title'       => 'Technisches WordPress-SEO: Befund & Korrektur | Haşim Üner',
@@ -322,7 +329,7 @@ function hu_get_forced_singular_seo_map() {
 			],
 			'solar-leads-kaufen-alternative' => [
 				'title'       => 'Photovoltaik & Solar Leads kaufen? Alternative ohne Portale',
-				'description' => sprintf( 'Photovoltaik-, PV- oder Solar-Leads kaufen — oder eigene Anfragen aufbauen? Portal-Leads gehen an mehrere Betriebe. Case Study: %s niedrigerer CPL.', $e3_cpl_reduction ),
+				'description' => 'Vergleichen Sie gekaufte Solar-Leads und eigene Anfragen von der Vorqualifizierung bis zum Auftrag. Prüfen Sie Übergabe, Vertriebsaufwand und Kosten.',
 			],
 			'waermepumpen-leads' => [
 				'title'       => 'Wärmepumpen Leads kaufen? Alternative ohne Portale',
@@ -352,11 +359,15 @@ function hu_get_forced_singular_seo_map() {
 			'ga4-tracking-setup' => [
 				'title'       => sprintf( 'Conversion Tracking einrichten lassen: GA4 & Ads für %s', hu_tracking_price( 'measurement', 'setup' ) ),
 				'description' => sprintf(
-					'Conversion Tracking für B2B-Websites: GA4, GTM, Consent Mode und Google Ads, mit Testfällen geprüft und dokumentiert. Festpreis %1$s netto; Server-Side %2$s, mit Meta CAPI %3$s.',
+					'Conversion Tracking für B2B-Websites vom Freelancer: GA4, GTM, Consent Mode und Google Ads, mit Testfällen geprüft und dokumentiert. Festpreis %1$s netto; Server-Side %2$s, mit Meta CAPI %3$s.',
 					hu_tracking_price( 'measurement', 'setup' ),
 					hu_tracking_price( 'standard', 'setup' ),
 					hu_tracking_price( 'pro', 'setup' )
 				),
+			],
+			'glossar' => [
+				'title'       => 'Glossar: WordPress, SEO & Tracking erklärt | Haşim Üner',
+				'description' => 'Glossar für WordPress, SEO, Tracking und Conversion: kurze Begriffserklärungen und Beispiele aus der Website-Praxis.',
 			],
 			// Seit 2026-10-30: Title auf die Kaufformulierung ("einrichten
 			// lassen") plus Festpreis, weil die Search Console vor allem
@@ -371,21 +382,25 @@ function hu_get_forced_singular_seo_map() {
 			// Queries bleiben beim Owner /server-side-tracking-b2b/.
 			'server-side-tracking-gtm' => [
 				'title'       => 'Server-Side Tracking mit GTM: Architektur & Paralleltest',
-				'description' => 'Technischer Leitfaden zu Web-GTM, Server-GTM, Consent, Deduplizierung und Paralleltest. Umsetzung und Preise bleiben auf der Server-Side-Leistungsseite.',
+				'description' => 'So arbeiten Web-GTM und Server-GTM zusammen. Prüfen Sie im Paralleltest, welche Events ankommen, wie Consent greift und wo Duplikate entstehen.',
+			],
+			'wordpress-ttfb-google-ads-ladezeit' => [
+				'title'       => 'WordPress TTFB messen & optimieren: Was für Google Ads zählt',
+				'description' => 'So messen Sie die Server-Antwortzeit in WordPress, finden Engpässe bei Cache und Hosting und ordnen TTFB für Google Ads und den Qualitätsfaktor ein.',
 			],
 			'core-web-vitals-wachstum-seo-und-roas' => [
-				'title'       => 'Core Web Vitals in WordPress: messen & optimieren',
-				'description' => 'LCP, INP und CLS in WordPress mit Feld- und Labordaten einordnen, Engpässe priorisieren und Optimierungen ohne Ranking- oder Umsatzversprechen prüfen.',
+				'title'       => 'Core Web Vitals in WordPress: LCP, INP & CLS optimieren',
+				'description' => 'So messen Sie Ladezeit, Reaktionsfähigkeit und Layoutstabilität in WordPress mit Feld- und Labordaten und prüfen, welche Optimierung wirkt.',
 			],
-			// Diese Seite besitzt laut docs/seo/query-ownership.csv ausschliesslich
-			// Gewerbe-PV-Intent: "pv termine b2b", "pv leads gewerbe", "b2b
-			// photovoltaik". Das generische "Photovoltaik Leads" bleibt draussen,
-			// weil es der Solar-Money-Page gehoert. GSC 90d bis 2026-08-05 zeigt
-			// fuer "pv termine b2b" 148 Impressionen bei Ø-Position 7,95, aber
-			// keinen Klick; deshalb schaerfen Title und H1 Nutzen und Qualifizierung.
+			// GSC, 90 Tage (02.09.–02.12.2026): 873 Impressionen, 0 Klicks insgesamt.
+			// "pv termine b2b": 91 Impressionen auf Ø-Position 3,3, 0 Klicks.
+			// 90 Tage bis 05.08.2026: 148 Impressionen auf Pos. 7,95, ebenfalls ohne Klick.
+			// Das Snippet greift den Kauf-Intent auf und verspricht eine Qualitätsprüfung
+			// wie bei den Einordnungen zu Checkfox und Aroundhome.
+			// Zuständig nur für Gewerbe-PV. "Photovoltaik Leads" gehört der Solar-Money-Page.
 			'b2b-solar-leads' => [
-				'title'       => 'PV-Termine B2B: qualifizierte Gewerbe-PV-Anfragen',
-				'description' => 'PV-Termine B2B für Gewerbe-PV: Projektwert, Technik und Buying-Center vorqualifizieren. Eigener Anfrageweg statt Termine ohne Projektsubstanz.',
+				'title'       => 'PV-Termine B2B kaufen: Qualität prüfen, Alternative kennen',
+				'description' => 'Gekaufte Gewerbe-PV-Termine prüfen: welche Angaben vorab vorliegen müssen, woran schwache Termine erkennbar sind und wann ein eigener Anfrageweg trägt.',
 			],
 			'solar-leads-kosten-studie' => [
 				'title'       => 'Solar-Leads Kosten: CPL & Kosten pro Auftrag',
@@ -402,18 +417,31 @@ function hu_get_forced_singular_seo_map() {
 			// Seed-Version zu heben — ein Bump wuerde Live-Inhalte ueberschreiben.
 			'checkfox-solar-waermepumpe-einordnung' => [
 				'title'       => 'Checkfox seriös? Erfahrungen & Kosten für Solar-Betriebe',
-				'description' => 'Ist Checkfox seriös? Unabhängige Einordnung für Solar- & Wärmepumpen-Betriebe: Portal-Mechanik, Kosten-Logik und die Alternative zu gekauften Leads.',
+				'description' => 'Was steht im Checkfox-Vertrag? Prüfen Sie als Solar- oder Wärmepumpenbetrieb Verteilung, Reklamationsregeln und Kosten pro gewonnenem Auftrag.',
 			],
-			// Zweite Seite-1-URL ohne Klicks: 45 Impressionen auf Pos. 4,5–13,4
-			// (GSC 28d 2026-07-30), 0 Klicks. Der Seeder-Titel setzte "für
-			// Handwerker" vor den Klickgrund. Jetzt steht die staerkste Query
-			// vorn ("aroundhome kosten für handwerker", Pos. 4,5), dann
-			// Erfahrungen als zweiter Suchgrund. Ueberschreibt den Seeder-Wert
-			// aus blog-provider-posts.php, ohne die Seed-Version zu heben — ein
-			// Bump wuerde veroeffentlichte Editor-Copy ueberschreiben.
+			// GSC 90 Tage (02.09.–02.12.2026), Erfahrungs-Queries ohne Klicks:
+			// "aroundhome erfahrungen handwerker" (83 Impressionen, Pos. 11,8),
+			// "aroundhome solar erfahrungen" (37), "aroundhome erfahrung" (33)
+			// und "aroundhome erfahrungen" (23). "Erfahrungen" fehlte im Titel.
+			// Die Hauptquery "aroundhome kosten" (395 Impressionen, Pos. 6,7) bleibt vorn.
 			'aroundhome-solar-einordnung' => [
-				'title'       => 'Aroundhome Kosten für Handwerker: Lohnt sich das?',
-				'description' => 'Was kostet Aroundhome für Handwerker? Rechnen Sie Kosten pro Auftrag mit eigenen Zahlen und prüfen Sie Vertrag, Erfahrungen und Portal-Fit.',
+				'title'       => 'Aroundhome Kosten & Erfahrungen für Handwerker im Check',
+				'description' => 'Was kostet Aroundhome für Solar- und SHK-Betriebe wirklich? Erfahrungen einordnen, 4 Vertragsfragen prüfen und Kosten pro Auftrag selbst berechnen.',
+			],
+			'wattfox-solar-leads-einordnung' => [
+				'title'       => 'Wattfox Erfahrungen für Solarteure: Lead-Kosten & Verteilung',
+				'description' => 'Wattfox für Solarteure eingeordnet: Prüfen Sie, wie Anfragen verteilt werden, welche Konditionen im Vertrag stehen und was ein gewonnener Auftrag kostet.',
+			],
+			'daa-photovoltaik-leads-einordnung' => [
+				'title'       => 'DAA Photovoltaik-Leads: Kosten, Qualität & Verteilung',
+				'description' => 'DAA-Leads für Solarteure eingeordnet: Was die PV-Spezialisierung bringt und wie Sie Vorqualifizierung, Verteilung und Kosten pro Auftrag prüfen.',
+			],
+			'leadfluss-pv-leads-einordnung' => [
+				'title'       => 'Leadfluss für Solarteure: Video, Anfragen & Datenzugriff',
+				'description' => 'Wie Leadfluss mit regionalen Videos Anfragen gewinnt und was Solarteure zu Werbekonto, Landingpage und Kundendaten vorab klären sollten.',
+			],
+			'design-ist-mehr-als-aesthetik' => [
+				'description' => 'Wie Form den Blick lenkt, Orientierung schafft und Entscheidungen prägt. Ein Essay über Ästhetik und Funktion im Design von Websites und Interfaces.',
 			],
 			// Die Agenturseite hat keine Editor-Copy (Template-Route mit leerem
 			// post_content), lieferte also bis hierher weder Title noch
@@ -701,9 +729,9 @@ function hu_is_seo_cornerstone_article() {
  */
 function hu_get_seo_cornerstone_identity() {
 	return [
-		'headline'    => 'Technisches SEO für B2B: Performance, Tracking und Landingpages',
-		'title'       => 'Technisches B2B-SEO: Ladezeit, Tracking & Landingpages',
-		'description' => 'Technisches SEO im B2B: Crawlability, Core Web Vitals, Landingpage-Erfahrung und Tracking gemeinsam prüfen — ohne direkte SEO-zu-CPC-Versprechen.',
+		'headline'    => 'Technisches SEO im B2B: Was ein Audit prüft und wie Technik zu Anfragen führt',
+		'title'       => 'Technisches SEO im B2B: Audit-Umfang, Technik & Tracking',
+		'description' => 'Technisches SEO für B2B-Websites: Crawlability, Vorlagen, Core Web Vitals und Conversion-Tracking systematisch prüfen. Ohne Ranking-Versprechen.',
 	];
 }
 

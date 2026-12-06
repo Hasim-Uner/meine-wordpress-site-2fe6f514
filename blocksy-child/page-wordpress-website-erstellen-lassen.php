@@ -89,7 +89,7 @@ get_header();
             <div><span class="mono">Weitere Seiten</span><strong>ab <?php echo esc_html( $eur( HU_WEBSITE_PAGE_STANDARD ) ); ?></strong></div>
             <div><span class="mono">Basis-Umsetzung</span><strong><?php echo esc_html( $days( hu_website_quote( 1 )['components']['implementation'] ) ); ?>*</strong></div>
           </div>
-          <p class="aw-produktzeit" id="hero-bauzeit">Ihre Auswahl: <?php echo esc_html( $days( $quote['days'] ) ); ?> geplant.</p>
+          <p class="aw-produktzeit" id="hero-bauzeit">Konfigurator-Auswahl (<?php echo esc_html( (string) $quote['pages'] ); ?> Seiten): <?php echo esc_html( $days( $quote['days'] ) ); ?> geplant.</p>
           <p class="aw-produktnote">* bei fertigen, freigegebenen Inhalten</p>
           <a class="aw-produkt-cta" href="#angebot" data-track-action="website_offer_to_angebot" data-track-category="navigation">Produkt konfigurieren <span aria-hidden="true">→</span></a>
         </aside>
@@ -131,7 +131,7 @@ get_header();
         </ol>
       </div>
       <div class="aw-pruefung">
-        <p><strong>Vor der Abnahme:</strong> Mobile Darstellung, technische SEO-Basis, Anfrage-Strecke, Daten-Cockpit und Übergabe werden gemeinsam geprüft.</p>
+        <p><strong>Vor der Abnahme:</strong> Mobile Darstellung, technische SEO-Basis, Anfrage-Strecke, Daten-Cockpit und Übergabe werden gemeinsam geprüft. Wenn Sie Ihre <a href="/wordpress-agentur-hannover/">WordPress-Website in Hannover umsetzen lassen</a> möchten, finden Sie in der regionalen Leistungsübersicht passende Referenzen und Informationen zur Zusammenarbeit.</p>
         <div class="aktion">
           <a class="btn" href="#angebot" data-track-action="website_offer_system_to_scope" data-track-category="navigation" data-track-section="website_offer_system">Umfang und Preis wählen <span aria-hidden="true">→</span></a>
           <a class="btn btn--sekundaer" href="#lieferumfang" data-track-action="website_offer_quality_checklist" data-track-category="navigation">Lieferumfang ansehen <span aria-hidden="true">→</span></a>
@@ -144,7 +144,7 @@ get_header();
     <div class="wrap">
       <div class="aw-referenzen-kopf">
         <p class="mono">02 · Ein reales Projekt</p>
-        <h2 id="h-beleg">Nicht nur Website.<br>Der Anfrageweg dahinter.</h2>
+        <h2 id="h-beleg">Nicht nur Website. <br>Der Anfrageweg dahinter.</h2>
         <p class="lead">E3 New Energy zeigt die Arbeit, die über Gestaltung hinausgeht: Landingpages, technisches SEO, Tracking und die Strecke bis ins CRM.</p>
       </div>
       <div class="aw-projekte aw-projekte--fokus">
@@ -180,7 +180,7 @@ get_header();
 
   <section class="abschnitt aw-konfigurator" id="angebot" aria-labelledby="h-angebot">
     <div class="wrap">
-      <div class="aw-config-heading"><div><p class="mono">03 · Preis &amp; Umfang</p><h2 id="h-angebot" tabindex="-1">Wie viel Website brauchen Sie?</h2></div><p>Basisgestaltung ist enthalten.<br><strong>Seitentypen, Texte und Extras werden getrennt kalkuliert.</strong></p></div>
+      <div class="aw-config-heading"><div><p class="mono">03 · Preis &amp; Umfang</p><h2 id="h-angebot" tabindex="-1">Wie viel Website brauchen Sie?</h2></div><p>Basisgestaltung ist enthalten. <br><strong>Seitentypen, Texte und Extras werden getrennt kalkuliert.</strong></p></div>
       <noscript><p class="mikro">Beispiel: drei Seiten, Neubau, fertige Texte, ohne Extras. Nennen Sie Seitentypen und gewünschten Umfang in der Anfrage.</p></noscript>
       <div class="aw-config-grid">
         <div class="aw-config-controls">
