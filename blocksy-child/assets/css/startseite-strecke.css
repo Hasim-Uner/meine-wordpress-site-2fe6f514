@@ -1221,6 +1221,19 @@
 .st[data-st-final] .st-messtafel .st-kennzahlen dt { font-family: var(--serif); font-size: var(--grad-klein); text-transform: none; letter-spacing: 0; }
 .st[data-st-final] .st-messtafel .st-kennzahl { font-size: 1.65rem; color: var(--tinte); }
 .st[data-st-final] .st-messtafel .st-kennzahlen > div:first-child .st-kennzahl { color: var(--stempel); }
+@media (max-width: 1023px) {
+  .st[data-st-final] .st-fall > .st-messtafel { order: -1; }
+}
+@media (max-width: 767px) {
+  .st[data-st-final] .st-messtafel .st-kennzahlen { grid-template-columns: minmax(0, 1fr); }
+  .st[data-st-final] .st-messtafel .st-kennzahlen > div {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+  .st[data-st-final] .st-messtafel .st-kennzahlen dd { grid-area: 1 / 1; }
+  .st[data-st-final] .st-messtafel .st-kennzahlen dt { grid-area: 1 / 2; }
+}
 .st[data-st-final] .st-messtafel figcaption { margin-top: var(--s2); font-size: var(--grad-klein); line-height: 1.5; color: var(--grau); }
 .st[data-st-final] .st-folge { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--haar); }
 .st[data-st-final] .st-folge > p { max-inline-size: 34ch; font-family: var(--serif-display); font-size: 1.35rem; line-height: 1.3; }
