@@ -299,7 +299,7 @@ Regeln:
 - Lighthouse-Werte nur als Labtest bezeichnen; kein Ersatz für CrUX-/Felddaten
 - Öffentliche Referenzen müssen direkt prüfbar sein
 - Einstiegsschärfung 04.10.2026: Hero-Hauptaktion „Projekt anfragen“, leiser
-  Link „Leistungsumfang & Preise“, Kanonpreis als Klartext und Case-Link darunter.
+  Link „Leistungsumfang & Preise“, Kanonpreis als Klartext und Case-Link darunter. Der PV-Beleg nennt reine Werbekosten je eigener Anfrage und den Zeitpunkt. Nach der Angebotswahl erklärt der Fall die Übergabe an den Vertrieb.
   Bei aktivem Ersteinschätzungs-Versuch bleibt dieser Weg in Kopf, Fall und
   Abschluss und erhält nach den Angeboten eine deutliche Tafel mit Eingabe,
   Ergebnis/Passungsgrenze und Kanon-Antwortzeit. Keine zusätzliche

@@ -121,14 +121,14 @@
         else window.addEventListener('load', function () { window.setTimeout(ausNavigation, 0); }, { once: true });
     }
 
-    /* ── 6. Herkunftszeile im Hero ──────────────────────────── */
+    /* ── 6. Herkunftszeile im Prüfstand ──────────────────────────── */
 
-    /* Eine Zeile unter den Sonderwegen, nur wenn eine Quelle erkannt wird.
+    /* Eine Zeile im Prüfstand, nur wenn eine Quelle erkannt wird.
        Direktaufruf, leerer Verweis und die eigene Domain zeigen nichts.
        Kampagnenparameter haben Vorrang vor dem Verweis. Nur Textausgabe:
        auch untrusted Query-Werte werden weder HTML noch Link oder Anfrage.
        Das Element entsteht erst hier: ohne Skript gibt es keine Zeile. */
-    var heroAktionen = root.querySelector('[data-st-hero] [data-st-aktionen]');
+    var besuchsStation = root.querySelector('[data-st-besuch]');
     var QUELLEN = [
         [/(^|\.)gemini\.google\.com$/, 'Gemini'],
         [/(^|\.)google\.[a-z.]+$/, 'Google'],
@@ -165,19 +165,19 @@
         return quellName(host) || host;
     }
 
-    if (heroAktionen) {
+    if (besuchsStation) {
         var quelleText = herkunft().replace(/[\x00-\x1f\x7f]/g, ' ').replace(/\s+/g, ' ').trim();
         if (quelleText) {
             if (quelleText.length > 48) quelleText = quelleText.slice(0, 47) + '…';
             var zeile = document.createElement('p');
             var wert = document.createElement('span');
-            zeile.className = 'st-klein-label st-hero__herkunft';
-            wert.className = 'st-hero__quelle';
+            zeile.className = 'st-klein-label st-livegang__herkunft';
+            wert.className = 'st-livegang__quelle-wert';
             wert.textContent = quelleText;
             zeile.appendChild(document.createTextNode('Ihr Besuch kam über '));
             zeile.appendChild(wert);
             zeile.appendChild(document.createTextNode(' · zugeordnet ohne Cookie'));
-            heroAktionen.appendChild(zeile);
+            besuchsStation.appendChild(zeile);
         }
     }
 
