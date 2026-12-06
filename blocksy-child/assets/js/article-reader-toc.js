@@ -165,7 +165,8 @@
 
                 var a = document.createElement('a');
                 a.className = 'hu-toc__link';
-                a.href = '#' + k.h.id;
+                var sprungziel = k.h.closest('[data-toc-anchor][id]') || k.h;
+                a.href = '#' + sprungziel.id;
                 a.innerHTML = '<span class="hu-toc__nr" aria-hidden="true">' + zweistellig(i + 1) + '</span><span class="hu-toc__text"></span>';
                 a.querySelector('.hu-toc__text').textContent = k.titel;
                 if (k.titel !== text(k.h)) a.setAttribute('title', text(k.h));

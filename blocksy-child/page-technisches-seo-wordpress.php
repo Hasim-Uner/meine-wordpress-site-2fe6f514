@@ -45,7 +45,7 @@ get_header();
 			<div class="seo-angebot-text">
 				<p class="gegenstand">Prüfumfang nach Anlass</p>
 				<h2 class="kopf" id="technical-seo-scope-title">Was Ihre Seiten technisch ausbremst.</h2>
-				<p>Wir legen fest, welche URLs und Seitentypen geprüft werden. Ein einzelnes Problem braucht einen anderen Umfang als ein Relaunch oder ein großer redaktioneller Bestand.</p>
+				<p>Wir legen fest, welche URLs und Seitentypen geprüft werden. Ein einzelnes Problem braucht einen anderen Umfang als ein Relaunch oder ein großer redaktioneller Bestand. Wie Sie URL-Änderungen und Weiterleitungen vorbereiten, steht in der <a class="satzlink" href="<?php echo esc_url( home_url( '/website-relaunch/' ) ); ?>">Checkliste für den Website-Relaunch</a>.</p>
 			</div>
 			<dl class="seo-angebot-liste">
 				<div><dt>Erreichbarkeit und Indexierung</dt><dd>Statuscodes, Weiterleitungen, robots.txt, Indexierungsregeln, Canonicals und Sitemap. Welche Seite soll erreichbar sein, und welches Ziel soll in der Suche erscheinen?</dd></div>

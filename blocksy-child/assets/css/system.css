@@ -83,6 +83,7 @@
      tabellarischen Ziffern von IBM Plex Mono. */
   --serif: var(--theme-font-family, "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
   --serif-display: var(--theme-font-heading, "Satoshi", "Figtree", sans-serif);
+  --essay-display-font: Georgia, ui-serif, serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
 
   /* ── Mass ──────────────────────────────────────────────────────
@@ -253,6 +254,11 @@ body.nx-custom-header-active {
 
 .doku p { margin: 0; }
 .doku a { color: inherit; }
+
+.site-logo {
+  display: inline-block;
+  min-height: 24px;
+}
 
 .doku table {
   border-collapse: collapse;
@@ -716,7 +722,7 @@ body.nx-custom-header-active {
   padding-block: var(--s0);
   border-bottom: 1px solid var(--haar);
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   letter-spacing: 0.03em;
 }
 
@@ -749,7 +755,7 @@ body.nx-custom-header-active {
 
 .doku .protokoll.posten .z span {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: 0.75rem;
   white-space: normal;
   padding-top: 0.3em;
 }

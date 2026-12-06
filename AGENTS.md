@@ -38,7 +38,7 @@ Primary routes:
 - `agent-system-maintenance` — agent instructions, skill routing, context efficiency, skill tests.
 - `frontend-system` — HTML, CSS, JS, accessibility, browser APIs, UI craft, motion.
 - `seo-intelligence` — SEO triage, live QA, drift, internal links.
-- `seo-cockpit-dev` — SEO Cockpit implementation and diagnostics (modules, queues, GSC/Koko integration).
+- `seo-cockpit-dev` — SEO output, IndexNow and the retired SEO Cockpit migration.
 - `editorial-seo` — blog/archive/article UX, cornerstone content and editorial internal links.
 - `conversion-copy` — buyer research, teardown, sales copy, iterative copy improvement.
 - `offer-funnel-intelligence` — offer, proof, qualification, Marktcheck, funnel economics, retired-offer boundary.

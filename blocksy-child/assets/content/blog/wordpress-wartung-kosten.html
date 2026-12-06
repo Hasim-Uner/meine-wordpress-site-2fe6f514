@@ -2,9 +2,7 @@
   Produktionsfassung 1: Inhalt des Beitrags /wordpress-wartung-kosten/ (post_content).
   Copy ist freigegeben (26.10.2026). Nicht umformulieren.
   Eigene Preise kommen aus pricing-canon.php, fremde aus market-canon.php.
-  Die Beispielrechnung (15 Anfragen, 20 %, 2.000 €, 21 Tage → 4.200 €) ist eine
-  Rechnung, keine Messung, und entspricht den Voreinstellungen von
-  [hu_wartung_rechner] (inc/wartung-rechner.php). Wer eins ändert, ändert beides.
+  Der Rechner startet mit leeren Eingabefeldern. Der Wartungspreis kommt aus dem Preis-Kanon.
   Titel, Vorspann (Excerpt), Autor und Lesezeit liefert das Reader-Template.
 -->
 
@@ -12,11 +10,12 @@
 <ol>
 <li>Einstiegspakete für WordPress-Wartung kosten in Deutschland [hu_markt key="wp_wartung_einstieg"] netto im Monat. Dafür gibt es Updates und Backups.</li>
 <li>Der Monatspreis sagt wenig. Entscheidend ist, was nach dem Update geprüft wird. Die meisten Pakete prüfen, ob die Website erreichbar ist, nicht ob das Formular noch zustellt.</li>
+<li>Wer ein konkretes Angebot statt einer Marktübersicht sucht: Umfang und Preis meiner <a href="/wordpress-wartung/">WordPress-Wartung mit monatlichem Anfrage-Test</a> stehen auf der Leistungsseite.</li>
 <li>Teuer wird der Ausfall, den niemand sieht. Was er Ihr Unternehmen kostet, rechnen Sie unten mit Ihren eigenen Zahlen aus.</li>
 </ol>
 [/hu_kurz]
 
-<h2 id="kosten" data-toc="Kosten">Was kostet WordPress-Wartung?</h2>
+<h2 id="kosten" data-toc="Kosten">Was kostet WordPress-Wartung im Monat?</h2>
 
 <p>WordPress-Wartung kostet in Deutschland ab [hu_markt key="wp_wartung_einstieg"] netto im Monat für ein Einstiegspaket mit Updates und Backups. Englischsprachige Marktübersichten nennen für Geschäftswebsites [hu_markt key="wp_wartung_business_usd"] im Monat, für Shops deutlich mehr.</p>
 
@@ -30,7 +29,7 @@
 <tbody>
 <tr><td>Automatische Updates</td><td data-l="Was enthalten ist">Hoster oder WordPress spielen Updates selbst ein</td><td data-l="Was meist fehlt">Backup davor, jede Prüfung danach, ein Ansprechpartner</td><td data-l="Preis im Monat">im Hosting enthalten</td></tr>
 <tr><td>Einstiegspaket</td><td data-l="Was enthalten ist">Updates, Backups, Erreichbarkeit, oft Malware-Scan</td><td data-l="Was meist fehlt">Funktionsprüfung, zugesagte Reaktionszeit</td><td data-l="Preis im Monat">ab [hu_markt key="wp_wartung_einstieg"] netto</td></tr>
-<tr><td>Betreuung mit Prüfung</td><td data-l="Was enthalten ist">dazu Prüfung nach dem Update, schriftliche Reaktionszeit, Bericht</td><td data-l="Was meist fehlt">Inhaltsänderungen, sie laufen meist separat</td><td data-l="Preis im Monat">darüber, bei mir [hu_price key="maintenance_price"] netto</td></tr>
+<tr><td>Betreuung mit Prüfung</td><td data-l="Was enthalten ist">dazu Prüfung nach dem Update, schriftliche Reaktionszeit, Bericht</td><td data-l="Was meist fehlt">Inhaltsänderungen, sie laufen meist separat</td><td data-l="Preis im Monat">darüber, bei mir <a href="/wordpress-wartung/">WordPress-Wartung</a> für [hu_price key="maintenance_price"] netto</td></tr>
 <tr><td>Shop-Wartung</td><td data-l="Was enthalten ist">dazu Prüfung von Warenkorb, Kasse und Zahlungsarten</td><td data-l="Was meist fehlt">Notdienst, wenn nicht ausdrücklich vereinbart</td><td data-l="Preis im Monat">darüber, bei mir [hu_price key="maintenance_shop_price"] netto</td></tr>
 </tbody>
 </table>
@@ -48,7 +47,7 @@
 
 <p class="hu-leitsatz">Ein niedriger Preis ist nicht falsch. Er kauft nur eine andere Leistung.</p>
 
-<h2 id="leistungen" data-toc="Leistungen">Was gehört zu einer WordPress-Wartung?</h2>
+<h2 id="leistungen" data-toc="Leistungen">Was im Preis einer WordPress-Wartung stecken muss</h2>
 
 <p>Sieben Punkte gehören in jede Wartung einer Geschäftswebsite. Fehlt einer, wissen Sie, wofür der günstigere Preis steht.</p>
 
@@ -85,11 +84,11 @@
 
 [hu_wartung_rechner]
 
-<p>Ein Beispiel mit vorsichtigen Werten: 15 Anfragen im Monat, 20 % Abschlussquote, 2.000 € Deckungsbeitrag je Auftrag. Bleibt das Formular drei Wochen still, fehlen rund 10 Anfragen und 2 Aufträge. Das sind 4.200 € Deckungsbeitrag, mehr als eine Wartung für [hu_price key="maintenance_price"] im Monat im ganzen Jahr kostet.</p>
+<p>Die Rechnung dahinter: entgangene Anfragen im unbemerkten Zeitraum mal Abschlussquote mal Deckungsbeitrag je Auftrag. Rechnen Sie mit dem Deckungsbeitrag nach Material und Fremdleistung, nicht mit dem Umsatz. Dann sehen Sie, ob sich eine Wartung für [hu_price key="maintenance_price"] netto im Monat gegen einen einzigen stillen Ausfall rechnet.</p>
 
 <p>Gerechnet wird mit Deckungsbeitrag, nicht mit Umsatz. Umsatz macht jeden Ausfall dramatisch und jede Wartung billig. Ehrlich ist nur der Deckungsbeitrag.</p>
 
-<h2 id="vertrag" data-toc="Wartungsvertrag">Worauf achten Sie bei einem WordPress-Wartungsvertrag?</h2>
+<h2 id="vertrag" data-toc="Wartungsvertrag">WordPress-Wartungsvertrag: Sechs Stellen, die den Preis erklären</h2>
 
 <p>Ein Wartungsvertrag ist gut, wenn Sie nach dem Lesen wissen, was im Ernstfall passiert und was es kostet. Sechs Stellen entscheiden das.</p>
 
@@ -128,7 +127,7 @@
 
 <h3>Was kostet WordPress-Wartung im Monat?</h3>
 
-<p>WordPress-Wartung kostet in Deutschland ab [hu_markt key="wp_wartung_einstieg"] netto im Monat für ein Einstiegspaket. Betreuung mit Prüfung nach dem Update und zugesagter Reaktionszeit kostet mehr, Shops wegen des Kassentests noch einmal mehr.</p>
+<p>WordPress-Wartung kostet in Deutschland ab [hu_markt key="wp_wartung_einstieg"] netto im Monat für ein Einstiegspaket. Betreuung mit Prüfung nach dem Update und zugesagter Reaktionszeit kostet mehr, Shops wegen des Kassentests noch einmal mehr. Den Umfang und Preis meiner <a href="/wordpress-wartung/">WordPress-Wartung mit Anfrage-Test</a> finden Sie auf der Leistungsseite.</p>
 
 <h3>Ist ein WordPress-Wartungsvertrag Pflicht?</h3>
 
@@ -146,7 +145,7 @@
 
 <p>Eine bestehende Website lässt sich in Wartung geben. Rechnen Sie mit einer Prüfung der Installation vor dem Start, damit klar ist, wofür der Dienstleister Verantwortung übernimmt. Bei mir ist das der <a href="/wordpress-website-uebernehmen/">Übernahme-Check</a> für [hu_price key="freelancer_takeover_check_price"] netto.</p>
 
-[hu_abschluss variante="projekt" fokus="wartung" kicker="Wartung mit Anfrage-Test" titel="Wartung, die jeden Monat eine echte Testanfrage schickt." projekt_label="Wartung anfragen" track="blog_wartung_kosten"]Updates und Backups gehören dazu. Zusätzlich prüfe ich, ob Ihre Anfrage im Postfach ankommt und gezählt wird. [hu_price key="maintenance_price"] netto im Monat, zum Monatsende kündbar. <a href="/wordpress-wartung/">Was die Wartung mit Anfrage-Test umfasst</a>. Wie die Prüfung läuft, zeigt der <a href="/anfrage-monitor/">Anfrage-Monitor</a> an dieser Website jeden Morgen.[/hu_abschluss]
+[hu_abschluss variante="projekt" fokus="wartung" kicker="Wartung mit Anfrage-Test" titel="Wartung, die jeden Monat eine echte Testanfrage schickt." projekt_label="Wartung anfragen" track="blog_wartung_kosten"]Updates und Backups gehören dazu. Zusätzlich prüfe ich, ob Ihre Anfrage im Postfach ankommt und gezählt wird. [hu_price key="maintenance_price"] netto im Monat, zum Monatsende kündbar. <a href="/wordpress-wartung/">WordPress-Wartung mit Anfrage-Test ansehen</a>. Der <a href="/anfrage-monitor/">Anfrage-Monitor</a> zeigt den wöchentlichen Testlauf für hasimuener.de.[/hu_abschluss]
 
 [hu_quellen]
 <ol>

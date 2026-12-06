@@ -33,6 +33,25 @@ if ( 'page-solar-leads-kosten-studie.php' === $template ) {
 
 nav_test_use_context( $context );
 
+if ( 'page-solar-leads-kaufen-alternative.php' === $template ) {
+	require_once get_stylesheet_directory() . '/inc/article-covers.php';
+	$GLOBALS['nav_page_cover'] = hu_get_article_covers()['solar-leads-kaufen-alternative'];
+}
+
+function get_the_post_thumbnail( $post_id, $size, $attributes ) {
+	$cover = $GLOBALS['nav_page_cover'] ?? null;
+	if ( null === $cover ) {
+		return '';
+	}
+
+	return sprintf(
+		'<img src="%s" width="1600" height="840" alt="%s" loading="%s">',
+		esc_url( get_stylesheet_directory_uri() . '/' . $cover['asset'] ),
+		esc_attr( $cover['alt'] ),
+		esc_attr( $attributes['loading'] ?? 'eager' )
+	);
+}
+
 if ( ! function_exists( 'rest_url' ) ) {
 	function rest_url( $path ) { return home_url( '/wp-json/' . $path ); }
 }

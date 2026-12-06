@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $analysis_url = function_exists( 'hu_get_request_analysis_url' ) ? hu_get_request_analysis_url() : home_url( '/' );
+$energy_url   = function_exists( 'nexus_get_energy_systems_url' ) ? nexus_get_energy_systems_url() : home_url( '/solar-waermepumpen-leadgenerierung/' );
 $tco_url      = home_url( '/solar-leads-kaufen-alternative/#vergleich' );
 $solar_url    = home_url( '/solar-leads-kaufen-alternative/' );
 $heatpump_url = home_url( '/waermepumpen-leads/' );
@@ -101,14 +102,15 @@ $toc_items = [
 	// einen Seitenanfang in einen Chunk schneiden.
 	?>
 	<section class="hu-checkfox__section" id="kurzantwort" tabindex="-1" data-track-section="checkfox_short_answer">
-		<h2>Die kurze Antwort</h2>
+		<h2>Kurzantwort: Ist Checkfox seriös?</h2>
 		<p class="hu-checkfox__section-lead"><strong>Seriosität und Wirtschaftlichkeit sind zwei getrennte Fragen — und nur die zweite entscheidet, ob sich der Kanal für Sie lohnt.</strong></p>
+		<p>Diese Einordnung richtet sich an Solar-, Wärmepumpen- und SHK-Betriebe, die Checkfox als Anfragequelle prüfen, nicht an Endkunden auf Angebotssuche.</p>
 		<p>Ob ein Portal seriös arbeitet, prüfen Sie an belegbaren Merkmalen: Impressum, Datenschutzhinweise und ein Vertragswerk, das Exklusivität, parallele Empfänger, Reklamation und Kündigungsfrist regelt. Das können Sie vor der Unterschrift selbst nachsehen.</p>
 		<p>Ob sich der Kanal rechnet, zeigt eine andere Zahl: <strong>Anfragepreis geteilt durch Ihre Abschlussquote</strong> ergibt die Kosten pro gewonnenem Auftrag. Ein seriöser Anbieter kann für Ihren Betrieb trotzdem zu teuer sein — und ein günstiger Stückpreis rettet keine niedrige Abschlussquote.</p>
 	</section>
 
 	<section class="hu-checkfox__section" id="portal-kostenrechner" tabindex="-1" data-track-section="checkfox_calculator">
-		<h2>Kosten pro Auftrag berechnen</h2>
+		<h2>Checkfox Kosten: pro Auftrag rechnen, nicht pro Anfrage</h2>
 		<p class="hu-checkfox__section-lead">Der Stückpreis einer Anfrage sagt für sich genommen wenig. Entscheidend ist, was ein gewonnener Auftrag kostet: Anfragepreis geteilt durch Ihre Abschlussquote, plus die Vertriebszeit bis zum Abschluss.</p>
 		<?php if ( function_exists( 'hu_render_portal_cpo_calculator' ) ) : ?>
 			<?php echo hu_render_portal_cpo_calculator(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in renderer. ?>
@@ -177,6 +179,7 @@ $toc_items = [
 				</ul>
 			</div>
 		</div>
+		<p>Wie ein eigener Anfrageweg aufgebaut ist, zeigt die Seite <a href="<?php echo esc_url( $energy_url ); ?>" data-track-action="checkfox_to_energy_hub" data-track-category="internal_link" data-track-section="checkfox_process">eigenes Anfragesystem für Solar- und Wärmepumpen-Betriebe</a>.</p>
 	</section>
 
 	<?php
@@ -186,7 +189,7 @@ $toc_items = [
 	?>
 	<?php if ( ! empty( $checkfox_faqs ) ) : ?>
 		<section class="hu-checkfox__section" id="faq" tabindex="-1" data-track-section="checkfox_faq">
-			<h2>Häufige Fragen zu Checkfox</h2>
+			<h2>Häufige Fragen zu Checkfox: Erfahrungen und Kosten</h2>
 			<div class="hu-checkfox__faq">
 				<?php foreach ( $checkfox_faqs as $faq_item ) : ?>
 					<details

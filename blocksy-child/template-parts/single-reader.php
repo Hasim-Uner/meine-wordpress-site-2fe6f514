@@ -40,12 +40,14 @@ get_template_part( 'template-parts/blog-header' );
 		$is_design_aesthetics = $is_design_aesthetics_request;
 		$has_hero_image  = has_post_thumbnail();
 		$article_summary = wp_strip_all_tags( get_the_excerpt() );
-		if ( '' === $article_summary ) {
+		if ( $is_design_aesthetics ) {
+			$article_summary = 'Bevor wir einen Weg wählen, hat der Raum uns längst gezeigt, welche Wege wir sehen. Auf einer Website übernehmen Schrift, Kontrast und Abstand diese Aufgabe.';
+		} elseif ( '' === $article_summary ) {
 			$article_summary = wp_trim_words( wp_strip_all_tags( get_the_content() ), 30, '...' );
 		}
 		if ( $is_aroundhome_decision_request ) {
-			// Zwei-Satz-Antwort laut Bauplan; Quelle: Aroundhome-Partnerseite, Stand 29.10.2026.
-			$article_summary = 'Aroundhome nennt keinen festen Preis: Sie zahlen pro übermittelter Anfrage, der Betrag hängt vom Produkt ab und steht erst im Vertrag. Entscheidend ist, was Sie ein gewonnener Auftrag kostet, und das rechnen Sie unten in einer Minute aus.';
+			// Quelle: Aroundhome-Partnerseite, im Artikel unter „Quellen und Stand“ verlinkt.
+			$article_summary = 'Aroundhome veröffentlicht keinen Preis für Handwerker. Fachbetriebe zahlen einen Festpreis je übermittelter Anfrage. Die Höhe hängt vom angebotenen Produkt ab und ist erst im digitalen Vertragsprozess einsehbar. Eine Provision auf den Auftragsumsatz fällt nicht an. Der Preis für die Anfrage wird auch fällig, wenn daraus kein Auftrag entsteht.';
 		}
 		$reading_time = function_exists( 'nexus_get_reading_time' ) ? (int) nexus_get_reading_time() : 0;
 
@@ -95,7 +97,7 @@ get_template_part( 'template-parts/blog-header' );
 
 		if ( $is_provider_post ) {
 			$article_context = [
-				'eyebrow'         => __( 'Kurz beantwortet', 'blocksy-child' ),
+				'eyebrow'         => $is_aroundhome_decision_request ? __( 'Eigenes Angebot', 'blocksy-child' ) : __( 'Kurz beantwortet', 'blocksy-child' ),
 				'title'           => __( 'Seriosität und wirtschaftliche Eignung sind zwei verschiedene Fragen.', 'blocksy-child' ),
 				'text'            => __( 'Der Beitrag ordnet beides getrennt ein. Für Ihren Betrieb entscheidet am Ende der reale Preis pro gewonnenem Auftrag.', 'blocksy-child' ),
 				'primary_label'   => __( 'Portal-Zukauf und eigenen Anfrageweg vergleichen', 'blocksy-child' ),
@@ -201,15 +203,47 @@ get_template_part( 'template-parts/blog-header' );
 			];
 		}
 
-		$article_next_links = [];
-		if ( $category_url ) {
-			$article_next_links[] = [
-				'label' => sprintf( __( 'Mehr aus %s', 'blocksy-child' ), function_exists( 'hu_get_public_category_label' ) ? hu_get_public_category_label( $primary_cat ) : $primary_cat->name ),
-				'url'   => $category_url,
-			];
+		$hannover_article_links = [
+			'core-web-vitals-wachstum-seo-und-roas' => [
+				'paragraph_end' => 'bevor Plugins oder Hosting gewechselt werden.',
+				'sentence'      => 'Liegen die Engpässe im Theme oder in den Vorlagen, kann die %s gezielt an diesen Stellen ansetzen.',
+				'label'         => 'WordPress-Entwicklung in Hannover',
+			],
+			'b2b-landingpage-optimieren' => [
+				'paragraph_end' => 'Prüfen Sie vorher, ob sich diese Absichten schon im Einstieg unterscheiden lassen.',
+				'sentence'      => 'Steht danach ein Neuaufbau an, können Sie Seitenstruktur, Formular und Tracking gemeinsam mit einer %s planen.',
+				'label'         => 'WordPress-Agentur in Hannover',
+			],
+			'wordpress-ttfb-google-ads-ladezeit' => [
+				'paragraph_end' => 'Bevor Plugins, Hosting oder Server getauscht werden, braucht es eine belastbare Ausgangslage.',
+				'sentence'      => 'Bei %s helfen diese Messungen zu entscheiden, ob zuerst Hosting oder WordPress selbst untersucht werden sollte.',
+				'label'         => 'WordPress-Projekten in der Region Hannover',
+			],
+			'wordpress-wartung-kosten' => [
+				'paragraph_end' => 'Wer ohne Blick auf die Installation sofort einen Festpreis nennt, rechnet mit Ausnahmen im Kleingedruckten.',
+				'sentence'      => 'Zeigt die Prüfung größeren Änderungsbedarf, lässt sich die %s getrennt von der laufenden Wartung planen.',
+				'label'         => 'Weiterentwicklung Ihrer WordPress-Website in Hannover',
+			],
+			'website-relaunch' => [
+				'paragraph_end' => 'Dann fehlt die Vergleichsbasis, und sie lässt sich nicht nachholen.',
+				'sentence'      => 'Wer eine %s beauftragt, sollte diese Ausgangswerte und die Kriterien für die Abnahme ins Briefing aufnehmen.',
+				'label'         => 'WordPress-Agentur für einen Relaunch in Hannover',
+			],
+		];
+		$hannover_article_link = $hannover_article_links[ $post_slug ] ?? null;
+		$hannover_path = '/wordpress-agentur-hannover/';
+		$replace_hannover_next_link = $hannover_article_link
+			&& 'website-relaunch' !== $post_slug
+			&& $agentur_url === $article_context['primary_url'];
+		$has_hannover_article_link = false;
+		if ( $replace_hannover_next_link ) {
+			$article_context['primary_url'] = $hannover_path;
 		}
-		$article_next_links[] = [ 'label' => $article_context['primary_label'], 'url' => $article_context['primary_url'] ];
-		$article_next_links[] = [ 'label' => $article_context['secondary_label'], 'url' => $article_context['secondary_url'] ];
+		$context_bridge = [
+			'context'          => $article_context,
+			'is_provider_post' => $is_provider_post,
+			'is_solar_portal'  => $is_solar_portal_cta,
+		];
 		?>
 
 		<header class="nexus-article-hero nexus-article-hero--editorial<?php echo esc_attr( $is_design_aesthetics ? ' hu-design-hero' : '' ); ?>" data-track-section="article_hero" aria-labelledby="nexus-article-title">
@@ -220,11 +254,11 @@ get_template_part( 'template-parts/blog-header' );
 				</div>
 				<?php if ( $is_design_aesthetics ) : ?>
 					<h1 id="nexus-article-title" class="nexus-title hu-design-title">
-						<span class="hu-design-title__line">Design ist kein Geschmack.</span>
-						<span class="hu-design-title__line">Es ist Architektur.</span>
+						<span>Design ist kein Geschmack.</span>
+						<em>Es ist Architektur.</em>
 					</h1>
 				<?php elseif ( $is_aroundhome_decision_request ) : ?>
-					<h1 id="nexus-article-title" class="nexus-title">Aroundhome: Kosten für Handwerker</h1>
+					<h1 id="nexus-article-title" class="nexus-title">Aroundhome für Handwerker: Kosten, Erfahrungen und Vertragscheck</h1>
 				<?php else : ?>
 					<h1 id="nexus-article-title" class="nexus-title"><?php echo esc_html( get_the_title() ); ?></h1>
 				<?php endif; ?>
@@ -237,40 +271,20 @@ get_template_part( 'template-parts/blog-header' );
 				</div>
 			</div>
 
-			<?php if ( $is_design_aesthetics ) : ?>
-				<div class="hu-design-hero__visual" data-design-hero-visual aria-hidden="true">
-					<span class="hu-design-hero__grid"></span>
-					<span class="hu-design-hero__axis">FORM ↔ FUNKTION</span>
-					<span class="hu-design-hero__path hu-design-hero__path--a"></span>
-					<span class="hu-design-hero__path hu-design-hero__path--b"></span>
-					<span class="hu-design-hero__node hu-design-hero__node--a">01</span>
-					<span class="hu-design-hero__node hu-design-hero__node--b">02</span>
-					<span class="hu-design-hero__node hu-design-hero__node--c">03</span>
-					<span class="hu-design-hero__node hu-design-hero__node--d">04</span>
-					<span class="hu-design-hero__node hu-design-hero__node--e">05</span>
-					<div class="hu-design-hero__core">
-						<span>DESIGN</span>
-						<strong>Entscheidungs&shy;architektur</strong>
-						<em>Ästhetik wird wertvoll, wenn sie Orientierung erzeugt.</em>
-					</div>
-					<div class="hu-design-hero__legend">
-						<span><b>01</b> Wahrnehmung</span>
-						<span><b>02</b> Orientierung</span>
-						<span><b>03</b> Vertrauen</span>
-						<span><b>04</b> Handlung</span>
-						<span><b>05</b> Messung</span>
-					</div>
-				</div>
+			<?php if ( $is_design_aesthetics && $has_hero_image ) : ?>
+				<figure class="hu-design-hero__art" data-track-section="article_cover">
+					<?php the_post_thumbnail( 'full', [ 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async', 'sizes' => '(max-width: 680px) calc(100vw - 2.2rem), (max-width: 1296px) calc(100vw - 3.5rem), 1240px' ] ); ?>
+				</figure>
 			<?php endif; ?>
 		</header>
 
 		<?php
 		/*
-		 * Kein Titelbild auf den Portal-Entscheidungsseiten: post-visual.css wird
-		 * dort nicht geladen, das generierte Motiv blieb ein ungestylter Kasten.
+		 * Portal-Entscheidungsseiten zeigen das Beitragsbild, sofern vorhanden.
+		 * Das generierte Ersatzmotiv bleibt dort aus, da post-visual.css fehlt.
 		 */
 		?>
-		<?php if ( ! $is_design_aesthetics && ! $is_provider_decision_request ) : ?>
+		<?php if ( ! $is_design_aesthetics && ( $has_hero_image || ! $is_provider_decision_request ) ) : ?>
 		<figure class="nexus-article-cover nexus-reveal" data-track-section="article_cover">
 			<div class="nexus-hero-image<?php echo esc_attr( $has_hero_image ? '' : ' nexus-hero-image--generated' ); ?>">
 				<?php if ( $has_hero_image ) : ?>
@@ -282,18 +296,8 @@ get_template_part( 'template-parts/blog-header' );
 		</figure>
 		<?php endif; ?>
 
-		<?php if ( ! $is_design_aesthetics ) : ?>
-		<section class="nexus-article-context nexus-reveal<?php echo esc_attr( $is_provider_post ? ' nexus-article-context--provider' : '' ); ?>" data-track-section="article_context_bridge" aria-labelledby="nexus-article-context-title">
-			<div class="nexus-article-context__copy">
-				<span class="nexus-article-context__eyebrow"><?php echo esc_html( $article_context['eyebrow'] ); ?></span>
-				<h2 id="nexus-article-context-title" class="nexus-article-context__title"><?php echo esc_html( $article_context['title'] ); ?></h2>
-				<p class="nexus-article-context__text"><?php echo esc_html( $article_context['text'] ); ?></p>
-			</div>
-			<div class="nexus-article-context__actions">
-				<a class="nexus-article-context__link nexus-article-context__link--primary" href="<?php echo esc_url( $article_context['primary_url'] ); ?>"<?php if ( $is_solar_portal_cta ) : ?> data-track-action="cta_portal_to_sofortkontakt" data-track-category="lead_gen" data-track-section="article_context_bridge"<?php endif; ?>><?php echo esc_html( $article_context['primary_label'] ); ?></a>
-				<a class="nexus-article-context__link" href="<?php echo esc_url( $article_context['secondary_url'] ); ?>"<?php if ( $is_solar_portal_cta ) : ?> data-track-action="cta_portal_to_marktcheck" data-track-category="lead_gen" data-track-section="article_context_bridge"<?php endif; ?>><?php echo esc_html( $article_context['secondary_label'] ); ?></a>
-			</div>
-		</section>
+		<?php if ( ! $is_design_aesthetics && ! $is_aroundhome_decision_request ) : ?>
+			<?php get_template_part( 'template-parts/article-context-bridge', null, $context_bridge ); ?>
 		<?php endif; ?>
 
 		<div class="nexus-post-layout<?php echo esc_attr( $is_design_aesthetics ? ' nexus-post-layout--design-essay' : '' ); ?>">
@@ -317,18 +321,49 @@ get_template_part( 'template-parts/blog-header' );
 					<?php if ( $is_checkfox_decision_request ) : ?>
 						<?php get_template_part( 'template-parts/checkfox-decision-cockpit' ); ?>
 					<?php else : ?>
-						<?php get_template_part( 'template-parts/aroundhome-decision-cockpit' ); ?>
+						<?php get_template_part( 'template-parts/aroundhome-decision-cockpit', null, [ 'context_bridge' => $context_bridge ] ); ?>
 					<?php endif; ?>
 				</div>
 			<?php else : ?>
 				<article class="nexus-article-content" id="article-content" data-track-section="article_content">
-					<?php the_content(); ?>
+					<?php
+					if ( $hannover_article_link ) {
+						// Editor-owned articles keep their stored content and the regular WordPress filters.
+						ob_start();
+						the_content();
+						$article_html = (string) ob_get_clean();
+						$paragraph_end = $hannover_article_link['paragraph_end'] . '</p>';
+						if ( 1 === substr_count( $article_html, $paragraph_end ) ) {
+							$link = sprintf( '<a href="%s">%s</a>', esc_url( $hannover_path ), esc_html( $hannover_article_link['label'] ) );
+							$sentence = sprintf( esc_html( $hannover_article_link['sentence'] ), $link );
+							$article_html = str_replace( $paragraph_end, $hannover_article_link['paragraph_end'] . ' ' . $sentence . '</p>', $article_html );
+							$has_hannover_article_link = true;
+						}
+						echo $article_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_content() output plus the escaped link sentence.
+					} else {
+						the_content();
+					}
+					?>
 
 				</article>
 			<?php endif; ?>
 		</div>
 
 		<?php if ( ! $is_design_aesthetics ) : ?>
+		<?php
+		$article_next_links = [];
+		if ( $category_url ) {
+			$article_next_links[] = [
+				'label' => sprintf( __( 'Mehr aus %s', 'blocksy-child' ), function_exists( 'hu_get_public_category_label' ) ? hu_get_public_category_label( $primary_cat ) : $primary_cat->name ),
+				'url'   => $category_url,
+			];
+		}
+		// Keep the existing link if an editor has changed the destination paragraph.
+		if ( ! ( $replace_hannover_next_link && $has_hannover_article_link ) ) {
+			$article_next_links[] = [ 'label' => $article_context['primary_label'], 'url' => $article_context['primary_url'] ];
+		}
+		$article_next_links[] = [ 'label' => $article_context['secondary_label'], 'url' => $article_context['secondary_url'] ];
+		?>
 		<section class="nexus-article-next" data-track-section="article_next_steps" aria-labelledby="nexus-article-next-heading">
 			<span class="nexus-article-next__eyebrow"><?php esc_html_e( 'Weiterarbeiten', 'blocksy-child' ); ?></span>
 			<h2 id="nexus-article-next-heading" class="nexus-article-next__title"><?php esc_html_e( 'Nächster sinnvoller Schritt.', 'blocksy-child' ); ?></h2>

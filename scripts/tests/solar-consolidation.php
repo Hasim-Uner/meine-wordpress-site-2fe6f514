@@ -39,4 +39,19 @@ $future_seed = hu_lead_provider_format_inline_markdown( '[Kosten](/solar-leads-k
 solar_check( str_contains( $future_seed, '<a href="' . home_url( '/solar-leads-kosten-studie/' ) . '">' ), 'Future seeds support root-relative internal links' );
 $label = '<p>[TCO-Vergleich Portal-Leads vs. eigenes Anfragesystem über 24 Monate](/eigene-leadgenerierung-vs-portale/)</p>';
 solar_check( ! str_contains( hu_normalize_solar_provider_editor_content( $label ), 'über 24 Monate' ), 'Known provider anchor describes the retained comparison' );
+
+$tracked_link = '<a href="/solar-waermepumpen-leadgenerierung/#marktcheck" data-track-action="market_check">Marktcheck</a>';
+$provider_copy = '<!-- wp:quote --><blockquote><p>Hinweis: Dieser Beitrag ist eine Einordnung aus Sicht eines Systemarchitekten für Anfrage-Systeme. Er ist kein Erfahrungsbericht. Alle Angaben beruhen auf öffentlich zugänglichen Informationen, marktüblichen Mechaniken und wirtschaftlicher Systemanalyse. Markenrechte verbleiben bei den jeweiligen Inhabern.</p></blockquote><!-- /wp:quote -->'
+	. '<p>Konkrete Preise stehen im Vertrag. Marktüblich sind <strong>25&nbsp;&ndash;&nbsp;60&nbsp;&euro;</strong> und <strong>80–150 €</strong>. Fragen zum Vertrag bleiben. Wirtschaftlich relevant ist der Preis pro Auftrag: Beispiel mit 2.667&nbsp;€.</p>'
+	. '<p>Wirtschaftlich relevant ist der <strong>Cost per Auftrag</strong>. Beispiel mit <strong>2&#8239;500</strong>&nbsp;Euro.</p>'
+	. '<p>Ein Satz mit ' . $tracked_link . '. Der Link bleibt.</p>';
+$changes = [];
+$cleaned = hu_clean_provider_editor_claims( $provider_copy, $changes );
+solar_check( [ 'Rollenhinweis', 'Preisspanne', 'Beispielrechnung', 'Beispielrechnung' ] === $changes, 'Provider hygiene records each corrected sentence' );
+solar_check( 1 === substr_count( $cleaned, 'Alle Angaben beruhen auf öffentlich zugänglichen Informationen.' ) && ! str_contains( $cleaned, 'Systemarchitekten' ), 'The notice is replaced without duplicate qualifications' );
+solar_check( str_contains( $cleaned, '<p>Konkrete Preise stehen im Vertrag. Fragen zum Vertrag bleiben.' ) && ! str_contains( $cleaned, '&euro;' ), 'The range sentence is removed and surrounding contract copy is preserved' );
+solar_check( 2 === substr_count( $cleaned, 'Anfragepreis geteilt durch Ihre Abschlussquote' ) && ! str_contains( $cleaned, 'Beispiel mit' ) && ! str_contains( $cleaned, 'Cost per Auftrag' ), 'Cost examples and their formula introductions are replaced' );
+solar_check( str_contains( $cleaned, '<!-- wp:quote --><blockquote><p>' ) && str_contains( $cleaned, '<p>Ein Satz mit ' . $tracked_link . '. Der Link bleibt.</p>' ), 'Block markup and tracked link stay byte-identical' );
+$changes = [];
+solar_check( $cleaned === hu_clean_provider_editor_claims( $cleaned, $changes ) && [] === $changes, 'Content hygiene is idempotent and reports no hits on retry' );
 echo "OK solar-consolidation\n";

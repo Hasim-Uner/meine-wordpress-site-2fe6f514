@@ -106,7 +106,7 @@ $projects = [
 		'url'    => 'https://civaka-azad.org/',
 		'name'   => 'civaka-azad.org',
 		'kind'   => 'Redaktionelle Website',
-		'detail' => 'Informationsarchitektur, Navigation und Archive für einen großen Inhaltsbestand.',
+		'detail' => 'Ich habe Navigation und Archive so gegliedert, dass Leser die Beiträge zu einem Thema an einer Stelle finden.',
 		'track'  => 'agentur_proof_project_civaka_azad',
 	],
 	[
@@ -178,7 +178,10 @@ get_header();
 <div class="site-main doku agentur-decision" data-track-page="wordpress_agentur_hannover_decision">
 	<header class="kopfteil" data-track-section="agentur_hero">
 		<div class="blatt">
-			<p class="gegenstand">WordPress Agentur Hannover · ein Ansprechpartner</p>
+			<div class="agentur-person">
+				<img class="agentur-person__portrait" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/hasim-freelancer-portrait-112.webp' ); ?>" width="56" height="56" alt="Haşim Üner, WordPress-Entwickler aus Pattensen bei Hannover" decoding="async">
+				<p class="gegenstand">WordPress Agentur Hannover · ein Ansprechpartner</p>
+			</div>
 			<h1>WordPress Agentur Hannover. Ein Ansprechpartner, der selbst baut.</h1>
 			<p class="aufriss">
 				<span class="erst">Websites, Relaunches und Landingpages mit WordPress.</span>
@@ -189,7 +192,7 @@ get_header();
 				<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cta_agentur_hero_project" data-track-category="lead_gen">
 					Projekt einordnen <span class="pf" aria-hidden="true">→</span>
 				</a>
-				<a class="tun still" href="<?php echo esc_url( $website_url ); ?>" data-track-action="cta_agentur_hero_website" data-track-category="navigation">Website-Angebot ansehen</a>
+				<a class="tun still" href="<?php echo esc_url( $website_url . '#angebot' ); ?>" data-track-action="cta_agentur_hero_website" data-track-category="navigation">Umfang und Preis Ihrer Website berechnen</a>
 			</div>
 
 			<a class="agentur-proofline" href="<?php echo esc_url( $case_url ); ?>" data-track-action="agentur_hero_case" data-track-category="proof">

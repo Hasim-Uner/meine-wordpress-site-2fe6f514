@@ -334,6 +334,22 @@ get_header();
 				<a href="<?php echo esc_url( $cost_study_url ); ?>" data-track-action="source_cost_study" data-track-category="proof" data-track-section="vergleich">Kostenrechnung und Methodik</a>
 				<a href="<?php echo esc_url( $e3_url ); ?>" data-track-action="source_case_study" data-track-category="proof" data-track-section="vergleich">eigene Case-Zahlen</a>
 			</div>
+			<?php
+			$comparison_cover = get_the_post_thumbnail(
+				get_queried_object_id(),
+				'medium_large',
+				[
+					'loading'  => 'lazy',
+					'decoding' => 'async',
+					'sizes'    => '(max-width: 800px) 90vw, 736px',
+				]
+			);
+			?>
+			<?php if ( '' !== $comparison_cover ) : ?>
+				<figure class="hu-buy__cover" data-track-section="article_cover">
+					<?php echo $comparison_cover; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress thumbnail markup. ?>
+				</figure>
+			<?php endif; ?>
 		</div>
 	</section>
 

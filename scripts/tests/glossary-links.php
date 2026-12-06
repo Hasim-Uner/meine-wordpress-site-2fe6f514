@@ -64,6 +64,12 @@ glossary_link_check( strpos( nexus_glossary_link( 'attribution', '<img onerror="
 glossary_link_check( nexus_glossary_link( 'does-not-exist', '<b>Text</b>' ) === '&lt;b&gt;Text&lt;/b&gt;', 'Missing term keeps escaped wording.' );
 glossary_link_check( nexus_glossary_explain_text( '<script>CRM</script>', 'crm' ) !== '<script>CRM</script>', 'Plain-text fields never become untrusted HTML.' );
 glossary_link_check( strpos( nexus_glossary_term_shortcode( [ 'slug' => 'crm' ], 'CRM' ), '/glossar/crm/' ) !== false, 'Editor opt-in uses the same component.' );
+$redirect_term = nexus_get_glossary_definition( '301-weiterleitung' );
+$redirect_html = nexus_get_glossary_term_content_html( $redirect_term, false );
+glossary_link_check(
+	str_contains( $redirect_html, '<a href="/website-relaunch/#pflicht">Anleitung zur SEO-Absicherung beim Website-Relaunch</a>' ),
+	'The 301 example links directly to the SEO section of the relaunch guide.'
+);
 
 $GLOBALS['nav_glossary_posts']['crm']->post_status = 'draft';
 unset( $GLOBALS['nexus_glossary_post_lookup'] );
