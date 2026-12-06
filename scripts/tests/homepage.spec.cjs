@@ -55,10 +55,10 @@ for (const width of [360, 768, 1024, 1440]) {
     // The visit protocol is gone; the portrait stands in its place without lazy loading.
     await expect(page.locator('[data-st-protokoll], [data-st-etikett], [data-st-signal], #eignung')).toHaveCount(0);
     const portrait = page.locator('#klick .st-hero__meta img.st-hero__portrait');
-    await expect(portrait).toHaveAttribute('src', /hasim-freelancer-portrait-480x600\.webp$/);
+    await expect(portrait).toHaveAttribute('src', /hasim-portrait-office-440x550\.webp$/);
     await expect(portrait).toHaveAttribute('fetchpriority', 'high');
-    await expect(portrait).toHaveAttribute('width', '480');
-    await expect(portrait).toHaveAttribute('height', '600');
+    await expect(portrait).toHaveAttribute('width', '440');
+    await expect(portrait).toHaveAttribute('height', '550');
     await expect(portrait).not.toHaveAttribute('loading', /.*/);
     expect(await portrait.getAttribute('alt')).toContain('Haşim Üner');
     await expect(page.locator('#anfrage img')).toHaveCount(0);

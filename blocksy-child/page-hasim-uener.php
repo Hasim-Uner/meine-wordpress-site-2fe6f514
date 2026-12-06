@@ -31,7 +31,14 @@ $github_url   = 'https://github.com/Hasim-hannover';
 $blog_url     = 'https://hasimuener.org/';
 $repo_url     = 'https://github.com/Hasim-Uner/meine-wordpress-site-2fe6f514';
 
-$portrait_url = get_stylesheet_directory_uri() . '/assets/img/hasim-portrait-office-440x550.webp';
+$portrait_alt = 'Haşim Üner, WordPress-Entwickler aus Pattensen bei Hannover';
+$portrait_html = wp_get_attachment_image( 15933, 'full', false, [
+	'alt'           => $portrait_alt,
+	'sizes'         => '(max-width: 720px) min(100vw, 24rem), (max-width: 960px) 20rem, 27rem',
+	'loading'       => false,
+	'fetchpriority' => 'high',
+	'decoding'      => 'async',
+] );
 
 $e3_canon    = function_exists( 'hu_e3_canon' ) ? hu_e3_canon() : [];
 $e3_case_url = $e3_canon['url'] ?? home_url( '/case-study-solar-leadgenerierung/' );
@@ -55,7 +62,11 @@ get_header();
 
 			<figure class="about-portrait">
 				<div class="about-portrait-frame">
-					<img src="<?php echo esc_url( $portrait_url ); ?>" width="440" height="550" alt="Haşim Üner, WordPress-Entwickler aus Pattensen bei Hannover" fetchpriority="high" decoding="async">
+					<?php if ( $portrait_html ) : ?>
+						<?php echo $portrait_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Generated and escaped by WordPress. ?>
+					<?php else : ?>
+						<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/hasim-portrait-office-440x550.webp' ); ?>" width="440" height="550" alt="<?php echo esc_attr( $portrait_alt ); ?>" fetchpriority="high" decoding="async">
+					<?php endif; ?>
 					<div class="about-portrait-signal" aria-hidden="true">
 						<span class="about-portrait-dot"></span>
 						<span>Website als System</span>
