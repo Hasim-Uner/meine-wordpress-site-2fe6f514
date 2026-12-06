@@ -208,6 +208,7 @@ get_header();
               <p class="aw-hinweis">Bis zu <?php echo esc_html( (string) HU_WEBSITE_CALCULATOR_MAX ); ?> Inhaltsseiten im Rechner. Impressum, Datenschutz, Danke- und 404-Seite sind dabei und zählen nicht mit.</p>
               <p class="aw-art-frage" id="art-frage">Neue Website oder bestehende ablösen?</p>
               <div class="art" data-website-controls hidden role="group" aria-labelledby="art-frage"><button type="button" data-art="neubau" aria-pressed="true">Neubau</button><button type="button" data-art="relaunch" aria-pressed="false">Relaunch <small>bestehende Website ersetzen · +<?php echo esc_html( $days( $rules['days']['relaunch'] ) ); ?></small></button></div>
+              <p class="aw-hinweis">Beim Relaunch bleibt Ihre bisherige Website online, bis Sie die neue freigeben. Die Weiterleitungen für jede alte URL prüfe und dokumentiere ich vor dem Livegang.</p>
             </fieldset>
             <fieldset class="aw-feld aw-inhalte">
               <legend><span class="aw-schritt">02</span> Texte</legend>
