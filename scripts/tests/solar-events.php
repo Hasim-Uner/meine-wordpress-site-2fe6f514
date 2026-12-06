@@ -72,6 +72,29 @@ $r = nexus_record_solar_event( new SolarRequest( array_merge( $valid, [ 'event' 
 solar_check( 202 === $r->status, 'General content click may have no door' );
 echo "PASS bounded vocabulary, day and exact private-free payload\n";
 
+$contact = [ 'event' => 'step_message', 'door' => 'ohne_thema', 'page' => '/kontakt/', 'day' => gmdate( 'Y-m-d' ) ];
+foreach ( nexus_contact_event_variants() as $variant ) {
+	foreach ( nexus_contact_event_names() as $event ) {
+		solar_reset();
+		$r = nexus_record_solar_event( new SolarRequest( array_merge( $contact, [ 'event' => $event, 'door' => $variant ] ) ) );
+		solar_check( 202 === $r->status, "Contact $event/$variant accepted" );
+		solar_check( [ $contact['day'], $event, $variant, '/kontakt/' ] === $GLOBALS['wpdb']->writes[0][1], 'Contact counter keeps four anonymous dimensions' );
+	}
+}
+$contact_rejected = [
+	[ 'door' => '' ], [ 'door' => 'marktcheck' ], [ 'event' => 'form_step_two' ], [ 'event' => 'chapter_jump' ],
+	[ 'event' => 'step_unknown' ], [ 'page' => '/kontakt/?type=project' ], [ 'page' => '/kontakt' ],
+];
+foreach ( $contact_rejected as $changes ) {
+	solar_reset();
+	$r = nexus_record_solar_event( new SolarRequest( array_merge( $contact, $changes ) ) );
+	solar_check( 400 === $r->status && ! $GLOBALS['wpdb']->writes, 'Contact vocabulary is separate from the Solar vocabulary' );
+}
+solar_reset();
+$r = nexus_record_solar_event( new SolarRequest( array_merge( $valid, [ 'door' => 'ohne_thema' ] ) ) );
+solar_check( 400 === $r->status && ! $GLOBALS['wpdb']->writes, 'Contact variants are not Solar doors' );
+echo "PASS contact steps use their own bounded vocabulary\n";
+
 foreach ( [ 'origin', 'site' ] as $property ) {
 	solar_reset();
 	$request = new SolarRequest( $valid );

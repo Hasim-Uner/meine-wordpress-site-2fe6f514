@@ -10,6 +10,15 @@
         var submitButton = form.querySelector('[data-contact-submit]');
         var endpoint = window.NexusContactConfig && window.NexusContactConfig.restEndpoint;
         var typeInputs = form.querySelectorAll('[data-contact-type-input]');
+
+        // Meldet den Verlauf an contact-events.js (anonyme Tageszaehler, nur
+        // auf /kontakt/ geladen). Ohne Zuhoerer passiert nichts; Messung darf
+        // das Formular nie blockieren.
+        function emitContactFlow(name) {
+            try {
+                window.dispatchEvent(new CustomEvent('nexus:contact-form', { detail: { event: name } }));
+            } catch (error) {}
+        }
         var focusSelect = form.querySelector('[data-contact-focus-select]');
         var focusLabel = form.querySelector('[data-contact-focus-label]');
         var focusHelp = form.querySelector('[data-contact-focus-help]');
@@ -262,6 +271,7 @@
                 control.setAttribute('aria-invalid', 'true');
             }
 
+            emitContactFlow('form_validation_error');
             return control;
         }
 
@@ -391,6 +401,7 @@
             var currentStep = activeSteps[currentFlowIndex];
             var currentKey = currentStep ? currentStep.getAttribute('data-contact-step') : '';
             var currentLabel = currentStep ? currentStep.getAttribute('data-contact-step-label') : '';
+            if (currentKey) emitContactFlow('step_' + currentKey);
             var total = activeSteps.length;
             var percentage = Math.round(((currentFlowIndex + 1) / total) * 100);
             var isLast = currentFlowIndex >= total - 1;
@@ -1019,6 +1030,9 @@
                         throw new Error(errorMessage);
                     }
 
+                    // Vor den Aufraeumarbeiten melden: eine angenommene Anfrage darf
+                    // nicht als Fehler zaehlen, falls danach etwas wirft.
+                    emitContactFlow('form_submitted');
                     form.reset();
                     syncFormExperience();
                     setContactFlowStep(0);
@@ -1030,6 +1044,7 @@
                     setFeedback(successMessage, 'success');
                 })
                 .catch(function (error) {
+                    emitContactFlow('form_submit_error');
                     setFeedback(error && error.message ? error.message : 'Die Anfrage konnte gerade nicht gesendet werden.', 'error');
                 })
                 .finally(function () {

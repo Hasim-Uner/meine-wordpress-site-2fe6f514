@@ -271,6 +271,7 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 			</div>
 
 			<form class="contact-form contact-form--superflow" data-contact-form
+				data-contact-events-variant="<?php echo esc_attr( $is_first_assessment ? 'kurz' : ( $is_scoped_focus ? 'mit_thema' : 'ohne_thema' ) ); ?>"
 				<?php if ( 'project' === $selected_type ) : ?>data-contact-focus-copy="<?php echo esc_attr( wp_json_encode( $project_focus_copy ) ); ?>"<?php endif; ?>
 				action="<?php echo esc_url( $rest_endpoint ); ?>" method="post" novalidate>
 				<?php if ( ! empty( $energy_scope ) ) : ?>

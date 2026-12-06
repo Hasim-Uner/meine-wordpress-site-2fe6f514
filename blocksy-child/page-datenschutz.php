@@ -127,7 +127,7 @@ while ( have_posts() ) :
 						</div>
 						<div class="privacy-meta__item">
 							<span class="privacy-meta__label">Stand</span>
-							<span class="privacy-meta__value"><time datetime="2026-10-18">18. Oktober 2026</time></span>
+							<span class="privacy-meta__value"><time datetime="2026-12-06">6. Dezember 2026</time></span>
 						</div>
 					</div>
 				</aside>
@@ -168,11 +168,13 @@ while ( have_posts() ) :
 							für eingeloggte Nutzer entstehen.
 						</div>
 
-						<h3>Tageszähler für die Solar-Anfragewege</h3>
+						<h3>Tageszähler für die Anfragewege</h3>
 						<p>
 							Auf der Solar- und Wärmepumpen-Seite zählen wir Klicks und die Nutzung der
-							Anfrageformulare als zusammengefasste Tageszahlen. Übertragen werden nur
-							Ereignis, Anfrageweg, Seitenpfad und Tag. Der Zähler speichert keine
+							Anfrageformulare als zusammengefasste Tageszahlen. Auf der Kontaktseite zählen
+							wir ebenso, welche Schritte des Formulars angezeigt werden, ob ein Hinweis zu
+							einer Eingabe erscheint und ob das Absenden gelingt. Übertragen werden nur
+							Ereignis, Anfrageweg oder Formularvariante, Seitenpfad und Tag. Der Zähler speichert keine
 							Formularinhalte, Besucherkennung, IP-Adresse oder Browserkennung und nutzt
 							keine Cookies oder Browser-Speicherung. Die Zahlen bleiben auf unserem Server.
 						</p>

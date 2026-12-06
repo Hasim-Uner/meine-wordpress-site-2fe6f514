@@ -1,5 +1,5 @@
 <?php
-/** Anonymous daily counters for the three Solar doors. No visitor identifiers. */
+/** Anonymous daily counters for the three Solar doors and the contact form steps. No visitor identifiers. */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -27,6 +27,37 @@ function nexus_solar_event_names() {
 /** @return string Canonical path, without query string or fragment. */
 function nexus_solar_event_page() {
 	return (string) wp_parse_url( home_url( '/solar-waermepumpen-leadgenerierung/' ), PHP_URL_PATH );
+}
+
+/**
+ * Kontaktformular: wie weit kommt ein Besuch? Accepted names only; the
+ * accepted request itself is counted server-side as `anfrage_gesendet`.
+ *
+ * @return string[]
+ */
+function nexus_contact_event_names() {
+	return [
+		'form_opened', 'step_focus', 'step_message', 'step_identity',
+		'form_validation_error', 'form_submit_error', 'form_submitted',
+	];
+}
+
+/** @return string[] Flow variant from the server markup; stored in the `door` column. */
+function nexus_contact_event_variants() {
+	return [ 'kurz', 'mit_thema', 'ohne_thema' ];
+}
+
+/** @return string Canonical path of the contact page. */
+function nexus_contact_event_page() {
+	return (string) wp_parse_url( home_url( '/kontakt/' ), PHP_URL_PATH );
+}
+
+/** @return array<string,array{events:string[],doors:string[]}> Vocabulary per counted page. */
+function nexus_counter_event_rules() {
+	return [
+		nexus_solar_event_page()   => [ 'events' => nexus_solar_event_names(), 'doors' => [ '', 'marktcheck', 'analyse', 'sofortkontakt' ] ],
+		nexus_contact_event_page() => [ 'events' => nexus_contact_event_names(), 'doors' => nexus_contact_event_variants() ],
+	];
 }
 
 /** @return bool Deploy-safe lazy schema creation; no theme reactivation needed. */
@@ -103,9 +134,11 @@ function nexus_record_solar_event( WP_REST_Request $request ) {
 			return nexus_solar_event_response( 400 );
 		}
 	}
-	if ( ! in_array( $payload['event'], nexus_solar_event_names(), true )
-		|| ! in_array( $payload['door'], [ '', 'marktcheck', 'analyse', 'sofortkontakt' ], true )
-		|| $payload['page'] !== nexus_solar_event_page()
+	$rules = nexus_counter_event_rules();
+	$rule  = isset( $rules[ $payload['page'] ] ) ? $rules[ $payload['page'] ] : null;
+	if ( null === $rule
+		|| ! in_array( $payload['event'], $rule['events'], true )
+		|| ! in_array( $payload['door'], $rule['doors'], true )
 		|| ! in_array( $payload['day'], [ gmdate( 'Y-m-d' ), gmdate( 'Y-m-d', time() - DAY_IN_SECONDS ) ], true )
 		|| ( 0 === strpos( $payload['event'], 'form_' ) && '' === $payload['door'] )
 		|| ( 'form_step_two' === $payload['event'] && 'marktcheck' !== $payload['door'] ) ) {

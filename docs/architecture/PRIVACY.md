@@ -53,6 +53,27 @@ oder Trace-IDs bekommen. Lesen per GET auf `nexus/v1/solar-events` erfordert
 `manage_options` und liefert die letzten 31 Tage. Die bestehenden Formular-
 Payloads, Einwilligungen, CRM-Einträge und Koko-Statistik bleiben getrennt.
 
+### Kontaktformular (seit 06.12.2026)
+
+`assets/js/contact-events.js` nutzt denselben Endpunkt und dieselbe Tabelle nur
+auf `/kontakt/`. `contact.js` meldet per `nexus:contact-form` den angezeigten
+Schritt (`step_focus`, `step_message`, `step_identity`), Eingabe- und
+Serverfehler (`form_validation_error`, `form_submit_error`) und die
+erfolgreiche Annahme (`form_submitted`); `form_opened` zählt bei der ersten
+Fokussierung im Formular. Jedes Ereignis zählt höchstens einmal je Seitenladung.
+Lesart: Der erste angezeigte Schritt entspricht etwa den Seitenaufrufen mit
+JavaScript; der Einstieg ins Formular ist `form_opened`. Ein Feldfehler vom
+Server zählt sowohl `form_validation_error` als auch `form_submit_error`.
+Weitere Seiten mit `page-kontakt.php` zählen unter `/kontakt/`. Solar und
+Kontakt teilen das globale Minutenlimit; eine Seitenladung sendet höchstens
+sieben Ereignisse.
+Die Spalte `door` trägt die Formularvariante aus dem Server-Markup (`kurz`,
+`mit_thema`, `ohne_thema`). `inc/solar-events.php` prüft Seite, Ereignis und
+Variante gegen ein eigenes Vokabular (`nexus_counter_event_rules()`); Solar-
+und Kontaktwerte sind nicht austauschbar. Automatisierte Browser
+(`navigator.webdriver`, z. B. der Anfrage-Monitor) senden nichts. Die
+serverseitige Zeile `anfrage_gesendet` bleibt die maßgebliche Anfragezahl.
+
 Die Besucherinformation steht in `page-datenschutz.php`. Vor dem Merge des
 zugehörigen PRs ist Hasims Bestätigung zur cookiefreien Linie erforderlich.
 
