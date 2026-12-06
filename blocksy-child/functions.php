@@ -34,6 +34,7 @@ $modules = [
 	'article-website-relaunch.php',            // … Cornerstone Website-Relaunch
 	'article-agentic-coding.php',              // … Fachartikel Agentic Coding
 	'article-wordpress-wartung-kosten.php',    // … Fachartikel Kosten der WordPress-Wartung
+	'article-server-side-tracking-kosten.php', // … Entwurf zum Kostenvergleich für Server-Side Tracking
 	'canon/e3-proof-canon.php', // Kanonische E3-Proof-Zahlen und Displaywerte
 	'canon/diagnose-canon.php', // Kanonische Diagnose-Stufen, Preise und Scope-Grenzen
 	'canon/pricing-canon.php', // Kanonische Foundation-, Performance- und Premium-Preise

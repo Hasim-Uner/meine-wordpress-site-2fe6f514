@@ -265,7 +265,16 @@ get_header();
 			<div class="spalte-links"><div class="kapitel" aria-hidden="true"><span class="nr">03</span><span class="titel">Preis &amp; Rahmen</span><span class="strich"></span></div></div>
 			<div class="voll"><div class="tafel sst-product-contract">
 				<div><p class="mono stempelfarbe">Ein Festpreis für den beschriebenen Scope</p><h2>Server-Messstrecke für <?php echo esc_html( $standard_setup_price ); ?> netto.</h2><p class="aufriss">Der Gesamtpreis enthält die browserseitige Messbasis und die fünf serverseitigen Lieferbausteine. Die vereinbarten Systeme, Formulare, Events und Consent-Grenzen stehen vor Projektstart schriftlich fest.</p><div class="ausgang"><a class="tun" href="<?php echo esc_url( $form_anchor ); ?>" data-track-action="cta_package_standard" data-track-category="server_side_tracking_b2b" data-track-section="pakete"><?php echo esc_html( $setup_cta_label ); ?> <span aria-hidden="true">→</span></a></div></div>
-				<div class="sst-product-contract__costs"><h3>Zusätzliche Kosten vorab klären.</h3><p>Server-Hosting wird direkt über Ihr Konto abgerechnet. Meta CAPI und das Rücksignal aus dem CRM sind eigene Stufen mit vorab festem Preis, siehe unten. Zusätzliche Plattformen und größere Event-Umfänge kalkuliere ich nach der Bestandsaufnahme.</p><p>Laufende Betreuung ist optional: <?php echo esc_html( $standard_care_price ); ?> netto für den Grundumfang, <?php echo esc_html( $standard_terms ); ?>. Größere Setups erhalten einen eigenen Prüfumfang und Preis.</p><p>Reicht Messung im Browser, kostet das <a class="satzlink" href="<?php echo esc_url( $ga4_setup_url ); ?>" data-track-action="internal_ga4_setup" data-track-category="internal_link">Tracking-Grundprodukt <?php echo esc_html( $ladder['measurement']['price'] ); ?> netto</a>.</p></div>
+				<div class="sst-product-contract__costs">
+					<h3>Zusätzliche Kosten vorab klären.</h3>
+					<p>Server-Hosting wird direkt über Ihr Konto abgerechnet. Meta CAPI und das Rücksignal aus dem CRM sind eigene Stufen mit vorab festem Preis, siehe unten. Zusätzliche Plattformen und größere Event-Umfänge kalkuliere ich nach der Bestandsaufnahme.</p>
+					<p>Laufende Betreuung ist optional: <?php echo esc_html( $standard_care_price ); ?> netto für den Grundumfang, <?php echo esc_html( $standard_terms ); ?>. Größere Setups erhalten einen eigenen Prüfumfang und Preis.</p>
+					<p>Reicht Messung im Browser, kostet das <a class="satzlink" href="<?php echo esc_url( $ga4_setup_url ); ?>" data-track-action="internal_ga4_setup" data-track-category="internal_link">Tracking-Grundprodukt <?php echo esc_html( $ladder['measurement']['price'] ); ?> netto</a>.</p>
+					<?php $sst_costs_url = hu_sst_kosten_published_url(); ?>
+					<?php if ( '' !== $sst_costs_url ) : ?>
+						<p>Einen Überblick über externe Hosting- und Einrichtungskosten finden Sie im Artikel <a class="satzlink" href="<?php echo esc_url( $sst_costs_url ); ?>" data-track-action="sst_to_cost_guide" data-track-category="internal_link">Marktpreise für Server-Side Tracking im Vergleich</a>.</p>
+					<?php endif; ?>
+				</div>
 			</div>
 			<?php
 			get_template_part(

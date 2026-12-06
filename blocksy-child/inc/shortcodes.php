@@ -107,6 +107,14 @@ function hu_markt_shortcode( $atts ) {
 }
 add_shortcode( 'hu_markt', 'hu_markt_shortcode' );
 
+/** Render the display value of a measured case-study metric. */
+function hu_e3_shortcode( $atts ) {
+	$atts = shortcode_atts( [ 'metric' => '' ], $atts, 'hu_e3' );
+
+	return esc_html( hu_e3_metric( sanitize_key( (string) $atts['metric'] ) ) );
+}
+add_shortcode( 'hu_e3', 'hu_e3_shortcode' );
+
 /**
  * Render canonical messaging values.
  *

@@ -199,6 +199,10 @@ get_header();
 						<h3>Was zusätzlich anfallen kann.</h3>
 						<p>Im Grundprodukt nichts Laufendes: kein Server, kein Hosting. Nutzen Sie ein kostenpflichtiges Consent-Tool, bleibt dessen Lizenz bei Ihnen; das steht vor dem Start im Angebot.</p>
 						<p>Braucht Ihr Setup mehr, sind Server-Side, Meta CAPI und die Übergabe ins CRM eigene Stufen, deren Preis vor dem Start feststeht.</p>
+						<?php $sst_costs_url = hu_sst_kosten_published_url(); ?>
+						<?php if ( '' !== $sst_costs_url ) : ?>
+							<p>Wenn Sie einen Umstieg planen, lesen Sie hier, <a class="satzlink" href="<?php echo esc_url( $sst_costs_url ); ?>" data-track-action="ga4_to_sst_cost_guide" data-track-category="internal_link">was Server-Side Tracking kostet</a>.</p>
+						<?php endif; ?>
 						<a class="satzlink" href="#messleiter" data-track-action="tracking_offer_ladder" data-track-category="navigation">Die vier Stufen mit Preis ↓</a>
 					</div>
 				</div>

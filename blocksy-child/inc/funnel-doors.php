@@ -263,6 +263,7 @@ function hu_funnel_reader_dossier( $post_slug = '' ) {
 		'wattfox-solar-leads-einordnung'        => 'leadgenerierung',
 		'wordpress-ttfb-google-ads-ladezeit'    => 'wordpress-performance',
 		'server-side-tracking-gtm'              => 'tracking',
+		'server-side-tracking-kosten'           => 'tracking',
 		'b2b-landingpage-optimieren'            => 'cro',
 		'wordpress-seo-keine-anfragen'          => 'cro',
 	];

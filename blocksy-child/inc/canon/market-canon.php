@@ -84,6 +84,68 @@ function hu_b2b_market_figures() {
 			'source' => 'Gartner, 5 Ways the Shift in B2B Buying Will Reconfigure B2B Selling, 2020, aktualisiert 2022; zitiert in der Gartner-Mitteilung vom 27.03.2023',
 		],
 
+		// Marktzahlen für den Kostenvergleich zu Server-Side Tracking.
+		[
+			'key'    => 'sst_einrichtung_je_empfaenger',
+			'value'  => '500 bis 1.000 €',
+			'body'   => 'Einrichtung je Datenempfänger für einfache bis mittlere Websites durch einen externen Dienstleister.',
+			'source' => 'traffic3, Serverside Tracking Kosten, abgerufen am 06.12.2026',
+		],
+		[
+			'key'    => 'sst_umzug_ga4',
+			'value'  => 'nicht mehr als 1.000 €',
+			'body'   => 'Umzug von Google Analytics auf serverseitiges GTM bei vorhandenem Web-GTM.',
+			'source' => 'traffic3, Serverside Tracking Kosten, abgerufen am 06.12.2026',
+		],
+		[
+			'key'    => 'sst_festpreis_spezialist',
+			'value'  => '1.500 bis 2.300 €',
+			'body'   => 'Festpreise von Analytics bis zu zwei Werbeplattformen, ohne Angabe zur Umsatzsteuer.',
+			'source' => 'Tobias Batke, Preise, abgerufen am 06.12.2026',
+		],
+		[
+			'key'    => 'sst_laufend_klein',
+			'value'  => '20 bis 200 €',
+			'body'   => 'Laufende Kosten pro Monat für kleine Websites mit einfacher Standardlösung, ohne Implementierung.',
+			'source' => 'traffic3, Serverside Tracking Kosten, abgerufen am 06.12.2026',
+		],
+		[
+			'key'    => 'sst_budget_anteil',
+			'value'  => '3 bis 5 %',
+			'body'   => 'Laufende Kosten bis 3 % des Online-Marketing-Budgets empfohlen, in Einzelfällen bis 5 % vertretbar.',
+			'source' => 'traffic3, Serverside Tracking Kosten, abgerufen am 06.12.2026',
+		],
+		[
+			'key'    => 'sst_hosting_stape_einstieg',
+			'value'  => '20 $',
+			'body'   => 'Pro-Tarif im Monat bei monatlicher Zahlung mit bis zu 500.000 Requests, 17 $ bei jährlicher Zahlung.',
+			'source' => 'Stape, Pricing and plans (stape.io/price), abgerufen am 06.12.2026',
+		],
+		[
+			'key'    => 'sst_stape_free_requests',
+			'value'  => '10.000 Requests',
+			'body'   => 'Monatliches Request-Limit im Free-Plan.',
+			'source' => 'Stape, Pricing and plans (stape.io/price), abgerufen am 06.12.2026',
+		],
+		[
+			'key'    => 'sst_taggrs_free_requests',
+			'value'  => '10.000 Requests',
+			'body'   => 'Monatliches Request-Limit im Free-Plan.',
+			'source' => 'TAGGRS, Server-side Tracking costs, abgerufen am 06.12.2026',
+		],
+		[
+			'key'    => 'sst_cloudrun_je_server',
+			'value'  => 'rund 45 $',
+			'body'   => 'Pro Serverinstanz und Monat mit 1 vCPU, 0,5 GB Arbeitsspeicher und dauerhaft zugewiesener CPU.',
+			'source' => 'Google, Set up server-side tagging with Cloud Run, abgerufen am 06.12.2026',
+		],
+		[
+			'key'    => 'sst_cloudrun_logging_requests',
+			'value'  => 'einer Million Requests',
+			'body'   => 'Beispiel für ein monatliches Request-Volumen, oberhalb dessen das Standard-Logging spürbare Zusatzkosten verursachen kann.',
+			'source' => 'Google, Set up server-side tagging with Cloud Run, abgerufen am 06.12.2026',
+		],
+
 		// Marktpreise WordPress-Wartung (Fachartikel /wordpress-wartung-kosten/).
 		// Öffentliche Listenpreise, abgerufen am 26.10.2026. Fremde Preise,
 		// keine eigenen; die eigenen kommen aus pricing-canon.php.

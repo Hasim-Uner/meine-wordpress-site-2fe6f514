@@ -1,0 +1,164 @@
+[hu_kurz]
+<ol>
+<li>Server-Side Tracking kostet zweimal: einmal für die Einrichtung, danach jeden Monat für den Server und die Pflege.</li>
+<li>Die Einrichtung kostet am Markt [hu_markt key="sst_einrichtung_je_empfaenger"] je angebundener Plattform. Spezialisten mit Festpreis liegen bei [hu_markt key="sst_festpreis_spezialist"].</li>
+<li>Der Server kostet bei Managed-Anbietern wie Stape [hu_markt key="sst_hosting_stape_einstieg"] im Monat, auf Google Cloud deutlich mehr.</li>
+<li>Was die Einrichtung bei mir kostet und was darin steckt, steht auf der Seite <a href="/server-side-tracking-b2b/">Server-Side Tracking für B2B</a>.</li>
+</ol>
+[/hu_kurz]
+
+<h2 id="kosten" data-toc="Kosten">Was kostet Server-Side Tracking?</h2>
+
+<p>Beim klassischen Tracking schickt der Browser Ihrer Besucher die Daten direkt an Google, Meta und andere Plattformen. Beim Server-Side Tracking geht alles zuerst an einen eigenen Server auf Ihrer Subdomain, und erst der leitet weiter. Dieser Server ist der Grund, warum Server-Side Tracking laufende Kosten hat und das klassische Setup nicht.</p>
+
+<p>Die Kosten fallen in drei Blöcken an:</p>
+
+<div class="hu-tabelle hu-tabelle--breit">
+<table class="hu-tabelle__t hu-tabelle--stapel">
+<thead><tr><th scope="col">Kostenblock</th><th scope="col">Was es ist</th><th scope="col">Wann es anfällt</th><th scope="col">Marktpreis</th></tr></thead>
+<tbody>
+<tr><td>Einrichtung</td><td data-l="Was es ist">Server-Container, Subdomain, Anbindung jeder Plattform, Test</td><td data-l="Wann es anfällt">einmalig</td><td data-l="Marktpreis">[hu_markt key="sst_einrichtung_je_empfaenger"] je Plattform</td></tr>
+<tr><td>Server (Hosting)</td><td data-l="Was es ist">der Rechner, auf dem der Server-Container läuft</td><td data-l="Wann es anfällt">monatlich</td><td data-l="Marktpreis">[hu_markt key="sst_laufend_klein"] bei kleinen Websites</td></tr>
+<tr><td>Pflege</td><td data-l="Was es ist">Kontrolle nach Plattform-Änderungen, Consent, Zertifikate</td><td data-l="Wann es anfällt">monatlich oder nach Aufwand</td><td data-l="Marktpreis">je nach Anbieter, oft nicht ausgewiesen</td></tr>
+</tbody>
+</table>
+</div>
+
+[hu_notiz label="Quelle"]traffic3, Serverside Tracking Kosten; Tobias Batke, Preise; beide abgerufen am 06.12.2026.[/hu_notiz]
+
+<p class="hu-leitsatz">Wer nur den Einrichtungspreis vergleicht, vergleicht die Hälfte.</p>
+
+<h2 id="einrichtung" data-toc="Einrichtung">Einrichtung: wovon der Preis abhängt</h2>
+
+<p>Der größte Preistreiber ist die Zahl der Plattformen, die Daten vom Server bekommen. Jede Plattform braucht ihre eigene Anbindung, ihre eigenen Ereignisse und ihren eigenen Test. Google Analytics allein ist schnell erledigt. Kommen Google Ads und die Meta Conversions API dazu, muss jedes Ereignis so markiert werden, dass es nicht doppelt zählt, einmal aus dem Browser und einmal vom Server.</p>
+
+<p>Dazu kommen fünf Punkte, die in jedem Angebot stehen sollten:</p>
+
+<ol class="hu-aufgaben">
+<li><strong>Eigene Subdomain</strong> Der Server läuft unter einer Adresse Ihrer Domain, zum Beispiel einer Mess-Subdomain. Dafür braucht es einen DNS-Eintrag bei Ihrem Hoster.</li>
+<li><strong>Consent Mode</strong> Der Server darf nur senden, was die Einwilligung des Besuchers erlaubt. Das muss im Container sauber umgesetzt sein.</li>
+<li><strong>Enhanced Conversions</strong> Für Google Ads werden Formulardaten gehasht mitgeschickt, damit Anfragen den Klicks besser zugeordnet werden.</li>
+<li><strong>Paralleltest</strong> Alte und neue Messung laufen eine Zeit lang nebeneinander. Erst wenn die Zahlen zusammenpassen, wird umgestellt.</li>
+<li><strong>Dokumentation und Übergabe</strong> Container, Server-Konto und Zugänge laufen auf Ihren Namen. Sie können den Dienstleister jederzeit wechseln.</li>
+</ol>
+
+<p>Veröffentlichte Festpreise sind in diesem Markt selten. Ein Spezialist nennt für GA4 serverseitig bis zu zwei angebundenen Werbeplattformen [hu_markt key="sst_festpreis_spezialist"], Setups mit CRM-Anbindung darüber. Eine Agentur rechnet mit [hu_markt key="sst_einrichtung_je_empfaenger"] je angebundener Plattform. Wer schon einen Tag Manager im Browser hat, zahlt für den Umzug von Google Analytics auf den Server laut derselben Agentur meist [hu_markt key="sst_umzug_ga4"].</p>
+
+[hu_notiz label="Quelle"]Tobias Batke, Preise (ohne Angabe zur Umsatzsteuer); traffic3, Serverside Tracking Kosten; beide abgerufen am 06.12.2026.[/hu_notiz]
+
+<h3>Was die Einrichtung bei mir kostet</h3>
+
+<div class="hu-tabelle hu-tabelle--breit">
+<table class="hu-tabelle__t hu-tabelle--stapel">
+<thead><tr><th scope="col">Stufe</th><th scope="col">Umfang</th><th scope="col">Einrichtung</th><th scope="col">Pflege im Monat</th></tr></thead>
+<tbody>
+<tr><td>Server-Side Tracking</td><td data-l="Umfang">Server-Container auf eigener Subdomain, GA4, Google Ads, Enhanced Conversions, Paralleltest</td><td data-l="Einrichtung">[hu_price key="tracking_standard_setup"] netto</td><td data-l="Pflege im Monat">[hu_price key="tracking_standard_care_price"] netto</td></tr>
+<tr><td>Server-Side mit Meta</td><td data-l="Umfang">dazu Meta Conversions API mit Deduplizierung</td><td data-l="Einrichtung">[hu_price key="tracking_pro_setup"] netto</td><td data-l="Pflege im Monat">[hu_price key="tracking_pro_care_price"] netto</td></tr>
+<tr><td>Tracking bis ins CRM</td><td data-l="Umfang">dazu CRM-Status und abgeschlossene Aufträge als Rücksignal an die Werbekonten</td><td data-l="Einrichtung">ab [hu_price key="tracking_custom_setup"] netto</td><td data-l="Pflege im Monat">ab [hu_price key="tracking_custom_care_price"] netto</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Die Serverkosten sind darin nicht enthalten. Der Server läuft auf Ihrem eigenen Konto, damit er Ihnen gehört und nicht mir. Den genauen Leistungsumfang jeder Stufe finden Sie unter <a href="/server-side-tracking-b2b/">Server-Side Tracking einrichten lassen</a>.</p>
+
+<h2 id="hosting" data-toc="Hosting">Hosting: Stape, TAGGRS oder Google Cloud?</h2>
+
+<p>Den Server-Container stellt Google kostenlos bereit. Bezahlt wird der Rechner, auf dem er läuft. Dafür gibt es zwei Wege: einen Managed-Anbieter, der den Server für Sie betreibt, oder ein eigenes Projekt in der Google Cloud.</p>
+
+<div class="hu-tabelle hu-tabelle--breit">
+<table class="hu-tabelle__t hu-tabelle--stapel">
+<thead><tr><th scope="col">Anbieter</th><th scope="col">Abrechnung</th><th scope="col">Preis im Monat</th><th scope="col">Serverstandort</th></tr></thead>
+<tbody>
+<tr><td>Stape</td><td data-l="Abrechnung">nach Zahl der Requests</td><td data-l="Preis im Monat">kostenlos bis [hu_markt key="sst_stape_free_requests"], bezahlt ab [hu_markt key="sst_hosting_stape_einstieg"]</td><td data-l="Serverstandort">EU-Hosting wählbar</td></tr>
+<tr><td>TAGGRS</td><td data-l="Abrechnung">nach Zahl der Requests</td><td data-l="Preis im Monat">kostenlos bis [hu_markt key="sst_taggrs_free_requests"], darüber nach Volumen</td><td data-l="Serverstandort">europäische Infrastruktur</td></tr>
+<tr><td>Google Cloud Run</td><td data-l="Abrechnung">nach Serverinstanzen</td><td data-l="Preis im Monat">[hu_markt key="sst_cloudrun_je_server"] je Server, empfohlen mindestens drei</td><td data-l="Serverstandort">Region frei wählbar</td></tr>
+</tbody>
+</table>
+</div>
+
+[hu_notiz label="Quelle"]stape.io/price; taggrs.io, Server-side Tracking costs; Google, Set up server-side tagging with Cloud Run und Server-side tagging overview; alle abgerufen am 06.12.2026.[/hu_notiz]
+
+<p>Für die meisten B2B-Websites ist ein Managed-Anbieter mit EU-Standort die bessere Wahl. Google selbst empfiehlt für Cloud Run mindestens drei Serverinstanzen, damit die Messung beim Ausfall einer Instanz weiterläuft. Damit liegen Sie dort im Monat beim Dreifachen des Einzelpreises, bevor überhaupt viel Verkehr anfällt. Ein Managed-Anbieter rechnet dagegen nach tatsächlichen Requests ab und kümmert sich um den Betrieb.</p>
+
+<p>Ich richte Kunden in der Regel bei Stape mit EU-Hosting ein. Google Cloud lohnt sich, wenn ein Unternehmen ohnehin dort arbeitet, eigene Datenschutzvorgaben an den Standort hat oder sehr viel Verkehr misst.</p>
+
+<h3>Wie viele Requests Sie brauchen</h3>
+
+<p>Ein Request ist jede Anfrage, die beim Server ankommt: jeder Seitenaufruf, jedes gemessene Ereignis, jedes Nachladen eines Skripts über den Server. Grob gilt: Seitenaufrufe im Monat mal die Zahl der Ereignisse je Aufruf. Ihre Seitenaufrufe finden Sie in Google Analytics, die Ereignisse im Tag Manager. Stape bietet auf der Preisseite einen Rechner, der aus diesen Werten den passenden Tarif ableitet.</p>
+
+[hu_notiz label="Kostenfalle"]Auf Google Cloud Run protokolliert der Server standardmäßig jeden Request. Google weist darauf hin, dass das ab rund [hu_markt key="sst_cloudrun_logging_requests"] im Monat spürbare Zusatzkosten verursachen kann, und empfiehlt, das Protokoll abzuschalten.[/hu_notiz]
+
+<h2 id="pflege" data-toc="Pflege">Laufende Pflege: warum Server-Side kein Einmalprojekt ist</h2>
+
+<p>Ein Server-Setup läuft nicht von allein weiter. Google, Meta und die Consent-Anbieter ändern ihre Schnittstellen und Vorlagen. Dann kommen Ereignisse plötzlich doppelt an, fehlen ganz oder laufen ohne Einwilligung durch. Im Werbekonto sieht man das oft erst Wochen später, wenn die Kampagnen auf falsche Signale optimiert haben.</p>
+
+<p>Pflege heißt deshalb vor allem Kontrolle:</p>
+
+<ul class="hu-liste">
+<li>Kommen die wichtigsten Conversions in GA4, Google Ads und Meta in plausibler Zahl an?</li>
+<li>Zählt jede Anfrage genau einmal, auch wenn Browser und Server dasselbe Ereignis senden?</li>
+<li>Greift die Einwilligung nach jedem Update des Consent-Banners noch?</li>
+<li>Sind DNS-Eintrag und Zertifikat der Mess-Subdomain gültig?</li>
+<li>Passt der Hosting-Tarif noch zum Verkehr, oder droht eine Kappung?</li>
+</ul>
+
+<p>Die Agentur traffic3 rechnet für die laufenden Kosten kleiner Websites mit Standardlösung mit laufenden Kosten von [hu_markt key="sst_laufend_klein"] im Monat. Bei mir heißt die Pflege Tracking Care und kostet je nach Stufe [hu_price key="tracking_standard_care_price"] oder [hu_price key="tracking_pro_care_price"] netto im Monat, die Serverkosten kommen separat über Ihr Konto dazu.</p>
+
+<h2 id="lohnt" data-toc="Lohnt es sich?">Wann sich Server-Side Tracking lohnt und wann clientseitig reicht</h2>
+
+<p>Server-Side Tracking verbessert die Daten, die an die Werbeplattformen gehen. Es lohnt sich deshalb vor allem dort, wo Geld in Anzeigen fließt und die Kampagnen auf Conversions optimieren. Als Faustregel nennt traffic3: Die laufenden Kosten sollten [hu_markt key="sst_budget_anteil"] des Online-Marketing-Budgets nicht übersteigen.</p>
+
+<p>Clientseitiges Tracking im Browser reicht oft, wenn:</p>
+
+<ul class="hu-liste">
+<li>Sie keine oder nur kleine Werbebudgets einsetzen,</li>
+<li>Meta und andere Social-Kanäle keine Rolle spielen,</li>
+<li>Sie vor allem wissen wollen, welche Seiten Anfragen bringen.</li>
+</ul>
+
+<p>Dann ist ein sauberes <a href="/ga4-tracking-setup/">Conversion-Tracking mit GA4 und Tag Manager</a> für [hu_price key="tracking_measurement_price"] netto der bessere Einstieg. Auf den Server umziehen können Sie später, ohne von vorn anzufangen.</p>
+
+[hu_fall id="pv-anfragesystem"]In einem PV-Installationsbetrieb sanken die Kosten pro Anfrage drei bis vier Tage nach der Umstellung auf Server-Side Tracking um [hu_e3 metric="sst_effect"], bei durchgehend laufenden Kampagnen. Das ist ein Vorher-nachher-Vergleich in einem einzelnen Projekt, kein paralleler Test. Die Qualität der Anfragen stieg im selben Zeitraum.[/hu_fall]
+
+<h2 id="einwilligung" data-toc="Einwilligung">Ersetzt Server-Side Tracking die Einwilligung?</h2>
+
+<p>Nein. Wer Besucher misst oder für Werbung auswertet, braucht dafür weiter eine Einwilligung, egal ob die Daten über den Browser oder über einen eigenen Server laufen. Server-Side Tracking ändert, wohin die Daten zuerst gehen, nicht ob Sie sie erheben dürfen.</p>
+
+<p>Der Vorteil liegt woanders: Auf dem eigenen Server entscheiden Sie, welche Daten an welche Plattform weitergehen. IP-Adressen lassen sich kürzen, Felder entfernen, Ereignisse ohne Einwilligung verwerfen, bevor etwas Google oder Meta erreicht. Das ist mehr Kontrolle, aber keine Rechtsgrundlage.</p>
+
+[hu_notiz label="Hinweis"]Diese Einordnung ist keine Rechtsberatung. Welche Einwilligung Sie für welche Messung brauchen, klärt Ihr Datenschutzbeauftragter oder eine Anwältin.[/hu_notiz]
+
+<h2 id="fragen" data-toc="Fragen">Häufige Fragen zu den Kosten von Server-Side Tracking</h2>
+
+<h3>Was kostet die Einrichtung von Server-Side Tracking?</h3>
+
+<p>Am Markt [hu_markt key="sst_einrichtung_je_empfaenger"] je angebundener Plattform, bei Spezialisten mit Festpreis [hu_markt key="sst_festpreis_spezialist"] für bis zu zwei Werbeplattformen. Bei mir beginnt die Einrichtung bei [hu_price key="tracking_standard_setup"] netto für GA4 und Google Ads auf dem Server.</p>
+
+<h3>Was kostet das Hosting im Monat?</h3>
+
+<p>Bei Stape ist das Hosting bis [hu_markt key="sst_stape_free_requests"] im Monat kostenlos, bezahlte Tarife beginnen bei [hu_markt key="sst_hosting_stape_einstieg"]. Auf Google Cloud Run kostet ein Server [hu_markt key="sst_cloudrun_je_server"] im Monat, und Google empfiehlt mindestens drei davon.</p>
+
+<h3>Stape oder Google Cloud?</h3>
+
+<p>Für die meisten Mittelständler ein Managed-Anbieter mit EU-Standort wie Stape: günstiger bei normalem Verkehr, kein eigener Serverbetrieb. Google Cloud lohnt sich bei sehr viel Verkehr oder wenn Ihr Unternehmen ohnehin dort arbeitet.</p>
+
+<h3>Kann ich Server-Side Tracking selbst einrichten?</h3>
+
+<p>Technisch ja, die Anbieter haben Assistenten dafür. Die Arbeit steckt nicht im Server, sondern in der Anbindung: Ereignisse doppelt ausschließen, Consent sauber durchreichen, den Paralleltest auswerten. Wer das nicht regelmäßig macht, sieht Fehler oft erst im Werbekonto.</p>
+
+<h3>Brauche ich Server-Side Tracking ohne Werbebudget?</h3>
+
+<p>Meist nicht. Ohne Anzeigen fehlt der wichtigste Nutzen, die besseren Signale an die Werbeplattformen. Ein sauberes clientseitiges Setup zeigt Ihnen trotzdem, welche Seiten und Kanäle Anfragen bringen.</p>
+
+[hu_abschluss variante="projekt" fokus="tracking" kicker="Server-Side Tracking" titel="Wissen, welche Anzeige eine Anfrage gebracht hat." projekt_label="Tracking-Projekt anfragen" track="blog_sst_kosten"]Ich richte Server-Side Tracking auf Ihrem eigenen Konto ein, mit Paralleltest und Abnahmeprotokoll, ab [hu_price key="tracking_standard_setup"] netto. <a href="/server-side-tracking-b2b/">Leistungsumfang ansehen</a>.[/hu_abschluss]
+
+[hu_quellen]
+<ol>
+<li>Google, <a href="https://developers.google.com/tag-platform/tag-manager/server-side/cloud-run-setup-guide" target="_blank" rel="noopener">Set up server-side tagging with Cloud Run</a>, abgerufen am 06.12.2026.</li>
+<li>Google, <a href="https://developers.google.com/tag-platform/tag-manager/server-side/overview" target="_blank" rel="noopener">Server-side tagging</a>, abgerufen am 06.12.2026.</li>
+<li>Stape, <a href="https://stape.io/price" target="_blank" rel="noopener">Pricing and plans</a>, abgerufen am 06.12.2026.</li>
+<li>TAGGRS, <a href="https://taggrs.io/server-side-tracking/costs/" target="_blank" rel="noopener">Server-side Tracking costs</a>, abgerufen am 06.12.2026.</li>
+<li>traffic3, <a href="https://traffic3.net/wissen/webanalyse/serverside-tracking/kosten" target="_blank" rel="noopener">Serverside Tracking Kosten</a>, abgerufen am 06.12.2026.</li>
+<li>Tobias Batke, <a href="https://tobiasbatke.com/preise/" target="_blank" rel="noopener">Preise</a>, abgerufen am 06.12.2026.</li>
+</ol>
+[/hu_quellen]
