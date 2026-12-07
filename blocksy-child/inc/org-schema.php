@@ -1425,7 +1425,7 @@ function hu_output_schema()
         // (aus dem Kanon) und werden hier nicht dupliziert.
         'wordpress-agentur-hannover' => [
             'name'          => 'WordPress Agentur Hannover',
-            'description'   => 'WordPress Agentur in Hannover: Websites, Relaunches und Landingpages mit technischem SEO und Tracking. Tracking, Checkout-Conversion und Wartung für bestehende WooCommerce-Shops. Ein Ansprechpartner plant, baut und prüft selbst.',
+            'description'   => hu_get_agentur_meta_description(),
             'serviceType'   => 'WordPress-Entwicklung und Optimierung bestehender WooCommerce-Shops',
             'serviceOutput' => 'WordPress-Website mit technischem SEO, Messung und geprüfter Anfragestrecke; bei bestehenden WooCommerce-Shops: Tracking, Checkout-Conversion und Wartung; Hosting, Tag Manager und Zugänge laufen auf den Namen des Kunden',
             'hasOfferCatalog' => [

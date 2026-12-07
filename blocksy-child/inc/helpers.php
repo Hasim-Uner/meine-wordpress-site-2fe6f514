@@ -654,17 +654,32 @@ function nexus_get_primary_public_url( $key, $fallback = '' ) {
 }
 
 /**
+ * Shared description for the local agency page metadata and Service schema.
+ */
+function hu_get_agentur_meta_description() {
+	return 'WordPress Agentur Hannover: Websites und Landingpages, gebaut von einem Entwickler mit Erfahrung in Kampagnen und B2B-Vertrieb. Ein Ansprechpartner, Preis vor dem Start.';
+}
+
+/**
  * Return the FAQ set for the consolidated local WordPress agency page.
  *
  * Shared between the page template and centralized JSON-LD output.
  *
- * @return array<int, array{question: string, answer: string}>
+ * @return array<int, array{question: string, answer: string, link?: array{label: string, url: string}}>
  */
 function nexus_get_agentur_faq_items() {
 	return [
 		[
 			'question' => 'Welche WordPress Agentur in Hannover passt für B2B-Projekte?',
 			'answer'   => 'Das entscheidet das Arbeitsmodell, nicht die Größe. Brauchen Sie mehrere Teams parallel, feste Vertretung oder ein SLA, nehmen Sie eine größere Agentur. Gehören WordPress, SEO, Tracking und Conversion zusammen, spart ein direkter Ansprechpartner Übergaben.',
+		],
+		[
+			'question' => 'Übernehmen Sie auch die Werbekampagnen?',
+			'answer'   => 'Ja, wenn es zum Projekt passt. Ich habe selbst Kampagnen gesteuert und baue Website, Messung und Kampagne so auf, dass sie zusammen arbeiten. Wie das abläuft, steht unter Performance Marketing.',
+			'link'     => [
+				'label' => 'Performance Marketing',
+				'url'   => home_url( '/performance-marketing/' ),
+			],
 		],
 		[
 			'question' => 'Was kostet eine WordPress-Website?',

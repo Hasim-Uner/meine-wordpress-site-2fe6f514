@@ -204,43 +204,6 @@ function hu_strategy_nav_tracking_attributes( $atts, $item, $args ) {
 add_filter( 'nav_menu_link_attributes', 'hu_strategy_nav_tracking_attributes', 90, 3 );
 
 /**
- * Give the local Agentur SEO page an explicit route to direct freelancer work.
- *
- * The link sits directly below the global header and above the Agentur hero:
- * visible enough to correct intent, small enough not to dilute the page's
- * primary "WordPress Agentur Hannover" search focus.
- */
-add_action( 'wp_enqueue_scripts', function() {
-    if ( ! is_page( 'wordpress-agentur-hannover' ) && ! is_page_template( 'page-wordpress-agentur.php' ) ) {
-        return;
-    }
-
-    $asset_path = get_stylesheet_directory() . '/assets/css/agentur-route-switch.css';
-    $asset_url  = get_stylesheet_directory_uri() . '/assets/css/agentur-route-switch.css';
-    $asset_ver  = function_exists( 'hu_get_asset_version' ) ? hu_get_asset_version( $asset_path ) : wp_get_theme()->get( 'Version' );
-
-    wp_enqueue_style( 'hu-agentur-route-switch', $asset_url, [], $asset_ver );
-}, 30 );
-
-add_action( 'wp_body_open', function() {
-    if ( ! is_page( 'wordpress-agentur-hannover' ) && ! is_page_template( 'page-wordpress-agentur.php' ) ) {
-        return;
-    }
-
-    $freelancer_url = function_exists( 'hu_get_commercial_route' )
-        ? hu_get_commercial_route( 'freelancer', home_url( '/' ) )
-        : home_url( '/' );
-    ?>
-    <aside class="hu-route-switch" aria-label="Passender WordPress-Einstieg">
-        <div class="nx-container hu-route-switch__inner">
-            <span>Direkte Zusammenarbeit statt Agentur-Setup?</span>
-            <a href="<?php echo esc_url( $freelancer_url ); ?>" data-track-action="link_agentur_to_freelancer" data-track-category="navigation" data-track-section="intent_switch">WordPress Freelancer Hannover →</a>
-        </div>
-    </aside>
-    <?php
-}, 25 );
-
-/**
  * Legacy-Kompatibilitaet fuer alten Theme-Toggle-Shortcode.
  *
  * Das Frontend ist fest auf Dark gesetzt; der Shortcode bleibt als no-op,
