@@ -420,6 +420,8 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   Kontaktzeile und Absender bleiben. `/wordpress-freelancer-hannover/` leitet
   unverändert per 301 hierher. Beobachtung nach sechs Wochen ab Livegang:
   Fall-CTA gegen Hero-CTA und Qualität der Einsendungen, siehe Experiment-Doku.
+  Bei der Anfragestrecke ist serverseitiges Tracking nur in der Variante
+  mit CRM-Anbindung enthalten.
 - **`/kontakt/`** (`page-kontakt.php`): Anfrage-Intake, siehe „Anfragewege“.
   Seit 2026-11-19 sechs Vorhaben statt fünfzehn; alte `?focus=`/`?type=`-Links
   wählen die passende Option vor (Mapping in `CONVERSION_ROUTING.md`, „Kontakt:
