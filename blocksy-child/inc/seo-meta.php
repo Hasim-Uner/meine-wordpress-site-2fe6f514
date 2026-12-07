@@ -257,12 +257,12 @@ function hu_get_forced_singular_seo_map() {
 				'title'       => 'Über mich: Haşim Üner | WordPress-Entwickler',
 				'description' => 'Ihre Website führt Gespräche, bei denen Sie nicht dabei sind. Wie Haşim Üner Websites baut, die gut kommunizieren und zeigen, was aus Anfragen wird.',
 			],
+			'wordpress-agentur-hannover' => [
+				'title'       => 'WordPress Agentur Hannover: Website, Tracking & Kampagnen',
+				'description' => hu_get_agentur_meta_description(),
+			],
 			// Seiten sind noindex, sitemap-excluded oder geschuetzte 301-Einstiege,
 			// daher keine oeffentlichen Meta-Signale mehr.
-			'wordpress-agentur-hannover' => [
-				'title'       => 'WordPress Agentur Hannover: SEO, Tracking & CRO',
-				'description' => sprintf( 'WordPress Agentur Hannover für messbare B2B-Anfragen: technisches SEO, Server-Side Tracking, CRO. Erst Projektprüfung, dann Umsetzung. CPL-Case: %s → %s.', $e3_cpl_before, $e3_cpl_after ),
-			],
 			'wordpress-agentur' => [
 				'title'       => 'WordPress Agentur Hannover: SEO, Tracking & CRO',
 				'description' => sprintf( 'WordPress Agentur Hannover für messbare B2B-Anfragen: technisches SEO, Server-Side Tracking, CRO. Erst Projektprüfung, dann Umsetzung. CPL-Case: %s → %s.', $e3_cpl_before, $e3_cpl_after ),

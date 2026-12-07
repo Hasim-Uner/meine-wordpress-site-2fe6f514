@@ -1,12 +1,9 @@
 <?php
 /**
  * Template Name: WordPress Agentur Hannover
- * Description: Lokale Seite für den Agentur-Intent: Belege und Leistungen zuerst, danach die Entscheidungshilfe größere Agentur oder direkte Umsetzung.
+ * Description: Lokale Seite für den Agentur-Intent: Kampagnenerfahrung und Belege, danach der Vergleich und die Leistungen.
  *
  * Die Startseite besitzt den direkten WordPress-/Freelancer-Kaufintent.
- * Diese URL beantwortet bewusst die lokale Agentur-Suche: erst Belege und
- * Leistungen, dann ein einziger Vergleich, wann eine größere Agentur besser
- * passt. Keine zweite allgemeine Money Page.
  *
  * Copy-Regel der Route: kurze Sätze, Punkt statt Gedankenstrich-Kette.
  *
@@ -16,19 +13,6 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
-add_filter( 'hu_forced_singular_seo_map', function ( $map ) {
-	if ( ! is_array( $map ) ) {
-		$map = [];
-	}
-
-	$map['wordpress-agentur-hannover'] = [
-		'title'       => 'WordPress Agentur Hannover: Websites, SEO & Tracking',
-		'description' => 'WordPress Agentur Hannover: Websites, Relaunches und Landingpages mit technischem SEO und Tracking. Geplant und gebaut von einem Ansprechpartner.',
-	];
-
-	return $map;
-}, 90 );
 
 add_filter( 'body_class', function ( $classes ) {
 	$classes[] = 'hu-wayfinding-active';
@@ -57,21 +41,21 @@ add_action( 'wp_enqueue_scripts', function () {
 
 add_action( 'wp_body_open', function () {
 	?>
-	<nav class="hu-wayfinding-breadcrumb" aria-label="Breadcrumb" data-track-section="breadcrumb">
-		<ol>
-			<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>" data-track-action="breadcrumb_home" data-track-category="navigation">Startseite</a></li>
+	<div class="hu-wayfinding-breadcrumb">
+		<ol aria-label="Navigationspfad">
+			<li>Startseite</li>
 			<li><span aria-current="page">WordPress Agentur Hannover</span></li>
 		</ol>
-	</nav>
+	</div>
 	<?php
 }, 30 );
 
 add_action( 'wp_body_open', function () {
 	$items = [
 		[ 'id' => 'belege', 'label' => 'Beleg' ],
+		[ 'id' => 'vergleich', 'label' => 'Vergleich' ],
 		[ 'id' => 'zusammenarbeit', 'label' => 'Leistung' ],
 		[ 'id' => 'woocommerce', 'label' => 'WooCommerce' ],
-		[ 'id' => 'technik', 'label' => 'Vergleich' ],
 		[ 'id' => 'hannover', 'label' => 'Hannover' ],
 		[ 'id' => 'faq', 'label' => 'FAQ' ],
 	];
@@ -176,17 +160,14 @@ get_header();
 ?>
 
 <div class="site-main doku agentur-decision" data-track-page="wordpress_agentur_hannover_decision">
-	<header class="kopfteil" data-track-section="agentur_hero">
+	<header class="kopfteil" id="hero" data-track-section="agentur_hero">
 		<div class="blatt">
 			<div class="agentur-person">
 				<img class="agentur-person__portrait" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/hasim-freelancer-portrait-112.webp' ); ?>" width="56" height="56" alt="Haşim Üner, WordPress-Entwickler aus Pattensen bei Hannover" decoding="async">
-				<p class="gegenstand">WordPress Agentur Hannover · ein Ansprechpartner</p>
+				<p class="gegenstand">WordPress Agentur Hannover · Entwicklung und Performance Marketing in einer Hand</p>
 			</div>
-			<h1>WordPress Agentur Hannover. Ein Ansprechpartner, der selbst baut.</h1>
-			<p class="aufriss">
-				<span class="erst">Websites, Relaunches und Landingpages mit WordPress.</span>
-				Technisches SEO und Messung sind von Anfang an drin. Sie sprechen immer mit der Person, die baut.
-			</p>
+			<h1>WordPress Agentur Hannover. Website, Kampagne und Anfrage aus einer Hand.</h1>
+			<p class="aufriss">Ich entwickle Ihre WordPress-Website selbst. Vorher habe ich Werbekampagnen gesteuert und acht Jahre im B2B-Vertrieb verkauft. Deshalb plane ich die Seite nicht bis zum Absenden des Formulars, sondern bis zu der Anfrage, mit der Ihr Vertrieb arbeiten kann.</p>
 
 			<div class="ausgang">
 				<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cta_agentur_hero_project" data-track-category="lead_gen">
@@ -197,7 +178,7 @@ get_header();
 
 			<a class="agentur-proofline" href="<?php echo esc_url( $case_url ); ?>" data-track-action="agentur_hero_case" data-track-category="proof">
 				<strong>−<?php echo esc_html( (string) HU_E3_CPL_REDUCTION_PERCENT ); ?> %</strong>
-				<span>Kosten pro qualifizierter Anfrage · dokumentierter B2B-Fall</span>
+				<span>Kosten pro qualifizierter Anfrage · Landingpages, Formulare und Kampagnen für einen mittelständischen PV-Betrieb, mit Rückmeldung aus dem CRM an die Werbekonten</span>
 			</a>
 
 			<p class="mono"><?php echo esc_html( $response ); ?> · Pattensen bei Hannover · DACH-weit</p>
@@ -217,10 +198,27 @@ get_header();
 					</div>
 					<div class="proof-messung__text">
 						<p class="mono">Kosten pro qualifizierter Anfrage</p>
-						<h2>Beleg vor Behauptung.</h2>
-						<p>Ein B2B-Fall, die ganze Strecke: Zielseiten, Vorqualifizierung, Tracking, Übergabe an den Vertrieb. Verglichen werden zwei Anfragequellen im selben Betrieb. Keine Erfolgszusage für Ihr Projekt.</p>
+						<h2 id="belege-titel">Ein Ansprechpartner, der auch die Kampagne versteht.</h2>
+						<p>Fehlen passende Anfragen, liegt die Ursache selten nur in der Anzeige oder nur auf der Website. Meist liegt sie dazwischen: bei der Erwartung, die eine Anzeige weckt, einer Information, die auf der Seite fehlt, oder einem Formular, das die falschen Fragen stellt. Diese Strecke prüfe und baue ich als eine Person.</p>
 					</div>
 				</div>
+
+				<h3 class="projektphasen-titel" id="projektphasen-titel">Was das im Projekt heißt</h3>
+				<dl class="projektphasen" aria-labelledby="projektphasen-titel">
+					<div>
+						<dt>Im ersten Gespräch</dt>
+						<dd>Wir klären, welche Anfragen für Ihr Unternehmen wertvoll sind. Davon hängen Seitenaufbau und Formular ab.</dd>
+					</div>
+					<div>
+						<dt>Beim Bau</dt>
+						<dd>Das Formular fragt ab, was Ihr Vertrieb für den ersten Rückruf braucht. Die Messung zeigt, woher jede Anfrage kommt.</dd>
+					</div>
+					<div>
+						<dt>Im Betrieb</dt>
+						<dd>Ich sehe mir mit Ihrem Vertrieb konkrete Anfragen an und ändere Anzeige, Seite oder Formular selbst. Ohne Ticket zwischen zwei Teams.</dd>
+					</div>
+				</dl>
+				<p>Dokumentierter Fall: Für einen mittelständischen PV-Installationsbetrieb habe ich Landingpages, Vorqualifizierung, Tracking und Kampagnen gebaut. Qualifizierte Anfragen liefen aus dem CRM zurück an die Werbekonten. Keine Erfolgszusage für Ihr Projekt.</p>
 
 				<div class="beleg-links">
 					<?php foreach ( $projects as $project ) : ?>
@@ -245,15 +243,49 @@ get_header();
 		</div>
 	</section>
 
+	<section id="vergleich" data-track-section="agentur_comparison">
+		<div class="blatt reihe">
+			<div class="spalte-links">
+				<div class="kapitel" aria-hidden="true"><span class="nr">02</span><span class="titel">Vergleich</span><span class="strich"></span></div>
+			</div>
+
+			<div class="voll">
+				<div class="tafel">
+					<p class="mono stempelfarbe">Größere Agentur oder direkt</p>
+					<h2 class="kopf" id="vergleich-titel">Nicht das Etikett entscheidet. Ihr Projekt entscheidet.</h2>
+					<p class="vorspann">Jede Übergabe kostet Kontext. Manche Projekte brauchen trotzdem ein großes Team. So sehen Sie, welches Modell Ihr Risiko senkt.</p>
+
+					<div class="vergleich" role="table" aria-label="Vergleich größere Agentur und direkte Umsetzung">
+						<div class="vergleich-zeile vergleich-kopf" role="row">
+							<div role="columnheader">Anforderung</div>
+							<strong role="columnheader">Größere Agentur</strong>
+							<strong role="columnheader">Direkt mit Haşim Üner</strong>
+						</div>
+						<div class="vergleich-zeile" role="row"><div role="rowheader">Wenn die falschen Anfragen kommen</div><div role="cell">Kampagnen- und Webteam stimmen sich ab</div><div role="cell"><strong>dieselbe Person prüft Anzeige, Seite und Formular</strong></div></div>
+						<div class="vergleich-zeile" role="row"><div role="rowheader">Erfahrung hinter der Umsetzung</div><div role="cell">je nach Team</div><div role="cell"><strong>eigene Kampagnen und B2B-Vertrieb</strong></div></div>
+						<div class="vergleich-zeile" role="row"><div role="rowheader">Entscheidungsweg</div><div role="cell">Projektleitung und Fachteam getrennt</div><div role="cell"><strong>Entscheidung und Umsetzung in einem Gespräch</strong></div></div>
+						<div class="vergleich-zeile" role="row"><div role="rowheader">WordPress, SEO, Tracking, CRO</div><div role="cell">hängt an Übergaben</div><div role="cell"><strong>ein gemeinsamer technischer Kontext</strong></div></div>
+						<div class="vergleich-zeile" role="row"><div role="rowheader">Viele Rollen gleichzeitig</div><div role="cell">stark mit parallelen Teams</div><div role="cell">bewusst begrenzter Umfang</div></div>
+						<div class="vergleich-zeile" role="row"><div role="rowheader">Vertretung, SLA, 24/7</div><div role="cell">feste Vertretung möglich</div><div role="cell">keine 24/7-Bereitschaft, keine Vertretung</div></div>
+						<div class="vergleich-zeile" role="row"><div role="rowheader">Typischer Fit</div><div role="cell">großer Rollout, Ausschreibung, mehrere Gewerke</div><div role="cell"><strong>B2B-Website, Relaunch, Landingpage, Weiterentwicklung</strong></div></div>
+					</div>
+
+					<p class="vergleich-grenze"><span class="mono stempelfarbe">Nicht passend</span> Große Shops, reine Design-Relaunches, 24/7-Bereitschaft, mehrere volle Teams parallel. Dafür ist eine größere Agentur die bessere Wahl.</p>
+					<p class="vergleich-direkt"><a class="satzlink" href="<?php echo esc_url( home_url( '/' ) ); ?>" data-track-action="cta_vergleich_direkt" data-track-category="navigation">Wie die direkte Zusammenarbeit im Detail abläuft <span aria-hidden="true">→</span></a></p>
+				</div>
+			</div>
+		</div>
+	</section>
+
 	<section id="zusammenarbeit" data-track-section="agentur_collaboration">
 		<div class="blatt reihe">
 			<div class="spalte-links">
-				<div class="kapitel" aria-hidden="true"><span class="nr">02</span><span class="titel">Leistung</span><span class="strich"></span></div>
+				<div class="kapitel" aria-hidden="true"><span class="nr">03</span><span class="titel">Leistung</span><span class="strich"></span></div>
 			</div>
 
 			<div class="voll">
 				<p class="mono stempelfarbe">Leistungen</p>
-				<h2 class="kopf">Was ich für Unternehmen in Hannover baue.</h2>
+				<h2 class="kopf" id="zusammenarbeit-titel">Was ich für Unternehmen in Hannover baue.</h2>
 				<p class="vorspann">Wählen Sie die passende Ausgangslage. Details stehen beim jeweiligen Angebot.</p>
 
 				<nav class="route-grid" aria-label="Leistungen">
@@ -276,47 +308,16 @@ get_header();
 	<section id="woocommerce" data-track-section="agentur_woocommerce">
 		<div class="blatt reihe">
 			<div class="spalte-links">
-				<div class="kapitel" aria-hidden="true"><span class="nr">03</span><span class="titel">WooCommerce</span><span class="strich"></span></div>
+				<div class="kapitel" aria-hidden="true"><span class="nr">04</span><span class="titel">WooCommerce</span><span class="strich"></span></div>
 			</div>
 
 			<div class="haupt">
 				<p class="mono stempelfarbe">Arbeit am Bestand</p>
-				<h2 class="kopf">Bestehende WooCommerce-Shops weiterentwickeln.</h2>
+				<h2 class="kopf" id="woocommerce-titel">Bestehende WooCommerce-Shops weiterentwickeln.</h2>
 				<p class="vorspann">Ihr Shop läuft bereits. Ich prüfe, ob Käufe korrekt gemessen werden, behebe technische Hürden in Warenkorb und Checkout und übernehme die Wartung. Änderungen werden vor dem Livegang auf Staging geprüft.</p>
 				<p>Shop-Neubauten und große Shop-Projekte gehören nicht zu diesem Angebot. Den Umfang klären wir anhand Ihres bestehenden Shops, seiner Plugins und Schnittstellen.</p>
 				<div class="ausgang">
 					<a class="tun" href="<?php echo esc_url( $shop_contact_url ); ?>" data-track-action="cta_agentur_woocommerce_project" data-track-category="lead_gen">Bestehenden Shop prüfen lassen <span class="pf" aria-hidden="true">→</span></a>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section id="technik" data-track-section="agentur_comparison">
-		<div class="blatt reihe">
-			<div class="spalte-links">
-				<div class="kapitel" aria-hidden="true"><span class="nr">04</span><span class="titel">Vergleich</span><span class="strich"></span></div>
-			</div>
-
-			<div class="voll">
-				<div class="tafel">
-					<p class="mono stempelfarbe">Größere Agentur oder direkt</p>
-					<h2 class="kopf">Nicht das Etikett entscheidet. Ihr Projekt entscheidet.</h2>
-					<p class="vorspann">Jede Übergabe kostet Kontext. Manche Projekte brauchen trotzdem ein großes Team. So sehen Sie, welches Modell Ihr Risiko senkt.</p>
-
-					<div class="vergleich" role="table" aria-label="Vergleich größere Agentur und direkte Umsetzung">
-						<div class="vergleich-zeile vergleich-kopf" role="row">
-							<div role="columnheader">Anforderung</div>
-							<strong role="columnheader">Größere Agentur</strong>
-							<strong role="columnheader">Direkt mit Haşim Üner</strong>
-						</div>
-						<div class="vergleich-zeile" role="row"><div role="rowheader">Viele Rollen gleichzeitig</div><div role="cell">stark mit parallelen Teams</div><div role="cell">bewusst begrenzter Umfang</div></div>
-						<div class="vergleich-zeile" role="row"><div role="rowheader">Vertretung, SLA, 24/7</div><div role="cell">feste Vertretung möglich</div><div role="cell">keine 24/7-Bereitschaft, keine Vertretung</div></div>
-						<div class="vergleich-zeile" role="row"><div role="rowheader">Entscheidungsweg</div><div role="cell">Projektleitung und Fachteam getrennt</div><div role="cell"><strong>Entscheidung und Umsetzung in einem Gespräch</strong></div></div>
-						<div class="vergleich-zeile" role="row"><div role="rowheader">WordPress, SEO, Tracking, CRO</div><div role="cell">hängt an Übergaben</div><div role="cell"><strong>ein gemeinsamer technischer Kontext</strong></div></div>
-						<div class="vergleich-zeile" role="row"><div role="rowheader">Typischer Fit</div><div role="cell">großer Rollout, Ausschreibung, mehrere Gewerke</div><div role="cell"><strong>B2B-Website, Relaunch, Landingpage, Weiterentwicklung</strong></div></div>
-					</div>
-
-					<p class="vergleich-grenze"><span class="mono stempelfarbe">Nicht passend</span> Große Shops, reine Design-Relaunches, 24/7-Bereitschaft, mehrere volle Teams parallel. Dafür ist eine größere Agentur die bessere Wahl.</p>
 				</div>
 			</div>
 		</div>
@@ -330,7 +331,7 @@ get_header();
 
 			<div class="haupt">
 				<p class="mono stempelfarbe">Lokal erreichbar</p>
-				<h2 class="kopf">Vor Ort, wenn es hilft. Remote, wenn es reicht.</h2>
+				<h2 class="kopf" id="hannover-titel">Vor Ort, wenn es hilft. Remote, wenn es reicht.</h2>
 				<p class="vorspann">Sitz in Pattensen bei Hannover. Workshops und Reviews vor Ort nach Vereinbarung, auch in Hildesheim, Braunschweig, Wolfsburg und Celle. Entwicklung, Tracking und Abstimmung laufen remote, im ganzen DACH-Raum.</p>
 
 				<dl class="lokal-zeile">
@@ -350,7 +351,7 @@ get_header();
 
 			<div class="haupt">
 				<p class="mono stempelfarbe">Vor der Entscheidung</p>
-				<h2 class="kopf leise">Fragen zur WordPress Agentur in Hannover.</h2>
+				<h2 class="kopf leise" id="faq-titel">Fragen zur WordPress Agentur in Hannover.</h2>
 
 				<?php if ( ! empty( $faqs ) ) : ?>
 					<?php // name= öffnet immer nur eine Antwort; data-faq-group ist der JS-Rückfall in nexus-core.js. ?>
@@ -362,10 +363,20 @@ get_header();
 							if ( '' === $question || '' === $answer ) {
 								continue;
 							}
+							$link = $item['link'] ?? null;
+							$answer_parts = $link ? explode( $link['label'], $answer, 2 ) : [];
 							?>
 							<details name="agentur-faq">
 								<summary data-track-action="agentur_faq_open" data-track-label="<?php echo esc_attr( (string) ( $index + 1 ) ); ?>" data-track-category="engagement" data-track-section="agentur_faq"><?php echo esc_html( $question ); ?></summary>
-								<div class="huelle"><div><p class="antwort"><?php echo esc_html( $answer ); ?></p></div></div>
+								<div class="huelle"><div><p class="antwort"><?php
+									if ( 2 === count( $answer_parts ) ) {
+										echo esc_html( $answer_parts[0] );
+										?><a class="satzlink" href="<?php echo esc_url( $link['url'] ); ?>" data-track-action="cta_faq_performance" data-track-category="navigation"><?php echo esc_html( $link['label'] ); ?></a><?php
+										echo esc_html( $answer_parts[1] );
+									} else {
+										echo esc_html( $answer );
+									}
+								?></p></div></div>
 							</details>
 						<?php endforeach; ?>
 					</div>
@@ -381,7 +392,7 @@ get_header();
 					<div class="reihe">
 						<div class="haupt">
 							<p class="mono stempelfarbe">Nächster Schritt</p>
-							<h2>Nicht die größte Struktur gewinnt. Die passende.</h2>
+							<h2 id="anfrage-titel">Nicht die größte Struktur gewinnt. Die passende.</h2>
 							<p class="aufriss">Drei Angaben reichen: Website, Ziel, Engpass. Sie bekommen eine klare Einordnung. Auch ein Nein, wenn ein größeres Team besser passt.</p>
 							<div class="ausgang">
 								<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cta_agentur_final_project" data-track-category="lead_gen">Projekt einordnen <span class="pf" aria-hidden="true">→</span></a>

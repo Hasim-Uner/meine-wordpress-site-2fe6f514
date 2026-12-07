@@ -6,6 +6,10 @@
   position: relative;
 }
 
+.agentur-decision .kopfteil h1 {
+  max-width: 24ch;
+}
+
 .agentur-decision .agentur-person {
   display: flex;
   align-items: center;
@@ -95,7 +99,7 @@
 }
 
 .agentur-decision .proof-messung__text .mono {
-  color: var(--stempel);
+  color: var(--papier);
 }
 
 .agentur-decision .proof-messung__text h2 {
@@ -107,6 +111,34 @@
   margin-bottom: 0;
   color: var(--papier);
   opacity: .82;
+}
+
+.agentur-decision .projektphasen-titel {
+  margin: var(--s3) 0 var(--s1);
+}
+
+.agentur-decision .projektphasen {
+  margin: 0 0 var(--s3);
+}
+
+.agentur-decision .projektphasen > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: var(--s2);
+  padding-block: var(--s2);
+  border-top: 1px solid var(--haar);
+}
+
+.agentur-decision .projektphasen > div:last-child {
+  border-bottom: 1px solid var(--haar);
+}
+
+.agentur-decision .projektphasen dt {
+  font-weight: 600;
+}
+
+.agentur-decision .projektphasen dd {
+  margin: 0;
 }
 
 .agentur-decision .beleg-links {
@@ -220,6 +252,10 @@
   margin: var(--s3) 0 0;
 }
 
+.agentur-decision .vergleich-direkt {
+  margin: var(--s2) 0 0;
+}
+
 .agentur-decision .vergleich-grenze .mono {
   display: block;
   margin-bottom: var(--s0);
@@ -302,16 +338,26 @@
     grid-template-columns: 1fr;
   }
 
-  .agentur-decision .vergleich-zeile {
+  .agentur-decision .projektphasen > div {
     grid-template-columns: 1fr;
     gap: var(--s0);
   }
 
-  .agentur-decision .vergleich-kopf {
+  .agentur-decision .vergleich-zeile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s1);
+  }
+
+  .agentur-decision .vergleich-zeile > [role="cell"] {
+    hyphens: auto;
+  }
+
+  .agentur-decision .vergleich-kopf > :first-child {
     display: none;
   }
 
-  .agentur-decision .vergleich-zeile > :first-child {
+  .agentur-decision .vergleich-zeile > [role="rowheader"] {
+    grid-column: 1 / -1;
     margin-top: var(--s1);
     color: var(--stempel);
     text-transform: uppercase;
@@ -320,5 +366,28 @@
 
   .agentur-decision .agentur-proofline {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .agentur-decision .kopfteil {
+    padding-top: var(--s2);
+  }
+
+  .agentur-decision .kopfteil .gegenstand {
+    letter-spacing: .1em;
+  }
+
+  .agentur-decision .kopfteil h1 {
+    font-size: clamp(1.875rem, 6vw, var(--grad-h1));
+  }
+
+  .agentur-decision .kopfteil .aufriss {
+    margin-top: var(--s2);
+    line-height: 1.5;
+  }
+
+  .agentur-decision .kopfteil .ausgang {
+    margin-top: var(--s3);
   }
 }
