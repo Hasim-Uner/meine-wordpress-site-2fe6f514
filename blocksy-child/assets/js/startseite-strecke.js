@@ -4,19 +4,19 @@
  * 1. Die Linie in der Randspalte fuellt sich beim Lesen (transform: scaleY,
  *    Update in requestAnimationFrame, Geometrie nur bei Groessenaenderung).
  *    Die Lesekante liegt bei 45 % der Fensterhoehe; am Ende ist alles erreicht.
- * 2. Die Ladezeit dieses Aufrufs steht im Pruefstand (Station 05) und in der
- *    Station "Seite", gemessen im Browser.
+ * 2. Die Ladezeit dieses Aufrufs steht auf der Startseite in der Station
+ *    "Seite" und auf White-Label im Livegang-Protokoll (Station 05).
  * 3. Native Stationen klappen exklusiv auf; die Messtafel erscheint einmal.
  * 4. „Leistungen" in der Kopfleiste ist nur aktiv, solange #angebote im
  *    Blick ist.
  * 5. Auf Seiten mit data-st-einblenden blenden Bloecke unter dem ersten
  *    Bildschirm beim ersten Sichtkontakt ein.
- * 6. Der Hero zeigt eine Herkunftszeile („Ihr Besuch kam über …"), nur
- *    wenn document.referrer oder utm_source eine Quelle nennt.
+ * 6. Das Livegang-Protokoll zeigt die Herkunft des Besuchs, wenn
+ *    document.referrer oder utm_source eine Quelle nennt.
  * 7. Die Preise wechseln als Tabs zwischen Neubau und Bestand.
  *
  * Das Besuchsprotokoll im Hero (Abschnitte, Scrolltiefe, Klick, Etikett und
- * Signal) ist am 19.11.2026 entfallen; nur die Herkunft kam als Zeile zurueck.
+ * Signal) ist am 19.11.2026 entfallen.
  *
  * Harte Regel: Dieses Skript sendet nichts und speichert nichts. Kein
  * Netzwerkaufruf, kein Browser-Speicher, kein Cookie. Die Sperrliste in

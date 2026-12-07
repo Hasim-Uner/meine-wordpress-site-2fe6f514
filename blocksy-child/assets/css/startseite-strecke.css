@@ -594,9 +594,7 @@
   color: var(--matt);
 }
 
-/* Pruefstand-Kopf: Ueberschrift und Satz nebeneinander. Die Startseite
-   traegt darunter das Livegang-Protokoll (Abschnitt "06 Pruefstand" am
-   Dateiende), die White-Label-Seite ihre drei Pruefungen. */
+/* Pruefstand-Kopf: Ueberschrift und Satz nebeneinander. */
 .st .st-pruefstand__kopf {
   display: grid;
   gap: var(--s2);
@@ -1289,6 +1287,8 @@
 .st[data-st-final] .st-angebot__wege .tun { width: 100%; min-height: 44px; justify-content: space-between; padding-inline: var(--s2); font-size: 0.88rem; white-space: normal; }
 .st[data-st-final] .st-weiter { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); padding-block: var(--s3); border-bottom: 1px solid var(--haar); font-size: 0.97rem; }
 .st[data-st-final] .st-weiter > p { flex: 1 1 30ch; }
+.st[data-st-final] .st-ueber-mich .st-weiter { margin-top: var(--s2); }
+.st[data-st-final] .st-ueber-mich .st-weiter span { white-space: nowrap; }
 /* Bestand: eine Zeile je Leistung (Name, Kanonpreis, Unterseite) statt
    Karten. Mobil untereinander, ab 768 px in drei Spalten. */
 .st[data-st-final] .st-angebotsliste { list-style: none; margin: 0; padding: 0; }
@@ -1417,15 +1417,14 @@
 .st[data-st-final] .st-hero--messflaeche .st-belege a { grid-template-columns: auto minmax(0, 1fr); gap: var(--s2); padding: 0; border: 0; align-items: center; min-height: 44px; }
 .st[data-st-final] .st-hero--messflaeche .st-belege__zahl { font-family: var(--serif-display); font-size: 1.8rem; }
 .st[data-st-final] .st-hero--messflaeche .st-belege__text { font-size: .85rem; }
-/* Pruefstand-Beleg: Zaehlerstand aus dem Deploy, deshalb Mono statt Display. */
-.st[data-st-final] .st-hero--messflaeche .st-belege__zahl--mono { font-family: var(--mono); font-size: 1.45rem; letter-spacing: -.02em; }
+.st[data-st-final] .st-belege__besitz { align-self: center; }
 
 @media (min-width: 768px) {
   .st[data-st-final] .st-hero--messflaeche .st-belege { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .st[data-st-final] .st-hero--messflaeche .st-belege a { grid-template-columns: minmax(0, 1fr); }
 }
-.st[data-st-final] .st-livegang__herkunft { margin-top: var(--s1); font-size: .75rem; line-height: 1.5; overflow-wrap: anywhere; }
-.st[data-st-final] .st-livegang__quelle-wert { color: var(--stempel); }
+.st .st-livegang__herkunft { margin-top: var(--s1); font-size: .75rem; line-height: 1.5; overflow-wrap: anywhere; }
+.st .st-livegang__quelle-wert { color: var(--stempel); }
 @media (min-width: 1100px) {
   .st[data-st-final] .st-hero--messflaeche .st-hero__unten { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
   /* Portrait rechts neben der H1: Die H1 behaelt die volle Breite als
@@ -1477,7 +1476,7 @@
      ohne Container in vw. */
   .st[data-st-final] .st-hero--messflaeche .st-inhalt { display: flex; flex-direction: column; }
   .st[data-st-final] .st-hero--messflaeche .st-hero__titel { display: contents; }
-  .st[data-st-final] .st-hero--messflaeche .st-hero__h1 { order: 1; font-size: clamp(2.5rem, 10.5vw, 3.625rem); }
+  .st[data-st-final] .st-hero--messflaeche .st-hero__h1 { order: 1; font-size: clamp(2.1875rem, 10.5vw, 3.625rem); }
   .st[data-st-final] .st-hero--messflaeche .st-hero__unten { order: 2; margin-top: var(--s1); gap: var(--s2); }
   .st[data-st-final] .st-hero--messflaeche .st-inhalt > .st-hero__meta { order: 4; margin-top: var(--s3); }
   .st[data-st-final] .st-hero--messflaeche .st-inhalt > .st-belege {
@@ -1518,16 +1517,18 @@
 .st[data-st-final] .st-urlform__feld:focus-visible { outline: 2px solid var(--stempel); outline-offset: 2px; }
 .st[data-st-final] .st-urlform .tun { margin: 0; cursor: pointer; }
 
-/* ══ 06 Pruefstand: zweite Messflaeche ═══════════════════════════
-   Dasselbe Instrument wie im Hero, gemessen wird hier der Weg dieser
-   Seite: Aenderung, Pruefungen, Freigabe, Livegang, Ihr Aufruf. Die Werte
-   von 01 bis 04 schreibt der Deploy (nexus_get_deploy_proof()), 05 misst
-   der Browser. Alle Stationen sind erreicht, die letzte ist der Besucher.
-   Keine Bewegung: Der Block ist Beleg, kein Effekt. */
+/* Prüfstand der Startseite. */
 .st[data-st-final] .st-pruefstand.st-messflaeche { padding-top: var(--st-kopf); padding-bottom: var(--st-kopf); }
 .st[data-st-final] .st-pruefstand .st-vorspann { margin-top: 0; }
-.st-livegang { margin-top: var(--s4); padding-top: var(--s2); border-top: 1px solid var(--haar); }
-.st .st-livegang .st-protokoll__kopf { flex-wrap: wrap; padding-bottom: 0; border: 0; letter-spacing: .06em; }
+.st[data-st-final] .st-pruefstand .st-pruefungen__text { margin-top: 0; }
+@media (min-width: 1024px) {
+  .st[data-st-final] .st-pruefstand .st-pruefungen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Livegang-Protokoll auf White-Label: 01 bis 04 kommen aus dem Deploy,
+   05 misst der Browser. */
+.st .st-livegang { margin-top: var(--s4); padding-block: var(--s2) 0; border-top: 1px solid var(--haar); }
+.st .st-livegang .st-protokoll__kopf { flex-wrap: wrap; }
+.st .st-livegang .st-protokoll__kopf h3 { margin: 0; font: inherit; letter-spacing: inherit; }
 .st-livegang__quelle { display: inline-flex; align-items: center; gap: var(--s0); color: var(--matt); }
 .st-livegang__quelle::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--stempel); }
 .st-livegang__stationen { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); list-style: none; margin: var(--s4) 0 0; padding: 0; }

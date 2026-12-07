@@ -73,6 +73,7 @@ Die Startseite ist zugleich Marke und direkte Freelancer-Money-Page. Sie überni
 - `/` = Money Page für `wordpress freelancer hannover`, `wordpress freelancer` und unterstützend `wordpress experte hannover`
 - Zielgruppe: direkte Auftraggeber, die mit der ausführenden Person arbeiten wollen
 - Differenzierung: Entwicklung + Tracking/Attribution + Server-Side Tracking + Funnel/CRO + technisches SEO + Performance/Accessibility
+- Die Startseite spricht Geschäftsführer auf verlorene Anfragen an. Der Prüfstand führt zur unabhängigen Ladezeitmessung und zum öffentlichen Quellcode.
 - Primärer nächster Schritt: Projektanfrage / Scope klären
 
 ### White-Label für Agenturen
@@ -83,6 +84,7 @@ Die Startseite ist zugleich Marke und direkte Freelancer-Money-Page. Sie überni
 - Die Lieferfelder folgen einem Kundenprojekt vom WordPress-Entwurf bis zur Testanfrage im CRM. Das Schichtmodell veranschaulicht die vier einzeln beauftragbaren Leistungen.
 - Kopf, Hero und mobiler Sticky-CTA führen mit „Projekt einschätzen lassen“ zum Formular der Route (`?case=aufgabe`). Der Preislink springt zum Angebot. Die explizite Angebotsphase (`?case=angebotsphase`) ist nach den Preisen und neben dem Formular erreichbar.
 - Der erste Bildschirm nennt Agenturen, White-Label-WordPress-Entwicklung, Tracking und die Kalkulation vor der Zusage. Das Live-Protokoll demonstriert die Prüfweise an dieser Seite.
+- Bei den technischen Belegen zeigt ein eigener Abschnitt das Livegang-Protokoll mit Commit, Prüfläufen, Freigabe, Livegang und Browsermessung.
 - E3 steht als öffentliches Projekt mit dem eigenen Beitrag vor den technischen Belegen. Keine Kennzahlen oder Verknüpfung mit der anonymen Fallstudie. White-Label-Referenzen nur mit Freigabe der Agentur.
 - Zitate, Logos, Projektzahlen, pauschale Verfügbarkeitsangaben und Stundensätze bleiben durch die bisherigen Regeln zur Agentur-Copy begrenzt (Sperrliste `wl-*`).
 - Kundenschutz, vertrauliche Zusammenarbeit und Übergabe konkret beschreiben. Die Agentur entscheidet über den Kontakt zu ihren Kunden.

@@ -6,7 +6,7 @@ const { execFileSync } = require('node:child_process');
 const theme = path.resolve(__dirname, '../../blocksy-child');
 const types = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.webp': 'image/webp' };
 let rendered;
-async function open(page, width = 1440, search = '') {
+async function open(page, width = 1440, search = '', referer) {
   await page.setViewportSize({ width, height: 900 });
   rendered ??= execFileSync('php', [path.join(__dirname, 'render-whitelabel.php')], { encoding: 'utf8' });
   await page.route('https://hasimuener.de/**', route => {
@@ -18,11 +18,40 @@ async function open(page, width = 1440, search = '') {
     }
     return route.fulfill({ contentType: 'text/html', body: rendered });
   });
-  await page.goto('https://hasimuener.de/whitelabel-retainer/' + search);
+  await page.goto('https://hasimuener.de/whitelabel-retainer/' + search, referer ? { referer } : {});
   if (await page.evaluate(() => !!document.fonts)) await page.evaluate(() => document.fonts.ready);
 }
 const finished = page => expect(page.locator('[data-wl-protokoll]')).toHaveClass(/is-complete/, { timeout: 6000 });
 const sections = ['hero', 'lieferfelder', 'proof', 'zusammenarbeit', 'einstieg', 'absicherung', 'faq', 'naechster-schritt'];
+
+test('whitelabel deploy protocol: origin line names the detected source and nothing else', async ({ page }) => {
+  await open(page, 1440, '', 'https://www.google.de/');
+  await expect(page.locator('[data-st-besuch] > .st-livegang__herkunft')).toHaveText('Ihr Besuch kam über Google · zugeordnet ohne Cookie');
+  expect(await page.locator('.st-livegang__herkunft').evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(12);
+  expect(await page.locator('.st-livegang__herkunft').evaluate(el => getComputedStyle(el).position)).toBe('static');
+});
+
+test('whitelabel deploy protocol: origin line prefers campaign parameters and ignores the own domain', async ({ page }) => {
+  await open(page, 1440, '?utm_source=chatgpt.com', 'https://www.bing.com/');
+  await expect(page.locator('.st-livegang__quelle-wert')).toHaveText('ChatGPT');
+  await page.unrouteAll();
+  await open(page, 1440, '?utm_source=<b>x</b>&utm_medium=mail');
+  await expect(page.locator('.st-livegang__quelle-wert')).toHaveText('Kampagne: <b>x</b> / mail');
+  await expect(page.locator('.st-livegang__herkunft b')).toHaveCount(0);
+  await page.unrouteAll();
+  await open(page, 1440, '', 'https://hasimuener.de/kontakt/');
+  await expect(page.locator('.st-livegang__herkunft')).toHaveCount(0);
+});
+
+test('whitelabel deploy protocol: navigation fallback labels actual load timing', async ({ page }) => {
+  await page.addInitScript(() => { window.PerformanceObserver = undefined; });
+  await open(page);
+  const protocol = page.locator('#livegang-protokoll');
+  await expect(protocol.locator('[data-st-lcp-label]')).toHaveText('Ladezeit (Seite geladen)');
+  await expect(protocol.locator('[data-st-lcp-grenze]')).toHaveCount(1);
+  await expect(protocol.locator('[data-st-lcp-grenze]')).toBeHidden();
+  await expect(protocol.locator('[data-st-lcp-kopie]')).toHaveText(/^\d+,\d{2} s$/);
+});
 
 for (const width of [768, 1440]) {
   test(`whitelabel ${width}: the measurement layers do not move hero content`, async ({ page }) => {
@@ -56,6 +85,13 @@ for (const width of [360, 768, 1024, 1100, 1440]) {
       const r = el.getBoundingClientRect();
       return r.width > 0 && r.right > innerWidth + 1 && getComputedStyle(el).position !== 'absolute';
     }).map(el => el.className))).toEqual([]);
+    const protocol = page.locator('#livegang-protokoll');
+    await expect(protocol.locator('.st-livegang__station')).toHaveCount(5);
+    await expect(protocol.locator('.st-livegang__station--sie')).toHaveCount(1);
+    await expect(protocol.locator('[data-st-lcp-grenze]')).toBeVisible();
+    await expect(protocol.locator('[data-st-lcp-kopie]')).toHaveText(/^\d+,\d{2} s$/);
+    await expect(protocol.getByRole('link', { name: /^PageSpeed jetzt messen/ })).toHaveAttribute('href', 'https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fhasimuener.de%2Fwhitelabel-retainer%2F');
+    await expect(protocol.locator('.st-livegang__herkunft')).toHaveCount(0);
     const hero = page.locator('#hero');
     const demo = hero.locator('[data-wl-protokoll]');
     const details = demo.locator('[data-wl-details]');
@@ -100,6 +136,9 @@ for (const width of [360, 768, 1024, 1100, 1440]) {
     const amounts = (await page.locator('#marge .st-vergleich strong').allTextContents()).map(s => Number(s.replace(/\D/g, '')));
     expect(ratios[1] / ratios[0]).toBeCloseTo(amounts[1] / amounts[0], 5);
     expect(errors).toEqual([]);
+    if (width === 360 || width === 1440) {
+      await protocol.screenshot({ path: test.info().outputPath(`agenturseite-livegang-protokoll-${width}.png`), style: '.wl-site-header, .wl-sticky-cta { visibility: hidden; }' });
+    }
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: path.resolve(__dirname, `../../.build/whitelabel-${width}.png`), fullPage: true });
   });

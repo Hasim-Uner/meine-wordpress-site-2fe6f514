@@ -24,7 +24,8 @@ async function open(page, { width = 1440, height = 900, off = false, search = ''
   // Native assertions wait for their DOM and actual stylesheet instead.
   if (awaitFonts) await page.evaluate(() => document.fonts.ready);
 }
-const sections = ['klick', 'angebote', 'arbeiten', 'strecke', 'uebergabe', 'pruefstand', 'fragen', 'anfrage'];
+const sections = ['klick', 'angebote', 'arbeiten', 'ueber-mich', 'strecke', 'uebergabe', 'pruefstand', 'fragen', 'anfrage'];
+const heroTitle = 'Verlorene Anfragen stehen in keinem Bericht.';
 
 for (const width of [360, 768, 1024, 1440]) {
   test(`homepage ${width}: complete route, gutter, keyboard and proportional proof`, async ({ page }) => {
@@ -33,6 +34,7 @@ for (const width of [360, 768, 1024, 1440]) {
     await open(page, { width });
     await expect(page).toHaveTitle('WordPress Freelancer Hannover: Websites & Tracking | Haşim Üner');
     expect(await page.locator('[data-st-abschnitt]').evaluateAll(els => els.map(el => el.id))).toEqual(sections);
+    expect(await page.locator('[data-st-abschnitt]').evaluateAll(els => els.map(el => el.dataset.stAbschnitt))).toEqual(sections.map((_, index) => String(index + 1).padStart(2, '0')));
     await expect(page.locator('#klick [data-track-category="lead_gen"]')).toHaveCount(1);
     await expect(page.locator('#klick .tun')).toHaveAttribute('href', 'https://hasimuener.de/kontakt/?type=project');
     await expect(page.locator('.st-hero__ctas .tun')).toHaveCount(1);
@@ -87,12 +89,20 @@ for (const width of [360, 768, 1024, 1440]) {
     await expect(page.locator('#arbeiten [data-track-action="home_work_anfragestrecke"]')).toContainText('Anfragestrecke für andere Branchen ab');
     await expect(page.locator('#anfrage .st-einstieg').first()).toHaveClass(/st-einstieg--haupt/);
     await expect(page.locator('#anfrage .st-einstieg--haupt .tun:not(.still)')).toHaveText('Projekt anfragen →');
-    // The H1 carries its last line once; the filled copy is generated content.
-    expect((await page.locator('#st-h1').textContent()).split('was funktioniert').length - 1).toBe(1);
-    // Pruefstand: second instrument, dark, five stations, the last one is the visitor.
-    await expect(page.locator('#pruefstand.tafel .st-livegang__station')).toHaveCount(5);
-    await expect(page.locator('#pruefstand .st-livegang__station--sie')).toHaveCount(1);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('#st-h1')).toHaveText(heroTitle);
     await expect(page.locator('#klick .st-belege li')).toHaveCount(2);
+    const ownership = page.locator('#klick .st-belege li').nth(1);
+    await expect(ownership).toHaveText('Code, Zugänge und Hosting gehören Ihnen, nicht mir.');
+    await expect(ownership.locator('a')).toHaveCount(0);
+    const about = page.locator('#ueber-mich');
+    await expect(about.getByRole('heading', { level: 2 })).toHaveText('Ich habe an jeder Stelle gearbeitet, an der Anfragen verloren gehen.');
+    await expect(about.getByRole('link', { name: 'Woher dieser Blick kommt' })).toHaveAttribute('href', 'https://hasimuener.de/hasim-uener/');
+    const proof = page.locator('#pruefstand.tafel');
+    await expect(proof.locator('.st-pruefungen li')).toHaveCount(2);
+    await expect(proof.getByRole('link', { name: /^Jetzt messen/ })).toHaveAttribute('href', 'https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fhasimuener.de%2F');
+    await expect(proof.getByRole('link', { name: /^Ansehen/ })).toHaveAttribute('href', 'https://github.com/Hasim-Uner/meine-wordpress-site-2fe6f514/commits/main/');
+    await expect(page.locator('.st-livegang, a[href="#livegang-protokoll"]')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const overflow = await page.locator('[data-st-final] *').evaluateAll(els => els.filter(el => {
       const r = el.getBoundingClientRect();
@@ -118,8 +128,7 @@ for (const width of [360, 768, 1024, 1440]) {
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect(page.locator('.st-rail__punkt.st-erreicht')).toHaveCount(sections.length);
     await expect(page.locator('[data-st-ende-zeit]')).toBeVisible();
-    await expect(page.locator('#pruefstand [data-st-lcp-grenze]')).toBeVisible();
-    await expect(page.locator('#pruefstand [data-st-lcp-kopie]')).not.toHaveText('…');
+    await expect(page.locator('#station-seite-detail [data-st-lcp-kopie]')).toHaveText(/^\d+,\d{2} s$/);
     await expect.poll(() => portrait.evaluate(el => el.naturalWidth)).toBeGreaterThan(0);
     expect(errors).toEqual([]);
     if (width === 360 || width === 1440) {
@@ -135,7 +144,7 @@ for (const width of [360, 768, 1024, 1440]) {
     const page = await context.newPage();
     await open(page, { width, awaitFonts: false });
     await expect(page.locator('[data-st-titel]')).toHaveCSS('container-type', 'inline-size');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Mehr Anfragen über Ihre Website. Und Sie sehen, was funktioniert.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(heroTitle);
     await expect(page.locator('#klick .st-hero__portrait')).toBeVisible();
     await expect(page.locator('.st-hero__wege a')).toHaveCount(3);
     // Without JavaScript: no origin line, no tab bar, both starting points stacked.
@@ -151,25 +160,6 @@ for (const width of [360, 768, 1024, 1440]) {
     await context.close();
   });
 }
-
-test('homepage: origin line names the detected source and nothing else', async ({ page }) => {
-  await open(page, { referer: 'https://www.google.de/' });
-  await expect(page.locator('[data-st-besuch] > .st-livegang__herkunft')).toHaveText('Ihr Besuch kam über Google · zugeordnet ohne Cookie');
-  expect(await page.locator('.st-livegang__herkunft').evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(12);
-  expect(await page.locator('.st-livegang__herkunft').evaluate(el => getComputedStyle(el).position)).toBe('static');
-});
-
-test('homepage: origin line prefers campaign parameters and ignores the own domain', async ({ page }) => {
-  await open(page, { search: '?utm_source=chatgpt.com', referer: 'https://www.bing.com/' });
-  await expect(page.locator('.st-livegang__quelle-wert')).toHaveText('ChatGPT');
-  await page.unrouteAll();
-  await open(page, { search: '?utm_source=<b>x</b>&utm_medium=mail' });
-  await expect(page.locator('.st-livegang__quelle-wert')).toHaveText('Kampagne: <b>x</b> / mail');
-  await expect(page.locator('.st-livegang__herkunft b')).toHaveCount(0);
-  await page.unrouteAll();
-  await open(page, { referer: 'https://hasimuener.de/kontakt/' });
-  await expect(page.locator('.st-livegang__herkunft')).toHaveCount(0);
-});
 
 test('homepage: offer tabs follow WAI-ARIA keys and open from an anchor', async ({ page }) => {
   await open(page, { search: '#angebot-tracking' });
@@ -222,13 +212,14 @@ test('homepage: FAQ schema and retained anchors', async ({ page }) => {
   expect(JSON.parse(schema).mainEntity.map(entry => ({ q: entry.name, a: entry.acceptedAnswer.text }))).toEqual(visible);
   expect(visible.length).toBe(4);
   expect(visible.map(entry => entry.q).join(' ')).not.toContain('Protokoll');
-  for (const id of ['angebot-funnel', 'systemprojekt', 'arbeiten', 'referenzen', 'kontakt', 'angebot-website', 'angebot-landingpage', 'angebot-anfragestrecke', 'angebot-conversion', 'angebot-tracking', 'angebot-weiterentwicklung']) {
+  const fragments = await page.locator('a[href^="#"]:not([href="#"])').evaluateAll(links => [...new Set(links.map(link => link.hash.slice(1)))]);
+  for (const id of new Set([...fragments, 'ueber-mich', 'pruefstand', 'angebot-funnel', 'systemprojekt', 'arbeiten', 'referenzen', 'kontakt', 'angebot-website', 'angebot-landingpage', 'angebot-anfragestrecke', 'angebot-conversion', 'angebot-tracking', 'angebot-weiterentwicklung'])) {
     await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
   }
 });
 
-// First screen: price, four lines and the main action; the portrait follows below.
-for (const [width, height] of [[390, 844], [768, 900], [1100, 900], [1280, 800], [1440, 900], [1920, 1080]]) {
+// First screen: price, headline and the main action.
+for (const [width, height] of [[320, 740], [390, 844], [768, 900], [1100, 900], [1280, 800], [1440, 900], [1920, 1080]]) {
   test(`homepage hero ${width}x${height}: geometry and first screen`, async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -247,6 +238,7 @@ for (const [width, height] of [[390, 844], [768, 900], [1100, 900], [1280, 800],
         h1Size: parseFloat(getComputedStyle(hero.querySelector('h1')).fontSize),
         overflow: document.documentElement.scrollWidth > innerWidth,
         lines: Array.from(hero.querySelectorAll('h1 .st-messzeile')).map(line => line.offsetHeight),
+        clipped: Array.from(hero.querySelectorAll('h1 .st-messzeile')).some(line => line.scrollWidth > line.clientWidth + 1),
       };
     });
     expect(geometry.overflow).toBe(false);
@@ -259,11 +251,17 @@ for (const [width, height] of [[390, 844], [768, 900], [1100, 900], [1280, 800],
       expect(geometry.proofBeforePortrait).toBe(true);
       if (width === 390) expect(geometry.proofOnScreen).toBe(true);
     }
-    expect(geometry.lines).toHaveLength(4);
+    expect(geometry.clipped).toBe(false);
+    expect(geometry.lines).toHaveLength(3);
     expect(Math.max(...geometry.lines) - Math.min(...geometry.lines)).toBeLessThan(2);
     if (width === 1280 || width === 1440) expect(geometry.firstScreen).toBe(true);
     if (width >= 1440) expect(geometry.h1Size).toBeGreaterThan(85);
-    await page.screenshot({ path: path.resolve(__dirname, `../../.build/home-hero-${width}.png`) });
+    await page.screenshot({ path: test.info().outputPath(`startseite-hero-${width}.png`), animations: 'disabled' });
+    if (width === 390 || width === 1440) {
+      const style = '.leiste { visibility: hidden; }';
+      await page.locator('#ueber-mich').screenshot({ path: test.info().outputPath(`startseite-ueber-mich-${width}.png`), style });
+      await page.locator('#pruefstand').screenshot({ path: test.info().outputPath(`startseite-pruefstand-${width}.png`), style });
+    }
     expect(errors).toEqual([]);
   });
 }
@@ -272,11 +270,9 @@ test('homepage: reduced motion and navigation fallback show the measured load ti
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => { window.PerformanceObserver = undefined; });
   await open(page);
-  await expect(page.locator('[data-st-lcp-label]')).toHaveText(['Ladezeit (Seite geladen)']);
-  // Google's LCP threshold belongs to an LCP only, not to a load-event time.
-  await expect(page.locator('[data-st-lcp-grenze]')).toHaveCount(1);
-  await expect(page.locator('[data-st-lcp-grenze]')).toBeHidden();
-  await expect(page.locator('#pruefstand [data-st-lcp-kopie]')).not.toHaveText('…');
+  await page.locator('#station-seite').click();
+  await expect(page.locator('#station-seite-detail [data-st-lcp-kopie]')).toHaveText(/^\d+,\d{2} s$/);
+  await expect(page.locator('#station-seite-detail [data-st-lcp-kopie]')).toBeVisible();
   expect(await page.locator('#st-h1 .st-messwort').first().evaluate(el => getComputedStyle(el).transform)).toBe('none');
 });
 
@@ -287,5 +283,13 @@ test('homepage instrument: a direct station fragment opens its native panel', as
   await open(page, { search: '#station-crm' });
   await expect(page.locator('#station-crm').locator('..')).toHaveAttribute('open', '');
   await expect(page.locator('#angebot-funnel details[open]')).toHaveCount(1);
+  await expect(page.locator('#angebot-funnel .st-station__teaser')).toHaveText([
+    'Sie werden gefunden, nur nicht von Kunden.',
+    'Das Angebot steht zu weit unten.',
+    'Ein Interessent hat geschrieben, und Ihr Vertrieb weiß nichts davon.',
+    'Sie zahlen für Werbung und wissen nicht, welche Kunden bringt.',
+    'Ihr Vertrieb ruft zurück, ohne zu wissen, woher der Kunde kommt.',
+    'Niemand weiß, wann eine Antwort kommt.',
+  ]);
   expect(errors).toEqual([]);
 });

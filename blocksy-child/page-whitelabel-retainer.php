@@ -108,6 +108,21 @@ $img_uri           = get_stylesheet_directory_uri() . '/assets/img/';
 $github_url        = 'https://github.com/Hasim-Uner/meine-wordpress-site-2fe6f514';
 $psi_url           = 'https://pagespeed.web.dev/analysis?url=' . rawurlencode( $wl_page_url );
 
+/*
+ * Pruefprotokoll: was der Deploy ueber den Live-Stand dieser Seite
+ * geschrieben hat (inc/helpers.php, deploy.yml). Nur Werte aus der Datei;
+ * fehlt einer, faellt seine Angabe weg statt geschaetzt zu werden.
+ */
+$deploy        = nexus_get_deploy_proof();
+$deploy_short  = substr( $deploy['sha'], 0, 7 );
+$deploy_clean  = $deploy['checks_total'] > 0 && $deploy['checks_passed'] === $deploy['checks_total'];
+$deploy_checks = $deploy['checks_total'] > 0 ? sprintf( '%d von %d bestanden', $deploy['checks_passed'], $deploy['checks_total'] ) : '';
+$deploy_when   = $deploy['deployed_at'] > 0 ? (string) wp_date( 'd.m.Y · H:i', $deploy['deployed_at'] ) : '';
+// Google-Schwelle fuer eine gute LCP (web.dev/articles/lcp): 2,5 Sekunden.
+// Der angezeigte Wert haengt auch von der aktuellen Besucher-Verbindung ab.
+$lcp_grenze    = 'Ihre Verbindung · Richtwert bis 2,5 s';
+$neuer_tab     = '<span class="nur-vorlesen"> (öffnet in neuem Tab)</span>';
+
 $retainer_price    = $fest( hu_whitelabel_price( 'retainer', 'display_hours_plain', hu_whitelabel_price( 'retainer' ) ) );
 
 /*
@@ -389,6 +404,43 @@ $marke = static function ( $nr, $name ) {
 					</li>
 				</ol>
 			</div>
+			<section class="st-livegang" id="livegang-protokoll" aria-labelledby="st-livegang-titel">
+				<div class="st-protokoll__kopf"><h3 id="st-livegang-titel">Protokoll · Diese Website</h3><?php if ( '' !== $deploy['sha'] ) : ?><span class="st-livegang__quelle">vom Deploy geschrieben</span><?php endif; ?></div>
+				<ol class="st-livegang__stationen">
+					<li class="st-livegang__station">
+						<span class="st-livegang__punkt" aria-hidden="true"></span>
+						<p class="st-livegang__name"><span class="st-livegang__nr">01</span> Änderung</p>
+						<p class="st-livegang__wert"><?php echo esc_html( '' !== $deploy_short ? 'Commit ' . $deploy_short : 'jede Datei öffentlich' ); ?></p>
+						<a class="st-link" href="<?php echo esc_url( '' !== $deploy['sha'] ? $github_url . '/commit/' . $deploy['sha'] : $github_url . '/commits/main/' ); ?>" target="_blank" rel="noopener" data-track-action="whitelabel_deploy_github_history" data-track-category="proof" data-track-section="pruefstand">Code auf GitHub&nbsp;<span aria-hidden="true">↗</span><?php echo $neuer_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></a>
+					</li>
+					<li class="st-livegang__station">
+						<span class="st-livegang__punkt" aria-hidden="true"></span>
+						<p class="st-livegang__name"><span class="st-livegang__nr">02</span> Prüfungen</p>
+						<p class="st-livegang__wert<?php echo $deploy_clean ? ' st-messwert' : ''; // raw-ok -- static class. ?>"><?php echo esc_html( '' !== $deploy_checks ? $deploy_checks : 'automatisch vor jedem Merge' ); ?></p>
+						<a class="st-link" href="<?php echo esc_url( $deploy['pr'] > 0 ? $github_url . '/pull/' . $deploy['pr'] . '/checks' : $github_url . '/actions' ); ?>" target="_blank" rel="noopener" data-track-action="whitelabel_deploy_github_ci" data-track-category="proof" data-track-section="pruefstand">Prüfläufe ansehen&nbsp;<span aria-hidden="true">↗</span><?php echo $neuer_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></a>
+					</li>
+					<li class="st-livegang__station">
+						<span class="st-livegang__punkt" aria-hidden="true"></span>
+						<p class="st-livegang__name"><span class="st-livegang__nr">03</span> Freigabe</p>
+						<p class="st-livegang__wert"><?php echo esc_html( $deploy['pr'] > 0 ? 'Pull Request #' . $deploy['pr'] : 'nur über Pull Request' ); ?></p>
+						<a class="st-link" href="<?php echo esc_url( $deploy['pr'] > 0 ? $github_url . '/pull/' . $deploy['pr'] : $github_url . '/pulls?q=is%3Apr+is%3Amerged' ); ?>" target="_blank" rel="noopener" data-track-action="whitelabel_deploy_github_pr" data-track-category="proof" data-track-section="pruefstand">Änderung lesen&nbsp;<span aria-hidden="true">↗</span><?php echo $neuer_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></a>
+					</li>
+					<li class="st-livegang__station">
+						<span class="st-livegang__punkt" aria-hidden="true"></span>
+						<p class="st-livegang__name"><span class="st-livegang__nr">04</span> Livegang</p>
+						<p class="st-livegang__wert"><?php echo esc_html( '' !== $deploy_when ? $deploy_when : 'automatisch nach dem Merge' ); ?></p>
+						<p class="st-livegang__notiz">Ohne bestandene Prüfung kein Merge, ohne Merge kein Livegang.</p>
+					</li>
+					<li class="st-livegang__station st-livegang__station--sie" data-st-besuch>
+						<span class="st-livegang__punkt" aria-hidden="true"></span>
+						<p class="st-livegang__name"><span class="st-livegang__nr">05</span> Ihr Aufruf</p>
+						<p class="st-livegang__wert st-messwert" data-st-nur-js hidden><span data-st-lcp-kopie>…</span><span class="st-livegang__einheit" data-st-lcp-label>Ladezeit (LCP)</span></p>
+						<p class="st-livegang__notiz" data-st-lcp-grenze><?php echo esc_html( $lcp_grenze ); ?></p>
+						<a class="st-link" href="<?php echo esc_url( $psi_url ); ?>" target="_blank" rel="noopener" data-track-action="whitelabel_deploy_pagespeed" data-track-category="proof" data-track-section="pruefstand">PageSpeed jetzt messen&nbsp;<span aria-hidden="true">↗</span><?php echo $neuer_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></a>
+					</li>
+				</ol>
+				<p class="st-livegang__fuss">Eine Ladezeit von mir wäre nur eine Behauptung: Station 05 misst Ihr Browser, PageSpeed Insights misst ohne mich. Laborwerte schwanken mit Uhrzeit und Serverlast.</p>
+			</section>
 		</div>
 	</section>
 
