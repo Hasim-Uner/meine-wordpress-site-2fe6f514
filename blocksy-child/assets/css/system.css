@@ -54,6 +54,17 @@
   --haar: #dedad3;
   --strich: #171412;
 
+  /* Warmes Papier und Holz für die lokale Agenturseite. */
+  --agentur-papier: #f6f1ea;
+  --agentur-papier-2: #ede5da;
+  --agentur-tinte: #1c1814;
+  --agentur-tinte-2: #4a4038;
+  --agentur-holz: #2a221c;
+  --agentur-linie: #d9cfc2;
+  --agentur-akzent: #b5461a;
+  --agentur-akzent-hell: #e8834f;
+  --agentur-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
   /* ── Messgeraet (Fallstudie). Graphit statt der warmen Tafel:
      neutral, damit der Stempel als einziges Signal leuchtet. Wird in
      e3-case-v2.css lokal auf die Grund-Tokens gelegt. */
@@ -231,6 +242,24 @@ body.nx-custom-header-active {
 .doku *::before,
 .doku *::after {
   box-sizing: border-box;
+}
+
+.doku.agentur-decision {
+  --papier: var(--agentur-papier);
+  --zone2: var(--agentur-papier-2);
+  --tinte: var(--agentur-tinte);
+  --grau: var(--agentur-tinte-2);
+  --stempel: var(--agentur-akzent);
+  --haar: var(--agentur-linie);
+  --strich: var(--agentur-tinte);
+  --mono: var(--agentur-mono);
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2.5rem;
+  --s5: 4rem;
+  --s6: clamp(5rem, 9vw, 8.5rem);
+  --r1: 2px;
 }
 
 /* Die font-family muss hier stehen, nicht nur an .doku: style.css setzt
