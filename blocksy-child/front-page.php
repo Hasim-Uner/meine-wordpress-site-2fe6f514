@@ -90,20 +90,6 @@ $assessment_label    = $first_assessment_on ? hu_first_assessment_text( 'cta' ) 
 $assessment_class    = $first_assessment_on ? 'tun still' : 'tun';
 
 /*
- * Pruefprotokoll: was der Deploy ueber den Live-Stand dieser Seite
- * geschrieben hat (inc/helpers.php, deploy.yml). Nur Werte aus der Datei;
- * fehlt einer, faellt seine Angabe weg statt geschaetzt zu werden.
- */
-$deploy        = nexus_get_deploy_proof();
-$deploy_short  = substr( $deploy['sha'], 0, 7 );
-$deploy_clean  = $deploy['checks_total'] > 0 && $deploy['checks_passed'] === $deploy['checks_total'];
-$deploy_checks = $deploy['checks_total'] > 0 ? sprintf( '%d von %d bestanden', $deploy['checks_passed'], $deploy['checks_total'] ) : '';
-$deploy_when   = $deploy['deployed_at'] > 0 ? (string) wp_date( 'd.m.Y · H:i', $deploy['deployed_at'] ) : '';
-// Google-Schwelle fuer eine gute LCP (web.dev/articles/lcp): 2,5 Sekunden.
-// Der angezeigte Wert haengt auch von der aktuellen Besucher-Verbindung ab.
-$lcp_grenze    = 'Ihre Verbindung · Richtwert bis 2,5 s';
-
-/*
  * Ersteinschaetzung als URL-Feld: Die Adresse geht per GET an /kontakt/,
  * dort fuellt page-kontakt.php das Feld vor. Bewusst type="text" mit
  * inputmode="url": "beispiel.de" ohne Schema soll ohne JavaScript durchgehen;
@@ -134,7 +120,7 @@ $stations = [
 	[
 		'slug'   => 'klick',
 		'name'   => 'Klick',
-		'teaser' => 'Die Seite wird gefunden, nur für die falsche Suche.',
+		'teaser' => 'Sie werden gefunden, nur nicht von Kunden.',
 		'bricht' => 'Die Website wird für Fragen gefunden, die nicht zu Ihrem Angebot passen. Mehrere Seiten erklären dieselbe Aufgabe, ohne einen klaren nächsten Schritt. Nach einem Relaunch ohne Weiterleitungen laufen alte Links und Suchergebnisse ins Leere.',
 		'baue'   => 'Eigenständige Seiten für unterschiedliche Suchintentionen und Käuferfragen, passende interne Links, saubere Titel und Canonicals sowie einen Weiterleitungsplan für alte URLs.',
 		'beleg'  => [ 'text' => 'Titel, Canonical und Schema dieser Seite prüft die CI bei jeder Änderung.', 'url' => '#pruefstand', 'label' => 'Zum Prüfstand', 'hook' => 'home_station_pruefstand' ],
@@ -150,7 +136,7 @@ $stations = [
 	[
 		'slug'   => 'formular',
 		'name'   => 'Formular',
-		'teaser' => 'Das Formular sendet, die Mail kommt nicht an.',
+		'teaser' => 'Ein Interessent hat geschrieben, und Ihr Vertrieb weiß nichts davon.',
 		'bricht' => 'Das Formular fragt mehr ab, als für eine erste Antwort nötig ist. Oder es sendet, aber die Mail landet im Spam, weil der Server nicht als Absender berechtigt ist.',
 		'baue'   => 'Formulare mit so wenigen Pflichtfeldern wie möglich und Fehlermeldungen direkt am Feld. Der Versand ist über SPF und DKIM abgesichert, und die Danke-Seite sagt, was als Nächstes passiert.',
 		'beleg'  => [],
@@ -158,7 +144,7 @@ $stations = [
 	[
 		'slug'   => 'messung',
 		'name'   => 'Messung',
-		'teaser' => 'Die Zahl in GA4 passt nicht zum Postfach.',
+		'teaser' => 'Sie zahlen für Werbung und wissen nicht, welche Kunden bringt.',
 		'bricht' => 'Eine Conversion auf jedem Aufruf der Danke-Seite kann Neuladen mehrfach zählen. Einwilligung, Zählweise und fehlende Herkunftsdaten erklären weitere Abweichungen. Ohne dokumentierte Messlogik ist unklar, was die Zahlen bedeuten.',
 		'baue'   => sprintf( 'Einen Messplan mit GA4, Google Tag Manager und Consent Mode. Jede Conversion wird mit einem Testfall abgenommen und protokolliert. %s ab %s netto.', $tracking_offer['name'], $tracking_price ),
 		'beleg'  => [ 'url' => $tracking_url, 'label' => 'Tracking-Setup im Detail', 'hook' => 'home_proof_tracking_page' ],
@@ -166,7 +152,7 @@ $stations = [
 	[
 		'slug'   => 'crm',
 		'name'   => 'CRM',
-		'teaser' => 'Die Anfrage kommt an, ihre Quelle nicht.',
+		'teaser' => 'Ihr Vertrieb ruft zurück, ohne zu wissen, woher der Kunde kommt.',
 		'bricht' => 'Die Anfrage landet als E-Mail in einem Sammelpostfach. Die Quelle fehlt, der Vertrieb tippt sie ab, und ob jemand zurückgerufen hat, steht nirgends.',
 		'baue'   => 'Die Übergabe der Anfrage mit Formularinhalt und verfügbarer Quelle oder Kampagne in Ihr CRM, wenn vereinbart. Vor dem Livegang verfolge ich eine Testanfrage bis dorthin.',
 		'beleg'  => [ 'text' => 'Im dokumentierten B2B-Fall reicht die Strecke bis ins CRM und von dort zurück an die Werbekonten.', 'url' => '#arbeiten', 'label' => 'Zum Fall', 'hook' => 'home_station_fall' ],
@@ -363,10 +349,10 @@ get_header();
 				<p class="st-klein-label st-hero__preis">Websites ab <?php echo esc_html( $website_price ); ?> netto</p>
 			</div>
 			<div class="st-hero__titel" data-st-titel>
-				<h1 class="st-hero__h1" id="st-h1"><span class="st-messzeile"><span class="st-messwort">Mehr Anfragen</span></span> <span class="st-messzeile"><span class="st-messwort">über Ihre Website.</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">Und Sie sehen,</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">was funktioniert.</span></span></h1>
+				<h1 class="st-hero__h1" id="st-h1"><span class="st-messzeile"><span class="st-messwort">Verlorene Anfragen</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">stehen in keinem</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">Bericht.</span></span></h1>
 			</div>
 			<div class="st-hero__unten">
-				<p class="st-hero__satz">Ich baue und verbessere WordPress-Websites für Unternehmen. Vom Angebot bis zum Anfrageformular arbeiten Sie direkt mit mir. Bei Bedarf ergänze ich die Messung der Anfragen und die Übergabe an Ihr CRM.</p>
+				<p class="st-hero__satz">Ich finde, wo Ihre Website Interessenten verliert, und baue den Weg bis ins CRM so, dass jede Anfrage ankommt und gezählt wird. WordPress, Tracking und CRM aus einer Hand, zum Festpreis.</p>
 				<div class="st-hero__aktionen">
 					<div class="st-hero__ctas">
 						<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="home_head_contact" data-track-category="lead_gen" data-track-section="hero">Projekt anfragen <span class="pf" aria-hidden="true">→</span></a>
@@ -378,7 +364,7 @@ get_header();
 			<?php // Die Kennzahl selbst fuehrt zur Fallstudie (frueher ein eigener Link unter den Aktionen, Hook home_hero_case_proof). ?>
 			<ul class="st-belege" aria-label="Belege">
 				<li><a href="<?php echo esc_url( $e3_case_url ); ?>" data-track-action="home_hero_case_proof" data-track-category="proof" data-track-section="hero"><span class="st-belege__zahl st-belege__zahl--messwert"><?php echo $zahl( hu_e3_metric( 'cpl_after' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?></span> <span class="st-belege__text">Werbekosten je eigener Anfrage <?php echo esc_html( $e3['cpl_reached_label'] ); ?>, statt <?php echo esc_html( $fest( hu_e3_metric( 'cpl_before' ) ) ); ?> je gekaufter Portal-Anfrage · Zum PV-Projekt</span></a></li>
-				<li><a href="#pruefstand" data-track-action="home_proof_strip_pruefstand" data-track-category="proof" data-track-section="hero"><?php if ( $deploy_clean ) : ?><span class="st-belege__zahl st-belege__zahl--mono"><?php echo esc_html( $deploy['checks_passed'] . '/' . $deploy['checks_total'] ); ?></span> <span class="st-belege__text">Prüfläufe vor dem letzten Livegang bestanden, der Code liegt offen</span><?php else : ?><span class="st-belege__zahl st-belege__zahl--mono">Code</span> <span class="st-belege__text">liegt offen, jede Änderung wird vor dem Livegang geprüft</span><?php endif; ?></a></li>
+				<li class="st-belege__text st-belege__besitz">Code, Zugänge und Hosting gehören Ihnen, nicht mir.</li>
 			</ul>
 			<div class="st-hero__meta">
 				<img class="st-hero__portrait" src="<?php echo esc_url( $img_uri . 'hasim-portrait-office-440x550.webp' ); ?>" width="440" height="550" alt="Haşim Üner, WordPress-Entwickler aus Pattensen bei Hannover" decoding="async" fetchpriority="high">
@@ -481,8 +467,20 @@ get_header();
 		</div>
 	</section>
 
-	<section class="st-abschnitt st-strecke st-wash" id="strecke" aria-labelledby="strecke-h" data-st-abschnitt="04" data-track-section="strecke">
-		<?php echo $marke( '04', 'Strecke' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
+	<section class="st-abschnitt st-ueber-mich" id="ueber-mich" aria-labelledby="ueber-mich-h" data-st-abschnitt="04" data-track-section="about">
+		<?php echo $marke( '04', 'Über mich' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
+		<div class="st-inhalt">
+			<h2 class="st-h2" id="ueber-mich-h">Ich habe an jeder Stelle gearbeitet, an der Anfragen verloren gehen.</h2>
+			<p class="st-vorspann">Im B2B-Vertrieb habe ich gelernt, woran Abschlüsse scheitern. In meinem eigenen Onlineshop habe ich die ganze Strecke selbst verantwortet, von den Kampagnen bis zur Marge. Websites baue ich seit meinem Studium der Medienwissenschaft. Deshalb sehe ich Ihre Website so, wie Ihr Vertrieb sie sieht, nicht nur wie ein Entwickler.</p>
+			<div class="st-weiter">
+				<p class="st-klein-label"><span>01 Medienwissenschaft ·</span> <span>02 B2B-Vertrieb ·</span> <span>03 E-Commerce ·</span> <span>04 WordPress &amp; Tracking</span></p>
+				<a class="st-link" href="<?php echo esc_url( $about_url ); ?>" data-track-action="home_about_story" data-track-category="trust" data-track-section="about">Woher dieser Blick kommt <span aria-hidden="true">→</span></a>
+			</div>
+		</div>
+	</section>
+
+	<section class="st-abschnitt st-strecke st-wash" id="strecke" aria-labelledby="strecke-h" data-st-abschnitt="05" data-track-section="strecke">
+		<?php echo $marke( '05', 'Strecke' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
 		<div class="st-inhalt">
 			<h2 class="st-h2" id="strecke-h">Eine Anfrage passiert sechs Stationen. An jeder kann sie verloren gehen.</h2>
 			<p class="st-vorspann">Anfragen, die nie ankommen, stehen in keinem Bericht. Darum sieht eine Website oft gesund aus, während sie Interessenten verliert. Zu jeder Station steht hier, was dort bricht und was ich dagegen baue.</p>
@@ -509,8 +507,8 @@ get_header();
 		</div>
 	</section>
 
-	<section class="st-abschnitt st-uebergabe" id="uebergabe" aria-labelledby="uebergabe-h" data-st-abschnitt="05" data-track-section="uebergabe">
-		<?php echo $marke( '05', 'Übergabe' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
+	<section class="st-abschnitt st-uebergabe" id="uebergabe" aria-labelledby="uebergabe-h" data-st-abschnitt="06" data-track-section="uebergabe">
+		<?php echo $marke( '06', 'Übergabe' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
 		<div class="st-inhalt"><div class="st-zweispaltig">
 			<div>
 				<h2 class="st-h2" id="uebergabe-h">Sie behalten die Kontrolle <span class="st-leise">über Ihre Website.</span></h2>
@@ -531,62 +529,24 @@ get_header();
 		</div>
 	</section>
 
-	<?php
-	/*
-	 * Pruefstand als zweite Messflaeche, dasselbe Instrument wie im Hero.
-	 * Dort laeuft der Besuch, hier der Weg dieser Seite: Commit, Pruefungen,
-	 * Freigabe, Livegang, Ihr Aufruf. Die Werte der ersten vier Stationen
-	 * schreibt der Deploy ($deploy); fehlt einer, steht dort, wie der Schritt
-	 * geregelt ist, und der Link fuehrt zur Quelle. Keine Zahl ohne Datei.
-	 * Seit dem 29.10.2026 steht der Pruefstand nach der Uebergabe: dritter
-	 * dunkler Block zwischen Fall und Abschluss.
-	 */
-	$neuer_tab = '<span class="nur-vorlesen"> (öffnet in neuem Tab)</span>';
-	?>
-	<section class="st-abschnitt st-pruefstand st-messflaeche tafel" id="pruefstand" aria-labelledby="pruefstand-h" data-st-abschnitt="06" data-track-section="pruefstand">
-		<?php echo $marke( '06', 'Prüfstand' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
+	<?php $neuer_tab = '<span class="nur-vorlesen"> (öffnet in neuem Tab)</span>'; ?>
+	<section class="st-abschnitt st-pruefstand st-messflaeche tafel" id="pruefstand" aria-labelledby="pruefstand-h" data-st-abschnitt="07" data-track-section="pruefstand">
+		<?php echo $marke( '07', 'Prüfstand' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
 		<div class="st-inhalt">
 			<div class="st-pruefstand__kopf">
 				<h2 class="st-h2" id="pruefstand-h">Prüfen Sie mich, <span class="st-leise">bevor Sie mir schreiben.</span></h2>
-				<p class="st-vorspann">Diese Website ist mein Arbeitsbeleg: Der Code liegt offen, jede Änderung wird vor dem Livegang automatisch geprüft, und die Ladezeit messen Sie selbst.</p>
+				<p class="st-vorspann">Diese Website ist mein Arbeitsbeleg. Zwei Dinge können Sie selbst nachprüfen, ohne mir etwas glauben zu müssen:</p>
 			</div>
-			<div class="st-livegang" role="group" aria-labelledby="st-livegang-titel">
-				<p class="st-protokoll__kopf"><span id="st-livegang-titel">Protokoll · Diese Website</span><?php if ( '' !== $deploy['sha'] ) : ?><span class="st-livegang__quelle">vom Deploy geschrieben</span><?php endif; ?></p>
-				<ol class="st-livegang__stationen">
-					<li class="st-livegang__station">
-						<span class="st-livegang__punkt" aria-hidden="true"></span>
-						<p class="st-livegang__name"><span class="st-livegang__nr">01</span> Änderung</p>
-						<p class="st-livegang__wert"><?php echo esc_html( '' !== $deploy_short ? 'Commit ' . $deploy_short : 'jede Datei öffentlich' ); ?></p>
-						<a class="st-link" href="<?php echo esc_url( '' !== $deploy['sha'] ? $github_url . '/commit/' . $deploy['sha'] : $github_url . '/commits/main/' ); ?>" target="_blank" rel="noopener" data-track-action="home_proof_github_history" data-track-category="proof" data-track-section="pruefstand">Code auf GitHub&nbsp;<span aria-hidden="true">↗</span><?php echo $neuer_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></a>
-					</li>
-					<li class="st-livegang__station">
-						<span class="st-livegang__punkt" aria-hidden="true"></span>
-						<p class="st-livegang__name"><span class="st-livegang__nr">02</span> Prüfungen</p>
-						<p class="st-livegang__wert<?php echo $deploy_clean ? ' st-messwert' : ''; // raw-ok -- static class. ?>"><?php echo esc_html( '' !== $deploy_checks ? $deploy_checks : 'automatisch vor jedem Merge' ); ?></p>
-						<a class="st-link" href="<?php echo esc_url( $deploy['pr'] > 0 ? $github_url . '/pull/' . $deploy['pr'] . '/checks' : $github_url . '/actions' ); ?>" target="_blank" rel="noopener" data-track-action="home_proof_github_ci" data-track-category="proof" data-track-section="pruefstand">Prüfläufe ansehen&nbsp;<span aria-hidden="true">↗</span><?php echo $neuer_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></a>
-					</li>
-					<li class="st-livegang__station">
-						<span class="st-livegang__punkt" aria-hidden="true"></span>
-						<p class="st-livegang__name"><span class="st-livegang__nr">03</span> Freigabe</p>
-						<p class="st-livegang__wert"><?php echo esc_html( $deploy['pr'] > 0 ? 'Pull Request #' . $deploy['pr'] : 'nur über Pull Request' ); ?></p>
-						<a class="st-link" href="<?php echo esc_url( $deploy['pr'] > 0 ? $github_url . '/pull/' . $deploy['pr'] : $github_url . '/pulls?q=is%3Apr+is%3Amerged' ); ?>" target="_blank" rel="noopener" data-track-action="home_proof_github_pr" data-track-category="proof" data-track-section="pruefstand">Änderung lesen&nbsp;<span aria-hidden="true">↗</span><?php echo $neuer_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></a>
-					</li>
-					<li class="st-livegang__station">
-						<span class="st-livegang__punkt" aria-hidden="true"></span>
-						<p class="st-livegang__name"><span class="st-livegang__nr">04</span> Livegang</p>
-						<p class="st-livegang__wert"><?php echo esc_html( '' !== $deploy_when ? $deploy_when : 'automatisch nach dem Merge' ); ?></p>
-						<p class="st-livegang__notiz">Ohne bestandene Prüfung kein Merge, ohne Merge kein Livegang.</p>
-					</li>
-					<li class="st-livegang__station st-livegang__station--sie" data-st-besuch>
-						<span class="st-livegang__punkt" aria-hidden="true"></span>
-						<p class="st-livegang__name"><span class="st-livegang__nr">05</span> Ihr Aufruf</p>
-						<p class="st-livegang__wert st-messwert" data-st-nur-js hidden><span data-st-lcp-kopie>…</span><span class="st-livegang__einheit" data-st-lcp-label>Ladezeit (LCP)</span></p>
-						<p class="st-livegang__notiz" data-st-lcp-grenze><?php echo esc_html( $lcp_grenze ); ?></p>
-						<a class="st-link" href="<?php echo esc_url( $psi_url ); ?>" target="_blank" rel="noopener" data-track-action="home_proof_pagespeed" data-track-category="proof" data-track-section="pruefstand">PageSpeed jetzt messen&nbsp;<span aria-hidden="true">↗</span><?php echo $neuer_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></a>
-					</li>
-				</ol>
-				<p class="st-livegang__fuss">Eine Ladezeit von mir wäre nur eine Behauptung: Station 05 misst Ihr Browser, PageSpeed Insights misst ohne mich. Laborwerte schwanken mit Uhrzeit und Serverlast.</p>
-			</div>
+			<ul class="st-pruefungen">
+				<li>
+					<p class="st-pruefungen__text"><strong>Ladezeit.</strong> Messen Sie diese Seite selbst mit Google PageSpeed.</p>
+					<a class="st-link" href="<?php echo esc_url( $psi_url ); ?>" target="_blank" rel="noopener" data-track-action="home_proof_pagespeed" data-track-category="proof" data-track-section="pruefstand">Jetzt messen<?php echo $neuer_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></a>
+				</li>
+				<li>
+					<p class="st-pruefungen__text"><strong>Sorgfalt.</strong> Keine Änderung geht live, bevor automatische Prüfungen bestanden sind. Der Code liegt offen.</p>
+					<a class="st-link" href="<?php echo esc_url( $github_url . '/commits/main/' ); ?>" target="_blank" rel="noopener" data-track-action="home_proof_github_history" data-track-category="proof" data-track-section="pruefstand">Ansehen<?php echo $neuer_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></a>
+				</li>
+			</ul>
 			<?php
 			/*
 			 * Kommerzielle Arbeitsprobe statt Organisationsseiten: Die eigene
@@ -604,8 +564,8 @@ get_header();
 		</div>
 	</section>
 
-	<section class="st-abschnitt st-fragen st-wash" id="fragen" aria-labelledby="fragen-h" data-st-abschnitt="07" data-track-section="fragen">
-		<?php echo $marke( '07', 'Fragen' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
+	<section class="st-abschnitt st-fragen st-wash" id="fragen" aria-labelledby="fragen-h" data-st-abschnitt="08" data-track-section="fragen">
+		<?php echo $marke( '08', 'Fragen' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
 		<div class="st-inhalt st-zweispaltig">
 			<h2 class="st-h2" id="fragen-h">Häufige Fragen vor dem Projektstart</h2>
 			<div class="fragen">
@@ -649,8 +609,8 @@ get_header();
 		<script type="application/ld+json"><?php echo wp_json_encode( $faq_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); ?></script>
 	</section>
 
-	<section class="st-abschnitt st-anfrage" id="anfrage" aria-labelledby="anfrage-h" data-st-abschnitt="08" data-track-section="abschluss" tabindex="-1">
-		<?php echo $marke( '08', 'Anfrage' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
+	<section class="st-abschnitt st-anfrage" id="anfrage" aria-labelledby="anfrage-h" data-st-abschnitt="09" data-track-section="abschluss" tabindex="-1">
+		<?php echo $marke( '09', 'Anfrage' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
 		<div class="st-inhalt" id="kontakt">
 			<p class="st-ende" data-st-ende><span class="st-ende__text">Ende der Strecke</span><span class="st-ende__zeit" data-st-ende-zeit hidden></span></p>
 			<?php
