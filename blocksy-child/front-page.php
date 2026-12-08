@@ -231,36 +231,41 @@ $offers = [
  */
 $offer_lines = [
 	[
-		'id' => 'angebot-conversion',
+		'id'    => 'angebot-conversion',
 		'name'  => 'Conversion-Analyse',
+		'kurz'  => 'Wo Besucher abspringen und welche Korrekturen zuerst wirken',
 		'price' => $analysis_price,
 		'url'   => $conversion_url,
 		'hook'  => 'home_offer_analysis_detail',
 	],
 	[
-		'id' => 'angebot-tracking',
+		'id'    => 'angebot-tracking',
 		'name'  => $tracking_offer['name'],
+		'kurz'  => 'GA4, Tag Manager und Consent Mode sauber geprüft abgenommen',
 		'price' => $tracking_price,
 		'url'   => $tracking_url,
 		'hook'  => 'home_offer_tracking_detail',
 	],
 	[
-		'id' => 'angebot-weiterentwicklung',
+		'id'    => 'angebot-weiterentwicklung',
 		'name'  => 'Übernahme-Check',
+		'kurz'  => 'Technik, Plugins und Risiken vor einer Übernahme bewerten',
 		'price' => $takeover_price,
 		'url'   => $routes['takeover'],
 		'hook'  => 'home_offer_takeover_detail',
 	],
 	[
-		'id' => 'angebot-kontingent',
+		'id'    => 'angebot-kontingent',
 		'name'  => 'Weiterentwicklung',
+		'kurz'  => 'Planbare laufende Umsetzung zum festen Monatsrahmen',
 		'price' => $retainer . ' im Monat',
 		'url'   => $routes['takeover'],
 		'hook'  => 'home_offer_retainer_more',
 	],
 	[
-		'id' => 'angebot-seo',
+		'id'    => 'angebot-seo',
 		'name'  => 'SEO-Befund',
+		'kurz'  => 'Indexierung, Struktur und technische Bremsen klar priorisiert',
 		'price' => $seo_price,
 		'url'   => $routes['technical_seo'],
 		'hook'  => 'home_offer_technical_seo_detail',
@@ -339,7 +344,7 @@ get_header();
 ?>
 
 <?php // data-st-final grenzt die Homepage-Deltas von der gemeinsamen White-Label-Basis ab. ?>
-<div class="doku st" id="top" data-track-section="homepage" data-st data-st-final>
+<div class="doku st" id="top" data-track-section="homepage" data-st data-st-final data-st-home>
 
 	<section class="st-abschnitt st-hero st-hero--messflaeche st-messflaeche tafel" id="klick" aria-labelledby="st-h1" data-st-abschnitt="01" data-track-section="hero" data-st-hero>
 		<?php echo $marke( '01', 'Klick' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
@@ -400,7 +405,16 @@ get_header();
 					<article class="st-angebot" id="<?php echo esc_attr( $offer['id'] ); ?>" aria-labelledby="<?php echo esc_attr( $offer['id'] ); ?>-h">
 						<span class="st-angebot__nr st-klein-label" aria-hidden="true"><?php echo esc_html( $offer['nr'] ); ?></span>
 						<div class="st-angebot__kopf"><h3 class="st-angebot__titel" id="<?php echo esc_attr( $offer['id'] ); ?>-h"><?php echo esc_html( $offer['title'] ); ?></h3><p class="st-angebot__lage"><?php echo esc_html( $offer['situation'] ); ?></p></div>
-						<div class="st-angebot__text"><p><?php echo esc_html( $offer['text'] ); ?></p></div>
+						<div class="st-angebot__text">
+							<p><?php echo esc_html( $offer['text'] ); ?></p>
+							<?php if ( ! empty( $offer['tags'] ) ) : ?>
+								<ul class="st-angebot__chips" aria-hidden="true">
+									<?php foreach ( explode( ' · ', $offer['tags'] ) as $tag ) : ?>
+										<li><?php echo esc_html( $tag ); ?></li>
+									<?php endforeach; ?>
+								</ul>
+							<?php endif; ?>
+						</div>
 						<div class="st-angebot__preise">
 							<p class="st-angebot__preis"><?php echo esc_html( $offer['price'] ); ?><small><?php echo esc_html( $offer['price_note'] ); ?></small></p>
 							<p class="st-angebot__wege"><a class="tun still" href="<?php echo esc_url( $offer['request'] ); ?>" data-track-action="<?php echo esc_attr( $offer['hook'] ); ?>" data-track-category="lead_gen" data-track-section="angebote"><?php echo esc_html( $offer['cta'] ); ?> <span aria-hidden="true">→</span></a>
@@ -413,7 +427,7 @@ get_header();
 					<p class="st-klein-label st-angebotsgruppe__kopf" id="angebote-bestand-h">Ihre Website steht schon · prüfen, messen, übernehmen</p>
 					<ul class="st-angebotsliste">
 						<?php foreach ( $offer_lines as $line ) : ?>
-							<li id="<?php echo esc_attr( $line['id'] ); ?>"><span class="st-angebotsliste__name"><?php echo esc_html( $line['name'] ); ?></span><span class="st-angebotsliste__preis"><?php echo esc_html( $line['price'] ); ?></span><a class="st-link" href="<?php echo esc_url( $line['url'] ); ?>" data-track-action="<?php echo esc_attr( $line['hook'] ); ?>" data-track-category="navigation" data-track-section="angebote">Umfang im Detail <span aria-hidden="true">→</span><span class="nur-vorlesen"> zu <?php echo esc_html( $line['name'] ); ?></span></a></li>
+							<li id="<?php echo esc_attr( $line['id'] ); ?>"><span class="st-angebotsliste__titel"><span class="st-angebotsliste__name"><?php echo esc_html( $line['name'] ); ?></span><span class="st-angebotsliste__kurz"><?php echo esc_html( $line['kurz'] ); ?></span></span><span class="st-angebotsliste__preis"><?php echo esc_html( $line['price'] ); ?></span><a class="st-link" href="<?php echo esc_url( $line['url'] ); ?>" data-track-action="<?php echo esc_attr( $line['hook'] ); ?>" data-track-category="navigation" data-track-section="angebote">Umfang im Detail <span aria-hidden="true">→</span><span class="nur-vorlesen"> zu <?php echo esc_html( $line['name'] ); ?></span></a></li>
 						<?php endforeach; ?>
 					</ul>
 					<p class="st-preisnotiz">Sie brauchen für Ihre bestehende Website einen vollständigen Anfrageweg? <a class="st-link" href="#angebot-anfragestrecke" data-track-action="home_existing_anfragestrecke" data-track-category="navigation" data-track-section="angebote">Anfragestrecke ab <?php echo esc_html( $strecke_price ); ?> netto ansehen <span aria-hidden="true">→</span></a></p>
@@ -439,19 +453,21 @@ get_header();
 				<div class="st-fall__text">
 					<p class="st-klein-label">Dokumentierter Fall · B2B · Photovoltaik</p>
 					<p>Der Betrieb kaufte Anfragen bei Portalen ein. Für seine eigenen Kampagnen habe ich Landingpages und ein Formular mit <?php echo nexus_glossary_link( 'lead-qualifizierung', 'Vorqualifizierung' ); ?> gebaut und beides an das CRM angebunden. So sah der Vertrieb vor dem Rückruf, ob jemand Photovoltaik, eine Wärmepumpe oder beides suchte. Die bestehende Unternehmenswebsite lief weiter.</p>
-					<p><a class="st-link" href="<?php echo esc_url( $e3_case_url . '#uebergabe' ); ?>" data-track-action="home_case_crm_demo" data-track-category="proof" data-track-section="beweis">Formular ausprobieren und CRM-Eintrag ansehen <span aria-hidden="true">→</span></a></p>
+					<p class="st-fall__demo"><a class="st-link" href="<?php echo esc_url( $e3_case_url . '#uebergabe' ); ?>" data-track-action="home_case_crm_demo" data-track-category="proof" data-track-section="beweis">Formular ausprobieren und CRM-Eintrag ansehen <span aria-hidden="true">→</span></a></p>
 					<ol class="st-verlauf" aria-label="Verlauf des Projekts">
 						<li><span class="st-klein-label"><?php echo esc_html( $e3['homepage_build_label'] ); ?></span><span>Aufbau von Landingpages, Formular, Tracking und Übergabe an den Vertrieb</span></li>
 						<li><span class="st-klein-label"><?php echo esc_html( $e3['cpl_reached_label'] ); ?></span><span>Rund <?php echo esc_html( $fest( hu_e3_metric( 'cpl_after' ) ) ); ?> pro eigener Anfrage erreicht</span></li>
 						<li><span class="st-klein-label">nach <?php echo esc_html( hu_e3_metric( 'timeframe', 'display_dative' ) ); ?></span><span><?php echo esc_html( hu_e3_metric( 'lead_count' ) ); ?> Anfragen insgesamt</span></li>
 					</ol>
-					<a class="st-link st-link--stark" href="<?php echo esc_url( $e3_case_url ); ?>" data-track-action="home_work_system_case" data-track-category="proof" data-track-section="beweis">Den Fall mit allen Zahlen lesen <span aria-hidden="true">→</span></a>
-					<?php // Solarbetriebe zuerst in den eigenen Weg; die Anfragestrecke bleibt der Weg für andere Branchen. ?>
-					<p><a class="st-link st-link--stark" href="<?php echo esc_url( $routes['marketcheck'] ); ?>" data-track-action="home_work_marktcheck" data-track-category="navigation" data-track-section="beweis">Solar- oder Wärmepumpenbetrieb? Zum kostenlosen Marktcheck <span aria-hidden="true">→</span></a></p>
-					<p><a class="st-link" href="#angebot-anfragestrecke" data-track-action="home_work_anfragestrecke" data-track-category="navigation" data-track-section="beweis">Anfragestrecke für andere Branchen ab <?php echo esc_html( $strecke_price ); ?> <span aria-hidden="true">→</span></a></p>
+					<div class="st-fall__aktionen">
+						<a class="st-link st-link--stark st-fall__cta" href="<?php echo esc_url( $e3_case_url ); ?>" data-track-action="home_work_system_case" data-track-category="proof" data-track-section="beweis">Den Fall mit allen Zahlen lesen <span aria-hidden="true">→</span></a>
+						<?php // Solarbetriebe zuerst in den eigenen Weg; die Anfragestrecke bleibt der Weg für andere Branchen. ?>
+						<p class="st-fall__route"><a class="st-link st-link--stark" href="<?php echo esc_url( $routes['marketcheck'] ); ?>" data-track-action="home_work_marktcheck" data-track-category="navigation" data-track-section="beweis">Solar- oder Wärmepumpenbetrieb? Zum kostenlosen Marktcheck <span aria-hidden="true">→</span></a></p>
+						<p class="st-fall__route"><a class="st-link" href="#angebot-anfragestrecke" data-track-action="home_work_anfragestrecke" data-track-category="navigation" data-track-section="beweis">Anfragestrecke für andere Branchen ab <?php echo esc_html( $strecke_price ); ?> <span aria-hidden="true">→</span></a></p>
+					</div>
 				</div>
 				<figure class="st-messtafel tafel" aria-labelledby="messtafel-h" data-st-messtafel>
-					<div class="st-messtafel__kopf"><p class="st-klein-label" id="messtafel-h">Messwerte · Kosten pro Anfrage</p><span class="st-klein-label">maßstäblich</span></div>
+					<div class="st-messtafel__kopf"><p class="st-klein-label" id="messtafel-h">Messwerte · Kosten pro Anfrage</p><span class="st-klein-label st-messtafel__mass">Maßstäblich</span></div>
 					<div class="st-vergleich"><div class="st-vergleich__kopf"><span>Gekaufte Portal-Anfrage vorher</span><strong><?php echo $zahl( hu_e3_metric( 'cpl_before' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?></strong></div><div class="st-balken" aria-hidden="true"><i style="--st-anteil: 1"></i></div></div>
 					<div class="st-vergleich st-vergleich--nach"><div class="st-vergleich__kopf"><span>Eigene Anfrage <?php echo esc_html( $e3['cpl_reached_label'] ); ?></span><strong><?php echo $zahl( hu_e3_metric( 'cpl_after' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?></strong></div><div class="st-balken" aria-hidden="true"><i style="--st-anteil: <?php echo esc_attr( (string) $cpl_ratio ); ?>"></i></div></div>
 					<div class="st-skala" aria-hidden="true"><?php foreach ( range( 0, 3 ) as $tick ) : ?><span style="--st-position: <?php echo esc_attr( (string) ( $tick / 3 * 100 ) ); ?>%"><?php echo esc_html( hu_format_eur( $cpl_before * $tick / 3 ) ); ?></span><?php endforeach; ?></div>
@@ -470,11 +486,18 @@ get_header();
 	<section class="st-abschnitt st-ueber-mich" id="ueber-mich" aria-labelledby="ueber-mich-h" data-st-abschnitt="04" data-track-section="about">
 		<?php echo $marke( '04', 'Über mich' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
 		<div class="st-inhalt">
-			<h2 class="st-h2" id="ueber-mich-h">Ich habe an jeder Stelle gearbeitet, an der Anfragen verloren gehen.</h2>
-			<p class="st-vorspann">Im B2B-Vertrieb habe ich gelernt, woran Abschlüsse scheitern. In meinem eigenen Onlineshop habe ich die ganze Strecke selbst verantwortet, von den Kampagnen bis zur Marge. Websites baue ich seit meinem Studium der Medienwissenschaft. Deshalb sehe ich Ihre Website so, wie Ihr Vertrieb sie sieht, nicht nur wie ein Entwickler.</p>
-			<div class="st-weiter">
-				<p class="st-klein-label"><span>01 Medienwissenschaft ·</span> <span>02 B2B-Vertrieb ·</span> <span>03 E-Commerce ·</span> <span>04 WordPress &amp; Tracking</span></p>
-				<a class="st-link" href="<?php echo esc_url( $about_url ); ?>" data-track-action="home_about_story" data-track-category="trust" data-track-section="about">Woher dieser Blick kommt <span aria-hidden="true">→</span></a>
+			<div class="st-ueber-mich__raster">
+				<div class="st-ueber-mich__text">
+					<h2 class="st-h2" id="ueber-mich-h">Ich habe an jeder Stelle gearbeitet, an der Anfragen verloren gehen.</h2>
+					<p class="st-vorspann">Im B2B-Vertrieb habe ich gelernt, woran Abschlüsse scheitern. In meinem eigenen Onlineshop habe ich die ganze Strecke selbst verantwortet, von den Kampagnen bis zur Marge. Websites baue ich seit meinem Studium der Medienwissenschaft. Deshalb sehe ich Ihre Website so, wie Ihr Vertrieb sie sieht, nicht nur wie ein Entwickler.</p>
+					<a class="st-link st-ueber-mich__link" href="<?php echo esc_url( $about_url ); ?>" data-track-action="home_about_story" data-track-category="trust" data-track-section="about">Woher dieser Blick kommt <span aria-hidden="true">→</span></a>
+				</div>
+				<ol class="st-werdegang" aria-label="Beruflicher Hintergrund">
+					<li><span class="st-werdegang__nr" aria-hidden="true">01</span><div><strong>Medienwissenschaft</strong><p>Struktur, Verständlichkeit und klare Seitenführung</p></div></li>
+					<li><span class="st-werdegang__nr" aria-hidden="true">02</span><div><strong>B2B-Vertrieb</strong><p>Vorqualifizierung, Einwände und Abschlusslogik</p></div></li>
+					<li><span class="st-werdegang__nr" aria-hidden="true">03</span><div><strong>E-Commerce</strong><p>Eigener Shop von Kampagne bis Marge verantwortet</p></div></li>
+					<li><span class="st-werdegang__nr" aria-hidden="true">04</span><div><strong>WordPress &amp; Tracking</strong><p>Saubere Technik, Messung und Übergabe aus einer Hand</p></div></li>
+				</ol>
 			</div>
 		</div>
 	</section>
@@ -538,13 +561,17 @@ get_header();
 				<p class="st-vorspann">Diese Website ist mein Arbeitsbeleg. Zwei Dinge können Sie selbst nachprüfen, ohne mir etwas glauben zu müssen:</p>
 			</div>
 			<ul class="st-pruefungen">
-				<li>
+				<li class="st-pruefungen__mess">
+					<p class="st-pruefungen__label">01 · Performance</p>
 					<p class="st-pruefungen__text"><strong>Ladezeit.</strong> Messen Sie diese Seite selbst mit Google PageSpeed.</p>
-					<a class="st-link" href="<?php echo esc_url( $psi_url ); ?>" target="_blank" rel="noopener" data-track-action="home_proof_pagespeed" data-track-category="proof" data-track-section="pruefstand">Jetzt messen<?php echo $neuer_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></a>
+					<p class="st-pruefungen__messung" data-st-nur-js hidden>Gemessen in Ihrem Browser: <span class="st-messwert" data-st-lcp-kopie>…</span></p>
+					<a class="st-link" href="<?php echo esc_url( $psi_url ); ?>" target="_blank" rel="noopener" data-track-action="home_proof_pagespeed" data-track-category="proof" data-track-section="pruefstand">Jetzt messen <span aria-hidden="true">↗</span><?php echo $neuer_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></a>
 				</li>
 				<li>
+					<p class="st-pruefungen__label">02 · Code &amp; Qualität</p>
 					<p class="st-pruefungen__text"><strong>Sorgfalt.</strong> Keine Änderung geht live, bevor automatische Prüfungen bestanden sind. Der Code liegt offen.</p>
-					<a class="st-link" href="<?php echo esc_url( $github_url . '/commits/main/' ); ?>" target="_blank" rel="noopener" data-track-action="home_proof_github_history" data-track-category="proof" data-track-section="pruefstand">Ansehen<?php echo $neuer_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></a>
+					<p class="st-pruefungen__messung">Öffentliches GitHub-Repository · automatisierte CI-Prüfung</p>
+					<a class="st-link" href="<?php echo esc_url( $github_url . '/commits/main/' ); ?>" target="_blank" rel="noopener" data-track-action="home_proof_github_history" data-track-category="proof" data-track-section="pruefstand">Ansehen <span aria-hidden="true">↗</span><?php echo $neuer_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></a>
 				</li>
 			</ul>
 			<?php
@@ -556,10 +583,16 @@ get_header();
 			 */
 			?>
 			<div class="st-referenzen" id="referenzen">
-				<h3 class="st-h3">Eine Anfragestrecke, die Sie jetzt durchklicken können.</h3>
-				<p class="st-referenzen__intro">Meine eigene Seite für Solar- und Wärmepumpenbetriebe ist eine vollständige Anfragestrecke: Rechner, mehrstufiges Formular mit Vorqualifizierung, Angebotsleiter mit festen Preisen. Gebaut und betrieben von mir, für mein eigenes Angebot.</p>
-				<p><a class="st-link st-link--stark" href="<?php echo esc_url( $energy_url ); ?>" data-track-action="home_reference_anfragestrecke" data-track-category="proof" data-track-section="pruefstand">Anfragestrecke ansehen <span aria-hidden="true">→</span></a></p>
-				<p class="st-referenzen__intro"><a class="st-link" href="<?php echo esc_url( hu_get_commercial_route( 'references' ) ); ?>" data-track-action="home_references_overview" data-track-category="proof" data-track-section="pruefstand">Weitere Projekte und mein Anteil daran <span aria-hidden="true">→</span></a></p>
+				<div class="st-referenzen__raster">
+					<div class="st-referenzen__copy">
+						<h3 class="st-h3">Eine Anfragestrecke, die Sie jetzt durchklicken können.</h3>
+						<p class="st-referenzen__intro">Meine eigene Seite für Solar- und Wärmepumpenbetriebe ist eine vollständige Anfragestrecke: Rechner, mehrstufiges Formular mit Vorqualifizierung, Angebotsleiter mit festen Preisen. Gebaut und betrieben von mir, für mein eigenes Angebot.</p>
+					</div>
+					<div class="st-referenzen__aktionen">
+						<a class="st-link st-link--stark" href="<?php echo esc_url( $energy_url ); ?>" data-track-action="home_reference_anfragestrecke" data-track-category="proof" data-track-section="pruefstand">Anfragestrecke ansehen <span aria-hidden="true">→</span></a>
+						<a class="st-link" href="<?php echo esc_url( hu_get_commercial_route( 'references' ) ); ?>" data-track-action="home_references_overview" data-track-category="proof" data-track-section="pruefstand">Weitere Projekte und mein Anteil daran <span aria-hidden="true">→</span></a>
+					</div>
+				</div>
 			</div>
 		</div>
 	</section>
