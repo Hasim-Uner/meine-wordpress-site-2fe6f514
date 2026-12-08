@@ -546,7 +546,7 @@
          *      .nx-reveal.nx-visible { opacity:1; transform:translateY(0); }
          */
         initReveal: function (selector) {
-            selector = selector || '.nx-reveal, .reveal, .reveal-stagger';
+            selector = selector || '.nx-reveal, .reveal, .reveal-stagger, .agentur-decision .auf';
             var elements = document.querySelectorAll(selector);
             if (!elements.length) return;
 
@@ -560,7 +560,7 @@
                 return rect.bottom > 0 && rect.top < (window.innerHeight * 0.92);
             }
 
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 elements.forEach(function (el) {
                     markVisible(el);
                 });
@@ -585,6 +585,9 @@
                     return;
                 }
 
+                if (el.classList.contains('auf') && el.closest('.agentur-decision')) {
+                    el.classList.add('agentur-reveal-ready');
+                }
                 observer.observe(el);
             });
         },
