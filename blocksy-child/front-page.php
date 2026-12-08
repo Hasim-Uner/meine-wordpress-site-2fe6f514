@@ -231,7 +231,7 @@ $offers = [
  */
 $offer_lines = [
 	[
-		'id'    => 'angebot-conversion',
+		'id' => 'angebot-conversion',
 		'name'  => 'Conversion-Analyse',
 		'kurz'  => 'Wo Besucher abspringen und welche Korrekturen zuerst wirken',
 		'price' => $analysis_price,
@@ -239,7 +239,7 @@ $offer_lines = [
 		'hook'  => 'home_offer_analysis_detail',
 	],
 	[
-		'id'    => 'angebot-tracking',
+		'id' => 'angebot-tracking',
 		'name'  => $tracking_offer['name'],
 		'kurz'  => 'GA4, Tag Manager und Consent Mode sauber geprüft abgenommen',
 		'price' => $tracking_price,
@@ -247,7 +247,7 @@ $offer_lines = [
 		'hook'  => 'home_offer_tracking_detail',
 	],
 	[
-		'id'    => 'angebot-weiterentwicklung',
+		'id' => 'angebot-weiterentwicklung',
 		'name'  => 'Übernahme-Check',
 		'kurz'  => 'Technik, Plugins und Risiken vor einer Übernahme bewerten',
 		'price' => $takeover_price,
@@ -255,7 +255,7 @@ $offer_lines = [
 		'hook'  => 'home_offer_takeover_detail',
 	],
 	[
-		'id'    => 'angebot-kontingent',
+		'id' => 'angebot-kontingent',
 		'name'  => 'Weiterentwicklung',
 		'kurz'  => 'Planbare laufende Umsetzung zum festen Monatsrahmen',
 		'price' => $retainer . ' im Monat',
@@ -263,7 +263,7 @@ $offer_lines = [
 		'hook'  => 'home_offer_retainer_more',
 	],
 	[
-		'id'    => 'angebot-seo',
+		'id' => 'angebot-seo',
 		'name'  => 'SEO-Befund',
 		'kurz'  => 'Indexierung, Struktur und technische Bremsen klar priorisiert',
 		'price' => $seo_price,
@@ -407,13 +407,11 @@ get_header();
 						<div class="st-angebot__kopf"><h3 class="st-angebot__titel" id="<?php echo esc_attr( $offer['id'] ); ?>-h"><?php echo esc_html( $offer['title'] ); ?></h3><p class="st-angebot__lage"><?php echo esc_html( $offer['situation'] ); ?></p></div>
 						<div class="st-angebot__text">
 							<p><?php echo esc_html( $offer['text'] ); ?></p>
-							<?php if ( ! empty( $offer['tags'] ) ) : ?>
-								<ul class="st-angebot__chips" aria-hidden="true">
-									<?php foreach ( explode( ' · ', $offer['tags'] ) as $tag ) : ?>
-										<li><?php echo esc_html( $tag ); ?></li>
-									<?php endforeach; ?>
-								</ul>
-							<?php endif; ?>
+							<ul class="st-angebot__chips" aria-hidden="true">
+								<?php foreach ( explode( ' · ', $offer['tags'] ) as $tag ) : ?>
+									<li><?php echo esc_html( $tag ); ?></li>
+								<?php endforeach; ?>
+							</ul>
 						</div>
 						<div class="st-angebot__preise">
 							<p class="st-angebot__preis"><?php echo esc_html( $offer['price'] ); ?><small><?php echo esc_html( $offer['price_note'] ); ?></small></p>
