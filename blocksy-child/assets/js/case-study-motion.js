@@ -82,6 +82,7 @@
 		timer = [];
 		window.cancelAnimationFrame(zaehlerRaf);
 		window.cancelAnimationFrame(punktRaf);
+		geraet.classList.remove('is-blitz');
 	}
 
 	function setzePunkt(x, y) {
@@ -193,7 +194,7 @@
 
 		if (d.blitz === '1' && vorher < i && !reduce) {
 			geraet.classList.add('is-blitz');
-			spaeter(function () { geraet.classList.remove('is-blitz'); }, 2600);
+			spaeter(function () { geraet.classList.remove('is-blitz'); }, 2800);
 		}
 	}
 
