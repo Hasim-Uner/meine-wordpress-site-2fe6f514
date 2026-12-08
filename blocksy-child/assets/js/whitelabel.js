@@ -92,6 +92,7 @@
 			sticky.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
 			sticky.querySelector('a').tabIndex = shouldShow ? 0 : -1;
 			document.body.classList.toggle('has-sticky-wl-cta', shouldShow);
+			document.body.style.setProperty('--hu-sticky-cta-h', shouldShow ? sticky.offsetHeight + 'px' : '0px');
 		};
 		var stickyPending = false;
 		var scheduleSticky = function () {
@@ -114,6 +115,10 @@
 		var sync = function () {
 			var open = fields.findIndex(function (field) { return field.open; });
 			plates.forEach(function (plate, i) { plate.classList.toggle('is-aktiv', i === open); });
+			fields.forEach(function (field) {
+				var summary = field.querySelector('summary');
+				if (summary) summary.setAttribute('aria-expanded', field.open ? 'true' : 'false');
+			});
 		};
 		fields.forEach(function (field) { field.addEventListener('toggle', sync); });
 		plates.forEach(function (plate, i) {
@@ -388,7 +393,15 @@
 		}
 		markToggle.hidden = false;
 		markToggle.addEventListener('click', function () { showMarks(markToggle.getAttribute('aria-pressed') !== 'true'); });
-		details.addEventListener('toggle', function () { if (!details.open) showMarks(false); });
+		var detailsSummary = details.querySelector('summary');
+		var syncDetailsExpanded = function () {
+			if (detailsSummary) detailsSummary.setAttribute('aria-expanded', details.open ? 'true' : 'false');
+		};
+		syncDetailsExpanded();
+		details.addEventListener('toggle', function () {
+			syncDetailsExpanded();
+			if (!details.open) showMarks(false);
+		});
 		if (window.ResizeObserver) new ResizeObserver(buildMarks).observe(hero.querySelector('.wl-hero__links'));
 		window.addEventListener('resize', buildMarks, { passive: true });
 		if (document.readyState === 'complete') run(); else window.addEventListener('load', run, { once: true });

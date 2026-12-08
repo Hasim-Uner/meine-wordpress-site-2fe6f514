@@ -120,7 +120,7 @@ $deploy_checks = $deploy['checks_total'] > 0 ? sprintf( '%d von %d bestanden', $
 $deploy_when   = $deploy['deployed_at'] > 0 ? (string) wp_date( 'd.m.Y · H:i', $deploy['deployed_at'] ) : '';
 // Google-Schwelle fuer eine gute LCP (web.dev/articles/lcp): 2,5 Sekunden.
 // Der angezeigte Wert haengt auch von der aktuellen Besucher-Verbindung ab.
-$lcp_grenze    = 'Ihre Verbindung · Richtwert bis 2,5 s';
+$lcp_grenze    = 'Eure Verbindung · Richtwert bis 2,5 s';
 $neuer_tab     = '<span class="nur-vorlesen"> (öffnet in neuem Tab)</span>';
 
 $retainer_price    = $fest( hu_whitelabel_price( 'retainer', 'display_hours_plain', hu_whitelabel_price( 'retainer' ) ) );
@@ -171,49 +171,48 @@ $protocol = [
 
 /*
  * Vier Arten von Aufgaben. Jede beginnt mit der Lage, in der Agenturen einen
- * Freelancer suchen (Ausschreibungen im Outreach-Tracker: Auftragsspitzen,
- * Tracking, CRM-Anbindung, Barrierefreiheit), und endet mit dem, was die
- * Agentur abnimmt.
+ * Freelancer suchen (Auftragsspitzen, Tracking, CRM-Anbindung,
+ * Barrierefreiheit), und endet mit dem, was die Agentur konkret abnimmt.
  */
 $services = [
 	[
-		'anlass' => 'Der Entwurf ist freigegeben, euer Team ist ausgebucht.',
-		'tags'   => 'WordPress · Templates · Landingpages · Ladezeit · technisches SEO',
-		'text'   => 'Ich baue Landingpages und Templates in eurem bestehenden WordPress. Auch ein angefangenes Projekt kann ich übernehmen. Bei langsamen Seiten oder technischen SEO-Fehlern arbeite ich direkt im Theme und in den betroffenen Komponenten.',
-		'abnahme' => 'Auf Staging vergleicht ihr die fertige Seite mit eurem Entwurf und könnt sie am Handy bedienen.',
+		'anlass'  => 'Design ist freigegeben, euer Team ist voll.',
+		'tags'    => 'WordPress · Templates · Landingpages · Ladezeit · technisches SEO',
+		'text'    => 'Ich baue Landingpages, Templates und Komponenten sauber in eurem bestehenden WordPress oder übernehme ein angefangenes Projekt. Ladezeit und technisches SEO erledige ich direkt im Code statt über zusätzliche Plugins.',
+		'abnahme' => 'Auf Staging vergleicht ihr die Seite direkt mit eurem Entwurf, prüft mobil und gebt erst danach für Live frei.',
 	],
 	[
-		'anlass' => 'Beim Kunden passen die Zahlen nicht zu den Anfragen.',
-		'tags'   => 'Tracking · GA4 · Tag Manager · Consent Mode',
-		'text'   => 'Ich prüfe, welche Aktionen GA4 über den Google Tag Manager erfasst und wie die Tags auf den Consent Mode reagieren. Braucht das Projekt Server-Side Tracking oder Meta CAPI, vereinbaren wir die Events vorab.',
-		'abnahme' => 'Im Messplan steht, was zählen soll. Das Testprotokoll zeigt für jedes vereinbarte GA4-Event, was beim Auslösen angekommen ist.',
+		'anlass'  => 'GA4 zeigt andere Zahlen als der Vertrieb eures Kunden.',
+		'tags'    => 'Tracking · GA4 · Tag Manager · Consent Mode',
+		'text'    => 'Ich prüfe und korrigiere GA4, Google Tag Manager und Consent Mode sauber im bestehenden Setup. Braucht der Kunde Server-Side Tracking oder Meta CAPI, legen wir Events und Datenflüsse vorab fest.',
+		'abnahme' => 'Schriftlicher Messplan plus Testprotokoll: Jedes vereinbarte Event wird vor Übergabe ausgelöst und nachweisbar dokumentiert.',
 	],
 	[
-		'anlass' => 'Die Anfragen kommen an, aber nicht im CRM.',
-		'tags'   => 'Anfragestrecken · Formular · Mailversand · CRM',
-		'text'   => 'Ich verbinde das WordPress-Formular mit eurem Mailversand oder dem CRM des Kunden und ordne die Felder zu, die sein Vertrieb braucht.',
-		'abnahme' => 'Ihr sendet das Formular ab und seht im vereinbarten Postfach oder CRM nach, ob die Testanfrage mit den richtigen Angaben ankommt.',
+		'anlass'  => 'Anfragen landen im Postfach statt sauber im Kunden-CRM.',
+		'tags'    => 'Anfragestrecken · Formular · Mailversand · CRM',
+		'text'    => 'Ich baue die Formularstrecke mit Vorqualifizierung, ordne jedes Feld sauber zu und verbinde WordPress zuverlässig mit Mailversand oder dem CRM eures Kunden.',
+		'abnahme' => 'Ihr schickt selbst eine Testanfrage ab und prüft im Ziel-Postfach oder CRM, ob jedes Feld und die Quelle sauber ankommen.',
 	],
 	[
-		'anlass' => 'Euer Kunde fragt nach Barrierefreiheit.',
-		'tags'   => 'Barrierefreiheit · WCAG 2.1 AA · BFSG',
-		'text'   => 'Ich prüfe die vereinbarten Templates anhand der relevanten WCAG-Kriterien. Dazu gehören Tastaturbedienung, Kontraste und verständliche Formularmeldungen. Technische Barrieren behebe ich in Theme und Templates.',
-		'abnahme' => 'Im Protokoll je Template seht ihr den Befund, die Korrektur und das Ergebnis der Nachprüfung.',
+		'anlass'  => 'Euer Kunde fordert WCAG-Konformität fürs BFSG.',
+		'tags'    => 'Barrierefreiheit · WCAG 2.1 AA · BFSG',
+		'text'    => 'Ich prüfe die vereinbarten Templates gegen WCAG 2.1 AA (Tastaturführung, Fokus-Ringe, Kontraste, Formularmeldungen, Semantik) und behebe technische Barrieren direkt in Theme und Templates.',
+		'abnahme' => 'Protokoll je Template mit jedem Befund, der umgesetzten Korrektur und dem Ergebnis der Nachprüfung.',
 	],
 ];
 
 $service_names = [ 'WordPress', 'Tracking', 'CRM-Strecke', 'Barrierefreiheit' ];
 $service_evidence = [
-	[ 'So arbeitet ihr zuerst an einer echten Aufgabe mit mir.', '#test-sprint', 'whitelabel_field_sprint', 'Zum Test-Sprint' ],
-	[ 'Der Umfang bestimmt den Festpreis, bevor ich anfange.', '#einstieg', 'whitelabel_field_prices', 'Zu den Agenturpreisen' ],
-	[ 'Die Testanfrage gehört zu jeder Abnahme mit Formular.', '#zusammenarbeit', 'whitelabel_field_process', 'Zum Ablauf' ],
-	[ 'Das Protokoll oben prüft diese Seite gerade im Browser.', '#protokoll', 'whitelabel_field_protocol', 'Zum Protokoll' ],
+	[ 'Erst risikofrei an einem echten Ticket testen.', '#test-sprint', 'whitelabel_field_sprint', 'Zum Test-Sprint' ],
+	[ 'Festpreis nach Umfangsklärung, ohne Überraschung.', '#einstieg', 'whitelabel_field_prices', 'Zu den Agenturpreisen' ],
+	[ 'Testanfrage bis ins CRM ist fester Teil der Abnahme.', '#zusammenarbeit', 'whitelabel_field_process', 'Zum Ablauf' ],
+	[ 'Alle Prüfkriterien laufen live direkt auf dieser Seite.', '#protokoll', 'whitelabel_field_protocol', 'Zum Protokoll' ],
 ];
 $entry_projects = [
-	[ 'id' => 'test-sprint', 'key' => 'test_sprint', 'name' => 'Test-Sprint', 'lage' => 'Lernt meine Arbeit an einem Ticket aus eurem Projekt kennen.', 'text' => 'Eine abgegrenzte WordPress-Aufgabe, zum Beispiel einen Formularfehler beheben oder eine vorhandene Komponente anpassen. Höchstens ein Arbeitstag, mit Funktionstest, Dokumentation und einer Korrekturrunde.', 'more' => 'Relaunch, ganze Landingpage und vollständiges Tracking-Setup gehören nicht dazu. Lizenzen rechne ich separat ab.', 'track' => 'cta_whitelabel_entry_task_brief' ],
-	[ 'id' => 'angebot-tracking-audit', 'key' => 'tracking_audit', 'name' => 'Tracking-Audit', 'lage' => 'Das Reporting zeigt andere Zahlen als der Vertrieb.', 'text' => 'Ich prüfe GA4, Tag Manager und Consent. Ihr bekommt die Befunde und eine nach Dringlichkeit sortierte Liste der Korrekturen.', 'track' => 'cta_whitelabel_offer_audit' ],
-	[ 'id' => 'angebot-server-side', 'key' => 'server_side', 'name' => 'Server-Side-Setup', 'lage' => 'Euer Kunde braucht serverseitiges Tracking für seine Kampagnen.', 'text' => 'Server-Container, Events und Consent eingerichtet, dokumentiert und in euren Accounts übergeben.', 'track' => 'cta_whitelabel_offer_server_side' ],
-	[ 'id' => 'angebot-landingpage', 'key' => 'landingpage', 'name' => 'Landingpage', 'lage' => 'Entwurf und Text stehen, die Seite muss gebaut und gemessen werden.', 'text' => 'Seite, Formular und die vereinbarte Conversion-Messung, auf Staging gebaut und nach eurer Abnahme live.', 'track' => 'cta_whitelabel_offer_landingpage' ],
+	[ 'id' => 'test-sprint', 'key' => 'test_sprint', 'name' => 'Test-Sprint', 'lage' => 'Ihr prüft Tempo, Code-Qualität und Kommunikation ohne Risiko an einem echten Backlog-Ticket.', 'text' => 'Eine klar abgegrenzte WordPress-Aufgabe, zum Beispiel ein Formularproblem beheben oder ein Template umbauen. Höchstens ein Arbeitstag, inklusive Funktionstest, Doku und einer Korrekturrunde.', 'more' => 'Umfangsgrenze: kein vollständiger Relaunch, keine komplette Landingpage und kein komplettes Tracking-Setup. Externe Lizenzen separat.', 'track' => 'cta_whitelabel_entry_task_brief' ],
+	[ 'id' => 'angebot-tracking-audit', 'key' => 'tracking_audit', 'name' => 'Tracking-Audit', 'lage' => 'Zahlen in Analytics und CRM widersprechen sich oder der Consent Mode greift unsauber.', 'text' => 'Tiefenprüfung von GA4, Tag Manager und Consent-Logik. Ihr erhaltet einen klaren Befundbericht und eine nach Wirkung priorisierte To-do-Liste.', 'track' => 'cta_whitelabel_offer_audit' ],
+	[ 'id' => 'angebot-server-side', 'key' => 'server_side', 'name' => 'Server-Side-Setup', 'lage' => 'Kampagnen brauchen belastbares serverseitiges Tracking trotz Browser-Restriktionen.', 'text' => 'Vollständiges Server-Container-, Event- und Consent-Setup, sauber dokumentiert und direkt in den Accounts eures Kunden übergeben.', 'track' => 'cta_whitelabel_offer_server_side' ],
+	[ 'id' => 'angebot-landingpage', 'key' => 'landingpage', 'name' => 'Landingpage', 'lage' => 'Entwurf und Text liegen vor. Jetzt fehlt die saubere Umsetzung bis zur ersten Anfrage.', 'text' => 'Schnelle WordPress-Umsetzung inklusive Formularstrecke und vereinbarter Conversion-Messung, abgenommen auf Staging und bereit für Traffic.', 'track' => 'cta_whitelabel_offer_landingpage' ],
 ];
 $margin_rows = hu_whitelabel_margin_rows();
 $hero_margin = $margin_rows ? reset( $margin_rows ) : null;
@@ -254,17 +253,17 @@ if ( ! $calc_first && $calc_rows ) {
 	$calc_first = $calc_rows[0];
 }
 $process = [
-	[ 'Aufgabe', 'Schickt mir Ziel, Termin und den aktuellen Stand. Ich kläre mit euch, was für ein Angebot noch fehlt.' ],
-	[ 'Umfang', 'Ihr bekommt Umfang, Festpreis, Termin und Abnahmekriterien schriftlich, bevor ihr den Auftrag erteilt.' ],
-	[ 'Umsetzung', 'Auf Staging könnt ihr den aktuellen Stand ansehen. Zeichnet sich eine Verzögerung ab, melde ich mich bei euch.' ],
-	[ 'Abnahme', 'Ihr prüft die vereinbarten Kriterien und gebt den Livegang frei. Fehler in meiner Lieferung behebe ich auch nach der Abnahme ohne Berechnung. Für zusätzliche Wünsche bekommt ihr ein eigenes Angebot.' ],
-	[ 'Übergabe', 'Dokumentation, Code und Zugänge liegen danach bei euch. Euer Team kann ohne mich weiterarbeiten.' ],
+	[ 'Aufgabe', 'Schickt mir Ziel, Wunschtermin und den aktuellen Stand. Ich melde mich mit klaren Rückfragen statt langem Vorgespräch.' ],
+	[ 'Festpreis', 'Umfang, verbindlicher Festpreis, Liefertermin und Abnahmekriterien stehen schriftlich, bevor ihr eurem Kunden zusagt.' ],
+	[ 'Umsetzung', 'Gebaut wird sauber auf Staging in eurem Workflow. Zeichnet sich eine Verzögerung ab, erfahrt ihr es sofort, nicht am Liefertag.' ],
+	[ 'Abnahme', 'Ihr prüft gegen die vereinbarten Kriterien und gebt Live frei. Fehler in meiner Lieferung behebe ich ohne Berechnung, auch nach der Abnahme. Zusatzwünsche kalkulieren wir getrennt.' ],
+	[ 'Übergabe', 'Code, Dokumentation und Zugänge liegen sauber in euren Accounts. Euer Team kann jederzeit ohne mich weiterarbeiten.' ],
 ];
 $safeguards = [
-	[ 'Zugänge', 'Ihr vergebt einen eigenen Zugang für mich und entzieht ihn, wann ihr wollt.' ],
-	[ 'Vertraulichkeit', 'NDA, bevor ich Kundendaten sehe. Wo personenbezogene Daten im Spiel sind, zusätzlich ein Vertrag zur Auftragsverarbeitung.' ],
-	[ 'Dokumentation', 'Aufbau, Änderungen und offene Punkte, geschrieben für euer Team.' ],
-	[ 'Ausstieg', 'Ein Projekt endet mit der Abnahme. Für das Monatskontingent legen wir die Kündigung vorher schriftlich fest, ohne Verlängerungsfalle.' ],
+	[ 'Zugänge', 'Ihr vergebt einen eigenen Projektzugang und entzieht ihn jederzeit per Klick, ohne Rückfragen.' ],
+	[ 'Vertraulichkeit', 'NDA, bevor ich erste Kundendaten sehe. Bei personenbezogenen Daten schließen wir zusätzlich direkt einen AV-Vertrag.' ],
+	[ 'Dokumentation', 'Aufbau, getroffene Entscheidungen und offene Punkte halte ich so fest, dass jedes Teammitglied sofort übernehmen kann.' ],
+	[ 'Ausstieg', 'Einzelprojekte enden sauber mit der Abnahme. Im Monatskontingent gilt eine vorab vereinbarte, kurze Kündigungsfrist ohne Verlängerungsfalle.' ],
 ];
 
 // Mono-Marke eines Abschnitts auf der Linie, wie auf der Startseite.
@@ -282,19 +281,22 @@ $marke = static function ( $nr, $name ) {
 	<section class="st-abschnitt st-hero st-messflaeche wl-hero tafel" id="hero" aria-labelledby="wl-title" data-st-abschnitt="01" data-track-section="hero" data-wl-pruefstand>
 		<?php echo $marke( '01', 'Auftrag' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<div class="st-inhalt" data-wl-messfeld>
-			<div class="wl-hero__kopf"><p class="st-klein-label">White-Label für Agenturen</p></div>
+			<div class="wl-hero__kopf">
+				<p class="st-klein-label">White-Label für Agenturen · Region Hannover · remote in DACH</p>
+				<p class="st-klein-label wl-hero__preis">Test-Sprint: <?php echo esc_html( $fest( hu_whitelabel_price( 'test_sprint' ) ) ); ?> Festpreis</p>
+			</div>
 			<div class="wl-hero__raster">
 				<div class="wl-hero__links">
-					<h1 class="wl-hero__h1" id="wl-title" data-wl-mess="h1">WordPress-Entwicklung und Tracking für eure Kunden.</h1>
-					<p class="st-hero__satz" data-wl-mess="satz">Ich baue unter eurem Namen WordPress-Seiten, vom Entwurf bis zur Anfrage im CRM. Festpreis und Liefertermin kennt ihr, bevor ihr eurem Kunden zusagt.</p>
+					<h1 class="wl-hero__h1" id="wl-title" data-wl-mess="h1">WordPress, Tracking &amp; CRM <span class="st-leise">unter eurem Namen.</span></h1>
+					<p class="st-hero__satz" data-wl-mess="satz">Eure Projekte warten nicht auf Entwickler-Termine. Ich übernehme Landingpages, Tracking und CRM-Anbindungen in eurem Stack: unsichtbar im Hintergrund oder als Technik-Lead im Kundengespräch. Festpreis und Liefertermin stehen vor eurer Kundenzusage.</p>
 					<div class="st-hero__ctas">
 						<a class="tun" href="<?php echo esc_url( $wl_form_task_url ); ?>" data-wl-form-link data-wl-mess="cta" data-track-action="cta_whitelabel_hero_task_brief" data-track-category="lead_gen" data-track-section="hero">Projekt einschätzen lassen <span class="pf" aria-hidden="true">→</span></a>
-						<a class="st-link" href="#einstieg" data-track-action="cta_whitelabel_hero_prices" data-track-category="navigation" data-track-section="hero">Agenturpreise ansehen <span aria-hidden="true">↓</span></a>
+						<a class="st-link" href="#einstieg" data-track-action="cta_whitelabel_hero_prices" data-track-category="navigation" data-track-section="hero">Agenturpreise &amp; Marge ansehen <span aria-hidden="true">↓</span></a>
 					</div>
-					<p class="st-hero__notiz">Kostenlose Ersteinschätzung. <?php echo esc_html( $response_sentence ); ?></p>
+					<p class="st-hero__notiz">Kostenlose Einschätzung. <?php echo esc_html( $response_sentence ); ?></p>
 					<div class="st-hero__meta">
 						<img class="st-hero__portrait" src="<?php echo esc_url( $img_uri . 'hasim-freelancer-portrait-112.webp' ); ?>" width="48" height="48" alt="" decoding="async" fetchpriority="low" data-wl-mess="bild">
-						<p class="st-hero__person"><strong>Haşim Üner</strong> · Region Hannover, remote in DACH <br><a class="st-link" href="<?php echo esc_url( $about_url ); ?>" data-track-action="whitelabel_about" data-track-category="trust" data-track-section="hero">Wer für euch arbeitet</a></p>
+						<p class="st-hero__person"><strong>Haşim Üner</strong> · Entwicklung, Tracking und CRM für Agenturen <br><a class="st-link" href="<?php echo esc_url( $about_url ); ?>" data-track-action="whitelabel_about" data-track-category="trust" data-track-section="hero">Wer für euch arbeitet <span aria-hidden="true">→</span></a></p>
 					</div>
 				</div>
 				<aside class="wl-protokoll" id="protokoll" aria-labelledby="wl-protokoll-titel" data-wl-protokoll>
@@ -319,9 +321,9 @@ $marke = static function ( $nr, $name ) {
 				</aside>
 			</div>
 			<ul class="st-belege" aria-label="Belege auf dieser Seite">
-				<li><a href="#test-sprint" data-track-action="whitelabel_proof_strip_sprint" data-track-category="proof" data-track-section="hero"><span class="st-belege__zahl"><?php echo esc_html( $fest( hu_format_eur( (int) hu_whitelabel_price( 'test_sprint', 'value' ) ) ) ); ?></span><span class="st-belege__text">netto, Festpreis für den Test-Sprint: eine Aufgabe, höchstens ein Arbeitstag</span></a></li>
-				<?php if ( $hero_margin ) : ?><li><a href="#marge" data-track-action="whitelabel_proof_strip_margin" data-track-category="proof" data-track-section="hero"><span class="st-belege__zahl st-belege__zahl--messwert"><?php echo esc_html( $fest( $hero_margin['discount_display'] ) ); ?></span><span class="st-belege__text">beim Server-Side-Setup gegenüber meinem Endkundenpreis für denselben Umfang</span></a></li><?php endif; ?>
-				<li><a href="#proof" data-track-action="whitelabel_proof_strip_references" data-track-category="proof" data-track-section="hero"><span class="st-belege__zahl"><?php echo esc_html( (string) $reference_n ); ?></span><span class="st-belege__text">öffentliche Websites und der Code dieser Seite, offen zum Nachprüfen</span></a></li>
+				<li><a href="#test-sprint" data-track-action="whitelabel_proof_strip_sprint" data-track-category="proof" data-track-section="hero"><span class="st-belege__zahl"><?php echo esc_html( $fest( hu_format_eur( (int) hu_whitelabel_price( 'test_sprint', 'value' ) ) ) ); ?></span><span class="st-belege__text">Festpreis Test-Sprint: ein Ticket aus eurem Backlog, max. ein Arbeitstag</span><span class="wl-belege__pfeil" aria-hidden="true">↓</span></a></li>
+				<?php if ( $hero_margin ) : ?><li><a href="#marge" data-track-action="whitelabel_proof_strip_margin" data-track-category="proof" data-track-section="hero"><span class="st-belege__zahl st-belege__zahl--messwert"><?php echo esc_html( $fest( $hero_margin['discount_display'] ) ); ?></span><span class="st-belege__text">unter Endkundenpreis beim Server-Side-Setup · die Marge bleibt bei euch</span><span class="wl-belege__pfeil" aria-hidden="true">↓</span></a></li><?php endif; ?>
+				<li><a href="#proof" data-track-action="whitelabel_proof_strip_references" data-track-category="proof" data-track-section="hero"><span class="st-belege__zahl"><?php echo esc_html( (string) $reference_n ); ?></span><span class="st-belege__text">öffentliche Websites, offener Code und CI-Protokoll zum Prüfen</span><span class="wl-belege__pfeil" aria-hidden="true">↓</span></a></li>
 			</ul>
 		</div>
 	</section>
@@ -329,8 +331,8 @@ $marke = static function ( $nr, $name ) {
 	<section class="st-abschnitt st-leistungen wl-leistungen" id="lieferfelder" aria-labelledby="lieferfelder-h" data-st-abschnitt="02" data-track-section="services">
 		<?php echo $marke( '02', 'Felder' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<div class="st-inhalt">
-			<h2 class="st-h2" id="lieferfelder-h">Vom WordPress-Entwurf <span class="st-leiser">bis zur Anfrage im CRM.</span></h2>
-			<p class="st-vorspann">Euer Kunde gibt das Design frei. Zum Start will er wissen: Kommt eine Anfrage beim Vertrieb an? Und sieht das Marketing sie in GA4? Ich baue die Seite und prüfe mit euch den Weg der ersten Testanfrage.</p>
+			<h2 class="st-h2" id="lieferfelder-h">Vom freigegebenen Entwurf <span class="st-leiser">bis zur geprüften Anfrage im CRM.</span></h2>
+			<p class="st-vorspann">Kein Entwickler-Pingpong zwischen Design, Formular und Tracking. Ich baue das Template, messe jede Conversion sauber in GA4 und prüfe mit euch die erste Testanfrage im Kunden-CRM. Einzeln beauftragbar oder als komplette Strecke.</p>
 			<div class="wl-schichten">
 				<div class="wl-stack" aria-hidden="true" data-wl-stack>
 					<div class="wl-stack__szene" data-wl-szene>
@@ -341,15 +343,19 @@ $marke = static function ( $nr, $name ) {
 					<p class="wl-stack__legende"><span class="wl-stack__punkt"></span>eine Anfrage, von der Seite bis ins CRM</p>
 				</div>
 				<div class="wl-schichten__felder">
-					<p class="wl-schichten__satz">Ihr könnt die ganze Strecke oder eine einzelne Aufgabe an mich geben.</p>
+					<p class="wl-schichten__satz">Einzelne Aufgabe aus eurem Backlog oder die komplette Strecke bis ins CRM.</p>
 					<div class="st-stationen">
 						<?php foreach ( $services as $i => $service ) : ?>
 							<details class="st-station wl-feld" name="feld" data-wl-feld="<?php echo esc_attr( (string) $i ); ?>"<?php echo 0 === $i ? ' open' : ''; ?>>
 								<summary><span class="st-station__nr"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><span class="st-station__name" id="leistung-<?php echo esc_attr( (string) ( $i + 1 ) ); ?>-h"><?php echo esc_html( $service_names[ $i ] ); ?></span><span class="st-station__teaser"><?php echo esc_html( $service['anlass'] ); ?></span></summary>
 								<div class="st-station__detail">
-									<p class="st-klein-label wl-feld__tags"><?php echo esc_html( $liste( $service['tags'] ) ); ?></p>
+									<ul class="wl-feld__chips" aria-hidden="true">
+										<?php foreach ( explode( ' · ', $service['tags'] ) as $tag ) : ?>
+											<li><?php echo esc_html( $tag ); ?></li>
+										<?php endforeach; ?>
+									</ul>
 									<div><p><?php echo nexus_glossary_explain_text( $service['text'], 'consent-mode' ); ?></p></div>
-									<div><p class="st-klein-label">So prüft ihr das Ergebnis</p><p><?php echo esc_html( $service['abnahme'] ); ?></p></div>
+									<div class="wl-feld__abnahme"><p class="st-klein-label">So prüft ihr das Ergebnis</p><p><?php echo esc_html( $service['abnahme'] ); ?></p></div>
 									<p class="st-station__beleg"><?php echo esc_html( $service_evidence[ $i ][0] ); ?> <a class="st-link" href="<?php echo esc_attr( $service_evidence[ $i ][1] ); ?>" data-track-action="<?php echo esc_attr( $service_evidence[ $i ][2] ); ?>" data-track-category="navigation" data-track-section="services"><?php echo esc_html( $service_evidence[ $i ][3] ); ?> <span aria-hidden="true">→</span></a></p>
 								</div>
 							</details>
@@ -364,41 +370,57 @@ $marke = static function ( $nr, $name ) {
 		<?php echo $marke( '03', 'Belege' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
 		<div class="st-inhalt">
 			<div class="wl-referenzen" id="referenzen" data-track-section="proof">
-				<h2 class="st-h2" id="pruefstand-h"><span id="proof-h">Projekte und mein Beitrag.</span></h2>
+				<div class="wl-referenzen__kopf">
+					<h2 class="st-h2" id="pruefstand-h"><span id="proof-h">Öffentliche Systeme und mein konkreter Beitrag.</span></h2>
+					<p class="st-vorspann">White-Label-Kunden bleiben unter NDA. Hier seht ihr öffentliche Websites, an denen euer Team Code-Struktur, Formularlogik und Ladezeit selbst prüfen kann.</p>
+				</div>
 				<?php if ( $reference_n ) : ?>
 					<ul class="st-referenzen__liste">
 						<?php foreach ( $references as $reference ) : ?>
 							<li>
-								<p class="st-klein-label"><?php echo esc_html( $liste( $reference['tag'] ) ); ?></p>
-								<p class="st-referenzen__name"><a class="st-link st-link--stark" href="<?php echo esc_url( $reference['url'] ); ?>" target="_blank" rel="noopener" data-track-action="whitelabel_reference_open" data-track-category="proof" data-track-section="proof"><?php echo esc_html( $reference['name'] ); ?>&nbsp;<span aria-hidden="true">↗</span><span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a></p>
-								<p><?php echo esc_html( $reference['text'] ); ?></p>
+								<div>
+									<p class="st-klein-label"><?php echo esc_html( $liste( $reference['tag'] ) ); ?></p>
+									<p class="st-referenzen__name"><a class="st-link st-link--stark" href="<?php echo esc_url( $reference['url'] ); ?>" target="_blank" rel="noopener" data-track-action="whitelabel_reference_open" data-track-category="proof" data-track-section="proof"><?php echo esc_html( $reference['name'] ); ?>&nbsp;<span aria-hidden="true">↗</span><span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a></p>
+								</div>
+								<div>
+									<p><?php echo esc_html( $reference['text'] ); ?></p>
+									<?php if ( ! empty( $reference['stack'] ) && is_array( $reference['stack'] ) ) : ?>
+										<ul class="wl-ref__chips" aria-hidden="true">
+											<?php foreach ( $reference['stack'] as $stack_item ) : ?>
+												<li><?php echo esc_html( (string) $stack_item ); ?></li>
+											<?php endforeach; ?>
+										</ul>
+									<?php endif; ?>
+								</div>
 							</li>
 						<?php endforeach; ?>
 					</ul>
 				<?php endif; ?>
-				<p class="wl-referenzen__satz">White-Label-Kunden nenne ich nur mit Freigabe der Agentur. Für eine erste gemeinsame Aufgabe gibt es den <a class="st-link" href="#test-sprint" data-track-action="cta_whitelabel_proof_test_sprint" data-track-category="lead_gen" data-track-section="proof">Test-Sprint</a>.</p>
-				<p class="wl-referenzen__satz"><a class="st-link" href="<?php echo esc_url( hu_get_commercial_route( 'references' ) ); ?>" data-track-action="whitelabel_references_overview" data-track-category="proof" data-track-section="proof">Projektaufgaben und meinen Beitrag ansehen <span aria-hidden="true">→</span></a></p>
+				<div class="wl-referenzen__fuss">
+					<p class="wl-referenzen__satz">White-Label-Kunden nenne ich nur mit Freigabe der Agentur. Für eine erste gemeinsame Aufgabe ohne Risiko gibt es den <a class="st-link" href="#test-sprint" data-track-action="cta_whitelabel_proof_test_sprint" data-track-category="lead_gen" data-track-section="proof">Test-Sprint zum Festpreis</a>.</p>
+					<p class="wl-referenzen__satz"><a class="st-link" href="<?php echo esc_url( hu_get_commercial_route( 'references' ) ); ?>" data-track-action="whitelabel_references_overview" data-track-category="proof" data-track-section="proof">Projektaufgaben und meinen Beitrag ansehen <span aria-hidden="true">→</span></a></p>
+				</div>
 			</div>
 
 			<div id="pruefstand">
 				<div class="st-tafel__kopf">
 					<h3 class="st-h3">Gebaut. Gemessen. Abgenommen.</h3>
-					<p class="st-vorspann">Für euer Entwicklungsteam: der Code dieser Website, die Prüfungen vor dem Livegang und die Ladezeit zum Nachmessen.</p>
+					<p class="st-vorspann">Für euer Entwicklungsteam: offener Code, automatisierte CI-Prüfungen vor jedem Livegang und unabhängige Ladezeitmessung.</p>
 				</div>
 				<ol class="st-pruefungen">
 					<li>
-						<p class="st-pruefungen__label">Quellcode</p>
-						<p class="st-pruefungen__text">Im öffentlichen Repository seht ihr, wie ich das Theme entwickle und welche Änderungen in jede Version eingeflossen sind.</p>
+						<p class="st-pruefungen__label">01 · Quellcode</p>
+						<p class="st-pruefungen__text">Im öffentlichen Repository prüft euer Team Architektur, CSS-Disziplin und jede Änderung bis ins Detail.</p>
 						<a class="st-link" href="<?php echo esc_url( $github_url . '/commits/main/' ); ?>" target="_blank" rel="noopener" data-track-action="whitelabel_proof_repo" data-track-category="proof" data-track-section="pruefstand">Code und Änderungen auf GitHub&nbsp;<span aria-hidden="true">↗</span><span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a>
 					</li>
 					<li>
-						<p class="st-pruefungen__label">Prüfungen</p>
-						<p class="st-pruefungen__text">Vor jedem Livegang prüft die CI unter anderem PHP-Syntax, statische Analyse, strukturierte Daten und eine Sperrliste veralteter Preise und Zusagen. Schlägt eine Prüfung fehl, geht nichts live.</p>
+						<p class="st-pruefungen__label">02 · Prüfungen</p>
+						<p class="st-pruefungen__text">Vor jedem Merge prüft die CI unter anderem PHP-Syntax, PHPStan, Browser-Tests, Schema und eine Sperrliste gegen veraltete Zusagen.</p>
 						<a class="st-link" href="<?php echo esc_url( $github_url . '/actions' ); ?>" target="_blank" rel="noopener" data-track-action="whitelabel_proof_ci" data-track-category="proof" data-track-section="pruefstand">Prüfläufe auf GitHub&nbsp;<span aria-hidden="true">↗</span><span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a>
 					</li>
 					<li>
-						<p class="st-pruefungen__label">Ladezeit</p>
-						<p class="st-pruefungen__text">Öffnet den Bericht in PageSpeed Insights für eine unabhängige Messung dieser Seite.</p>
+						<p class="st-pruefungen__label">03 · Ladezeit</p>
+						<p class="st-pruefungen__text">Öffnet den unabhängigen Bericht in PageSpeed Insights für diese Seite statt geschönter Behauptungen.</p>
 						<p class="wl-lcp" data-wl-lcp-proof hidden>Dieser Besuch: <span data-wl-lcp-proof-label>LCP</span> <span data-wl-lcp-kopie></span>.</p>
 						<a class="st-link" href="<?php echo esc_url( $psi_url ); ?>" target="_blank" rel="noopener" data-track-action="whitelabel_proof_pagespeed" data-track-category="proof" data-track-section="pruefstand">PageSpeed jetzt messen&nbsp;<span aria-hidden="true">↗</span><span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a>
 					</li>
@@ -433,13 +455,13 @@ $marke = static function ( $nr, $name ) {
 					</li>
 					<li class="st-livegang__station st-livegang__station--sie" data-st-besuch>
 						<span class="st-livegang__punkt" aria-hidden="true"></span>
-						<p class="st-livegang__name"><span class="st-livegang__nr">05</span> Ihr Aufruf</p>
+						<p class="st-livegang__name"><span class="st-livegang__nr">05</span> Euer Aufruf</p>
 						<p class="st-livegang__wert st-messwert" data-st-nur-js hidden><span data-st-lcp-kopie>…</span><span class="st-livegang__einheit" data-st-lcp-label>Ladezeit (LCP)</span></p>
 						<p class="st-livegang__notiz" data-st-lcp-grenze><?php echo esc_html( $lcp_grenze ); ?></p>
 						<a class="st-link" href="<?php echo esc_url( $psi_url ); ?>" target="_blank" rel="noopener" data-track-action="whitelabel_deploy_pagespeed" data-track-category="proof" data-track-section="pruefstand">PageSpeed jetzt messen&nbsp;<span aria-hidden="true">↗</span><?php echo $neuer_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></a>
 					</li>
 				</ol>
-				<p class="st-livegang__fuss">Eine Ladezeit von mir wäre nur eine Behauptung: Station 05 misst Ihr Browser, PageSpeed Insights misst ohne mich. Laborwerte schwanken mit Uhrzeit und Serverlast.</p>
+				<p class="st-livegang__fuss">Eine Ladezeit von mir wäre nur eine Behauptung: Station 05 misst euer Browser, PageSpeed Insights misst ohne mich. Laborwerte schwanken mit Uhrzeit und Serverlast.</p>
 			</section>
 		</div>
 	</section>
@@ -448,8 +470,11 @@ $marke = static function ( $nr, $name ) {
 		<?php echo $marke( '04', 'Ablauf' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<div class="st-inhalt st-zweispaltig">
 			<div><h2 class="st-h2" id="zusammenarbeit-h">So arbeiten wir <span class="st-leiser">unter eurem Namen.</span></h2>
-				<p class="st-vorspann">Ihr führt das Kundenprojekt und rechnet mit eurem Kunden ab. Ich arbeite in euren Accounts und komme auf euren Wunsch zu technischen Gesprächen dazu.</p>
-				<div class="st-einwand"><p><strong>Kundenschutz.</strong> Direkte Anfragen eures Kunden verweise ich an euch, während der Zusammenarbeit und <?php echo esc_html( hu_whitelabel_delivery_promise( 'customer_protection' ) ); ?> danach. In eurem Kundenstamm mache ich keine Akquise.</p></div>
+				<p class="st-vorspann">Ihr führt das Kundenprojekt und stellt die Rechnung. Ich arbeite in euren Tools, eurem Git und euren Accounts: unsichtbar im Hintergrund oder auf Wunsch als euer Technik-Lead im Kundengespräch.</p>
+				<div class="st-einwand">
+					<p><strong>Kundenschutz.</strong> Direkte Anfragen eures Kunden verweise ich an euch, während der Zusammenarbeit und <?php echo esc_html( hu_whitelabel_delivery_promise( 'customer_protection' ) ); ?> danach. In eurem Kundenstamm mache ich keine Akquise.</p>
+					<p><strong>Beide Modi · ihr entscheidet.</strong> Ob ich komplett unsichtbar im Hintergrund bleibe oder technische Fragen direkt im Kundencall kläre, legt ihr vorab fest.</p>
+				</div>
 			</div>
 			<ol class="wl-ablauf">
 				<?php foreach ( $process as $i => $step ) : ?>
@@ -462,13 +487,20 @@ $marke = static function ( $nr, $name ) {
 	<section class="st-abschnitt st-leistungen st-wash wl-preise" id="einstieg" aria-labelledby="einstieg-h" data-st-abschnitt="05" data-track-section="entry">
 		<?php echo $marke( '05', 'Preise' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<div class="st-inhalt">
-			<h2 class="st-h2" id="einstieg-h">Agenturpreise <span class="st-leiser">für euer Kundenangebot.</span></h2>
-			<p class="st-vorspann">Eine abgegrenzte WordPress-Aufgabe könnt ihr im Test-Sprint vergeben. Für größere Vorhaben dienen die Ab-Preise zur ersten Kalkulation. Den Festpreis für euren Umfang bekommt ihr vor der Beauftragung. Alle Beträge sind netto.</p>
+			<div class="wl-preise__kopf">
+				<h2 class="st-h2" id="einstieg-h">Agenturpreise <span class="st-leiser">für eure Kalkulation.</span></h2>
+				<p class="st-vorspann">Testet die Zusammenarbeit risikofrei an einem Ticket im Test-Sprint. Für größere Vorhaben liefern die Ab-Preise eure Kalkulationsbasis. Den verbindlichen Festpreis bekommt ihr vor eurer Kundenzusage. Alle Beträge netto.</p>
+			</div>
 			<div class="st-angebote">
 				<?php foreach ( $entry_projects as $i => $project ) : ?>
-					<article class="st-angebot" id="<?php echo esc_attr( $project['id'] ); ?>" aria-labelledby="<?php echo esc_attr( $project['id'] . '-h' ); ?>">
+					<?php $is_entry = 'test_sprint' === $project['key']; ?>
+					<article class="st-angebot<?php echo $is_entry ? ' wl-angebot--einstieg' : ''; ?>" id="<?php echo esc_attr( $project['id'] ); ?>" aria-labelledby="<?php echo esc_attr( $project['id'] . '-h' ); ?>">
 						<span class="st-angebot__nr" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
-						<div><h3 class="st-angebot__titel" id="<?php echo esc_attr( $project['id'] . '-h' ); ?>"><?php echo esc_html( $project['name'] ); ?></h3><p class="st-angebot__lage"><?php echo esc_html( $project['lage'] ); ?></p></div>
+						<div>
+							<?php if ( $is_entry ) : ?><p class="wl-angebot__badge">Empfohlener Einstieg</p><?php endif; ?>
+							<h3 class="st-angebot__titel" id="<?php echo esc_attr( $project['id'] . '-h' ); ?>"><?php echo esc_html( $project['name'] ); ?></h3>
+							<p class="st-angebot__lage"><?php echo esc_html( $project['lage'] ); ?></p>
+						</div>
 						<div class="st-angebot__text"><p><?php echo esc_html( $project['text'] ); ?></p><?php if ( ! empty( $project['more'] ) ) : ?><p class="st-angebot__mehr"><?php echo esc_html( $project['more'] ); ?></p><?php endif; ?></div>
 						<div class="st-angebot__preise"><p class="st-angebot__preis"><?php echo esc_html( $fest( hu_whitelabel_price( $project['key'], 'test_sprint' === $project['key'] ? 'display_fixed' : 'display' ) ) ); ?></p><p class="st-angebot__wege"><a class="st-link st-link--stark" href="<?php echo esc_url( $wl_form_task_url ); ?>" data-wl-form-link data-track-action="<?php echo esc_attr( $project['track'] ); ?>" data-track-category="lead_gen" data-track-section="entry"><?php echo esc_html( $project['name'] ); ?> anfragen <span aria-hidden="true">→</span></a></p></div>
 					</article>
@@ -477,7 +509,7 @@ $marke = static function ( $nr, $name ) {
 			<div class="st-weiter" id="kontingent"><span class="st-klein-label">05</span><p><strong>Monatskontingent nach einem erfolgreichen Erstprojekt.</strong> <?php echo esc_html( $retainer_price ); ?> für vereinbarte Aufgaben. Prioritäten und Kündigungsfrist klären wir vor dem Start.</p><a class="st-link" href="#absicherung" data-track-action="whitelabel_offer_retainer_more" data-track-category="navigation" data-track-section="entry">Übergabe und Kündigung <span aria-hidden="true">↓</span></a></div>
 			<?php foreach ( $margin_rows as $row ) : ?>
 				<figure class="st-messtafel messtafel tafel wl-marge" id="marge" aria-labelledby="marge-h" data-wl-marge>
-					<div class="st-messtafel__kopf"><h3 class="st-klein-label" id="marge-h">Messwerte · Endkundenpreis gegen Agenturpreis</h3><span class="st-klein-label">maßstäblich</span></div>
+					<div class="st-messtafel__kopf"><h3 class="st-klein-label" id="marge-h">Messwerte · Endkundenpreis gegen Agenturpreis</h3><span class="st-klein-label wl-marge__mass">Maßstäblich</span></div>
 					<p class="wl-marge__name"><?php echo esc_html( $row['name'] ); ?> · gleicher Umfang</p>
 					<div class="st-vergleich"><div class="st-vergleich__kopf"><span>Endkunden, öffentlich</span><strong><?php echo esc_html( $fest( $row['retail_display'] ) ); ?></strong></div><div class="st-balken" aria-hidden="true"><i style="--st-anteil:<?php echo esc_attr( $row['retail_ratio'] ); ?>"></i></div></div>
 					<div class="st-vergleich st-vergleich--nach"><div class="st-vergleich__kopf"><span>Agenturen, ab</span><strong><?php echo esc_html( $fest( $row['agency_display'] ) ); ?></strong></div><div class="st-balken" aria-hidden="true"><i style="--st-anteil:<?php echo esc_attr( $row['agency_ratio'] ); ?>"></i></div></div>
@@ -504,6 +536,7 @@ $marke = static function ( $nr, $name ) {
 						<input type="range" id="wl-rechner-preis" min="<?php echo esc_attr( (string) $calc_first['agency'] ); ?>" max="<?php echo esc_attr( (string) ( (int) ceil( $calc_first['agency'] * 3 / 100 ) * 100 ) ); ?>" step="10" value="<?php echo esc_attr( (string) $calc_first['start'] ); ?>" aria-describedby="wl-rechner-hinweis">
 						<p class="wl-rechner__hinweis" id="wl-rechner-hinweis" data-wl-rechner-hinweis>Startwert: mein öffentlicher Endkundenpreis für denselben Umfang.</p>
 					</div>
+					<div class="wl-rechner__legende" aria-hidden="true"><span>Mein Agenturpreis</span><span>Euer Spielraum vor Eigenkosten</span></div>
 					<div class="wl-rechner__balken" aria-hidden="true"><i data-wl-rechner-balken></i></div>
 					<dl class="wl-rechner__ergebnis" aria-live="polite">
 						<div><dt>Mein Agenturpreis, ab</dt><dd data-wl-rechner-agentur><?php echo esc_html( $fest( hu_format_eur( $calc_first['agency'] ) ) ); ?></dd></div>
@@ -513,7 +546,7 @@ $marke = static function ( $nr, $name ) {
 					<p class="wl-rechner__notiz">Die Rechnung nutzt den jeweiligen Ab-Preis. Aus der Differenz deckt ihr unter anderem eure Projektleitung und weiteren eigenen Aufwand. Euer Verkaufspreis bleibt in eurem Browser.</p>
 				</div>
 			<?php endif; ?>
-			<div class="st-folge"><p>Noch in der Angebotsphase? Ich sage euch, ob es machbar ist und was es kostet, bevor ihr zusagt. Kostenlos.</p><a class="tun" href="<?php echo esc_url( $wl_form_offer_url ); ?>" data-wl-form-link data-track-action="cta_whitelabel_offers_assessment" data-track-category="lead_gen" data-track-section="entry">Vorhaben einschätzen lassen <span class="pf" aria-hidden="true">→</span></a></div>
+			<div class="st-folge"><p>Angebot beim Kunden noch offen? Ich prüfe Machbarkeit und Festpreis, bevor ihr zusagt. Kostenlos.</p><a class="tun" href="<?php echo esc_url( $wl_form_offer_url ); ?>" data-wl-form-link data-track-action="cta_whitelabel_offers_assessment" data-track-category="lead_gen" data-track-section="entry">Vorhaben einschätzen lassen <span class="pf" aria-hidden="true">→</span></a></div>
 		</div>
 	</section>
 
@@ -521,18 +554,26 @@ $marke = static function ( $nr, $name ) {
 		<?php echo $marke( '06', 'Absicherung' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<div class="st-inhalt">
 			<div class="st-zweispaltig">
-				<div><h2 class="st-h2" id="absicherung-h">Euer Team kann <span class="st-leiser">selbst weiterarbeiten.</span></h2><p class="st-vorspann">Auch wenn ein anderer Entwickler übernimmt, findet er den aktuellen Stand, die Zugänge und die offenen Aufgaben bei euch.</p></div>
+				<div>
+					<h2 class="st-h2" id="absicherung-h">Null Abhängigkeit. <span class="st-leiser">Euer Team kann jederzeit übernehmen.</span></h2>
+					<p class="st-vorspann">Kein Vendor Lock-in, keine versteckten Zugänge, kein unkommentierter Code. Wenn ein anderes Teammitglied übernimmt, liegen Repository, Zugänge, Doku und offene Punkte sauber bei euch.</p>
+					<div class="wl-absicherung__links">
+						<p><a class="st-link" href="<?php echo esc_url( home_url( '/wordpress-projekte-auslagern/' ) ); ?>" data-track-action="whitelabel_abnahme_leitfaden" data-track-category="navigation" data-track-section="absicherung">So prüft ihr auf Staging, ob ein WordPress-Projekt bereit für die Abnahme ist <span aria-hidden="true">→</span></a></p>
+						<p id="eignung">Ihr sucht Unterstützung für eure eigene Unternehmenswebsite? <a class="st-link" href="<?php echo esc_url( $wl_home_url ); ?>" data-track-action="nav_whitelabel_door_home" data-track-category="navigation" data-track-section="absicherung">Zum Angebot für Unternehmen <span aria-hidden="true">→</span></a></p>
+					</div>
+				</div>
 				<ol class="wl-ablauf"><?php foreach ( $safeguards as $i => $step ) : ?><li class="wl-ablauf__station"><span class="wl-ablauf__nr"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><p class="wl-ablauf__name"><?php echo esc_html( $step[0] ); ?></p><p class="wl-ablauf__text"><?php echo esc_html( $step[1] ); ?></p></li><?php endforeach; ?></ol>
 			</div>
-			<p><a class="st-link" href="<?php echo esc_url( home_url( '/wordpress-projekte-auslagern/' ) ); ?>" data-track-action="whitelabel_abnahme_leitfaden" data-track-category="navigation" data-track-section="absicherung">So prüft ihr auf Staging, ob ein WordPress-Projekt bereit für die Abnahme ist.</a></p>
-			<p id="eignung">Ihr sucht Unterstützung für eure eigene Unternehmenswebsite? <a class="st-link" href="<?php echo esc_url( $wl_home_url ); ?>" data-track-action="nav_whitelabel_door_home" data-track-category="navigation" data-track-section="absicherung">Zum Angebot für Unternehmen <span aria-hidden="true">→</span></a></p>
 		</div>
 	</section>
 
 	<section class="st-abschnitt st-fragen st-wash" id="faq" aria-labelledby="faq-h" data-st-abschnitt="07" data-track-section="faq">
 		<?php echo $marke( '07', 'Fragen' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
 		<div class="st-inhalt st-zweispaltig">
-			<h2 class="st-h2" id="faq-h">Fragen zur White-Label-Zusammenarbeit.</h2>
+			<div class="wl-faq__kopf">
+				<h2 class="st-h2" id="faq-h">Fragen vor dem ersten Projekt.</h2>
+				<p class="st-vorspann">Die fünf Punkte, die Agentur-Geschäftsführer und Projektleiter vor einem Test-Sprint klären.</p>
+			</div>
 			<div class="fragen">
 				<?php // Dieselbe Quelle wie das FAQPage-Schema in inc/org-schema.php. ?>
 				<?php foreach ( $faq_items as $item ) : ?>
@@ -547,19 +588,22 @@ $marke = static function ( $nr, $name ) {
 		<div class="st-inhalt"><p class="st-ende"><span>Ende der Strecke</span><span class="st-ende__zeit" data-st-ende-zeit hidden></span></p></div>
 		<div class="st-inhalt wl-anfrage__raster">
 			<div class="wl-anfrage__text">
-				<h2 class="st-h2 st-anfrage__h2" id="anfrage-h">Was steht bei euch an?</h2>
-				<p class="st-vorspann">Nennt mir euer Ziel, den aktuellen Stand und euren Wunschtermin. Ich antworte persönlich <?php echo esc_html( $response_short ); ?> mit einer Einschätzung oder konkreten Rückfragen.</p>
+				<h2 class="st-h2 st-anfrage__h2" id="anfrage-h">Konkretes Projekt <span class="st-leiser">oder erste Einschätzung?</span></h2>
+				<p class="st-vorspann">Schickt mir Ziel, aktuellen Stand und Wunschtermin. Ich lese selbst und antworte persönlich <?php echo esc_html( $response_short ); ?> mit klarer Einschätzung, Festpreisrahmen oder gezielten Rückfragen.</p>
 				<ul class="wl-wege">
 					<li>
+						<p class="st-klein-label wl-wege__label">Angebotsphase</p>
 						<p>Ihr steckt noch in der Angebotsphase? Dann sage ich euch, ob es machbar ist und was es kostet, bevor ihr eurem Kunden zusagt.</p>
 						<a class="st-link st-link--stark" href="<?php echo esc_url( $wl_form_offer_url ); ?>" data-wl-form-link data-track-action="cta_whitelabel_way_offer" data-track-category="lead_gen" data-track-section="naechster_schritt">Vorhaben zur Einschätzung beschreiben&nbsp;<span aria-hidden="true">→</span></a>
 					</li>
 					<li>
-						<p>Gerade kein Projekt, aber bald wieder eins? Dann merke ich euch vor.</p>
+						<p class="st-klein-label wl-wege__label">Vormerken</p>
+						<p>Gerade kein aktuelles Ticket, aber bald wieder Bedarf? Dann schickt mir kurz euren Stack und typische Aufgaben.</p>
 						<a class="st-link st-link--stark" href="<?php echo esc_url( $wl_form_later_url ); ?>" data-wl-form-link data-track-action="cta_whitelabel_way_later" data-track-category="lead_gen" data-track-section="naechster_schritt">Für das nächste Projekt vormerken&nbsp;<span aria-hidden="true">→</span></a>
 					</li>
 					<li>
-						<p>Lieber zuerst sprechen?</p>
+						<p class="st-klein-label wl-wege__label">Direktgespräch</p>
+						<p>Lieber zuerst kurz persönlich sprechen, ob Arbeitsweise und Stack zusammenpassen?</p>
 						<a class="st-link st-link--stark" href="<?php echo esc_url( $whitelabel_fit_url ); ?>" data-track-action="cta_whitelabel_form_call" data-track-category="lead_gen" data-track-section="naechster_schritt"><?php echo esc_html( hu_whitelabel_delivery_promise( 'call' ) ); ?> buchen&nbsp;<span aria-hidden="true">↗</span></a>
 					</li>
 				</ul>
@@ -569,8 +613,8 @@ $marke = static function ( $nr, $name ) {
 			<div class="wl-request" id="aufgabe">
 				<div class="wl-request__head">
 					<p class="st-klein-label" data-wl-case-label aria-live="polite"><?php echo esc_html( $wl_case_texts['aufgabe']['label'] ); ?></p>
-					<h3 class="st-h3">Beschreibt euer Vorhaben.</h3>
-					<p class="wl-request__pflicht">Pflicht sind nur das Textfeld und eure E-Mail.</p>
+					<h3 class="st-h3">Kurz beschreiben, was ansteht.</h3>
+					<p class="wl-request__pflicht">Nur Aufgabenbeschreibung und geschäftliche E-Mail sind Pflicht. Keine Kundendaten oder Zugänge nötig.</p>
 				</div>
 				<div id="wl-form-errors" class="wl-request__error-summary is-hidden" role="alert" tabindex="-1" data-wl-error-summary><strong>Bitte prüft eure Angaben.</strong><ul data-wl-error-list></ul></div>
 				<form class="wl-request__form" data-wl-request-form data-wl-case-texts="<?php echo esc_attr( (string) wp_json_encode( $wl_case_texts ) ); ?>" action="<?php echo esc_url( $wl_form_endpoint ); ?>" method="post" novalidate>
