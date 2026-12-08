@@ -22,7 +22,7 @@ $stations = [
 	[ 5, '05 VERTRIEB · BETRIEB', 'Rückruf und Angebot', ' is-betrieb' ],
 ];
 ?>
-<svg class="fs-svg" viewBox="0 0 320 360" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">
+<svg class="fs-svg" viewBox="0 0 320 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
 	<?php foreach ( $stations as $i => $station ) : ?>
 		<?php $y = 6 + $i * 74; ?>
 		<g class="fs-st is-an<?php echo esc_attr( $station[3] ); ?>" data-st="<?php echo esc_attr( (string) $station[0] ); ?>">

@@ -148,21 +148,29 @@ get_header();
 	<article class="e3-case-v2 fs" <?php echo $tracking_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 		<div class="fs-lauf">
 			<aside class="tafel tafel--graphit fs-geraet" id="fs-geraet" aria-label="Messgerät: Werbekosten pro Anfrage im Verlauf des Falls" data-ziel="1" data-schleife="1" data-ende="0">
-				<p class="fs-label">Messprotokoll · Werbekosten pro Anfrage</p>
+				<div class="fs-kopf">
+					<p class="fs-label">Messprotokoll · Werbekosten pro Anfrage</p>
+					<span class="fs-blitz" data-geraet-blitz>Server-Side live · <?php echo esc_html( $e3_sst_effect ); ?> günstiger</span>
+				</div>
 				<div class="fs-anzeige">
 					<p class="fs-wert"><span class="fs-wert__zahl" data-geraet-zahl><?php echo esc_html( (string) $meter_after ); ?></span><span class="fs-wert__einheit" data-geraet-einheit>€</span></p>
 					<p class="fs-phase" data-geraet-phase><?php echo esc_html( $phase_end ); ?></p>
-					<span class="fs-blitz" data-geraet-blitz>Server-Side live · <?php echo esc_html( $e3_sst_effect ); ?> günstiger</span>
 				</div>
 				<div class="fs-skala" aria-hidden="true">
 					<div class="fs-skala__spur"><div class="fs-skala__fuell" data-geraet-fuell style="--anteil:<?php echo esc_attr( (string) round( $meter_after / $meter_max, 4 ) ); ?>"></div></div>
 					<div class="fs-skala__zahlen"><span>0 €</span><span>50 €</span><span>100 €</span><span><?php echo esc_html( $e3_cpl_before ); ?></span></div>
 				</div>
 				<div class="fs-schema"><?php get_template_part( 'template-parts/case-study-strecke' ); ?></div>
-				<div class="fs-monate" aria-hidden="true"><span data-m="0">Vorher</span><span data-m="1">Monat 1</span><span data-m="2">Monat 2</span><span class="is-an" data-m="3"><?php echo esc_html( $e3_reached ); ?></span></div>
-				<?php // Solarbetriebe zuerst in den Marktcheck; die Anfragestrecke ist der Weg für andere Branchen (seit 19.11.2026). ?>
-				<a class="fs-geraet__cta" href="<?php echo esc_url( $diagnostic_url ); ?>" <?php echo $track( 'case_meter_to_marktcheck', 'navigation' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>Solar- oder Wärmepumpenbetrieb? <small>Zum kostenlosen Marktcheck →</small></a>
-				<a class="fs-geraet__cta fs-geraet__cta--leise" href="#angebot" <?php echo $track( 'case_meter_to_offer', 'navigation' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>Anfragestrecke für andere Branchen <small>ab <?php echo esc_html( $offer_price ); ?> →</small></a>
+				<div class="fs-geraet__fuss">
+					<div class="fs-monate" aria-hidden="true"><span data-m="0">Vorher</span><span data-m="1">Monat 1</span><span data-m="2">Monat 2</span><span class="is-an" data-m="3"><?php echo esc_html( $e3_reached ); ?></span></div>
+					<?php // Solarbetriebe zuerst in den Marktcheck; die Anfragestrecke ist der Weg für andere Branchen (seit 19.11.2026). ?>
+					<div class="fs-geraet__tray">
+						<div class="fs-geraet__aktionen">
+							<a class="fs-geraet__cta" href="<?php echo esc_url( $diagnostic_url ); ?>" <?php echo $track( 'case_meter_to_marktcheck', 'navigation' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><span class="fs-geraet__cta-titel">Solar- oder Wärmepumpenbetrieb?</span><small>Zum kostenlosen Marktcheck →</small></a>
+							<a class="fs-geraet__cta fs-geraet__cta--leise" href="#angebot" <?php echo $track( 'case_meter_to_offer', 'navigation' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><span class="fs-geraet__cta-titel">Anfragestrecke für andere Branchen</span><small>ab <?php echo esc_html( $offer_price ); ?> →</small></a>
+						</div>
+					</div>
+				</div>
 			</aside>
 
 			<div class="fs-protokoll">
@@ -190,7 +198,7 @@ get_header();
 							<thead><tr><td></td><th scope="col">Portal-Einkauf</th><th scope="col">Eigene Strecke</th></tr></thead>
 							<tbody>
 								<?php foreach ( $comparison_rows as $row ) : ?>
-									<tr><th scope="row"><?php echo esc_html( $row[0] ); ?></th><td class="fs-alt"><?php echo esc_html( $row[1] ); ?></td><td><?php echo esc_html( $row[2] ); ?></td></tr>
+									<tr><th scope="row"><?php echo esc_html( $row[0] ); ?></th><td class="fs-alt" data-label="Portal-Einkauf"><span><?php echo esc_html( $row[1] ); ?></span></td><td data-label="Eigene Strecke"><?php echo esc_html( $row[2] ); ?></td></tr>
 								<?php endforeach; ?>
 							</tbody>
 						</table>
@@ -259,8 +267,8 @@ get_header();
 					<h2 id="fs-ergebnis">Die Technik stand schnell. Die Zeit ging in Prüfen und Abstimmen.</h2>
 					<ol class="fs-phasen">
 						<li><span class="fs-label">Monat 1</span><b>–</b><p>Audit, Landingpages, Formulare. Noch keine Kampagnen.</p></li>
-						<li><span class="fs-label">Monat 2</span><b><?php echo esc_html( $e3_cpl_ramp ); ?></b><p>Kampagnenstart, nach zwei bis drei Wochen Testen <?php echo esc_html( $e3_cpl_tested ); ?>.</p></li>
-						<li><span class="fs-label"><?php echo esc_html( $e3_reached ); ?></span><b><?php echo esc_html( $e3_cpl_after ); ?></b><p>Einzelne Monate zwischen <?php echo esc_html( str_replace( '–', ' und ', $e3_cpl_late ) ); ?>.</p></li>
+						<li><span class="fs-label">Monat 2</span><b><?php echo esc_html( str_replace( ' €', "\u{00A0}€", $e3_cpl_ramp ) ); ?></b><p>Kampagnenstart, nach zwei bis drei Wochen Testen <?php echo esc_html( $e3_cpl_tested ); ?>.</p></li>
+						<li><span class="fs-label"><?php echo esc_html( $e3_reached ); ?></span><b><?php echo esc_html( str_replace( ' €', "\u{00A0}€", $e3_cpl_after ) ); ?></b><p>Einzelne Monate zwischen <?php echo esc_html( str_replace( '–', ' und ', $e3_cpl_late ) ); ?>.</p></li>
 					</ol>
 					<div class="fs-grenzen">
 						<div>
@@ -359,12 +367,13 @@ get_template_part(
 	'template-parts/seo-subpage-sticky-cta',
 	null,
 	[
-		'cta_url'        => $project_url,
-		'track_category' => 'case_solar_methodology',
-		'lead'           => 'Diese Strecke für Ihr Angebot',
-		'sub'            => $reply_label,
-		'label'          => 'Projekt anfragen',
-		'track_action'   => 'cta_sticky_case_study_project',
+		'cta_url'           => $project_url,
+		'track_category'    => 'case_solar_methodology',
+		'lead'              => 'Diese Strecke für Ihr Angebot',
+		'sub'               => $reply_label,
+		'label'             => 'Projekt anfragen',
+		'track_action'      => 'cta_sticky_case_study_project',
+		'hide_when_visible' => '#schritt1',
 	]
 );
 
