@@ -376,22 +376,29 @@ $marke = static function ( $nr, $name ) {
 				</div>
 				<?php if ( $reference_n ) : ?>
 					<ul class="st-referenzen__liste">
-						<?php foreach ( $references as $reference ) : ?>
-							<li>
-								<div>
-									<p class="st-klein-label"><?php echo esc_html( $liste( $reference['tag'] ) ); ?></p>
-									<p class="st-referenzen__name"><a class="st-link st-link--stark" href="<?php echo esc_url( $reference['url'] ); ?>" target="_blank" rel="noopener" data-track-action="whitelabel_reference_open" data-track-category="proof" data-track-section="proof"><?php echo esc_html( $reference['name'] ); ?>&nbsp;<span aria-hidden="true">↗</span><span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a></p>
+						<?php foreach ( $references as $i => $reference ) : ?>
+							<li class="wl-ref-card<?php echo 0 === $i ? ' wl-ref-card--lead' : ''; ?>">
+								<div class="wl-ref-card__kopf">
+									<span class="wl-ref-card__nr" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
+									<span class="st-klein-label"><?php echo esc_html( $liste( $reference['tag'] ) ); ?></span>
 								</div>
-								<div>
+								<p class="st-referenzen__name wl-ref-card__titel"><a class="st-link st-link--stark" href="<?php echo esc_url( $reference['url'] ); ?>" target="_blank" rel="noopener" data-track-action="whitelabel_reference_open" data-track-category="proof" data-track-section="proof"><span><?php echo esc_html( $reference['name'] ); ?></span><span class="wl-ref-card__ext" aria-hidden="true">↗</span><span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a></p>
+								<?php if ( ! empty( $reference['role'] ) ) : ?>
+									<p class="wl-ref-card__rolle"><?php echo esc_html( (string) $reference['role'] ); ?></p>
+								<?php endif; ?>
+								<div class="wl-ref-card__beitrag">
+									<p class="st-klein-label wl-ref-card__sub">Mein Beitrag</p>
 									<p><?php echo esc_html( $reference['text'] ); ?></p>
-									<?php if ( ! empty( $reference['stack'] ) && is_array( $reference['stack'] ) ) : ?>
-										<ul class="wl-ref__chips" aria-hidden="true">
-											<?php foreach ( $reference['stack'] as $stack_item ) : ?>
-												<li><?php echo esc_html( (string) $stack_item ); ?></li>
-											<?php endforeach; ?>
-										</ul>
-									<?php endif; ?>
 								</div>
+								<?php if ( ! empty( $reference['stack'] ) && is_array( $reference['stack'] ) ) : ?>
+									<div class="wl-ref-card__fuss">
+										<div class="wl-ref__chips" aria-hidden="true">
+											<?php foreach ( $reference['stack'] as $stack_item ) : ?>
+												<span><?php echo esc_html( (string) $stack_item ); ?></span>
+											<?php endforeach; ?>
+										</div>
+									</div>
+								<?php endif; ?>
 							</li>
 						<?php endforeach; ?>
 					</ul>
@@ -411,17 +418,19 @@ $marke = static function ( $nr, $name ) {
 					<li>
 						<p class="st-pruefungen__label">01 · Quellcode</p>
 						<p class="st-pruefungen__text">Im öffentlichen Repository prüft euer Team Architektur, CSS-Disziplin und jede Änderung bis ins Detail.</p>
+						<p class="wl-pruefung__meta">GitHub · öffentliches Child-Theme &amp; Commit-Historie</p>
 						<a class="st-link" href="<?php echo esc_url( $github_url . '/commits/main/' ); ?>" target="_blank" rel="noopener" data-track-action="whitelabel_proof_repo" data-track-category="proof" data-track-section="pruefstand">Code und Änderungen auf GitHub&nbsp;<span aria-hidden="true">↗</span><span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a>
 					</li>
 					<li>
 						<p class="st-pruefungen__label">02 · Prüfungen</p>
 						<p class="st-pruefungen__text">Vor jedem Merge prüft die CI unter anderem PHP-Syntax, PHPStan, Browser-Tests, Schema und eine Sperrliste gegen veraltete Zusagen.</p>
+						<p class="wl-pruefung__meta">CI · PHPStan, Browser-Tests &amp; Kanon-Guard</p>
 						<a class="st-link" href="<?php echo esc_url( $github_url . '/actions' ); ?>" target="_blank" rel="noopener" data-track-action="whitelabel_proof_ci" data-track-category="proof" data-track-section="pruefstand">Prüfläufe auf GitHub&nbsp;<span aria-hidden="true">↗</span><span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a>
 					</li>
-					<li>
+					<li class="wl-pruefung--live">
 						<p class="st-pruefungen__label">03 · Ladezeit</p>
 						<p class="st-pruefungen__text">Öffnet den unabhängigen Bericht in PageSpeed Insights für diese Seite statt geschönter Behauptungen.</p>
-						<p class="wl-lcp" data-wl-lcp-proof hidden>Dieser Besuch: <span data-wl-lcp-proof-label>LCP</span> <span data-wl-lcp-kopie></span>.</p>
+						<p class="wl-lcp wl-pruefung__meta" data-wl-lcp-proof hidden>Dieser Besuch: <span data-wl-lcp-proof-label>LCP</span> <span data-wl-lcp-kopie></span>.</p>
 						<a class="st-link" href="<?php echo esc_url( $psi_url ); ?>" target="_blank" rel="noopener" data-track-action="whitelabel_proof_pagespeed" data-track-category="proof" data-track-section="pruefstand">PageSpeed jetzt messen&nbsp;<span aria-hidden="true">↗</span><span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a>
 					</li>
 				</ol>

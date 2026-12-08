@@ -222,19 +222,16 @@
 }
 .st .wl-feld { transition: background-color var(--t-mikro) var(--ease-weich); }
 .st .wl-feld[open] .st-station__nr { color: var(--stempel); }
-.st .wl-feld__chips,
-.st .wl-ref__chips {
+.st .wl-feld__chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   list-style: none;
+  grid-column: 1 / -1;
   margin: 0;
   padding: 0;
 }
-.st .wl-feld__chips { grid-column: 1 / -1; }
-.st .wl-ref__chips { margin-top: var(--s2); }
-.st .wl-feld__chips li,
-.st .wl-ref__chips li {
+.st .wl-feld__chips li {
   max-width: 100%;
   overflow-wrap: anywhere;
   padding: 3px 8px;
@@ -331,40 +328,169 @@
 }
 .st.wl-page .st-referenzen__liste {
   display: grid;
-  gap: var(--s2);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
   margin-top: var(--s4);
 }
-.st.wl-page .st-referenzen__liste li {
-  display: grid;
-  gap: var(--s2) var(--s4);
+@media (min-width: 900px) {
+  .st.wl-page .st-referenzen__liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+.st.wl-page .st-referenzen__liste > li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  grid-template-columns: none;
   padding: var(--s3);
   border: 1px solid var(--haar);
+  border-top: 2px solid var(--tinte);
   border-radius: var(--r1);
   background: var(--papier);
-  transition: border-color var(--t-mikro) var(--ease-weich);
+  box-shadow: 0 10px 26px -22px color-mix(in srgb, var(--tinte) 24%, transparent);
+  transition:
+    border-color var(--t-mikro) var(--ease-weich),
+    transform var(--t-mikro) var(--ease-aus),
+    box-shadow var(--t-mikro) var(--ease-aus);
 }
-@media (min-width: 768px) {
-  .st.wl-page .st-referenzen__liste li {
-    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-    align-items: start;
-  }
-  .st.wl-page .st-referenzen__liste li > div:last-child { grid-column: 2; grid-row: auto; margin: 0; }
+.st.wl-page .st-referenzen__liste > li.wl-ref-card--lead {
+  border-color: color-mix(in srgb, var(--stempel) 35%, var(--haar));
+  border-top: 3px solid var(--stempel);
 }
 @media (hover: hover) and (pointer: fine) {
-  .st.wl-page .st-referenzen__liste li:hover {
-    border-color: color-mix(in srgb, var(--stempel) 50%, var(--haar));
+  .st.wl-page .st-referenzen__liste > li:hover {
+    border-color: var(--stempel);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -22px color-mix(in srgb, var(--tinte) 30%, transparent);
+  }
+  .st.wl-page .wl-ref-card__titel .st-link:hover .wl-ref-card__ext {
+    transform: translate(2px, -2px);
   }
 }
-.st.wl-page .st-referenzen__name { margin-top: var(--s0); }
-.st.wl-page .st-referenzen__name .st-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
-.st .wl-referenzen__fuss {
-  display: grid;
+.st .wl-ref-card__kopf {
+  display: flex;
+  align-items: center;
   gap: var(--s1);
-  margin-top: var(--s3);
+  min-width: 0;
+}
+.st .wl-ref-card__nr {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  background: var(--zone);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  color: var(--matt);
+}
+.st .wl-ref-card--lead .wl-ref-card__nr {
+  color: var(--stempel);
+  border-color: color-mix(in srgb, var(--stempel) 45%, transparent);
+  background: color-mix(in srgb, var(--stempel) 8%, var(--papier));
+}
+.st .wl-ref-card__rolle {
+  align-self: flex-start;
+  margin: 0;
+  padding: 3px 8px;
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  background: var(--zone);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  color: var(--grau);
+}
+.st.wl-page .wl-ref-card__titel {
+  margin: 0;
+}
+.st.wl-page .wl-ref-card__titel .st-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s1);
+  width: 100%;
+  min-height: 44px;
+  padding-bottom: var(--s1);
+  border-bottom: 1px solid var(--haar);
+  font-family: var(--serif-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.st .wl-ref-card__ext {
+  font-family: var(--mono);
+  font-size: 1rem;
+  color: var(--stempel);
+  transition: transform var(--t-mikro) var(--ease-aus);
+}
+.st .wl-ref-card__beitrag {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--s2);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-left: 2px solid var(--stempel);
+  border-radius: var(--r1);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--tinte);
+}
+.st .wl-ref-card__beitrag > p:last-child {
+  margin: 0;
+}
+.st .wl-ref-card__sub {
+  margin: 0 0 var(--s0);
+  color: var(--grau);
+}
+.st .wl-ref-card--lead .wl-ref-card__sub {
+  color: var(--stempel);
+}
+.st .wl-ref-card__fuss {
+  margin-top: auto;
   padding-top: var(--s2);
   border-top: 1px solid var(--haar);
 }
-.st .wl-referenzen__satz { margin-top: 0; max-inline-size: 62ch; color: var(--grau); }
+.st .wl-ref__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+.st .wl-ref__chips span {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 4px 10px;
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  background: var(--zone);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  line-height: 1.3;
+  color: var(--tinte);
+}
+.st .wl-referenzen__fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s4);
+  margin-top: var(--s3);
+  padding: var(--s2) var(--s3);
+  background: var(--papier);
+  border: 1px solid var(--haar);
+  border-left: 3px solid var(--stempel);
+  border-radius: var(--r1);
+}
+.st .wl-referenzen__satz { margin-top: 0; max-inline-size: 56ch; color: var(--grau); }
 .st .wl-referenzen__satz .st-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--tinte); }
 .st .wl-belege .st-tafel__kopf { padding: 0; }
 .st .wl-belege .st-tafel__kopf .st-vorspann { margin-top: 0; }
@@ -375,15 +501,34 @@
 }
 .st.wl-page .st-pruefungen li {
   background: var(--papier);
+  border-top: 2px solid var(--tinte);
   border-radius: var(--r1);
+}
+.st.wl-page .st-pruefungen li.wl-pruefung--live {
+  border-top-color: var(--stempel);
+}
+.st .wl-pruefung__meta {
+  margin-top: var(--s2);
+  width: 100%;
+  padding: var(--s1) var(--s2);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  line-height: 1.4;
+  color: var(--grau);
 }
 .st.wl-page .st-pruefungen .st-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  width: 100%;
   min-height: 44px;
+  padding-top: var(--s2);
+  border-top: 1px solid var(--haar);
 }
-.st .wl-lcp { font-family: var(--mono); font-size: .85rem; color: var(--stempel); }
+.st .wl-lcp { font-family: var(--mono); font-size: var(--mono-s); color: var(--stempel); }
 .st.wl-page .st-livegang .st-link {
   display: inline-flex;
   align-items: center;
@@ -1092,7 +1237,8 @@
   .st.wl-page .wl-belege__pfeil,
   .wl-protokoll__controls button,
   .st .wl-feld,
-  .st.wl-page .st-referenzen__liste li,
+  .st.wl-page .st-referenzen__liste > li,
+  .st .wl-ref-card__ext,
   .st.wl-page .wl-preise .st-angebot,
   .st.wl-page .wl-preise .st-angebot__wege .st-link--stark,
   .st .wl-rechner__wahl label,
@@ -1108,6 +1254,8 @@
   .st.wl-page .wl-rechner__wahl label:active,
   .st.wl-page .wl-hero .st-belege li:hover,
   .st.wl-page .wl-belege a:hover .wl-belege__pfeil,
+  .st.wl-page .st-referenzen__liste > li:hover,
+  .st.wl-page .wl-ref-card__titel .st-link:hover .wl-ref-card__ext,
   .st.wl-page .wl-preise .st-angebot:hover {
     transform: none !important;
   }
