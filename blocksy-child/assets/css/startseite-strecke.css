@@ -268,7 +268,7 @@
 
 /* Einheit neben grossen Mono-Zahlen: kleiner, ohne volle Monospace-Luecke. */
 .st .st-einheit {
-  margin-left: 0.1em;
+  margin-left: 0.34em;
   font-size: 0.6em;
   letter-spacing: 0;
 }
@@ -1563,4 +1563,912 @@
   .st-livegang__punkt { grid-row: 1; margin-top: .45rem; }
   .st-livegang__station > :not(.st-livegang__punkt) { grid-column: 2; }
   .st .st-livegang__name { grid-row: 1; margin-top: 0; }
+}
+
+/* ══ Champions-League Startseite (.st[data-st-home]) ═════════ */
+
+.st[data-st-home] [data-st-abschnitt],
+.st[data-st-home] [id^="angebot-"],
+.st[data-st-home] #fall,
+.st[data-st-home] #referenzen {
+  scroll-margin-top: calc(var(--leiste-h, 54px) + var(--s2));
+}
+
+.st[data-st-home] .st-marke__nr,
+.st[data-st-home] .st-marke__name {
+  transition: color var(--t-norm) var(--ease-weich);
+}
+
+.st[data-st-home] .st-rail__punkt {
+  transition:
+    border-color var(--t-norm) var(--ease-weich),
+    box-shadow var(--t-norm) var(--ease-aus);
+}
+
+.st[data-st-home] .st-abschnitt.is-erreicht:not(.is-aktiv) .st-marke__nr {
+  color: var(--grau);
+}
+
+.st[data-st-home] .st-abschnitt.is-aktiv .st-marke__nr {
+  color: var(--stempel);
+}
+
+.st[data-st-home] .st-abschnitt.is-aktiv .st-marke__name {
+  color: var(--tinte);
+}
+
+.st[data-st-home] .st-abschnitt.is-aktiv .st-rail__punkt {
+  border-color: var(--stempel);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--stempel) 22%, transparent);
+}
+
+.st[data-st-home] .tun:active,
+.st[data-st-home] .st-ausgangslage__tab:active {
+  transform: scale(0.985);
+}
+
+/* 01 Hero */
+.st[data-st-home] .st-hero__preis {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--stempel) 42%, transparent);
+  border-radius: var(--r1);
+  background: color-mix(in srgb, var(--stempel) 8%, transparent);
+}
+
+.st[data-st-home] .st-hero--messflaeche .st-hero__meta {
+  padding: var(--s1);
+  background: color-mix(in srgb, var(--tinte) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tinte) 14%, transparent);
+  border-radius: var(--r1);
+}
+
+.st[data-st-home] .st-hero--messflaeche .st-hero__ctas .st-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+
+.st[data-st-home] .st-hero--messflaeche .st-belege {
+  border-top: 0;
+  padding-top: 0;
+  gap: var(--s2);
+}
+
+.st[data-st-home] .st-hero--messflaeche .st-belege li {
+  border-radius: var(--r1);
+  border: 1px solid color-mix(in srgb, var(--tinte) 14%, transparent);
+  background: color-mix(in srgb, var(--tinte) 4%, transparent);
+  padding: var(--s2);
+  transition:
+    border-color var(--t-mikro) var(--ease-weich),
+    transform var(--t-mikro) var(--ease-aus),
+    background-color var(--t-mikro) var(--ease-weich);
+}
+
+.st[data-st-home] .st-hero--messflaeche .st-belege li:has(a) {
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+}
+
+.st[data-st-home] .st-hero--messflaeche .st-belege a {
+  width: 100%;
+  padding: var(--s2);
+  border-bottom: 0;
+}
+
+.st[data-st-home] .st-hero--messflaeche .st-belege__besitz {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  border-left: 2px solid color-mix(in srgb, var(--stempel) 55%, var(--haar));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .st[data-st-home] .st-hero--messflaeche .st-belege li:has(a):hover {
+    border-color: color-mix(in srgb, var(--stempel) 55%, var(--haar));
+    background: color-mix(in srgb, var(--tinte) 7%, transparent);
+    transform: translateY(-1px);
+  }
+}
+
+.st[data-st-home] .st-hero--messflaeche .st-hero__wege {
+  gap: var(--s0) var(--s3);
+  padding-top: var(--s1);
+  border-top: 1px solid var(--haar);
+}
+
+.st[data-st-home] .st-hero--messflaeche .st-hero__wege .st-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1100px) {
+  .st[data-st-home] .st-hero--messflaeche .st-inhalt {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22%);
+    column-gap: var(--s4);
+    row-gap: 0;
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-hero__kopfzeile {
+    margin-bottom: var(--s2);
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-hero__meta {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: start;
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-hero__unten {
+    grid-column: 1;
+    grid-row: 3;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s2);
+    margin-top: var(--s2);
+    align-items: start;
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-belege {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin-top: var(--s3);
+    padding-top: 0;
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-hero__wege {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    margin-top: var(--s2);
+  }
+}
+
+@media (max-width: 767px) {
+  .st[data-st-home] .st-hero--messflaeche .st-hero__kopfzeile {
+    margin-bottom: var(--s2);
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-belege {
+    gap: var(--s1);
+    margin-top: var(--s2);
+    padding-top: 0;
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-belege li {
+    padding: var(--s1) var(--s2);
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-belege a {
+    padding: var(--s1) var(--s2);
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-hero__wege .st-link {
+    white-space: normal;
+  }
+}
+
+/* 02 Preise & Angebote */
+.st[data-st-home] .st-ausgangslage {
+  max-width: 100%;
+  border-color: color-mix(in srgb, var(--tinte) 24%, var(--haar));
+  box-shadow: 0 2px 10px -4px color-mix(in srgb, var(--tinte) 16%, transparent);
+}
+
+.st[data-st-home] .st-ausgangslage__tab {
+  overflow-wrap: anywhere;
+}
+
+.st[data-st-home] .st-angebotsgruppe:not([hidden]) {
+  display: grid;
+  gap: var(--s2);
+}
+
+.st[data-st-home] .st-angebotsgruppe[hidden] {
+  display: none;
+}
+
+.st[data-st-home] .st-angebot {
+  background: var(--papier);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  padding: var(--s3);
+  transition:
+    border-color var(--t-mikro) var(--ease-aus),
+    transform var(--t-mikro) var(--ease-aus),
+    box-shadow var(--t-mikro) var(--ease-aus);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .st[data-st-home] .st-angebot:hover {
+    border-color: var(--stempel);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -18px color-mix(in srgb, var(--tinte) 28%, transparent);
+  }
+}
+
+.st[data-st-home] #angebot-anfragestrecke {
+  border-color: color-mix(in srgb, var(--stempel) 45%, var(--haar));
+  border-top: 3px solid var(--stempel);
+  background: color-mix(in srgb, var(--stempel) 3%, var(--papier));
+}
+
+.st[data-st-home] #angebot-anfragestrecke .st-angebot__nr {
+  color: var(--stempel);
+  border-color: color-mix(in srgb, var(--stempel) 45%, transparent);
+  background: color-mix(in srgb, var(--stempel) 8%, var(--papier));
+}
+
+.st[data-st-home] .st-angebot__nr {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  background: var(--zone);
+}
+
+.st[data-st-home] .st-angebot__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: var(--s2) 0 0;
+  padding: 0;
+}
+
+.st[data-st-home] .st-angebot__chips li {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 3px 8px;
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  background: var(--zone);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  color: var(--grau);
+}
+
+.st[data-st-home] .st-angebot__wege .tun {
+  justify-content: center;
+  text-align: center;
+  gap: var(--s1);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.st[data-st-home] .st-angebot__wege .st-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-block: var(--s0);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  .st[data-st-home] .st-angebot {
+    grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 1.45fr) 18rem;
+  }
+
+  .st[data-st-home] .st-angebot__preise {
+    padding-left: var(--s3);
+    border-left: 1px solid var(--haar);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .st[data-st-home] .st-angebot {
+    grid-template-columns: 2rem minmax(0, 1fr) 17.5rem;
+  }
+}
+
+.st[data-st-home] .st-angebotsliste {
+  background: var(--papier);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  overflow: hidden;
+}
+
+.st[data-st-home] .st-angebotsliste li {
+  padding: var(--s2) var(--s3);
+  transition: background-color var(--t-mikro) var(--ease-weich);
+}
+
+.st[data-st-home] .st-angebotsliste li:last-child {
+  border-bottom: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .st[data-st-home] .st-angebotsliste li:hover {
+    background: var(--zone);
+  }
+}
+
+.st[data-st-home] .st-angebotsliste__titel {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.st[data-st-home] .st-angebotsliste__kurz {
+  font-size: var(--grad-klein);
+  line-height: 1.4;
+  color: var(--grau);
+}
+
+.st[data-st-home] .st-angebotsliste .st-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .st[data-st-home] .st-angebotsliste li {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr) auto;
+    align-items: center;
+  }
+}
+
+.st[data-st-home] .st-erstcheck {
+  border-color: color-mix(in srgb, var(--tinte) 24%, var(--haar));
+  border-top: 2px solid var(--tinte);
+  box-shadow: 0 14px 32px -22px color-mix(in srgb, var(--tinte) 24%, transparent);
+}
+
+/* 03 Fall & Messtafel */
+.st[data-st-home] .st-fall__demo {
+  padding: var(--s2);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-left: 2px solid var(--stempel);
+  border-radius: var(--r1);
+}
+
+.st[data-st-home] .st-fall__demo .st-link {
+  margin-top: 0;
+}
+
+.st[data-st-home] .st-fall__aktionen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s1);
+  margin-top: var(--s3);
+}
+
+.st[data-st-home] .st-fall__aktionen .st-link {
+  margin-top: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.st[data-st-home] .st-fall__aktionen .st-fall__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 44px;
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--tinte);
+  border-radius: var(--r1);
+  background: var(--papier);
+  text-decoration: none;
+  transition:
+    background-color var(--t-mikro) var(--ease-weich),
+    border-color var(--t-mikro) var(--ease-weich),
+    transform var(--t-mikro) var(--ease-aus);
+}
+
+.st[data-st-home] .st-fall__aktionen .st-fall__cta:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .st[data-st-home] .st-fall__aktionen .st-fall__cta:hover {
+    background: var(--zone);
+    border-color: var(--stempel);
+  }
+}
+
+.st[data-st-home] .st-fall__route .st-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+
+.st[data-st-home] .st-messtafel {
+  border-color: color-mix(in srgb, var(--stempel) 28%, var(--haar));
+  background-image: radial-gradient(60% 70% at 92% 0%, color-mix(in srgb, var(--stempel) 16%, transparent), transparent 70%);
+  box-shadow: 0 20px 44px -26px color-mix(in srgb, var(--papier) 45%, transparent);
+}
+
+.st[data-st-home] .st-messtafel__mass {
+  text-transform: none;
+  letter-spacing: 0.08em;
+}
+
+.st[data-st-home] .st-balken {
+  height: 18px;
+  border-radius: var(--r1);
+  overflow: hidden;
+}
+
+.st[data-st-home] .st-messtafel .st-kennzahlen {
+  border-top: 0;
+  padding-top: var(--s2);
+  gap: var(--s1);
+}
+
+.st[data-st-home] .st-messtafel .st-kennzahlen > div {
+  align-self: stretch;
+  justify-content: flex-end;
+  padding: var(--s2);
+  background: color-mix(in srgb, var(--tinte) 4%, transparent);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  transition:
+    opacity var(--t-gross) var(--ease-aus),
+    transform var(--t-gross) var(--ease-aus);
+}
+
+.st[data-st-home][data-st-bereit] .st-messtafel:not([data-st-gesehen]) .st-kennzahlen > div {
+  opacity: 0;
+  transform: translateY(var(--s1));
+}
+
+.st[data-st-home][data-st-bereit] .st-messtafel .st-kennzahlen > div:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.st[data-st-home][data-st-bereit] .st-messtafel .st-kennzahlen > div:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+@media (max-width: 767px) {
+  .st[data-st-home] .st-messtafel .st-kennzahlen > div {
+    grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr);
+    padding: var(--s1) var(--s2);
+  }
+}
+
+.st[data-st-home] .st-folge {
+  padding: var(--s3);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+}
+
+/* 04 Über mich */
+.st[data-st-home] .st-ueber-mich__raster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .st[data-st-home] .st-ueber-mich__raster {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--s4) var(--s5);
+  }
+}
+
+.st[data-st-home] .st-ueber-mich__link {
+  margin-top: var(--s3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  text-decoration: none;
+  transition:
+    border-color var(--t-mikro) var(--ease-weich),
+    background-color var(--t-mikro) var(--ease-weich);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .st[data-st-home] .st-ueber-mich__link:hover {
+    background: var(--zone);
+    border-color: var(--stempel);
+  }
+}
+
+.st[data-st-home] .st-werdegang {
+  margin: 0;
+  padding: var(--s1) var(--s3);
+  list-style: none;
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+}
+
+.st[data-st-home] .st-werdegang li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--s1);
+  align-items: start;
+  padding-block: var(--s2);
+  border-bottom: 1px solid var(--haar);
+}
+
+.st[data-st-home] .st-werdegang li:last-child {
+  border-bottom: 0;
+}
+
+.st[data-st-home] .st-werdegang__nr {
+  font-family: var(--mono);
+  font-size: var(--mono-m);
+  font-weight: 500;
+  color: var(--stempel);
+  padding-top: 2px;
+}
+
+.st[data-st-home] .st-werdegang strong {
+  display: block;
+  font-weight: 600;
+  color: var(--tinte);
+}
+
+.st[data-st-home] .st-werdegang p {
+  margin-top: 2px;
+  font-size: var(--grad-klein);
+  line-height: 1.45;
+  color: var(--grau);
+}
+
+/* 05 Strecke */
+.st[data-st-home] .st-stationen {
+  display: grid;
+  gap: var(--s1);
+  border-top: 0;
+}
+
+.st[data-st-home] .st-station {
+  background: var(--papier);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  padding-inline: var(--s2);
+  transition:
+    border-color var(--t-mikro) var(--ease-weich),
+    box-shadow var(--t-mikro) var(--ease-weich);
+}
+
+.st[data-st-home] .st-station[open] {
+  border-color: color-mix(in srgb, var(--stempel) 45%, var(--haar));
+  border-left: 3px solid var(--stempel);
+  box-shadow: 0 12px 28px -20px color-mix(in srgb, var(--tinte) 24%, transparent);
+}
+
+.st[data-st-home] .st-station[open] .st-station__nr {
+  color: var(--stempel);
+}
+
+@keyframes st-station-auf {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.st[data-st-home] .st-station[open] .st-station__detail {
+  animation: st-station-auf 200ms var(--ease-aus) both;
+}
+
+.st[data-st-home] .st-station__detail {
+  gap: var(--s2);
+  padding-top: var(--s1);
+}
+
+.st[data-st-home] .st-station__detail > div:first-child {
+  padding: var(--s2);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+}
+
+.st[data-st-home] .st-station__detail > div:nth-child(2) {
+  padding: var(--s2);
+  background: color-mix(in srgb, var(--stempel) 4%, var(--papier));
+  border: 1px solid color-mix(in srgb, var(--stempel) 35%, var(--haar));
+  border-left: 2px solid var(--stempel);
+  border-radius: var(--r1);
+  color: var(--tinte);
+}
+
+.st[data-st-home] .st-station__detail > div:nth-child(2) .st-klein-label {
+  color: var(--stempel);
+}
+
+@media (min-width: 768px) {
+  .st[data-st-home] .st-station__detail {
+    padding-left: calc(2rem + var(--s1));
+  }
+}
+
+/* 06 Übergabe */
+.st[data-st-home] .st-einwand {
+  padding: var(--s2) var(--s3);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-left: 2px solid var(--stempel);
+  border-radius: var(--r1);
+}
+
+.st[data-st-home] .st-liste li {
+  padding-inline: var(--s1);
+  border-radius: var(--r1);
+  transition: background-color var(--t-mikro) var(--ease-weich);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .st[data-st-home] .st-liste li:hover {
+    background: var(--zone);
+  }
+}
+
+.st[data-st-home] .st-liste__zusatz {
+  white-space: normal;
+  padding: 2px 7px;
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  background: var(--zone);
+}
+
+.st[data-st-home] .st-ablauf li {
+  padding: var(--s3);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+}
+
+/* 07 Prüfstand & Referenzen */
+.st[data-st-home] .st-pruefungen li {
+  border-radius: var(--r1);
+}
+
+.st[data-st-home] .st-pruefungen__label {
+  margin-bottom: var(--s1);
+}
+
+.st[data-st-home] .st-pruefungen__messung {
+  margin-top: var(--s2);
+  padding: var(--s1) var(--s2);
+  background: color-mix(in srgb, var(--tinte) 5%, transparent);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  width: 100%;
+}
+
+.st[data-st-home] .st-pruefungen .st-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-top: var(--s2);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.st[data-st-home] .st-pruefstand .st-referenzen {
+  padding: var(--s3);
+  background: var(--zone);
+  border: 1px solid color-mix(in srgb, var(--stempel) 35%, var(--haar));
+  border-top: 2px solid var(--stempel);
+  border-radius: var(--r1);
+}
+
+.st[data-st-home] .st-referenzen__raster {
+  display: grid;
+  gap: var(--s3);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .st[data-st-home] .st-referenzen__raster {
+    grid-template-columns: minmax(0, 1.45fr) auto;
+    gap: var(--s4);
+  }
+}
+
+.st[data-st-home] .st-referenzen__aktionen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s1);
+}
+
+.st[data-st-home] .st-referenzen__aktionen .st-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.st[data-st-home] .st-referenzen__aktionen .st-link--stark {
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--stempel);
+  border-radius: var(--r1);
+  color: var(--stempel);
+  text-decoration: none;
+  transition:
+    background-color var(--t-mikro) var(--ease-weich),
+    color var(--t-mikro) var(--ease-weich);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .st[data-st-home] .st-referenzen__aktionen .st-link--stark:hover {
+    background: var(--stempel);
+    color: var(--papier);
+  }
+}
+
+/* 08 Fragen: einheitliches +/× wie in #strecke */
+.st[data-st-home] .fragen summary {
+  gap: var(--s2);
+}
+
+.st[data-st-home] .fragen summary::after {
+  content: "+";
+  width: auto;
+  height: auto;
+  border: 0;
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--grau);
+  transform: rotate(0deg);
+  transition:
+    transform var(--t-norm) var(--ease-weich),
+    color var(--t-mikro) var(--ease-weich);
+}
+
+.st[data-st-home] .fragen details[open] summary::after {
+  transform: rotate(45deg);
+  color: var(--stempel);
+}
+
+.st[data-st-home] .fragen summary:hover {
+  color: var(--stempel);
+  text-decoration: none;
+}
+
+.st[data-st-home] .fragen details {
+  border-radius: var(--r1);
+  padding-inline: var(--s2);
+  transition: background-color var(--t-mikro) var(--ease-weich);
+}
+
+.st[data-st-home] .fragen details[open] {
+  background: var(--papier);
+}
+
+/* 09 Anfrage */
+.st[data-st-home] .st-einstieg--haupt {
+  background: var(--papier);
+  border-color: var(--tinte);
+  border-top: 3px solid var(--stempel);
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--tinte) 24%, transparent);
+}
+
+.st[data-st-home] .st-einstieg:not(.st-einstieg--haupt) {
+  background: var(--zone);
+}
+
+.st[data-st-home] .st-einstieg dl {
+  margin-bottom: var(--s3);
+}
+
+.st[data-st-home] .st-einstieg dl + .tun {
+  margin-top: auto;
+}
+
+.st[data-st-home] .st-einstieg .tun {
+  justify-content: center;
+  text-align: center;
+  gap: var(--s1);
+}
+
+.st[data-st-home] .st-einstieg .st-urlform {
+  margin-top: auto;
+  margin-bottom: 0;
+  width: 100%;
+}
+
+.st[data-st-home] .st-urlform .tun {
+  flex: 1 1 auto;
+}
+
+.st[data-st-home] .st-urlform__feld {
+  background: var(--papier);
+  border-color: color-mix(in srgb, var(--tinte) 32%, transparent);
+  transition:
+    border-color var(--t-mikro) var(--ease-weich),
+    box-shadow var(--t-mikro) var(--ease-weich);
+}
+
+.st[data-st-home] .st-urlform__feld:focus-visible {
+  border-color: var(--stempel);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--stempel) 18%, transparent);
+  outline: none;
+}
+
+.st[data-st-home] .st-danach li {
+  padding: var(--s2);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .st[data-st-home] .st-einstieg {
+    padding: var(--s2);
+  }
+
+  .st[data-st-home] .st-einstieg .tun {
+    padding-inline: var(--s2);
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .st[data-st-home] .st-anfrage {
+    padding-bottom: calc(var(--st-kopf) + var(--s4));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st[data-st-home] .st-marke__nr,
+  .st[data-st-home] .st-marke__name,
+  .st[data-st-home] .st-rail__punkt,
+  .st[data-st-home] .st-hero--messflaeche .st-belege li,
+  .st[data-st-home] .st-angebot,
+  .st[data-st-home] .st-angebotsliste li,
+  .st[data-st-home] .st-fall__aktionen .st-fall__cta,
+  .st[data-st-home] .st-messtafel .st-kennzahlen > div,
+  .st[data-st-home] .st-ueber-mich__link,
+  .st[data-st-home] .st-station,
+  .st[data-st-home] .st-liste li,
+  .st[data-st-home] .st-referenzen__aktionen .st-link--stark,
+  .st[data-st-home] .fragen summary::after,
+  .st[data-st-home] .fragen details,
+  .st[data-st-home] .st-urlform__feld {
+    transition: none !important;
+  }
+
+  .st[data-st-home] .st-station[open] .st-station__detail {
+    animation: none !important;
+  }
+
+  .st[data-st-home][data-st-bereit] .st-messtafel:not([data-st-gesehen]) .st-kennzahlen > div {
+    opacity: 1;
+    transform: none;
+  }
+
+  .st[data-st-home] .tun:active,
+  .st[data-st-home] .st-ausgangslage__tab:active,
+  .st[data-st-home] .st-fall__aktionen .st-fall__cta:active,
+  .st[data-st-home] .st-hero--messflaeche .st-belege li:has(a):hover,
+  .st[data-st-home] .st-angebot:hover {
+    transform: none !important;
+  }
 }

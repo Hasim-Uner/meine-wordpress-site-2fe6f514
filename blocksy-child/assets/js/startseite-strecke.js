@@ -296,6 +296,8 @@
 
     var fuellungen = [];
     var punkte = [];
+    var abschnitte = [];
+    var aktiverAbschnitt = -1;
     var endeZeit = root.querySelector('[data-st-ende-zeit]');
     var endeErreicht = false;
     var geplant = false;
@@ -310,7 +312,10 @@
             var r = el.getBoundingClientRect();
             return { el: el, y: r.top + y + r.height / 2, an: el.classList.contains('st-erreicht') };
         });
-
+        abschnitte = Array.prototype.map.call(root.querySelectorAll('[data-st-abschnitt]'), function (el) {
+            var r = el.getBoundingClientRect();
+            return { el: el, oben: r.top + y, erreicht: el.classList.contains('is-erreicht') };
+        });
     }
 
     function aktualisieren() {
@@ -330,6 +335,23 @@
             p.an = true;
             p.el.classList.add('st-erreicht');
         });
+        if (abschnitte.length) {
+            var aktivIndex = unten ? abschnitte.length - 1 : 0;
+            for (var i = 0; i < abschnitte.length; i++) {
+                var a = abschnitte[i];
+                if (!unten && anker >= a.oben) aktivIndex = i;
+                if (!a.erreicht && (unten || anker >= a.oben)) {
+                    a.erreicht = true;
+                    a.el.classList.add('is-erreicht');
+                }
+            }
+            if (aktivIndex !== aktiverAbschnitt) {
+                aktiverAbschnitt = aktivIndex;
+                for (var j = 0; j < abschnitte.length; j++) {
+                    abschnitte[j].el.classList.toggle('is-aktiv', j === aktivIndex);
+                }
+            }
+        }
 
         var ende = punkte.length ? punkte[punkte.length - 1] : null;
         if (!endeErreicht && ende && anker >= ende.y) {
