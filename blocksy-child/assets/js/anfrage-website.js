@@ -74,21 +74,63 @@
         else { target.searchParams.delete('screendesign'); target.searchParams.delete('design_layouts'); }
         return target.href;
     }
+    function createEl(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (typeof text === 'string') node.textContent = text;
+        return node;
+    }
+    function updateBauplan(pages) {
+        var countNode = $('#bauplan-count');
+        var seitenWrap = $('#bauplan-seiten');
+        var moduleWrap = $('#bauplan-module');
+        if (!seitenWrap || !moduleWrap) return;
+        if (countNode) countNode.textContent = pages + (pages === 1 ? ' Seite' : ' Seiten');
+        var tiles = [createEl('span', 'aw-bp-tile aw-bp-tile--basis', '01 Hauptseite')];
+        for (var s = 1; s <= state.sales; s++) tiles.push(createEl('span', 'aw-bp-tile aw-bp-tile--leistung', 'Leistung ' + s));
+        for (var p = 1; p <= state.standard; p++) tiles.push(createEl('span', 'aw-bp-tile aw-bp-tile--standard', 'Seite ' + p));
+        for (var u = 1; u <= state.utility; u++) tiles.push(createEl('span', 'aw-bp-tile aw-bp-tile--standard', 'Kurzseite ' + u));
+        seitenWrap.replaceChildren.apply(seitenWrap, tiles);
+
+        var mods = [
+            createEl('span', 'aw-bp-mod is-inkl', 'SEO'),
+            createEl('span', 'aw-bp-mod is-inkl', 'Anfrage'),
+            createEl('span', 'aw-bp-mod is-inkl', 'Cockpit')
+        ];
+        if (state.art === 'relaunch') mods.push(createEl('span', 'aw-bp-mod is-aktiv', 'Relaunch-Redirects'));
+        if (state.texte) mods.push(createEl('span', 'aw-bp-mod is-aktiv', 'Texte'));
+        if (state.design === 'neu') mods.push(createEl('span', 'aw-bp-mod is-aktiv', 'Screendesign (' + state.designLayouts + ')'));
+        else if (state.design === 'vorhanden') mods.push(createEl('span', 'aw-bp-mod is-aktiv', 'Eig. Design'));
+        if (state.tracking) mods.push(createEl('span', 'aw-bp-mod is-aktiv', 'Tracking'));
+        if (state.crm) mods.push(createEl('span', 'aw-bp-mod is-aktiv', 'CRM'));
+        if (state.dashboard) mods.push(createEl('span', 'aw-bp-mod is-aktiv', 'Dashboard'));
+        moduleWrap.replaceChildren.apply(moduleWrap, mods);
+    }
     function timeline(result) {
         var parts = result.components;
         var duration = (state.dashboard ? 'Mindestens ' : '') + days(result.days);
+        var prepDays = parts.texts + parts.design;
+        var buildDays = parts.implementation + parts.tracking + parts.relaunch + parts.crm;
+        var buildWeight = Math.max(1.2, Math.min(3.2, result.days / 2.2));
         var phases = [
-            { name: 'Briefing & Material', label: 'Vor dem Start' },
-            { name: 'Umsetzung & Prüfung', label: duration },
-            { name: 'Freigabe & Livegang', label: 'danach', className: 'ende' }
+            { name: 'Briefing & Material', label: 'Vor dem Start', weight: 1 },
+            { name: 'Umsetzung & Prüfung', label: duration, weight: buildWeight },
+            { name: 'Freigabe & Livegang', label: 'danach', className: 'ende', weight: 1 }
         ];
         $('#bahn').replaceChildren();
         phases.forEach(function (phase) {
             var box = document.createElement('div'), label = document.createElement('span'), title = document.createElement('b');
             box.className = 'phase ' + (phase.className || ''); label.className = 'mono';
+            box.style.setProperty('--w', phase.weight.toFixed(2));
             label.textContent = phase.label; title.textContent = phase.name;
             box.append(label, title); $('#bahn').append(box);
         });
+        var zbVor = $('#zb-vor'), zbBau = $('#zb-bau');
+        if (zbVor && zbBau) {
+            zbVor.hidden = prepDays <= 0;
+            zbVor.style.setProperty('--aw-seg', prepDays.toFixed(2));
+            zbBau.style.setProperty('--aw-seg', Math.max(0.5, buildDays).toFixed(2));
+        }
         $('#zeit-gesamt').textContent = duration + ' geplant';
         $('#zeit-umfang').textContent = 'Ihr Umfang: ' + scopeLabel();
         $('#bauzeit').textContent = duration;
@@ -102,7 +144,7 @@
         });
         $('#zeit-dashboard').hidden = !state.dashboard;
     }
-    var selectionAnimations = new Map(), announcement;
+    var selectionAnimations = new Map(), announcement, lastNumericPrice = null, deltaTimer;
     function confirmChange(element) {
         if (selectionAnimations.has(element)) selectionAnimations.get(element).cancel();
         if (media.matches || !element.animate) return;
@@ -129,15 +171,48 @@
         var result = quote(), newDesign = state.design === 'neu', total = result.price, scope = scopeLabel();
 
         ['standard', 'sales'].forEach(function (key) {
-            $('#' + key + '-pages').textContent = state[key];
-            $('#' + key + '-minus').disabled = state[key] <= 0;
+            var count = state[key];
+            $('#' + key + '-pages').textContent = count;
+            $('#' + key + '-minus').disabled = count <= 0;
             $('#' + key + '-plus').disabled = pages >= max;
-            $('#summary-' + key).hidden = state[key] === 0;
-            $('#count-' + key).textContent = state[key];
-            $('#betrag-' + key).textContent = eur(state[key] * rules.prices['page_' + key]);
+            $('#summary-' + key).hidden = count === 0;
+            $('#count-' + key).textContent = count;
+            var labelEl = $('#label-' + key);
+            if (labelEl) {
+                labelEl.textContent = key === 'standard'
+                    ? (count === 1 ? 'weitere Seite' : 'weitere Seiten')
+                    : (count === 1 ? 'Leistungsseite' : 'Leistungsseiten');
+            }
+            var rowEl = $('[data-page-row="' + key + '"]');
+            if (rowEl) rowEl.classList.toggle('ist-aktiv', count > 0);
+            $('#betrag-' + key).textContent = eur(count * rules.prices['page_' + key]);
         });
 
+        var capWrap = $('.aw-kapazitaet');
+        var capText = $('#kapazitaet-text');
+        var capFrei = $('#kapazitaet-frei');
+        var capFill = $('#kapazitaet-fuell');
+        if (capText) capText.textContent = pages + ' von ' + max + ' Inhaltsseiten';
+        if (capFrei) capFrei.textContent = pages >= max ? 'Maximum erreicht' : 'noch ' + (max - pages) + ' frei';
+        if (capFill) capFill.style.setProperty('--aw-anteil', (pages / max).toFixed(3));
+        if (capWrap) capWrap.classList.toggle('ist-voll', pages >= max);
+
+        var relaunchHint = $('#relaunch-hinweis');
+        if (relaunchHint) relaunchHint.classList.toggle('ist-relaunch', state.art === 'relaunch');
+
         $('#gesamt').textContent = eur(total);
+        var deltaNode = $('#preis-delta');
+        if (lastNumericPrice !== null && total !== lastNumericPrice && deltaNode) {
+            var diff = total - lastNumericPrice;
+            deltaNode.textContent = (diff > 0 ? '+' : '−') + eur(Math.abs(diff));
+            deltaNode.classList.toggle('is-plus', diff > 0);
+            deltaNode.classList.toggle('is-minus', diff < 0);
+            deltaNode.classList.add('is-sichtbar');
+            clearTimeout(deltaTimer);
+            deltaTimer = setTimeout(function () { deltaNode.classList.remove('is-sichtbar'); }, 1400);
+        }
+        lastNumericPrice = total;
+
         var equation = [eur(base)];
         if (state.utility) equation.push(state.utility + ' × ' + eur(rules.prices.page_utility) + ' Seite');
         if (state.standard) equation.push(state.standard + ' × ' + eur(rules.prices.page_standard) + ' Seite');
@@ -164,7 +239,9 @@
         $('#design-option-preis').textContent = '+' + eur(rules.prices.design_first + (state.designLayouts - 1) * rules.prices.design_extra);
         $('#design-option-layouts').textContent = state.designLayouts + (state.designLayouts === 1 ? ' Layout' : ' Layouts');
         var extras = ['tracking', 'crm', 'dashboard'].filter(function (key) { return state[key]; }).length;
-        $('#extras-count').textContent = extras ? extras + ' gewählt' : 'Keine gewählt';
+        var extrasCount = $('#extras-count');
+        extrasCount.textContent = extras ? extras + ' gewählt' : 'Keine gewählt';
+        extrasCount.classList.toggle('ist-gewaehlt', extras > 0);
         $('#design-hinweis').textContent = newDesign ? eur(result.designPrice) + ' · +' + days(result.components.design) + ' · Desktop und Mobil inklusive.' : state.design === 'vorhanden' ? '*Kein Design-Aufpreis. Umfang, Mobilansichten und Sonderfunktionen vorab prüfen.' : 'Basisdesign inklusive.';
         ['tracking', 'crm', 'dashboard'].forEach(function (key) { $('#summary-' + key).hidden = !state[key]; });
         $('#summary-screendesign').hidden = !newDesign; $('#betrag-design').textContent = eur(result.designPrice);
@@ -197,6 +274,7 @@
         announcement = setTimeout(function () {
             $('#konfiguration-status').textContent = scope + ' · ' + eur(total) + ' netto. ' + (state.dashboard ? 'Daten-Dashboard zusätzlich nach Angebot. Mindestens ' : '') + days(result.days) + ' geplant.';
         }, 180);
+        updateBauplan(pages);
         timeline(result);
 
         var requestUrl = inquiryLink(state);
@@ -258,26 +336,49 @@
         var stage = anatomy.querySelector('.aw-anatomie-buehne');
         var layers = $$('[data-aw-ebene]');
         var layerNumber = $('#aw-ebene-nr'), layerName = $('#aw-ebene-name');
+        var stageNav = $('[data-aw-buehne-nav]');
+        var jumpButtons = $$('[data-aw-jump]');
         var showLayer = function (layer) {
-            stage.dataset.aktiv = layer.dataset.awEbene;
+            var activeNum = layer.dataset.awEbene;
+            stage.dataset.aktiv = activeNum;
             layers.forEach(function (other) { other.classList.toggle('ist-aktiv', other === layer); });
-            if (layerNumber) layerNumber.textContent = '0' + layer.dataset.awEbene;
+            jumpButtons.forEach(function (btn) { btn.setAttribute('aria-pressed', String(btn.dataset.awJump === activeNum)); });
+            if (layerNumber) layerNumber.textContent = '0' + activeNum;
             if (layerName) layerName.textContent = layer.dataset.awName;
-            layerNumber.nextElementSibling.textContent = '/ 0' + layers.length;
+            if (layerNumber && layerNumber.nextElementSibling) {
+                layerNumber.nextElementSibling.textContent = '/ 0' + layers.length;
+            }
         };
         anatomy.classList.add('aw-anatomie-live');
+        if (stageNav) stageNav.hidden = false;
         var layerObserver = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) { if (entry.isIntersecting) showLayer(entry.target); });
-        }, { rootMargin: '-52% 0px -40% 0px' });
+        }, { rootMargin: '-46% 0px -42% 0px' });
         layers.forEach(function (layer) { layerObserver.observe(layer); });
         var openObserver = new IntersectionObserver(function (entries, observer) {
             entries.forEach(function (entry) {
                 if (!entry.isIntersecting) return;
                 anatomy.classList.add('ist-offen');
+                if (stage.dataset.aktiv === '0' && layers[0]) showLayer(layers[0]);
                 observer.disconnect();
             });
         }, { rootMargin: '0px 0px -30% 0px' });
         openObserver.observe(stage);
+        jumpButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var targetLayer = layers.find(function (l) { return l.dataset.awEbene === btn.dataset.awJump; });
+                if (!targetLayer) return;
+                anatomy.classList.add('ist-offen');
+                showLayer(targetLayer);
+                targetLayer.scrollIntoView({ block: 'center' });
+            });
+        });
+        if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            layers.forEach(function (layer) {
+                layer.addEventListener('mouseenter', function () { showLayer(layer); });
+                layer.addEventListener('focusin', function () { showLayer(layer); });
+            });
+        }
     }
     // Hero: das Modell folgt dem Zeiger leicht. Nur mit Maus und ohne reduzierte Bewegung.
     var heroModel = $('.aw-modell--hero'), heroSection = $('#hero');
@@ -307,10 +408,12 @@
         scheduled = false;
         var summaryCTA = $('#cta-angebot').getBoundingClientRect();
         var examples = $('#beispiele').getBoundingClientRect();
+        var angebot = $('#angebot').getBoundingClientRect();
         var viewportTop = parseFloat(getComputedStyle(root).getPropertyValue('--leiste-h')) || 52;
         var examplesVisible = examples.top < window.innerHeight && examples.bottom > viewportTop;
         var summaryVisible = summaryCTA.top < window.innerHeight && summaryCTA.bottom > viewportTop;
-        var visible = !examplesVisible && !summaryVisible && $('#hero').getBoundingClientRect().bottom <= 0 && $('#anfrage').getBoundingClientRect().top >= window.innerHeight;
+        var mobileConfigVisible = window.innerWidth < 980 && angebot.top < window.innerHeight * 0.85 && angebot.bottom > viewportTop;
+        var visible = !examplesVisible && !summaryVisible && !mobileConfigVisible && $('#hero').getBoundingClientRect().bottom <= 0 && $('#anfrage').getBoundingClientRect().top >= window.innerHeight;
         var focused = bar.contains(document.activeElement);
         if (focused) visible = true;
         bar.hidden = !visible;
@@ -318,7 +421,11 @@
         if (visible && !focused && bar.getBoundingClientRect().height > window.innerHeight / 3) visible = false;
         bar.hidden = !visible; bar.inert = !visible;
         bar.classList.toggle('zeigen', visible); bar.setAttribute('aria-hidden', String(!visible)); stickyCTA.tabIndex = visible ? 0 : -1;
-        root.style.setProperty('--aw-sticky-space', visible ? bar.getBoundingClientRect().height + 'px' : '0px');
+        var barHeight = visible ? Math.ceil(bar.getBoundingClientRect().height) : 0;
+        root.style.setProperty('--aw-sticky-space', barHeight + 'px');
+        if (document.body) {
+            document.body.style.setProperty('--hu-sticky-cta-h', (visible && window.innerWidth < 980) ? barHeight + 'px' : '0px');
+        }
     }
     function scheduleSticky() { if (!scheduled) { scheduled = true; requestAnimationFrame(updateSticky); } }
     bar.addEventListener('focusout', scheduleSticky);
@@ -326,7 +433,7 @@
     window.addEventListener('resize', scheduleSticky, { passive: true });
     if (window.IntersectionObserver) {
         var observer = new IntersectionObserver(scheduleSticky);
-        observer.observe($('#hero')); observer.observe($('#beispiele')); observer.observe($('#anfrage')); observer.observe($('#cta-angebot'));
+        observer.observe($('#hero')); observer.observe($('#beispiele')); observer.observe($('#angebot')); observer.observe($('#anfrage')); observer.observe($('#cta-angebot'));
     }
     if (window.ResizeObserver) new ResizeObserver(scheduleSticky).observe(bar);
     updateSticky();
