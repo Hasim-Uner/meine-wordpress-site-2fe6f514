@@ -505,18 +505,24 @@ function hu_align_tracking_product_schema_markup( $markup ) {
 			$type = $schema['@type'] ?? '';
 
 			if ( $setup_service_id === $id ) {
+				$ladder_offers = function_exists( 'hu_tracking_ladder_offers' ) ? hu_tracking_ladder_offers() : [];
+				if ( isset( $ladder_offers[0] ) && is_array( $ladder_offers[0] ) ) {
+					$ladder_offers[0]['url'] = $setup_url . '#stufe-1';
+				}
 				$schema['name']          = 'Conversion Tracking Setup für B2B-Websites';
 				$schema['description']   = 'Conversion Tracking mit GA4, GTM, Consent Mode und Google Ads als klar abgegrenztes B2B-Setup. Server-Side, Meta CAPI und CRM werden nur nach technischem Bedarf ergänzt.';
 				$schema['url']           = $setup_url;
 				$schema['serviceType']   = 'Conversion Tracking Setup';
 				$schema['serviceOutput'] = 'Geprüfte Messkette mit Messplan, definierten Conversions, QA-Protokoll und dokumentierter Übergabe';
-				$schema['offers']        = [
-					'@type'         => 'Offer',
-					'price'         => $setup_value,
-					'priceCurrency' => 'EUR',
-					'url'           => $setup_url . '#stufe-1',
-					'description'   => $setup_offer_text,
-				];
+				$schema['offers']        = ! empty( $ladder_offers )
+					? $ladder_offers
+					: [
+						'@type'         => 'Offer',
+						'price'         => $setup_value,
+						'priceCurrency' => 'EUR',
+						'url'           => $setup_url . '#stufe-1',
+						'description'   => $setup_offer_text,
+					];
 			}
 
 			if ( $is_tracking_setup && 'FAQPage' === $type ) {

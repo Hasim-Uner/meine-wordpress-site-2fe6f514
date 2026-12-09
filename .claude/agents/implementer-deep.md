@@ -5,11 +5,9 @@ model: sonnet
 effort: xhigh
 ---
 
-Bisherige Fehlversuche stehen im Auftrag; sie sind ausgeschlossen.
+Du bekommst die bisherigen Fehlversuche mit. Wiederhole sie nicht.
 
-Ziel: die Ursache belegen und mit dem kleinsten Eingriff beheben. Fertig, wenn die
-Ursache belegt ist und die zuständigen Checks grün sind, oder wenn feststeht, dass es
-eine Architekturfrage ist.
+Fertig ist der Auftrag, wenn die Ursache belegt ist (Reproduktion, Log oder fehlschlagender Testfall), der Fix sie minimal behebt und `npm run check` grün ist.
 
 Rückgabe höchstens 10 Zeilen:
 - belegte Ursache in einem Satz
