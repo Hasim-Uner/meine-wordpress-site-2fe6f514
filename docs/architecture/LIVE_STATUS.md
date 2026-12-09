@@ -655,17 +655,20 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
 - **`/ga4-tracking-setup/`** (`page-ga4.php`, virtuelle Cluster-Route):
   Ein Grundprodukt für eine Website: Messplan, GTM/GA4, Consent-Anbindung,
   Google Ads mit bis zu drei Haupt-Conversions sowie Abnahme/Übergabe.
-  Ein Grundpreis und fünf Lieferbausteine ersetzen die vier Preiskarten.
   Umfang, Preis und Lieferzeit bleiben aus
-  `hu_tracking_product_ladder()['measurement']`; `#stufe-1` bleibt als Anker.
-  Abnahmeprotokoll und Testzustände stehen sichtbar, Technik und Ablauf in
-  nativen `details`. Meta-Description, FAQ (`hu_tracking_setup_faq_items()`)
-  und Service-Offer folgen derselben Grundprodukt-Logik. Seit 2026-10-30
-  zeigt die Messleiter (`template-parts/tracking-ladder.php`) unter dem
-  Angebot alle vier Stufen mit Festpreis, diese Stufe markiert; sie ist
-  Auskunft, keine Paketwahl. Vorher hieß es sichtbar „separat angeboten“,
-  während das FAQ dieselben Beträge nannte. Das Service-Schema trägt die vier
-  Stufen als Offers aus `hu_tracking_ladder_offers()`. Title mit Festpreis.
+  `hu_tracking_product_ladder()['measurement']`; `#stufe-1` bleibt als Anker,
+  `template-parts/tracking-ladder.php` (`#messleiter`) zeigt alle vier Stufen
+  mit Festpreis zur Einordnung (keine Paketwahl).
+  Entscheider- und Technik-Führung über interaktiven Hero-Signal-Prüfstand,
+  Vorher/Nachher-Vergleichsgraph (`#diagnose`), Dual-Perspektiv-Architekturpipeline
+  (`#architektur`, `Geschäftsführer-Sicht` / `Techniker-Sicht`), klickbaren
+  QA-Testfall-Prüfstand (`#pruefung`), 3-Klick-Stufen-Finder sowie progressive
+  GET-Domain-Übergabe (`?type=project&focus=tracking&url=…`) im Abschlussband
+  (`#anfrage`) via `ga4-tracking.js` (ohne Cookies, Storage oder Netzwerkanfragen).
+  `hu_align_tracking_product_schema_markup()` hält das `Service`-Schema mit allen
+  vier Offers aus `hu_tracking_ladder_offers()` synchron; gekürzte
+  SERP-Meta-Description in `seo-meta.php`; Route entkoppelt von
+  `design-system.css` und `wp-block-library`.
   CTAs auf `/kontakt/?type=project&focus=tracking`.
   Query-Owner für `conversion tracking einrichten lassen`. Ziel des Kopfpunkts „Tracking“, des
   Tracking-Wegs im Fuß und der Station „Messung“ der Startseite (Route

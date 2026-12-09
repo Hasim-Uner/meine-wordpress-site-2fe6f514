@@ -359,10 +359,9 @@ function hu_get_forced_singular_seo_map() {
 			'ga4-tracking-setup' => [
 				'title'       => sprintf( 'Conversion Tracking einrichten lassen: GA4 & Ads für %s', hu_tracking_price( 'measurement', 'setup' ) ),
 				'description' => sprintf(
-					'Conversion Tracking für B2B-Websites vom Freelancer: GA4, GTM, Consent Mode und Google Ads, mit Testfällen geprüft und dokumentiert. Festpreis %1$s netto; Server-Side %2$s, mit Meta CAPI %3$s.',
+					'GA4 Tracking Setup für B2B-Websites: Messplan, GTM, Consent Mode v2, Google Ads & Abnahmeprotokoll. Festpreis %1$s netto (Server-Side ab %2$s).',
 					hu_tracking_price( 'measurement', 'setup' ),
-					hu_tracking_price( 'standard', 'setup' ),
-					hu_tracking_price( 'pro', 'setup' )
+					hu_tracking_price( 'standard', 'setup' )
 				),
 			],
 			'glossar' => [
