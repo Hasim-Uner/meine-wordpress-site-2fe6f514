@@ -675,32 +675,32 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   `tracking_setup`).
 - **`/server-side-tracking-b2b/`** (`page-server-side-tracking-b2b.php`):
   Fachseite und Query-Owner für Server-Side Tracking mit eigenem Formular
-  (`contact-request`, `type=project`, `focus=tracking`). Ein Produkt mit fünf
-  Bausteinen und einem Gesamtpreis aus dem Kanon-Eintrag `standard` ersetzt
-  die Paketwahl. Browser-Messbasis, Server-GTM, eigene Subdomain, Enhanced
-  Conversions und Paralleltest sind abgegrenzt; Meta CAPI und CRM-Rücksignal
-  stehen seit 2026-10-30 als Stufen 3 und 4 mit Preis in der Messleiter
-  (vorher „separat kalkuliert“), Service-Offers für Stufen 2–4 aus
-  `hu_tracking_ladder_offers()`. Beleg ist `hu_e3_metric( 'sst_effect' )` mit
-  seiner Einordnung (Vorher-nachher, kein Paralleltest, gemeinsam mit der
-  CRM-Anbindung live). Der Solar-Marktcheck-Abzweig (`cta_marktcheck_branch`)
-  ist entfallen. Server-Hosting bleibt zusätzlich, Tracking Care optional.
-  Technik, Ablauf, laufende Betreuung und Zugangsgrenzen stehen in nativen
-  `details`. `cta_package_standard` führt zum Formular; der Grundprodukt-Verweis
-  `cta_package_to_measurement` bleibt auf `/ga4-tracking-setup/#stufe-1`.
-  Der Marker `sst-product-page` hält den älteren JS-Template-Umbau fern:
-  keine zweite Belegsektion, keine Paketvorauswahl oder Formularüberschreibung.
-  Die gemeinsame Sticky-Anfrageleiste bleibt aktiv.
-  `BreadcrumbList` und `WebPage` stammen zentral aus `inc/org-schema.php`;
-  das Template gibt keinen zweiten Breadcrumb-Knoten unter derselben `@id`
-  aus. Der letzte Breadcrumb-Eintrag enthält die Seitenadresse als `item`.
-  Seitenweit verlinkt
-  im Fuß als „Server-Side Tracking“ (Route `tracking_b2b`). Beide
-  Tracking-Seiten gelten als ein Kontext (`hu_is_tracking_route_context()`).
-  Seit 2026-10-01 steht die Route auf `system.css`: ein Stylesheet
-  (`server-side-tracking.css`) statt fünf Schichten, kein
-  `design-system.css`, keine `--sst-*`/`--vp-*`-Tokens, kein Orange außer
-  `--stempel`; die Sticky-CTA-Leiste ist eine `.tafel`.
+  (`contact-request`, `type=project`, `focus=tracking`). Der Hero trägt links
+  die Entscheider-Copy und rechts den graphit-dunklen Live-Routing-Monitor
+  (`First-Party-Routing-Prüfstand`, drei Szenarien: Safari/ITP, Meta Dedup,
+  Consent Gate). Darunter folgt das schwebende Register (`REG. 01–06`) mit
+  Scroll-Regie (`server-side-tracking.js`, `prefers-reduced-motion`).
+  Abschnitt `02` (`#pruefung`) zeigt den Signalverlust-Graph, die
+  vierstufige Budget-Orientierung aus `hu_tracking_product_ladder()`, den
+  interaktiven Paralleltest-Diff sowie den grafischen Belegverlauf aus
+  `hu_e3_metric( 'sst_effect' )` mit Vorher-nachher-Einordnung.
+  Service-Offers für Stufen 2–4 stammen aus `hu_tracking_ladder_offers()` und
+  verweisen im Seiten-Schema vollständig auf `/server-side-tracking-b2b/`;
+  `WebPage` in `inc/org-schema.php` setzt `mainEntity` auf `#service`.
+  Abschnitt `04` (`#vertiefung`) ersetzt die fünf früheren Akkordeons durch
+  sichtbare Dual-View-Blöcke (`Geschäftsführer-Sicht` / `Techniker-Sicht`)
+  mit sichtbaren `H2` für DSGVO und Anbieterwahl, Glossar-Links
+  (`attribution`, `consent-mode`, `data-layer`) sowie einem sichtbaren
+  Verweis auf `/server-side-tracking-gtm/`. Abschnitt `06` (`#anfrage`) steht
+  auf dunkler `.tafel` mit Problem-Quick-Chips vor `#contact-message` und
+  behält den `nexus/v1/contact-request`-Contract unverändert.
+  Der Marker `sst-product-page` hält den älteren JS-Template-Umbau fern;
+  die gemeinsame Sticky-Anfrageleiste bleibt aktiv.
+  Seitenweit verlinkt im Fuß als „Server-Side Tracking“ (Route
+  `tracking_b2b`). Beide Tracking-Seiten gelten als ein Kontext
+  (`hu_is_tracking_route_context()`). Die Route steht auf `system.css` plus
+  `server-side-tracking.css` und `server-side-tracking.js` ohne
+  `design-system.css` und ohne `--sst-*`/`--vp-*`-Tokens.
 - **`/wordpress-agentur-hannover/`** (`page-wordpress-agentur.php`):
   Entscheidungsseite „Agentur oder direkte Umsetzung“ mit den Ankern
   `#technik`, `#zusammenarbeit`, `#belege`, `#woocommerce`, `#hannover`, `#faq`,

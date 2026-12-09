@@ -505,6 +505,7 @@ function hu_enqueue_assets() {
 		hu_enqueue_css( 'nexus-contact-css', 'contact.css', [ 'nexus-system-css' ] );
 		hu_enqueue_css( 'nexus-sst-css', 'server-side-tracking.css', [ 'nexus-system-css', 'nexus-contact-css' ] );
 		hu_enqueue_js( 'nexus-contact-js', 'contact.js', [ 'nexus-core-js' ] );
+		hu_enqueue_js( 'nexus-sst-js', 'server-side-tracking.js', [] );
 
 		wp_localize_script(
 			'nexus-contact-js',
