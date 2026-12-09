@@ -12,16 +12,10 @@ The router sees only the reduced public surface listed in `PRIMARY_SKILLS.txt`. 
 
 The two discovery directories contain symlinks only for primary skills. Do not edit through them.
 
-## How to route
+## Routing
 
-1. Read `AGENTS.md`.
-2. Read one local `CONTEXT.md`.
-3. Pick one primary skill from `PRIMARY_SKILLS.txt`.
-4. Let that skill delegate to internal specialists when needed.
-5. Open only task-relevant files/references.
-6. Prefer deterministic scripts over repeated LLM review.
-
-`agents/skills/CONTEXT.md` contains the complete primary-to-specialist map.
+Routing follows `AGENTS.md` Context and Skill routing. `agents/skills/CONTEXT.md`
+holds the primary-to-specialist map.
 
 ## Why specialists remain
 

@@ -2,42 +2,36 @@
 
 @AGENTS.md
 
-Follow the shared contract's load order and select the matching canonical skill from
-`agents/skills/` before implementation. Claude Code exposes those skills through
-`.claude/skills/`; do not edit the symlinks or their targets through that path.
+Pick the matching primary skill from `agents/skills/`. Claude Code exposes it through
+`.claude/skills/`; edit the canonical files, not the symlinks.
 
-## Working style
+## Arbeitsweise
 
-Reason first; change only what the request and the selected skill place in scope.
-Before changing files, give a plan proportional to the task: files inspected,
-intended change and validation; add manual WordPress/admin follow-ups and risk
-when they apply. Then follow the `AGENTS.md` sections Context discipline,
-WordPress/runtime rules, Product boundaries, Validation and Git / deploy.
+- Ziel: genau das umsetzen, was die Anfrage und der gewählte Skill abdecken. Fertig ist
+  eine Aufgabe, wenn das Ergebnis da ist, nichts außerhalb des Auftrags geändert wurde und
+  die Checks aus `AGENTS.md` Validation grün sind.
+- Vor Dateiänderungen, die über eine kleine, klare Korrektur hinausgehen, kurz den Plan
+  nennen: Umfang, Dateien, Validierung, nötige manuelle WordPress-Schritte, Risiko.
+- Den Weg wählst du selbst, auch ob du delegierst. Die Agents in `.claude/agents/` sind
+  Angebote: sinnvoll, wenn sie Hauptkontext sparen (breite Suche, lange Logs) oder wenn
+  ein unabhängiger Blick die Kosten wert ist (Auth, Zahlung, Tracking-Datenfluss,
+  Migration, großer Diff). Wer delegiert, gibt Ziel, Dateien und Akzeptanzkriterium mit.
+- Zweimal am selben Problem gescheitert: stoppen und den Befund in fünf Zeilen melden.
+  Architekturfragen entscheidet der Nutzer.
+- Max-Effort nur auf Ansage.
+- Bericht: Ergebnis, geänderte Dateien, offene Punkte. Keine Logs.
 
-## Claude Code hooks
+## Hooks
 
-Registered in `.claude/settings.json`; tests live in
+Registered in `.claude/settings.json`; tests in
 `agents/skills/agent-system-maintenance/tests/test_claude_hooks.py`.
 
-- `scripts/claude-guardrails.py` (PreToolUse) asks before edits to
-  `.github/workflows/deploy.yml` or edits that remove `data-track-*` hooks, and
-  runs `lint:architecture` plus `lint:php` before `git push`, denying it on failure.
-- `scripts/claude-rule-router.py` (UserPromptSubmit) flags durable rules in a
-  prompt; after the task, ask where to store them per `AGENTS.md` Update triggers.
-- `scripts/claude-main-branch-reminder.sh` (Stop) reports unpublished commits and
-  work left on a branch.
+- `scripts/claude-guardrails.py` (PreToolUse): asks before edits to
+  `.github/workflows/deploy.yml` or edits that remove `data-track-*` hooks; runs
+  `lint:architecture` and `lint:php` before `git push` and blocks it on failure.
+- `scripts/claude-rule-router.py` (UserPromptSubmit): flags possible durable rules; after
+  the task, ask where to store them per `AGENTS.md` Update triggers.
+- `scripts/claude-main-branch-reminder.sh` (Stop): reports unpublished commits.
 
-Hooks are reminders of the `AGENTS.md` policy, not authorization to commit,
-push, merge, or deploy, and not a security boundary.
-
-## Arbeitsweise & Token-Budget
-
-- Kleine, klare Änderungen (1–3 Dateien, Ursache bekannt): selbst erledigen, keine Subagenten.
-- Suche über viele Dateien, Logs oder Testausgaben: an `Explore` delegieren, nur das Ergebnis kommt zurück.
-- Umsetzung mit klarem Plan über mehrere Dateien: an `implementer`.
-- Eskalation: `implementer` scheitert 2× an derselben Stelle → `implementer-deep`, beide Fehlversuche in den Auftrag.
-- Scheitert auch der: stoppen, Befund in 5 Zeilen an mich. Architekturfragen löst eine Opus-Session, kein weiterer Versuch.
-- `reviewer` nur bei Auth, Zahlung, Tracking-Datenfluss, DB-Migration, mehr als 10 geänderten Dateien oder auf Ansage.
-- Max-Effort nie automatisch.
-- Subagenten-Aufträge vollständig schreiben (Ziel, betroffene Dateien, Akzeptanzkriterium), damit sie nicht neu suchen müssen.
-- Berichte an mich: Ergebnis, geänderte Dateien, offene Punkte. Keine Logs.
+Hooks remind of `AGENTS.md` policy. They do not authorize commits, pushes, merges or
+deploys and are not a security boundary.

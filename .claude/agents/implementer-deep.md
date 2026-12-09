@@ -1,13 +1,15 @@
 ---
 name: implementer-deep
-description: Nur nach zwei gescheiterten implementer-Versuchen oder bei unbekannter Fehlerursache über mehrere Subsysteme.
+description: Für Fehler mit unklarer Ursache, die mehrere Subsysteme berühren, oder wenn einfachere Versuche gescheitert sind.
 model: sonnet
 effort: xhigh
 ---
 
-Du bekommst die bisherigen Fehlversuche mit. Wiederhole sie nicht.
+Bisherige Fehlversuche stehen im Auftrag; sie sind ausgeschlossen.
 
-Erst die Ursache belegen: Hypothese aufstellen, gezielt prüfen, erst dann ändern. Minimaler Fix, danach Tests, Lint und Build.
+Ziel: die Ursache belegen und mit dem kleinsten Eingriff beheben. Fertig, wenn die
+Ursache belegt ist und die zuständigen Checks grün sind, oder wenn feststeht, dass es
+eine Architekturfrage ist.
 
 Rückgabe höchstens 10 Zeilen:
 - belegte Ursache in einem Satz
