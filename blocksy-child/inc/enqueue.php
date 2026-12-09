@@ -79,6 +79,9 @@ function hu_enqueue_assets() {
 	$is_cluster_page = function_exists( 'nexus_is_service_cluster_page' ) && nexus_is_service_cluster_page();
 	$is_checkfox_decision = is_singular( 'post' ) && $queried_id && 'checkfox-solar-waermepumpe-einordnung' === get_post_field( 'post_name', $queried_id );
 	$is_sst_route = is_page( 'server-side-tracking-b2b' ) || is_page_template( 'page-server-side-tracking-b2b.php' );
+	$is_ga4_route = is_page( 'ga4-tracking-setup' )
+		|| is_page_template( 'page-ga4.php' )
+		|| ( function_exists( 'nexus_get_current_service_cluster_route_slug' ) && 'ga4-tracking-setup' === nexus_get_current_service_cluster_route_slug() );
 	$is_case_study_route = is_page( [ 'case-study-solar-leadgenerierung', 'e3-new-energy' ] ) || is_page_template( 'page-case-study-solar.php' );
 
 	$is_aroundhome_decision = is_singular( 'post' ) && $queried_id && 'aroundhome-solar-einordnung' === get_post_field( 'post_name', $queried_id );
@@ -102,14 +105,14 @@ function hu_enqueue_assets() {
 
 	// ── Legacy compatibility provider ──────────────────────────────
 	// Startseite, Personenseite, Ergebnisse-Hub, Glossar, White-Label, Kontakt
-	// Server-Side Tracking und Fallstudie stehen vollstaendig auf system.css und konsumieren weder NX- noch
+	// Server-Side Tracking, GA4 Conversion-Tracking und Fallstudie stehen vollstaendig auf system.css und konsumieren weder NX- noch
 	// unpraefixierte Provider-Tokens. Alle anderen Routen behalten den
 	// Legacy-Provider, bis ihre impliziten Token-/Selector-Abhaengigkeiten
 	// einzeln nachgewiesen und migriert sind.
 	$is_contact_route          = function_exists( 'nexus_is_contact_page' ) && nexus_is_contact_page();
 	$is_monitor_route          = function_exists( 'hu_monitor_is_route' ) && hu_monitor_is_route();
 	$is_maintenance            = function_exists( 'hu_is_maintenance_page' ) && hu_is_maintenance_page();
-	$uses_legacy_design_system = ! ( is_front_page() || hu_is_person_page() || $is_results_hub || $is_references || $is_takeover || $is_technical_seo || $is_glossary || $is_whitelabel || $is_contact_route || $is_monitor_route || $is_maintenance || is_page( 'wordpress-website-erstellen-lassen' ) || is_page_template( 'page-wordpress-website-erstellen-lassen.php' ) || $is_sst_route || $is_case_study_route );
+	$uses_legacy_design_system = ! ( is_front_page() || hu_is_person_page() || $is_results_hub || $is_references || $is_takeover || $is_technical_seo || $is_glossary || $is_whitelabel || $is_contact_route || $is_monitor_route || $is_maintenance || is_page( 'wordpress-website-erstellen-lassen' ) || is_page_template( 'page-wordpress-website-erstellen-lassen.php' ) || $is_sst_route || $is_ga4_route || $is_case_study_route );
 	if ( $uses_legacy_design_system ) {
 		hu_enqueue_css( 'nexus-design-system', 'design-system.css', [ 'blocksy-child-style' ] );
 	}
@@ -159,7 +162,7 @@ function hu_enqueue_assets() {
 		hu_enqueue_js( 'nexus-legal-modal-js', 'legal-modal.js' );
 	}
 
-	if ( ( is_front_page() || $is_sst_route || $is_whitelabel ) && wp_script_is( 'ct-scripts', 'registered' ) ) {
+	if ( ( is_front_page() || $is_sst_route || $is_ga4_route || $is_whitelabel ) && wp_script_is( 'ct-scripts', 'registered' ) ) {
 		hu_mark_script_for_defer( 'ct-scripts' );
 	}
 
@@ -609,8 +612,8 @@ function hu_enqueue_assets() {
 	}
 
 	// ── M) Template: GA4 & Tracking Setup ─────────────────────────
-	if ( ! $is_cluster_page && ( is_page_template( 'page-ga4.php' ) || is_page( 'ga4-tracking-setup' ) ) ) {
-		hu_enqueue_css( 'nexus-ga4-css', 'ga4.css', [ 'nexus-design-system' ] );
+	if ( ! $is_cluster_page && $is_ga4_route ) {
+		hu_enqueue_css( 'nexus-ga4-css', 'ga4.css', [ 'nexus-system-css' ] );
 	}
 
 	// ── P) Template: Ergebnisse Hub ────────────────────────────────
@@ -660,6 +663,7 @@ function hu_disable_core_block_styles_on_custom_templates() {
 		'page-solar-leads-kaufen-alternative.php',
 		'page-waermepumpen-leads.php',
 		'page-server-side-tracking-b2b.php',
+		'page-ga4.php',
 		'page-b2b-solar-leads.php',
 		'page-solar-leads-kosten-studie.php',
 		'page-case-study-solar.php',
@@ -673,6 +677,7 @@ function hu_disable_core_block_styles_on_custom_templates() {
 		'solar-leads-kaufen-alternative',
 		'waermepumpen-leads',
 		'server-side-tracking-b2b',
+		'ga4-tracking-setup',
 		'b2b-solar-leads',
 		'solar-leads-kosten-studie',
 		'case-study-solar-leadgenerierung',
@@ -685,7 +690,10 @@ function hu_disable_core_block_styles_on_custom_templates() {
 		'case-studies-e-commerce',
 	];
 
-	if ( is_front_page() || is_home() || in_array( $template, $hardcoded_templates, true ) || is_page( $hardcoded_slugs ) ) {
+	$is_ga4_virtual = function_exists( 'nexus_get_current_service_cluster_route_slug' )
+		&& 'ga4-tracking-setup' === nexus_get_current_service_cluster_route_slug();
+
+	if ( is_front_page() || is_home() || in_array( $template, $hardcoded_templates, true ) || is_page( $hardcoded_slugs ) || $is_ga4_virtual ) {
 		wp_dequeue_style( 'wp-block-library' );
 		wp_dequeue_style( 'wp-block-library-theme' );
 	}

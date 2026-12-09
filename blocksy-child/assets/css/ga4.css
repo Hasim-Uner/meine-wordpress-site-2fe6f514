@@ -1,73 +1,710 @@
-/* Conversion-Tracking: product deltas on the shared Gutachten system. */
+/* Conversion Tracking Setup (/ga4-tracking-setup/) — scoped deltas on system.css. */
+
+/* ── Sticky wayfinding polish (route-scoped without touching tracking-setup.css) ── */
+@media (max-width: 900px), (max-height: 680px) {
+  body.hu-tracking-setup-page .hu-page-toc.hu-tracking-register {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  body.hu-tracking-setup-page .hu-page-toc.hu-tracking-register {
+    overflow: hidden !important;
+    max-width: 100%;
+    padding-block: var(--s0);
+  }
+
+  body.hu-tracking-setup-page .hu-tracking-register__eintraege {
+    flex-wrap: wrap;
+    gap: 0 var(--s2);
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* ── Motion progression (Progressive Enhancement) ───────────────── */
+html.ga4-motion-ready .ga4-page .ga4-reveal {
+  opacity: 0.94;
+  transform: translateY(10px);
+  transition:
+    opacity var(--t-gross) var(--ease-aus),
+    transform var(--t-gross) var(--ease-aus);
+}
+
+html.ga4-motion-ready .ga4-page .ga4-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-bar-fill,
+html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
+  transform: scaleX(0.08);
+}
+
+@keyframes ga4-pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes ga4-bus-flow {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ── 00 Hero + Interactive Signal Monitor ─────────────────────── */
 .ga4-page .ga4-product-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: var(--s5);
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: var(--s4);
   align-items: start;
 }
 
-.ga4-page .ga4-product-hero h1 {
-  max-width: 22ch;
-  font-size: var(--grad-h2);
+.ga4-page .ga4-hero-copy {
+  min-width: 0;
 }
 
-.ga4-page .ga4-product-brief {
+.ga4-page .ga4-product-hero h1 {
+  max-width: 19ch;
+  font-size: clamp(2rem, 1.25rem + 3vw, 3.45rem);
+  line-height: 1.05;
+}
+
+.ga4-page .ga4-hero-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+  margin: var(--s3) 0 0;
+  padding: var(--s2) 0;
+  list-style: none;
+  border-top: 1px solid var(--strich);
+  border-bottom: 1px solid var(--haar);
+}
+
+.ga4-page .ga4-hero-facts li {
+  min-width: 0;
+}
+
+.ga4-page .ga4-hero-facts span {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--matt);
+}
+
+.ga4-page .ga4-hero-facts strong {
+  display: block;
+  margin-top: var(--s0);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-hero-monitor {
   min-width: 0;
   padding: var(--s3);
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--stempel);
+  box-shadow: 0 22px 44px -30px color-mix(in srgb, var(--tinte) 55%, transparent);
+}
+
+.ga4-page .ga4-monitor-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s1);
+}
+
+.ga4-page .ga4-monitor-pill,
+.ga4-page .ga4-monitor-tag {
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.ga4-page .ga4-monitor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s0);
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--stempel);
+  animation: ga4-pulse-dot 2.2s ease-out infinite;
+}
+
+.ga4-page .ga4-monitor-tag {
+  color: var(--stempel);
+}
+
+.ga4-page .ga4-monitor-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s0);
+  margin-top: var(--s2);
+  padding: var(--s0);
   background: var(--zone);
-  border-top: 2px solid var(--tinte);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+}
+
+.ga4-page .ga4-monitor-tabs button {
+  min-height: 36px;
+  padding: var(--s0) var(--s1);
+  border: 1px solid transparent;
+  border-radius: var(--r1);
+  background: transparent;
+  color: var(--grau);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--t-mikro) var(--ease-weich),
+    color var(--t-mikro) var(--ease-weich),
+    border-color var(--t-mikro) var(--ease-weich);
+}
+
+.ga4-page .ga4-monitor-tabs button:hover {
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-monitor-tabs button.is-active {
+  background: var(--zone2);
+  border-color: var(--stempel);
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-monitor-bus {
+  margin-top: var(--s2);
+  line-height: 0;
+}
+
+.ga4-page .ga4-monitor-bus svg,
+.ga4-page .ga4-pipeline-track svg {
+  display: block;
+  width: 100%;
+  height: 12px;
+}
+
+.ga4-page .ga4-bus-track {
+  stroke: var(--haar);
+  stroke-width: 1.5;
+}
+
+.ga4-page .ga4-bus-flow {
+  stroke: var(--stempel);
+  stroke-width: 2;
+  stroke-dasharray: 8 10;
+  animation: ga4-bus-flow 1.4s linear infinite;
+  transition: opacity var(--t-norm) var(--ease-weich), stroke var(--t-norm) var(--ease-weich);
+}
+
+.ga4-page .ga4-bus-flow[data-tone="warn"] {
+  stroke-dasharray: 4 14;
+  opacity: 0.6;
+}
+
+.ga4-page .ga4-bus-flow[data-tone="muted"] {
+  stroke: var(--grau);
+  opacity: 0.45;
+  animation-play-state: paused;
+}
+
+.ga4-page .ga4-monitor-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s1);
+  margin: var(--s1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ga4-page .ga4-m-step {
+  min-width: 0;
+  padding: var(--s1);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--stempel);
+  border-radius: var(--r1);
+  transition:
+    border-color var(--t-norm) var(--ease-weich),
+    background-color var(--t-norm) var(--ease-weich);
+}
+
+.ga4-page .ga4-m-step[data-tone="warn"] {
+  border-top-color: var(--grau);
+  background: color-mix(in srgb, var(--stempel) 10%, var(--zone));
+}
+
+.ga4-page .ga4-m-step[data-tone="muted"] {
+  border-top-color: var(--matt);
+  opacity: 0.85;
+}
+
+.ga4-page .ga4-m-step__code,
+.ga4-page .ga4-m-step__badge {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ga4-page .ga4-m-step__code {
+  color: var(--matt);
+}
+
+.ga4-page .ga4-m-step__state {
+  display: block;
+  min-height: 2.85rem;
+  margin-top: var(--s0);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-m-step__badge {
+  margin-top: var(--s0);
+  color: var(--stempel);
+}
+
+.ga4-page .ga4-m-step[data-tone="muted"] .ga4-m-step__badge {
+  color: var(--grau);
+}
+
+.ga4-page .ga4-monitor-verdict {
+  min-height: 4.2rem;
+  margin-top: var(--s2);
+  padding: var(--s1) var(--s2);
+  background: var(--zone);
+  border-left: 2px solid var(--stempel);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-monitor-verdict[data-tone="muted"] {
+  border-left-color: var(--matt);
+  color: var(--grau);
+}
+
+.ga4-page .ga4-monitor-spec {
+  margin-top: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--haar);
+}
+
+.ga4-page .ga4-monitor-spec__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s2);
 }
 
 .ga4-page .ga4-product-brief__name {
-  margin-top: var(--s2);
+  margin-top: var(--s0);
   font-size: var(--grad-text);
   font-weight: 600;
+  color: var(--tinte);
 }
 
 .ga4-page .ga4-product-brief__price {
-  margin-block: var(--s1) var(--s2);
+  margin: 0;
+  text-align: right;
   font-family: var(--serif-display);
   font-size: var(--grad-h2);
   font-variant-numeric: tabular-nums;
-  line-height: 1.1;
+  line-height: 1;
+  color: var(--tinte);
 }
 
 .ga4-page .ga4-product-brief__price small {
   display: block;
-  margin-top: var(--s1);
+  margin-top: var(--s0);
   font-family: var(--mono);
   font-size: var(--mono-s);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--matt);
+}
+
+.ga4-page .ga4-monitor-spec__dl {
+  margin: var(--s2) 0 0;
+}
+
+.ga4-page .ga4-monitor-spec__dl > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: var(--s2);
+  padding-block: var(--s0);
+  border-bottom: 1px solid var(--haar);
+  font-size: var(--grad-klein);
+}
+
+.ga4-page .ga4-monitor-spec__dl dt {
+  color: var(--matt);
+}
+
+.ga4-page .ga4-monitor-spec__dl dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-product-brief__terms {
+  margin-top: var(--s2);
+  font-size: var(--grad-klein);
+  line-height: 1.55;
   color: var(--grau);
 }
 
-.ga4-page .ga4-product-brief dl {
-  margin-block: var(--s2);
+/* ── 01 Diagnose: Comparison Graph & Executive Verdicts ────────── */
+.ga4-page .ga4-chart-panel {
+  margin-top: var(--s3);
+  padding: var(--s3);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--tinte);
+  border-radius: var(--r1);
 }
 
-.ga4-page .ga4-product-brief dl > div {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
+.ga4-page .ga4-chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
   gap: var(--s2);
-  padding-block: var(--s1);
+  padding-bottom: var(--s2);
   border-bottom: 1px solid var(--haar);
 }
 
-.ga4-page .ga4-product-brief dt {
+.ga4-page .ga4-chart-eyebrow {
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--matt);
+}
+
+.ga4-page .ga4-chart-state-badge {
+  display: inline-block;
+  margin-top: var(--s0);
+  padding: 2px 8px;
+  background: var(--papier);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stempel);
+}
+
+.ga4-page .ga4-chart-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s0);
+}
+
+.ga4-page .ga4-chart-switch button,
+.ga4-page .ga4-view-switch button,
+.ga4-page .ga4-pill-row button {
+  min-height: 38px;
+  padding: var(--s0) var(--s2);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  background: var(--papier);
+  color: var(--grau);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--t-mikro) var(--ease-weich),
+    border-color var(--t-mikro) var(--ease-weich),
+    color var(--t-mikro) var(--ease-weich);
+}
+
+.ga4-page .ga4-chart-switch button:hover,
+.ga4-page .ga4-view-switch button:hover,
+.ga4-page .ga4-pill-row button:hover {
+  border-color: var(--tinte);
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-chart-switch button.is-active,
+.ga4-page .ga4-view-switch button.is-active,
+.ga4-page .ga4-pill-row button.is-active {
+  background: var(--tinte);
+  border-color: var(--tinte);
+  color: var(--papier);
+}
+
+.ga4-page .ga4-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  margin-top: var(--s2);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--grau);
 }
 
-.ga4-page .ga4-product-brief dd {
-  min-width: 0;
-  margin: 0;
+.ga4-page .ga4-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s0);
 }
 
-.ga4-page .ga4-product-brief__terms,
-.ga4-page .ga4-product-evidence p {
+.ga4-page .ga4-leg {
+  display: inline-block;
+  width: 12px;
+  height: 10px;
+  border-radius: var(--r0);
+}
+
+.ga4-page .ga4-leg--base {
+  background: var(--tinte);
+}
+
+.ga4-page .ga4-leg--over {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--stempel) 0 3px,
+    color-mix(in srgb, var(--stempel) 35%, transparent) 3px 6px
+  );
+  border: 1px solid var(--stempel);
+}
+
+.ga4-page .ga4-leg--line {
+  width: 2px;
+  height: 12px;
+  border-left: 2px dashed var(--stempel);
+}
+
+.ga4-page .ga4-bars {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s2);
+}
+
+.ga4-page .ga4-ref-axis,
+.ga4-page .ga4-bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr) minmax(0, 13rem);
+  gap: var(--s2);
+  align-items: center;
+}
+
+.ga4-page .ga4-ref-axis__track {
+  display: grid;
+  grid-template-columns: 68fr 32fr;
+  align-items: end;
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ga4-page .ga4-ref-axis__base {
+  padding-right: 6px;
+  border-right: 2px dashed var(--stempel);
+  text-align: right;
+  white-space: nowrap;
+  color: var(--stempel);
+}
+
+.ga4-page .ga4-ref-axis__over {
+  padding-left: 6px;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--grau);
+}
+
+.ga4-page .ga4-bar-meta strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-bar-meta span {
+  display: block;
+  margin-top: var(--s0);
   font-size: var(--grad-klein);
-  line-height: 1.6;
+  line-height: 1.35;
   color: var(--grau);
 }
 
+.ga4-page .ga4-bar-track {
+  position: relative;
+  height: 1.6rem;
+  background: var(--papier);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  overflow: hidden;
+}
+
+.ga4-page .ga4-ref-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 68%;
+  z-index: 3;
+  border-left: 2px dashed var(--stempel);
+  pointer-events: none;
+}
+
+.ga4-page .ga4-bar-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(var(--fill, 0.5));
+  transition: transform var(--t-gross) var(--ease-aus);
+}
+
+.ga4-page .ga4-bar-fill--ref {
+  background: var(--tinte);
+}
+
+.ga4-page .ga4-bar-fill--ads {
+  background: var(--stempel);
+}
+
+.ga4-page .ga4-bar-fill--ads.is-over {
+  background-color: var(--stempel);
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--tinte) 0 70.8%,
+      transparent 70.8% 100%
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      var(--stempel) 0 5px,
+      color-mix(in srgb, var(--stempel) 50%, transparent) 5px 10px
+    );
+}
+
+.ga4-page .ga4-bar-fill--blind {
+  background: color-mix(in srgb, var(--matt) 60%, var(--haar));
+}
+
+.ga4-page .ga4-bar-status {
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-chart-verdicts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--haar);
+}
+
+.ga4-page .ga4-verdict-card {
+  min-height: 9rem;
+  padding: var(--s2);
+  background: var(--papier);
+  border: 1px solid var(--haar);
+  border-left: 3px solid var(--stempel);
+  border-radius: var(--r1);
+}
+
+.ga4-page .ga4-verdict-card--tech {
+  border-left-color: var(--tinte);
+}
+
+.ga4-page .ga4-verdict-card__role {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--stempel);
+}
+
+.ga4-page .ga4-verdict-card--tech .ga4-verdict-card__role {
+  color: var(--matt);
+}
+
+.ga4-page .ga4-verdict-card h3 {
+  margin-top: var(--s0);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-verdict-card p {
+  margin-top: var(--s1);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--grau);
+}
+
+.ga4-page .ga4-symptom-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.ga4-page .ga4-symptom-grid article {
+  padding: var(--s2);
+  border-top: 2px solid var(--tinte);
+  border-bottom: 1px solid var(--haar);
+  background: var(--papier);
+}
+
+.ga4-page .ga4-symptom-grid span {
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stempel);
+}
+
+.ga4-page .ga4-symptom-grid h3 {
+  margin-top: var(--s0);
+  font-size: 1.02rem;
+}
+
+.ga4-page .ga4-symptom-grid p {
+  margin-top: var(--s1);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--grau);
+}
+
+/* ── 02 Lieferumfang ──────────────────────────────────────────── */
 .ga4-page .ga4-product-features {
   margin-block: var(--s3) 0;
   padding: 0;
@@ -87,6 +724,11 @@
   font-family: var(--mono);
   font-size: var(--mono-m);
   color: var(--stempel);
+  padding-top: var(--s0);
+}
+
+.ga4-page .ga4-feature-body {
+  min-width: 0;
 }
 
 .ga4-page .ga4-product-features h3 {
@@ -99,17 +741,530 @@
   color: var(--grau);
 }
 
-.ga4-page .ga4-product-evidence {
+.ga4-page .ga4-feature-artifact {
+  display: inline-block;
+  margin-top: var(--s1);
+  padding: 3px 10px;
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-feature-artifact span {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--stempel);
+}
+
+/* ── 03 Architektur Pipeline Board ────────────────────────────── */
+.ga4-page .ga4-arch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.ga4-page .ga4-view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s0);
+}
+
+.ga4-page .ga4-pipeline-board {
+  margin-top: var(--s3);
+  padding: var(--s3);
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--stempel);
+}
+
+.ga4-page .ga4-pipeline-nodes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s1);
+  margin-top: var(--s1);
+}
+
+.ga4-page .ga4-p-node {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s0);
+  min-width: 0;
+  padding: var(--s2);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--matt);
+  border-radius: var(--r1);
+  text-align: left;
+  color: var(--tinte);
+  cursor: pointer;
+  transition:
+    border-color var(--t-mikro) var(--ease-weich),
+    background-color var(--t-mikro) var(--ease-weich),
+    transform var(--t-mikro) var(--ease-aus);
+}
+
+.ga4-page .ga4-p-node.is-optional {
+  border-top-style: dashed;
+}
+
+.ga4-page .ga4-p-node:hover {
+  border-color: var(--tinte);
+  transform: translateY(-2px);
+}
+
+.ga4-page .ga4-p-node.is-active {
+  background: var(--zone2);
+  border-color: var(--stempel);
+  border-top-color: var(--stempel);
+  border-top-style: solid;
+}
+
+.ga4-page .ga4-p-node__nr,
+.ga4-page .ga4-p-node__role {
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ga4-page .ga4-p-node__nr {
+  color: var(--stempel);
+}
+
+.ga4-page .ga4-p-node__title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-p-node__role {
+  margin-top: auto;
+  color: var(--matt);
+}
+
+.ga4-page .ga4-pipeline-inspector {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--s3);
+  min-height: 12.5rem;
+  margin-top: var(--s3);
+  padding: var(--s3);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+}
+
+.ga4-page .ga4-inspector-eyebrow,
+.ga4-page .ga4-inspector-code__label {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stempel);
+}
+
+.ga4-page .ga4-inspector-main h3 {
+  margin-top: var(--s1);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-inspector-main p {
+  margin-top: var(--s1);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--grau);
+}
+
+.ga4-page .ga4-inspector-check {
+  display: inline-block;
+  margin-top: var(--s2) !important;
+  padding: 3px 10px;
+  border-left: 2px solid var(--stempel);
+  background: var(--zone2);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  color: var(--tinte) !important;
+}
+
+.ga4-page .ga4-inspector-code {
+  min-width: 0;
+  padding: var(--s2);
+  background: var(--papier);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+}
+
+.ga4-page .ga4-inspector-code pre {
+  margin: var(--s1) 0 0;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-chain-details {
+  margin-top: var(--s4);
+}
+
+.ga4-page .ga4-product-details {
+  margin-top: var(--s2);
+}
+
+.ga4-page .ga4-product-details .huelle > div {
+  padding-block: var(--s1) var(--s3);
+}
+
+.ga4-page .ga4-product-details .huelle p + p {
+  margin-top: var(--s2);
+}
+
+/* ── 04 Abnahme: QA Runner & Canonical Case KPIs ──────────────── */
+.ga4-page .ga4-qa-runner {
+  margin-top: var(--s4);
+  padding: var(--s3);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--tinte);
+  border-radius: var(--r1);
+}
+
+.ga4-page .ga4-qa-runner__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--haar);
+}
+
+.ga4-page .ga4-qa-runner__head .hu-tracking-proof-ledger__eyebrow {
+  padding: 0;
+  border-bottom: 0;
+}
+
+.ga4-page .ga4-qa-status {
+  display: block;
+  margin-top: var(--s0);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  color: var(--stempel);
+}
+
+.ga4-page .ga4-qa-btn {
+  min-height: 40px;
+  padding: var(--s0) var(--s2);
+  background: var(--tinte);
+  border: 1px solid var(--tinte);
+  border-radius: var(--r0);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--papier);
+  cursor: pointer;
+  transition:
+    background-color var(--t-mikro) var(--ease-weich),
+    color var(--t-mikro) var(--ease-weich);
+}
+
+.ga4-page .ga4-qa-btn:hover {
+  background: var(--stempel);
+  border-color: var(--stempel);
+  color: var(--papier);
+}
+
+.ga4-page .protokoll.ga4-qa-rows {
+  margin-top: var(--s1);
+}
+
+.ga4-page .protokoll.ga4-qa-rows button.z.ga4-qa-row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s1) var(--s2);
+  width: 100%;
+  padding: var(--s1) var(--s0);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--haar);
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--tinte);
+  cursor: pointer;
+  transition: background-color var(--t-mikro) var(--ease-weich);
+}
+
+.ga4-page .protokoll.ga4-qa-rows button.z.ga4-qa-row:hover,
+.ga4-page .protokoll.ga4-qa-rows button.z.ga4-qa-row.is-active {
+  background: var(--papier);
+}
+
+.ga4-page .protokoll.ga4-qa-rows .z span {
+  white-space: normal;
+  min-width: 0;
+}
+
+.ga4-page .protokoll.ga4-qa-rows .z .ga4-qa-id {
+  color: var(--stempel);
+  white-space: nowrap;
+}
+
+.ga4-page .protokoll.ga4-qa-rows .z .ga4-qa-case {
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--tinte);
+}
+
+.ga4-page .protokoll.ga4-qa-rows .z b {
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+  color: var(--grau);
+}
+
+.ga4-page .protokoll.ga4-qa-rows .z .ga4-qa-badge {
+  padding: 2px 8px;
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  font-style: normal;
+  font-size: var(--mono-s);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--matt);
+  transition:
+    background-color var(--t-mikro) var(--ease-weich),
+    border-color var(--t-mikro) var(--ease-weich),
+    color var(--t-mikro) var(--ease-weich);
+}
+
+.ga4-page .protokoll.ga4-qa-rows .z.is-passed .ga4-qa-badge {
+  background: var(--stempel);
+  border-color: var(--stempel);
+  color: var(--papier);
+}
+
+.ga4-page .protokoll.ga4-qa-rows .z.ga4-qa-deliver {
+  flex-wrap: wrap;
+  padding-top: var(--s2);
+}
+
+.ga4-page .ga4-case-proof {
+  margin-top: var(--s4);
+  padding: var(--s3);
+  background: var(--papier);
+  border: 1px solid var(--haar);
+  border-left: 3px solid var(--stempel);
+  border-radius: var(--r1);
+}
+
+.ga4-page .ga4-case-proof h3 {
+  margin-top: var(--s0);
+  font-size: 1.25rem;
+}
+
+.ga4-page .ga4-case-proof p {
+  margin-top: var(--s1);
+  color: var(--grau);
+}
+
+.ga4-page .ga4-case-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
   margin-top: var(--s3);
 }
 
-.ga4-page .ga4-product-evidence p {
+.ga4-page .ga4-kpi-box {
+  padding: var(--s2);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+}
+
+.ga4-page .ga4-kpi-val {
+  display: block;
+  font-family: var(--serif-display);
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-kpi-bar {
+  position: relative;
+  height: 6px;
   margin-top: var(--s1);
+  background: var(--haar);
+  border-radius: var(--r1);
+  overflow: hidden;
+}
+
+.ga4-page .ga4-kpi-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--stempel);
+  transform-origin: left;
+  transform: scaleX(var(--fill, 0.5));
+  transition: transform var(--t-gross) var(--ease-aus);
+}
+
+.ga4-page .ga4-kpi-box p {
+  margin-top: var(--s1);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--grau);
+}
+
+.ga4-page .ga4-case-disclaimer {
+  margin-top: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--haar);
+  font-size: var(--grad-klein);
+  color: var(--matt) !important;
+}
+
+/* ── 05 Preis & 3-Klick-Stufen-Finder ─────────────────────────── */
+.ga4-page .ga4-stage-finder {
+  margin-bottom: var(--s4);
+  padding: var(--s3);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--tinte);
+  border-radius: var(--r1);
+}
+
+.ga4-page .ga4-finder-intro p {
+  margin-top: var(--s1);
+  max-width: 64ch;
+  color: var(--grau);
+}
+
+.ga4-page .ga4-finder-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--s3);
+  margin-top: var(--s3);
+  align-items: stretch;
+}
+
+.ga4-page .ga4-finder-questions {
+  display: grid;
+  gap: var(--s2);
+}
+
+.ga4-page .ga4-q-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ga4-page .ga4-q-group legend {
+  padding: 0;
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-pill-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s1);
+  margin-top: var(--s1);
+}
+
+.ga4-page .ga4-pill-row button {
+  min-height: 44px;
+  text-align: left;
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--serif);
+  font-size: 0.9rem;
+}
+
+.ga4-page .ga4-finder-result {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s3);
+  background: var(--papier);
+  border: 1px solid var(--haar);
+  border-top: 3px solid var(--stempel);
+  border-radius: var(--r1);
+}
+
+.ga4-page .ga4-finder-stage-tag {
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stempel);
+}
+
+.ga4-page .ga4-finder-result h3 {
+  margin-top: var(--s1);
+  font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+}
+
+.ga4-page .ga4-finder-price {
+  margin-top: var(--s1);
+  font-family: var(--serif-display);
+  font-size: var(--grad-h2-leise);
+  line-height: 1.1;
+}
+
+.ga4-page .ga4-finder-price small {
+  margin-left: var(--s1);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--matt);
+}
+
+.ga4-page .ga4-finder-scope {
+  margin-top: var(--s1);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  color: var(--grau);
+}
+
+.ga4-page .ga4-finder-rationale {
+  margin-top: var(--s2);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--grau);
+}
+
+.ga4-page .ga4-finder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: auto;
+  padding-top: var(--s3);
 }
 
 .ga4-page .ga4-product-contract {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   gap: var(--s4);
   padding: var(--s4);
 }
@@ -130,43 +1285,195 @@
   margin-top: var(--s2);
 }
 
-.ga4-page .ga4-product-details .huelle > div {
-  padding-block: var(--s1) var(--s3);
+.ga4-page .messleiter .stufe {
+  transition: background-color var(--t-norm) var(--ease-weich);
 }
 
-.ga4-page .ga4-product-details .huelle p + p {
-  margin-top: var(--s2);
+.ga4-page .messleiter .stufe.is-recommended {
+  background: var(--zone);
+  padding-inline: var(--s2);
 }
 
+/* ── 06 FAQ & Progressive Close Form ──────────────────────────── */
 .ga4-page .fragen summary {
   min-height: 48px;
 }
 
-.ga4-page .fragen summary:focus-visible {
+.ga4-page .fragen summary:focus-visible,
+.ga4-page button:focus-visible {
   outline: 2px solid var(--stempel);
   outline-offset: 2px;
 }
 
+.ga4-page .ga4-close-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin-top: var(--s3);
+  align-items: stretch;
+}
+
+.ga4-page .ga4-close-form input[type="text"] {
+  flex: 1 1 15rem;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 var(--s2);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  color: var(--tinte);
+}
+
+.ga4-page .ga4-close-form input[type="text"]::placeholder {
+  color: var(--matt);
+}
+
+.ga4-page .ga4-close-form input[type="text"]:focus-visible {
+  outline: 2px solid var(--stempel);
+  outline-offset: 2px;
+}
+
+/* ── Responsive Layout ────────────────────────────────────────── */
 @media (max-width: 960px) {
   .ga4-page .ga4-product-hero,
-  .ga4-page .ga4-product-contract {
+  .ga4-page .ga4-product-contract,
+  .ga4-page .ga4-pipeline-inspector,
+  .ga4-page .ga4-finder-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s3);
   }
+
+  .ga4-page .ga4-pipeline-nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ga4-page .ga4-ref-axis,
+  .ga4-page .ga4-bar-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s0);
+  }
+
+  .ga4-page .ga4-ref-axis > span {
+    display: none;
+  }
+
+  .ga4-page .ga4-inspector-code pre {
+    max-width: 100%;
+  }
+
+  .ga4-page .ga4-chart-verdicts,
+  .ga4-page .ga4-symptom-grid,
+  .ga4-page .ga4-case-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ga4-page .protokoll.ga4-qa-rows button.z.ga4-qa-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--s0) var(--s1);
+    padding-block: var(--s2);
+  }
+
+  .ga4-page .protokoll.ga4-qa-rows button.z.ga4-qa-row .ga4-qa-id {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ga4-page .protokoll.ga4-qa-rows button.z.ga4-qa-row .ga4-qa-badge {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .ga4-page .protokoll.ga4-qa-rows button.z.ga4-qa-row .ga4-qa-case,
+  .ga4-page .protokoll.ga4-qa-rows button.z.ga4-qa-row b {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .ga4-page .protokoll.ga4-qa-rows .z.ga4-qa-deliver {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s0);
+  }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 680px) {
+  .ga4-page .ga4-hero-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s1);
+  }
+
+  .ga4-page .ga4-monitor-tabs,
+  .ga4-page .ga4-monitor-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ga4-page .ga4-monitor-tabs button:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .ga4-page .ga4-pill-row,
+  .ga4-page .ga4-pipeline-nodes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .ga4-page .ga4-product-contract,
-  .ga4-page .ga4-product-brief {
+  .ga4-page .ga4-hero-monitor,
+  .ga4-page .ga4-chart-panel,
+  .ga4-page .ga4-pipeline-board,
+  .ga4-page .ga4-qa-runner,
+  .ga4-page .ga4-stage-finder {
     padding: var(--s2);
   }
 
   .ga4-page .ga4-product-features li {
     gap: var(--s2);
   }
+
+  .ga4-page .ga4-close-form {
+    flex-direction: column;
+  }
+
+  .ga4-page .ga4-close-form input[type="text"] {
+    flex: none;
+    width: 100%;
+  }
 }
 
+/* ── Reduced Motion ───────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  html.ga4-motion-ready .ga4-page .ga4-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .ga4-page .ga4-pulse-dot,
+  .ga4-page .ga4-bus-flow {
+    animation: none;
+  }
+
+  .ga4-page .ga4-p-node:hover {
+    transform: none;
+  }
+
+  .ga4-page .ga4-monitor-tabs button,
+  .ga4-page .ga4-m-step,
+  .ga4-page .ga4-bus-flow,
+  .ga4-page .ga4-chart-switch button,
+  .ga4-page .ga4-view-switch button,
+  .ga4-page .ga4-pill-row button,
+  .ga4-page .ga4-bar-fill,
+  .ga4-page .ga4-p-node,
+  .ga4-page .ga4-qa-btn,
+  .ga4-page .protokoll.ga4-qa-rows button.z.ga4-qa-row,
+  .ga4-page .protokoll.ga4-qa-rows .z .ga4-qa-badge,
+  .ga4-page .ga4-kpi-bar i,
+  .ga4-page .messleiter .stufe,
   .ga4-page .fragen summary,
   .ga4-page .fragen summary::after,
   .ga4-page .fragen .huelle {
