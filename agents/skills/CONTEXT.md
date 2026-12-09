@@ -51,22 +51,12 @@ Primary routes: see `AGENTS.md` Skill routing. This file only holds the delegati
 - `modern-web-guidance` remains a versioned specialist reference. Retrieve only task-matching guidance; never load its guide tree wholesale.
 - `homepage-proof-monitoring` is a pre/post-release proof helper; final KPI decisions belong to `revenue-learning-loop`.
 
-## Routing rule
+## Writing skills
 
-Choose one primary skill by user intent. The primary skill may load one or more listed specialist skills only when the subtask requires them. Do not make the user-facing router choose among specialists.
+A skill states its goal, completion criteria, hard constraints and deliverable, and
+leaves the path to the agent. Use one end-of-workflow check (ideally a script) instead
+of verification after each step. Reach for model effort or a time budget before adding
+instructions. Delegation to subagents is a judgment call, never a required step.
 
-Reuse the selected local context and already-loaded contracts. A separate
-implementation phase may hand off to another primary owner without loading all
-owners upfront. See `agent-system-maintenance/references/benchmark.md` only when
-evaluating routing or comparing agent runs.
-
-## Validation rule
-
-Run the narrowest delegated validator first. Before push/PR run:
-
-```bash
-npm run lint:architecture
-npm run lint:php
-```
-
-Use script output as the source of truth for deterministic failures.
+Validation follows `AGENTS.md` Validation. Routing evaluations use
+`agent-system-maintenance/references/benchmark.md`.

@@ -1,6 +1,6 @@
 ---
 name: implementer-deep
-description: Nur nach zwei gescheiterten implementer-Versuchen oder bei unbekannter Fehlerursache über mehrere Subsysteme.
+description: Für Fehler mit unklarer Ursache, die mehrere Subsysteme berühren, oder wenn einfachere Versuche gescheitert sind.
 model: sonnet
 effort: xhigh
 ---

@@ -16,12 +16,9 @@ Reihenfolge, in der ihre Befunde aufeinander aufbauen.
 - Dieser Skill ist **vertikal**: eine URL, dafür alle Ebenen.
 - Geht es nur um eine Domäne, ist der Fachskill direkt schneller.
 
-## Load First
+## Quellen
 
-1. `AGENTS.md`
-2. Reuse the local context selected under `AGENTS.md`; do not load another.
-3. `docs/standards/BRAND_AND_COPY.md`
-4. `llms.txt` für Route, Rolle und CTA-Ziel
+`docs/standards/BRAND_AND_COPY.md` und `llms.txt` für Route, Rolle und CTA-Ziel.
 
 ## First Command
 
@@ -49,13 +46,13 @@ Skript bereits ab.
 
 ## Reihenfolge der Linsen
 
-Nicht umsortieren. Jede Stufe setzt die vorherige voraus. Jede Linse liest die
+Jede Stufe setzt die vorherige voraus. Jede Linse liest die
 Kriterien direkt aus der genannten Datei. Kriterien lesen, nicht als neue
 Skill-Route laden. Arbeit außerhalb des Befunds geht an den zuständigen
 Primärskill (`conversion-architecture`).
 
 1. `Angebot / Funnel` → `agents/skills/offer-funnel-intelligence/references/diagnosis.md`
-2. `CRO / CTA- und Proof-Hierarchie` → `agents/skills/wordpress-cro-content-design-audit/SKILL.md`, Abschnitt „Deep Audit Lenses“
+2. `CRO / CTA- und Proof-Hierarchie` → `agents/skills/wordpress-cro-content-design-audit/SKILL.md`, Abschnitt „Lenses“
 3. `Copy` → `agents/skills/seo-conversion-copywriting/SKILL.md`, Abschnitte A (Harte Regeln) und C (Prüfung vor Abschluss)
 4. `SEO` → `agents/skills/seo-live-qa/SKILL.md` (Canonical/Index/Redirect) und `docs/seo/query-ownership.csv`
 5. `Interne Links` → `agents/skills/internal-linking-audit/SKILL.md`
