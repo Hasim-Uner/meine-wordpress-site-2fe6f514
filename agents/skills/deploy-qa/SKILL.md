@@ -1,22 +1,16 @@
 ---
 name: deploy-qa
-description: "Primary release router for pre-deploy smoke checks, registry release QA, navigation migration, and architecture gates."
+description: "Assess release readiness, registry changes and navigation migrations."
 ---
 
 # Deploy QA
 
-Trigger: before push/deploy/release, registry changes, navigation/header migration, or release-risk verification.
-
-Delegate:
+Resources by task:
 - General pre-deploy checks → `pre-deploy-smoke`
 - Glossary/service-registry release → `registry-release-qa`
 - Header/menu/navigation migration → `navigation-migration`
 
-Required baseline:
-```bash
-npm run lint:architecture
-npm run lint:php
-```
+Release evidence comes from the final `npm run check` and any required live observations.
 
 Hard rules:
 - A failing deterministic gate blocks release.

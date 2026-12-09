@@ -1,14 +1,11 @@
 ---
 name: seo-conversion-copywriting
-description: Write and rewrite sales-oriented German website copy in this repo — Money-Pages, Landingpages, Leistungsseiten, Hero-Headlines, Sublines, CTA-Labels, Einwand- und FAQ-Absätze, Proof-Texte sowie Meta-Title und -Description dieser Seiten. Use whenever visible German copy on a converting page is written, rewritten, shortened, or tuned for a search query, including terse requests like "Text für Seite X", "Hero neu schreiben", "Copy schärfen" or "Landingpage texten". Not for prioritized CRO page critiques (wordpress-cro-content-design-audit), blog or cornerstone articles (pillar-cornerstone-writer), or landing page scaffolding (landing-page-builder).
+description: "Deutsche Conversion-Copy für Money-Pages, Leistungsseiten und Landingpages schreiben oder schärfen, einschließlich Hero, CTA, FAQ, Proof und Metadaten."
 ---
 
 # SEO & Conversion Copywriting
 
-Diese Skill schreibt den Text. Die Seitenkritik mit Priorisierung macht
-`wordpress-cro-content-design-audit`, Artikel macht `pillar-cornerstone-writer`.
-
-## Vor dem Schreiben
+## Quellen
 
 1. `docs/standards/BRAND_AND_COPY.md` — Positionierung, Ton, Hard Bans
 2. `blocksy-child/inc/canon/messaging-canon.php` — kundenseitig gesperrte Begriffe
@@ -16,14 +13,11 @@ Diese Skill schreibt den Text. Die Seitenkritik mit Priorisierung macht
    Ergebniszahlen. Preise stehen in `pricing-canon.php` daneben, Such- und
    GSC-Zahlen in `seo-research/<periode>/reports/`.
 4. `docs/standards/VOICE_OF_CUSTOMER.md` — Kundensprache, sofern gefüllt. Fehlt
-   sie für die Aussage, zuerst `buyer-research` nutzen; Proxy-Evidenz ersetzt
+   sie für die Aussage, gilt der Belegmarker. Proxy-Evidenz ersetzt
    keine direkte Kundenstimme und hebt keinen Belegmarker auf.
 5. Die Zielseite selbst, dazu `llms.txt` für Route und CTA-Ziel
 
 ## A — Harte Regeln
-
-Werden nie abgewogen. Ein einziger widerlegbarer Satz entwertet die ganze Seite,
-und bei Rechts- oder Ergebnisaussagen kostet er mehr als eine Conversion.
 
 - Keine erfundenen Zahlen, Referenzen oder Kundenergebnisse.
 - Keine Garantien, keine Aussagen zu Rechtskonformität, keine absoluten
@@ -44,9 +38,7 @@ und bei Rechts- oder Ergebnisaussagen kostet er mehr als eine Conversion.
 
 ## B — Handwerk
 
-- Aufbau: **Problem → Ursache → Lösung → Beleg → Einwand → CTA.** Die Ursache
-  ist der Schritt, den Agenturprosa überspringt — ohne sie klingt jede Lösung
-  austauschbar.
+- Mache Problem, Ursache und Lösung nachvollziehbar. Beleg und Einwand führen zur nächsten Entscheidung.
 - Erst für Menschen, dann für Suchmaschinen. Suchintention und primäres Keyword
   bestimmen Thema, H1 und Einstieg. Wiederholt wird ein Keyword nur, wenn der
   Satz es ohnehin braucht.
@@ -67,19 +59,7 @@ und bei Rechts- oder Ergebnisaussagen kostet er mehr als eine Conversion.
 agents/skills/seo-conversion-copywriting/scripts/copy-check.sh
 ```
 
-Der Report zeigt Zahlen, Versprechen, Floskeln und offene Belegmarker in der
-geänderten Copy. Er ersetzt kein Urteil — diese vier Fragen bleiben:
-
-1. Steht eine unbelegte Zahl im Text?
-2. Steht ein Versprechen darin, das nicht gehalten werden kann?
-3. Wurde eine Einschränkung weggelassen?
-4. Liest sich ein Absatz wie Agenturprosa?
-
-Frage 3 findet kein Muster. Dafür die Lösung gegen die Realität lesen: wofür
-passt sie nicht, was setzt sie voraus, wer ist nicht die Zielgruppe.
-
-ASCII-Umlaute und Canon-Drift prüft die CI bereits
-(`scripts/check-german-copy.sh`, `scripts/lint-canon-drift.sh`).
+Nutze die Hinweise zu Zahlen, Versprechen, Floskeln und Belegmarkern für die Abschlussbewertung. Fehlende Voraussetzungen, Nachteile oder Einschränkungen erfordern fachliches Urteil.
 
 ## Deliver
 

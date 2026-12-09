@@ -1,15 +1,13 @@
 ---
 name: frontend-system
-description: "Primary frontend router for this WordPress child theme: HTML, CSS, vanilla JS, accessibility, browser APIs, visual polish, motion, and Core Web Vitals-sensitive UI work."
+description: "Build or review WordPress theme UI, CSS, vanilla JS, accessibility, motion and Core Web Vitals."
 ---
 
 # Frontend System
 
-Trigger: any frontend implementation or review in `blocksy-child/`.
-
 Read `docs/architecture/CSS_ARCHITECTURE.md` before changing shared CSS architecture.
 
-Delegate only as needed:
+Resources by task:
 - Standards/browser behavior → `agents/skills/modern-web-guidance/SKILL.md`
 - Design system/layout/components → `agents/skills/b2b-design-system/SKILL.md`
 - Craft/motion detail → vendored `emil-design-eng`, `animate`, `review-animations`, or `improve-animations`
@@ -23,14 +21,4 @@ Hard rules:
 - No React/Vue/Angular/component libraries unless explicitly requested.
 - Open only task-matching guidance/references.
 
-Validation:
-```bash
-python3 scripts/audit-css-architecture.py
-python3 scripts/audit-legacy-nx-css.py
-python3 scripts/audit-css-values.py
-bash scripts/lint-css-motion.sh
-bash scripts/lint-css-spacing.sh
-npm run lint:php
-```
-
-Deliverable: scoped frontend change plus the relevant deterministic checks.
+Deliver the UI change and its final `npm run check` result. For runtime changes, the theme build in that run covers CSS ownership, legacy tokens and literal values.

@@ -6,17 +6,15 @@ description: "Diagnose offer clarity, proof, qualification and sales handoff whe
 # Offer Funnel Intelligence
 
 Assess buyer fit, offer value and sales quality using the route's actual role.
-Use the local context already selected under `AGENTS.md`; do not load another.
 
 ## Evidence and diagnosis
 
 - Read `docs/standards/BRAND_AND_COPY.md` and the relevant route in `llms.txt`.
-- For buyer claims, read `docs/standards/VOICE_OF_CUSTOMER.md`; delegate to
-  `buyer-research` when direct evidence is thin. Label proxy evidence and inference.
+- For buyer claims, read `docs/standards/VOICE_OF_CUSTOMER.md`; `buyer-research` covers evidence gaps. Label proxy evidence and inference.
 - For funnel/CTA changes read `docs/architecture/CONVERSION_ROUTING.md`.
 - Full funnel audit: run `bash agents/skills/offer-funnel-intelligence/scripts/scan-offer-funnel.sh`
   (summary and traffic light; `--lines <path>` for one route's matches),
-  then read [diagnosis](references/diagnosis.md) and [scoring-rubric](references/scoring-rubric.md).
+  with [diagnosis](references/diagnosis.md) and [scoring-rubric](references/scoring-rubric.md).
   Treat RED findings as P0 blockers. Lead with the bottleneck (weakest dimension), then
   show all ten scores; below 60/100 (heuristic, no proven conversion effect) recommends
   pausing paid traffic until P0s are fixed.
@@ -37,7 +35,7 @@ Use the local context already selected under `AGENTS.md`; do not load another.
 - An audit request yields recommendations. Implement only within the user's
   authorized scope; existing authorization remains valid.
 
-For included frontend implementation delegate to `modern-web-guidance` as needed.
+`modern-web-guidance` covers browser standards for included frontend work.
 Pure visual tasks start at `frontend-system`; pure copy tasks at `conversion-copy`.
 Deliver: evidence-ranked P0/P1/P2 actions per the diagnosis contract in
 [report](references/report.md) (finding, evidence, limit, decision) with route/file,

@@ -1,22 +1,11 @@
 ---
 name: seo-drift
-description: SEO-Regressionen zwischen zwei Perioden finden und gegen Repo-Änderungen halten — welche Queries und Seiten haben Position oder Impressionen verloren, und hat sich gleichzeitig etwas am Template geändert. Use für "warum verliert Seite X Sichtbarkeit", "hat der letzte Deploy SEO gekostet", "was ist seit dem letzten Export schlechter geworden", oder als Kontrolle nach größeren Template-, Copy- und CRO-Änderungen. Nicht für die Frage, woran als Nächstes gearbeitet wird (seo-agent, gap-report.sh).
+description: "Verluste von Positionen und Impressionen zwischen GSC-Perioden nach Query und URL untersuchen und zeitlich mit Template-Änderungen abgleichen."
 ---
 
 # SEO Drift
 
-Findet, was schlechter geworden ist. `gap-report.sh` beantwortet „woran arbeiten
-wir als Nächstes?" aus **einem** Snapshot — dieser Skill beantwortet „was haben
-wir verloren?" aus dem Periodenvergleich, den der Export bereits mitbringt.
-
-## Abgrenzung
-
-- `seo-agent` / `gap-report.sh`: Lücken und Chancen, ein Snapshot, nach vorn.
-- Dieser Skill: Verluste, Periodenvergleich, nach hinten.
-- `seo-live-qa`: ob eine URL technisch korrekt ausgeliefert wird. Ein Drift-Fund
-  kann dort landen, ist aber nicht dasselbe.
-
-## First Command
+## Periodenvergleich
 
 ```bash
 bash agents/skills/seo-drift/scripts/drift-report.sh
@@ -30,9 +19,6 @@ der Report als Gate nach einem Deploy nutzbar. `POSITION` allein färbt nichts
 rot.
 
 ## Die vier Befundarten
-
-Der Unterschied ist der eigentliche Wert des Reports — die Rohdaten geben ihn
-nicht her.
 
 | Art | Bedeutung | Reaktion |
 | --- | --- | --- |
@@ -62,9 +48,7 @@ nicht her.
   dieselbe Regel wie in `gap-report.sh`.
 - Die Zuordnung Route → Template gehört `review-route.sh` samt Alias-Tabelle für
   Schatten-Wrapper. Hier wird sie gelesen, nicht kopiert.
-- Ein Cluster ist noch keine Ursache. Die Routenprüfung vor dem Fix gehört dem
-  Primärskill `conversion-architecture`; den Befund an `seo-intelligence`
-  zurückgeben.
+- Vor einer Änderung braucht der Cluster-Befund eine Prüfung der betroffenen Route.
 
 ## Neue Periode
 

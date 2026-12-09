@@ -1,6 +1,6 @@
 ---
 name: buyer-research
-description: Research and synthesize evidence-backed buyer language, jobs-to-be-done, trigger events, pains, objections, alternatives, decision criteria, and awareness for Solar-, Photovoltaik-, Wärmepumpen-, Energie- and SHK decision-makers. Use when customer evidence is thin; when analyzing sales calls, interviews, emails, CRM or Marktcheck free text, lost leads, surveys, public buyer discussions, reviews, competitor language, or research notes; when preparing a funnel, offer, landing page, proof plan, or conversion copy; when filling VOICE_OF_CUSTOMER.md; or when the user asks what buyers think, say, fear, compare, or need. Separates verbatim direct Voice of Customer, paraphrased direct notes, proxy evidence, market language, and inference so weak evidence never becomes invented customer truth.
+description: "Käufersprache, Kaufanlässe und Einwände für Solar, PV, Wärmepumpe, Energie und SHK aus Gesprächen, CRM und Marktquellen ableiten. Direkte Belege, Proxy und Hypothesen unterscheiden."
 ---
 
 # Buyer Research
@@ -8,7 +8,7 @@ description: Research and synthesize evidence-backed buyer language, jobs-to-be-
 Research buyer reality before changing offers or copy. Produce an evidence
 ledger and synthesis; do not write the landing page in this skill.
 
-## First Command
+## Evidence inventory
 
 ```bash
 python3 agents/skills/buyer-research/scripts/evidence-check.py --inventory
@@ -18,42 +18,13 @@ The inventory distinguishes an empty validated VoC canon from missing raw data.
 If WordPress CRM data is in scope, run `scripts/harvest-voice-of-customer.sh` on
 the server with WP-CLI; it writes sensitive raw material only to `.ai/memory/`.
 
-## Load First
+## Decision and evidence
 
-1. `docs/standards/VOICE_OF_CUSTOMER.md`
-2. `docs/standards/BRAND_AND_COPY.md`
-3. User-provided transcripts, exports, messages, or research sources
-4. `references/evidence-standard.md` before classifying or promoting evidence
+Name the buyer role, segment, decision and what evidence would change it. Ground positioning in `docs/standards/BRAND_AND_COPY.md` and buyer language in `docs/standards/VOICE_OF_CUSTOMER.md`.
 
-## Workflow
+Keep a semicolon CSV ledger at `.ai/memory/buyer-evidence-YYYY-MM-DD.csv` using `references/evidence-standard.md`. Prospects, lost leads, interviews, emails, sales calls and Marktcheck answers can all be direct sources. Public statements by identifiable buyers can inform hypotheses. Competitor pages and industry press are market language.
 
-1. **Frame the decision** — name the segment, buyer role, funnel decision, and
-   what evidence would change that decision.
-2. **Collect direct evidence first** — include prospects, lost/no-decision
-   leads, Marktcheck answers, sales calls, emails, and target-buyer interviews;
-   paid customers are not the only valid direct source.
-3. **Use proxy evidence only for gaps** — public statements by identifiable
-   target buyers may form hypotheses. Competitor pages and industry press are
-   market language, never buyer voice.
-4. **Record every item** in a semicolon CSV ledger under
-   `.ai/memory/buyer-evidence-YYYY-MM-DD.csv` using the reference schema.
-5. **Validate the ledger** before synthesis:
-
-   ```bash
-   python3 agents/skills/buyer-research/scripts/evidence-check.py \
-     .ai/memory/buyer-evidence-YYYY-MM-DD.csv
-   ```
-
-6. **Synthesize by segment** — cluster problem, trigger, desired outcome,
-   alternative, objection, anxiety, decision criterion, and vocabulary. Show
-   source count, evidence mix, intensity, contradictions, bias, and confidence.
-7. **Promote cautiously** — only manually reviewed, anonymized, verbatim
-   `direct_voc` entries may enter `VOICE_OF_CUSTOMER.md`. A paraphrased direct
-   interaction is `direct_note`, remains a hypothesis, and is never rebuilt as
-   a quote. Update the canon only when the task explicitly authorizes it.
-8. **Hand off** — return the synthesis to the primary skill `conversion-copy`,
-   which chooses the next step. Offer/funnel implications may be named as a
-   hand-off to the primary skill `offer-funnel-intelligence`.
+A deliverable ledger passes `python3 agents/skills/buyer-research/scripts/evidence-check.py .ai/memory/buyer-evidence-YYYY-MM-DD.csv`. Show contradictions and bias alongside the segment synthesis. Only manually reviewed, anonymized, verbatim `direct_voc` is eligible for the canon, and promotion requires explicit authorization. A paraphrase remains a `direct_note` hypothesis and is never reconstructed as a quote.
 
 ## Case Study / Proof Asset
 
@@ -67,7 +38,7 @@ python3 agents/skills/buyer-research/scripts/case-proof-check.py \
 ```
 
 Public numbers come only from the canon; a new one needs a separate authorized
-canon task first. The brief goes to `conversion-copy`.
+canon task first. The brief supports subsequent copy decisions.
 
 ## Hard Rules
 
@@ -97,9 +68,3 @@ canon task first. The brief goes to `conversion-copy`.
 - `Handoff brief` — implications for offer, funnel, landing page, proof, and copy
 - `Promotion list` — direct quotes eligible for manual VoC review; never auto-copy
 - `Case brief` — only for case/proof tasks: validated claim ledger plus brief skeleton
-
-Run regression tests after changing a schema or validator:
-
-```bash
-bash agents/skills/buyer-research/tests/run-evidence-validator-tests.sh
-```

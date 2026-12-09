@@ -8,8 +8,7 @@ description: "Maintain repo agent instructions, skill routing, context efficienc
 Use for agent/skill architecture work. Website audits belong to
 `performance-marketing`; release verification belongs to `deploy-qa`.
 
-Start with `git status --short` and `npm run lint:skills`. Reuse the selected
-`agents/skills/CONTEXT.md`; inspect only the changed entrypoints and their callers.
+The primary/specialist map in `agents/skills/CONTEXT.md` defines skill ownership.
 
 - Keep canonical skill content in `agents/skills/`. Register new primary skills
   in `PRIMARY_SKILLS.txt`, the routing tables and both relative discovery links.

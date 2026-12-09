@@ -1,15 +1,14 @@
 ---
 name: navigation-migration
-description: Change or review header, mobile menu, footer or 404 navigation, then run the post-deploy WordPress checks. Use when menu items, labels, order, targets or CTA placement change.
+description: "Change or review header, mobile menu, footer and 404 navigation, including CTA targets and post-deploy menu checks."
 ---
 
 # Navigation Migration
 
-## Run First
+## Navigation contract
 
 ```bash
 agents/skills/navigation-migration/scripts/print-checklist.sh
-php scripts/tests/navigation-contract.php
 ```
 
 The checklist renders the live contract; it never lists a hand-kept menu.
@@ -38,7 +37,7 @@ The checklist renders the live contract; it never lists a hand-kept menu.
 - `aria-current="page"` only for the page itself, `"true"` for its area.
 - Keep existing `data-track-action` values; new links get new names.
 - Update `scripts/tests/navigation-contract.php` expectations with the change,
-  then run `npm run test:navigation-ui`.
+  and use the final `npm run check` for contract and UI verification.
 
 ## Deliver
 

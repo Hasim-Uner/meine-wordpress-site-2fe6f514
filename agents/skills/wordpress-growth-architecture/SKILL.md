@@ -6,19 +6,14 @@ description: "Implement or repair WordPress forms, REST intake, CRM contracts, l
 # WordPress Growth Architecture
 
 Own the path from a native theme form through first-party REST to CRM and handoff.
-Use the local context already selected under `AGENTS.md`; do not load another.
 
 ## Load by surface
 
 - Forms, submit JS, REST or CRM payloads: [intake-contract](references/intake-contract.md).
-  Trace the endpoint, called CRM helpers and privacy contract before editing.
 - Attribution fields or storage: also read [attribution](references/attribution.md).
 - CTA destinations or external integration: [routing-handoffs](references/routing-handoffs.md).
 - Repo/editor ownership uncertainty: [hybrid-change-map](references/hybrid-change-map.md).
 - Implementation and validation: [delivery-validation](references/delivery-validation.md).
-
-Start with `git status --short` and targeted searches for the affected route/handler.
-Read only references matching the change; do not load CRM code for pure layout work.
 
 ## Invariants
 
@@ -35,7 +30,7 @@ Read only references matching the change; do not load CRM code for pure layout w
   attribution cookies or external configuration without an explicit request.
 - Read canonical routing/dependency docs when their contracts are touched.
 
-Delegate UI craft to `b2b-design-system` only for an included implementation subtask.
+`b2b-design-system` covers UI craft when the change includes a form surface.
 Pure visual requests start at `frontend-system`; copy requests at `conversion-copy`.
 
 Deliver: verified data path, payload compatibility, checks and any separate

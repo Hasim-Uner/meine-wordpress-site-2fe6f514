@@ -9,7 +9,7 @@ Werkzeug-Skill fuer zwei Fragen: Was fehlt uns (Gap-Report)? Darf diese neue
 Seite entstehen (Ownership-Gate)? Das Routing zu anderen SEO-Skills liegt bei
 `seo-intelligence`; dieser Skill leitet nicht weiter.
 
-## Run First
+## Werkzeuge
 
 Sobald die Aufgabe eine **neue Seite, einen neuen Beitrag oder ein neues Cluster**
 erzeugen wuerde, zuerst das Ownership-Gate:
@@ -41,12 +41,6 @@ Der Abschnitt `MEHRFACH-URLS` listet vollstaendig jede Query, fuer die im
 Snapshot mehr als eine eigene URL rankt (`=` Registry-Owner, `+` nicht
 registriert). Bewusst ohne Schwellenwert: sobald eine Nicht-Owner-URL fuer eine
 Owner-Query Impressionen bekommt, ist das ein `OWNER-KONFLIKT`.
-
-Regressionstest nach jeder Aenderung am Report:
-
-```bash
-bash agents/skills/seo-agent/tests/run-gap-report-tests.sh
-```
 
 Er rechnet nur mit vorhandenen Exporten unter `seo-research/<periode>/data/` —
 keine API, keine geschaetzten Werte. Status je Keyword: `LUECKE`, `TEIL-LUECKE`
@@ -108,12 +102,10 @@ SERP von Hand sichten und wiederholte Query×URL-Beobachtungen aus zwei
    ohne Ranking-Ziel bauen. Neue Owner danach in `docs/seo/query-ownership.csv`
    eintragen — mit Belegstelle, nie mit geschaetzten Volumina.
 - Markennahe Copy-Regeln stehen in `docs/standards/BRAND_AND_COPY.md`; nicht hier kodieren.
-- Faellt die Aufgabe nicht unter Gap-Report oder Ownership-Gate, zurueck an
-  `seo-intelligence`.
 
 ## Deliver
 
 - Zeitraum und Quelldatei des Snapshots, Status je Keyword, naechster Schritt.
 - Repo-Aenderungen getrennt von Editor-, Admin- und Search-Console-Aufgaben.
-- Abgeleitete Massnahmen vor der Freigabe durch das Kern-Gate:
+- Optionale Gegenprüfung abgeleiteter Maßnahmen mit dem Kern-Gate:
   `agents/skills/agent-system-maintenance/references/adversarial-review.md`.

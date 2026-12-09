@@ -125,17 +125,11 @@ die nächste Runde. Gibt es in einer Runde kein `halten`, gilt die Regel für ei
 Code schlägt Modell: Besteht eine Maßnahme den Pre-Gate nicht (`UNBELEGT` oder
 `FEHLER`), meldet `verdict` sie als `verwerfen`, egal was der Kritiker sagt.
 
-## Ablauf
+## Einsatz
 
-1. Der Generator schreibt `.ai/memory/measures-<slug>.json`.
-2. `check` ausführen und rote Maßnahmen beheben, bevor etwas den Rechner verlässt.
-3. Automatisch: `run` mit `KERN_MODEL` und `OPENAI_API_KEY`.
-   Manuell: `prompt` ausgeben, in ChatGPT einfügen, die JSON-Antwort als Datei
-   speichern, `verdict` ausführen. Markdown-Codezäune um die Antwort werden toleriert.
-4. Jeden Befund `nachbessern` oder `verwerfen` im Ergebnis beheben oder widerlegen.
-   Eine Widerlegung nennt einen Beleg (Repo-Pfad), der den Angriff widerlegt, und
-   steht im Deliverable sowie im Rundenlog. Ein bloßer Satz ohne Beleg gilt nicht.
-   Das Skript prüft die Widerlegung nicht; der Beleg macht sie nachprüfbar.
+Eingabe ist `.ai/memory/measures-<slug>.json`. `run` verbindet Belegprüfung, API-Aufruf und Urteil. Bei manueller Übergabe die Belege mit `check` prüfen, den Text aus `prompt` übergeben und die gespeicherte JSON-Antwort mit `verdict` auswerten. Markdown-Codezäune sind zulässig.
+
+Jeder Befund `nachbessern` oder `verwerfen` braucht eine Korrektur oder einen Gegenbeleg mit Repo-Pfad in Ergebnis und Rundenlog. Die Widerlegung wird fachlich geprüft.
 
 ## Umgang mit Befunden
 
@@ -157,4 +151,5 @@ werden nicht geladen.
 
 Ein API-Aufruf je Runde, also höchstens zwei je Maßnahmenliste. Die Größe
 begrenzt `--max-total-bytes`. Das Modell wählt der Betreiber über `KERN_MODEL`;
-das Skript kennt keinen Standard.
+das Skript kennt keinen Standard. Optional setzt `KERN_REASONING_EFFORT` einen vom
+Modell unterstützten Denkaufwand. Ohne Wert entfällt das API-Feld `reasoning_effort`.

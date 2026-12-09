@@ -7,7 +7,7 @@ description: Audit and fix Core Web Vitals and Lighthouse performance issues. Us
 
 Use this skill to find and fix performance bottlenecks in the Blocksy child theme.
 
-## Run First
+## Measurement
 
 ```bash
 agents/skills/page-speed-audit/scripts/audit.sh [url]

@@ -1,13 +1,13 @@
 ---
 name: pre-deploy-smoke
-description: Pre-push smoke tests for the Blocksy child theme. Use before any git push to catch PHP errors, broken links, and missing assets before they hit production.
+description: "Diagnose PHP, URL, escaping, asset and template issues in changed theme files before release."
 ---
 
 # Pre-Deploy Smoke
 
-Use this skill before pushing to catch errors that would crash the live site.
+Assess the changed theme files for release blockers.
 
-## Run First
+## Smoke report
 
 ```bash
 agents/skills/pre-deploy-smoke/scripts/smoke.sh

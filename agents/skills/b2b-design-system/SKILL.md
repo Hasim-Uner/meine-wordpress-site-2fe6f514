@@ -1,9 +1,6 @@
 ---
 name: b2b-design-system
-description: >
-  Premium UX/UI and motion-direction guidance for B2B WordPress surfaces.
-  Use for layout, hierarchy, components, visual polish, interaction states,
-  motion, and design critique.
+description: "Design and review hierarchy, layout, components, interaction states and motion for B2B WordPress surfaces."
 ---
 
 # B2B Design System
@@ -19,7 +16,7 @@ Read `docs/architecture/CSS_ARCHITECTURE.md` before shared CSS work.
 - `blocksy-child/assets/css/system.css` is the canonical design core for new and migrated surfaces.
 - Route CSS is a delta: route-specific layout, components, responsive rules, and justified overrides only.
 - `design-system.css` and `--nx-*` are legacy compatibility. Do not add a new NX consumer or grow an existing NX footprint.
-- Existing `--nx-*` code may be edited to migrate or reduce debt. Run `python3 scripts/audit-legacy-nx-css.py` after doing so.
+- Existing `--nx-*` code may be edited to migrate or reduce debt.
 - The Gutachten spacing scale is `--s0` through `--s6`; do not invent another page-local spacing scale when those roles fit.
 - Use semantic Gutachten tokens such as `--papier`, `--tinte`, `--grau`, `--stempel`, `--haar`, and the shared motion tokens instead of copying literal values.
 
@@ -67,7 +64,7 @@ One primary CTA can repeat; competing primary actions should not.
 
 ## Motion
 
-Choose an intensity from 0–3 and one purpose before adding effects.
+Use the 0–3 intensity scale in the motion reference when specifying effects.
 
 Motion may communicate feedback, continuity, hierarchy, or one focal moment. It must not become the visual concept by itself.
 
@@ -89,14 +86,7 @@ Rules:
 
 ## Verification
 
-Run deterministic guards before visual judgement:
-
-```bash
-python3 scripts/audit-css-architecture.py
-python3 scripts/audit-legacy-nx-css.py
-bash scripts/lint-css-spacing.sh
-bash scripts/lint-css-motion.sh
-```
+The final `npm run check` covers CSS architecture, legacy tokens, spacing and motion for runtime changes.
 
 For layout-sensitive work, use the existing `layout-audit.mjs` against the real route with the relevant `--expect` selector and `--expect-token`. Expand disclosures when the component must be measured open.
 

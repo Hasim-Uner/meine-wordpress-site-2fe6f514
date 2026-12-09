@@ -57,7 +57,7 @@ class AdversarialTests(unittest.TestCase):
                                      'measures': items})
 
     def cli(self, *args, env=None):
-        full_env = {k: v for k, v in os.environ.items() if k not in ('KERN_MODEL', 'OPENAI_API_KEY')}
+        full_env = {k: v for k, v in os.environ.items() if k not in ('KERN_MODEL', 'OPENAI_API_KEY', 'KERN_REASONING_EFFORT')}
         full_env.update(env or {})
         return subprocess.run([sys.executable, str(SCRIPT), *args], cwd=self.cwd, env=full_env,
                               capture_output=True, text=True)
@@ -361,11 +361,19 @@ class AdversarialTests(unittest.TestCase):
             return FakeResp()
 
         out = self.dir / 'o.json'
-        with mock.patch.dict(os.environ, {'KERN_MODEL': 'test-model', 'OPENAI_API_KEY': 'sk-test'}), \
-                mock.patch.object(ar.urllib.request, 'urlopen', fake_urlopen), \
-                contextlib.redirect_stdout(io.StringIO()):
-            code = ar.main(['run', str(HERE / 'fixtures/adversarial/measures-valid.json'), '--out', str(out)])
-        self.assertEqual(code, 1)
+        for configured, expected in [(None, None), ('  ', None), (' high ', 'high')]:
+            env = {'KERN_MODEL': 'test-model', 'OPENAI_API_KEY': 'sk-test'}
+            if configured is not None:
+                env['KERN_REASONING_EFFORT'] = configured
+            with self.subTest(effort=configured), mock.patch.dict(os.environ, env, clear=True), \
+                    mock.patch.object(ar.urllib.request, 'urlopen', fake_urlopen), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                code = ar.main(['run', self.fixture_measures_path(), '--out', str(out)])
+                self.assertEqual(code, 1)
+                if expected is None:
+                    self.assertNotIn('reasoning_effort', captured['body'])
+                else:
+                    self.assertEqual(captured['body']['reasoning_effort'], expected)
         self.assertEqual(captured['body']['model'], 'test-model')
         self.assertNotIn('temperature', captured['body'])
         self.assertEqual(captured['body']['response_format'], {'type': 'json_object'})

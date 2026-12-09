@@ -1,13 +1,11 @@
 ---
 name: conversion-copy
-description: "Primary router for buyer research, competitor copy teardown, German conversion copy, and iterative route copy improvement."
+description: "Research buyer language, analyze reference copy and improve German conversion copy."
 ---
 
 # Conversion Copy
 
-Trigger: create, rewrite, diagnose, or iteratively improve sales-oriented website copy.
-
-Delegate:
+Resources by task:
 - Buyer language/evidence → `buyer-research`
 - Write money-page/landing/service copy → `seo-conversion-copywriting`
 - Iterative improvement loop → `conversion-copy-loop`

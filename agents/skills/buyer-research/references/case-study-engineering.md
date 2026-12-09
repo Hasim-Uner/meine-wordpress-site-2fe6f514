@@ -96,21 +96,11 @@ gate“ des Evidence Standards.
 Das Skript übernimmt Werte unverändert aus dem Ledger und rechnet nichts hinzu.
 Fehlt ein öffentlich zulässiger Claim, nennt der Brief keine Kennzahl.
 
-## Ablauf
+## Lieferkriterium
 
-1. Roh-Export (CRM, Tracking, Rechnung) lokal sichten; nichts davon ins Repo.
-2. Pro Aussage eine Ledger-Zeile unter `.ai/memory/case-<slug>-YYYY-MM-DD.csv`, mit anonymisierter Quellen-ID.
-3. Prüfen:
+Der Brief beruht auf dem geprüften Ledger unter `.ai/memory/case-<slug>-YYYY-MM-DD.csv`, mit einer Zeile je Aussage und anonymisierter Quellen-ID. Roh-Exporte bleiben lokal. `case-proof-check.py LEDGER --brief` validiert den Ledger und liefert das Gerüst. Platzhalter werden aus den Belegen gefüllt.
 
-   ```bash
-   python3 agents/skills/buyer-research/scripts/case-proof-check.py \
-     .ai/memory/case-<slug>-YYYY-MM-DD.csv
-   ```
-
-4. Eine Zahl soll öffentlich werden, ist aber nicht im Kanon: eigener, ausdrücklich beauftragter Task für das Kanon-Update (`blocksy-child/inc/canon/`, danach `docs/architecture/LIVE_STATUS.md` und ggf. Sperrliste prüfen). Dieses Skill ändert den Kanon nicht.
-5. Nach dem Kanon-Update den Ledger-Eintrag auf `source_kind=canon`, Schlüssel und `public=true` umstellen und erneut prüfen.
-6. `--brief` ausgeben, Platzhalter aus Evidenz füllen.
-7. Der Brief geht als Handoff an den Primärskill `conversion-copy`; der schreibt den Text.
+Eine neue öffentliche Zahl braucht einen eigenen, ausdrücklich beauftragten Kanon-Task in `blocksy-child/inc/canon/`, einschließlich Prüfung von `docs/architecture/LIVE_STATUS.md` und ggf. Sperrliste. Erst danach ist der Ledger-Eintrag mit `source_kind=canon`, Kanon-Schlüssel und `public=true` zulässig.
 
 ## Grenzen der Prüfung
 

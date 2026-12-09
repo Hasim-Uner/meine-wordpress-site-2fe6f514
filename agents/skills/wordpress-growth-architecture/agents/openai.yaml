@@ -1,3 +1,4 @@
 interface:
   display_name: "WordPress Growth Architecture"
-  short_description: "Hard WordPress lead-routing, REST, CRM, caching, and tracking architecture"
+  short_description: "WordPress-Formulare, REST und CRM-Übergabe"
+  default_prompt: "Prüfe mit $wordpress-growth-architecture den Weg einer Anfrage vom Formular bis ins CRM, einschließlich Einwilligung und Fehlerfällen."
