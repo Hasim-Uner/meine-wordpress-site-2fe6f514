@@ -2268,7 +2268,7 @@ function hu_output_schema()
         // for the long tail of pages without a dedicated page-type node.
         $generic_webpage = hu_build_generic_webpage_schema( $post_id, $slug );
         if ( is_array( $generic_webpage ) ) {
-            if ( empty( $generic_webpage['mainEntity'] ) && $slug && array_key_exists( $slug, $service_definitions ) ) {
+            if ( empty( $generic_webpage['mainEntity'] ) && $slug && ( array_key_exists( $slug, $service_definitions ) || 'server-side-tracking-b2b' === $slug ) ) {
                 $generic_webpage['mainEntity'] = [ '@id' => home_url( '/' . $slug . '/#service' ) ];
             }
 

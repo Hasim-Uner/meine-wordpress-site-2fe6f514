@@ -375,7 +375,7 @@ function hu_get_forced_singular_seo_map() {
 			// trägt Anbieterform, Consent und die nächste Stufe.
 			'server-side-tracking-b2b' => [
 				'title'       => sprintf( 'Server-Side Tracking einrichten lassen | %s Festpreis', $tracking_setup_price ),
-				'description' => sprintf( 'Server-Side Tracking mit Server-GTM, GA4, Google Ads, Consent und Paralleltest. Setup ab %1$s netto, mit Meta CAPI %2$s.', $tracking_setup_price, hu_tracking_price( 'pro', 'setup' ) ),
+				'description' => sprintf( 'Server-Side Tracking vom Freelancer: Server-GTM auf eigener Subdomain, Consent-Gate, DSGVO-Doku und Paralleltest. %1$s netto, mit Meta CAPI %2$s.', $tracking_setup_price, hu_tracking_price( 'pro', 'setup' ) ),
 			],
 			// Informationaler Supporting-Artikel. Der Kaufintent und die Anbieter-
 			// Queries bleiben beim Owner /server-side-tracking-b2b/.
