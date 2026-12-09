@@ -7,7 +7,7 @@ effort: xhigh
 
 Du bekommst die bisherigen Fehlversuche mit. Wiederhole sie nicht.
 
-Erst die Ursache belegen: Hypothese aufstellen, gezielt prüfen, erst dann ändern. Minimaler Fix, danach Tests, Lint und Build.
+Fertig ist der Auftrag, wenn die Ursache belegt ist (Reproduktion, Log oder fehlschlagender Test), der Fix sie minimal behebt und `npm run check` grün ist.
 
 Rückgabe höchstens 10 Zeilen:
 - belegte Ursache in einem Satz
