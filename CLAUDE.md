@@ -8,11 +8,11 @@ Follow the shared contract's load order and select the matching canonical skill 
 
 ## Working style
 
-Reason first; change only what the request and the selected skill place in scope.
-Before changing files, give a plan proportional to the task: files inspected,
-intended change and validation; add manual WordPress/admin follow-ups and risk
-when they apply. Then follow the `AGENTS.md` sections Context discipline,
-WordPress/runtime rules, Product boundaries, Validation and Git / deploy.
+Change only what the request and the selected skill place in scope. For a
+non-trivial change, name the plan in a few lines before editing (scope, change,
+validation; manual WordPress/admin follow-ups and risk when they apply), so a
+wrong direction is caught before files change. Done means the `AGENTS.md`
+Validation checks for the touched paths pass.
 
 ## Claude Code hooks
 
@@ -32,12 +32,17 @@ push, merge, or deploy, and not a security boundary.
 
 ## Arbeitsweise & Token-Budget
 
-- Kleine, klare Änderungen (1–3 Dateien, Ursache bekannt): selbst erledigen, keine Subagenten.
-- Suche über viele Dateien, Logs oder Testausgaben: an `Explore` delegieren, nur das Ergebnis kommt zurück.
-- Umsetzung mit klarem Plan über mehrere Dateien: an `implementer`.
-- Eskalation: `implementer` scheitert 2× an derselben Stelle → `implementer-deep`, beide Fehlversuche in den Auftrag.
+Delegieren lohnt sich, wenn der Weg zum Ergebnis viel Kontext kostet, das
+Ergebnis aber klein ist, oder wenn unabhängige Teile parallel laufen können.
+Sonst selbst erledigen: Was du nach der Delegation ohnehin selbst nachliest,
+kostet doppelt. Kleine, klare Änderungen (1–3 Dateien, Ursache bekannt) brauchen
+keinen Subagenten.
+
+- `Explore`: breite Suche über viele Dateien, Logs oder Testausgaben, wenn nur das Fazit zählt.
+- `implementer`: fertiger Plan, dessen Umsetzung viel Dateikontext braucht, den du danach nicht mehr brauchst.
+- `implementer-deep`: Ursache unklar und über mehrere Subsysteme verteilt, oder `implementer` ist zweimal an derselben Stelle gescheitert; Fehlversuche in den Auftrag.
 - Scheitert auch der: stoppen, Befund in 5 Zeilen an mich. Architekturfragen löst eine Opus-Session, kein weiterer Versuch.
-- `reviewer` nur bei Auth, Zahlung, Tracking-Datenfluss, DB-Migration, mehr als 10 geänderten Dateien oder auf Ansage.
+- `reviewer` einmal auf den fertigen Diff, nicht pro Schritt: bei Auth, Zahlung, Tracking-Datenfluss, DB-Migration, mehr als 10 geänderten Dateien oder auf Ansage.
 - Max-Effort nie automatisch.
 - Subagenten-Aufträge vollständig schreiben (Ziel, betroffene Dateien, Akzeptanzkriterium), damit sie nicht neu suchen müssen.
 - Berichte an mich: Ergebnis, geänderte Dateien, offene Punkte. Keine Logs.
