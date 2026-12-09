@@ -6,6 +6,11 @@ Follow the shared contract's load order and select the matching canonical skill 
 `agents/skills/` before implementation. Claude Code exposes those skills through
 `.claude/skills/`; do not edit the symlinks or their targets through that path.
 
+Account skills such as `money-page`, `web-handwerk`, `flow` and `ki-check` are
+cross-repo and do not know this repo. Here the primary skills,
+`docs/standards/BRAND_AND_COPY.md` and the validators take precedence; use an
+account skill only for craft the primary skill leaves open.
+
 ## Working style
 
 Change only what the request and the selected skill place in scope. For a
