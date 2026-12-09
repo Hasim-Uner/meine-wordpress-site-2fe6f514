@@ -5,13 +5,11 @@ description: Print-Brief an eine namentlich genannte Geschäftsführung und Link
 
 # Channel Copy
 
-Trigger: Entwurf für einen gedruckten Brief an eine Geschäftsführung oder für einen LinkedIn-Beitrag, der einen Audit-Befund oder ein eigenes Konzept als These erzählt. Beide Kanäle liegen außerhalb der Website; Seitencopy geht zurück an den Primärskill `conversion-copy`.
-
-Vorher laden:
+Quellen:
 - `docs/standards/BRAND_AND_COPY.md`: Fakten stehen nie als Text, Tone, Anti-Patterns
 - Kanal: `references/direct-mail.md` oder `references/linkedin-inbound.md`, nur einer
 
-Erster Befehl, sobald ein Entwurf in `.ai/memory/` liegt:
+Der Entwurf in `.ai/memory/` hat einen kanalspezifischen Prüfbericht:
 
 ```bash
 python3 agents/skills/channel-copy/scripts/channel-check.py brief <entwurf.md>

@@ -7,9 +7,9 @@ description: Write conversion-focused cornerstone articles for WordPress pillar 
 
 Use this skill when the output is a durable pillar article, not a short blog post.
 
-## Run First
+## Query-Zuständigkeit und Entwurf
 
-Erst das Ownership-Gate, dann das Scaffold. Ohne freie Ziel-Query entsteht keine Seite:
+Eine neue Owner-Seite braucht eine freie Ziel-Query. Das Scaffold liefert das Artikelgerüst:
 
 ```bash
 bash agents/skills/seo-agent/scripts/intent-gate.sh check "<ziel-query>" "<geplanter-slug>"

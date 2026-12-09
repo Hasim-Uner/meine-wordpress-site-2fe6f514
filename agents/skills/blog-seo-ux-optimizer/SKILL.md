@@ -1,13 +1,13 @@
 ---
 name: blog-seo-ux-optimizer
-description: Optimize hasimuener.de blog index, category archives, single posts, related content, author bio, internal links, and stale blog positioning. Use for Blog UX/UI, SEO, category hubs, article next steps, anchor text, copy debt, or legacy Growth/Shopify cleanup in blog surfaces.
+description: "Improve blog index, category hubs and article UX, internal links and stale positioning on hasimuener.de."
 ---
 
 # Blog SEO UX Optimizer
 
 Use this skill for repo-owned blog work: `single.php`, `category.php`, blog header/related/author surfaces, category archive CSS, blog archive CSS, blog registry modules, and versioned Markdown under `blocksy-child/assets/content/blog/`.
 
-## Run First
+## Blog inventory
 
 ```bash
 sh agents/skills/blog-seo-ux-optimizer/scripts/blog-scan.sh
@@ -19,7 +19,7 @@ sh agents/skills/blog-seo-ux-optimizer/scripts/blog-link-map.sh
 ## Required Context
 
 - Read `docs/standards/BRAND_AND_COPY.md`; do not duplicate its copy rules.
-- For frontend edits, use `modern-web-guidance` and cite the guide ID.
+- Relevant browser standards are available in `modern-web-guidance`.
 - For link equity, check `llms.txt` before adding or changing public URLs.
 
 ## Blog Strategy
@@ -38,13 +38,7 @@ sh agents/skills/blog-seo-ux-optimizer/scripts/blog-link-map.sh
 - Do not convert editor-owned content into templates unless the task explicitly asks.
 - Keep UI changes scoped to blog surfaces; no global palette churn.
 
-## Fix Order
-
-1. Remove stale positioning and broken/retired CTA language.
-2. Repair internal links and descriptive anchors.
-3. Improve category hub structure and next-step routing.
-4. Improve single-post UX: TOC, author bio, share, related content, mobile reading.
-5. Only then polish visual density, spacing, and motion.
+For single posts, consider the TOC, author bio, sharing, related content and mobile reading.
 
 ## Deliver
 

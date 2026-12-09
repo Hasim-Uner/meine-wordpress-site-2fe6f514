@@ -7,7 +7,7 @@ description: Audit internal link structure across all theme templates. Use to fi
 
 Use this skill to find and fix internal linking gaps across the site.
 
-## Run First
+## Link matrix
 
 ```bash
 agents/skills/internal-linking-audit/scripts/link-map.sh

@@ -1,3 +1,4 @@
 interface:
   display_name: "WordPress CRO Content Audit"
-  short_description: "Content-design, CTA, proof, and conversion audits for hasimuener.de pages"
+  short_description: "CRO-Diagnose für Angebot, CTA, Belege und Messbarkeit"
+  default_prompt: "Prüfe mit $wordpress-cro-content-design-audit eine Route. Priorisiere belegte Hürden und benenne konkrete Änderungen in Theme, Editor oder Messung."

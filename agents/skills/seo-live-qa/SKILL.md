@@ -7,7 +7,7 @@ description: Review live SEO follow-up work after template or routing changes. U
 
 Use this skill when repo changes need live SEO verification or Search Console follow-up.
 
-## Run First
+## Live scope
 
 ```bash
 agents/skills/seo-live-qa/scripts/print-scope.sh all

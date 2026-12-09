@@ -7,7 +7,7 @@ description: Scaffold conversion-optimized landing pages for Google Ads campaign
 
 Use this skill to create or optimize landing pages for paid traffic (Google Ads).
 
-## Run First
+## Template scaffold
 
 ```bash
 agents/skills/landing-page-builder/scripts/scaffold-lp.sh "Page Title" "optional-slug"
@@ -24,7 +24,7 @@ The script prints the required file skeleton and section structure.
 - Add `data-track-action`, `data-track-category`, `data-track-section` attributes to every CTA
 - No cookies, no browser storage, no client-side tracking scripts — `NexusCore` reads UTM params and referrer from the form page at submit time; session attribution stays off without consent (`docs/architecture/PRIVACY.md`)
 
-## Section Order
+## Page criteria
 
 1. **Hero** — Headline matching the ad copy, single clear CTA
 2. **Problem** — Pain point the visitor searched for

@@ -5,25 +5,16 @@ description: "Plan or evaluate a release against qualified, progressed and won i
 
 # Revenue Learning Loop
 
-Name the route, decision and evidence needed. Use the selected local context;
-read only the relevant route in `llms.txt` and the matching mode below.
+Ground the decision in the route’s role in `llms.txt` and the available evidence.
 
-## Select one mode
+## Measurement references
 
 - Instrument: missing or uncertain measurement → [instrument](references/instrument.md).
 - Plan: define one change and freeze outcomes/windows → [plan](references/plan.md).
 - Review: compare declared windows → [review](references/review.md).
 - Report: compressed retainer or White-Label update → [retainer-digest](references/retainer-digest.md).
 
-The mode links to required measurement-contract sections. Do not load all modes.
-
-## Implementation ownership
-
-Hand a distinct implementation phase to its primary owner:
-- Cockpit code → `seo-cockpit-dev`; REST/CRM/attribution → `wordpress-growth-architecture`.
-- Broad website audit → `performance-marketing`; offer diagnosis → `offer-funnel-intelligence`.
-- Page architecture → `conversion-architecture`; copy → `conversion-copy`.
-- Visual implementation → `frontend-system`; search demand/regression → `seo-intelligence`.
+Implementation ownership follows the primary routes in `AGENTS.md`.
 
 ## Invariants
 

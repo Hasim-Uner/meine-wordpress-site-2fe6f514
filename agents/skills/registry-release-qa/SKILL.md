@@ -7,7 +7,7 @@ description: Run deploy and smoke-test QA whenever glossary or service registry 
 
 Use this skill when changes touch registry-backed routing or sync behavior.
 
-## Run First
+## Affected routes
 
 ```bash
 agents/skills/registry-release-qa/scripts/check_registry_changes.sh HEAD~1 HEAD
@@ -15,15 +15,11 @@ agents/skills/registry-release-qa/scripts/check_registry_changes.sh HEAD~1 HEAD
 
 The script tells you whether the registry QA path applies and prints the mandatory smoke URLs.
 
-## Manual QA Flow
+## Post-deploy evidence
 
-1. Deploy the changed theme.
-2. Purge page cache, CDN, and object cache if present.
-3. Trigger one frontend request so the sync runs.
-4. Validate observability markers and the admin routing assertion endpoint.
-5. Smoke-test every printed URL and record `PASS` or `FAIL`.
+On the deployed revision, purge applicable page, CDN and object caches and trigger a frontend request so sync runs. Record the routing assertion, observability markers and a result for every printed smoke URL.
 
-## PASS Criteria
+## Release criteria
 
 - Registry observability values are present and plausible
 - Routing assertion returns `pass: true`

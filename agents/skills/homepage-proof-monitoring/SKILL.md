@@ -1,6 +1,6 @@
 ---
 name: homepage-proof-monitoring
-description: Reconstruct or finish the fixed 2026-03-11 homepage public-proof monitoring cohort, including its historical proof hooks and pilot-intent review. Use only for that specific launch record; use revenue-learning-loop for current or route-independent post-release measurement.
+description: "Reconstruct the 2026-03-11 homepage proof cohort, historical CTA hooks and pilot-intent contacts."
 ---
 
 # Homepage Proof Monitoring
@@ -8,7 +8,7 @@ description: Reconstruct or finish the fixed 2026-03-11 homepage public-proof mo
 This is a historical adapter for the fixed 2026-03-11 homepage proof release.
 For every current release, use `revenue-learning-loop` instead.
 
-## Run First
+## Cohort checklist
 
 ```bash
 agents/skills/homepage-proof-monitoring/scripts/render-review.sh
