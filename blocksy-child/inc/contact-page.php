@@ -590,6 +590,78 @@ function nexus_get_contact_project_focus_copy() {
 }
 
 /**
+ * Frage und Antwort gehen als lesbarer Teil der bestehenden Nachricht ein.
+ * Mit Konfigurator ist die Projektart bereits bekannt.
+ */
+function hu_contact_guided_questions( $configured_website ) {
+	$questions = [
+		'website' => [
+			'Was steht bei Ihrer Website an?',
+			[ 'Eine neue Website', 'Ein Relaunch', 'Eine einzelne Angebotsseite', 'Ich brauche eine Einschätzung' ],
+		],
+		'landingpage_anfragestrecke' => [
+			'Wo brauchen Sie Unterstützung?',
+			[ 'Landingpage für ein Angebot', 'Mehr passende Anfragen', 'Formular verbessern', 'Anfragen ins CRM übertragen' ],
+		],
+		'tracking' => [
+			'Was soll bei der Messung besser werden?',
+			[ 'Tracking neu einrichten', 'Abweichende Zahlen klären', 'Doppelte Anfragen erkennen', 'Abschlüsse im CRM zuordnen' ],
+		],
+		'implementation_scope' => [
+			'Was braucht Ihre bestehende Website?',
+			[ 'Betreuung übernehmen', 'Regelmäßig warten', 'Fehler beheben', 'Neue Funktionen entwickeln' ],
+		],
+		'energy' => [
+			'Für welche Anlagen suchen Sie Kunden?',
+			[ 'Photovoltaik', 'Wärmepumpen', 'Stromspeicher', 'Mehrere Produkte' ],
+		],
+		'seo' => [
+			'Was fällt Ihnen an Ihrer Website auf?',
+			[ 'Seiten fehlen bei Google', 'Website lädt zu langsam', 'Weniger Besucher', 'Relaunch vorbereiten' ],
+		],
+		'conversion' => [
+			'Wo hakt es bei Ihren Anfragen?',
+			[ 'Zu wenige Anfragen', 'Unpassende Anfragen', 'Abbrüche im Formular', 'Ursache noch unklar' ],
+		],
+		'landingpage' => [
+			'Woher kommen Ihre Besucher?',
+			[ 'Google Ads', 'Facebook oder Instagram', 'Organische Suche', 'Mehrere Quellen' ],
+		],
+		'anfragestrecke' => [
+			'Was möchten Sie zuerst verbessern?',
+			[ 'Mehr Anfragen gewinnen', 'Passendere Anfragen erhalten', 'Herkunft messen', 'Übergabe an den Vertrieb' ],
+		],
+		'takeover' => [
+			'Warum möchten Sie die Betreuung wechseln?',
+			[ 'Bisherige Betreuung endet', 'Technische Probleme', 'Änderungen bleiben liegen', 'Ich möchte den Stand prüfen lassen' ],
+		],
+		'wartung' => [
+			'Welche Website soll ich betreuen?',
+			[ 'Unternehmenswebsite', 'WooCommerce-Shop', 'Mehrere Websites', 'Andere WordPress-Website' ],
+		],
+		'sofortkontakt' => [
+			'Wo gehen Ihre Anfragen bisher ein?',
+			[ 'Im E-Mail-Postfach', 'Im CRM', 'Bei einem Portal', 'An mehreren Stellen' ],
+		],
+		'meta_ads_betreuung' => [
+			'Worum geht es bei Ihren Kampagnen?',
+			[ 'Anfragen sind zu teuer', 'Zu wenige Termine', 'Abschlüsse sind unklar', 'Ich möchte die Betreuung abgeben' ],
+		],
+		'performance' => [
+			'Wann ist Ihre Website zu langsam?',
+			[ 'Beim ersten Aufruf', 'Auf dem Smartphone', 'Beim Ausfüllen des Formulars', 'Im Shop' ],
+		],
+	];
+	if ( $configured_website ) {
+		$questions['website'] = [
+			'Was soll Ihre neue Website leisten?',
+			[ 'Anfragen gewinnen', 'Leistungen vorstellen', 'Bei Google gefunden werden', 'Buchungen ermöglichen' ],
+		];
+	}
+	return $questions;
+}
+
+/**
  * Return the available budget options for implementation and ongoing requests.
  *
  * @return array<string, string>
@@ -1158,9 +1230,10 @@ function nexus_validate_contact_request_payload( $payload ) {
 	$tracking_setup = isset( $payload['tracking_setup'] ) ? mb_substr( sanitize_textarea_field( (string) $payload['tracking_setup'] ), 0, 2000 ) : '';
 	$ad_budget      = isset( $payload['ad_budget'] ) ? sanitize_key( (string) $payload['ad_budget'] ) : '';
 
-	// Das Kurzformular der Ersteinschaetzung fragt keinen Namen: URL und
-	// E-Mail genuegen fuer die ersten drei Befunde.
-	if ( '' === $name && ! $is_first_assessment ) {
+	// Bestehende Formulare (u. a. Server-Side-Tracking) behalten ihre Pflichtfelder.
+	$is_guided = 'guided' === ( $payload['contact_variant'] ?? '' )
+		&& ( in_array( $request_type, [ 'project', 'analysis' ], true ) || ( 'general' === $request_type && 'question' === $focus ) );
+	if ( '' === $name && ! $is_first_assessment && ! $is_guided ) {
 		return new WP_Error( 'missing_name', 'Bitte Ihren Namen angeben.' );
 	}
 
@@ -1191,6 +1264,9 @@ function nexus_validate_contact_request_payload( $payload ) {
 	$name_provided = '' !== $name;
 	if ( ! $name_provided ) {
 		$name = (string) preg_replace( '/^www\./i', '', (string) wp_parse_url( $website_url, PHP_URL_HOST ) );
+		if ( '' === $name ) {
+			$name = 'Kontakt ohne Namen';
+		}
 	}
 
 	$linkedin_url = nexus_validate_contact_optional_url(

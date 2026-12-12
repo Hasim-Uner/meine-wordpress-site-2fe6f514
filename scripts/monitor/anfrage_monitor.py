@@ -45,6 +45,7 @@ STEP_TIMEOUT_MS = 15_000
 
 # Selektoren des Kontaktformulars (page-kontakt.php, assets/js/contact.js).
 FORM = "[data-contact-form]"
+TOPIC_BUTTON = FORM + " [data-contact-topic='website']"
 FOCUS_SELECT = FORM + " [data-contact-focus-select]"
 MESSAGE_FIELD = FORM + " [data-contact-step='message'] textarea[name='message']"
 NEXT_BUTTON = FORM + " [data-contact-next]"
@@ -231,7 +232,9 @@ def run_browser(cfg: Config, run_id: str) -> BrowserOutcome:
             # 2. Formular ausfuellen und absenden. Schritte: Thema -> Nachricht -> Kontakt.
             stage = "formFill"
             page.wait_for_selector(FORM, state="visible")
-            if page.is_visible(FOCUS_SELECT):  # ohne URL-Vorgabe ist der Themenschritt sichtbar
+            if page.is_visible(TOPIC_BUTTON):
+                page.click(TOPIC_BUTTON)
+            elif page.is_visible(FOCUS_SELECT):  # bisherige, ggf. noch gecachte Fassung
                 focus_value = page.eval_on_selector(
                     FOCUS_SELECT,
                     "s => { const o = [...s.options].find(o => o.value && !o.disabled && !o.hidden); return o ? o.value : null; }",

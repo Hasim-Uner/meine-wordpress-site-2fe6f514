@@ -247,6 +247,12 @@ for (const [way, hook] of [['aufgabe', 'cta_whitelabel_hero_task_brief'], ['ange
     await open(page, 1440, `?case=${way}`);
     await page.locator(`[data-track-action="${hook}"]`).click();
     await expect(page.locator('[data-wl-case]')).toHaveValue(way);
+    const choice = page.locator('[name="wl_intent"]:checked');
+    await expect(choice).toHaveValue(way);
+    const alternative = way === 'aufgabe' ? 'vormerken' : 'aufgabe';
+    await page.locator('[name="wl_intent"][value="' + alternative + '"]').check();
+    await expect(page.locator('[data-wl-case]')).toHaveValue(alternative);
+    await page.locator('[name="wl_intent"][value="' + way + '"]').check();
     let received;
     await page.route('**/wp-json/nexus/v1/whitelabel-request', route => {
       received = route.request().postDataJSON();

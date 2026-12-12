@@ -301,6 +301,8 @@ test('product -> contact -> REST -> CRM keeps typed scope and recalculates serve
 
   await page.evaluate(() => { window.NexusContactConfig = { restEndpoint:'/wp-json/nexus/v1/contact-request' }; });
   for (const file of ['nexus-core.js','contact.js']) await page.addScriptTag({ path:path.join(theme,'assets/js',file) });
+  await expect(page.locator('[data-contact-question]')).toHaveText('Was soll Ihre neue Website leisten?');
+  await expect(page.locator('[data-contact-answers]')).not.toContainText('Relaunch');
   await page.locator('[name="message"]').fill('Wir bieten Beratung an und möchten im November starten.');
   await page.locator('[data-contact-next]').click();
   await page.locator('[name="name"]').fill('Fixture Person');

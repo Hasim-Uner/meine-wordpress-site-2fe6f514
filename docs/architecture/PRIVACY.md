@@ -204,6 +204,13 @@ und speichern im WordPress-Backend. Kein Browser-Submit an Drittanbieter.
 | Blog-Abo | Blog-Notify-Route | Pending-Eintrag bis zur Bestätigung, danach `nexus_contact` | Double-Opt-in |
 | Anfragesystem-Analyse | `analysis-submit` | standardmäßig abgeschaltet (`HU_FEATURE_READINESS_SUBMIT`) | – |
 
+Auf `/kontakt/` ist der Name bei der geführten Projektanfrage und Analyse
+optional. Die Kurzfrage fragt ihn nicht ab. Ohne Namen bleibt ein bekannter
+CRM-Name erhalten. Als Anzeigename dient die Website-Domain oder „Kontakt
+ohne Namen“. Ausgewählte Antworten gehen als Teil des Anfragetexts an
+denselben Endpunkt. Sie werden weder separat gespeichert noch an die
+Formularstatistik übergeben.
+
 Die Ersteinschätzung (`/kontakt/?focus=ersteinschaetzung`, Versuch laut
 `docs/experimente/ersteinschaetzung.md`) ist dasselbe Formular am selben
 Endpunkt mit derselben Pflicht-Checkbox. Sie ist ein Kurzformular mit drei

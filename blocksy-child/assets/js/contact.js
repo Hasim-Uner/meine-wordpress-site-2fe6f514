@@ -84,6 +84,85 @@
             'matchtype': 'matchtype'
         };
 
+        var topics = form.querySelector('[data-contact-topics]');
+        var answers = form.querySelector('[data-contact-answers]');
+        var question = form.querySelector('[data-contact-question]');
+        var summary = form.querySelector('[data-contact-summary]');
+        var originalQuestion = question && question.textContent;
+        var questions = {};
+        var renderedFocus = null;
+        var selectedAnswer = '';
+
+        // Ältere Seiten und die eigenständige SST-Anfrage nutzen weiterhin Freitext.
+        if (answers) {
+            try {
+                questions = JSON.parse(answers.dataset.contactAnswers) || {};
+            } catch (error) {
+                questions = {};
+            }
+        }
+
+        function briefing() {
+            var text = messageField ? messageField.value.trim() : '';
+            return selectedAnswer ? (question.textContent + ' ' + selectedAnswer + '\n' + text).trim() : text;
+        }
+
+        function chooseAnswer(value) {
+            selectedAnswer = value;
+            answers.querySelectorAll('button').forEach(function (button) {
+                button.setAttribute('aria-pressed', String(button.value === value));
+            });
+            messageField.required = !value;
+            messageField.minLength = value ? 0 : typeContent[getSelectedType()].messageMinlength;
+            var hint = form.querySelector('[data-contact-mode]');
+            if (hint) hint.textContent = value ? 'Ergänzung optional' : 'Alternativ als Text';
+        }
+
+        function syncBriefing(content) {
+            if (!answers || !question || !focusSelect) return;
+            var focus = focusSelect.value;
+            var prompt = questions[focus];
+            if (renderedFocus !== focus) {
+                renderedFocus = focus;
+                selectedAnswer = '';
+                answers.replaceChildren();
+                question.textContent = prompt ? prompt[0] : originalQuestion;
+                answers.hidden = !prompt;
+                if (prompt) {
+                    prompt[1].forEach(function (label) {
+                        var button = document.createElement('button');
+                        button.type = 'button';
+                        button.className = 'contact-choice';
+                        button.value = label;
+                        button.textContent = label;
+                        button.addEventListener('click', function () {
+                            clearFieldErrors();
+                            chooseAnswer(selectedAnswer === label ? '' : label);
+                        });
+                        answers.appendChild(button);
+                    });
+                }
+            }
+            var mode = form.querySelector('[data-contact-mode]');
+            if (mode) mode.hidden = !prompt;
+            if (prompt) {
+                chooseAnswer(selectedAnswer);
+            } else {
+                messageField.required = true;
+                messageLabel.textContent = content.messageLabel;
+            }
+        }
+
+        // Interne Einstiege behalten nur die bekannten Kampagnenparameter.
+        form.querySelectorAll('[data-contact-link]').forEach(function (link) {
+            var target = new URL(link.href);
+            var current = new URLSearchParams(window.location.search);
+            Object.keys(paramMap).forEach(function (key) {
+                if (current.has(key)) target.searchParams.set(key, current.get(key));
+            });
+            link.href = target.href;
+        });
+
         // ── Auto-scroll to form when type/focus is in URL ──
         if (document.querySelector('[data-contact-autoscroll]')) {
             var formPanel = document.getElementById('kontakt-form');
@@ -144,8 +223,8 @@
                 focusLabel: 'Vorhaben',
                 focusHelp: 'Wählen Sie, was Ihrem Vorhaben am nächsten kommt.',
                 messageLabel: 'Kurzbeschreibung',
-                messageHelp: 'Welche URL ist relevant? Was ist das Angebot? Wo verliert das System heute Anfragen oder Klarheit?',
-                messagePlaceholder: '1. Website: Welche URL ist relevant?\n2. Angebot: Was verkaufen Sie und an wen?\n3. Engpass: Was soll die Seite besser leisten?',
+                messageHelp: 'Was möchten Sie klären? Ein oder zwei Sätze genügen.',
+                messagePlaceholder: 'Wir bekommen zu wenige passende Anfragen und wissen nicht, woran es liegt.',
                 submitLabel: 'Projekt anfragen',
                 messageMinlength: 24,
                 timelineLabel: 'Zeitfenster',
@@ -367,10 +446,11 @@
 
             var scrollTarget = form.querySelector('.contact-flow-progress') || step;
             if (scrollTarget && typeof scrollTarget.scrollIntoView === 'function') {
-                scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                scrollTarget.scrollIntoView({ block: 'start', behavior: 'instant' });
             }
 
             var target =
+                step.querySelector('.contact-step-head[tabindex]') ||
                 step.querySelector('input[type="radio"]:checked') ||
                 step.querySelector('select, textarea, input:not([type="hidden"])') ||
                 step;
@@ -402,6 +482,12 @@
             var currentStep = activeSteps[currentFlowIndex];
             var currentKey = currentStep ? currentStep.getAttribute('data-contact-step') : '';
             var currentLabel = currentStep ? currentStep.getAttribute('data-contact-step-label') : '';
+            if (summary && currentKey === 'identity') {
+                var topic = focusSelect.selectedOptions[0];
+                var timing = timelineSelect && timelineSelect.value ? timelineSelect.selectedOptions[0].textContent : '';
+                summary.textContent = [summary.dataset.contactSummary || (topic && topic.textContent), selectedAnswer, timing].filter(Boolean).join(' · ');
+                summary.hidden = !summary.textContent;
+            }
             if (currentKey) emitContactFlow('step_' + currentKey);
             var total = activeSteps.length;
             var percentage = Math.round(((currentFlowIndex + 1) / total) * 100);
@@ -413,7 +499,7 @@
             // musste die Auswahl erst aendern, um weiterzukommen. Liegt schon ein
             // Wert vor, gibt es deshalb den Weiter-Button — sichtbar, korrigierbar,
             // ein Klick.
-            var needsManualNext = currentKey === 'message' || contactFlowStepHasValue(currentStep);
+            var needsManualNext = currentKey === 'message' || (!topics && contactFlowStepHasValue(currentStep));
 
             if (flowStepLabel) {
                 flowStepLabel.textContent = 'Schritt ' + (currentFlowIndex + 1) + ' von ' + total + (currentLabel ? ' - ' + currentLabel : '');
@@ -495,7 +581,7 @@
             } else if (stepKey === 'message') {
                 var content = typeContent[getSelectedType()];
                 var minLength = content ? content.messageMinlength : 24;
-                var messageValue = messageField ? messageField.value.trim() : '';
+                var messageValue = briefing();
 
                 if (isWebsiteMissing()) {
                     firstInvalid = setFieldError('website_url', getWebsiteRequiredMessage()) || websiteField;
@@ -508,7 +594,7 @@
                 var consentInput = form.querySelector('input[name="consent"]');
                 var emailValue = emailField ? emailField.value.trim() : '';
 
-                if (nameField && !nameField.value.trim()) {
+                if (nameField && nameField.required && !nameField.value.trim()) {
                     firstInvalid = setFieldError('name', 'Bitte Ihren Namen angeben.') || nameField;
                 } else if (!emailValue || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
                     firstInvalid = setFieldError('email', 'Bitte eine gültige E-Mail-Adresse angeben.') || emailField;
@@ -615,7 +701,7 @@
             var messageMinlen = 24;
             var content = typeContent[getSelectedType()];
             if (content) messageMinlen = content.messageMinlength;
-            var msgVal = messageField ? messageField.value.trim() : '';
+            var msgVal = briefing();
             if (!messageOptional && (!msgVal || msgVal.length < messageMinlen)) {
                 var ctrl = setFieldError('message', 'Bitte Ihr Anliegen kurz und konkret beschreiben (mind. ' + messageMinlen + ' Zeichen).');
                 errors.push({ field: 'message', message: 'Bitte Ihr Anliegen kurz beschreiben.' });
@@ -624,7 +710,7 @@
 
             // name
             var nameField = form.querySelector('[name="name"]');
-            if (nameField && !nameField.value.trim()) {
+            if (nameField && nameField.required && !nameField.value.trim()) {
                 var ctrl = setFieldError('name', 'Bitte Ihren Namen angeben.');
                 errors.push({ field: 'name', message: 'Bitte Ihren Namen angeben.' });
                 if (!firstInvalid) firstInvalid = ctrl || nameField;
@@ -745,6 +831,7 @@
                 payload[key] = typeof value === 'string' ? value.trim() : value;
             });
 
+            if (selectedAnswer) payload.message = briefing();
             payload = mergeSessionAttribution(payload);
             attributionFields.forEach(function (key) {
                 var field = form.elements.namedItem(key);
@@ -906,6 +993,7 @@
                 messageField.minLength = content.messageMinlength;
             }
 
+            syncBriefing(content);
             currentSubmitLabel = projectFocusCopy ? content.submitLabel : (scopedSubmitLabel || content.submitLabel);
 
             if (submitButton && !submitButton.disabled) {
@@ -949,6 +1037,19 @@
                     scheduleContactAutoAdvance('focus');
                 }
             });
+        }
+
+        if (topics && focusSelect) {
+            topics.querySelectorAll('[data-contact-topic]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    if (isSubmitting) return;
+                    focusSelect.value = button.dataset.contactTopic;
+                    syncFormExperience();
+                    goToNextContactFlowStep();
+                });
+            });
+            focusSelect.closest('[data-contact-field]').hidden = true;
+            topics.hidden = false;
         }
 
         if (flowNextButton) {
@@ -1035,6 +1136,7 @@
                     // nicht als Fehler zaehlen, falls danach etwas wirft.
                     emitContactFlow('form_submitted');
                     form.reset();
+                    renderedFocus = null;
                     syncFormExperience();
                     setContactFlowStep(0);
 

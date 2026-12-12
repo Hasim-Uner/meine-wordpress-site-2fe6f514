@@ -131,11 +131,19 @@ Endpunkt, Anfragefelder, Typ-/Fokuswerte und Tracking-Actions bleiben erhalten.
 
 ### Kontakt: sechs Vorhaben (seit 2026-11-19)
 
-Das Feld „Vorhaben“ der Projektanfrage zeigt sechs Optionen statt fünfzehn.
-Quelle: `nexus_get_contact_project_focus_groups()` in
-`blocksy-child/inc/contact-page.php`; das Label des Gruppen-Schlüssels ist der
-sichtbare Text und zugleich das Thema in Mail, CRM (`_nexus_contact_focus_label`)
-und Aktivität.
+Sechs Gruppen aus `nexus_get_contact_project_focus_groups()` bestimmen
+die Werte im nativen Auswahlfeld, im CRM und in den Mails. Mit JavaScript
+zeigt die Kontaktseite dafür sechs kürzer beschriftete Schaltflächen und
+zwei direkte Links zu technischem SEO und zur White-Label-Anfrage.
+Ein vorgewählter Fokus überspringt die Themenwahl.
+
+`hu_contact_guided_questions()` liefert die zum Fokus passende Frage.
+Eine Auswahl genügt. Frage, Antwort und optionaler Freitext bilden gemeinsam
+`message`. Alternativ bleibt die reine Texteingabe möglich. Der Website-Rechner
+führt direkt zur Frage nach dem Ziel. Eine vorausgefüllte Ausgangslage aus
+der Fallstudie und ein konfiguriertes Energie-Angebot behalten ihr Briefing.
+Die Kurzfrage unter `/kontakt/?kurzfrage=1` nutzt `general` und `question`
+in einem Schritt mit Nachricht, E-Mail und Einwilligung.
 
 | Option | Gruppen-Schlüssel (Auswahl in der Liste) | Frühere `focus`-Werte, die sie vorauswählen |
 | --- | --- | --- |
@@ -151,8 +159,8 @@ Website-/Solar-Umfang, Mail- und CRM-Label wie bisher); die Option zeigt nur
 das Gruppen-Label. Fokuswerte ohne `project` (`ongoing_scope`, `support`,
 `existing_client`, `audit_scope`, `question`, `cooperation`) senden den
 Gruppen-Schlüssel. `?type=` `audit`, `implementation`, `ongoing`, `general`
-und `client` öffnen die Projektanfrage; sichtbar bleiben nur `project`,
-`analysis` (Conversion-Analyse, eigene Themenliste) und die Ersteinschätzung.
+und `client` öffnen ohne `kurzfrage=1` weiterhin die Projektanfrage.
+Die Conversion-Analyse und die Ersteinschätzung behalten ihre eigenen Einstiege.
 Der Server nimmt alle bisherigen Typen und Fokuswerte weiter an.
 
 ### Kontakt: angebotsgebundener Fokus (seit 2026-12-12)

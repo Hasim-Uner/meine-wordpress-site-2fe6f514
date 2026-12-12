@@ -423,7 +423,10 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   Bei der Anfragestrecke ist serverseitiges Tracking nur in der Variante
   mit CRM-Anbindung enthalten.
 - **`/kontakt/`** (`page-kontakt.php`): Anfrage-Intake, siehe „Anfragewege“.
-  Seit 2026-11-19 sechs Vorhaben statt fünfzehn; alte `?focus=`/`?type=`-Links
+  Die Themenwahl zeigt sechs Vorhaben sowie Links für SEO und Agenturen.
+  Je nach Thema reicht ein Klick auf die passende Antwort oder eine eigene
+  Beschreibung. Der Name ist optional. `?kurzfrage=1` öffnet direkt das
+  Kurzformular für eine allgemeine Frage. Alte `?focus=`/`?type=`-Links
   wählen die passende Option vor (Mapping in `CONVERSION_ROUTING.md`, „Kontakt:
   sechs Vorhaben“). Fallstudie: Messgerät führt primär zum Marktcheck,
   sekundär zur Anfragestrecke; CRM-Preis ohne „wie in diesem Fall“.
@@ -437,15 +440,14 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   Angebot“ als eigenständiges Thema und behält es für Formular, Mail und CRM
   bei. Die Eingabehilfe fragt nach Angebot, geplanter Besucherquelle und
   gewünschtem Termin. Die Themenwahl wird übersprungen; bestehende Nachrichten-
-  und Kontaktschritte bleiben, ohne neue Formularfelder oder CRM-Metakeys.
+  und Kontaktschritte bleiben ohne neue CRM-Metakeys erhalten.
   Termin- und E-Mail-Alternative sind bereits in der Einleitung erreichbar;
   der Termin nutzt weiterhin den vorhandenen Link und Hook mit der Section
   `contact_intro`, der Link am Formularabschluss bleibt erhalten.
-  Bis 820 px folgt das Formular direkt auf Titel und Einleitung; Ablauf,
+  Bis 820 px folgt das Formular direkt auf Titel und Einleitung,
   andere Einstiege und E-Mail stehen darunter. Direkt unter der H1 steht auf
   jeder Variante „Was passiert danach?“ (Antwortzeit aus dem Kanon). In der
-  Aktionsleiste ist „Lieber direkt Termin buchen →“ ein Sekundär-Button über
-  der Antwortzeit-Zeile. `/kontakt/?focus=ersteinschaetzung` ist ein
+  Aktionsleiste steht beim Absenden der Link „Lieber direkt Termin buchen →“. `/kontakt/?focus=ersteinschaetzung` ist ein
   Kurzformular mit drei Feldern (URL, Ziel, E-Mail) und Datenschutz-Checkbox,
   Button „Drei Befunde anfordern“, ohne Name; `request_type=ersteinschaetzung`
   bleibt das Unterscheidungsmerkmal im Backend.
@@ -472,7 +474,8 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   abweichenden Endkundenumfangs außerhalb des Vergleichs. Fehler/Änderung
   steht im Ablauf, Ausstieg in der Absicherung; die fünf übrigen FAQ-Antworten
   einschließlich `kapazitaet` stammen aus dem gemeinsamen FAQ-Kanon.
-  Formular-Markup und Formular-JS bleiben unverändert: REST
+  Die Agentur kann den vorausgewählten Anlass im Formular ändern.
+  Die Aufgabenbeschreibung passt sich der Auswahl an. Unverändert bleiben REST
   `nexus/v1/whitelabel-request`, Honeypot, Fehlerliste, Zugänge, Mail-Fallback,
   `?case=aufgabe`, `angebotsphase`, `vormerken`. Mobiler Sticky-CTA nach dem
   Hero, verborgen während das Formular im Bild ist. Preise und Antwortzeit

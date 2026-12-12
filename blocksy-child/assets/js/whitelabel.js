@@ -510,12 +510,18 @@
 		}
 		var taskError = (caseTexts.aufgabe && caseTexts.aufgabe.error) || 'Bitte die Aufgabe kurz beschreiben. Vier Zeilen genügen.';
 
+		var intent = form.querySelector('[data-wl-intent]');
 		var setCase = function (value) {
 			var texts = caseTexts[value];
-			if (!caseField || !texts) {
+			if (!caseField || !Object.prototype.hasOwnProperty.call(caseTexts, value) || !texts) {
 				return;
 			}
 			caseField.value = value;
+			if (intent) {
+				intent.querySelectorAll('input').forEach(function (radio) {
+					radio.checked = radio.value === value;
+				});
+			}
 			if (caseLabel && texts.label) caseLabel.textContent = texts.label;
 			if (taskLabel && texts.field) taskLabel.textContent = texts.field;
 			if (taskField && texts.placeholder) taskField.setAttribute('placeholder', texts.placeholder);
@@ -537,6 +543,13 @@
 			}
 		};
 
+		if (intent && caseTexts.aufgabe) {
+			intent.hidden = false;
+			intent.addEventListener('change', function (event) {
+				if (!isSubmitting) setCase(event.target.value);
+			});
+		}
+		setCase('aufgabe');
 		setCase(readCaseFromUrl());
 
 		var showErrors = function (messages) {

@@ -26,13 +26,21 @@ $response_window      = function_exists( 'hu_response_promise' ) ? hu_response_p
 $requested_focus      = isset( $_GET['focus'] ) ? sanitize_key( wp_unslash( $_GET['focus'] ) ) : '';
 $requested_type       = isset( $_GET['type'] ) ? sanitize_key( wp_unslash( $_GET['type'] ) ) : '';
 
-// Sichtbar sind drei Formulare: Projektanfrage, Website-Analyse
+// Die Kurzfrage nutzt das vorhandene Paar general/question. Alte Links
+// mit type=general behalten ihre bisherige Zuordnung zur Projektanfrage.
+$is_question = isset( $_GET['kurzfrage'] ) && '1' === $_GET['kurzfrage'];
+if ( $is_question ) {
+	$requested_type  = 'general';
+	$requested_focus = 'question';
+}
+
+// Reguläre Einstiege: Projektanfrage, Website-Analyse
 // (?type=analysis, Conversion-Analyse) und die Ersteinschaetzung. Fruehere
 // Typen aus alten Links (audit, implementation, ongoing, general, client)
 // fuehren seit dem 19.11.2026 in die Projektanfrage; der Server nimmt sie
 // fuer zwischengespeicherte Formulare weiter an.
 $public_request_types = array_merge( [ 'project', 'analysis' ], function_exists( 'hu_first_assessment_key' ) ? [ hu_first_assessment_key() ] : [] );
-if ( isset( $request_type_options[ $requested_type ] ) && ! in_array( $requested_type, $public_request_types, true ) ) {
+if ( ! $is_question && isset( $request_type_options[ $requested_type ] ) && ! in_array( $requested_type, $public_request_types, true ) ) {
 	$requested_type = 'project';
 }
 $selected_type = isset( $request_type_options[ $requested_type ] ) ? $requested_type : 'project';
@@ -103,10 +111,10 @@ if ( 'project' === $selected_type ) {
 $hero_titles = [
 	'audit'          => 'Was soll zuerst fachlich geprüft werden?',
 	'analysis'       => 'Was soll auf Ihrer Website klarer werden?',
-	'project'        => 'Worum geht es bei Ihrem Projekt?',
+	'project'        => 'Ihre Anfrage landet bei mir.',
 	'implementation' => 'Was soll technisch sauber umgesetzt werden?',
 	'ongoing'        => 'Was soll planbar besser werden?',
-	'general'        => 'Worum geht es?',
+	'general'        => 'Ihre Frage an mich.',
 	'client'         => 'Was ist der nächste sinnvolle Schritt?',
 ];
 $submit_labels = [
@@ -115,7 +123,7 @@ $submit_labels = [
 	'project'        => 'Projekt anfragen',
 	'implementation' => 'Umsetzung anfragen',
 	'ongoing'        => 'Weiterentwicklung anfragen',
-	'general'        => 'Anfrage senden',
+	'general'        => 'Frage senden',
 	'client'         => 'Kundenanliegen senden',
 ];
 
@@ -127,14 +135,11 @@ $show_timeline_field = in_array( $selected_type, [ 'analysis', 'project', 'imple
 $show_budget_field   = in_array( $selected_type, [ 'project', 'implementation', 'ongoing' ], true );
 $is_scoped_focus     = '' !== $selected_focus;
 $visible_step_count  = 3 - ( $is_scoped_focus ? 1 : 0 );
-$form_title          = $is_scoped_focus ? 'Zwei kurze Schritte. Direkte fachliche Einordnung.' : 'Drei kurze Schritte. Klare Anfrage statt langem Briefing.';
-$form_intro          = $is_scoped_focus ? 'Seite, Engpass, Ziel – mehr brauche ich für den ersten fachlichen Check nicht.' : 'Nur die Angaben, die ich für eine erste fachliche Einordnung wirklich brauche.';
-$message_step_title  = $is_scoped_focus ? 'Wo liegt der Engpass?' : 'Was soll messbar besser werden?';
+$message_step_title  = 'Was möchten Sie erreichen?';
 $message_label       = 'Ausgangslage und Ziel';
 $message_help        = 'Nennen Sie Seite, Angebot und Engpass. Das reicht für eine erste fachliche Einordnung.';
 $message_placeholder = '';
 $project_focus_copy  = nexus_get_contact_project_focus_copy();
-$form_eyebrow        = 'Projektbriefing';
 $page_classes        = 'site-main doku contact-page' . ( $is_scoped_focus ? ' contact-page--scoped' : '' );
 $website_placeholder = 'https://example.de';
 
@@ -148,58 +153,40 @@ $energy_scope = nexus_get_energy_request_scope( [
 if ( is_wp_error( $energy_scope ) ) { $energy_scope = []; }
 if ( 'energy' === $selected_focus ) {
 	$hero_title = 'Ihr Anfragesystem für Solar und Wärmepumpe.';
-	$form_intro = 'Beschreiben Sie Ihr Zielgebiet, Ihre bisherigen Anfragequellen und den gewünschten Start.';
 	$message_step_title = 'Welche Anfragen möchten Sie gewinnen?';
 	$submit_label = 'Anfragesystem anfragen';
 } elseif ( 'sofortkontakt' === $selected_focus ) {
 	$hero_title = 'Vorhandene Anfragen schneller bearbeiten.';
-	$form_intro = 'Beschreiben Sie, wo Ihre Anfragen eingehen, welches CRM Sie nutzen und wer zurückruft.';
 	$message_step_title = 'Wo kommen Ihre Anfragen heute an?';
 	$submit_label = 'Sofortkontakt anfragen';
 }
 if ( 'website' === $selected_focus ) {
-	$hero_title = 'Was soll Ihre Anfrage-Website können?';
-	$form_title = empty( $website_scope ) ? 'Zwei kurze Schritte zu Ihrer Website-Anfrage.' : 'Ihr Umfang steht. Zwei kurze Schritte zur Anfrage.';
-	$form_intro = 'Beschreiben Sie kurz Ihr Angebot und den gewünschten Starttermin.';
+	$hero_title = 'Ihre neue Website.';
 	$message_step_title = 'Was bieten Sie an, und bis wann soll die Website stehen?';
 	$submit_label = 'Website-Projekt anfragen';
 } elseif ( 'landingpage' === $selected_focus ) {
 	$hero_title = 'Eine Landingpage für Ihr Angebot.';
-	$form_title = 'Zwei kurze Schritte zu Ihrer Landingpage-Anfrage.';
-	$form_intro = 'Beschreiben Sie Ihr Angebot, die geplante Besucherquelle und den gewünschten Termin.';
 	$message_step_title = 'Welches Angebot soll die Landingpage verkaufen?';
 } elseif ( 'anfragestrecke' === $selected_focus ) {
 	$hero_title = 'Ihre Anfragestrecke: von der Seite bis zum Vertrieb.';
-	$form_title = 'Zwei kurze Schritte zu Ihrer Anfragestrecke.';
-	$form_intro = 'Beschreiben Sie Ihr Angebot, woher Anfragen heute kommen und welches CRM Sie nutzen. Ihre Anfrage ist unverbindlich.';
 	$message_step_title = 'Für welches Angebot sollen Anfragen kommen?';
 } elseif ( 'takeover' === $selected_focus ) {
 	$hero_title = 'Ihre bestehende WordPress-Website übernehmen.';
-	$form_title = 'Zwei kurze Schritte zum Übernahme-Check.';
-	$form_intro = 'Beschreiben Sie Ihre Website und den Anlass der Übernahme. Ihre Anfrage ist unverbindlich.';
 	$message_step_title = 'Welche Website soll übernommen werden?';
 } elseif ( 'wartung' === $selected_focus ) {
 	$hero_title = 'WordPress-Wartung mit Anfrage-Test.';
-	$form_title = 'Zwei kurze Schritte zur Wartungsanfrage.';
-	$form_intro = 'Nennen Sie Ihre Website und kurz, worauf ich bei der Wartung achten soll. Ich melde mich zu Ihrer Anfrage und zum möglichen Start.';
 	$message_step_title = 'Welche Website soll gewartet werden?';
 } elseif ( 'meta_ads_betreuung' === $selected_focus ) {
 	// Laufende Kampagnen statt Projektbudget: das Werbebudget ersetzt den
 	// Budgetrahmen, der Marktcheck-Einstieg entfaellt (CONVERSION_ROUTING.md).
 	$hero_title = 'Ihre laufenden Meta-Kampagnen besprechen.';
-	$form_title = 'Zwei kurze Schritte zum Gespräch über Ihre Kampagnen.';
-	$form_intro = 'Beschreiben Sie, welche Kampagnen laufen, wo Sie montieren und wie Anfragen heute bei Ihrem Vertrieb ankommen. Den Preis halte ich vor dem Start schriftlich fest.';
 	$message_step_title = 'Was läuft heute in Ihrem Werbekonto?';
 	$show_budget_field  = false;
 } elseif ( 'tracking' === $selected_focus && 'project' === $selected_type ) {
-	$hero_title = 'Worum geht es bei Ihrem Tracking-Projekt?';
-	$form_title = 'Zwei kurze Schritte zu Ihrer Tracking-Anfrage.';
-	$form_intro = 'Beschreiben Sie kurz Ihre Website, genutzte Systeme (GA4, GTM, Ads) und Ihr Messziel. Ihre Anfrage ist unverbindlich.';
+	$hero_title = 'Ihr Tracking-Projekt.';
 	$message_step_title = 'Was soll gemessen oder bereinigt werden?';
 } elseif ( 'seo' === $selected_focus && 'project' === $selected_type ) {
 	$hero_title = 'Technisches SEO für Ihre WordPress-Website.';
-	$form_title = 'Zwei kurze Schritte zu Ihrer SEO-Projektanfrage.';
-	$form_intro = 'Beschreiben Sie die betroffenen Seiten und das beobachtete Problem. Ihre Anfrage ist unverbindlich; Umfang und Preis klären wir vor dem Start.';
 	$message_step_title = 'Welche Seiten machen Probleme?';
 }
 
@@ -218,8 +205,6 @@ $is_offer_focus      = 'project' === $selected_type && in_array( $selected_focus
 if ( $is_first_assessment ) {
 	$hero_title   = hu_first_assessment_text( 'title' );
 	$submit_label = hu_first_assessment_text( 'submit' );
-	$form_eyebrow = hu_first_assessment_text( 'label' );
-	$form_title   = hu_first_assessment_text( 'card_title' );
 }
 
 // Kopf "Was passiert danach?" auf jeder Variante. Antwortzeit aus dem Kanon;
@@ -227,8 +212,10 @@ if ( $is_first_assessment ) {
 $after_text = 'Ich lese jede Anfrage selbst und antworte ' . $response_window . ' — mit Rückfragen oder einem Festpreis.';
 if ( $is_first_assessment ) {
 	$after_text .= ' Die ' . hu_first_assessment_text( 'label' ) . ' ist kostenlos und verpflichtet zu nichts.';
-} elseif ( 'project' === $selected_type ) {
-	$after_text .= ' Die Anfrage ist unverbindlich. Ein Projekt beginnt erst nach Ihrer Zusage.';
+} elseif ( $is_question ) {
+	$after_text = 'Ich antworte Ihnen persönlich ' . $response_window . '.';
+} else {
+	$after_text = 'Ich bin Haşim Üner und antworte Ihnen persönlich ' . $response_window . '. Die Anfrage ist unverbindlich.';
 }
 
 // URL aus dem Feld der Startseite (?url=…). "beispiel.de" ohne Schema wird
@@ -254,6 +241,23 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 		$prefill_message = 'Ausgangslage: ' . $situation_options[ $situation_key ] . "\n";
 	}
 }
+
+// Bei bereits bekannter Ausgangslage keine zweite, konkurrierende Auswahl.
+$questions = hu_contact_guided_questions( ! empty( $website_scope ) );
+if ( $prefill_message || $energy_scope ) {
+	$questions = [];
+}
+if ( $is_scoped_focus ) {
+	$questions = array_intersect_key( $questions, [ $selected_focus => true ] );
+}
+$topic_cards = [
+	'website'                    => [ 'Website & WordPress', 'Neubau oder Relaunch' ],
+	'landingpage_anfragestrecke' => [ 'Mehr Anfragen', 'Landingpage, Formular oder CRM' ],
+	'tracking'                   => [ 'Tracking & Messung', 'Anfragen und Kampagnen messen' ],
+	'implementation_scope'       => [ 'Bestehende Website', 'Übernahme, Wartung oder Ausbau' ],
+	'energy'                     => [ 'Solar & Wärmepumpe', 'Eigene Anfragen gewinnen' ],
+	'analyse_sonstiges'          => [ 'Noch nicht sicher', 'Ihr Anliegen in eigenen Worten' ],
+];
 ?>
 
 <div class="<?php echo esc_attr( $page_classes ); ?>" data-track-section="contact_page">
@@ -267,11 +271,6 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 					<p class="contact-after__label">Was passiert danach?</p>
 					<p class="contact-after__text"><?php echo esc_html( $after_text ); ?></p>
 				</div>
-				<?php if ( $is_offer_focus ) : ?>
-				<p class="contact-lead">Facebook und Instagram für PV-Betriebe: kurz einordnen, was läuft, direkt bei mir landen.</p>
-				<?php elseif ( ! $is_first_assessment ) : ?>
-				<p class="contact-lead">WordPress, Tracking, Conversion oder technisches SEO: kurz einordnen, Engpass benennen, direkt bei mir landen.</p>
-				<?php endif; ?>
 				<p class="contact-alternatives">
 					<a href="<?php echo esc_url( $calendar_url ); ?>" data-track-action="cta_click_contact_call_superflow" data-track-category="contact" data-track-section="contact_intro">Termin wählen</a>
 					<span>oder</span>
@@ -280,12 +279,6 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 			</div>
 
 			<div class="contact-intro__mehr">
-				<div class="contact-intro__facts" aria-label="Ablauf">
-					<p><span>01</span><strong>Einordnen</strong> Kontext statt langem Briefing-Fragebogen.</p>
-					<p><span>02</span><strong>Prüfen</strong> Ich lese jede Anfrage selbst.</p>
-					<p><span>03</span><strong>Antwort</strong> Persönlich <?php echo esc_html( $response_window ); ?>.</p>
-				</div>
-
 				<?php // Die Weiche steht immer da: auch wer über einen Angebotslink kommt, kann eine Agentur sein. ?>
 				<nav class="contact-route-list" aria-label="Andere Einstiege">
 					<p class="contact-route-list__label">Andere Einstiege</p>
@@ -303,17 +296,10 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 			</div>
 		</aside>
 
-		<section class="contact-form-panel" id="kontakt-form" aria-labelledby="contact-form-title">
-			<header class="contact-section-head">
-				<div class="contact-section-head__meta">
-					<p class="contact-section-head__eyebrow"><?php echo esc_html( $form_eyebrow ); ?></p>
-					<p class="contact-section-head__trust"><span aria-hidden="true">●</span> Persönlich geprüft · Antwort <?php echo esc_html( $response_window ); ?></p>
-				</div>
-				<h2 id="contact-form-title"><?php echo esc_html( $form_title ); ?></h2>
-				<?php if ( ! $is_first_assessment ) : ?>
-				<p><?php echo esc_html( $form_intro ); ?></p>
-				<?php endif; ?>
-			</header>
+		<section class="contact-form-panel" id="kontakt-form" aria-label="Kontaktformular">
+			<?php if ( $is_first_assessment ) : ?>
+				<h2 class="contact-step-head"><?php echo esc_html( hu_first_assessment_text( 'card_title' ) ); ?></h2>
+			<?php endif; ?>
 
 			<div class="contact-error-summary is-hidden" role="alert" aria-live="assertive" data-contact-error-summary tabindex="-1">
 				<p class="contact-error-summary__title">Bitte prüfen Sie folgende Angaben:</p>
@@ -321,9 +307,12 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 			</div>
 
 			<form class="contact-form contact-form--superflow" data-contact-form
-				data-contact-events-variant="<?php echo esc_attr( $is_first_assessment ? 'kurz' : ( $is_scoped_focus ? 'mit_thema' : 'ohne_thema' ) ); ?>"
+				data-contact-events-variant="<?php echo esc_attr( ( $is_first_assessment || $is_question ) ? 'kurz' : ( $is_scoped_focus ? 'mit_thema' : 'ohne_thema' ) ); ?>"
 				<?php if ( 'project' === $selected_type ) : ?>data-contact-focus-copy="<?php echo esc_attr( wp_json_encode( $project_focus_copy ) ); ?>"<?php endif; ?>
 				action="<?php echo esc_url( $rest_endpoint ); ?>" method="post" novalidate>
+				<?php if ( ! $is_first_assessment ) : ?>
+				<input type="hidden" name="contact_variant" value="guided">
+				<?php endif; ?>
 				<?php if ( $is_offer_focus ) : ?>
 				<p class="contact-website-scope" data-offer-scope><?php echo esc_html( 'Vorhaben: ' . $public_focus_options[ $selected_focus ]['label'] ); ?></p>
 				<?php endif; ?>
@@ -364,7 +353,7 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 				<input type="hidden" name="matchtype" id="matchtype" value="">
 				<input type="radio" name="request_type" value="<?php echo esc_attr( $selected_type ); ?>" data-contact-type-input checked required hidden>
 
-				<?php if ( ! $is_first_assessment ) : ?>
+				<?php if ( ! $is_first_assessment && ! $is_question ) : ?>
 				<div class="contact-flow-progress" aria-label="Fortschritt">
 					<div>
 						<span data-contact-step-label><?php echo esc_html( sprintf( 'Schritt 1 von %d', $visible_step_count ) ); ?></span>
@@ -375,9 +364,16 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 				<?php endif; ?>
 
 				<div class="contact-flow-stage">
-					<?php if ( $is_first_assessment ) : // Kurzvariante: ein Schritt, drei Felder. Thema und Typ sind fest, der Name entfällt. Ohne data-contact-step-label: contact.js nutzt das Attribut für die Fortschrittszeile. ?>
-					<input type="hidden" name="focus" value="<?php echo esc_attr( $selected_type ); ?>">
+					<?php if ( $is_first_assessment || $is_question ) : // Kurzvariante: ein Schritt. Thema und Typ sind fest, der Name entfällt. Ohne data-contact-step-label: contact.js nutzt das Attribut für die Fortschrittszeile. ?>
+					<input type="hidden" name="focus" value="<?php echo esc_attr( $is_question ? 'question' : $selected_type ); ?>">
 					<section class="contact-flow-step contact-flow-step--short" data-contact-step="message">
+						<?php if ( $is_question ) : ?>
+						<div class="contact-field" data-contact-field="message">
+							<label class="contact-step-head" for="contact-message">Was möchten Sie wissen?</label>
+							<textarea id="contact-message" name="message" rows="3" required minlength="18" aria-describedby="contact-message-error" data-contact-message></textarea>
+							<p class="contact-field__error is-hidden" id="contact-message-error" aria-live="polite"></p>
+						</div>
+						<?php else : ?>
 						<div class="contact-field" data-contact-field="website_url">
 							<label for="contact-website"><?php echo esc_html( hu_first_assessment_text( 'website_label' ) ); ?></label>
 							<input id="contact-website" name="website_url" type="url" autocomplete="url" inputmode="url" placeholder="<?php echo esc_attr( $website_placeholder ); ?>" value="<?php echo esc_attr( $prefill_url ); ?>" required aria-describedby="contact-website-error" data-contact-website data-contact-required-error="<?php echo esc_attr( hu_first_assessment_text( 'website_missing' ) ); ?>">
@@ -387,6 +383,7 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 							<label for="contact-message"><?php echo esc_html( hu_first_assessment_text( 'goal_label' ) ); ?> <span><?php echo esc_html( hu_first_assessment_text( 'goal_hint' ) ); ?></span></label>
 							<input id="contact-message" name="message" type="text" maxlength="<?php echo esc_attr( (string) HU_FIRST_ASSESSMENT_GOAL_MAXLENGTH ); ?>" data-contact-message data-contact-message-optional>
 						</div>
+						<?php endif; ?>
 						<div class="contact-field" data-contact-field="email">
 							<label for="contact-email">E-Mail</label>
 							<input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="contact-email-error"<?php echo '' !== $prefill_url ? ' autofocus' : ''; // raw-ok -- static attribute. ?>>
@@ -400,7 +397,26 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 					</section>
 					<?php else : ?>
 					<section class="contact-flow-step" data-contact-step="focus" data-contact-step-label="Thema" <?php echo $is_scoped_focus ? 'data-contact-step-skip="true"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static boolean attribute ?>>
-						<div class="contact-step-head"><span>01</span><p><?php echo esc_html( 'project' === $selected_type ? 'Was steht an?' : 'Worum geht es?' ); ?></p></div>
+						<h2 class="contact-step-head" tabindex="-1">Wobei kann ich helfen?</h2>
+						<?php if ( ! $is_scoped_focus ) : ?>
+						<div class="contact-choices" data-contact-topics hidden>
+							<?php foreach ( $public_focus_options as $key => $option ) :
+								$card = 'project' === $selected_type ? ( $topic_cards[ $key ] ?? [] ) : [];
+								?>
+								<button type="button" class="contact-choice" data-contact-topic="<?php echo esc_attr( $key ); ?>">
+									<span><?php echo esc_html( $card[0] ?? $option['label'] ); ?>
+									<?php if ( isset( $card[1] ) ) : ?><small><?php echo esc_html( $card[1] ); ?></small><?php endif; ?></span>
+								</button>
+							<?php endforeach; ?>
+							<?php if ( 'project' === $selected_type ) : ?>
+							<a class="contact-choice" href="<?php echo esc_url( home_url( '/kontakt/?type=project&focus=seo' ) ); ?>" data-contact-link><span>Technisches SEO<small>Google, Indexierung oder Ladezeit</small></span></a>
+							<a class="contact-choice" href="<?php echo esc_url( $agency_url ); ?>" data-contact-link data-track-action="contact_route_agency" data-track-category="contact" data-track-section="contact_routes"><span>Für Agenturen<small>White-Label für Kundenprojekte</small></span></a>
+							<?php endif; ?>
+						</div>
+						<?php if ( 'project' === $selected_type ) : ?>
+						<a class="contact-quick" href="<?php echo esc_url( home_url( '/kontakt/?kurzfrage=1' ) ); ?>" data-contact-link>Nur eine kurze Frage</a>
+						<?php endif; ?>
+						<?php endif; ?>
 						<div class="contact-field" data-contact-field="focus">
 							<label for="contact-focus" data-contact-focus-label><?php echo esc_html( 'project' === $selected_type ? 'Vorhaben' : 'Welcher Bereich soll zuerst geprüft werden?' ); ?></label>
 							<p id="contact-focus-help" class="contact-field__help" data-contact-focus-help>Wählen Sie, was Ihrem Vorhaben am nächsten kommt.</p>
@@ -415,18 +431,20 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 					</section>
 
 					<section class="contact-flow-step" data-contact-step="message" data-contact-step-label="Ausgangslage">
-						<div class="contact-step-head"><span><?php echo esc_html( $is_scoped_focus ? '01' : '02' ); ?></span><p><?php echo esc_html( $message_step_title ); ?></p></div>
+						<h2 class="contact-step-head" id="contact-question" tabindex="-1" data-contact-question><?php echo esc_html( $message_step_title ); ?></h2>
+						<div class="contact-choices" data-contact-answers="<?php echo esc_attr( wp_json_encode( $questions ) ); ?>" role="group" aria-labelledby="contact-question" hidden></div>
 						<div class="contact-field" data-contact-field="message">
-							<label for="contact-message" data-contact-message-label><?php echo esc_html( $message_label ); ?></label>
+							<label for="contact-message"><strong data-contact-message-label><?php echo esc_html( $message_label ); ?></strong> <span data-contact-mode hidden></span></label>
 							<p id="contact-message-help" class="contact-field__help" data-contact-message-help><?php echo esc_html( $message_help ); ?></p>
-							<textarea id="contact-message" name="message" rows="6" required minlength="<?php echo esc_attr( (string) $message_minlength ); ?>" placeholder="<?php echo esc_attr( $message_placeholder ); ?>" aria-describedby="contact-message-help contact-message-error" data-contact-message><?php echo esc_textarea( $prefill_message ); ?></textarea>
+							<textarea id="contact-message" name="message" rows="3" required minlength="<?php echo esc_attr( (string) $message_minlength ); ?>" placeholder="<?php echo esc_attr( $message_placeholder ); ?>" aria-describedby="contact-message-help contact-message-error" data-contact-message><?php echo esc_textarea( $prefill_message ); ?></textarea>
 							<p class="contact-field__error is-hidden" id="contact-message-error" aria-live="polite"></p>
 						</div>
 
 						<div class="contact-brief-meta">
-							<div class="contact-field">
+							<div class="contact-field" data-contact-field="website_url">
 								<label for="contact-website">Website <span>optional</span></label>
-								<input id="contact-website" name="website_url" type="url" autocomplete="url" inputmode="url" placeholder="<?php echo esc_attr( $website_placeholder ); ?>" value="<?php echo esc_attr( $prefill_url ); ?>">
+								<input id="contact-website" name="website_url" type="url" autocomplete="url" inputmode="url" placeholder="<?php echo esc_attr( $website_placeholder ); ?>" value="<?php echo esc_attr( $prefill_url ); ?>" aria-describedby="contact-website-error">
+								<p class="contact-field__error is-hidden" id="contact-website-error" aria-live="polite"></p>
 							</div>
 							<?php if ( $is_offer_focus ) : ?>
 							<div class="contact-field" data-contact-field="ad_budget">
@@ -453,11 +471,12 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 					</section>
 
 					<section class="contact-flow-step" data-contact-step="identity" data-contact-step-label="Kontakt">
-						<div class="contact-step-head"><span><?php echo esc_html( $is_scoped_focus ? '02' : '03' ); ?></span><p>Wie erreiche ich Sie?</p></div>
+						<h2 class="contact-step-head" tabindex="-1">Wohin darf ich antworten?</h2>
+						<p class="contact-website-scope" data-contact-summary="<?php echo esc_attr( $focus_options[ $selected_focus ]['label'] ?? '' ); ?>" hidden></p>
 						<div class="contact-form__row">
 							<div class="contact-field" data-contact-field="name">
-								<label for="contact-name">Name</label>
-								<input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
+								<label for="contact-name">Name <span>optional</span></label>
+								<input id="contact-name" name="name" type="text" autocomplete="name" aria-describedby="contact-name-error">
 								<p class="contact-field__error is-hidden" id="contact-name-error" aria-live="polite"></p>
 							</div>
 							<div class="contact-field" data-contact-field="email">
@@ -511,10 +530,9 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 				</div>
 
 				<div class="contact-form__actions contact-form__actions--flow">
-					<div class="contact-form__assurance" aria-label="Bearbeitung">
-						<strong>Direkt bei mir.</strong>
-						<span>Kein Vertriebsteam, keine Sales-Schleife.</span>
-					</div>
+					<?php if ( $is_question ) : ?>
+					<a class="contact-quick" href="<?php echo esc_url( home_url( '/kontakt/' ) ); ?>" data-contact-link>Zurück zur Themenwahl</a>
+					<?php endif; ?>
 					<div class="contact-form__button-row">
 						<button class="contact-btn contact-btn--ghost" type="button" data-contact-prev hidden>Zurück</button>
 						<button class="contact-btn contact-btn--primary" type="button" data-contact-next hidden>Weiter</button>
@@ -523,8 +541,6 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 					<a class="contact-form__aux-link" href="<?php echo esc_url( $calendar_url ); ?>" data-track-action="cta_click_contact_call_superflow" data-track-category="contact" data-track-section="contact_superflow">Lieber direkt Termin buchen <span aria-hidden="true">→</span></a>
 					<?php if ( $is_first_assessment ) : ?>
 					<p class="contact-form__promise"><?php echo esc_html( hu_first_assessment_text( 'submit_note' ) ); ?></p>
-					<?php else : ?>
-					<p class="contact-form__promise">Sie bekommen <?php echo esc_html( $response_window ); ?> eine Antwort von mir persönlich. Keine automatische Mailserie.</p>
 					<?php endif; ?>
 				</div>
 
