@@ -1,13 +1,10 @@
 # AGENTS.md
 
-Global contract for agents in this repository.
-
 ## Context
 
-Start small and load more only when the task needs it: this file, the local context of
-the area you change, and the matching primary skill from `agents/skills/PRIMARY_SKILLS.txt`.
+Start with the relevant local context and primary skill (`agents/skills/PRIMARY_SKILLS.txt`).
+Load more only as needed.
 
-Local contexts:
 - Theme/runtime: `blocksy-child/CONTEXT.md`
 - PHP modules/registries: `blocksy-child/inc/CONTEXT.md`
 - Shared sections: `blocksy-child/template-parts/CONTEXT.md`
@@ -15,25 +12,24 @@ Local contexts:
 - Draft content: `content/CONTEXT.md`
 - Agent/skill architecture: `agents/skills/CONTEXT.md`
 
-A primary skill may delegate to its internal specialists. A later implementation phase
-can hand off to its own primary owner.
+Repo skills, the brand standard below and validators take precedence over account
+skills. Use account skills only for gaps.
 
 ## Canonical sources
 
 - Public routes / route summaries: `llms.txt`
-- Positioning / brand / public copy: `docs/standards/BRAND_AND_COPY.md`
+- Positioning, brand and public copy: `docs/standards/BRAND_AND_COPY.md`
 - CTA routing: `docs/architecture/CONVERSION_ROUTING.md`
 - SEO ownership: `docs/seo/query-ownership.csv`
 - Live route/runtime status: `docs/architecture/LIVE_STATUS.md`
 - Cross-system dependencies: `docs/architecture/SYSTEM_MAP.md`
 
-Load a canonical source when the task touches its contract. Agent instructions reference
-these sources instead of restating them.
+Load only sources whose contracts the task touches.
 
 ## Skill routing
 
-`agents/skills/` is the canonical store. Codex and Claude Code discover only the primary
-skills mirrored in `.agents/skills/` and `.claude/skills/`.
+Edit `agents/skills/`. Only primaries appear in `.agents/skills/` and `.claude/skills/`.
+Reach specialists through their primary.
 
 - `agent-system-maintenance` — agent instructions, skill routing, context efficiency, skill tests.
 - `frontend-system` — HTML, CSS, JS, accessibility, browser APIs, UI craft, motion.
@@ -48,16 +44,20 @@ skills mirrored in `.agents/skills/` and `.claude/skills/`.
 - `deploy-qa` — release smoke, registries, navigation migration and release gates.
 - `revenue-learning-loop` — post-release evidence, KPI learning, keep/revert decisions.
 
-Specialist skills are reached through their primary.
-
 ## Working with the repo
 
-- Search before reading; read the relevant ranges of large files. Skip `node_modules`,
-  `vendor`, `.build`, plans, historical audits, large references and binaries unless the
-  task needs them.
-- Temporary notes go to `.ai/memory/`, not to root-level scratch files.
-- Ground claims in repo evidence. Analytics, rankings, keyword volumes, conversions and
-  runtime state are reported only when measured, not estimated.
+- Done means the requested result, no unrelated changes and green checks per Validation.
+- Beyond a small, clear fix, state scope, files, checks, manual WordPress steps and risk
+  before editing.
+- Search first, read relevant ranges. Skip dependencies, builds, lockfiles, binaries,
+  changelogs, plans, historical audits, memory and large references unless needed.
+- Delegate only if it saves work. Give the goal, files and acceptance criteria.
+  Consider one review of the finished diff for auth, payments, tracking data flow,
+  DB migrations, >10 changed files or on request.
+- After two failed attempts at the same problem, stop and report findings in five lines.
+- Maximum effort only on request. Report outcome, changed files and open issues. No logs.
+- Keep temporary notes in `.ai/memory/`. Ground claims in repo evidence.
+  Report only measured analytics, rankings, search volumes, conversions and runtime state.
 
 ## WordPress/runtime rules
 
@@ -65,7 +65,7 @@ Specialist skills are reached through their primary.
 - `functions.php` stays a thin bootstrap; modules belong in `inc/`.
 - Canonical/meta/schema/robots logic stays centralized.
 - Use `home_url()` for internal URLs and escape output.
-- Preserve `data-track-*` hooks on conversion surfaces.
+- Preserve `data-track-*` on conversion surfaces. Confirm before removing hooks.
 - No frameworks (React/Vue/Angular), client-side routing, heavy libraries, analytics code,
   IDs, pixels, cookies or third-party scripts unless explicitly requested.
 - Prefer vanilla JS, native browser APIs, progressive enhancement, feature detection and
@@ -85,22 +85,9 @@ Exact wording and route behavior live in the canonical sources.
 
 ## Validation
 
-Quality control runs once, at the end of a coherent change, with deterministic checks:
-
-```bash
-npm run check
-```
-
-It selects checks from the diff (`-- --plan` previews, `--full` forces all; unknown paths
-select the full suite). Before push or PR the run must include:
-
-```bash
-npm run lint:architecture
-npm run lint:php
-```
-
-plus any CI script the routed skill names. A failing validator is fixed from its output,
-not argued away in prose.
+Run `npm run check` once on the final diff (`-- --plan` previews, `-- --full` runs all).
+Unknown paths select all checks. Before push or PR include `npm run lint:architecture`,
+`npm run lint:php` and skill-specific CI checks. Fix failures from their output.
 
 ## Git / deploy
 
@@ -108,15 +95,10 @@ not argued away in prose.
 - Prefer a PR for architecture, tracking contracts, REST contracts, schema, registries,
   deployment configuration or large theme changes.
 - `main` may deploy production after CI passes.
-- `.github/workflows/deploy.yml` changes only when deploy behavior is the task.
+- Confirm before editing `.github/workflows/deploy.yml`, only for deploy tasks.
 - After a merged PR, continue from updated `main`.
 
 ## Update triggers
 
-Update the canonical source when its contract changes:
-- runtime/route status → `docs/architecture/LIVE_STATUS.md`
-- cross-system dependencies → `docs/architecture/SYSTEM_MAP.md`
-- CTA routing → `docs/architecture/CONVERSION_ROUTING.md`
-- positioning/public copy → `docs/standards/BRAND_AND_COPY.md`
-- SEO ownership → `docs/seo/query-ownership.csv`
-- repeatable agent workflow → primary skill or delegated specialist skill
+Update the corresponding Canonical source above when its contract changes.
+Keep repeatable agent workflows in the owning primary or delegated specialist skill.

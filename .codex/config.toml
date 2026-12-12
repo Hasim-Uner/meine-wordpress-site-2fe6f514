@@ -1,0 +1,20 @@
+# https://developers.openai.com/codex/hooks/ — review project hooks with /hooks.
+# PreToolUse cannot ask for consent. Block sensitive edits instead of failing open.
+[[hooks.PreToolUse]]
+matcher = "^(Bash|apply_patch)$"
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command = 'python3 "$(git rev-parse --show-toplevel)/scripts/claude-guardrails.py" --codex'
+timeout = 240
+
+[[hooks.UserPromptSubmit]]
+[[hooks.UserPromptSubmit.hooks]]
+type = "command"
+command = 'python3 "$(git rev-parse --show-toplevel)/scripts/claude-rule-router.py"'
+timeout = 10
+
+[[hooks.Stop]]
+[[hooks.Stop.hooks]]
+type = "command"
+command = 'bash "$(git rev-parse --show-toplevel)/scripts/claude-main-branch-reminder.sh" --codex'
+timeout = 15

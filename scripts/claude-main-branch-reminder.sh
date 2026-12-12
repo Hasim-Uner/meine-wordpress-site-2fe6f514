@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Stop-Hook fuer Claude Code.
+# Stop-Hook fuer Claude Code und Codex.
 #
 # Die gemeinsame Git-/Deploy-Policy steht in AGENTS.md. Dieser Hook meldet am
 # Ende einer Antwort unveroeffentlichte oder noch nicht integrierte Arbeit — als
@@ -12,6 +12,9 @@
 set -uo pipefail
 
 root="${CLAUDE_PROJECT_DIR:-}"
+if [ "${1:-}" = "--codex" ]; then
+  root=""
+fi
 if [ -z "$root" ]; then
   root="$(git rev-parse --show-toplevel 2>/dev/null || true)"
 fi
@@ -85,5 +88,9 @@ json_escape() {
 }
 
 escaped_msg="$(json_escape "$msg")"
+if [ "${1:-}" = "--codex" ]; then
+  printf '{"systemMessage":"%s"}\n' "$escaped_msg"
+  exit 0
+fi
 printf '{"systemMessage":"%s","hookSpecificOutput":{"hookEventName":"Stop","additionalContext":"%s"}}\n' \
   "$escaped_msg" "$escaped_msg"

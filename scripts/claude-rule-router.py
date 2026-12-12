@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""UserPromptSubmit-Hook fuer Claude Code: dauerhafte Regeln an den richtigen Ort.
+"""UserPromptSubmit fuer Claude Code und Codex: dauerhafte Regeln an den richtigen Ort.
 
 Erkennt Formulierungen wie "ab jetzt", "merk dir" oder "nie wieder" und gibt
-Claude den Hinweis, nach der Aufgabe zu fragen, ob und wo die Regel gespeichert
+dem Agenten den Hinweis, nach der Aufgabe zu fragen, ob und wo die Regel gespeichert
 wird. Das Ziel bestimmt AGENTS.md (Update triggers); dieser Hook kopiert keine
 Regeln. Keine KI, keine Schreibzugriffe. Ohne Treffer: keine Ausgabe, Exit 0.
 """
@@ -39,7 +39,7 @@ def evaluate(prompt):
     context = (
         f'Regel-Router: Die Nachricht enthaelt moeglicherweise eine dauerhafte Regel: "{rule}". '
         'Erledige zuerst die eigentliche Aufgabe. Ist es eine dauerhafte Regel, frage danach '
-        'einmal mit AskUserQuestion, ob und wo sie gespeichert wird. Optionen: die passende '
+        'einmal, ob und wo sie gespeichert wird. Optionen: die passende '
         'kanonische Quelle laut AGENTS.md "Update triggers" oder der zustaendige Skill '
         '(1-2 konkrete Ziele nennen), dazu "nicht speichern". Vorher mit rg pruefen, ob die '
         'Regel dort schon steht. Erst nach Zustimmung schreiben, nichts duplizieren. '
