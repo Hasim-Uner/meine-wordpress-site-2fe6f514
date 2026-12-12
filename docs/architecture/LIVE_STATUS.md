@@ -303,9 +303,9 @@ Keine Conversion-Steigerung gemessen und kein Nutzertest mit Zielkunden erfolgt.
 Neue Referenzübersicht mit zwei kompakten Projektfällen (E3 New Energy und
 Civaka Azad) aus `hu_reference_case_projects()`. Namentliche E3-Arbeit ohne
 vertrauliche Kennzahlen und ohne Verlinkung zur anonymisierten Fallstudie.
-Weitere öffentliche Arbeiten bleiben klar als solche benannt. Eigener
-Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
-`CollectionPage`. Startseite und White-Label-Proof verlinken die Übersicht.
+Im Template folgt ein Hinweis auf vertrauliche White-Label-Projekte mit Link
+zur Agenturzusammenarbeit. Der Abschluss führt zur direkten Projektanfrage.
+Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und White-Label-Proof verlinken die Übersicht.
 `/ergebnisse/` bleibt beim bestehenden Redirect auf die Solar-Fallstudie.
 
 
