@@ -174,13 +174,14 @@ Contract und Abnahme: `CHAT_ASSISTANT.md`.
   „Menü“/„Schließen“ ist sein Name.
 - Fuß: `template-parts/site-footer.php` liest den zentralen Contract und
   `hu_funnel_doors()`. Das Türregister führt Website-Projekt, Tracking und
-  Agenturen; Beträge stammen aus dem Kanon. Solar steht mit unveränderter
-  URL im ruhigeren Verzeichnis unter „Spezialisierung & Wissen“. Die direkte
-  Marktcheck-Tür ist dort entfallen. Auf Startseite, Kontakt, Conversion und
-  Referenzübersicht entfällt das Register zugunsten des jeweiligen Abschlusses.
-  Das Verzeichnis führt seit 2026-10-30 vier Gruppen: Website & WordPress
-  (einschließlich `/wordpress-wartung/`, vorher ohne seitenweiten Link),
-  Messung & Conversion, Belege & Person, Spezialisierung & Wissen.
+  Agenturen. Der gesamte Fuß enthält keine Preise, Marktcheck-Links oder
+  Kampagnenparameter. Auf Startseite, Kontakt, Conversion und Referenzübersicht
+  entfällt das Register zugunsten des jeweiligen Abschlusses.
+  Das Verzeichnis führt 17 Links unter „Website & WordPress“, „Messung &
+  Conversion“, „Profil & Belege“ (mit der PV-Fallstudie) und „Solar &
+  Wärmepumpe“ (Eigenes Anfragesystem und Meta Ads für PV-Betriebe).
+  Unter 640 px lassen sich die vier Gruppen ohne JavaScript per Tastatur
+  aufklappen. Ab 640 px sind alle Links direkt sichtbar.
   Impressum und Datenschutz stehen in der Schlusszeile neben
   „© Jahr Haşim Üner · WordPress-Entwickler“. Die Kontaktzeile heißt
   „Kontakt“. Bestehende Solar- und Tracking-Anfragewege bleiben aktiv.
@@ -584,8 +585,9 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   `hu_get_provisioned_pages()` angelegt; Route `meta_ads_solar`, Service-Schema
   ohne Angebot, Title/Description aus `seo-meta.php`, Query-Owner für
   `meta ads photovoltaik betreuung`. Kopf in Modus `voll` mit Tür „Projekt
-  anfragen“, Footer-Register unterdrückt, Navigation unverändert. Eingang
-  von `/performance-marketing/` (`perf_proof_meta_ads_solar`). Kontakt:
+  anfragen“, Footer-Register unterdrückt. Eingänge von
+  `/performance-marketing/` (`perf_proof_meta_ads_solar`) und aus dem
+  Fußverzeichnis (`cta_footer_nav_meta_ads_solar`). Kontakt:
   `focus=meta_ads_betreuung` (siehe CONVERSION_ROUTING).
 - **`/wordpress-website-erstellen-lassen/`** (`page-wordpress-website-erstellen-lassen.php`,
   Die Anfrage-Website, finale Gestaltung 06.10.2026, Produktmodell 14.11.2026):

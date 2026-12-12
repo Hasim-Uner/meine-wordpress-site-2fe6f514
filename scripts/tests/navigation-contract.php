@@ -95,13 +95,25 @@ nav_check( [ 'freelancer', 'tracking', 'whitelabel' ] === array_column( $footer[
 nav_check( [ [ 'projekt' ], [ 'tracking' ], [ 'aufgabe' ] ] === array_column( $footer['routes'], 'doors' ), 'footer main ways cover services and agencies' );
 nav_check( ! array_key_exists( 'picks', $footer ), 'footer contract no longer carries landing-page picks' );
 nav_check( count( hu_get_site_footer_door_urls() ) === count( array_unique( hu_get_site_footer_door_urls() ) ) && 0 < count( hu_get_site_footer_door_urls() ), 'footer door URLs are listed once for the SEO cockpit' );
-nav_check( [ 'Website & WordPress', 'Messung & Conversion', 'Belege & Person', 'Spezialisierung & Wissen' ] === array_column( $footer['directory'], 'title' ), 'footer directory has four groups, services split by buying occasion' );
+nav_check( [ 'Website & WordPress', 'Messung & Conversion', 'Profil & Belege', 'Solar & Wärmepumpe' ] === array_column( $footer['directory'], 'title' ), 'footer directory has four groups, services split by buying occasion' );
 nav_check( [ 'Impressum', 'Datenschutz' ] === array_column( (array) ( $footer['legal'] ?? [] ), 'label' ), 'legal links sit in the closing line, not in the directory' );
 nav_check( count( hu_get_site_footer_directory_urls() ) === count( array_merge( ...array_column( $footer['directory'], 'items' ) ) ) + count( $footer['legal'] ), 'SEO cockpit counts directory and legal links as sitewide footer links' );
 
 $directory_items = array_merge( ...array_column( $footer['directory'], 'items' ) );
 $by_label        = array_column( $directory_items, 'url', 'label' );
-nav_check( ( $by_label['Solar & Wärmepumpe'] ?? '' ) === $routes['energy'], 'Solar stays reachable in the quiet footer directory' );
+nav_check( ( $by_label['Eigenes Anfragesystem'] ?? '' ) === $routes['energy'], 'Solar stays reachable in the quiet footer directory' );
+nav_check( '/meta-ads-solar-betreuung/' === nav_path( $routes['meta_ads_solar'] ) && ( $by_label['Meta Ads für PV-Betriebe'] ?? '' ) === $routes['meta_ads_solar'], 'Meta Ads uses the PV management route' );
+nav_check( '/case-study-solar-leadgenerierung/' === nav_path( $by_label['PV-Fallstudie'] ?? '' ), 'PV proof keeps its case study target' );
+$action_groups = [
+	[ 'website_offer', 'landingpage', 'takeover', 'maintenance', 'technical_seo', 'agentur_local' ],
+	[ 'tracking', 'server_side_tracking', 'conversion', 'performance_marketing' ],
+	[ 'about', 'references', 'case_study_proof', 'insights', 'glossary' ],
+	[ 'energy', 'meta_ads_solar' ],
+];
+foreach ( $action_groups as $index => $actions ) {
+	$expected = array_map( static function ( $key ) { return 'cta_footer_nav_' . $key; }, $actions );
+	nav_check( $expected === array_column( $footer['directory'][ $index ]['items'], 'track' ), "directory group {$index}: actions and order" );
+}
 nav_check( ( $by_label['Conversion-Tracking'] ?? '' ) === $routes['tracking_setup'], 'broad Tracking offer stays linked from the footer' );
 nav_check( ( $by_label['Referenzen'] ?? '' ) === $routes['references'], 'footer links the reference overview' );
 nav_check( ( $by_label['Übernahme & Weiterentwicklung'] ?? '' ) === $routes['takeover'], 'footer links the dedicated takeover offer' );
@@ -286,7 +298,9 @@ foreach ( nav_test_contexts() as $context => $definition ) {
 	$route_now   = 'energy' === $expect_funnel[ $context ][2] ? '' : $expect_funnel[ $context ][2];
 
 	// Door register: on every page except /kontakt/ and the Money Pages in hu_footer_register_suppressed_templates(),
-	// six doors in one click, own way marked, not hidden.
+	// three doors in one click, own way marked, not hidden.
+	nav_check( ! preg_match( '/€|\bEUR\b|Preise? netto|Marktcheck|[?&](?:utm_\w+|gclid|fbclid)=/iu', html_entity_decode( $footer_html ) ), "{$context}: no price, Marktcheck or campaign parameters anywhere in the footer" );
+	nav_check( 4 === $footer_x->query( '//nav[@class="verzeichnis"]//details/summary[@aria-controls]' )->length, "{$context}: four native group controls in the HTML" );
 	if ( in_array( $context, [ 'home', 'contact', 'conversion', 'meta_ads_solar', 'references', 'takeover', 'technical_seo' ], true ) ) {
 		nav_check( 0 === $footer_x->query( '//nav[@class="register"]' )->length, "{$context}: footer skips the door register" );
 		nav_check( 1 === $footer_x->query( '//footer[@id="footer"]' )->length && 1 === $footer_x->query( '//nav[@aria-label="Weitere Seiten"]' )->length, "{$context}: footer keeps direct line, directory and sender" );
@@ -299,14 +313,12 @@ foreach ( nav_test_contexts() as $context => $definition ) {
 		nav_check( '' === $route_now ? 0 === $marked->length : ( 1 === $marked->length && 'fuss-weg-' . $route_now . '' === ( $marked->item( 0 )->getAttribute( 'aria-labelledby' ) ) ), "{$context}: own way " . ( '' === $route_now ? 'none marked' : "{$route_now} marked, not hidden" ) );
 		nav_check( 3 === $footer_x->query( '//nav[@class="register"]//div[@class="tueren" or contains(@class,"weg")]/p[@class="satz"]' )->length, "{$context}: three main ways stay in the register" );
 
-		foreach ( $register as $index => $door_link ) {
+		foreach ( $register as $door_link ) {
 			$spec_row = $door_spec[ $door_link['door'] ];
 			$target   = str_replace( 'https://hasimuener.de', '', html_entity_decode( $door_link['href'] ) );
 			$on_page  = 0 === strpos( $target, '#' ) && str_ends_with( $spec_row[3], $target ) && 0 === strpos( $spec_row[3], nav_path( $definition['path'] ) );
 			nav_check( $spec_row[3] === $target || $on_page, "{$context}: footer door {$door_link['door']} targets " . ( $on_page ? "the anchor {$target} of its own page" : $spec_row[3] ) );
-			$amount_node = $footer_x->query( '(//nav[@class="register"]//a)[' . ( $index + 1 ) . ']/span[@class="betrag"]' )->item( 0 );
-			$expected_amount = $spec_row[2];
-			nav_check( $amount_node && ( '' === $expected_amount ? 'nach Umfang' : $expected_amount ) === trim( $amount_node->textContent ), "{$context}: footer door {$door_link['door']} amount " . ( '' === $expected_amount ? 'nach Umfang' : 'from the canon' ) );
+			nav_check( $doors[ $door_link['door'] ]['footer_label'] . ' →' === $door_link['text'], "{$context}: footer door {$door_link['door']} shows only its canonical label and arrow" );
 		}
 	}
 
@@ -323,6 +335,9 @@ foreach ( nav_test_contexts() as $context => $definition ) {
 		nav_links( $footer_html, '//nav[@class="verzeichnis"]//a' ),
 		nav_links( $footer_html, '//nav[@class="recht"]//a' )
 	);
+	nav_check( array_column( $footer_link_items, 'track' ) === array_column( $footer_nav, 'track' ), "{$context}: every directory and legal link rendered exactly once in contract order" );
+	nav_check( 1 === $footer_x->query( '//nav[@class="verzeichnis"]//a[@data-track-action="cta_footer_nav_meta_ads_solar" and @data-track-category="navigation" and @data-track-section="footer"]' )->length, "{$context}: Meta Ads navigation tracking" );
+	nav_check( 0 === $footer_x->query( '//nav[@class="verzeichnis"]//a[contains(@href, "?")]' )->length, "{$context}: directory links have no parameters" );
 	nav_check( 2 === count( nav_links( $footer_html, '//div[@class="schluss"]/nav[@aria-label="Rechtliches"]//a' ) ), "{$context}: Impressum and Datenschutz sit in the closing line" );
 	nav_check( 'Kontakt' === trim( (string) nav_dom( $footer_html )->query( '//p[@class="direkt"]/span[@class="was"]' )->item( 0 )->textContent ), "{$context}: contact line is labelled Kontakt" );
 	$header_x    = nav_dom( $header_html );

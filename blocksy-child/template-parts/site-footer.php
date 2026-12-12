@@ -6,23 +6,9 @@
  * Designsystem (`assets/css/system.css`) statt auf einem eigenen
  * Farbsystem — `site-footer.css` ist damit abgeloest, nicht ergaenzt.
  *
- * Zwei Lautstaerken bleiben. Laut ist das Tuerregister: drei Wege mit ihrem
- * Selbstauskunftssatz, darunter je Tuer eine Zeile mit Bezeichnung, Betrag und
- * Pfeil. Leise sind Kontaktzeile, das gruppierte Verzeichnis (Website &
- * WordPress, Messung & Conversion, Belege & Person, Spezialisierung & Wissen),
- * die Absenderzeile und die Schlusszeile mit Rechtlichem. Wege kommen aus
- * hu_get_site_footer_navigation_contract() (inc/commercial-routing.php), Tueren
- * aus hu_funnel_doors() (inc/funnel-doors.php) — dieselben wie im Kopf. Dieses
- * Template entscheidet nur, was auf der aktuellen Route erscheint.
- *
- * Die Route, auf der sich jemand bereits befindet, wird nicht mehr ausgeblendet,
- * sondern markiert (Kante in --stempel, Etikett "Ihr Weg"); hu_funnel_context()
- * liefert sie. Auf der Seite selbst zeigen ihre Tueren auf Anker der Seite.
- * Das Register erscheint damit auch auf der Startseite und der Solar-Seite. Nur
- * /kontakt/ zeigt es nicht: die Seite ist das Ziel jeder Tuer. Dasselbe gilt
- * fuer Money Pages, die in hu_footer_register_suppressed_templates() stehen
- * (derzeit /conversion-optimierung/). Die Betraege kommen aus dem Kanon; keine
- * Zahl steht in diesem Template.
+ * hu_get_site_footer_navigation_contract() liefert Wege, Verzeichnis und
+ * Rechtliches. Das optionale Register nutzt die Anfrageziele aus
+ * hu_funnel_doors() ohne Preise und markiert die aktuelle Route.
  *
  * Tracking: `cta_footer_door_<schluessel>` mit `data-door`. Die frueheren
  * `cta_footer_pick_*` sind entfallen.
@@ -211,7 +197,7 @@ $sender_right[] = [
 			<nav class="register" aria-labelledby="fuss-wahl">
 				<div class="register-kopf">
 					<span id="fuss-wahl">Welcher Weg passt?</span>
-					<span>Preise netto · <?php echo esc_html( function_exists( 'hu_response_promise' ) ? hu_response_promise() : '' ); ?></span>
+					<span><?php echo esc_html( function_exists( 'hu_response_promise' ) ? hu_response_promise() : '' ); ?></span>
 				</div>
 
 				<?php foreach ( $register as $way ) : ?>
@@ -234,10 +220,8 @@ $sender_right[] = [
 								}
 
 								$door = $funnel_doors[ $door_key ];
-								$amount = (string) ( $door['footer_amount'] ?? $door['amount'] );
 								?>
 								<a
-									class="<?php echo 'paid' === $door['tier'] ? 'bezahlt' : 'ohne-betrag'; ?>"
 									href="<?php echo esc_url( $door_href( $door['url'] ) ); ?>"
 									data-door="<?php echo esc_attr( $door['key'] ); ?>"
 									data-track-action="<?php echo esc_attr( 'cta_footer_door_' . $door['key'] ); ?>"
@@ -245,7 +229,6 @@ $sender_right[] = [
 									data-track-section="footer"
 								>
 									<span class="wie"><?php echo esc_html( $door['footer_label'] ); ?></span>
-									<span class="betrag"><?php echo esc_html( '' !== $amount ? $amount : __( 'nach Umfang', 'blocksy-child' ) ); ?></span>
 									<span class="pf" aria-hidden="true">&rarr;</span>
 								</a>
 							<?php endforeach; ?>
@@ -289,10 +272,18 @@ $sender_right[] = [
 
 		<nav class="verzeichnis" aria-label="Weitere Seiten">
 			<?php foreach ( $directory as $group ) : ?>
-				<?php $group_id = 'fuss-' . sanitize_key( (string) ( $group['key'] ?? '' ) ); ?>
+				<?php
+				$group_id = 'fuss-' . sanitize_key( (string) ( $group['key'] ?? '' ) );
+				$title    = (string) ( $group['title'] ?? '' );
+				$list_id  = $group_id . '-links';
+				?>
 				<div class="gruppe">
-					<span class="was" id="<?php echo esc_attr( $group_id ); ?>"><?php echo esc_html( (string) ( $group['title'] ?? '' ) ); ?></span>
-					<ul aria-labelledby="<?php echo esc_attr( $group_id ); ?>">
+					<span class="was" id="<?php echo esc_attr( $group_id ); ?>"><?php echo esc_html( $title ); ?></span>
+					<?php // Eine Linkliste ausserhalb von details bleibt ab Tablet auch bei geschlossenem Schalter erreichbar. ?>
+					<details>
+						<summary class="was" aria-controls="<?php echo esc_attr( $list_id ); ?>"><?php echo esc_html( $title ); ?></summary>
+					</details>
+					<ul id="<?php echo esc_attr( $list_id ); ?>" aria-labelledby="<?php echo esc_attr( $group_id ); ?>">
 						<?php foreach ( (array) ( $group['items'] ?? [] ) as $link ) : ?>
 							<li><a
 								href="<?php echo esc_url( (string) $link['url'] ); ?>"

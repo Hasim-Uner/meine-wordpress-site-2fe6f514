@@ -345,12 +345,10 @@ function hu_get_primary_navigation_contract() {
  * Return the repo-owned footer navigation contract.
  *
  * Das Tuerregister fuehrt direkte Projekte, Tracking und Agenturen.
- * Die ruhigere Verzeichnis-Navigation fuehrt die Fachseiten in zwei Gruppen
- * nach Kaufanlass (Website & WordPress, Messung & Conversion — der Descriptor
- * der Domain), dazu Belege & Person sowie Solar als Spezialisierung neben dem
- * Wissen. Rechtliches steht getrennt unter `legal` und erscheint in der
- * Schlusszeile neben dem Copyright, wo es gesucht wird. Betraege, Ziel und
- * Tracking-Actions der Anfragetuer kommen aus hu_funnel_doors(). Der
+ * Das Verzeichnis gruppiert die Seiten nach Aufgabe. Die PV-Fallstudie
+ * bleibt als Beleg fuer alle Wege beim Profil. Rechtliches steht getrennt
+ * unter `legal` in der Schlusszeile. Bezeichnungen und Ziele der
+ * Anfragetuer kommen aus hu_funnel_doors(). Der
  * Solar-Marktcheck bleibt auf den Energie-Kontext begrenzt.
  *
  * template-parts/site-footer.php rendert diese Struktur, das SEO Cockpit
@@ -461,8 +459,14 @@ function hu_get_site_footer_navigation_contract() {
 			],
 			[
 				'key'   => 'belege',
-				'title' => __( 'Belege & Person', 'blocksy-child' ),
+				'title' => __( 'Profil & Belege', 'blocksy-child' ),
 				'items' => [
+					[
+						'label'    => __( 'Über mich', 'blocksy-child' ),
+						'url'      => $routes['about'],
+						'track'    => 'cta_footer_nav_about',
+						'category' => 'navigation',
+					],
 					[
 						'label'    => __( 'Referenzen', 'blocksy-child' ),
 						'url'      => $routes['references'],
@@ -470,28 +474,10 @@ function hu_get_site_footer_navigation_contract() {
 						'category' => 'trust',
 					],
 					[
-						'label'    => __( 'Solar-Fallstudie', 'blocksy-child' ),
+						'label'    => __( 'PV-Fallstudie', 'blocksy-child' ),
 						'url'      => $urls['e3'] ?? $routes['results'],
 						'track'    => 'cta_footer_nav_case_study_proof',
 						'category' => 'trust',
-					],
-					[
-						'label'    => __( 'Über mich', 'blocksy-child' ),
-						'url'      => $routes['about'],
-						'track'    => 'cta_footer_nav_about',
-						'category' => 'navigation',
-					],
-				],
-			],
-			[
-				'key'   => 'wissen',
-				'title' => __( 'Spezialisierung & Wissen', 'blocksy-child' ),
-				'items' => [
-					[
-						'label'    => __( 'Solar & Wärmepumpe', 'blocksy-child' ),
-						'url'      => $routes['energy'],
-						'track'    => 'cta_footer_nav_energy',
-						'category' => 'navigation',
 					],
 					[
 						'label'    => __( 'Blog', 'blocksy-child' ),
@@ -503,6 +489,24 @@ function hu_get_site_footer_navigation_contract() {
 						'label'    => __( 'Glossar', 'blocksy-child' ),
 						'url'      => $urls['glossary'] ?? home_url( '/glossar/' ),
 						'track'    => 'cta_footer_nav_glossary',
+						'category' => 'navigation',
+					],
+				],
+			],
+			[
+				'key'   => 'solar',
+				'title' => __( 'Solar & Wärmepumpe', 'blocksy-child' ),
+				'items' => [
+					[
+						'label'    => __( 'Eigenes Anfragesystem', 'blocksy-child' ),
+						'url'      => $routes['energy'],
+						'track'    => 'cta_footer_nav_energy',
+						'category' => 'navigation',
+					],
+					[
+						'label'    => __( 'Meta Ads für PV-Betriebe', 'blocksy-child' ),
+						'url'      => hu_get_commercial_route( 'meta_ads_solar' ),
+						'track'    => 'cta_footer_nav_meta_ads_solar',
 						'category' => 'navigation',
 					],
 				],

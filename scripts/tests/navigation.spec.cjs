@@ -304,7 +304,7 @@ test('solar cluster: specialised header door and quiet footer access', async ({ 
   await expect(rowDoor(page)).toHaveAttribute('data-door', 'marktcheck');
   await expect(rowDoor(page)).toHaveAccessibleName(`Marktcheck ${marketcheckAmount}`);
   await expect(page.locator('.register [data-door="marktcheck"]')).toHaveCount(0);
-  await expect(page.getByRole('navigation', { name: 'Weitere Seiten' }).getByRole('link', { name: 'Solar & Wärmepumpe' })).toHaveAttribute('href', 'https://hasimuener.de/solar-waermepumpen-leadgenerierung/');
+  await expect(page.getByRole('navigation', { name: 'Weitere Seiten' }).getByRole('link', { name: 'Eigenes Anfragesystem' })).toHaveAttribute('href', 'https://hasimuener.de/solar-waermepumpen-leadgenerierung/');
 });
 
 test('contact: no door, the page is the target', async ({ page }) => {
@@ -357,7 +357,12 @@ for (const [width, columns] of [[390, 1], [600, 2], [1280, 4]]) {
   test(`footer ${width}: grouped directory in ${columns} columns`, async ({ page }) => {
     await open(page, 'imprint', { width, height: 900 });
     const directory = page.getByRole('navigation', { name: 'Weitere Seiten' });
+    if (width < 640) {
+      for (const summary of await directory.locator('summary').all()) await summary.press('Enter');
+    }
     await expect(directory.getByRole('list')).toHaveCount(4);
+    await expect(directory.getByRole('list', { name: 'Profil & Belege' }).getByRole('link')).toHaveText(['Über mich', 'Referenzen', 'PV-Fallstudie', 'Blog', 'Glossar']);
+    await expect(directory.getByRole('list', { name: 'Solar & Wärmepumpe' }).getByRole('link')).toHaveText(['Eigenes Anfragesystem', 'Meta Ads für PV-Betriebe']);
     await expect(directory.getByRole('list', { name: 'Website & WordPress' }).getByRole('link')).toHaveText(['WordPress-Website', 'Landingpage', 'Übernahme & Weiterentwicklung', 'WordPress-Wartung', 'Technisches SEO', 'WordPress Agentur Hannover']);
     await expect(directory.getByRole('list', { name: 'Messung & Conversion' }).getByRole('link')).toHaveText(['Conversion-Tracking', 'Server-Side Tracking', 'Conversion-Optimierung', 'Performance Marketing']);
     await expect(directory.getByRole('link', { name: 'Impressum' })).toHaveCount(0);
@@ -367,6 +372,52 @@ for (const [width, columns] of [[390, 1], [600, 2], [1280, 4]]) {
     expect(await noHorizontalScroll(page)).toBe(true);
   });
 }
+
+test.describe('footer without JavaScript', () => {
+  test.use({ javaScriptEnabled: false, reducedMotion: 'reduce' });
+
+  test('639/640: keyboard, visible focus, native disclosure and static lists after resize', async ({ page }) => {
+    await open(page, 'home', { width: 639, height: 900 });
+    const directory = page.getByRole('navigation', { name: 'Weitere Seiten' });
+    const controls = directory.locator('summary:visible');
+    await expect(controls).toHaveText(['Website & WordPress', 'Messung & Conversion', 'Profil & Belege', 'Solar & Wärmepumpe']);
+    await expect(directory.locator('a')).toHaveCount(17);
+    await expect(directory.getByRole('link')).toHaveCount(0);
+    await page.locator('.fuss .direkt a').last().focus();
+    for (const summary of await controls.all()) {
+      await page.keyboard.press('Tab');
+      await expect(summary).toBeFocused();
+      await expect(summary).toHaveCSS('outline-style', 'solid');
+      const list = directory.locator('#' + await summary.getAttribute('aria-controls'));
+      await page.keyboard.press('Enter');
+      await expect(list).toBeVisible();
+      await page.keyboard.press('Tab');
+      await expect(list.getByRole('link').first()).toBeFocused();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Space');
+      await expect(list).toBeHidden();
+    }
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    const meta = directory.getByRole('link', { name: 'Meta Ads für PV-Betriebe' });
+    await expect(meta).toBeFocused();
+    await expect(meta).toHaveCSS('outline-style', 'solid');
+    await expect(meta).toHaveAttribute('href', 'https://hasimuener.de/meta-ads-solar-betreuung/');
+    expect(await noHorizontalScroll(page)).toBe(true);
+    await page.setViewportSize({ width: 640, height: 900 });
+    await expect(controls).toHaveCount(0);
+    await expect(directory.getByRole('link')).toHaveCount(17);
+    await page.locator('.fuss .direkt a').last().focus();
+    await page.keyboard.press('Tab');
+    await expect(directory.getByRole('link').first()).toBeFocused();
+    expect(await noHorizontalScroll(page)).toBe(true);
+    await page.setViewportSize({ width: 639, height: 900 });
+    await expect(directory.getByRole('link')).toHaveCount(2);
+    await meta.press('Enter');
+    await expect(page).toHaveURL('https://hasimuener.de/meta-ads-solar-betreuung/');
+  });
+});
 
 // Door register in the footer: three active doors on every page except /kontakt/, own way marked, one column on a phone.
 const register = page => page.getByRole('navigation', { name: 'Welcher Weg passt?' });
@@ -381,25 +432,19 @@ for (const [width, tracks] of [[390, 1], [768, 2], [1280, 2]]) {
     const rows = await register(page).getByRole('link').evaluateAll(els => els.map(el => Math.round(el.getBoundingClientRect().height)));
     for (const height of rows) expect(height).toBeGreaterThanOrEqual(44);
     expect(await noHorizontalScroll(page)).toBe(true);
-    // Each row keeps label, amount and arrow on one line.
+    // Each row keeps its label and arrow on one line.
     const lines = await register(page).getByRole('link').evaluateAll(els => els.map(el => [...el.children].map(c => Math.round(c.getBoundingClientRect().top)).every((top, i, all) => Math.abs(top - all[0]) <= 8)));
     expect(lines.every(Boolean)).toBe(true);
   });
 }
 
-test('footer register: active amounts use mono/tabular figures and paid doors are not --matt', async ({ page }) => {
+test('footer register: only the three canonical labels and arrows, no prices or market check', async ({ page }) => {
   await open(page, 'imprint', { width: 1280, height: 900 });
-  const info = await register(page).locator('.betrag').evaluateAll(els => els.map(el => {
-    const cs = getComputedStyle(el);
-    return { text: el.textContent.trim(), family: cs.fontFamily, tabular: cs.fontVariantNumeric, color: cs.color };
-  }));
-  expect(info.map(i => i.text)).toEqual(['nach Umfang', trackingAmount, expect.stringMatching(/^\d[\d.]* €$/)]);
-  for (const entry of info) {
-    expect(entry.family).toContain('IBM Plex Mono');
-    expect(entry.tabular).toContain('tabular-nums');
-  }
-  const muted = info[0].color;
-  for (const entry of info.slice(1)) expect(entry.color).not.toBe(muted);
+  const links = register(page).getByRole('link');
+  await expect(links.locator('.wie')).toHaveText(['Projekt anfragen', 'Tracking-Projekt anfragen', 'Test-Sprint anfragen']);
+  await expect(links.locator('.pf')).toHaveText(['→', '→', '→']);
+  await expect(register(page).locator('.betrag')).toHaveCount(0);
+  await expect(page.locator('.fuss')).not.toContainText(/€|EUR|Preise? netto|Marktcheck/i);
 });
 
 test('footer register: the own way is marked with a 3 px edge and "Ihr Weg", not hidden', async ({ page }) => {
@@ -430,7 +475,7 @@ test('footer register: no way is marked on a page of no way', async ({ page }) =
 test('footer register: the Solar page keeps the global project paths and a quiet specialisation link', async ({ page }) => {
   await open(page, 'solar', { width: 1280, height: 900 });
   expect(await register(page).getByRole('link').evaluateAll(els => els.map(el => el.dataset.door))).toEqual(['projekt', 'tracking', 'aufgabe']);
-  await expect(page.getByRole('navigation', { name: 'Weitere Seiten' }).getByRole('link', { name: 'Solar & Wärmepumpe' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('navigation', { name: 'Weitere Seiten' }).getByRole('link', { name: 'Eigenes Anfragesystem' })).toHaveAttribute('aria-current', 'page');
 });
 
 test('footer register: contact has none, the page is the target of every door', async ({ page }) => {
