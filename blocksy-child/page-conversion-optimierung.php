@@ -13,18 +13,21 @@
  * folgt den Stationen aus Abschnitt 2 (nur Stationen mit Kanon-Aussage)
  * statt eines Portalvergleichs, und das FAQ hat fünf statt drei Fragen.
  *
- * Aufbau (Verdichtung 2026-10): Kopf, sechs Abschnitte, Abschluss. Die
- * Kernaussage „Drei von sechs Stationen liegen hinter dem Formular“ trägt
- * Abschnitt 2 als eigene Grafik (HTML/CSS, geordnete Liste); alles andere
- * ordnet sich ihr unter. Methode, Vorqualifizierungs-Beispiele und die
- * Referenzliste sind keine eigenen Abschnitte mehr: „Warum kein A/B-Test“ steht
- * als Marginalie in 3, die Einordnung als Station 05 in 2.
+ * Aufbau (Verdichtung 2026-10, geschärft): Kopf mit Symptom-Aufriss und
+ * anonymisierter Kanon-Belegtafel (`cro_offer_hero_to_beleg`), sechs Abschnitte,
+ * Abschluss. Die Kernaussage „Drei von sechs Stationen liegen hinter dem Formular“
+ * trägt Abschnitt 2 als 2×3-Pipeline (HTML/CSS, geordnete Liste mit sechs
+ * nativen Outline-Icons aus assets/icons/) samt HBR-Studienbefund als dunkler
+ * `.tafel`-Blockquote; alles andere ordnet sich ihr unter. Methode,
+ * Vorqualifizierungs-Beispiele und die Referenzliste sind keine eigenen
+ * Abschnitte mehr: „Warum kein A/B-Test“ steht als Marginalie in 3, die
+ * Einordnung als Station 05 in 2.
  *
- * Layout: Gutachten-System aus system.css. Das Delta für die Strecken-Grafik,
- * den Befund und die Preiszeilen steht in assets/css/conversion-optimierung.css.
- * Die Wurzelklasse heißt bewusst nicht `cro-page`: assets/css/cro.css (Scope
- * .cro-page) gehört zur stillgelegten Route /conversion-rate-optimization/ und
- * bleibt unberührt.
+ * Layout: Gutachten-System aus system.css. Das Delta für Hero-Belegtafel,
+ * 2×3-Pipeline-Grafik, den HBR-Befund und die Preiszeilen steht in
+ * assets/css/conversion-optimierung.css. Die Wurzelklasse heißt bewusst nicht
+ * `cro-page`: assets/css/cro.css (Scope .cro-page) gehört zur stillgelegten
+ * Route /conversion-rate-optimization/ und bleibt unberührt.
  *
  * Fakten kommen aus dem Kanon, hier steht kein Preis, keine Antwortzeit und
  * keine Kontaktangabe als Text: Analyse aus hu_analysis_price(), Dauer aus
@@ -145,14 +148,34 @@ $occasions = [
 // 2 · Strecke: sechs Stationen. Die ersten drei liegen vor dem Absenden, die
 // letzten drei dahinter.
 $stations = [
-	[ 'Einstieg', 'Besucher landen auf der Startseite statt beim Angebot.' ],
-	[ 'Angebot', 'Preisrahmen und nächster Schritt fehlen oder stehen ganz unten.' ],
-	[ 'Formular', 'Pflichtfelder fragen, was erst im Gespräch wichtig ist.' ],
-	[ 'Messung', 'Anfragen werden gezählt, aber keiner weiß, woher die guten kommen.' ],
-	[ 'Einordnung', 'Jede Anfrage wird gleich behandelt. Die wertvollen warten mit.' ],
-	[ 'Rückmeldung', 'Die Bestätigung sagt nicht, was als Nächstes passiert.' ],
+	[ 'Einstieg', 'Besucher landen auf der Startseite statt beim Angebot.', 'station-einstieg.svg' ],
+	[ 'Angebot', 'Preisrahmen und nächster Schritt fehlen oder stehen ganz unten.', 'station-angebot.svg' ],
+	[ 'Formular', 'Pflichtfelder fragen, was erst im Gespräch wichtig ist.', 'station-formular.svg' ],
+	[ 'Messung', 'Anfragen werden gezählt, aber keiner weiß, woher die guten kommen.', 'station-messung.svg' ],
+	[ 'Einordnung', 'Jede Anfrage wird gleich behandelt. Die wertvollen warten mit.', 'station-einordnung.svg' ],
+	[ 'Rückmeldung', 'Die Bestätigung sagt nicht, was als Nächstes passiert.', 'station-rueckmeldung.svg' ],
 ];
 $stations_before_submit = 3;
+
+$station_icon_allowlist = [
+	'station-einstieg.svg',
+	'station-angebot.svg',
+	'station-formular.svg',
+	'station-messung.svg',
+	'station-einordnung.svg',
+	'station-rueckmeldung.svg',
+];
+$render_station_icon = static function ( $filename ) use ( $station_icon_allowlist ) {
+	if ( ! in_array( $filename, $station_icon_allowlist, true ) ) {
+		return '';
+	}
+	$path = __DIR__ . '/assets/icons/' . $filename;
+	if ( ! is_readable( $path ) ) {
+		return '';
+	}
+	$svg = file_get_contents( $path );
+	return is_string( $svg ) ? trim( $svg ) : '';
+};
 
 // 3 · Analyse: vier Schritte, Überschrift fett, Satz dahinter.
 $analysis = [
@@ -171,16 +194,32 @@ get_header();
 			<p class="gegenstand">Conversion-Optimierung · B2B · WordPress</p>
 			<div class="reihe">
 				<div class="spalte-links"><div class="kapitel" aria-hidden="true"><span class="nr">§</span><span class="titel">Anfragen</span><span class="strich"></span></div></div>
-				<div class="haupt">
+				<div class="voll cro-hero">
 					<p class="mono kicker">Für B2B-Websites mit Besuchern, aber zu wenig passenden Anfragen</p>
 					<h1>Conversion-Optimierung für B2B: mehr passende Anfragen aus dem Traffic, den Sie schon haben.</h1>
-					<p class="aufriss">Ich prüfe die ganze Strecke vom ersten Klick bis zum Rückruf. Sie bekommen schriftlich, wo Anfragen verloren gehen, und drei Hebel, sortiert nach Aufwand.</p>
+					<div class="cro-hero-body">
+						<div class="cro-hero-main">
+							<p class="aufriss"><span class="erst">Besucher kommen. Anfragen kaum. Oder die falschen.</span> Ich prüfe die ganze Strecke vom ersten Klick bis zum Rückruf. Sie bekommen schriftlich, wo Anfragen verloren gehen, und drei Hebel, sortiert nach Aufwand.</p>
 
-					<div class="ausgang">
-						<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cro_offer_cta_hero_analysis" data-track-category="lead_gen" data-track-section="cro_offer_hero">Analyse anfragen <span class="pf" aria-hidden="true">→</span></a>
-						<a class="textlink" href="#strecke" data-track-action="cro_offer_hero_to_strecke" data-track-category="navigation" data-track-section="cro_offer_hero">Wo Anfragen verloren gehen</a>
+							<div class="ausgang">
+								<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cro_offer_cta_hero_analysis" data-track-category="lead_gen" data-track-section="cro_offer_hero">Analyse anfragen <span class="pf" aria-hidden="true">→</span></a>
+								<a class="textlink" href="#strecke" data-track-action="cro_offer_hero_to_strecke" data-track-category="navigation" data-track-section="cro_offer_hero">Wo Anfragen verloren gehen</a>
+							</div>
+							<p class="cro-meta"><span><b><?php echo esc_html( $analysis_price ); ?></b> netto</span><span><b><?php echo esc_html( (string) $analysis_days ); ?></b> Werktage</span><span>bei Umsetzung angerechnet</span></p>
+						</div>
+
+						<aside class="tafel cro-hero-proof" aria-label="Dokumentierter Einzelfall">
+							<p class="mono cro-hero-proof-label">Dokumentierter Fall</p>
+							<p class="cro-hero-proof-cpl"><span class="von"><span class="nur-vorlesen">Gekaufte Portal-Anfrage vorher: </span><?php echo esc_html( $cpl_before ); ?></span><span class="bis"><span class="nur-vorlesen"><?php echo esc_html( $e3_canon['timeline']['result_label'] ); ?>: </span><?php echo esc_html( $cpl_after ); ?></span><span class="einh">pro Anfrage</span></p>
+							<dl class="cro-hero-proof-stats">
+								<div><dt>Anfragen insgesamt</dt><dd><?php echo esc_html( sprintf( '%s in %s Monaten', $lead_count, $case_months ) ); ?></dd></div>
+								<div><dt>CRM-Erfassung</dt><dd><?php echo esc_html( sprintf( '%s mit Herkunft', $crm_share ) ); ?></dd></div>
+								<div><dt>Abschlussquote</dt><dd><?php echo esc_html( sprintf( '%s vorqualifiziert', $close_rate ) ); ?></dd></div>
+							</dl>
+							<p class="cro-hero-proof-grenze"><?php echo esc_html( sprintf( 'Einzelfall (%s): Gesamtsystem, kein isolierter CRO-Effekt.', $case_label ) ); ?></p>
+							<p class="cro-hero-proof-link"><a class="textlink" href="#beleg" data-track-action="cro_offer_hero_to_beleg" data-track-category="proof" data-track-section="cro_offer_hero">Fall Station für Station <span aria-hidden="true">↓</span></a></p>
+						</aside>
 					</div>
-					<p class="cro-meta"><span><b><?php echo esc_html( $analysis_price ); ?></b> netto</span><span><b><?php echo esc_html( (string) $analysis_days ); ?></b> Werktage</span><span>bei Umsetzung angerechnet</span></p>
 				</div>
 			</div>
 		</div>
@@ -190,7 +229,7 @@ get_header();
 		<div class="blatt reihe">
 			<div class="spalte-links"><div class="kapitel" aria-hidden="true"><span class="nr">1</span><span class="titel">Anlass</span><span class="strich"></span></div></div>
 			<div class="haupt">
-				<h2 class="kopf" id="h-anlass">Besucher kommen. Anfragen kaum. Oder die falschen.</h2>
+				<h2 class="kopf" id="h-anlass">Woran Sie merken, dass Ihre Strecke Anfragen verliert.</h2>
 				<ul class="symptome">
 					<?php foreach ( $occasions as $occasion ) : ?>
 						<li><?php echo esc_html( $occasion ); ?></li>
@@ -212,14 +251,20 @@ get_header();
 
 		<div class="blatt reihe">
 			<figure class="voll strecke" aria-label="Die sechs Stationen der Anfragestrecke">
-				<div class="strecke-kopf" aria-hidden="true"><span>Auf der Website</span><span>Nach dem Absenden</span></div>
+				<div class="strecke-kopf" aria-hidden="true"><span>01–03 · Auf der Website</span><span>04–06 · Nach dem Absenden</span></div>
 				<ol class="stationen">
 					<?php foreach ( $stations as $index => $station ) : ?>
 						<?php if ( $stations_before_submit === $index ) : ?>
 							<li class="formkante" aria-hidden="true"><span>Formular abgeschickt</span></li>
 						<?php endif; ?>
+						<?php $icon_markup = $render_station_icon( $station[2] ); ?>
 						<li class="station<?php echo $index >= $stations_before_submit ? ' hinten' : ''; // raw-ok -- static class. ?>">
-							<span class="n"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+							<div class="station-kopf">
+								<span class="n"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+								<?php if ( '' !== $icon_markup ) : ?>
+									<span class="station-icon" aria-hidden="true"><?php echo $icon_markup; // raw-ok -- static theme SVG from allowlisted assets/icons/. ?></span>
+								<?php endif; ?>
+							</div>
 							<h3><?php
 								if ( 0 === $index ) :
 									?><span class="nur-vorlesen">Auf der Website: </span><?php
@@ -237,13 +282,15 @@ get_header();
 		</div>
 
 		<div class="blatt reihe">
-			<div class="voll befund">
-				<p class="zahl">7×</p>
-				<div>
-					<p>Wer innerhalb einer Stunde zurückruft, kommt fast siebenmal so oft ins Gespräch mit einem Entscheider wie jemand, der eine Stunde später anruft. Nach einem Tag ist der Abstand mehr als sechzigfach.</p>
-					<p class="quelle">Harvard Business Review, „The Short Life of Online Sales Leads“, 2011. 1,25 Mio. Online-Anfragen bei 42 US-Unternehmen, davon 13 B2B.</p>
+			<figure class="voll tafel befund" aria-label="Studienbefund zur Rückrufzeit">
+				<p class="zahl" aria-hidden="true">7×</p>
+				<div class="befund-inhalt">
+					<blockquote>
+						<p>Wer innerhalb einer Stunde zurückruft, kommt fast siebenmal so oft ins Gespräch mit einem Entscheider wie jemand, der eine Stunde später anruft. Nach einem Tag ist der Abstand mehr als sechzigfach.</p>
+					</blockquote>
+					<figcaption class="quelle"><cite>Harvard Business Review</cite>, „The Short Life of Online Sales Leads“, 2011. 1,25 Mio. Online-Anfragen bei 42 US-Unternehmen, davon 13 B2B.</figcaption>
 				</div>
-			</div>
+			</figure>
 		</div>
 	</section>
 

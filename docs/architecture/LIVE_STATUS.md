@@ -519,19 +519,26 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   Conversion-Optimierung für B2B-Websites mit wenig Traffic, Einstieg ist die
   Anfragesystem-Analyse (`hu_analysis_price()`, Dauer aus
   `hu_diagnose_canon()['primary_days']`), danach Umsetzung zu Festpreisen aus
-  dem Kanon. Seit
-  2026-10-01 verdichtet (rund 740 Wörter): Kopf, sechs Abschnitte (Anlass,
-  Strecke, Analyse, Danach, Beleg, Fragen) und Abschluss. Die Kernaussage „Drei
-  von sechs Stationen liegen hinter dem Formular“ ist eine HTML/CSS-Grafik
-  (geordnete Liste, Formularkante, mobil einspaltig); „Warum kein A/B-Test“ ist
-  Marginalie in Abschnitt 3, die Vorqualifizierung nur Station 05 und eine
-  Preiszeile. Beleg ist allein der PV-Fall (kein Firmenname, keine Region), die
-  Referenzliste entfällt. Layout aus `system.css` plus Delta
+  dem Kanon. Verdichtet in Kopf und sechs Abschnitte (Anlass, Strecke, Analyse,
+  Danach, Beleg, Fragen) plus Abschluss: Im Hero beginnt `.aufriss` mit dem
+  Symptom („Besucher kommen. Anfragen kaum. Oder die falschen.“) neben dem
+  CTA und einer anonymisierten Kanon-Belegtafel (`.tafel`,
+  `cro_offer_hero_to_beleg` → `#beleg` mit Einzelfall-Einordnung); die
+  Überschrift in `#anlass` doppelt den Hero-Satz nicht. Die Kernaussage „Drei
+  von sechs Stationen liegen hinter dem Formular“ trägt Abschnitt 2 als
+  2×3-Pipeline-Raster (geordnete Liste, sechs native Outline-SVGs unter
+  `blocksy-child/assets/icons/station-*.svg`, 2-px-Formularkante, mobil
+  einspaltig), gefolgt vom HBR-Studienbefund `7×` als dunkler `.tafel` mit
+  `<blockquote>` und `<figcaption>`; „Warum kein A/B-Test“ ist Marginalie in
+  Abschnitt 3, die Vorqualifizierung nur Station 05 und eine Preiszeile. Beleg
+  ist allein der PV-Fall (kein Firmenname, keine Region), die Referenzliste
+  entfällt. Layout aus `system.css` plus Delta
   `assets/css/conversion-optimierung.css`. Seit 2026-10-30 trägt die H1 den
   Query-Begriff, der Beleg folgt den Stationen der Strecke (nur Stationen mit
   Kanon-Aussage: Landingpages, Vorqualifizierung, 95 % CRM-Erfassung mit
-  Rücksignal, 15 % Abschlussquote) statt eines Portalvergleichs. FAQ (fünf Fragen, neu: Kosten und „kein Conversion-Problem“) und FAQPage-Schema
-  aus `nexus_get_conversion_faq_items()`, Service mit Offer (Betrag, netto in der
+  Rücksignal, 15 % Abschlussquote) statt eines Portalvergleichs. FAQ (fünf Fragen,
+  Kosten und „kein Conversion-Problem“) und FAQPage-Schema aus
+  `nexus_get_conversion_faq_items()`, Service mit Offer (Betrag, netto in der
   Beschreibung) in `inc/org-schema.php`, Title/Description in `inc/seo-meta.php`.
   CTAs auf `/kontakt/?type=analysis&focus=conversion`, alle Tracking-Werte mit
   Präfix `cro_offer_`, kein Marktcheck-CTA. Der Fuß zeigt auf dieser Seite kein

@@ -4,14 +4,15 @@
    Delta auf system.css für /conversion-optimierung/. Die Seite steht auf
    dem Gutachten-Raster (Randspalte, Satzspiegel, Marginalie, Fragen,
    Schaltflächen); hier stehen nur die Teile, die das System nicht kennt:
-   die Strecken-Grafik mit der Formularkante, der Befund „7×“, die
+   die Hero-Belegtafel, die 2×3-Pipeline mit der Formularkante und den
+   nativen Station-Icons, der HBR-Befund „7×“ als dunkle .tafel, die
    Symptomliste, der Ablauf, die Preiszeilen und die Fallzahl.
 
    Kein eigener Farbwert, keine eigene Abstandsskala, keine eigene Schrift.
    Tokens kommen aus system.css (--papier, --tinte, --grau, --matt, --haar,
-   --strich, --stempel, --s0 bis --s6, --mono). Die Tönung der Stationen
-   hinter dem Formular mischt --stempel in --papier, statt einen Wert zu
-   führen.
+   --strich, --stempel, --s0 bis --s6, --mono, --serif-display). Die Tönung
+   der Stationen hinter dem Formular mischt --stempel in --papier, statt
+   einen Wert zu führen; dunkle Flächen nutzen .tafel aus system.css.
 
    Orange (--stempel) steht ausschließlich für Messwerte (7×, 22 €), die
    Stationen hinter dem Formular samt Formularkante und den primären
@@ -20,9 +21,9 @@
    ihren Fokus.
 
    Keine Bewegung außer dem Hover des Buttons und dem Öffnen der Fragen,
-   beide aus system.css. Die Strecken-Grafik entscheidet über ihre eigene
-   Breite (Container Query), nicht über die des Fensters: Ohne
-   Unterstützung steht sie einspaltig, vollständig und lesbar.
+   beide aus system.css. Hero-Raster und Pipeline entscheiden über ihre
+   eigene Breite (Container Query), nicht über die des Fensters: Ohne
+   Unterstützung steht alles einspaltig, vollständig und lesbar.
    ══════════════════════════════════════════════════════════════ */
 
 /* ══ Orange nur für Messwerte, Stationen hinten und den Button ═ */
@@ -46,11 +47,28 @@
 
 .cro-offer-page .marg .note p + p { margin-top: var(--s1); }
 
-/* ══ Kopf ═════════════════════════════════════════════════════ */
+/* ══ Kopf & Belegtafel im Hero ════════════════════════════════ */
 
 .cro-offer-page .kopfteil { border-bottom: 1px solid var(--strich); }
 
 .cro-offer-page .kicker { margin-bottom: var(--s2); }
+
+.cro-offer-page .cro-hero {
+  container: cro-hero / inline-size;
+  max-width: none;
+}
+
+.cro-offer-page .cro-hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+  margin-top: var(--s3);
+  align-items: start;
+}
+
+.cro-offer-page .cro-hero-main { max-width: var(--satz); }
+
+.cro-offer-page .cro-hero-main .aufriss { margin-top: 0; }
 
 .cro-offer-page .kopfteil .ausgang {
   margin-top: var(--s4);
@@ -77,6 +95,93 @@
 
 .cro-offer-page .ausgang .cro-meta { margin: 0; }
 
+.cro-offer-page .cro-hero-proof.tafel {
+  padding: var(--s3);
+  border-top: 2px solid var(--stempel);
+}
+
+.cro-offer-page .cro-hero-proof-label {
+  margin-bottom: var(--s1);
+  color: var(--grau);
+}
+
+.cro-offer-page .cro-hero-proof-cpl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s0) var(--s1);
+  margin: 0;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.cro-offer-page .cro-hero-proof-cpl .von {
+  font-size: clamp(1.15rem, 0.95rem + 0.8vw, 1.45rem);
+  color: var(--matt);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.cro-offer-page .cro-hero-proof-cpl .bis {
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+  line-height: 1;
+  color: var(--stempel);
+}
+
+.cro-offer-page .cro-hero-proof-cpl .einh {
+  font-size: var(--mono-m);
+  color: var(--grau);
+}
+
+.cro-offer-page .cro-hero-proof-stats {
+  margin: var(--s2) 0 0;
+  border-top: 1px solid var(--haar);
+}
+
+.cro-offer-page .cro-hero-proof-stats > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s2);
+  padding-block: var(--s1);
+  border-bottom: 1px solid var(--haar);
+}
+
+.cro-offer-page .cro-hero-proof-stats dt {
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--matt);
+}
+
+.cro-offer-page .cro-hero-proof-stats dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--mono-m);
+  color: var(--tinte);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.cro-offer-page .cro-hero-proof-grenze {
+  margin-top: var(--s2);
+  font-size: var(--grad-klein);
+  line-height: 1.5;
+  color: var(--grau);
+}
+
+.cro-offer-page .cro-hero-proof-link { margin-top: var(--s2); }
+
+.cro-offer-page .cro-hero-proof .textlink { color: var(--tinte); }
+.cro-offer-page .cro-hero-proof .textlink:hover { color: var(--stempel); }
+
+@container cro-hero (min-width: 44rem) {
+  .cro-offer-page .cro-hero-body {
+    grid-template-columns: minmax(0, 1fr) minmax(16.5rem, 19.5rem);
+  }
+}
+
 /* ══ 1 Anlass: Symptome als Liste ohne Nummern ════════════════ */
 
 .cro-offer-page .symptome {
@@ -91,17 +196,31 @@
   border-bottom: 1px solid var(--haar);
 }
 
-/* ══ 2 Strecke: sechs Stationen, drei hinter dem Formular ═════
+/* ══ 2 Strecke: 2×3-Pipeline, drei Stationen hinter Formular ══
    Grundzustand ist eine Spalte; die Formularkante liegt als waagerechte
-   Linie zwischen Station 03 und 04. Ab genug Breite stehen sechs Spalten
-   nebeneinander und die Kante ist eine senkrechte Linie von 2 px. */
+   2-px-Linie zwischen Station 03 und 04. Ab genug Breite stehen zwei
+   Dreierreihen untereinander über eine durchgehende Formularkante. */
 
 .cro-offer-page .strecke {
   container: strecke / inline-size;
   margin: var(--s4) 0 0;
 }
 
-.cro-offer-page .strecke-kopf { display: none; }
+.cro-offer-page .strecke-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s0) var(--s2);
+  padding-bottom: var(--s1);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--grau);
+}
+
+.cro-offer-page .strecke-kopf span:last-child { color: var(--stempel); }
 
 .cro-offer-page .stationen {
   list-style: none;
@@ -116,6 +235,14 @@
   border-bottom: 1px solid var(--haar);
 }
 
+.cro-offer-page .station-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s1);
+  margin-bottom: var(--s1);
+}
+
 .cro-offer-page .station .n {
   display: block;
   font-family: var(--mono);
@@ -125,8 +252,25 @@
   font-variant-numeric: tabular-nums;
 }
 
+.cro-offer-page .station-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--haar);
+  color: var(--grau);
+  flex-shrink: 0;
+}
+
+.cro-offer-page .station-icon svg {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
 .cro-offer-page .station h3 {
-  margin: var(--s0) 0;
+  margin: 0 0 var(--s0);
   font-size: 1.1rem;
   font-weight: 600;
   letter-spacing: 0;
@@ -145,6 +289,11 @@
 }
 
 .cro-offer-page .station.hinten .n { color: var(--stempel); }
+
+.cro-offer-page .station.hinten .station-icon {
+  border-color: color-mix(in srgb, var(--stempel) 35%, var(--haar));
+  color: var(--stempel);
+}
 
 .cro-offer-page .formkante {
   position: relative;
@@ -176,89 +325,85 @@
   color: var(--grau);
 }
 
-@container strecke (min-width: 47rem) {
-  .cro-offer-page .strecke-kopf {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) 2px repeat(3, minmax(0, 1fr));
-    padding-bottom: var(--s1);
-    font-family: var(--mono);
-    font-size: var(--mono-s);
-    letter-spacing: 0.1em;
-    line-height: 1.6;
-    text-transform: uppercase;
-    color: var(--grau);
-  }
-
-  .cro-offer-page .strecke-kopf span:first-child {
-    grid-column: 1 / 4;
-    text-align: center;
-  }
-
-  .cro-offer-page .strecke-kopf span:last-child {
-    grid-column: 5 / 8;
-    text-align: center;
-    color: var(--stempel);
-  }
-
+@container strecke (min-width: 36rem) {
   .cro-offer-page .stationen {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) 2px repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .cro-offer-page .station {
-    padding: var(--s2) var(--s2) var(--s2) 0;
+    padding: var(--s3) var(--s2);
     border-right: 1px solid var(--haar);
-    border-bottom: 0;
+    border-bottom: 1px solid var(--haar);
   }
 
-  .cro-offer-page .station.hinten { padding-left: var(--s2); }
+  .cro-offer-page .station:nth-child(-n+3) { border-bottom: 0; }
 
   .cro-offer-page .station:nth-child(3),
   .cro-offer-page .station:last-child { border-right: 0; }
 
-  /* Die Kante läuft über die ganze Höhe der Stationen. Ihr Label steht in
-     der Zeile der Gruppenbeschriftung, mittig über der Linie; die 2 px
-     abziehen, die der Rand der Liste über der Kante liegt. */
   .cro-offer-page .formkante {
-    height: auto;
-    margin-top: 0;
+    grid-column: 1 / -1;
+    margin-top: var(--s3);
   }
 
   .cro-offer-page .formkante span {
-    top: calc(-1.6em - var(--s1) - 2px);
-    bottom: auto;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
+    bottom: var(--s0);
+    padding: 0 var(--s1) 0 0;
   }
 }
 
-/* ══ Befund: 7× und seine Quelle ══════════════════════════════ */
+/* ══ Befund: 7× als dunkle .tafel mit Blockquote ═══════════════ */
 
-.cro-offer-page .befund {
+.cro-offer-page .befund.tafel {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--s3);
-  align-items: baseline;
-  margin-top: var(--s4);
-  padding-top: var(--s3);
-  border-top: 1px solid var(--strich);
+  gap: var(--s3) var(--s4);
+  align-items: start;
+  margin: var(--s4) 0 0;
+  border-top: 0;
+  border-left: 3px solid var(--stempel);
 }
 
 .cro-offer-page .befund .zahl {
-  font-size: clamp(3rem, 1.6rem + 6vw, 4.75rem);
+  font-size: clamp(3.5rem, 2rem + 7vw, 5.75rem);
   font-weight: 500;
-  line-height: 1;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
   color: var(--stempel);
 }
 
-.cro-offer-page .befund p { max-width: 52ch; }
+.cro-offer-page .befund blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cro-offer-page .befund blockquote p {
+  font-family: var(--serif-display);
+  font-size: clamp(1.15rem, 1.02rem + 0.55vw, 1.45rem);
+  line-height: 1.42;
+  font-weight: 500;
+  color: var(--tinte);
+  max-width: 46ch;
+}
 
 .cro-offer-page .befund .quelle {
-  margin-top: var(--s1);
+  margin-top: var(--s2);
+  padding-top: var(--s1);
+  border-top: 1px solid var(--haar);
   font-family: var(--mono);
   font-size: var(--mono-m);
   line-height: 1.6;
   color: var(--matt);
+  max-width: 56ch;
+}
+
+.cro-offer-page .befund cite {
+  font-style: normal;
+  color: var(--grau);
 }
 
 /* ══ 3 Analyse: vier Schritte als geordnete Liste ═════════════ */
@@ -385,9 +530,9 @@
 /* ══ Schmal: Befund und Preise stapeln ════════════════════════ */
 
 @media (max-width: 760px) {
-  .cro-offer-page .befund {
+  .cro-offer-page .befund.tafel {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--s1);
+    gap: var(--s2);
   }
 
   .cro-offer-page .preise td { white-space: normal; }
