@@ -17,67 +17,95 @@ $img_url  = get_stylesheet_directory_uri() . '/assets/img/';
 get_header();
 ?>
 <div class="doku referenzen" id="references-content" data-track-page="references">
-	<header class="blatt kopfteil">
-		<p class="gegenstand">Referenzen · WordPress, Tracking & Conversion</p>
-		<h1>Projekte. Und mein Beitrag dazu.</h1>
-		<p class="aufriss">Was war die Aufgabe, was habe ich umgesetzt, was können Sie selbst prüfen? Diese Arbeiten zeigen unterschiedliche Seiten meiner WordPress-Entwicklung.</p>
-		<nav class="referenzen-index" aria-label="Projektfälle auf dieser Seite">
-			<?php foreach ( $projects as $project ) : ?>
-				<a class="textlink" href="#<?php echo esc_attr( $project['id'] ); ?>" data-track-action="references_open_<?php echo esc_attr( $project['id'] ); ?>" data-track-category="navigation" data-track-section="references_intro"><?php echo esc_html( $project['name'] ); ?> <span aria-hidden="true">↓</span></a>
-			<?php endforeach; ?>
-		</nav>
+	<header class="referenzen-intro">
+		<div class="blatt kopfteil">
+			<div class="referenzen-titel">
+				<p class="gegenstand">WordPress-Referenzen</p>
+				<h1>Ausgewählte<br><em>Projekte.</em></h1>
+				<p class="aufriss">Wie kommt eine Anfrage beim Vertrieb an? Wie finden Leser einen Artikel im Archiv? Zwei Einblicke in meine Arbeit mit WordPress.</p>
+			</div>
+			<div class="referenzen-mappe" aria-hidden="true">
+				<?php foreach ( $projects as $index => $project ) : ?>
+					<div class="referenzen-abzug">
+						<img src="<?php echo esc_url( $img_url . $project['screenshot'] ); ?>" width="960" height="600" alt="" decoding="async">
+						<span><?php echo esc_html( sprintf( 'Nr. %02d', $index + 1 ) ); ?></span>
+					</div>
+				<?php endforeach; ?>
+				<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" focusable="false">
+					<path d="M50 0v100M0 50h100M25 6.7l50 86.6M6.7 25l86.6 50M6.7 75l86.6-50M25 93.3l50-86.6"/>
+				</svg>
+			</div>
+			<nav class="referenzen-index" aria-label="Projekte auf dieser Seite">
+				<?php foreach ( $projects as $index => $project ) : ?>
+					<a href="#<?php echo esc_attr( $project['id'] ); ?>" data-track-action="references_open_<?php echo esc_attr( $project['id'] ); ?>" data-track-category="navigation" data-track-section="references_intro">
+						<span class="mono" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+						<strong><?php echo esc_html( $project['name'] ); ?></strong>
+						<span class="referenzen-rolle"><?php echo esc_html( $project['role'] ); ?></span>
+						<span aria-hidden="true">↓</span>
+					</a>
+				<?php endforeach; ?>
+			</nav>
+		</div>
 	</header>
 
-	<?php foreach ( $projects as $project ) : ?>
-		<section id="<?php echo esc_attr( $project['id'] ); ?>" aria-labelledby="<?php echo esc_attr( $project['id'] ); ?>-title" data-track-section="reference_<?php echo esc_attr( $project['id'] ); ?>">
+	<?php foreach ( $projects as $index => $project ) : ?>
+		<section class="referenzen-fall" id="<?php echo esc_attr( $project['id'] ); ?>" aria-labelledby="<?php echo esc_attr( $project['id'] ); ?>-title" data-track-section="reference_<?php echo esc_attr( $project['id'] ); ?>">
 			<div class="blatt referenzen-projekt">
-				<div class="referenzen-copy">
-					<p class="gegenstand"><?php echo esc_html( $project['name'] ); ?> · <?php echo esc_html( $project['role'] ); ?></p>
-					<h2 class="kopf" id="<?php echo esc_attr( $project['id'] ); ?>-title"><?php echo esc_html( $project['title'] ); ?></h2>
-					<dl class="referenzen-befund">
-						<div><dt>Ausgangslage</dt><dd><?php echo esc_html( $project['context'] ); ?></dd></div>
-						<div>
-							<dt>Mein Beitrag</dt>
-							<dd>
-								<p><?php echo esc_html( $project['text'] ); ?></p>
-								<ul><?php foreach ( $project['work'] as $work ) : ?><li><?php echo esc_html( $work ); ?></li><?php endforeach; ?></ul>
-							</dd>
-						</div>
-					</dl>
-					<p class="referenzen-grenze"><?php echo esc_html( $project['limit'] ); ?></p>
-					<a class="textlink" href="<?php echo esc_url( $project['url'] ); ?>" target="_blank" rel="noopener noreferrer" data-track-action="references_visit_<?php echo esc_attr( $project['id'] ); ?>" data-track-category="trust" data-track-section="reference_<?php echo esc_attr( $project['id'] ); ?>">Website selbst ansehen <span aria-hidden="true">↗</span><span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a>
-				</div>
+				<header>
+					<p class="gegenstand"><?php echo esc_html( sprintf( '%02d / %s', $index + 1, $project['role'] ) ); ?></p>
+					<h2 class="kopf" id="<?php echo esc_attr( $project['id'] ); ?>-title"><?php echo esc_html( $project['name'] ); ?></h2>
+				</header>
 				<figure class="referenzen-bild">
-					<img src="<?php echo esc_url( $img_url . $project['screenshot'] ); ?>" alt="<?php echo esc_attr( $project['alt'] ); ?>" width="960" height="600" loading="lazy" decoding="async">
-					<figcaption>Ansicht der öffentlichen Website. Der eigene Projektanteil steht in der Beschreibung.</figcaption>
+					<div class="referenzen-rahmen">
+						<img src="<?php echo esc_url( $img_url . $project['screenshot'] ); ?>" alt="<?php echo esc_attr( $project['alt'] ); ?>" width="960" height="600" loading="lazy" decoding="async">
+						<button type="button" popovertarget="ansicht-<?php echo esc_attr( $project['id'] ); ?>"><span aria-hidden="true">⤢</span> Ansicht vergrößern</button>
+					</div>
+					<div class="referenzen-zoom" role="group" aria-label="<?php echo esc_attr( $project['name'] ); ?>" id="ansicht-<?php echo esc_attr( $project['id'] ); ?>" popover>
+						<button type="button" popovertarget="ansicht-<?php echo esc_attr( $project['id'] ); ?>" popovertargetaction="hide">Schließen ×</button>
+						<div class="referenzen-ausschnitt" tabindex="0" role="region" aria-label="Website-Ansicht, auf kleinen Bildschirmen horizontal scrollbar">
+							<img src="<?php echo esc_url( $img_url . $project['screenshot'] ); ?>" alt="<?php echo esc_attr( $project['alt'] ); ?>" width="960" height="600" loading="lazy" decoding="async">
+						</div>
+					</div>
+					<figcaption><?php echo esc_html( $project['limit'] ); ?></figcaption>
 				</figure>
+				<div class="referenzen-copy">
+					<h3><?php echo esc_html( $project['title'] ); ?></h3>
+					<p><?php echo esc_html( $project['context'] ); ?></p>
+					<h4>Mein Beitrag</h4>
+					<ul>
+						<?php foreach ( $project['work'] as $work ) : ?>
+							<li><?php echo esc_html( $work ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+					<a class="textlink" href="<?php echo esc_url( $project['url'] ); ?>" target="_blank" rel="noopener noreferrer" data-track-action="references_visit_<?php echo esc_attr( $project['id'] ); ?>" data-track-category="trust" data-track-section="reference_<?php echo esc_attr( $project['id'] ); ?>">Website ansehen <span aria-hidden="true">↗</span><span class="nur-vorlesen"> (<?php echo esc_html( $project['name'] ); ?>, öffnet in neuem Tab)</span></a>
+				</div>
 			</div>
 		</section>
 	<?php endforeach; ?>
 
-	<section aria-labelledby="weitere-arbeiten-title">
+	<section class="referenzen-agentur" aria-labelledby="agentur-title">
 		<div class="blatt">
-			<p class="gegenstand">Weitere öffentliche Arbeiten</p>
-			<h2 class="kopf leise" id="weitere-arbeiten-title">Weitere Einblicke.</h2>
-			<ul class="referenzen-weitere">
-				<?php foreach ( hu_public_reference_projects() as $project ) : ?>
-					<?php if ( 'civaka-azad.org' === $project['name'] ) { continue; } ?>
-					<li><strong><?php echo esc_html( $project['name'] ); ?></strong><p><?php echo esc_html( $project['text'] ); ?></p><a class="textlink" href="<?php echo esc_url( $project['url'] ); ?>" target="_blank" rel="noopener noreferrer" data-track-action="references_visit_public" data-track-category="trust" data-track-section="references_more">Website öffnen <span aria-hidden="true">↗</span><span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a></li>
-				<?php endforeach; ?>
-			</ul>
+			<div>
+				<p class="gegenstand">Für Agenturen</p>
+				<h2 class="kopf leise" id="agentur-title">White-Label-Projekte</h2>
+			</div>
+			<div>
+				<p>Für Agenturen entwickle ich WordPress-Websites, die unter ihrem Namen erscheinen. Ein Teil dieser Arbeit bleibt vertraulich. Projektnamen und Screenshots zeige ich nur mit Freigabe der jeweiligen Agentur.</p>
+				<a class="textlink" href="<?php echo esc_url( $routes['whitelabel'] ); ?>" data-track-action="references_agency_collaboration" data-track-category="navigation" data-track-section="references_agency">So arbeite ich mit Agenturen <span aria-hidden="true">→</span></a>
+			</div>
 		</div>
 	</section>
 
 	<section id="zusammenarbeit" class="tafel" aria-labelledby="zusammenarbeit-title">
 		<div class="blatt referenzen-abschluss">
+			<img src="<?php echo esc_url( $img_url . 'hasim-freelancer-portrait-480x600.webp' ); ?>" alt="Haşim Üner" width="480" height="600" loading="lazy" decoding="async">
 			<div>
-				<p class="gegenstand">Zusammenarbeit</p>
+				<p class="gegenstand">Haşim Üner · Zusammenarbeit</p>
 				<h2 class="kopf" id="zusammenarbeit-title">Was soll Ihre Website als Nächstes können?</h2>
-				<p class="vorspann">Beschreiben Sie kurz die Website, die Aufgabe und Ihr Ziel. Bei einem <a class="satzlink" href="<?php echo esc_url( $routes['agentur_local'] . '#hannover' ); ?>" data-track-action="references_local_wordpress" data-track-category="navigation" data-track-section="references_close">WordPress-Projekt in der Region Hannover</a> können wir den Umfang auch vor Ort klären.</p>
+				<p class="vorspann">Was funktioniert heute schon gut und wo kommen Ihre Besucher nicht weiter? Ein paar Sätze genügen. Bei einem <a class="satzlink" href="<?php echo esc_url( $routes['agentur_local'] . '#hannover' ); ?>" data-track-action="references_local_wordpress" data-track-category="navigation" data-track-section="references_close">WordPress-Projekt in der Region Hannover</a> können wir den Umfang auch vor Ort klären.</p>
 			</div>
 			<div class="referenzen-aktionen">
 				<a class="tun" href="<?php echo esc_url( $routes['project_request'] ); ?>" data-track-action="references_request_project" data-track-category="lead_gen" data-track-section="references_close">Projekt beschreiben <span aria-hidden="true">→</span></a>
-				<a class="textlink" href="<?php echo esc_url( $routes['whitelabel'] ); ?>" data-track-action="references_agency_collaboration" data-track-category="navigation" data-track-section="references_close">Für Agenturen: Zusammenarbeit ansehen <span aria-hidden="true">→</span></a>
 			</div>
 		</div>
 	</section>

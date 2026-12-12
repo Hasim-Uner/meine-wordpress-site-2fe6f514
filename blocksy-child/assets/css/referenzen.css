@@ -1,60 +1,167 @@
-/* Reference overview: route layouts on the shared system.css core. */
-.referenzen .referenzen-index {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s2) var(--s4);
-  margin-top: var(--s3);
-}
-
-.referenzen .referenzen-projekt {
+/* Project index and prints on the shared system.css core. */
+.referenzen .referenzen-intro { background: var(--zone); }
+.referenzen .kopfteil {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  gap: var(--s5);
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: var(--s5) var(--s4);
+  padding-block: var(--s5) var(--s4);
 }
-
-.referenzen .referenzen-befund {
-  display: grid;
-  gap: var(--s3);
-  margin: var(--s3) 0;
+.referenzen .gegenstand { display: flex; align-items: center; gap: var(--s1); }
+.referenzen .gegenstand::before {
+  content: "";
+  width: var(--s4);
+  height: 1px;
+  background: currentColor;
 }
-
-.referenzen .referenzen-befund dt {
-  margin-bottom: var(--s1);
-  font-family: var(--mono);
-  font-size: var(--mono-m);
-  color: var(--grau);
+.referenzen h1 { font-weight: 650; letter-spacing: -0.055em; line-height: 1; }
+.referenzen h1 em {
+  color: var(--stempel);
+  font-family: var(--essay-display-font);
+  font-weight: 400;
+  font-size: 1.17em;
 }
-
-.referenzen .referenzen-befund dd { margin: 0; }
-.referenzen .referenzen-befund ul { margin: var(--s2) 0 0; padding-left: var(--s3); }
-
-.referenzen .referenzen-grenze,
-.referenzen .referenzen-bild figcaption {
-  color: var(--grau);
-  font-size: var(--grad-klein);
+.referenzen .aufriss { max-width: 39ch; color: var(--grau); }
+.referenzen-mappe { position: relative; aspect-ratio: 1.24; margin-inline: var(--s2); }
+.referenzen-abzug {
+  position: absolute;
+  width: 78%;
+  right: 0;
+  bottom: 0;
+  padding: var(--s1);
+  background: var(--papier);
+  box-shadow: 0 var(--s1) var(--s4) color-mix(in srgb, var(--tinte) 17%, transparent);
+  transform: rotate(5deg);
+  font: var(--mono-m)/1.4 var(--mono);
+  letter-spacing: 0.06em;
 }
-
-.referenzen .referenzen-grenze { margin-bottom: var(--s2); }
-.referenzen .referenzen-bild { margin: 0; }
-.referenzen .referenzen-bild img { display: block; width: 100%; height: auto; border: 1px solid var(--haar); }
-.referenzen .referenzen-bild figcaption { margin-top: var(--s1); }
-
-.referenzen .referenzen-weitere {
+.referenzen-abzug:first-child {
+  inset: 0 auto auto 0;
+  transform: rotate(-6deg);
+}
+.referenzen-abzug img { display: block; width: 100%; height: auto; margin-bottom: var(--s1); }
+.referenzen-mappe svg {
+  position: absolute;
+  right: 0;
+  top: 3%;
+  width: 15%;
+  color: var(--stempel);
+  transform: rotate(12deg);
+}
+.referenzen-index, .referenzen-agentur .blatt {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s4);
-  list-style: none;
-  padding: 0;
-  margin: var(--s3) 0 0;
+  column-gap: var(--s4);
 }
-
-.referenzen .referenzen-weitere li { display: grid; justify-items: start; gap: var(--s2); }
-.referenzen .referenzen-abschluss { display: grid; gap: var(--s4); }
-.referenzen .referenzen-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
-
+.referenzen-index { grid-column: 1 / -1; }
+.referenzen .referenzen-index a {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+  padding-block: var(--s2);
+  border-block: 1px solid var(--haar);
+  text-decoration: none;
+}
+.referenzen-index a > :last-child { margin-left: auto; font-size: 1.4em; }
+.referenzen-index a:hover, .referenzen-index a:focus-visible,
+.referenzen .referenzen-index .mono { color: var(--stempel); }
+.referenzen-rolle, .referenzen-bild figcaption { color: var(--grau); font-size: var(--grad-klein); }
+.referenzen .referenzen-projekt {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-areas: "bild titel" "bild text";
+  align-items: start;
+  gap: var(--s3) var(--s5);
+}
+.referenzen-projekt header { grid-area: titel; }
+.referenzen-projekt .gegenstand { margin-bottom: var(--s2); }
+.referenzen-fall:nth-of-type(even) .referenzen-projekt {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  grid-template-areas: "titel bild" "text bild";
+}
+.referenzen-bild { grid-area: bild; margin: 0; }
+.referenzen-rahmen {
+  padding: var(--s5) var(--s4) var(--s2);
+  background: var(--zone2);
+  text-align: right;
+}
+.referenzen-fall:nth-of-type(even) .referenzen-rahmen { background: var(--tinte); color: var(--papier); }
+.referenzen-bild img { display: block; width: 100%; height: auto; }
+.referenzen-rahmen img { box-shadow: 0 var(--s1) var(--s3) color-mix(in srgb, var(--tinte) 15%, transparent); }
+.referenzen-bild figcaption { margin-top: var(--s2); max-width: 60ch; }
+.referenzen-bild button {
+  background: transparent;
+  color: inherit;
+  border: none;
+  padding: var(--s1) 0;
+  cursor: pointer;
+  font: var(--mono-m)/1.5 var(--mono);
+}
+.referenzen-bild button:hover { text-decoration: underline; }
+.referenzen-rahmen button { margin-top: var(--s2); }
+.referenzen-rahmen button span { font-size: 1.5em; vertical-align: middle; }
+.referenzen-zoom {
+  display: none;
+  width: min(94vw, 960px);
+  box-sizing: border-box;
+  background: var(--papier);
+  color: var(--tinte);
+  padding: 0 var(--s2) var(--s2);
+  text-align: right;
+  border: none;
+}
+.referenzen-zoom:popover-open { display: block; }
+.referenzen-ausschnitt { overflow: auto; max-height: 75dvh; }
+.referenzen-ausschnitt img { min-width: 720px; max-width: none; }
+.referenzen-zoom::backdrop { background: color-mix(in srgb, var(--tinte) 75%, transparent); }
+@supports not selector(:popover-open) {
+  .referenzen-rahmen button { display: none; }
+}
+.referenzen-copy { grid-area: text; }
+.referenzen-copy h3 { font-size: 1.25em; margin-bottom: var(--s1); }
+.referenzen-copy p { color: var(--grau); }
+.referenzen-copy h4 { margin-top: var(--s3); font-weight: 700; font-size: 1em; }
+.referenzen-copy ul { list-style: none; padding: 0; margin: var(--s1) 0 var(--s3); }
+.referenzen-copy li { display: flex; gap: var(--s1); padding-block: var(--s1); border-bottom: 1px solid var(--haar); }
+.referenzen-copy li::before { content: "→"; color: var(--stempel); }
+.referenzen .referenzen-agentur {
+  padding-block: var(--s5);
+  background: var(--zone);
+}
+.referenzen-agentur .gegenstand { margin-bottom: var(--s2); }
+.referenzen-agentur .textlink { margin-top: var(--s2); }
+.referenzen #zusammenarbeit { padding-inline: 0; }
+.referenzen-abschluss {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--s3) var(--s5);
+}
+.referenzen-abschluss img { grid-row: span 2; width: 100%; height: auto; }
+.referenzen-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .referenzen-abzug { transition: transform var(--t-gross) var(--ease-aus); }
+  .referenzen-mappe:hover .referenzen-abzug:first-child { transform: translate(-2%, -3%) rotate(-9deg); }
+  .referenzen-mappe:hover .referenzen-abzug:last-of-type { transform: translate(2%, 3%) rotate(7deg); }
+}
+@media (max-width: 960px) {
+  .referenzen-rolle { display: none; }
+  .referenzen-rahmen { padding: var(--s3) var(--s2) var(--s0); }
+}
 @media (max-width: 800px) {
-  .referenzen .referenzen-projekt,
-  .referenzen .referenzen-weitere { grid-template-columns: minmax(0, 1fr); }
-  .referenzen .referenzen-projekt { gap: var(--s3); }
+  .referenzen .kopfteil, .referenzen-index, .referenzen-agentur .blatt,
+  .referenzen-abschluss { grid-template-columns: minmax(0, 1fr); }
+  .referenzen .kopfteil { gap: var(--s4); }
+  .referenzen-agentur .blatt { gap: var(--s2); }
+  .referenzen h1 { font-size: clamp(var(--grad-h1), 13vw, calc(var(--grad-h1) + var(--s2))); }
+  .referenzen .aufriss { margin-top: var(--s2); }
+  .referenzen-mappe { width: min(88%, 44ch); justify-self: center; }
+  .referenzen-abzug { padding: var(--s0); font-size: var(--mono-s); }
+  .referenzen-abzug img { margin-bottom: var(--s0); }
+  .referenzen-index a + a { border-top: none; }
+  .referenzen .referenzen-fall .referenzen-projekt {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "titel" "bild" "text";
+  }
+  .referenzen-abschluss img { grid-row: auto; width: 36%; }
 }
