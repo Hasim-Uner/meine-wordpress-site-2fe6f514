@@ -32,7 +32,7 @@ A page can remain the canonical SEO destination for its query while its CTA rout
 | `/wordpress-agentur-hannover/` | Local `wordpress agentur hannover` search intent | Local SEO acquisition + decision hub: Agenturmodell vs. direkte Verantwortung | Project request without preset focus (`hu_get_navigation_project_request_url()`, since 2026-09-26) | Context owners: Website, Conversion Tracking, Conversion-Optimierung; proof: public references `/#referenzen` and case study |
 | `/technisches-seo-wordpress/` | Bestehende WordPress-Website mit technischem SEO-Problem | Befund, separat vereinbarte Korrektur und dokumentierte Abnahme | `SEO-Projekt anfragen` → `/kontakt/?type=project&focus=seo` | Fachartikel, eigenes prüfbares Arbeitsbeispiel, alternative Angebote nach Anlass |
 | `/wordpress-wartung/` | Unternehmen mit bestehender WordPress-Website, die laufende Wartung suchen | WordPress-Wartung mit Anfrage-Test: Monatspreise für Website und WooCommerce, Ausfall-Reaktion werktags, Übernahme-Check angerechnet | `Wartung anfragen` → `/kontakt/?type=project&focus=wartung`; Positionen hero/price/close | Interaktiver Anfrage-Test im Hero, Status des wöchentlichen Monitors für hasimuener.de, Link zu `/anfrage-monitor/` (noindex), Beispiel eines privaten Monatsberichts und Ratgeber zu Wartungskosten |
-| `/meta-ads-solar-betreuung/` | PV-Betriebe mit eigenem Vertrieb und laufenden Meta-Kampagnen, die die Betreuung übergeben wollen (route `meta_ads_solar`, seit 2026-12-12) | Laufende Betreuung von Facebook- und Instagram-Kampagnen mit monatlicher Entscheidung zusammen mit dem Vertrieb; kein öffentlicher Preis | `Betreuung besprechen` → `/kontakt/?type=project&focus=meta_ads_betreuung` (`cta_meta_solar_hero_request`, `cta_meta_solar_handover_request`, `cta_meta_solar_close_request`); Leser einer Akquise-Mail dürfen direkt auf die Mail antworten | Beispielbericht (`meta_solar_hero_to_report`), PV-Referenzfall (`meta_solar_hero_case`, `meta_solar_case_link`), Werdegang (`meta_solar_work_about`), Mail/Telefon im Abschluss (`meta_solar_close_mail`, `meta_solar_close_phone`); Druck des Übergabeprotokolls (`meta_solar_handover_print`). Bewusste Energie-Ausnahme: kein Marktcheck-Weg, weil der Leser schon Kampagnen fährt und keine Marktdiagnose sucht. Eingang nur von `/performance-marketing/` (`perf_proof_meta_ads_solar`), keine Navigation, kein Footer-Register |
+| `/meta-ads-solar-betreuung/` | PV-Betriebe mit eigenem Vertrieb und laufenden Meta-Kampagnen, die die Betreuung übergeben wollen (route `meta_ads_solar`, seit 2026-12-12) | Laufende Betreuung von Facebook- und Instagram-Kampagnen mit monatlicher Entscheidung zusammen mit dem Vertrieb; kein öffentlicher Preis | `Betreuung besprechen` → `/kontakt/?type=project&focus=meta_ads_betreuung` (`cta_meta_solar_hero_request`, `cta_meta_solar_handover_request`, `cta_meta_solar_close_request`); Leser einer Akquise-Mail dürfen direkt auf die Mail antworten | Beispielbericht (`meta_solar_hero_to_report`), PV-Referenzfall (`meta_solar_hero_case`, `meta_solar_case_link`), Werdegang (`meta_solar_work_about`), Mail/Telefon im Abschluss (`meta_solar_close_mail`, `meta_solar_close_phone`); Druck des Übergabeprotokolls (`meta_solar_handover_print`). Bewusste Energie-Ausnahme: kein Marktcheck-Weg, weil der Leser schon Kampagnen fährt und keine Marktdiagnose sucht. Eingänge von `/performance-marketing/` (`perf_proof_meta_ads_solar`) und aus dem Fußverzeichnis (`cta_footer_nav_meta_ads_solar`). Kein Eintrag im Hauptmenü oder im Türregister |
 | `/wordpress-website-uebernehmen/` | Unternehmen mit bestehender WordPress-Website | Übernahme-Check, danach abgegrenzte Weiterentwicklung | `Übernahme-Check anfragen` → `/kontakt/?type=project&focus=takeover` | E3-Projektbeleg, Website-/Relaunch-Angebot und leiser Agenturweg |
 | `/referenzen/` | WordPress-Referenzen und Projektbelege | Kompakte Projektfälle aus dem Referenzkanon, ohne vertrauliche Kennzahlen | Allgemeine Projektanfrage; Agentur-Zweitweg | Neue eigenständige Übersicht; bestehende Ergebnisse-Redirects bleiben erhalten |
 | `/ergebnisse/` | Retired proof hub (since 2026-09-25) | 301 to `/case-study-solar-leadgenerierung/`; excluded from sitemap and `llms.txt` | none | Menu item „Referenzen“ → `/referenzen/`; route `results` → case study |
@@ -695,32 +695,26 @@ Seite rendert einen eigenen, reduzierten Fuß ohne Türregister (Landeseite).
 Quelle: `hu_get_site_footer_navigation_contract()` in
 `blocksy-child/inc/commercial-routing.php` (Wege, Selbstauskunftssätze,
 Türschlüssel) und `hu_funnel_doors()` in `blocksy-child/inc/funnel-doors.php`
-(Bezeichnung, Betrag, Ziel), gerendert von `template-parts/site-footer.php`.
+(Bezeichnung und Ziel), gerendert von `template-parts/site-footer.php`.
 Der Fuß trägt keinen Sammel-CTA. Er fragt, wer der Besucher ist, in derselben
 Reihenfolge wie der Kopf, und führt jeden Weg auf seine Türen statt auf eine
 Landingpage. Die drei Wege folgen Leistungen und Agenturen. Kopfzeile des Registers: links „Welcher Weg passt?“, rechts
-„Preise netto · “ plus `hu_response_promise()`.
+`hu_response_promise()`.
 
 | Satz | Türen (Schlüssel) | Event je Tür |
 |---|---|---|
-| Ich habe **eine Website** … | Projekt anfragen (`projekt`, „nach Umfang“) | `cta_footer_door_projekt` |
-| Ich brauche **belastbare Messung** … | Tracking-Projekt anfragen (`tracking`, „ab“ Grundprodukt) | `cta_footer_door_tracking` |
+| Ich habe **eine Website** … | Projekt anfragen (`projekt`) | `cta_footer_door_projekt` |
+| Ich brauche **belastbare Messung** … | Tracking-Projekt anfragen (`tracking`) | `cta_footer_door_tracking` |
 | Ich bin **Agentur** … | Test-Sprint anfragen (`aufgabe`) | `cta_footer_door_aufgabe` |
 
-Jede Tür ist eine Zeile mit Bezeichnung, Betrag (Mono, tabellarische Ziffern)
-und Pfeil; die Beträge kommen aus dem Kanon (`hu_funnel_doors()`), kein
-Preisliteral steht im Template. Die Tür ohne Betrag zeigt „nach Umfang“.
-Kopf und Footer lesen für den allgemeinen Tracking-Einstieg denselben
-Betrag aus `hu_tracking_price( 'measurement', 'setup' )`. Der Server-Side-
-Gesamtpreis gehört zum ausdrücklich bezeichneten Umfang auf der Fachseite.
+Jede Tür zeigt Bezeichnung und Pfeil. Der gesamte Fuß bleibt frei von Preisen,
+Marktcheck und Kampagnenparametern. Die Preise im Kopf bleiben unverändert.
 Einzelne Wege blendet `hu_footer_register_routes()` je Template aus
 (`hu_footer_register_hidden_routes_by_template()`): Seit 2026-11-19 zeigen
 `/wordpress-website-erstellen-lassen/` und `/landingpage-erstellen-lassen/` den
 Agenturweg („Ich bin Agentur …“, Test-Sprint) nicht; der Navigationspunkt
 „Für Agenturen“ bleibt.
-Die Navigationsprüfung rendert den Fuß in allen Kontexten und prüft den
-gemeinsamen Preisanker; die Literal-Sperre allein erkennt keinen falschen
-Paketschlüssel.
+Die Navigationsprüfung prüft diese Vorgaben am gerenderten Fuß je Seitenkontext.
 Alle tragen `data-door="<schlüssel>"`, `data-track-category="lead_gen"` und
 `data-track-section="footer"`. Die früheren `cta_footer_pick_project|tracking|
 agency|energy` entfallen; ältere Zeitreihen enden am 2026-10-01.
@@ -745,8 +739,9 @@ unverändert, Direktzeile, Verzeichnis und Absender erscheinen weiter. Eine weit
 Money Page ohne Register trägt man mit ihrer Template-Datei in diese Liste ein;
 `scripts/tests/navigation-contract.php` prüft unter anderem `home`, `conversion` und `references`.
 
-Der Solar-Weg steht als „Solar & Wärmepumpe“ im Verzeichnis unter
-„Spezialisierung & Wissen“, ohne Preis oder Marktcheck-Tür. Das laute
+„Solar & Wärmepumpe“ bündelt im Verzeichnis das eigene Anfragesystem und
+die laufende Meta-Ads-Betreuung. Die PV-Fallstudie belegt die Arbeit für alle
+Routen und bleibt deshalb unter „Profil & Belege“. Das
 Türregister enthält nur Projekt, Tracking und Agenturen. Der Kopf zeigt den
 Marktcheck weiterhin ausschließlich im Energie-Kontext.
 
@@ -766,11 +761,11 @@ Seit 2026-10-31 stehen LinkedIn und der KI-Assistent in der Kontaktzeile;
 das LinkedIn-Zeichen in der Schlusszeile entfällt, und der Chat klappt am Fuss
 nicht mehr automatisch auf (Details `docs/architecture/CHAT_ASSISTANT.md`).
 
-Darunter das Verzeichnis in vier leisen Gruppen (seit 2026-10-30). Es führt,
-was der Kopf nicht führt: Fachseiten mit eigener Query-Ownership, getrennt nach
-Kaufanlass, dazu Belege, Spezialisierung und Wissen. Ein Eintrag, der die
-aufgerufene Seite ist, trägt `aria-current="page"`. Gruppenetiketten sind Mono-
-Versalien, Links stehen in der Textschrift in Satzschreibung.
+Das Verzeichnis gruppiert die Seiten nach Aufgabe. Alle Links stehen einmal
+im HTML. Unter 640 px schaltet je ein natives `details` mit `summary` die
+zugehörige Liste per CSS, auch ohne JavaScript. Ab 640 px sind alle Listen
+ohne Bedienelement sichtbar. Der Link zur aktuellen Seite trägt
+`aria-current="page"`.
 
 | Gruppe | Link | Destination | Event | Category |
 |---|---|---|---|---|
@@ -784,12 +779,13 @@ Versalien, Links stehen in der Textschrift in Satzschreibung.
 | Messung & Conversion | Server-Side Tracking | `/server-side-tracking-b2b/` | `cta_footer_nav_server_side_tracking` | `navigation` |
 | Messung & Conversion | Conversion-Optimierung | `/conversion-optimierung/` | `cta_footer_nav_conversion` | `navigation` |
 | Messung & Conversion | Performance Marketing | `/performance-marketing/` | `cta_footer_nav_performance_marketing` | `navigation` |
-| Belege & Person | Referenzen | `/referenzen/` | `cta_footer_nav_references` | `trust` |
-| Belege & Person | Solar-Fallstudie | `/case-study-solar-leadgenerierung/` | `cta_footer_nav_case_study_proof` | `trust` |
-| Belege & Person | Über mich | `/hasim-uener/` | `cta_footer_nav_about` | `navigation` |
-| Spezialisierung & Wissen | Solar & Wärmepumpe | `/solar-waermepumpen-leadgenerierung/` | `cta_footer_nav_energy` | `navigation` |
-| Spezialisierung & Wissen | Blog | `/blog/` | `cta_footer_nav_insights` | `navigation` |
-| Spezialisierung & Wissen | Glossar | `/glossar/` | `cta_footer_nav_glossary` | `navigation` |
+| Profil & Belege | Über mich | `/hasim-uener/` | `cta_footer_nav_about` | `navigation` |
+| Profil & Belege | Referenzen | `/referenzen/` | `cta_footer_nav_references` | `trust` |
+| Profil & Belege | PV-Fallstudie | `/case-study-solar-leadgenerierung/` | `cta_footer_nav_case_study_proof` | `trust` |
+| Profil & Belege | Blog | `/blog/` | `cta_footer_nav_insights` | `navigation` |
+| Profil & Belege | Glossar | `/glossar/` | `cta_footer_nav_glossary` | `navigation` |
+| Solar & Wärmepumpe | Eigenes Anfragesystem | `/solar-waermepumpen-leadgenerierung/` | `cta_footer_nav_energy` | `navigation` |
+| Solar & Wärmepumpe | Meta Ads für PV-Betriebe | `/meta-ads-solar-betreuung/` | `cta_footer_nav_meta_ads_solar` | `navigation` |
 
 Rechtliches steht seit 2026-10-30 nicht mehr als Verzeichnisgruppe, sondern im
 Contract-Schlüssel `legal` und in der Schlusszeile neben „© Jahr Haşim Üner ·
@@ -808,8 +804,8 @@ Neu seit 2026-09-25: `cta_footer_nav_server_side_tracking` und
 `cta_footer_nav_performance_marketing`. Die Server-Side-Seite verlor mit dem
 Kopfpunkt ihren seitenweiten Link und bekommt ihn hier mit ihrem eigenen
 Ankertext zurück; `/performance-marketing/` (Query-Owner seit 2026-09-22) hatte
-bis dahin gar keinen. Der frühere Wert `cta_footer_nav_tracking` bleibt
-stillgelegt, damit seine Zeitreihe nicht mit einem anderen Ziel weiterläuft.
+bis dahin gar keinen. `cta_footer_nav_tracking` bleibt dem Link
+„Conversion-Tracking“ vorbehalten.
 
 Neu seit 2026-09-26: `cta_footer_nav_landingpage` für das Festpreis-Angebot
 `/landingpage-erstellen-lassen/`, als letzter Eintrag der Gruppe Leistungen.

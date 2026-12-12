@@ -1575,7 +1575,7 @@ body.nx-custom-header-active {
 
 .fuss .tueren a {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--s2);
   min-height: 44px;
@@ -1591,17 +1591,6 @@ body.nx-custom-header-active {
   font-size: 0.92rem;
   transition: color var(--t-mikro) ease;
 }
-
-.fuss .tueren .betrag {
-  min-width: 7ch;
-  font-family: var(--mono);
-  font-size: var(--mono-l);
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-  color: var(--tinte);
-}
-
-.fuss .tueren .ohne-betrag .betrag { color: var(--matt); }
 
 .fuss .tueren .pf {
   color: var(--matt);
@@ -1702,13 +1691,7 @@ body.nx-custom-header-active {
 
 .fuss .direkt .frag:hover .punkt { background: var(--papier); }
 
-/* Verzeichnis: vier Gruppen (Website & WordPress, Messung & Conversion,
-   Belege & Person, Spezialisierung & Wissen). Zwei Ebenen, klar getrennt:
-   Die Gruppenbeschriftung ist Etikett (Mono, Versalien, --matt), der Link
-   ist Inhalt (Textschrift, Satzschreibung, --grau). Versalien-Mono bei 11 px
-   fuer siebzehn Links machte Etikett und Link ununterscheidbar und brach
-   lange Bezeichnungen um. Die erste Spalte traegt die laengsten
-   Bezeichnungen und bekommt mehr Breite. */
+/* Verzeichnis: mehr Breite fuer die langen WordPress-Bezeichnungen. */
 .fuss .verzeichnis {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
@@ -1811,6 +1794,27 @@ body.nx-custom-header-active {
   .fuss .weg { grid-template-columns: minmax(0, 1fr); }
   .fuss .weg.ist-hier .satz,
   .fuss .weg.ist-hier .tueren { padding-left: var(--s1); }
+}
+
+/* Die Desktop-Liste ist unabhaengig vom letzten mobilen Klappzustand. */
+.fuss .verzeichnis details { display: none; }
+
+@media (width < 640px) {
+  .fuss .verzeichnis { row-gap: var(--s0); }
+  .fuss .verzeichnis .gruppe > .was,
+  .fuss .verzeichnis details:not([open]) + ul { display: none; }
+  .fuss .verzeichnis details { display: block; }
+
+  .fuss .verzeichnis summary.was {
+    display: list-item;
+    list-style-position: inside;
+    padding-block: var(--s1);
+    min-height: var(--s4);
+    margin-bottom: 0;
+    cursor: pointer;
+  }
+
+  .fuss .verzeichnis summary::marker { color: var(--stempel); }
 }
 
 /* Telefon: eine Spalte. Zwei Spalten von 160 px brachen fast jede

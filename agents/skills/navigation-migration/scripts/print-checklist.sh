@@ -52,7 +52,8 @@ Manual WordPress admin (not verifiable from the repo):
 Post-deploy QA, uncached:
 - Header on desktop and mobile: Leistungen -> /#angebote, Für Agenturen ->
   /whitelabel-retainer/, Referenzen -> /referenzen/, Über mich -> /hasim-uener/.
-- Footer: "Solar & Wärmepumpe" stays reachable under specialisation;
+- Footer: "Solar & Wärmepumpe" lists the enquiry system and Meta Ads for PV;
+  below 640px use Enter and Space to expand the groups without JavaScript;
   "Conversion-Tracking" opens /ga4-tracking-setup/.
 - Footer: "Server-Side Tracking" opens /server-side-tracking-b2b/.
 - Mobile: open the menu, Escape closes it, a link closes it.
