@@ -1,6 +1,5 @@
+.doku.shop-h, .doku.shop-h :is(h1,h2,h3,p:not(.gegenstand),li,dt) { font-family: var(--essay-display-font); }
 .doku.shop-h {
-  --serif: var(--essay-display-font);
-  --serif-display: var(--essay-display-font);
   overflow-wrap: anywhere;
   padding-bottom: var(--s6);
 }

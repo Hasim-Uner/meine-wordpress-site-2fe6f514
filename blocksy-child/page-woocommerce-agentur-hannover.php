@@ -35,7 +35,7 @@ get_header();
 	</header>
 
 	<div class="blatt">
-		<p>Ich bin Haşim Üner, WooCommerce-Entwickler aus Pattensen in der Region Hannover. Ich baue neue Shops und überarbeite bestehende ab <?php echo esc_html( $prices['new'] ); ?> netto. Der Übernahme-Check für einen bestehenden Shop kostet <?php echo esc_html( $prices['check'] ); ?> netto. Auf Ihre Anfrage antworte ich <?php echo esc_html( hu_response_promise_short() ); ?>.</p>
+		<p>Ich bin Haşim Üner, WooCommerce-Entwickler aus Pattensen in der Region Hannover. Ich entwickle neue Shops und realisiere Relaunches ab <?php echo esc_html( $prices['new'] ); ?> netto. Der Übernahme-Check für einen bestehenden Shop kostet <?php echo esc_html( $prices['check'] ); ?> netto. Auf Ihre Anfrage antworte ich <?php echo esc_html( hu_response_promise_short() ); ?>.</p>
 
 		<section>
 			<h2 id="ausgangslagen">Was führt Sie zu mir?</h2>
@@ -89,7 +89,7 @@ get_header();
 		</section>
 		<section>
 			<h2 id="zusammenarbeit">Wer betreut den Shop und wem gehört er?</h2>
-			<p>Sie sprechen direkt mit mir. Ich entwickle den Shop und richte Hosting, Zahlungsanbieter, Tag Manager und Tracking auf Ihren Namen ein. Nach der Übergabe können Sie mich ersetzen. Das ist Absicht.</p>
+			<p>Sie sprechen direkt mit mir. Ich entwickle den Shop und richte Hosting, Zahlungsanbieter, Tag Manager und Tracking auf Ihren Namen ein. <?php echo esc_html( HU_HANDOVER_PROMISE ); ?></p>
 			<p>AGB, Widerrufsbelehrung und Datenschutzerklärung kommen von Ihnen oder Ihrem Rechtstexte-Anbieter. Ich binde sie technisch ein und setze Bestellbutton und Preisangaben um. Ich leiste keine Rechtsberatung.</p>
 			<p>Für die Wartung gilt eine garantierte Reaktionszeit. Wenn Sie nachts oder am Wochenende einen Notdienst brauchen, bin ich der falsche Ansprechpartner.</p>
 		</section>
