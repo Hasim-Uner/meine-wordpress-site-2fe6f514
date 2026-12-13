@@ -1,0 +1,65 @@
+.doku.shop-h {
+  --serif: var(--essay-display-font);
+  --serif-display: var(--essay-display-font);
+  overflow-wrap: anywhere;
+  padding-bottom: var(--s6);
+}
+.shop-h section {
+  border-top: 1px solid var(--strich);
+  padding-block: var(--s4);
+}
+.shop-h :is(p, ul, dl, h3) { max-width: var(--satz); }
+.shop-h :is(p, ul, dl) { margin-block: var(--s2); }
+.shop-h h2 { font-size: var(--grad-h2-leise); max-width: 32ch; }
+.shop-h h3 { margin-top: var(--s3); }
+.shop-h :is(h2,h3) { scroll-margin-top: var(--s6); }
+.shop-h a:not(.tun) { text-decoration: underline; text-underline-offset: .18em; }
+.shop-h :focus-visible { outline: 3px solid var(--stempel); outline-offset: 4px; }
+.shop-h dl div, .shop-wege {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s3);
+  margin-block: var(--s2);
+}
+.shop-h dl div { justify-content: space-between; border-bottom: 1px solid var(--strich); }
+.shop-h dd { margin: 0; font-weight: bold; }
+.shop-h #shop-url { max-width: 100%; width: 22rem; border: 1px solid var(--strich); padding: var(--s1); }
+.shop-h .shop-strecke {
+  display: grid;
+  padding: 0;
+  margin: var(--s4) 0 0;
+  list-style: none;
+}
+.shop-strecke li {
+  position: relative;
+  padding-left: var(--s3);
+  border-left: 2px solid var(--stempel);
+}
+.shop-strecke li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  transform: translate(-50%, -10%);
+  width: var(--s1);
+  height: var(--s1);
+  border-radius: 50%;
+  background: var(--stempel);
+}
+.shop-strecke li:last-child { border-color: transparent; }
+.shop-strecke h3 { font-size: 1.18rem; margin: 0 0 var(--s1); }
+.shop-strecke strong { color: var(--stempel); }
+.shop-strecke p { font-size: 1rem; line-height: 1.5; }
+@media (min-width: 1024px) {
+  .shop-h .shop-strecke { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .shop-strecke li {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    border-left: 0;
+    border-top: 2px solid var(--stempel);
+    padding: var(--s3) var(--s2) 0 0;
+  }
+  .shop-strecke li::before { top: -1px; left: 0; transform: translateY(-50%); }
+}

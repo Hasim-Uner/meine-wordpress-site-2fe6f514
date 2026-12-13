@@ -169,3 +169,12 @@ function hu_reference_case_projects() {
 	}
 	return $projects;
 }
+
+/** Eigener Shopify-Shop für nachhaltige Produkte, von Haşim bestätigt. */
+function hu_own_shop_results() {
+	return [
+		'Conversion-Rate'                    => [ '1 %', '4,5 %' ],
+		'Durchschnittlicher Bestellwert'     => [ '22 €', '120 €' ],
+		'Kosten pro Bestellung'              => [ '84 €', '26 €' ],
+	];
+}

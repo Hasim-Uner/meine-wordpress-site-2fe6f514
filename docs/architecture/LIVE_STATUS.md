@@ -567,6 +567,7 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   für 301 statt 410 konnte nicht abgeschlossen werden (DataForSEO ohne
   Guthaben, Bing-Linkdaten nicht angebunden, im Repo nur Domain-Summary:
   31 Backlinks, 25 verweisende Domains); Entscheidung offen.
+- **`/woocommerce-agentur-hannover/`** (Hebel 3, Liveprüfung ausstehend). Automatische Seitenanlage, Shop-Template mit eigener Kaufstrecke, Service und FAQ aus dem Theme. Kontakt über den Projekttyp, WooCommerce noch ohne eigene Vorauswahl. Keine Änderung der Agenturseite oder des Footers.
 - **`/wordpress-wartung/`** (`page-wordpress-wartung.php`, ab 2026-10-24,
   Branch `feat/wordpress-wartung-money-page`): nationale Money Page für den
   Wartungs-Intent auf `system.css` plus `wordpress-wartung.css`. Preise und

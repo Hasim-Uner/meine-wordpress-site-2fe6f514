@@ -235,6 +235,7 @@ get_header();
 						<li><?php echo esc_html( $occasion ); ?></li>
 					<?php endforeach; ?>
 				</ul>
+				<p>Bei einem Onlineshop prüfe ich den <a href="<?php echo esc_url( home_url( '/woocommerce-agentur-hannover/' ) ); ?>">Kaufweg vom Produkt bis zur Kasse</a>.</p>
 			</div>
 			<aside class="marg"><div class="note"><span class="label">Vorher klären</span>Nicht jede Seite hat ein Conversion-Problem. Ist das Angebot zu teuer oder die Zielgruppe falsch, steht genau das im Befund.</div></aside>
 		</div>

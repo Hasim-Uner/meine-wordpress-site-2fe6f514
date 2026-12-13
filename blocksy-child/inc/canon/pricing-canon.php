@@ -919,6 +919,7 @@ function hu_freelancer_retainer_display() {
 // Sie gilt nur in der Werktagsspanne unten; nachts, am Wochenende und an
 // Feiertagen gibt es keinen Notdienst.
 define( 'HU_MAINTENANCE_PRICE', 149 );
+define( 'HU_WOOCOMMERCE_SHOP_MIN', 3900 ); // Neuer Shop oder Relaunch, netto.
 define( 'HU_MAINTENANCE_SHOP_PRICE', 199 );
 define( 'HU_MAINTENANCE_OUTAGE_HOURS', 4 );
 define( 'HU_MAINTENANCE_OUTAGE_WINDOW', 'werktags 8–18 Uhr' );

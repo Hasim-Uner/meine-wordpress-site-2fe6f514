@@ -1416,6 +1416,16 @@ function hu_output_schema()
     // Service definitions (slug => data)
     $service_definitions = [
         'wordpress-website-uebernehmen' => hu_get_wordpress_takeover_service_definition(),
+        'woocommerce-agentur-hannover' => [
+            'name'          => 'WooCommerce Agentur Hannover',
+            'description'   => 'Entwicklung, Relaunch und Betreuung von WooCommerce-Shops in der Region Hannover.',
+            'serviceType'   => 'WooCommerce-Entwicklung',
+            'serviceOutput' => 'WooCommerce-Shop mit geprüftem Checkout und Bestellmessung',
+            'areaServed'    => [
+                [ '@type' => 'City', 'name' => 'Hannover' ],
+                [ '@type' => 'AdministrativeArea', 'name' => 'Region Hannover' ],
+            ],
+        ],
         'wordpress-wartung' => hu_get_wordpress_maintenance_service_definition(),
         // Laufende Kampagnenbetreuung ohne oeffentlichen Preis: kein Offer.
         // Sichtbarer Text und Schema nennen dieselbe Leistung, Branche und Region.
@@ -1961,6 +1971,21 @@ function hu_output_schema()
             }
         }
 
+        if ('woocommerce-agentur-hannover' === $slug) {
+            $schemas[] = [
+                '@context'   => 'https://schema.org',
+                '@type'      => 'FAQPage',
+                '@id'        => home_url('/woocommerce-agentur-hannover/#fragen'),
+                'mainEntity' => array_map(static function ($item) {
+                    return [
+                        '@type' => 'Question',
+                        'name' => $item['question'],
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['answer']],
+                    ];
+                }, hu_shop_faq_items()),
+            ];
+        }
+
         if ('wordpress-wartung' === $slug && function_exists('hu_maintenance_faq_items')) {
             // Dieselbe Quelle wie die sichtbaren Fragen im Template.
             $maintenance_faq_entities = array_map(
@@ -2244,7 +2269,7 @@ function hu_output_schema()
         global $post;
         if ( isset( $post ) && $post instanceof WP_Post ) {
             $template_owns_faq_schema = (
-                in_array( $slug, [ 'technisches-seo-wordpress', 'wordpress-website-uebernehmen', 'referenzen', 'ergebnisse', 'case-studies-e-commerce', 'case-studies', 'hasim-uener', 'wordpress-agentur-hannover', 'wordpress-freelancer-hannover', 'server-side-tracking-b2b', 'aroundhome-solar-einordnung', 'whitelabel-retainer', 'whitelabel-retainer-proof', 'whitelabel', 'landingpage-erstellen-lassen', 'wordpress-website-erstellen-lassen', 'wordpress-wartung', 'meta-ads-solar-betreuung' ], true )
+                in_array( $slug, [ 'woocommerce-agentur-hannover', 'technisches-seo-wordpress', 'wordpress-website-uebernehmen', 'referenzen', 'ergebnisse', 'case-studies-e-commerce', 'case-studies', 'hasim-uener', 'wordpress-agentur-hannover', 'wordpress-freelancer-hannover', 'server-side-tracking-b2b', 'aroundhome-solar-einordnung', 'whitelabel-retainer', 'whitelabel-retainer-proof', 'whitelabel', 'landingpage-erstellen-lassen', 'wordpress-website-erstellen-lassen', 'wordpress-wartung', 'meta-ads-solar-betreuung' ], true )
                 // Template-owned pages must not emit FAQs from invisible editor caches.
                 || is_page_template( 'page-ergebnisse.php' )
                 || is_page_template( 'page-case-studies-e-commerce.php' )

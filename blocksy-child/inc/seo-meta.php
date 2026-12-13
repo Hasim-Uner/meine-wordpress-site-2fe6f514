@@ -271,6 +271,10 @@ function hu_get_forced_singular_seo_map() {
 				'title'       => 'WordPress-Website übernehmen & weiterentwickeln | Haşim Üner',
 				'description' => sprintf( 'Bestehende WordPress-Website übernehmen und weiterentwickeln: Übernahme-Check für %s netto mit schriftlichem Befund, Prioritäten und Festpreis.', hu_freelancer_takeover_check_price() ),
 			],
+			'woocommerce-agentur-hannover' => [
+				'title'       => 'WooCommerce Agentur Hannover: Shop bauen & optimieren',
+				'description' => sprintf( 'WooCommerce-Shops aus der Region Hannover: schnell, sauber gemessen, auf Ihren Namen. Neuer Shop, Relaunch oder Übernahme-Check ab %s netto.', hu_freelancer_takeover_check_price() ),
+			],
 			'wordpress-wartung' => [
 				'title'       => sprintf( 'WordPress-Wartung mit Anfrage-Test | ab %s/Monat', hu_maintenance_price() ),
 				'description' => sprintf( 'WordPress-Wartung ab %s netto im Monat. Mit Updates, Backups und echter Testanfrage inklusive Prüfung von Zustellung und Tracking. Monatlich kündbar.', hu_maintenance_price() ),

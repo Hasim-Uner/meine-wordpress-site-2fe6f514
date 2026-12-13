@@ -1564,6 +1564,12 @@ function nexus_get_provisioned_pages() {
 			'template' => 'page-wordpress-website-erstellen-lassen.php',
 		],
 		[
+			'slug'     => 'woocommerce-agentur-hannover',
+			'title'    => 'WooCommerce Agentur Hannover',
+			'excerpt'  => 'WooCommerce-Shops in der Region Hannover entwickeln, übernehmen und betreuen.',
+			'template' => 'page-woocommerce-agentur-hannover.php',
+		],
+		[
 			'slug'     => 'wordpress-wartung',
 			'title'    => 'WordPress-Wartung mit Anfrage-Test',
 			'excerpt'  => 'Monatliche WordPress-Wartung mit echter Testanfrage: Updates, Backups und die Prüfung, ob Anfragen ankommen und gemessen werden.',

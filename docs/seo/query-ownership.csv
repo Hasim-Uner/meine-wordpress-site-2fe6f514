@@ -112,7 +112,9 @@ wattfox leads kaufen;/wattfox-solar-leads-einordnung/;commercial;owned;gsc-expor
 # Ortsqualifizierte WordPress-Queries. Agentur- und Freelancer-Intent werden
 # seit 2026-08-16 getrennt. WooCommerce seit Plan 2026-11-07 nur für bestehende
 # Shops (Tracking, Checkout-Conversion, Wartung), keine Shop-Neubauten.
-woocommerce agentur hannover;/wordpress-agentur-hannover/;local;owned;docs/decisions/hannover-cluster-2026-11-07.md — bestehende WooCommerce-Shops, keine Shop-Neubauten;wordpress freelancer hannover|wordpress agentur hannover
+woocommerce agentur hannover;/woocommerce-agentur-hannover/;local;owned;Hebel 3 — Shop-Entwicklung und Übernahme in Hannover;wordpress freelancer hannover|wordpress agentur hannover
+woocommerce entwickler hannover;/woocommerce-agentur-hannover/;local;owned;Hebel 3 — Shop-Entwicklung und Übernahme in Hannover;wordpress freelancer hannover|wordpress agentur hannover
+woocommerce hannover;/woocommerce-agentur-hannover/;local;owned;Hebel 3 — Shop-Entwicklung und Übernahme in Hannover;wordpress freelancer hannover|wordpress agentur hannover
 wordpress agenturen hannover;/wordpress-agentur-hannover/;local;owned;gsc-export-28d-2026-07-30.csv (Pos. 28,8, 4 Impr.) — Plural-Variante;wordpress agentur hannover|wordpress freelancer hannover
 agentur wordpress hannover;/wordpress-agentur-hannover/;local;owned;gsc-export-28d-2026-07-30.csv (Pos. 31,5, 6 Impr.) — Wortstellungs-Variante;wordpress agentur hannover|wordpress freelancer hannover
 wordpress agentur niedersachsen;/wordpress-agentur-hannover/;local;owned;gsc-export-28d-2026-07-30.csv (Pos. 61,9, 17 Impr.) — Bundesland-Variante des lokalen Ankers;wordpress agentur hannover

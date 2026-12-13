@@ -811,6 +811,7 @@ get_header();
 			<div class="haupt">
 				<p class="mono stempelfarbe">Nächster Schritt · Unverbindliche Ersteinschätzung</p>
 				<h2>Was soll bei Ihnen als Conversion ankommen?</h2>
+				<p>Für <a href="<?php echo esc_url( home_url( '/woocommerce-agentur-hannover/' ) ); ?>">Bestellungen in WooCommerce</a> lässt sich der Kaufwert direkt mit dem Shop abgleichen.</p>
 				<p class="aufriss">Nennen Sie mir Ihre Domain — oder starten Sie direkt in die kurze Projektanfrage. Sie erhalten eine klare Einschätzung, welche Stufe sinnvoll ist und was vorab geprüft werden sollte.</p>
 				<form class="ga4-close-form" action="<?php echo esc_url( home_url( '/kontakt/' ) ); ?>" method="get">
 					<input type="hidden" name="type" value="project">

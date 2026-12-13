@@ -29,6 +29,7 @@ function nav_test_contexts() {
 		'case_study'    => [ 'path' => '/case-study-solar-leadgenerierung/', 'front' => false, 'page' => 'case-study-solar-leadgenerierung', 'template' => '' ],
 		'solar_cluster' => [ 'path' => '/b2b-solar-leads/', 'front' => false, 'page' => 'b2b-solar-leads', 'template' => 'page-b2b-solar-leads.php' ],
 		'references'    => [ 'path' => '/referenzen/', 'front' => false, 'page' => 'referenzen', 'template' => 'page-referenzen.php' ],
+		'woocommerce'   => [ 'path' => '/woocommerce-agentur-hannover/', 'front' => false, 'page' => 'woocommerce-agentur-hannover', 'template' => 'page-woocommerce-agentur-hannover.php' ],
 		'takeover'      => [ 'path' => '/wordpress-website-uebernehmen/', 'front' => false, 'page' => 'wordpress-website-uebernehmen', 'template' => 'page-wordpress-website-uebernehmen.php' ],
 		'technical_seo' => [ 'path' => '/technisches-seo-wordpress/', 'front' => false, 'page' => 'technisches-seo-wordpress', 'template' => 'page-technisches-seo-wordpress.php' ],
 		'about'         => [ 'path' => '/hasim-uener/', 'front' => false, 'page' => 'hasim-uener', 'template' => 'page-hasim-uener.php' ],

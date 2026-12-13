@@ -112,6 +112,7 @@ get_header();
 					<h3>WooCommerce-Shop</h3>
 					<p class="wartung-paket__preis"><strong><?php echo esc_html( $shop_price ); ?></strong><span>netto / Monat</span></p>
 					<p>Für bestehende Shops. Im Monatstest prüfe ich zusätzlich Warenkorb und Kasse.</p>
+					<p>Für Änderungen am Kaufprozess übernehme ich die <a href="<?php echo esc_url( home_url( '/woocommerce-agentur-hannover/' ) ); ?>">Weiterentwicklung Ihres WooCommerce-Shops</a>.</p>
 				</article>
 			</div>
 			<div class="wartung-pakete__details">
