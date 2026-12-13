@@ -157,6 +157,31 @@ test('FAQ keeps only one answer open at a time', async ({ page }) => {
   await expect(items.nth(0)).not.toHaveAttribute('open', '');
 });
 
+test('relaunch charges each content page once and reverses on Neubau', async ({ page }) => {
+  await open(page, 390);
+  const relaunch = page.locator('[data-art="relaunch"]');
+  const presets = page.locator('[data-base-price]');
+  await expect(relaunch).toContainText('199 € je Inhaltsseite');
+  await relaunch.click();
+  await expect(presets).toHaveText([2099, 3387, 4675].map(euro));
+  await expect(page.locator('#relaunch-kosten')).toHaveText('Relaunch-Aufpreis: 3 × 199 € = 597 € netto');
+  await expect(page.locator('#gesamt')).toHaveText(euro(3387));
+  await page.locator('#sales-minus').click();
+  await expect(page.locator('#gesamt')).toHaveText(euro(2598));
+  await expect(page.locator('#betrag-relaunch')).toHaveText(euro(398));
+  await page.locator('#standard-minus').click();
+  await relaunch.click();
+  await expect(page.locator('#gesamt')).toHaveText(euro(2099));
+  await expect(page.locator('#bauzeit')).toHaveText(workingDays(4));
+  await choosePreset(page, 5);
+  await expect(page.locator('#abschluss-preis')).toHaveText(euro(4675));
+  await page.locator('[data-art="neubau"]').click();
+  await expect(page.locator('#gesamt')).toHaveText(euro(3680));
+  await expect(page.locator('#relaunch-kosten')).toBeHidden();
+  await expect(page.locator('#summary-relaunch')).toHaveAttribute('hidden', '');
+  await expect(presets).toHaveText([1900, 2790, 3680].map(euro));
+});
+
 test('presets, project-wide tracking and CTA contract agree with PHP canon', async ({ page }) => {
   await open(page);
   const scenarios = [
@@ -288,7 +313,7 @@ test('product -> contact -> REST -> CRM keeps typed scope and recalculates serve
   await expect(page.locator('[name="kurz"]')).toHaveValue('0');
   await expect(page.locator('[name="standard"]')).toHaveValue('2');
   await expect(page.locator('[name="leistung"]')).toHaveValue('2');
-  await expect(page.locator('[data-website-scope]')).toContainText('5 Seiten · Relaunch · Tracking dazu · 6.500 € netto · mindestens ' + workingDays(14));
+  await expect(page.locator('[data-website-scope]')).toContainText('5 Seiten · Relaunch · Tracking dazu · 7.495 € netto · mindestens ' + workingDays(14));
 
   let response;
   await page.route('**/wp-json/nexus/v1/contact-request', async route => {
@@ -324,14 +349,16 @@ test('product -> contact -> REST -> CRM keeps typed scope and recalculates serve
   expect(meta._nexus_contact_website_preparation_days).toBe(2.5);
   expect(meta._nexus_contact_website_implementation_days).toBe(11);
   expect(meta._nexus_contact_website_duration_open).toBe(1);
-  expect(meta._nexus_contact_website_price).toBe(6500);
+  expect(meta._nexus_contact_website_price).toBe(7495);
+  expect(meta._nexus_contact_website_relaunch_price).toBe(995);
   expect(meta._nexus_contact_website_page_price).toBe(1780);
   expect(meta._nexus_contact_website_text_price).toBe(0);
   expect(meta._nexus_contact_website_design_price).toBe(940);
 
   expect(response.mails).toHaveLength(2);
   for (const mail of response.mails) {
-    expect(mail.body).toContain('6.500');
+    expect(mail.body).toContain('7.495');
+    expect(mail.body).toContain('5 × 199 € = 995 €');
     expect(mail.body).toContain('Freigegebene Texte vorhanden');
     expect(mail.body).toContain('CRM-Anbindung Standard');
     expect(mail.body).toContain('Zusätzlich: individuelles Daten-Dashboard nach Angebot');
@@ -418,6 +445,7 @@ test('WebMCP quotes match PHP canon and prepare the existing inquiry path withou
       production_days: expected.days, production_components: expected.components,
       production_days_are_minimum: expected.duration_open, pages: expected.pages,
     });
+    expect(result.price_breakdown.relaunch).toBe(expected.relaunch_price);
     expect(Object.values(result.price_breakdown).reduce((sum, value) => sum + value, 0)).toBe(expected.price);
     const url = new URL(result.request_url);
     expect(url.origin).toBe('https://hasimuener.de');

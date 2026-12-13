@@ -7,7 +7,7 @@
     var $$ = function (selector) { return Array.prototype.slice.call(root.querySelectorAll(selector)); };
     var rules;
     try { rules = JSON.parse(root.dataset.websiteRules); } catch (error) { return; }
-    if (!rules || !rules.prices || !rules.days || !Number.isFinite(rules.max_pages) || !Object.values(rules.prices).concat(Object.values(rules.days)).every(Number.isFinite)) return;
+    if (!rules || !rules.prices || !Number.isFinite(rules.prices.relaunch_per_page) || !rules.days || !Number.isFinite(rules.max_pages) || !Object.values(rules.prices).concat(Object.values(rules.days)).every(Number.isFinite)) return;
     var base = rules.prices.base, trackingPrice = rules.prices.tracking, max = rules.max_pages;
     var factors = rules.days;
     var state = { utility: 0, standard: 1, sales: 1, art: 'neubau', texte: false, tracking: false, design: 'basis', designLayouts: 1, crm: false, dashboard: false };
@@ -20,6 +20,9 @@
         var parts = [pages + (pages === 1 ? ' Seite' : ' Seiten'), config.art === 'relaunch' ? 'Relaunch' : 'Neubau'];
         if (config.sales) parts.push('davon ' + config.sales + (config.sales === 1 ? ' Leistungsseite' : ' Leistungsseiten'));
         return parts.join(' · ');
+    }
+    function relaunchPrice(kind, pages) {
+        return kind === 'relaunch' ? pages * rules.prices.relaunch_per_page : 0;
     }
     function prospectiveTextPrice(selection) {
         var config = selection || state;
@@ -48,15 +51,17 @@
         var pagePrice = config.utility * rules.prices.page_utility
             + config.standard * rules.prices.page_standard
             + config.sales * rules.prices.page_sales;
+        var relaunch = relaunchPrice(config.art, totalPages(config));
         var textPrice = config.texte ? prospectiveTextPrice(config) : 0;
         var designPrice = config.design === 'neu' ? rules.prices.design_first + (config.designLayouts - 1) * rules.prices.design_extra : 0;
         return {
             components: components,
             days: Math.ceil(Object.values(components).reduce(function (a, b) { return a + b; }, 0)),
             pagePrice: pagePrice,
+            relaunchPrice: relaunch,
             textPrice: textPrice,
             designPrice: designPrice,
-            price: base + pagePrice + textPrice + (config.tracking ? trackingPrice : 0) + designPrice + (config.crm ? rules.prices.crm : 0)
+            price: base + pagePrice + relaunch + textPrice + (config.tracking ? trackingPrice : 0) + designPrice + (config.crm ? rules.prices.crm : 0)
         };
     }
     var link = new URL($('[data-website-cta]').href, window.location.href);
@@ -197,8 +202,16 @@
         if (capFill) capFill.style.setProperty('--aw-anteil', (pages / max).toFixed(3));
         if (capWrap) capWrap.classList.toggle('ist-voll', pages >= max);
 
-        var relaunchHint = $('#relaunch-hinweis');
-        if (relaunchHint) relaunchHint.classList.toggle('ist-relaunch', state.art === 'relaunch');
+        var isRelaunch = state.art === 'relaunch';
+        var formula = pages + ' × ' + eur(rules.prices.relaunch_per_page);
+        $('#relaunch-hinweis').classList.toggle('ist-relaunch', isRelaunch);
+        $('#relaunch-kosten').hidden = !isRelaunch;
+        $('#summary-relaunch').hidden = !isRelaunch;
+        if (isRelaunch) {
+            $('#relaunch-kosten').textContent = 'Relaunch-Aufpreis: ' + formula + ' = ' + eur(result.relaunchPrice) + ' netto';
+            $('#relaunch-formel').textContent = '(' + formula + ')';
+            $('#betrag-relaunch').textContent = eur(result.relaunchPrice);
+        }
 
         $('#gesamt').textContent = eur(total);
         var deltaNode = $('#preis-delta');
@@ -217,6 +230,7 @@
         if (state.utility) equation.push(state.utility + ' × ' + eur(rules.prices.page_utility) + ' Seite');
         if (state.standard) equation.push(state.standard + ' × ' + eur(rules.prices.page_standard) + ' Seite');
         if (state.sales) equation.push(state.sales + ' × ' + eur(rules.prices.page_sales) + ' Leistungsseite');
+        if (isRelaunch) equation.push(formula + ' Relaunch');
         if (state.texte) equation.push(eur(result.textPrice) + ' Texte');
         if (newDesign) equation.push(eur(result.designPrice) + ' Design');
         if (state.tracking) equation.push(eur(trackingPrice) + ' Tracking');
@@ -255,6 +269,8 @@
         $('#pos-weiterleitung').classList.toggle('aus', state.art !== 'relaunch');
 
         $$('[data-website-scenario]').forEach(function (button) {
+            var preset = button.querySelector('[data-base-price]');
+            preset.textContent = eur(Number(preset.dataset.basePrice) + relaunchPrice(state.art, Number(button.dataset.websiteScenario)));
             var match = Number(button.dataset.utility) === state.utility
                 && Number(button.dataset.standard) === state.standard
                 && Number(button.dataset.sales) === state.sales;
@@ -484,7 +500,7 @@
                     kind: 'non_binding_estimate', calculation_version: rules.version, scope: scopeLabel(config), pages: pages,
                     selection: values, currency: 'EUR', price_net: result.price, vat_included: false,
                     price_excludes: excluded, scope_review: review,
-                    price_breakdown: { base: base, pages: result.pagePrice, texts: result.textPrice, design: result.designPrice, tracking: config.tracking ? trackingPrice : 0, crm: config.crm ? rules.prices.crm : 0 },
+                    price_breakdown: { base: base, pages: result.pagePrice, relaunch: result.relaunchPrice, texts: result.textPrice, design: result.designPrice, tracking: config.tracking ? trackingPrice : 0, crm: config.crm ? rules.prices.crm : 0 },
                     production_days: result.days, production_days_are_minimum: config.dashboard, production_components: result.components,
                     timing_note: 'Geplante Werktage bis zum geprüften Abnahmestand. Starttermin, Kundenfreigaben und Livegang separat vereinbaren.',
                     terms: 'Unverbindliche Kalkulation. Festpreis und Starttermin werden vor Auftrag bestätigt.',
