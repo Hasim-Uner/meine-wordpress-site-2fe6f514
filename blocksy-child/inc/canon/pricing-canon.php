@@ -564,6 +564,7 @@ define( 'HU_WEBSITE_CALCULATOR_MAX', 10 );
 define( 'HU_WEBSITE_PAGE_STANDARD', 300 );
 define( 'HU_WEBSITE_PAGE_UTILITY', HU_WEBSITE_PAGE_STANDARD );
 define( 'HU_WEBSITE_PAGE_SALES', 590 );
+define( 'HU_WEBSITE_RELAUNCH_PER_PAGE', 199 );
 define( 'HU_WEBSITE_COPY_BASE', 290 );
 define( 'HU_WEBSITE_COPY_STANDARD', 150 );
 define( 'HU_WEBSITE_COPY_UTILITY', HU_WEBSITE_COPY_STANDARD );
@@ -607,7 +608,7 @@ function hu_website_calculator_rules() {
 	$units = hu_website_scope_units();
 
 	return [
-		'version' => '2026-11-14.scope.v5',
+		'version' => '2026-12-13.scope.v6',
 		'max_pages' => HU_WEBSITE_CALCULATOR_MAX,
 		'prices' => [
 			'base' => HU_FREELANCER_WEBSITE_MIN,
@@ -615,6 +616,7 @@ function hu_website_calculator_rules() {
 			'page_utility' => HU_WEBSITE_PAGE_UTILITY,
 			'page_standard' => HU_WEBSITE_PAGE_STANDARD,
 			'page_sales' => HU_WEBSITE_PAGE_SALES,
+			'relaunch_per_page' => HU_WEBSITE_RELAUNCH_PER_PAGE,
 			'copy_base' => HU_WEBSITE_COPY_BASE,
 			'copy_utility' => HU_WEBSITE_COPY_UTILITY,
 			'copy_standard' => HU_WEBSITE_COPY_STANDARD,
@@ -713,7 +715,8 @@ function hu_website_quote( $pages, $kind = 'neubau', $tracking = false, $options
 	];
 	$days = (int) ceil( array_sum( $components ) );
 	$design_price = $layouts ? $rules['prices']['design_first'] + ( $layouts - 1 ) * $rules['prices']['design_extra'] : 0;
-	$price = $rules['prices']['base'] + $page_price + $text_price
+	$relaunch_price = 'relaunch' === $kind ? $pages * $rules['prices']['relaunch_per_page'] : 0;
+	$price = $rules['prices']['base'] + $page_price + $relaunch_price + $text_price
 		+ ( $tracking ? $rules['prices']['tracking'] : 0 )
 		+ $design_price
 		+ ( ! empty( $options['crm'] ) ? $rules['prices']['crm'] : 0 );
@@ -727,6 +730,7 @@ function hu_website_quote( $pages, $kind = 'neubau', $tracking = false, $options
 		'design_layouts' => $layouts,
 		'price' => $price,
 		'page_price' => $page_price,
+		'relaunch_price' => $relaunch_price,
 		'text_price' => $text_price,
 		'design_price' => $design_price,
 		'days' => $days,

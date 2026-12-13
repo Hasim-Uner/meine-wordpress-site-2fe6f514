@@ -1128,6 +1128,7 @@ function nexus_get_website_request_scope( $payload ) {
 		'art' => $quote['kind'],
 		'website_price' => $quote['price'],
 		'website_page_price' => $quote['page_price'],
+		'website_relaunch_price' => $quote['relaunch_price'],
 		'website_text_price' => $quote['text_price'],
 		'website_weeks' => $quote['weeks'],
 		'website_days' => $quote['days'],
@@ -1153,6 +1154,15 @@ function nexus_get_website_scope_summary( $payload ) {
 		empty( $payload['dashboard'] ) ? '' : 'mindestens ',
 		$payload['website_days'] ?? ( ( $payload['website_weeks'] ?? 0 ) * 5 )
 	);
+
+	if ( ! empty( $payload['website_relaunch_price'] ) ) {
+		$summary .= sprintf(
+			' · Relaunch-Aufpreis im Gesamtpreis enthalten (%d × %s = %s)',
+			$payload['seiten'],
+			hu_format_eur( HU_WEBSITE_RELAUNCH_PER_PAGE ),
+			hu_format_eur( $payload['website_relaunch_price'] )
+		);
+	}
 
 	$types = [];
 	if ( ! empty( $payload['kurz'] ) ) {

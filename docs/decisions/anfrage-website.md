@@ -130,3 +130,15 @@ Grundpreis bleibt unverändert.
 - Grenze: kein Käuferbeleg für die neue Schwelle; die Wirkung wird über die
   Auswertung in `docs/experimente/anfrage-website.md` beobachtet.
 
+## Relaunch ab 13.12.2026
+
+Regelversion `2026-12-13.scope.v6` berechnet den Relaunch-Aufpreis aus der
+normalisierten Zahl der Inhaltsseiten einschließlich Hauptseite mal
+`prices.relaunch_per_page`. Die enthaltenen System- und Rechtstextseiten
+zählen nicht mit. Die zusätzlichen zwei Werktage gelten pro Projekt.
+
+Die Vorlagen zeigen den Preis für die gewählte Projektart ohne Extras.
+Der Browser übergibt weiterhin nur die Auswahl. WordPress berechnet den
+Aufpreis erneut und weist ihn im Kontaktformular und beiden Mails aus.
+Das CRM speichert den Anteil unter `_nexus_contact_website_relaunch_price`,
+WebMCP liefert ihn als `price_breakdown.relaunch`. Beim Neubau ist er null.

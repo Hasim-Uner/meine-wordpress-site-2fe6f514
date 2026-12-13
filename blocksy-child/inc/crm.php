@@ -593,6 +593,7 @@ function nexus_sync_contact_request_to_crm( $payload ) {
 			'_nexus_contact_website_crm' => (int) ( $payload['crm'] ?? 0 ),
 			'_nexus_contact_website_dashboard' => (int) ( $payload['dashboard'] ?? 0 ),
 			'_nexus_contact_website_price' => (int) ( $payload['website_price'] ?? 0 ),
+			'_nexus_contact_website_relaunch_price' => (int) ( $payload['website_relaunch_price'] ?? 0 ),
 			'_nexus_contact_website_page_price' => (int) ( $payload['website_page_price'] ?? 0 ),
 			'_nexus_contact_website_text_price' => (int) ( $payload['website_text_price'] ?? 0 ),
 			'_nexus_contact_website_design_price' => (int) ( $payload['website_design_price'] ?? 0 ),

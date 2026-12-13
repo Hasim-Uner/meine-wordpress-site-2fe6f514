@@ -608,9 +608,12 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   Namen, 30 Tage Fehlerbehebung. Abschnittsfolge, CTA-Ziele, Rechner, FAQ und
   Schema unverändert. Seit 14.11.2026 zwei öffentliche Seitentypen im Rechner
   (weitere Seite, Leistungsseite; „kurze Seite“ bleibt als Eingabe gültig und
-  wird wie eine Standardseite gerechnet, Regelversion `2026-11-14.scope.v5`),
+  wird wie eine Standardseite gerechnet, Regelversion `2026-12-13.scope.v6`),
   feste Zeile für Grundsystem und Hauptseite, eigene Frage für Neubau oder
-  Relaunch, Auswahlfelder unabhängig vom Farbschema des Browsers. Hero mit
+  Relaunch, Auswahlfelder unabhängig vom Farbschema des Browsers.
+  Der Relaunch-Aufpreis gilt pro gewählter Inhaltsseite einschließlich der
+  Hauptseite (`HU_WEBSITE_RELAUNCH_PER_PAGE`). Die zusätzliche Produktionszeit
+  fällt einmal pro Projekt an. Hero mit
   kürzerer H1-Zeile, Unterzeile und drei Zusagen statt Leistungsliste;
   Schichtbeschriftungen des Modells kontraststärker. Frühe Qualitätsgründe
   mit Prüflinks, Kapitelziele und reale Projekte vor dem Konfigurator.

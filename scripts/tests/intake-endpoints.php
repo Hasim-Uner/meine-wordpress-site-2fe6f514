@@ -462,17 +462,18 @@ run_case( 'meta ads betreuung focus reaches endpoint, mails and CRM without Mark
 
 run_case( 'website scope reaches actual endpoint, both mails and CRM', static function () use ( $contact ) {
 	// Legacy links without page-type counters remain valid: extras become standard pages.
-	$p = array_merge( $contact, [ 'focus' => 'website', 'seiten' => '5', 'art' => 'relaunch', 'tracking' => '1', 'website_price' => 1, 'website_weeks' => 1, 'website_days' => 1, 'website_calc_version' => 'forged' ] );
+	$p = array_merge( $contact, [ 'focus' => 'website', 'seiten' => '5', 'art' => 'relaunch', 'tracking' => '1', 'website_price' => 1, 'website_relaunch_price' => 1, 'website_weeks' => 1, 'website_days' => 1, 'website_calc_version' => 'forged' ] );
 	$r = call_intake( 'contact', $p );
 	check( 201 === $r->status && true === $r->data['ok'], 'Product accepted' );
 	$v = nexus_validate_contact_request_payload( $p );
-	check( 3990 === $v['website_price'] && 7 === $v['website_days'] && 2 === $v['website_weeks'] && 'forged' !== $v['website_calc_version'], 'Legacy price, typed production time and rule version are recalculated, tampering ignored' );
+	check( 4985 === $v['website_price'] && 7 === $v['website_days'] && 2 === $v['website_weeks'] && 'forged' !== $v['website_calc_version'], 'Legacy price, typed production time and rule version are recalculated, tampering ignored' );
 	check( 5 === get_post_meta( 1, '_nexus_contact_website_pages' ) && 4 === get_post_meta( 1, '_nexus_contact_website_pages_standard' ) && 'relaunch' === get_post_meta( 1, '_nexus_contact_website_kind' ), 'Legacy scope is normalized to standard pages in CRM' );
+	check( 995 === get_post_meta( 1, '_nexus_contact_website_relaunch_price' ), 'Server recalculates the fee on all five pages' );
 	check( 1 === get_post_meta( 1, '_nexus_contact_website_tracking' ), 'Tracking persisted' );
-	check( str_contains( nexus_get_contact_request_activity_summary( $v ), '3.990' ), 'CRM activity contains calculated scope' );
+	check( str_contains( nexus_get_contact_request_activity_summary( $v ), '4.985' ), 'CRM activity contains calculated scope' );
 	check( 2 === count( $GLOBALS['intake_test']['mails'] ), 'Both mails built' );
 	foreach ( $GLOBALS['intake_test']['mails'] as $mail ) {
-		check( str_contains( $mail['body'], '5 Seiten' ) && str_contains( $mail['body'], '4 Standardseiten' ) && str_contains( $mail['body'], '3.990' ), 'Mails carry normalized legacy scope' );
+		check( str_contains( $mail['body'], '5 Seiten' ) && str_contains( $mail['body'], '4 Standardseiten' ) && str_contains( $mail['body'], '4.985' ), 'Mails carry normalized legacy scope' );
 	}
 } );
 
@@ -490,7 +491,7 @@ run_case( 'typed website scope prices copy per page type and persists dimensions
 } );
 
 run_case( 'website boundaries, typed-count integrity and generic compatibility', static function () use ( $contact ) {
-	foreach ( [ [1, 'neubau', 0, 1900, 2], [2, 'relaunch', 0, 2200, 5], [10, 'relaunch', 1, 5490, 10] ] as $case ) {
+	foreach ( [ [1, 'neubau', 0, 1900, 2], [1, 'relaunch', 0, 2099, 4], [2, 'relaunch', 0, 2598, 5], [10, 'relaunch', 1, 7480, 10] ] as $case ) {
 		$v = nexus_validate_contact_request_payload( array_merge( $contact, [ 'focus' => 'website', 'seiten' => (string) $case[0], 'art' => $case[1], 'tracking' => $case[2] ] ) );
 		check( ! is_wp_error( $v ) && $case[3] === $v['website_price'] && $case[4] === $v['website_days'], 'Legacy boundary price/time' );
 	}

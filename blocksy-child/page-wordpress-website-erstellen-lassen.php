@@ -68,17 +68,19 @@ get_header();
       <div>
         <div class="produkt"><span class="marke-produkt">Die Anfrage-Website</span><span class="mono">WordPress · Neubau oder Relaunch</span></div>
         <h1 id="h-hero">WordPress-Website erstellen lassen. <span class="hero-akzent"><span>Gefunden werden.</span> <span>Anfragen erhalten.</span> <span>Verstehen, was funktioniert.</span></span></h1>
-        <p class="aw-einstieg"><?php echo esc_html( $eur( HU_FREELANCER_WEBSITE_MIN ) ); ?> netto inkl. Grundsystem &amp; erster Hauptseite · weitere Seiten ab <?php echo esc_html( $eur( HU_WEBSITE_PAGE_STANDARD ) ); ?></p>
+        <p class="aw-einstieg"><strong><?php echo esc_html( $eur( HU_FREELANCER_WEBSITE_MIN ) ); ?> netto</strong> inkl. Grundsystem &amp; erster Hauptseite · weitere Seiten ab <?php echo esc_html( $eur( HU_WEBSITE_PAGE_STANDARD ) ); ?></p>
         <p class="lead">Für Unternehmen und Selbstständige, die über ihre Website Anfragen gewinnen wollen. Website, technisches SEO, Anfrage-Strecke und Daten-Cockpit entstehen als ein System, zum Festpreis.</p>
         <ul class="aw-hero-checks" aria-label="Zusagen zum Auftrag"><li>Festpreis vor Auftrag</li><li>Einmalpreis, kein Abo</li><li>Alles auf Ihren Namen</li></ul>
         <div class="aktion">
           <a class="btn" href="#angebot" data-track-action="website_offer_hero_configure" data-track-category="navigation" data-track-section="website_offer_hero">Website zusammenstellen <span aria-hidden="true">→</span></a>
-          <a class="btn btn--sekundaer" href="#beleg" data-track-action="website_offer_to_beleg" data-track-category="navigation">Projekte ansehen <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--sekundaer" href="#beleg" data-track-action="website_offer_to_beleg" data-track-category="navigation">Projekt ansehen <span aria-hidden="true">↓</span></a>
         </div>
         <p class="mikro">Antwort <?php echo esc_html( hu_response_promise( 'window' ) ); ?>, mit Rückfragen oder einem Festpreis-Angebot.</p>
       </div>
       <div class="aw-hero-objekt">
-        <?php $model( 'hero' ); ?>
+        <div class="aw-zeichnung" aria-hidden="true">
+          <?php $model( 'hero' ); ?>
+        </div>
         <aside class="formel tafel aw-produktkarte" aria-label="Grundprodukt und Einstiegspreis">
           <div class="aw-produkt-kopf"><p class="mono">Festpreis ab</p><span class="aw-produkt-chip">Einmalpreis</span></div>
           <div class="aw-preis-lockup">
@@ -87,7 +89,7 @@ get_header();
           </div>
           <div class="aw-produktmeta" aria-label="Preis- und Zeitrahmen">
             <div><span class="mono">Weitere Seiten</span><strong>ab <?php echo esc_html( $eur( HU_WEBSITE_PAGE_STANDARD ) ); ?></strong></div>
-            <div><span class="mono">Basis-Umsetzung</span><strong><?php echo esc_html( $days( hu_website_quote( 1 )['components']['implementation'] ) ); ?>*</strong></div>
+            <div><span class="mono">Bauzeit Basis</span><strong><?php echo esc_html( $days( hu_website_quote( 1 )['components']['implementation'] ) ); ?>*</strong></div>
           </div>
           <p class="aw-produktzeit" id="hero-bauzeit">Konfigurator-Auswahl (<?php echo esc_html( (string) $quote['pages'] ); ?> Seiten): <?php echo esc_html( $days( $quote['days'] ) ); ?> geplant.</p>
           <p class="aw-produktnote">* bei fertigen, freigegebenen Inhalten</p>
@@ -98,11 +100,9 @@ get_header();
   </section>
 
   <nav class="wrap aw-kapitel" aria-label="Auf dieser Seite">
-    <span class="mono">Direkt zu</span>
-    <a href="#unterschied" data-track-action="website_offer_chapter_system" data-track-category="navigation">Das System</a>
-    <a href="#angebot" data-track-action="website_offer_chapter_scope" data-track-category="navigation">Preis &amp; Umfang</a>
-    <a href="#beleg" data-track-action="website_offer_chapter_proof" data-track-category="navigation">Projektbeleg</a>
-    <span class="aw-kapitel-meta mono">5 Schichten · Einmalpreis · Antwort <?php echo esc_html( hu_response_promise( 'window' ) ); ?></span>
+    <a href="#unterschied" data-track-action="website_offer_chapter_system" data-track-category="navigation"><span aria-hidden="true">01</span>Das System</a>
+    <a href="#beleg" data-track-action="website_offer_chapter_proof" data-track-category="navigation"><span aria-hidden="true">02</span>Projektbeleg</a>
+    <a href="#angebot" data-track-action="website_offer_chapter_scope" data-track-category="navigation"><span aria-hidden="true">03</span>Preis &amp; Umfang</a>
   </nav>
 
   <section class="abschnitt aw-unterschied aw-anatomie tafel" id="unterschied" aria-labelledby="h-unterschied" data-aw-anatomie>
@@ -210,7 +210,7 @@ get_header();
                   <span class="aw-szenario-kopf"><span class="aw-szenario-titel"><?php echo esc_html( $scenario['title'] ); ?></span><?php if ( 3 === $scenario['pages'] ) : ?><em class="aw-szenario-tag">Häufig gewählt</em><?php endif; ?></span>
                   <span class="aw-szenario-bars" aria-hidden="true"><i class="is-basis"></i><?php for ( $b = 0; $b < $scenario['sales']; $b++ ) : ?><i class="is-leistung"></i><?php endfor; ?><?php for ( $b = 0; $b < $scenario['standard']; $b++ ) : ?><i class="is-standard"></i><?php endfor; ?></span>
                   <small><?php echo esc_html( $scenario['example'] ); ?></small>
-                  <b><?php echo esc_html( $eur( $example_quote['price'] ) ); ?></b>
+                  <b data-base-price="<?php echo esc_attr( (string) $example_quote['price'] ); ?>"><?php echo esc_html( $eur( $example_quote['price'] ) ); ?></b>
                 </button>
 <?php endforeach; ?>
               </div>
@@ -225,8 +225,14 @@ get_header();
               </div>
               <p class="aw-hinweis">Bis zu <?php echo esc_html( (string) HU_WEBSITE_CALCULATOR_MAX ); ?> Inhaltsseiten im Rechner. Impressum, Datenschutz, Danke- und 404-Seite sind dabei und zählen nicht mit.</p>
               <p class="aw-art-frage" id="art-frage">Neue Website oder bestehende ablösen?</p>
-              <div class="art" data-website-controls hidden role="group" aria-labelledby="art-frage"><button type="button" data-art="neubau" aria-pressed="true">Neubau</button><button type="button" data-art="relaunch" aria-pressed="false">Relaunch <small>bestehende Website ersetzen · +<?php echo esc_html( $days( $rules['days']['relaunch'] ) ); ?></small></button></div>
-              <p class="aw-hinweis" id="relaunch-hinweis">Beim Relaunch bleibt Ihre bisherige Website online, bis Sie die neue freigeben. Die Weiterleitungen für jede alte URL prüfe und dokumentiere ich vor dem Livegang.</p>
+              <div class="art" data-website-controls hidden role="group" aria-labelledby="art-frage">
+                <button type="button" data-art="neubau" aria-pressed="true">Neubau<small>Ohne Aufpreis</small></button>
+                <button type="button" data-art="relaunch" aria-pressed="false">Relaunch<small>+<?php echo esc_html( $eur( $rules['prices']['relaunch_per_page'] ) ); ?> je Inhaltsseite · +<?php echo esc_html( $days( $rules['days']['relaunch'] ) ); ?></small></button>
+              </div>
+              <p class="aw-hinweis" id="relaunch-hinweis">
+                <strong id="relaunch-kosten" hidden></strong>
+                Beim Relaunch zählt die Hauptseite mit. Ihre bisherige Website bleibt bis zur Freigabe online. Vor dem Livegang prüfe und dokumentiere ich die Weiterleitungen der alten URLs.
+              </p>
             </fieldset>
             <fieldset class="aw-feld aw-inhalte">
               <legend><span class="aw-schritt">02</span> Texte</legend>
@@ -296,6 +302,7 @@ get_header();
             <div><dt>Grundsystem + erste Hauptseite</dt><dd><?php echo esc_html( $eur( HU_FREELANCER_WEBSITE_MIN ) ); ?></dd></div>
             <div id="summary-standard"><dt><span id="count-standard">1</span> <span id="label-standard">weitere Seite</span></dt><dd id="betrag-standard"><?php echo esc_html( $eur( HU_WEBSITE_PAGE_STANDARD ) ); ?></dd></div>
             <div id="summary-sales"><dt><span id="count-sales">1</span> <span id="label-sales">Leistungsseite</span></dt><dd id="betrag-sales"><?php echo esc_html( $eur( HU_WEBSITE_PAGE_SALES ) ); ?></dd></div>
+            <div id="summary-relaunch" hidden><dt>Relaunch <span id="relaunch-formel"></span></dt><dd id="betrag-relaunch"></dd></div>
             <div id="summary-copy"><dt id="auswahl-texte">Eigene Texte</dt><dd id="betrag-texte"><?php echo esc_html( $eur( 0 ) ); ?></dd></div>
             <div id="summary-tracking" hidden><dt>Conversion-Tracking</dt><dd><?php echo esc_html( $eur( $rules['prices']['tracking'] ) ); ?></dd></div>
             <div id="summary-screendesign" hidden><dt>Screendesign</dt><dd id="betrag-design"></dd></div>
