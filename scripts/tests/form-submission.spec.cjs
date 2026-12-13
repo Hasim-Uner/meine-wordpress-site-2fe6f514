@@ -756,3 +756,38 @@ test('meta ads betreuung entry: visible offer, own budget field, server error, t
   expect(events.filter(name => name === 'form_validation_error').length).toBeGreaterThan(0);
   expect(events.filter(name => name === 'form_submitted')).toHaveLength(1);
 });
+
+test('WooCommerce shop URL reaches the general project request and submits', async ({ page }) => {
+  const shop = execFileSync('php', [path.join(__dirname, 'render-page.php'), 'woocommerce', 'page-woocommerce-agentur-hannover.php'], { encoding: 'utf8' });
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.pathname === '/kontakt/') {
+      const body = execFileSync('php', [path.join(__dirname, 'render-contact.php'), 'woocommerce', url.search.slice(1)], { encoding: 'utf8' });
+      return route.fulfill({ contentType: 'text/html; charset=utf-8', body });
+    }
+    return route.fulfill({ contentType: 'text/html; charset=utf-8', body: url.pathname === '/woocommerce-agentur-hannover/' ? shop : '' });
+  });
+  await page.goto('https://hasimuener.de/woocommerce-agentur-hannover/');
+  await expect(page.locator('#hero .tun')).toHaveAttribute('href', 'https://hasimuener.de/kontakt/?type=project&focus=woocommerce');
+  await page.fill('#shop-url', 'shop.example.test');
+  await page.click('#shop-url + button');
+  await expect(page).toHaveURL('https://hasimuener.de/kontakt/?type=project&focus=woocommerce&url=shop.example.test');
+  await page.route('**/wp-json/nexus/v1/contact-request', async route => {
+    const response = JSON.parse(execFileSync('php', [path.join(__dirname, 'submit-website-fixture.php')], {
+      input: route.request().postData(), encoding: 'utf8',
+    }));
+    expect(response.status).toBe(201);
+    await route.fulfill({ status: response.status, json: response.data });
+  });
+  await page.evaluate(() => { window.NexusContactConfig = { restEndpoint: '/wp-json/nexus/v1/contact-request' }; });
+  for (const file of ['nexus-core.js', 'contact.js']) await page.addScriptTag({ path: js(file) });
+  await page.click('[data-contact-topic="implementation_scope"]');
+  await expect(page.locator('[name="website_url"]')).toHaveValue('https://shop.example.test');
+  await page.fill('[name="message"]', 'Bitte den WooCommerce-Shop übernehmen und die Kasse prüfen.');
+  await page.click('[data-contact-next]');
+  await page.fill('[name="name"]', 'Fixture Person');
+  await page.fill('[name="email"]', 'fixture@example.test');
+  await page.check('[name="consent"]');
+  await page.click('[data-contact-submit]');
+  await expect(page.locator('[data-contact-feedback]')).toHaveClass(/is-success/);
+});

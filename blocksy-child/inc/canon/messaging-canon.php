@@ -120,6 +120,7 @@ function hu_get_contact_phone( $variant = 'display' ) {
 //
 // Die Sperrliste der abgeloesten Fassungen steht in
 // scripts/canon-forbidden-values.txt, nicht hier.
+define( 'HU_HANDOVER_PROMISE', 'Nach der Übergabe können Sie mich ersetzen. Das ist Absicht.' );
 define( 'HU_RESPONSE_HOURS', 24 );
 define( 'HU_RESPONSE_PROMISE_SHORT', 'innerhalb von ' . HU_RESPONSE_HOURS . ' Stunden werktags' );
 define( 'HU_RESPONSE_PROMISE_SENTENCE', 'Antwort ' . HU_RESPONSE_PROMISE_SHORT . '.' );

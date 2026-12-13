@@ -108,6 +108,7 @@ get_header();
 							<p><strong>Medienwissenschaft.</strong> Paderborn, Abschluss 2013. In meiner Bachelorarbeit über persuasive Werbung zeigten die Daten, dass die Online-Werbeformate jener Zeit bei Nutzern schlecht ankamen, vor allem weil sie störten. Seitdem weiß ich: Aufmerksamkeit erzwingen ist nicht dasselbe wie überzeugen.</p>
 							<p><strong>B2B-Vertrieb.</strong> Abschlüsse sind selten am Preis gescheitert. Eher an Restlaufzeiten, am falschen Ansprechpartner oder an einem fehlenden Vergleichsmaßstab. Einiges davon ist heute Aufgabe der Website.</p>
 							<p><strong>Eigener Onlineshop.</strong> Die ganze Strecke habe ich selbst verantwortet, vom Shop über die Kampagnen bis zur E-Mail. Dort habe ich gelernt, auf die Marge zu schauen, nicht nur auf die Conversion.</p>
+							<p>Diese Erfahrung nutze ich heute bei der <a href="<?php echo esc_url( home_url( '/woocommerce-agentur-hannover/' ) ); ?>">WooCommerce-Entwicklung in der Region Hannover</a>.</p>
 							<p><strong>WordPress &amp; Tracking.</strong> Websites baue ich seit dem Studium, zuerst für Familie und Bekannte. Heute verbinde ich damit alles andere: Ich baue die Seite und messe, was aus jeder Anfrage wird.</p>
 						</div>
 

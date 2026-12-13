@@ -533,6 +533,7 @@ get_header();
 			<div class="spalte-links"><div class="kapitel" aria-hidden="true"><span class="nr">01</span><span class="titel">Lieferumfang</span><span class="strich"></span></div></div>
 			<div class="haupt">
 				<h2 class="kopf">Eine kontrollierbare Server-Messstrecke. Fünf Lieferbausteine.</h2>
+				<p>Bei <a href="<?php echo esc_url( home_url( '/woocommerce-agentur-hannover/' ) ); ?>">WooCommerce-Shops</a> gleiche ich die gemessenen Käufe mit den Bestellungen ab.</p>
 				<ol class="sst-product-features" role="list" data-sst-reveal>
 					<?php foreach ( $setup_items as $index => $item ) : ?>
 						<li><span class="sst-product-features__nr" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span><div><h3><?php echo esc_html( $item['t'] ); ?></h3><p><?php echo esc_html( $item['s'] ); ?></p></div></li>
