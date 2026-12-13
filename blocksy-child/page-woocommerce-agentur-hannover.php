@@ -150,7 +150,7 @@ get_header();
 				<h3 id="neubau">Neuer Shop oder Relaunch <b>ab <?php echo esc_html( $prices['new'] ); ?></b></h3>
 				<p>Wir klären Sortiment, Datenübernahme, Versand und Zahlarten. Vor dem Start testen wir den Kauf bis zur Bestätigung. Sie verkaufen ohne Warenkorb? Dafür gibt es die <a href="<?php echo esc_url( home_url( '/wordpress-website-erstellen-lassen/' ) ); ?>">WordPress-Website für Kundenanfragen</a>.</p>
 				<h3>Laufende Betreuung <b><?php echo esc_html( $prices['care'] ); ?> / Monat</b></h3>
-				<p>Die <a href="<?php echo esc_url( home_url( '/wordpress-wartung/' ) ); ?>">WordPress-Wartung für Shops</a> umfasst Updates, Backups und einen regelmäßigen Test von Warenkorb und Kasse.</p>
+				<p>Die <a href="<?php echo esc_url( home_url( '/wordpress-wartung/' ) ); ?>">WordPress-Wartung für Shops</a> umfasst Updates und Backups. Ich prüfe auch regelmäßig, ob Warenkorb und Kasse funktionieren.</p>
 			</div>
 		</section>
 		<section class="shop-split shop-person">
