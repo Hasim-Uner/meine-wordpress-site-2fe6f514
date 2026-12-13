@@ -11,114 +11,195 @@ if ( ! defined( 'ABSPATH' ) ) {
 $prices  = hu_shop_prices();
 $results = hu_own_shop_results();
 $request = hu_get_contact_intake_url( 'project', 'woocommerce' );
-$stages  = [
-	[ 'Produktseite', 'Versandkosten bleiben unklar.', 'Ich zeige Preis und Versand zusammen, komprimiere Bilder und beschreibe, was zum Produkt gehört.', 'Weniger Rückfragen und Absprünge.' ],
-	[ 'Warenkorb', 'Eine passende Ergänzung fehlt.', 'Ich stelle passende Produkte als Set zusammen und zeige Zubehör direkt im Warenkorb.', 'Ein höherer Warenkorbwert pro Bestellung.' ],
-	[ 'Checkout', 'Pflichtfelder bremsen den Kauf.', 'Ich kürze die Kasse auf die nötigen Angaben und binde gängige Zahlungsarten ein.', 'Weniger abgebrochene Käufe.' ],
-	[ 'Bestätigung & Nachkauf', 'Der Kontakt endet mit dem Kauf.', 'Auf der Bestätigungsseite platziere ich ein passendes Angebot und einen Anreiz fürs Newsletter-Abo.', 'Wiederkäufe ohne neue Werbekosten.' ],
-	[ 'Messung', 'Ein Kauf zählt doppelt.', 'Ich gleiche gemessene Käufe anhand der Bestellnummer ab, auf Wunsch auch serverseitig.', 'Die Werbeplattform optimiert auf echte Bestellungen.' ],
+$images  = get_stylesheet_directory_uri() . '/assets/img/';
+$cases   = [
+	[ '#neubau', 'Sie planen einen neuen Shop oder wollen das System wechseln.', 'Neubau und Relaunch' ],
+	[ '#check', 'Der Shop wird langsamer. Nach dem letzten Update hakt die Kasse.', 'Übernahme-Check' ],
+	[ '#warenkorb', 'Sie verkaufen, aber pro Bestellung bleibt zu wenig übrig.', 'Warenkorbwert erhöhen' ],
+	[ '#messung', 'Die Kaufzahlen bei Meta oder Google passen nicht zu Ihren Bestellungen.', 'Conversion-Tracking prüfen' ],
+];
+// Station, Risiko, Umsetzung, Händlerziel und Linienzeichnung.
+$stages = [
+	'produktseite' => [
+		'Produktseite', 'Was kostet der Versand?',
+		'Ich zeige die Versandkosten beim Preis. Schnelle Bilder und genaue Beschreibungen klären die letzten Fragen zum Produkt.',
+		'Weniger Rückfragen und Absprünge.',
+		'M7 28a17 17 0 0 1 34 0ZM20 28v13h8V28M15 41h18M11 33l-3 3m29-3 3 3',
+	],
+	'warenkorb' => [
+		'Warenkorb', 'Ist die Birne dabei?',
+		'Ich zeige, was mitgeliefert wird. Fehlt das Leuchtmittel, lässt es sich passend zur Lampe als Set bestellen.',
+		'Ein höherer Warenkorbwert.',
+		'M3 9h6l6 23h22l5-16H11M21 21v6m8-6v6M20 40a2 2 0 1 1-4 0 2 2 0 1 1 4 0m17 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+	],
+	'checkout' => [
+		'Checkout', 'Muss ich ein Konto anlegen?',
+		'Ich ermögliche den Gastkauf, kürze das Formular und binde die Zahlungsarten ein, die Ihre Kunden nutzen.',
+		'Weniger Abbrüche an der Kasse.',
+		'M8 10h32a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3ZM5 19h38M11 30h9m11-2 3 3 5-6',
+	],
+	'nachkauf' => [
+		'Bestätigung & Nachkauf', 'Wie finde ich den Shop wieder?',
+		'Nach dem Kauf platziere ich ein passendes Folgeangebot und zeige, was ein Newsletter-Abo bringt.',
+		'Wiederkäufe ohne neue Werbekosten.',
+		'M5 14h38v25H5ZM5 14l19 15 19-15M5 39l14-14m24 14L29 25M18 7h12',
+	],
+	'messung' => [
+		'Messung', 'Zählt dieser Kauf doppelt?',
+		'Ich gleiche Bestellnummer und Wert mit den gemessenen Käufen ab. Auf Wunsch richte ich die Messung serverseitig ein.',
+		'Anzeigen auf echte Bestellungen optimieren.',
+		'M7 5v36h36M15 34v-9m10 9V17m10 17v-6M31 16l4 4 8-10',
+	],
 ];
 
 get_header();
 ?>
 <div class="doku shop-h" data-track-page="woocommerce_agentur_hannover">
-	<header id="hero" class="blatt kopfteil">
-		<p class="gegenstand">WooCommerce-Agentur Hannover · ein Entwickler, kein Team</p>
-		<h1>WooCommerce in Hannover: Shops, die schnell laden, sauber messen und Ihnen gehören</h1>
-		<p class="aufriss">Sie planen einen neuen Shop, stehen vor einem Relaunch oder Ihr WooCommerce-Shop hakt? Ich entwickle Ihren Shop und habe selbst einen Onlineshop betrieben. Deshalb schaue ich bei jeder Änderung darauf, was Ihnen nach dem Verkauf bleibt.</p>
-		<p>Übernahme-Check <b class="zahl"><?php echo esc_html( $prices['check'] ); ?></b> netto · Neuer Shop ab <b class="zahl"><?php echo esc_html( $prices['new'] ); ?></b> netto<br>Antwort <?php echo esc_html( hu_response_promise_short() ); ?> · Sitz in Pattensen, Region Hannover</p>
-		<div class="shop-wege">
-			<a class="tun" href="<?php echo esc_url( $request ); ?>" data-track-action="shop_request_hero" data-track-category="lead_gen" data-track-section="hero">Shop-Projekt anfragen</a>
-			<a href="#angebot">Bestehenden Shop prüfen lassen</a>
+	<header id="hero" class="blatt shop-cover">
+		<div>
+			<p class="shop-label">WooCommerce-Agentur Hannover · ein Entwickler, kein Team</p>
+			<h1>WooCommerce in Hannover: Shops, die schnell laden, sauber messen und <em>Ihnen gehören</em></h1>
+			<p class="shop-lead">Ich entwickle neue Shops, begleite Relaunches und behebe Fehler an der Kasse. Wie in meinem eigenen Onlineshop rechne ich mit der Marge. Was bleibt Ihnen nach Einkauf, Versand und Werbung?</p>
+			<div class="shop-wege">
+				<a class="tun" href="<?php echo esc_url( $request ); ?>" data-track-action="shop_request_hero" data-track-category="lead_gen" data-track-section="hero">Shop-Projekt anfragen <span aria-hidden="true">→</span></a>
+				<a href="#angebot">Bestehenden Shop prüfen lassen</a>
+			</div>
+			<p class="shop-meta">Übernahme-Check <b><?php echo esc_html( $prices['check'] ); ?></b> · Neuer Shop ab <b><?php echo esc_html( $prices['new'] ); ?></b> · jeweils netto<br>Antwort <?php echo esc_html( hu_response_promise_short() ); ?> · Pattensen, Region Hannover</p>
 		</div>
-		<a href="#beweis">Eigener Onlineshop: Conversion-Rate von <?php echo esc_html( implode( ' auf ', $results['Conversion-Rate'] ) ); ?></a>
+		<figure class="shop-demo">
+			<img width="1120" height="1400" fetchpriority="high" src="<?php echo esc_url( $images . 'shop-leuchte-tag-1120.webp' ); ?>" srcset="<?php echo esc_url( $images . 'shop-leuchte-tag-560.webp' ); ?> 560w, <?php echo esc_url( $images . 'shop-leuchte-tag-800.webp' ); ?> 800w, <?php echo esc_url( $images . 'shop-leuchte-tag-1120.webp' ); ?> 1120w" sizes="(min-width: 1200px) 495px, (min-width: 900px) 41vw, 92vw" alt="Orange Tischleuchte mit rundem Schirm auf einem hellen Steinsockel.">
+			<img width="1120" height="1400" decoding="async" fetchpriority="low" src="<?php echo esc_url( $images . 'shop-leuchte-abend-1120.webp' ); ?>" srcset="<?php echo esc_url( $images . 'shop-leuchte-abend-560.webp' ); ?> 560w, <?php echo esc_url( $images . 'shop-leuchte-abend-800.webp' ); ?> 800w, <?php echo esc_url( $images . 'shop-leuchte-abend-1120.webp' ); ?> 1120w" sizes="(min-width: 1200px) 495px, (min-width: 900px) 41vw, 92vw" alt="Die eingeschaltete Leuchte wirft warmes Licht auf ein Sideboard am Abend.">
+			<figcaption>
+				<div><small>Produktdemo</small>Tischleuchte in Orange</div>
+				<label><input type="checkbox" role="switch" aria-label="Abendlicht"><span aria-hidden="true">Abendlicht</span></label>
+			</figcaption>
+		</figure>
+		<a class="shop-proof-link" href="#beweis">Eigener Onlineshop auf Shopify <strong>Conversion-Rate von <?php echo esc_html( implode( ' auf ', $results['Conversion-Rate'] ) ); ?></strong><span aria-hidden="true">↓</span></a>
 	</header>
 
 	<div class="blatt">
-		<p>Ich bin Haşim Üner, WooCommerce-Entwickler aus Pattensen in der Region Hannover. Ich entwickle neue Shops und realisiere Relaunches ab <?php echo esc_html( $prices['new'] ); ?> netto. Der Übernahme-Check für einen bestehenden Shop kostet <?php echo esc_html( $prices['check'] ); ?> netto. Auf Ihre Anfrage antworte ich <?php echo esc_html( hu_response_promise_short() ); ?>.</p>
-
-		<section>
-			<h2 id="ausgangslagen">Was führt Sie zu mir?</h2>
-			<ul>
-				<li>Sie planen einen neuen Shop oder wollen vom alten System weg. <a href="#neubau">Neubau und Relaunch</a></li>
-				<li>Ihr WooCommerce-Shop wird langsamer oder nach einem Update funktioniert die Kasse nicht mehr. <a href="#check">Übernahme-Check</a></li>
-				<li>Sie verkaufen, aber pro Bestellung bleibt zu wenig übrig. <a href="#warenkorb">Den Warenkorbwert erhöhen</a></li>
-				<li>Die Käufe in Meta oder Google passen nicht zu Ihren Bestellungen. <a href="#messung">Conversion-Tracking prüfen</a></li>
+		<p class="shop-answer">Ich bin Haşim Üner, WooCommerce-Entwickler aus Pattensen in der Region Hannover. Ich entwickle neue Shops und realisiere Relaunches ab <?php echo esc_html( $prices['new'] ); ?> netto. Der Übernahme-Check für einen bestehenden Shop kostet <?php echo esc_html( $prices['check'] ); ?> netto. Auf Ihre Anfrage antworte ich <?php echo esc_html( hu_response_promise_short() ); ?>.</p>
+		<section class="shop-split">
+			<div><p class="shop-label">Einstieg</p><h2 id="ausgangslagen">Wo stehen Sie mit Ihrem Shop?</h2></div>
+			<ul class="shop-cases" role="list">
+				<?php foreach ( $cases as $case ) : ?>
+					<li><a href="<?php echo esc_url( $case[0] ); ?>"><?php echo esc_html( $case[1] ); ?><small><?php echo esc_html( $case[2] ); ?></small></a></li>
+				<?php endforeach; ?>
 			</ul>
 		</section>
-		<section>
-			<h2 id="ursache">Wo geht beim Verkauf Geld verloren?</h2>
-			<p>Ein Shop scheitert selten am Design. Wer die Versandkosten erst nach Eingabe der Adresse sieht oder sich durch unnötige Felder klicken muss, bricht den Kauf womöglich an der Kasse ab. Genau dort setze ich mit der <a href="<?php echo esc_url( home_url( '/conversion-optimierung/' ) ); ?>">Optimierung des Kaufprozesses</a> an.</p>
-			<p>Oft laden mehrere Plugins dieselben Funktionen. Das kostet Zeit und macht Updates riskant. Fehlen passende Sets und Angebote nach dem Kauf, bleibt es beim einzelnen Artikel. Und zählt die Werbeplattform denselben Kauf mehrfach, fließt mehr Budget in Anzeigen, als deren Ertrag rechtfertigt.</p>
+		<section class="shop-split">
+			<div><p class="shop-label">Ursachen</p><h2 id="ursache">Der Kunde war schon an der Kasse. <em>Warum ist er weg?</em></h2></div>
+			<div>
+				<p>Ein Shop scheitert selten am Design. Stellen Sie sich vor, Sie wollen die Leuchte von oben kaufen. Erst nach Eingabe Ihrer Adresse erfahren Sie, was der Versand kostet. Dann verlangt der Shop ein Kundenkonto. Würden Sie weiterklicken?</p>
+				<p>Andere Verluste fallen erst in der Abrechnung auf. Plugins bremsen die Produktseite und machen Updates riskant. Ohne passendes Zubehör bleibt es beim einzelnen Artikel. Zählt die Werbeplattform einen Kauf doppelt, wirkt selbst eine teure Anzeige rentabel.</p>
+				<p>Für die <a href="<?php echo esc_url( home_url( '/conversion-optimierung/' ) ); ?>">Optimierung des Kaufprozesses</a> gehe ich deshalb eine Bestellung komplett durch, vom Produktbild bis zum Eintrag im Werbekonto.</p>
+			</div>
 		</section>
-		<section>
-			<h2 id="strecke">Vom Produkt bis zum nächsten Kauf</h2>
+	</div>
+
+	<section class="shop-path">
+		<div class="blatt">
+			<p class="shop-label">Der Kaufweg · Beispiel Tischleuchte</p>
+			<h2 id="strecke">Was zwischen Klick und Kauf zählt</h2>
 			<ol class="shop-strecke" role="list">
-				<?php foreach ( $stages as $stage ) : ?>
+				<?php foreach ( $stages as $key => $stage ) : ?>
 					<li>
-						<h3 id="<?php echo esc_attr( sanitize_title( $stage[0] ) ); ?>"><?php echo esc_html( $stage[0] ); ?></h3>
-						<strong><?php echo esc_html( $stage[1] ); ?></strong>
+						<svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="<?php echo esc_attr( $stage[4] ); ?>"/></svg>
+						<h3 id="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $stage[0] ); ?></h3>
+						<em><?php echo esc_html( $stage[1] ); ?></em>
 						<p><?php echo esc_html( $stage[2] ); ?></p>
-						<p><b>Ihr Ziel</b><br><?php echo esc_html( $stage[3] ); ?></p>
+						<p><small>Ihr Ziel</small><?php echo esc_html( $stage[3] ); ?></p>
 					</li>
 				<?php endforeach; ?>
 			</ol>
-		</section>
-		<section>
+		</div>
+	</section>
+
+	<section class="shop-proof">
+		<div class="blatt">
+			<p class="shop-label">Eigener Onlineshop · Shopify</p>
 			<h2 id="beweis">Was sich in meinem eigenen Shop verändert hat</h2>
-			<p>Ich habe nachhaltige Produkte über meinen eigenen Shopify-Shop verkauft. Die Fragen nach Checkout, Warenkorbwert und Messung stellen sich bei WooCommerce genauso.</p>
+			<p>Ich habe nachhaltige Produkte über meinen eigenen Shopify-Shop verkauft. Für mich zählte, wie viel eine Bestellung nach Abzug der Kosten einbrachte. Dafür habe ich an denselben Stellen angesetzt, die ich heute bei WooCommerce prüfe.</p>
 			<dl>
 				<?php foreach ( $results as $metric => $values ) : ?>
-					<div><dt><?php echo esc_html( $metric ); ?></dt><dd class="zahl"><?php echo esc_html( implode( ' → ', $values ) ); ?></dd></div>
+					<div><dt><?php echo esc_html( $metric ); ?></dt><dd><span><?php echo esc_html( $values[0] ); ?></span> → <b><?php echo esc_html( $values[1] ); ?></b></dd></div>
 				<?php endforeach; ?>
 			</dl>
-			<p>Ich habe Seiten und Checkout beschleunigt, Produkte genauer beschrieben und bessere Bilder gezeigt. Bundles, Upsells und Angebote direkt nach dem Checkout ergänzten den Einkauf. Für das Newsletter-Abo gab es einen Rabatt. Bei E-Mail-Marketing und bezahlten Anzeigen rechnete ich mit der Marge pro Bestellung.</p>
-			<p>Mehr über <a href="<?php echo esc_url( home_url( '/hasim-uener/' ) ); ?>">meine Erfahrung als Shopbetreiber</a>. Die Ladezeit dieser Website können Sie selbst <a href="<?php echo esc_url( 'https://pagespeed.web.dev/analysis?url=' . rawurlencode( home_url( '/' ) ) ); ?>">bei PageSpeed Insights prüfen</a>.</p>
+			<div class="shop-columns">
+				<p>Die Seiten luden schneller, an der Kasse gab es weniger Schritte. Ich beschrieb die Produkte genauer und zeigte bessere Bilder. Im Warenkorb bot ich Sets und passende Ergänzungen an.</p>
+				<p>Direkt nach dem Kauf gab es ein Folgeangebot, fürs Newsletter-Abo einen Rabatt. Bei E-Mails und bezahlten Anzeigen rechnete ich mit der Marge pro Bestellung.</p>
+			</div>
+			<a href="<?php echo esc_url( home_url( '/hasim-uener/' ) ); ?>">Mehr über meine Erfahrung als Shopbetreiber</a>
+		</div>
+	</section>
+	<div class="blatt">
+		<section class="shop-split">
+			<div>
+				<p class="shop-label">Leistungen · Nettopreise</p>
+				<h2 id="angebot">Was kostet Ihr nächster Schritt?</h2>
+				<p>Wenn Ihr Shop bereits läuft, beginne ich mit einem Befund. So wissen Sie vor einem Relaunch, was Sie behalten können.</p>
+				<a class="tun" href="<?php echo esc_url( $request ); ?>" data-track-action="shop_request_angebot" data-track-category="lead_gen" data-track-section="angebot">Shop-Projekt anfragen <span aria-hidden="true">→</span></a>
+			</div>
+			<div class="shop-offers">
+				<h3 id="check">Übernahme-Check <b><?php echo esc_html( $prices['check'] ); ?></b></h3>
+				<p>Ich prüfe Plugins, Ladezeiten und die Kasse. Sie erhalten einen schriftlichen Befund mit Prioritäten. Der Check beginnt erst mit Ihrem Auftrag.</p>
+				<h3>Conversion-Tracking <b><?php echo esc_html( $prices['tracking'] ); ?></b></h3>
+				<p>Ich richte <a href="<?php echo esc_url( home_url( '/ga4-tracking-setup/' ) ); ?>">Conversion-Tracking für Bestellungen</a> ein und prüfe, ob Kauf und Bestellwert zusammenpassen.</p>
+				<h3>Server-Side-Tracking <b>ab <?php echo esc_html( $prices['server'] ); ?></b></h3>
+				<p>Wenn die Messung im Browser an ihre Grenzen stößt, richte ich <a href="<?php echo esc_url( home_url( '/server-side-tracking-b2b/' ) ); ?>">Server-Side-Tracking für Ihre Anzeigen</a> ein.</p>
+				<h3 id="neubau">Neuer Shop oder Relaunch <b>ab <?php echo esc_html( $prices['new'] ); ?></b></h3>
+				<p>Wir klären Sortiment, Datenübernahme, Versand und Zahlarten. Vor dem Start testen wir den Kauf bis zur Bestätigung. Sie verkaufen ohne Warenkorb? Dafür gibt es die <a href="<?php echo esc_url( home_url( '/wordpress-website-erstellen-lassen/' ) ); ?>">WordPress-Website für Kundenanfragen</a>.</p>
+				<h3>Laufende Betreuung <b><?php echo esc_html( $prices['care'] ); ?> / Monat</b></h3>
+				<p>Die <a href="<?php echo esc_url( home_url( '/wordpress-wartung/' ) ); ?>">WordPress-Wartung für Shops</a> umfasst Updates, Backups und einen regelmäßigen Test von Warenkorb und Kasse.</p>
+			</div>
 		</section>
-		<section>
-			<h2 id="angebot">Womit fangen Sie an und was kostet es?</h2>
-			<h3 id="check">Übernahme-Check · <?php echo esc_html( $prices['check'] ); ?> netto</h3>
-			<p>Bei einem langsamen oder instabilen Shop prüfe ich zuerst Plugins, Ladezeiten und den Weg durch die Kasse. Sie erhalten einen schriftlichen Befund mit Prioritäten.</p>
-			<h3>Messung und Anzeigen</h3>
-			<p>Ich richte <a href="<?php echo esc_url( home_url( '/ga4-tracking-setup/' ) ); ?>">Conversion-Tracking für Bestellungen</a> für <?php echo esc_html( $prices['tracking'] ); ?> netto ein. Die Einrichtung von <a href="<?php echo esc_url( home_url( '/server-side-tracking-b2b/' ) ); ?>">Server-Side-Tracking für Ihre Anzeigen</a> beginnt bei <?php echo esc_html( $prices['server'] ); ?> netto.</p>
-			<h3 id="neubau">Neuer Shop oder Relaunch · ab <?php echo esc_html( $prices['new'] ); ?> netto</h3>
-			<p>Ich plane mit Ihnen Sortiment, Datenübernahme, Versand und Zahlarten. Vor dem Start testen wir eine Bestellung bis zur Bestätigung. Für Angebote ohne Warenkorb können Sie eine <a href="<?php echo esc_url( home_url( '/wordpress-website-erstellen-lassen/' ) ); ?>">WordPress-Website für Kundenanfragen</a> beauftragen.</p>
-			<h3>Laufende Betreuung · <?php echo esc_html( $prices['care'] ); ?> netto im Monat</h3>
-			<p>Bei der <a href="<?php echo esc_url( home_url( '/wordpress-wartung/' ) ); ?>">WordPress-Wartung für Shops</a> prüfe ich neben Updates und Backups auch Warenkorb und Kasse.</p>
-			<a class="tun" href="<?php echo esc_url( $request ); ?>" data-track-action="shop_request_angebot" data-track-category="lead_gen" data-track-section="angebot">Shop-Projekt anfragen</a>
-		</section>
-		<section>
-			<h2 id="zusammenarbeit">Wer betreut den Shop und wem gehört er?</h2>
-			<p>Sie sprechen direkt mit mir. Ich entwickle den Shop und richte Hosting, Zahlungsanbieter, Tag Manager und Tracking auf Ihren Namen ein. <?php echo esc_html( HU_HANDOVER_PROMISE ); ?></p>
-			<p>AGB, Widerrufsbelehrung und Datenschutzerklärung kommen von Ihnen oder Ihrem Rechtstexte-Anbieter. Ich binde sie technisch ein und setze Bestellbutton und Preisangaben um. Ich leiste keine Rechtsberatung.</p>
-			<p>Für die Wartung gilt eine garantierte Reaktionszeit. Wenn Sie nachts oder am Wochenende einen Notdienst brauchen, bin ich der falsche Ansprechpartner.</p>
-		</section>
-		<section>
-			<h2 id="anfrage">Was soll Ihr Shop besser können?</h2>
-			<p>Schicken Sie mir Ihre Anfrage. Ich antworte <?php echo esc_html( hu_response_promise_short() ); ?> mit Rückfragen oder einem Terminvorschlag. Danach erhalten Sie eine schriftliche Einschätzung mit Preis.</p>
-			<form action="<?php echo esc_url( home_url( '/kontakt/' ) ); ?>" method="get">
-				<input type="hidden" name="type" value="project">
-				<input type="hidden" name="focus" value="woocommerce">
-				<label for="shop-url">Shop-Adresse (optional)</label>
-				<div class="shop-wege">
-					<input type="text" inputmode="url" autocomplete="url" id="shop-url" name="url">
-					<button class="tun" type="submit" data-track-action="shop_request_anfrage" data-track-category="lead_gen" data-track-section="anfrage">Shop-Projekt anfragen</button>
-				</div>
-			</form>
-		</section>
-		<section>
-			<h2 id="fragen">Häufige Fragen zu WooCommerce</h2>
-			<?php foreach ( hu_shop_faq_items() as $item ) : ?>
-				<h3><?php echo esc_html( $item['question'] ); ?></h3>
-				<p><?php
-				$answer = esc_html( $item['answer'] );
-				if ( isset( $item['anchor'] ) ) {
-					$answer = str_replace( $item['anchor'], '<a href="' . esc_url( $item['target'] ) . '">' . esc_html( $item['anchor'] ) . '</a>', $answer );
-				}
-				echo wp_kses_post( $answer );
-				?></p>
-			<?php endforeach; ?>
+		<section class="shop-split shop-person">
+			<img width="480" height="600" src="<?php echo esc_url( $images . 'hasim-freelancer-portrait-480x600.webp' ); ?>" loading="lazy" alt="Haşim Üner, WooCommerce-Entwickler aus Pattensen">
+			<div>
+				<p class="shop-label">Zusammenarbeit mit Haşim Üner</p>
+				<h2 id="zusammenarbeit">Sie sprechen direkt mit mir. <em>Auch nach dem Start.</em></h2>
+				<p>Ich baue Ihren Shop. Hosting, Zahlungsanbieter, Tag Manager und Tracking laufen auf Ihren Namen.</p>
+				<blockquote><?php echo esc_html( HU_HANDOVER_PROMISE ); ?></blockquote>
+				<p>AGB, Widerrufsbelehrung und Datenschutzerklärung kommen von Ihnen oder Ihrem Rechtstexte-Anbieter. Ich binde sie technisch ein und setze Bestellbutton und Preisangaben um. Ich leiste keine Rechtsberatung.</p>
+				<p>Für die Wartung gilt eine garantierte Reaktionszeit. Einen Notdienst nachts oder am Wochenende biete ich nicht an.</p>
+				<a href="<?php echo esc_url( 'https://pagespeed.web.dev/analysis?url=' . rawurlencode( home_url( '/' ) ) ); ?>">Ladezeit meiner Website bei PageSpeed Insights prüfen</a>
+			</div>
 		</section>
 	</div>
+	<section class="shop-contact">
+		<div class="blatt shop-split">
+			<div><p class="shop-label">Projektanfrage</p><h2 id="anfrage">Was soll Ihr Shop besser können?</h2></div>
+			<div>
+				<p>Schicken Sie mir Ihre Anfrage. Ich antworte <?php echo esc_html( hu_response_promise_short() ); ?> mit Rückfragen oder einem Terminvorschlag. Danach erhalten Sie eine schriftliche Einschätzung mit Preis.</p>
+				<form action="<?php echo esc_url( home_url( '/kontakt/' ) ); ?>" method="get">
+					<input type="hidden" name="type" value="project">
+					<input type="hidden" name="focus" value="woocommerce">
+					<label for="shop-url">Shop-Adresse (optional)</label>
+					<div class="shop-wege">
+						<input type="text" inputmode="url" autocomplete="url" id="shop-url" name="url">
+						<button class="tun" type="submit" data-track-action="shop_request_anfrage" data-track-category="lead_gen" data-track-section="anfrage">Shop-Projekt anfragen <span aria-hidden="true">→</span></button>
+					</div>
+					<small>Weiter zum Formular · Wählen Sie dort Ihr Vorhaben.</small>
+				</form>
+			</div>
+		</div>
+	</section>
+	<section class="blatt shop-split shop-faq">
+		<div><p class="shop-label">Häufige Fragen</p><h2 id="fragen">Vor dem Auftrag</h2></div>
+		<div>
+			<?php foreach ( hu_shop_faq_items() as $item ) : ?>
+				<details>
+					<summary><h3><?php echo esc_html( $item['question'] ); ?></h3></summary>
+					<p><?php
+					$answer = esc_html( $item['answer'] );
+					if ( isset( $item['anchor'] ) ) {
+						$answer = str_replace( $item['anchor'], '<a href="' . esc_url( $item['target'] ) . '">' . esc_html( $item['anchor'] ) . '</a>', $answer );
+					}
+					echo wp_kses_post( $answer );
+					?></p>
+				</details>
+			<?php endforeach; ?>
+		</div>
+	</section>
 </div>
 <?php get_footer(); ?>
