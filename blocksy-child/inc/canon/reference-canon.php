@@ -150,14 +150,14 @@ function hu_reference_case_projects() {
 	$cases = [
 		'E3 New Energy' => [
 			'id'      => 'e3-new-energy',
-			'context' => 'Eine bestehende Unternehmenswebsite mit Angeboten für erneuerbare Energien. Mein Beitrag lag in der Weiterentwicklung und im Ausbau des Anfragewegs.',
-			'work'    => [ 'Landingpages und Anfrageformulare', 'Technisches SEO und Tracking', 'Übergabe der Anfragen ins CRM' ],
+			'context' => 'Bei E3 New Energy sollte der Vertrieb erkennen, für welches Angebot sich jemand interessiert. Dafür habe ich auf der bestehenden Website die Seiten der einzelnen Angebote mit Formularen und dem CRM verbunden.',
+			'work'    => [ 'Landingpages für einzelne Angebote aufgebaut', 'Formulare mit dem CRM verbunden', 'Technisches SEO und Messung der Anfragen eingerichtet' ],
 			'limit'   => 'Die Website bestand bereits. Gezeigt wird mein Beitrag zur Weiterentwicklung, kein vollständiger Website-Neubau.',
 		],
 		'civaka-azad.org' => [
 			'id'      => 'civaka-azad',
-			'context' => 'Ein redaktioneller WordPress-Bestand mit vielen Inhalten. Die Aufgabe war, den Zugang zu Themen über Navigation und Archive zu strukturieren.',
-			'work'    => [ 'Informationsarchitektur des redaktionellen Bestands', 'Struktur von Navigation und Archiven', 'WordPress als Content-System' ],
+			'context' => 'Wer einen älteren Artikel sucht, kennt oft das Thema, aber selten das Erscheinungsdatum. Für Civaka Azad habe ich die Navigation und die Archive so gegliedert, dass Leser auch über ein Thema einsteigen können.',
+			'work'    => [ 'Bestehende Beiträge thematisch gegliedert', 'Navigation und Archivseiten in WordPress strukturiert' ],
 			'limit'   => 'Die öffentliche Website zeigt den heutigen Stand. Die Beschreibung benennt meinen eigenen Beitrag zur Struktur.',
 		],
 	];

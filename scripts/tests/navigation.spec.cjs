@@ -630,6 +630,11 @@ for (const width of [390, 1280]) {
     await expect(page.locator('#e3-new-energy a[href*="case-study"]')).toHaveCount(0);
     await expect(page.locator('[data-track-action="references_request_project"]')).toHaveAttribute('href', 'https://hasimuener.de/kontakt/?type=project');
     await expect(page.locator('[data-track-action="references_agency_collaboration"]')).toHaveAttribute('href', 'https://hasimuener.de/whitelabel-retainer/');
+    await expect(page.locator('.referenzen-index a[href="#eigener-shop"]')).toBeVisible();
+    const shop = page.locator('#eigener-shop');
+    await expect(shop).toContainText('Eigenprojekt · Shopify');
+    await expect(shop.locator('dt')).toHaveCount(3);
+    await expect(shop.locator('a')).toHaveAttribute('href', 'https://hasimuener.de/woocommerce-agentur-hannover/#strecke');
     const dimensions = await page.locator('.referenzen-bild img').evaluateAll(images => images.map(img => ({ width: img.getAttribute('width'), height: img.getAttribute('height'), alt: img.alt })));
     expect(dimensions.every(img => img.width === '960' && img.height === '600' && img.alt.length > 0)).toBe(true);
     await page.locator('.referenzen-bild img').evaluateAll(async images => {

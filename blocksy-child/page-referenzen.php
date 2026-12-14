@@ -22,7 +22,7 @@ get_header();
 			<div class="referenzen-titel">
 				<p class="gegenstand">WordPress-Referenzen</p>
 				<h1>Ausgewählte<br><em>Projekte.</em></h1>
-				<p class="aufriss">Wie kommt eine Anfrage beim Vertrieb an? Wie finden Leser einen Artikel im Archiv? Zwei Einblicke in meine Arbeit mit WordPress.</p>
+				<p class="aufriss">Wie kommt die Anfrage zum Vertrieb? Wie finden Leser ältere Beiträge? Hier sehen Sie meine Arbeit an zwei bestehenden WordPress-Websites und die Ergebnisse aus meinem eigenen Shop.</p>
 			</div>
 			<div class="referenzen-mappe" aria-hidden="true">
 				<?php foreach ( $projects as $index => $project ) : ?>
@@ -44,6 +44,12 @@ get_header();
 						<span aria-hidden="true">↓</span>
 					</a>
 				<?php endforeach; ?>
+				<a href="#eigener-shop" data-track-action="references_open_shop" data-track-category="navigation" data-track-section="references_intro">
+					<span class="mono" aria-hidden="true">03</span>
+					<strong>Eigener Shop</strong>
+					<span class="referenzen-rolle">Shopify</span>
+					<span aria-hidden="true">↓</span>
+				</a>
 			</nav>
 		</div>
 	</header>
@@ -82,6 +88,26 @@ get_header();
 			</div>
 		</section>
 	<?php endforeach; ?>
+
+	<section id="eigener-shop" class="referenzen-shop" aria-labelledby="shop-title" data-track-section="reference_shop">
+		<div class="blatt">
+			<div>
+				<p class="gegenstand">03 / Eigenprojekt · Shopify</p>
+				<h2 class="kopf leise" id="shop-title">Was bleibt von einer Bestellung?</h2>
+				<p>In meinem Shopify-Shop für nachhaltige Produkte habe ich die Produktfotos und Beschreibungen überarbeitet, Sets angeboten und den Weg durch die Kasse verkürzt.</p>
+				<p>Die Werte stammen aus meinem eigenen Betrieb. Mehrere Änderungen liefen gleichzeitig. Wie viel jede einzelne bewirkt hat, lässt sich daraus nicht ablesen.</p>
+				<a class="textlink" href="<?php echo esc_url( home_url( '/woocommerce-agentur-hannover/#strecke' ) ); ?>" data-track-action="references_shop_demo" data-track-category="proof" data-track-section="reference_shop">So prüfe ich den Kaufweg in WooCommerce <span aria-hidden="true">→</span></a>
+			</div>
+			<dl>
+				<?php foreach ( hu_own_shop_results() as $metric => $values ) : ?>
+					<div>
+						<dt><?php echo esc_html( $metric ); ?></dt>
+						<dd><span class="nur-vorlesen">Vorher </span><?php echo esc_html( $values[0] ); ?> <span aria-hidden="true">→</span> <span class="nur-vorlesen">Nachher </span><strong><?php echo esc_html( $values[1] ); ?></strong></dd>
+					</div>
+				<?php endforeach; ?>
+			</dl>
+		</div>
+	</section>
 
 	<section class="referenzen-agentur" aria-labelledby="agentur-title">
 		<div class="blatt">
