@@ -92,7 +92,7 @@ def doctor(full=True, root=ROOT, env=None):
         probe('Node dependencies', ['node', '-e',
               'const p=require("./package.json"); const lock=require("./package-lock.json");'
               'for(const [name,want] of Object.entries(p.devDependencies)) {'
-              'const got=require(name+"/package.json").version;'
+              'const got=require("./node_modules/"+name+"/package.json").version;'
               'if(got!==want || lock.packages["node_modules/"+name].version!==want) throw Error(name+": run npm ci");'
               '} console.log("locked versions installed");'])
         phar = env.get('PHPSTAN_PHAR', 'vendor/phpstan/phpstan/phpstan.phar')

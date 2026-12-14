@@ -66,14 +66,40 @@ get_header();
 			</div>
 			<p class="shop-meta">Übernahme-Check <b><?php echo esc_html( $prices['check'] ); ?></b> · Neuer Shop ab <b><?php echo esc_html( $prices['new'] ); ?></b> · jeweils netto<br>Antwort <?php echo esc_html( hu_response_promise_short() ); ?> · Pattensen, Region Hannover</p>
 		</div>
-		<figure class="shop-demo">
-			<img width="1120" height="1400" fetchpriority="high" src="<?php echo esc_url( $images . 'shop-leuchte-tag-1120.webp' ); ?>" srcset="<?php echo esc_url( $images . 'shop-leuchte-tag-560.webp' ); ?> 560w, <?php echo esc_url( $images . 'shop-leuchte-tag-800.webp' ); ?> 800w, <?php echo esc_url( $images . 'shop-leuchte-tag-1120.webp' ); ?> 1120w" sizes="(min-width: 1200px) 495px, (min-width: 900px) 41vw, 92vw" alt="Orange Tischleuchte mit rundem Schirm auf einem hellen Steinsockel.">
-			<img width="1120" height="1400" decoding="async" fetchpriority="low" src="<?php echo esc_url( $images . 'shop-leuchte-abend-1120.webp' ); ?>" srcset="<?php echo esc_url( $images . 'shop-leuchte-abend-560.webp' ); ?> 560w, <?php echo esc_url( $images . 'shop-leuchte-abend-800.webp' ); ?> 800w, <?php echo esc_url( $images . 'shop-leuchte-abend-1120.webp' ); ?> 1120w" sizes="(min-width: 1200px) 495px, (min-width: 900px) 41vw, 92vw" alt="Die eingeschaltete Leuchte wirft warmes Licht auf ein Sideboard am Abend.">
-			<figcaption>
-				<div><small>Produktdemo</small>Tischleuchte in Orange</div>
-				<label><input type="checkbox" role="switch" aria-label="Abendlicht"><span aria-hidden="true">Abendlicht</span></label>
-			</figcaption>
-		</figure>
+		<div class="shop-product">
+			<figure class="shop-demo">
+				<img width="1120" height="1400" fetchpriority="high" src="<?php echo esc_url( $images . 'shop-leuchte-tag-1120.webp' ); ?>" srcset="<?php echo esc_url( $images . 'shop-leuchte-tag-560.webp' ); ?> 560w, <?php echo esc_url( $images . 'shop-leuchte-tag-800.webp' ); ?> 800w, <?php echo esc_url( $images . 'shop-leuchte-tag-1120.webp' ); ?> 1120w" sizes="(min-width: 1200px) 495px, (min-width: 900px) 41vw, 92vw" alt="Orange Tischleuchte mit rundem Schirm auf einem hellen Steinsockel.">
+				<img width="1120" height="1400" decoding="async" fetchpriority="low" src="<?php echo esc_url( $images . 'shop-leuchte-abend-1120.webp' ); ?>" srcset="<?php echo esc_url( $images . 'shop-leuchte-abend-560.webp' ); ?> 560w, <?php echo esc_url( $images . 'shop-leuchte-abend-800.webp' ); ?> 800w, <?php echo esc_url( $images . 'shop-leuchte-abend-1120.webp' ); ?> 1120w" sizes="(min-width: 1200px) 495px, (min-width: 900px) 41vw, 92vw" alt="Die eingeschaltete Leuchte wirft warmes Licht auf ein Sideboard am Abend.">
+				<figcaption>
+					<div><small>Produktdemo</small>Tischleuchte in Orange</div>
+					<label><input type="checkbox" role="switch" aria-label="Abendlicht"><span aria-hidden="true">Abendlicht</span></label>
+				</figcaption>
+			</figure>
+			<button class="shop-start" type="button" hidden>3D-Demo starten</button>
+			<span class="shop-status" role="status"></span>
+			<figure class="shop-viewer" aria-label="Interaktive Tischleuchte" hidden>
+				<canvas tabindex="0" aria-label="Tischleuchte. Zum Drehen ziehen oder Pfeiltasten verwenden."></canvas>
+				<div class="headbar"><button class="film" type="button"><i aria-hidden="true"></i><span>Film starten</span></button>
+				<button type="button" class="photo">Foto</button>
+				<button class="expand" type="button" aria-label="Großansicht öffnen"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>
+				<div class="panel">
+					<div class="tools"><button class="assembly" type="button" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Aufbau</span></button><span class="hint">Ziehen zum Drehen</span></div>
+					<div class="deck">
+						<div class="options">
+							<div class="colors" role="group" aria-label="Lackfarbe">
+								<button type="button" style="--finish:#eb5210" aria-label="Mandarine" aria-pressed="true"></button>
+								<button type="button" style="--finish:#eddfbc" aria-label="Elfenbein" aria-pressed="false"></button>
+								<button type="button" style="--finish:#234539" aria-label="Tannengrün" aria-pressed="false"></button>
+								<button type="button" style="--finish:#71222c" aria-label="Bordeaux" aria-pressed="false"></button>
+							</div>
+							<label class="light"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.6" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg><input type="range" min="0" max="100" value="15" aria-label="Licht dimmen"></label>
+						</div>
+						<div class="names"><span aria-live="polite">Mandarine</span><span>Licht dimmen</span></div>
+					</div>
+				</div>
+			</figure>
+			<dialog class="shop-dialog" aria-label="Großansicht der Tischleuchte"></dialog>
+		</div>
 		<a class="shop-proof-link" href="#beweis">Eigener Onlineshop auf Shopify <strong>Conversion-Rate von <?php echo esc_html( implode( ' auf ', $results['Conversion-Rate'] ) ); ?></strong><span aria-hidden="true">↓</span></a>
 	</header>
 
