@@ -1416,6 +1416,16 @@ function hu_output_schema()
     // Service definitions (slug => data)
     $service_definitions = [
         'wordpress-website-uebernehmen' => hu_get_wordpress_takeover_service_definition(),
+        'webdesign-hannover' => [
+            'name'          => 'Webdesign Hannover',
+            'description'   => 'Gestaltung und Relaunch von WordPress-Websites für Unternehmen in Hannover und der Region.',
+            'serviceType'   => 'Webdesign',
+            'serviceOutput' => 'WordPress-Website für mobile Geräte und Desktop',
+            'areaServed'    => [
+                [ '@type' => 'City', 'name' => 'Hannover' ],
+                [ '@type' => 'AdministrativeArea', 'name' => 'Region Hannover' ],
+            ],
+        ],
         'woocommerce-agentur-hannover' => [
             'name'          => 'WooCommerce Agentur Hannover',
             'description'   => 'Entwicklung, Relaunch und Betreuung von WooCommerce-Shops in der Region Hannover.',

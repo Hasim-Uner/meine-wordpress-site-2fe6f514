@@ -271,6 +271,10 @@ function hu_get_forced_singular_seo_map() {
 				'title'       => 'WordPress-Website übernehmen & weiterentwickeln | Haşim Üner',
 				'description' => sprintf( 'Bestehende WordPress-Website übernehmen und weiterentwickeln: Übernahme-Check für %s netto mit schriftlichem Befund, Prioritäten und Festpreis.', hu_freelancer_takeover_check_price() ),
 			],
+			'webdesign-hannover' => [
+				'title'       => 'Webdesign Hannover – Gestaltung und Relaunch | Haşim Üner',
+				'description' => 'Webdesigner aus Pattensen bei Hannover. Sehen Sie an echten Projekten, wie ich Inhalte ordne und Ihre WordPress-Website für Handy und Desktop gestalte.',
+			],
 			'woocommerce-agentur-hannover' => [
 				'title'       => 'WooCommerce Agentur Hannover: Shop bauen & optimieren',
 				'description' => sprintf( 'WooCommerce-Shops aus der Region Hannover: schnell, sauber gemessen, auf Ihren Namen. Neuer Shop, Relaunch oder Übernahme-Check ab %s netto.', hu_freelancer_takeover_check_price() ),

@@ -567,6 +567,7 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   für 301 statt 410 konnte nicht abgeschlossen werden (DataForSEO ohne
   Guthaben, Bing-Linkdaten nicht angebunden, im Repo nur Domain-Summary:
   31 Backlinks, 25 verweisende Domains); Entscheidung offen.
+- **`/webdesign-hannover/`** (im Theme vorbereitet, Live-Prüfung ausstehend). Automatische Anlage, Gestaltung und Relaunch mit Arbeitsproben. Eigene lokale Suchintention, unveränderte Agenturseite und Fußnavigation.
 - **`/woocommerce-agentur-hannover/`** (Hebel 3). Automatische Seitenanlage, Shop-Template mit eigener Kaufstrecke, Service und FAQ aus dem Theme. Kontakt über den Projekttyp, WooCommerce noch ohne eigene Vorauswahl. Keine Änderung der Agenturseite oder des Footers.
   Die Fotoansicht mit Abendlicht funktioniert ohne JavaScript. Erst „3D-Demo starten“ lädt den 3D-Viewer, das Blender-Modell und die Beleuchtung. Bei reduzierter Bewegung beginnt der Film nur auf ausdrücklichen Klick auf „Film starten“.
   Der Theme-Build bündelt `scripts/shop-viewer.mjs` mit Three.js in `assets/shop-3d/viewer.js`. Die Namen der GLB-Teile steuern die Montageansicht. Die Beleuchtung stammt aus [Studio Small 08 von Poly Haven](https://polyhaven.com/a/studio_small_08) (CC0). Für die Liveprüfung nach dem Deployment Modell, Licht, Großansicht und Rückkehr zum Foto kontrollieren.

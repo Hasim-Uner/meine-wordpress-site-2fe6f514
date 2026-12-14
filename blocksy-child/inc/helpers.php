@@ -1564,6 +1564,12 @@ function nexus_get_provisioned_pages() {
 			'template' => 'page-wordpress-website-erstellen-lassen.php',
 		],
 		[
+			'slug'     => 'webdesign-hannover',
+			'title'    => 'Webdesign Hannover',
+			'excerpt'  => 'Gestaltung und Relaunch von WordPress-Websites für Unternehmen in Hannover und der Region.',
+			'template' => 'page-webdesign-hannover.php',
+		],
+		[
 			'slug'     => 'woocommerce-agentur-hannover',
 			'title'    => 'WooCommerce Agentur Hannover',
 			'excerpt'  => 'WooCommerce-Shops in der Region Hannover entwickeln, übernehmen und betreuen.',
