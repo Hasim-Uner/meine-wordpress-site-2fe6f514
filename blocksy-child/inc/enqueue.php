@@ -636,6 +636,7 @@ function hu_enqueue_assets() {
 	}
 	if ( $is_shop_page ) {
 		hu_enqueue_css( 'hu-shop-css', 'woocommerce-hannover.css', [ 'nexus-system-css' ] );
+		hu_enqueue_js( 'hu-shop-demo', 'shop-demo.js' );
 	}
 	if ( $is_takeover ) {
 		hu_enqueue_css( 'hu-wordpress-uebernahme-css', 'wordpress-uebernahme.css', [ 'nexus-system-css' ] );

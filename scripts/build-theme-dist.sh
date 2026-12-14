@@ -145,6 +145,11 @@ find "$output_dir" -type f -name '*.js' ! -name '*.min.js' -print0 | while IFS= 
   minify_js_file "$file"
 done
 
+# The viewer is a separate ES module, fetched only after a visitor opts in.
+"$root_dir/node_modules/.bin/esbuild" "$root_dir/scripts/shop-viewer.mjs" \
+  --bundle --format=esm --minify --target=es2020 \
+  --outfile="$output_dir/assets/shop-3d/viewer.js"
+
 grep -q '^Theme Name: Blocksy Child$' "$style_file"
 grep -q '^Version: .\+-[0-9a-f]\{7,12\}$' "$style_file"
 
