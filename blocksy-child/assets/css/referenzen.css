@@ -48,7 +48,7 @@
   color: var(--stempel);
   transform: rotate(12deg);
 }
-.referenzen-index, .referenzen-agentur .blatt {
+.referenzen-index, .referenzen-shop .blatt, .referenzen-agentur .blatt {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--s4);
@@ -124,6 +124,14 @@
 .referenzen-copy ul { list-style: none; padding: 0; margin: var(--s1) 0 var(--s3); }
 .referenzen-copy li { display: flex; gap: var(--s1); padding-block: var(--s1); border-bottom: 1px solid var(--haar); }
 .referenzen-copy li::before { content: "→"; color: var(--stempel); }
+.referenzen-index a:last-child { grid-column: 1 / -1; border-top: 0; }
+.referenzen-shop .blatt { align-items: center; padding-block: var(--s5); row-gap: var(--s3); }
+.referenzen-shop .kopf, .referenzen-shop p { margin-bottom: var(--s2); }
+.referenzen-shop dl { margin: 0; border-top: 1px solid var(--haar); }
+.referenzen-shop dl > div { padding-block: var(--s2); border-bottom: 1px solid var(--haar); }
+.referenzen-shop dt { color: var(--grau); font-size: var(--grad-klein); }
+.referenzen-shop dd { margin: 0; font-size: clamp(1.75rem, 3vw, 3rem); font-variant-numeric: tabular-nums; }
+.referenzen-shop dd strong { color: var(--stempel); }
 .referenzen .referenzen-agentur {
   padding-block: var(--s5);
   background: var(--zone);
@@ -149,7 +157,7 @@
   .referenzen-rahmen { padding: var(--s3) var(--s2) var(--s0); }
 }
 @media (max-width: 800px) {
-  .referenzen .kopfteil, .referenzen-index, .referenzen-agentur .blatt,
+  .referenzen .kopfteil, .referenzen-index, .referenzen-shop .blatt, .referenzen-agentur .blatt,
   .referenzen-abschluss { grid-template-columns: minmax(0, 1fr); }
   .referenzen .kopfteil { gap: var(--s4); }
   .referenzen-agentur .blatt { gap: var(--s2); }

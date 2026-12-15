@@ -354,10 +354,10 @@ get_header();
 				<p class="st-klein-label st-hero__preis">Websites ab <?php echo esc_html( $website_price ); ?> netto</p>
 			</div>
 			<div class="st-hero__titel" data-st-titel>
-				<h1 class="st-hero__h1" id="st-h1"><span class="st-messzeile"><span class="st-messwort">Verlorene Anfragen</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">stehen in keinem</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">Bericht.</span></span></h1>
+				<h1 class="st-hero__h1" id="st-h1"><span class="st-messzeile"><span class="st-messwort">WordPress vom</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">ersten Klick bis</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">zum Auftrag.</span></span></h1>
 			</div>
 			<div class="st-hero__unten">
-				<p class="st-hero__satz">Ich finde, wo Ihre Website Interessenten verliert, und baue den Weg bis ins CRM so, dass jede Anfrage ankommt und gezählt wird. WordPress, Tracking und CRM aus einer Hand, zum Festpreis.</p>
+				<p class="st-hero__satz">Ich entwickle Websites und Shops oder übernehme Ihre bestehende Seite. Ich prüfe, ob Anfragen im Vertrieb ankommen und welche Kampagnen zu Bestellungen führen.</p>
 				<div class="st-hero__aktionen">
 					<div class="st-hero__ctas">
 						<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="home_head_contact" data-track-category="lead_gen" data-track-section="hero">Projekt anfragen <span class="pf" aria-hidden="true">→</span></a>
@@ -369,11 +369,11 @@ get_header();
 			<?php // Die Kennzahl selbst fuehrt zur Fallstudie (frueher ein eigener Link unter den Aktionen, Hook home_hero_case_proof). ?>
 			<ul class="st-belege" aria-label="Belege">
 				<li><a href="<?php echo esc_url( $e3_case_url ); ?>" data-track-action="home_hero_case_proof" data-track-category="proof" data-track-section="hero"><span class="st-belege__zahl st-belege__zahl--messwert"><?php echo $zahl( hu_e3_metric( 'cpl_after' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?></span> <span class="st-belege__text">Werbekosten je eigener Anfrage <?php echo esc_html( $e3['cpl_reached_label'] ); ?>, statt <?php echo esc_html( $fest( hu_e3_metric( 'cpl_before' ) ) ); ?> je gekaufter Portal-Anfrage · Zum PV-Projekt</span></a></li>
-				<li class="st-belege__text st-belege__besitz">Code, Zugänge und Hosting gehören Ihnen, nicht mir.</li>
+				<li class="st-belege__text st-belege__besitz">Code, Zugänge und Hosting bleiben in Ihrer Hand.</li>
 			</ul>
 			<div class="st-hero__meta">
 				<img class="st-hero__portrait" src="<?php echo esc_url( $img_uri . 'hasim-portrait-office-440x550.webp' ); ?>" width="440" height="550" alt="Haşim Üner, WordPress-Entwickler aus Pattensen bei Hannover" decoding="async" fetchpriority="high">
-				<p class="st-hero__person"><strong>Haşim Üner</strong> · Entwicklung, Tracking und Conversion <br><a href="<?php echo esc_url( $about_url ); ?>" data-track-action="home_about" data-track-category="trust" data-track-section="hero">Wer hier für Sie arbeitet</a></p>
+				<p class="st-hero__person"><strong>Haşim Üner</strong> · WordPress-Entwickler mit Vertriebserfahrung <br><a href="<?php echo esc_url( $about_url ); ?>" data-track-action="home_about" data-track-category="trust" data-track-section="hero">Wer hier für Sie arbeitet</a></p>
 			</div>
 			<p class="st-hero__wege"><?php foreach ( $special_ways as $way ) : ?><a class="st-link" href="<?php echo esc_url( $way['url'] ); ?>" data-track-action="<?php echo esc_attr( $way['hook'] ); ?>" data-track-category="navigation" data-track-section="hero"><?php echo esc_html( $way['label'] ); ?> <span aria-hidden="true">→</span></a><?php endforeach; ?></p>
 		</div>
@@ -383,8 +383,8 @@ get_header();
 	<section class="st-abschnitt st-leistungen st-wash" id="angebote" aria-labelledby="angebote-h" data-st-abschnitt="02" data-track-section="angebote">
 		<?php echo $marke( '02', 'Preise' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
 		<div class="st-inhalt">
-			<h2 class="st-h2" id="angebote-h">Was brauchen Sie für Ihre Website?</h2>
-			<p class="st-vorspann">Alle Preise netto. Umfang und Endpreis stehen vor dem Start schriftlich fest. Was danach dazukommt, kommt nur mit Ihrer Zustimmung dazu.</p>
+			<h2 class="st-h2" id="angebote-h">Neu starten oder die Website übernehmen lassen?</h2>
+			<p class="st-vorspann">Ihre bisherige Betreuung hört auf oder Änderungen bleiben liegen? Im <a class="st-link" href="<?php echo esc_url( $routes['takeover'] ); ?>" data-track-action="home_takeover_intro" data-track-category="navigation" data-track-section="angebote">Übernahme-Check</a> kläre ich, was bleiben kann und was zuerst erledigt werden sollte. Alle Preise sind netto. Umfang und Festpreis vereinbaren wir vorab schriftlich.</p>
 			<?php
 			/*
 			 * Zwei Ausgangslagen als Tabs (seit 19.11.2026). Ohne JS stehen beide
@@ -486,8 +486,8 @@ get_header();
 		<div class="st-inhalt">
 			<div class="st-ueber-mich__raster">
 				<div class="st-ueber-mich__text">
-					<h2 class="st-h2" id="ueber-mich-h">Ich habe an jeder Stelle gearbeitet, an der Anfragen verloren gehen.</h2>
-					<p class="st-vorspann">Im B2B-Vertrieb habe ich gelernt, woran Abschlüsse scheitern. In meinem eigenen Onlineshop habe ich die ganze Strecke selbst verantwortet, von den Kampagnen bis zur Marge. Websites baue ich seit meinem Studium der Medienwissenschaft. Deshalb sehe ich Ihre Website so, wie Ihr Vertrieb sie sieht, nicht nur wie ein Entwickler.</p>
+					<h2 class="st-h2" id="ueber-mich-h">Was braucht Ihr Vertrieb für den ersten Rückruf?</h2>
+					<p class="st-vorspann">Im B2B-Vertrieb wollte ich vor dem Rückruf wissen, was der Kunde braucht und ob wir ihm helfen können. Heute baue ich Formulare, die genau das abfragen. Im <a class="st-link" href="<?php echo esc_url( hu_get_commercial_route( 'references' ) . '#eigener-shop' ); ?>" data-track-action="home_own_shop" data-track-category="proof" data-track-section="about">eigenen Onlineshop</a> musste ich eine andere Frage beantworten. Was bleibt mir nach Werbung und Kosten von einer Bestellung?</p>
 					<a class="st-link st-ueber-mich__link" href="<?php echo esc_url( $about_url ); ?>" data-track-action="home_about_story" data-track-category="trust" data-track-section="about">Woher dieser Blick kommt <span aria-hidden="true">→</span></a>
 				</div>
 				<ol class="st-werdegang" aria-label="Beruflicher Hintergrund">

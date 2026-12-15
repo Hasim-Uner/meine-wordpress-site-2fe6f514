@@ -25,7 +25,7 @@ async function open(page, { width = 1440, height = 900, off = false, search = ''
   if (awaitFonts) await page.evaluate(() => document.fonts.ready);
 }
 const sections = ['klick', 'angebote', 'arbeiten', 'ueber-mich', 'strecke', 'uebergabe', 'pruefstand', 'fragen', 'anfrage'];
-const heroTitle = 'Verlorene Anfragen stehen in keinem Bericht.';
+const heroTitle = 'WordPress vom ersten Klick bis zum Auftrag.';
 
 for (const width of [360, 768, 1024, 1440]) {
   test(`homepage ${width}: complete route, gutter, keyboard and proportional proof`, async ({ page }) => {
@@ -93,10 +93,12 @@ for (const width of [360, 768, 1024, 1440]) {
     await expect(page.locator('#st-h1')).toHaveText(heroTitle);
     await expect(page.locator('#klick .st-belege li')).toHaveCount(2);
     const ownership = page.locator('#klick .st-belege li').nth(1);
-    await expect(ownership).toHaveText('Code, Zugänge und Hosting gehören Ihnen, nicht mir.');
+    await expect(ownership).toHaveText('Code, Zugänge und Hosting bleiben in Ihrer Hand.');
     await expect(ownership.locator('a')).toHaveCount(0);
+    await expect(page.locator('[data-track-action="home_takeover_intro"]')).toHaveAttribute('href', 'https://hasimuener.de/wordpress-website-uebernehmen/');
+    await expect(page.locator('[data-track-action="home_own_shop"]')).toHaveAttribute('href', 'https://hasimuener.de/referenzen/#eigener-shop');
     const about = page.locator('#ueber-mich');
-    await expect(about.getByRole('heading', { level: 2 })).toHaveText('Ich habe an jeder Stelle gearbeitet, an der Anfragen verloren gehen.');
+    await expect(about.getByRole('heading', { level: 2 })).toHaveText('Was braucht Ihr Vertrieb für den ersten Rückruf?');
     await expect(about.getByRole('link', { name: 'Woher dieser Blick kommt' })).toHaveAttribute('href', 'https://hasimuener.de/hasim-uener/');
     const proof = page.locator('#pruefstand.tafel');
     await expect(proof.locator('.st-pruefungen li')).toHaveCount(2);
