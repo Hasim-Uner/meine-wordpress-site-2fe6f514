@@ -286,6 +286,16 @@ Regeln:
 - Regressionen auf dieser Route prüft `agents/skills/seo-drift/scripts/drift-report.sh`.
 - Plan 07.11.2026: Ein kurzer WooCommerce-Abschnitt bedient ausschließlich bestehende Shops: Tracking, Checkout-Conversion und Wartung. Keine Shop-Neubauten und keine neue Shop-Route. Anfrage über den bestehenden Fokus `implementation_scope`. Die alte Freelancer-URL bleibt bei ihrer vorhandenen 301 auf `/`; Agentur- und Freelancer-Query-Owner bleiben getrennt.
 
+## Route: Webdesign Hannover
+
+`/webdesign-hannover/` ist eine lokale SEO-Route für `webdesign hannover` und `webdesigner hannover` (seit 2026-12).
+
+- Sie ist **kein Rollen-Claim**. Die öffentliche Rolle bleibt WordPress-Entwickler, nicht Webdesign-Agentur.
+- Belegt Gestaltung mit Arbeitsproben aus dem Referenzkatalog, nicht mit erfundenen Kundenprojekten.
+- Primärer CTA: Projektanfrage mit `focus=website`. Preis und Bauzeit verweisen auf den Rechner des Website-Angebots, eigene Preise nennt die Seite nur aus dem Preiskanon.
+- Fragen und FAQ-Schema stammen aus derselben Quelle (`inc/webdesign-hannover.php`).
+- Nicht in Hauptnavigation oder Footer; Agentur- und Freelancer-Query-Owner bleiben unverändert.
+
 ## Route: WordPress Freelancer Hannover
 
 `/` ist der zentrale direkte WordPress-Einstieg.

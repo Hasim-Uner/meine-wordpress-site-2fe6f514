@@ -80,6 +80,26 @@ get_header();
 			<p>Das Design passt noch, aber die bisherige Betreuung hört auf? Dann prüfe ich zuerst, was sich bei einer <a class="satzlink" href="<?php echo esc_url( hu_get_commercial_route( 'takeover' ) ); ?>" data-track-action="webdesign_takeover" data-track-category="navigation" data-track-section="price">WordPress-Übernahme</a> weiterverwenden lässt.</p>
 		</div>
 	</section>
+	<section class="blatt wd-split wd-faq" aria-labelledby="fragen">
+		<div>
+			<p class="gegenstand">Häufige Fragen</p>
+			<h2 class="kopf" id="fragen">Vor dem Entwurf</h2>
+		</div>
+		<div>
+			<?php foreach ( hu_webdesign_faq_items() as $item ) : ?>
+				<details>
+					<summary><h3><?php echo esc_html( $item['question'] ); ?></h3></summary>
+					<p><?php
+					$answer = esc_html( $item['answer'] );
+					if ( isset( $item['anchor'] ) ) {
+						$answer = str_replace( $item['anchor'], '<a class="satzlink" href="' . esc_url( $item['target'] ) . '" data-track-action="webdesign_faq_calculate" data-track-category="navigation" data-track-section="faq">' . esc_html( $item['anchor'] ) . '</a>', $answer );
+					}
+					echo wp_kses_post( $answer );
+					?></p>
+				</details>
+			<?php endforeach; ?>
+		</div>
+	</section>
 	<section class="wd-close" aria-labelledby="wd-contact">
 		<div class="blatt wd-split">
 			<h2 class="kopf" id="wd-contact">Welche Frage hören Sie immer wieder?</h2>

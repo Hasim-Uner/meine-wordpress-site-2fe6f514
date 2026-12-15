@@ -1996,6 +1996,24 @@ function hu_output_schema()
             ];
         }
 
+        if ('webdesign-hannover' === $slug && function_exists('hu_webdesign_faq_items')) {
+            // Dieselbe Quelle wie die sichtbaren Fragen im Template.
+            $schemas[] = [
+                '@context'   => 'https://schema.org',
+                '@type'      => 'FAQPage',
+                '@id'        => home_url('/webdesign-hannover/#fragen'),
+                'url'        => home_url('/webdesign-hannover/'),
+                'inLanguage' => 'de',
+                'mainEntity' => array_map(static function ($item) {
+                    return [
+                        '@type'          => 'Question',
+                        'name'           => (string) $item['question'],
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => (string) $item['answer']],
+                    ];
+                }, hu_webdesign_faq_items()),
+            ];
+        }
+
         if ('wordpress-wartung' === $slug && function_exists('hu_maintenance_faq_items')) {
             // Dieselbe Quelle wie die sichtbaren Fragen im Template.
             $maintenance_faq_entities = array_map(

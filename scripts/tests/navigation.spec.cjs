@@ -820,6 +820,10 @@ for (const width of [320, 390, 900, 1440]) {
       await expect(link).toHaveAttribute('href', 'https://hasimuener.de/kontakt/?type=project&focus=website');
     }
     await expect(main.locator('[data-track-action="webdesign_calculate"]')).toHaveAttribute('href', 'https://hasimuener.de/wordpress-website-erstellen-lassen/#angebot');
+    const faq = main.locator('.wd-faq details');
+    await expect(faq).toHaveCount(6);
+    await faq.first().locator('summary').click();
+    await expect(faq.first().locator('[data-track-action="webdesign_faq_calculate"]')).toHaveAttribute('href', 'https://hasimuener.de/wordpress-website-erstellen-lassen/#angebot');
     await main.getByRole('radio').first().focus();
     for (const [i, domain] of ['hasimuener.org', 'e3-newenergy.de', 'civaka-azad.org'].entries()) {
       if (i) await page.keyboard.press('ArrowRight');
