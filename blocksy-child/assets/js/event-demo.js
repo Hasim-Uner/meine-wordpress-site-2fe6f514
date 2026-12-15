@@ -1,0 +1,325 @@
+(() => {
+  const app = document.getElementById('hu-event-demo');
+  if (!app) return;
+  const get = (s) => app.querySelector(s),
+    all = (s) => [...app.querySelectorAll(s)],
+    id = (s) => get('#hu-ed-' + s);
+  const shapes = [
+    'M3 4h18v13H9l-5 4v-4H3z M7 9h10M7 12h6',
+    'M4 8h16l2 13H2L4 8z M8 10V6a4 4 0 0 1 8 0v4',
+    'M2 8h20v4H2z M4 12v9h16v-9M12 8v13 M12 8C0 8 5-4 12 8C19-4 24 8 12 8',
+    'M13 2L4 14h7l-1 8 10-13h-8z',
+    'M5 21v-2a7 5 0 0 1 14 0v2 M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0',
+  ];
+  const icon = (i) =>
+    '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+    shapes[i] +
+    '"/></svg>';
+  const many = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
+  const svg = `<svg viewBox="0 0 350 280">
+<defs>
+<linearGradient id="lcsilver" x2="1" y2="0"><stop stop-color="#b48949"/><stop offset=".23" stop-color="#ffedbd"/><stop offset=".51" stop-color="#d5aa64"/><stop offset=".8" stop-color="#ffedbf"/><stop offset="1" stop-color="#98723a"/></linearGradient>
+<radialGradient id="lcplate" cx=".46" cy=".41"><stop stop-color="#fffff8"/><stop offset=".7" stop-color="#fff5db"/><stop offset=".8" stop-color="#ddd4b8"/><stop offset=".86" stop-color="#ffffed"/><stop offset="1" stop-color="#ede7cb"/></radialGradient>
+<radialGradient id="lcpasta" cx=".33" cy=".22"><stop stop-color="#fff3ac"/><stop offset=".65" stop-color="#f8c059"/><stop offset="1" stop-color="#db8c28"/></radialGradient>
+<pattern id="lccloth" patternUnits="userSpaceOnUse" width="15" height="15"><rect width="15" height="15" fill="#ffe5c4"/><path d="M4 0v15M0 4h15" stroke="#af3f28" stroke-width="7" opacity=".66"/></pattern>
+<filter id="lcshade" x="-35%" y="-35%" width="180%" height="190%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-opacity=".28"/></filter>
+<g id="lcleaf"><path d="M0 0Q-8 -22 27 -21Q27 3 0 0" fill="#3c7137" stroke="#204b2d" stroke-width=".8"/><path d="M0 0Q7 -10 26 -20Q9 0 0 0" fill="#78a137"/><path d="M0 0L22 -17M10 -8l2 -7M15 -12l7 -1" stroke="#cdd284" stroke-width=".7" fill="none"/></g>
+<g id="lcrav"><rect x="-20" y="-20" width="41" height="41" rx="4" fill="#cc8828"/><rect x="-20" y="-22" width="40" height="40" rx="5" fill="#ffda75" stroke="#ffe699" stroke-width="2.3" stroke-dasharray="3 1"/>${many(4, (i) => '<g transform="rotate(' + i * 90 + ')">' + many(8, (j) => '<path d="M' + (-16 + j * 4) + ' -19v4" stroke="#ce872b" opacity=".55"/>') + '</g>')}<rect x="-15" y="-16" width="30" height="30" rx="11" fill="url(#lcpasta)" stroke="#da9f36"/><path d="M-12 -6q2 -8 12 -7" fill="none" stroke="#fff3bc" stroke-width="2.3" stroke-linecap="round"/></g>
+<g id="lctom"><circle r="11" fill="#a72e1e"/><circle cy="-1" r="10" fill="#ef5028"/><path d="M-6 3Q-9 -6 -2 -8L0 -1M5 -6Q11 2 3 6L2 0" fill="#b4361c"/><path d="M-4 -5l1 2M5 -3l-1 1M-5 0l1 1M5 2l-1 -1" stroke="#ffe79b" stroke-width="1.8" stroke-linecap="round"/></g>
+</defs>
+<g filter="url(#lcshade)">
+<g transform="rotate(-13 175 140)"><rect x="66" y="46" width="223" height="188" rx="4" fill="url(#lccloth)"/><rect x="71" y="51" width="213" height="178" rx="4" stroke="#fff6d8" stroke-dasharray="3 3" fill="none"/></g>
+<g fill="url(#lcsilver)" transform="translate(22 66) rotate(-5 10 70)"><path d="M2 0L5 0L5 29Q6 32 7 29V0H10V29Q11 32 12 29V0H15V29Q16 32 17 29V0H20V36C20 44 14 42 14 53L17 153Q11 161 5 153L8 53C8 42 2 44 2 36Z"/></g>
+<path transform="translate(311 65) rotate(4 8 70)" d="M15 0Q-2 14 0 77L9 80L4 154Q10 162 16 154Z" fill="url(#lcsilver)"/>
+<circle cx="175" cy="140" r="113" fill="url(#lcplate)" stroke="#d6b17c" stroke-width="2"/>
+</g>
+<g transform="translate(175 140)">
+<circle r="106" fill="none" stroke="#29594c" stroke-width="1.6"/><circle r="94" fill="none" stroke="#29594c" stroke-width="1"/>
+${many(40, (i) => '<g transform="rotate(' + i * 9 + ')"><path d="M-4 -100Q0 -107 4 -100Q0 -94 -4 -100" fill="' + (i % 2 ? '#2d6855' : '#d97844') + '"/><circle cy="-100" r="1.5" fill="#fff3d4"/></g>')}
+<circle r="78" fill="#efd688" opacity=".19"/>
+${many(42, (i) => '<circle transform="rotate(' + i * 137 + ') translate(0 ' + (37 + (i % 7) * 7) + ')" r="' + (1 + (i % 3) * 1.1) + '" fill="#eda52d" opacity=".55"/>')}
+<g filter="url(#lcshade)">
+${many(7, (i) => '<use href="#lcrav" transform="rotate(' + (i * 360) / 7 + ') translate(0 -51) rotate(' + ((i % 3) * 13 - 18) + ')"/>')}
+<use href="#lcrav" transform="rotate(18) scale(1.13)"/>
+</g>
+${many(5, (i) => '<use href="#lctom" transform="rotate(' + ((i * 360) / 5 + 26) + ') translate(0 ' + (i % 2 ? -36 : -67) + ') rotate(' + i * 55 + ')"/>')}
+${many(6, (i) => '<use href="#lcleaf" transform="rotate(' + (i * 60 + 17) + ') translate(0 -42) rotate(-64) scale(.79)"/>')}
+<use href="#lcleaf"/><use href="#lcleaf" transform="rotate(115) scale(.8)"/><use href="#lcleaf" transform="rotate(215) scale(.72)"/>
+${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (15 + (i % 11) * 6) + ') rotate(' + i * 41 + ')" d="M0 0l' + (i % 4 ? 2 : 6) + ' 1" stroke="' + (i % 4 ? '#5c441c' : '#fff8dd') + '" stroke-width="' + (i % 4 ? 1.1 : 2.4) + '"/>')}
+</g>
+</svg>`;
+  get('.art').innerHTML = svg;
+  const names = ['Firmenabend', 'Kurskauf', 'Gutschein'];
+  const paths = [
+    [
+      [
+        'Anfrage erhalten',
+        'Ein Team plant einen Abend in Berlin.',
+        'Das Formular bestätigt den Eingang. Eine Vorgangsnummer hält die Anfrage zusammen, auch wenn jemand die Bestätigungsseite neu lädt.',
+      ],
+      [
+        'Berlin zuordnen',
+        'Die Anfrage landet beim richtigen Team.',
+        'Berlin erhält den Terminwunsch und die Gruppengröße. Fehlt die Stadt, geht der Vorgang zur Klärung an die Zentrale. Eine ausbleibende Antwort fällt in der Tagesübersicht auf.',
+      ],
+      [
+        'Angebot prüfen',
+        'Passt die Gruppe in die Küche?',
+        'Das Team prüft Termin und Plätze, kalkuliert den Abend und gibt das Angebot frei. Eine reine Raumanfrage bleibt getrennt. Erst die Zusage macht daraus eine Buchung.',
+        1,
+      ],
+      [
+        'Zusage erfassen',
+        'Die Geschäftsführung sieht, was gebucht ist.',
+        'Nach hinterlegter Zusage wechselt der Vorgang auf „gebucht“. Eine offene Rechnung bleibt offen, bis die Zahlung zugeordnet ist. Der Firmenabend zählt getrennt vom Shop.',
+      ],
+    ],
+    [
+      [
+        'Kurs wählen',
+        'Ein Gast wählt einen Termin in Hamburg.',
+        'Die Kursauswahl verbindet Termin und Standort. Erst mit der bestätigten Bestellung entsteht ein Vorgang im Shop.',
+      ],
+      [
+        'Bestellung anlegen',
+        'Eine Bestellung, eine Nummer.',
+        'Die Bestätigung hält Kurs und Preis fest. Dieselbe Bestellung darf beim erneuten Laden nicht noch einmal zum Umsatz beitragen.',
+      ],
+      [
+        'Zahlung abgleichen',
+        'Ist das Geld schon da?',
+        'Die Zahlung wird der Bestellnummer zugeordnet. Bei Überweisung bleibt der Betrag bis zum Eingang offen. Eine Abweichung landet zur Prüfung beim Team.',
+      ],
+      [
+        'Platz bestätigen',
+        'Hamburg kann die Gruppe einplanen.',
+        'Im Beispiel ist die Zahlung bestätigt. Der Gast bekommt die Buchungsbestätigung, die Küche die aktuelle Zahl der Plätze. Eine Erstattung korrigiert die Übersicht.',
+      ],
+    ],
+    [
+      [
+        'Gutschein kaufen',
+        'Ein Gast verschenkt einen Kochabend.',
+        'Der Shop erkennt den Gutschein als Teil der Bestellung. Auch wenn ein Kurs im Warenkorb liegt, bleibt es eine einzige Bestellung.',
+      ],
+      [
+        'Zahlung erkennen',
+        'Der Zahlungseingang löst die Ausgabe aus.',
+        'Erst nach erfolgreicher Zahlung wird der Gutschein bereitgestellt. Bleibt die Zahlung offen, bleibt der Versand aus.',
+      ],
+      [
+        'Code versenden',
+        'Der Gutschein erreicht den Gast.',
+        'Der Code wird einmal erstellt. Bei einer fehlgeschlagenen Zustellung bekommt das Team eine Aufgabe und kann denselben Code erneut senden.',
+      ],
+      [
+        'Wert einlösen',
+        'Ein Geschenk wird zum gebuchten Platz.',
+        'Bei der Einlösung sinkt das Guthaben. Ein zusätzlicher Geldzufluss entsteht nur bei einer Zuzahlung. So bleibt der ursprüngliche Verkauf einmal erfasst.',
+      ],
+    ],
+  ];
+  const initial = {
+    v: 0,
+    c: 0,
+    n: 0,
+    consent: false,
+    proof: false,
+    slots: false,
+    count: 12,
+    budget: 600,
+    real: false,
+    actions: 0,
+    last: 4,
+  };
+  const state = { ...initial };
+  function render() {
+    const real = state.real;
+    id('day').setAttribute('aria-pressed', !real);
+    id('real').setAttribute('aria-pressed', real);
+    id('actual').hidden = !real;
+    id('demo').hidden = real;
+    id('dashhead').innerHTML = real
+      ? 'Wie viele Anfragen <em>sehen wir?</em>'
+      : 'Vier Häuser, <em>ein Überblick.</em>';
+    id('dashkind').textContent = real
+      ? 'Simulation · Beispielvergleich'
+      : 'Simulation · Frei erfundene Beispiele';
+    const has = (i) => !!(state.actions & (1 << i));
+    const records = [
+      [
+        ['Angebot versandt', 'Zusage ausstehend', 'Zusage einspielen'],
+        ['Gebucht', 'Rechnung über 1.200 € offen', 'Zusage zurücknehmen'],
+      ],
+      [
+        ['Platz reserviert', '120 € noch offen', 'Zahlung einspielen'],
+        ['Bezahlt', 'Bestätigung ausgelöst', 'Zahlung zurücknehmen'],
+      ],
+      [
+        ['Gutschein bezahlt', '100 € Guthaben', 'Gutschein einlösen'],
+        ['Guthaben verbraucht', 'Kursplatz zugeordnet', 'Einlösung zurücknehmen'],
+      ],
+      [
+        ['Rückruf fällig', 'Team wurde erinnert', 'Rückruf erledigen'],
+        ['Rückruf erledigt', 'Angebot vorbereiten', 'Rückruf wieder öffnen'],
+      ],
+    ];
+    all('[data-a]').forEach((btn, i) => {
+      const [title, note, act] = records[i][+has(i)];
+      id('d' + i).innerHTML = '<b>' + title + '</b><span class="sub">' + note + '</span>';
+      btn.textContent = act;
+      btn.setAttribute('aria-pressed', has(i));
+    });
+    id('in').textContent = 100 + 120 * has(1) + ' €';
+    id('due').textContent = (1200 * has(0) + 120 * !has(1)).toLocaleString('de-DE') + ' €';
+    id('deals').textContent = has(0) ? '1' : '0';
+    id('journal').textContent =
+      state.last === 4
+        ? 'Ein Tag zum Ausprobieren. Was ändert sich, wenn eine Firma zusagt, eine Zahlung ankommt oder ein Gutschein eingelöst wird?'
+        : !has(state.last)
+          ? 'Der letzte Schritt wurde im Beispiel rückgängig gemacht.'
+          : [
+              'Berlin · Die Zusage zählt als Buchung. Die Rechnung bleibt offen, bis das Geld eingeht.',
+              'Hamburg · 120 € wechseln von „offen“ zu „eingegangen“. Die Bestellnummer schützt vor doppelter Zählung.',
+              'Hannover · Der Gutschein war schon bezahlt. Sein Wert wird beim Einlösen kein zweites Mal als Geldeingang verbucht.',
+              'Bremen · Die Erinnerung endet, das Team bereitet ein Angebot vor. Erst eine Zusage zählt als Buchung.',
+            ][state.last];
+    all('[data-page]').forEach((el, i) => (el.hidden = i !== state.v));
+    all('[data-v]').forEach((el, i) => el.setAttribute('aria-pressed', i === state.v));
+    all('[data-c]').forEach((el, i) => el.setAttribute('aria-pressed', i === state.c));
+    all('[data-n]').forEach((el, i) => {
+      const entry = paths[state.c][i],
+        human = !!entry[3];
+      el.setAttribute('aria-pressed', i === state.n);
+      el.dataset.human = human;
+      el.innerHTML =
+        '<span class="num">0' +
+        (i + 1) +
+        '</span><b>' +
+        entry[0] +
+        '</b><small>' +
+        icon(human ? 4 : 3) +
+        (human ? 'Team entscheidet' : 'Automatisch') +
+        '</small>';
+    });
+    let entry = paths[state.c][state.n];
+    id('role').textContent =
+      'Beispiel · ' + (state.n + 1) + ' von 4 · ' + (entry[3] ? 'Persönlich' : 'Automatisch geplant');
+    id('title').textContent = entry[1];
+    id('note').textContent = entry[2];
+    id('next').textContent = state.n === 3 ? 'Zum Dashboard →' : 'Weiter →';
+    for (const k of ['consent', 'slots', 'proof']) id(k).checked = state[k];
+    id('permission').textContent = state.consent
+      ? state.c === 0
+        ? 'Mit Werbeeinwilligung kann Meta die Berliner Anfrage einer Anzeige zuordnen.'
+        : 'Mit Werbeeinwilligung kann Google Ads den bestätigten Kauf zuordnen.'
+      : 'Ohne Werbeeinwilligung läuft der Vorgang intern weiter. Die Werbeplattform erhält keine Meldung.';
+    const n = state.count;
+    const minCount = Math.ceil(state.budget / 50);
+    id('spend').textContent = state.budget.toLocaleString('de-DE') + ' €';
+    id('threshold').textContent = 'Für höchstens 50 € pro Anfrage braucht es mindestens ' + minCount + ' Anfragen.';
+    id('count').value = n;
+    id('val').textContent = n;
+    id('mark').innerHTML = many(35, (i) => (i < n ? '<i class="on"></i>' : '<i></i>'));
+    id('mark').children[minCount - 1].classList.add('threshold');
+    id('price').textContent = n
+      ? (state.budget / n).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'
+      : '–';
+    id('band').textContent =
+      n === 0
+        ? 'Keine passende Anfrage. Ein Stückpreis lässt sich nicht berechnen.'
+        : n < minCount
+          ? 'Über der Grenze von 50 €. Es fehlen ' +
+            (minCount - n) +
+            (minCount - n === 1 ? ' passende Anfrage.' : ' passende Anfragen.')
+          : state.budget / n < 30
+            ? 'Unter 30 €. Qualität der Anfragen nochmals prüfen.'
+            : 'Im Zielbereich von 30 bis 50 €.';
+    const [h, d] = !state.proof
+      ? [
+          'Start gesperrt',
+          'Zuerst den Eingang im Berliner Postfach und die Erfolgsmessung mit und ohne Zustimmung belegen.',
+        ]
+      : !state.slots
+        ? [
+            'Kapazität klären',
+            'Vor dem Start Termine und eine Person für Rückrufe und Auswertung bestätigen.',
+          ]
+        : n < minCount
+          ? [
+              'Werbung pausieren',
+              'Keine weiteren Mittel einsetzen. Prüfen, ob Angebot, Termine und Anfrageweg zur Zielgruppe passen.',
+            ]
+          : [
+              'Fortsetzung prüfen',
+              'Die Kosten passen zum Beispielziel. Vor einer Freigabe die Anfragen mit Angeboten und Buchungen abgleichen.',
+            ];
+    id('status').textContent = h;
+    id('action').textContent = d;
+  }
+  function set(patch) {
+    Object.assign(state, patch);
+    render();
+  }
+  const msg = document.createElement('div');
+  msg.className = 'callout';
+  msg.id = 'hu-ed-permission';
+  msg.setAttribute('aria-live', 'polite');
+  get('.insight').after(msg);
+  all('[data-c]').forEach((el, i) => {
+    el.innerHTML = icon(i) + names[i];
+    el.onclick = () => set({ c: i, n: 0 });
+  });
+  all('[data-v]').forEach((el, i) => (el.onclick = () => set({ v: i })));
+  all('[data-n]').forEach((el, i) => (el.onclick = () => set({ n: i })));
+  id('next').onclick = () => (state.n === 3 ? set({ v: 1, real: false }) : set({ n: state.n + 1 }));
+  id('day').onclick = () => set({ real: false });
+  id('real').onclick = () => set({ real: true });
+  all('[data-a]').forEach(
+    (btn, i) => (btn.onclick = () => set({ actions: state.actions ^ (1 << i), last: i })),
+  );
+  for (const k of ['consent', 'proof', 'slots']) id(k).onchange = (e) => set({ [k]: e.target.checked });
+  id('budget').oninput = (e) => set({ budget: e.target.valueAsNumber });
+  id('count').oninput = (e) => set({ count: e.target.valueAsNumber });
+  id('source').onclick = () => {
+    let el = id('notes');
+    el.hidden = !el.hidden;
+    id('source').setAttribute('aria-expanded', !el.hidden);
+    id('source').textContent = 'Zur Simulation ' + (el.hidden ? '＋' : '−');
+  };
+  id('bars').innerHTML = [
+    ['Aug.', 60, 65],
+    ['Sept.', 75, 70],
+    ['Okt.', 90, 55],
+    ['Nov.', 80, 40],
+  ]
+    .map(
+      ([m, a, b]) =>
+        '<div class="group"><b>' +
+        m +
+        '</b><div>' +
+        [a, b]
+          .map(
+            (val, i) =>
+              '<div class="bar" role="img" aria-label="' +
+              m +
+              ' ' +
+              (2025 + i) +
+              ', ' +
+              val +
+              ' Anfragen"><i class="year' +
+              (i + 1) +
+              '" style="width:' +
+              (val / 90) * 80 +
+              '%"></i>' +
+              val +
+              '</div>',
+          )
+          .join('') +
+        '</div></div>',
+    )
+    .join('');
+  render();
+  app.hidden = false;
+  document.getElementById('hu-event-summary').hidden = true;
+})();
