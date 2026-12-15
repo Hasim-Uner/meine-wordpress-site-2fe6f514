@@ -10,6 +10,7 @@ const theme = path.resolve(__dirname, '../../blocksy-child');
 const types = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.woff': 'font/woff', '.webp': 'image/webp' };
 const rendered = {};
 const pageTemplates = {
+  webdesign: ['page-webdesign-hannover.php', 'assets/css/system.css,assets/css/webdesign-hannover.css'],
   references: ['page-referenzen.php', 'assets/css/system.css,assets/css/referenzen.css'],
   takeover: ['page-wordpress-website-uebernehmen.php', 'assets/css/system.css,assets/css/wordpress-uebernahme.css'],
   technical_seo: ['page-technisches-seo-wordpress.php', 'assets/css/system.css,assets/css/technisches-seo.css'],
@@ -808,3 +809,30 @@ test('technical SEO guide: 200 percent text and no JavaScript keep the article u
   expect(bounds.x + bounds.width).toBeLessThanOrEqual(390);
   await context.close();
 });
+
+for (const width of [320, 390, 900, 1440]) {
+  test(`webdesign ${width}: select work samples by keyboard and open the website enquiry`, async ({ page }, testInfo) => {
+    await open(page, 'webdesign', { width, height: 900 });
+    const main = page.locator('.wd');
+    await expect(main.locator('h1')).toHaveAccessibleName('Webdesign Hannover.');
+    await expect(main.locator('.tun')).toHaveCount(2);
+    for (const link of await main.locator('.tun').all()) {
+      await expect(link).toHaveAttribute('href', 'https://hasimuener.de/kontakt/?type=project&focus=website');
+    }
+    await expect(main.locator('[data-track-action="webdesign_calculate"]')).toHaveAttribute('href', 'https://hasimuener.de/wordpress-website-erstellen-lassen/#angebot');
+    const faq = main.locator('.wd-faq details');
+    await expect(faq).toHaveCount(6);
+    await faq.first().locator('summary').click();
+    await expect(faq.first().locator('[data-track-action="webdesign_faq_calculate"]')).toHaveAttribute('href', 'https://hasimuener.de/wordpress-website-erstellen-lassen/#angebot');
+    await main.getByRole('radio').first().focus();
+    for (const [i, domain] of ['hasimuener.org', 'e3-newenergy.de', 'civaka-azad.org'].entries()) {
+      if (i) await page.keyboard.press('ArrowRight');
+      await expect(main.getByRole('radio').nth(i)).toBeChecked();
+      const sample = main.locator('figure:visible');
+      await expect(sample.locator('a')).toHaveAttribute('href', 'https://' + domain + '/');
+      await sample.locator('img').evaluate(img => img.decode());
+      expect(await noHorizontalScroll(page)).toBe(true);
+      if (!i) await page.screenshot({ path: testInfo.outputPath('webdesign.png'), fullPage: true, animations: 'disabled' });
+    }
+  });
+}

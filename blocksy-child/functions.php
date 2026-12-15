@@ -60,6 +60,7 @@ $modules = [
 	'inquiry-events.php', // Serverseitiges Protokoll anfrage_gesendet (Formular, Quelle, Zeitpunkt) und Admin-Übersicht
 	'campaign-shortlinks.php', // Kurzlinks /partner/ und /zusammenarbeit/ für Akquise-Mails, 302 mit UTM auf /whitelabel-retainer/
 	'woocommerce-hannover.php', // Shop-Preise und FAQ für Seite und Schema.
+	'webdesign-hannover.php', // Fragen der Webdesign-Seite für Template und Schema.
 	'wordpress-wartung.php', // Wartungsangebot: Route-Erkennung und Fragen für Template und Schema
 	'meta-ads-solar.php', // Meta-Ads-Betreuung für PV-Betriebe: Route-Erkennung, Übergabeprotokoll, Kontaktfokus
 	'anfrage-monitor.php', // Wöchentlicher Anfrage-Test: Marker im Kontakt-Handler, Ergebnis/Status-REST, Route /anfrage-monitor/

@@ -40,6 +40,10 @@ if ( 'page-woocommerce-agentur-hannover.php' === $template ) {
 	require_once get_stylesheet_directory() . '/inc/woocommerce-hannover.php';
 }
 
+if ( 'page-webdesign-hannover.php' === $template ) {
+	require_once get_stylesheet_directory() . '/inc/webdesign-hannover.php';
+}
+
 nav_test_use_context( $context );
 
 if ( 'page-solar-leads-kaufen-alternative.php' === $template ) {

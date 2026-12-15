@@ -91,6 +91,7 @@ function hu_enqueue_assets() {
 	$is_glossary = $is_glossary_hub || is_singular( 'glossary_term' );
 	$is_results_hub = function_exists( 'hu_is_results_hub_request' ) && hu_is_results_hub_request();
 	$is_references = is_page( 'referenzen' ) || is_page_template( 'page-referenzen.php' );
+	$is_webdesign = is_page( 'webdesign-hannover' );
 	$is_shop_page = is_page( 'woocommerce-agentur-hannover' );
 	$is_takeover = is_page( 'wordpress-website-uebernehmen' ) || is_page_template( 'page-wordpress-website-uebernehmen.php' );
 	$is_technical_seo = is_page( 'technisches-seo-wordpress' ) || is_page_template( 'page-technisches-seo-wordpress.php' );
@@ -114,7 +115,7 @@ function hu_enqueue_assets() {
 	$is_monitor_route          = function_exists( 'hu_monitor_is_route' ) && hu_monitor_is_route();
 	$is_maintenance            = function_exists( 'hu_is_maintenance_page' ) && hu_is_maintenance_page();
 	$is_meta_ads_solar         = function_exists( 'hu_is_meta_ads_solar_page' ) && hu_is_meta_ads_solar_page();
-	$uses_legacy_design_system = ! ( is_front_page() || hu_is_person_page() || $is_results_hub || $is_references || $is_shop_page || $is_takeover || $is_technical_seo || $is_glossary || $is_whitelabel || $is_contact_route || $is_monitor_route || $is_maintenance || $is_meta_ads_solar || is_page( 'wordpress-website-erstellen-lassen' ) || is_page_template( 'page-wordpress-website-erstellen-lassen.php' ) || $is_sst_route || $is_ga4_route || $is_case_study_route );
+	$uses_legacy_design_system = ! ( is_front_page() || hu_is_person_page() || $is_results_hub || $is_references || $is_webdesign || $is_shop_page || $is_takeover || $is_technical_seo || $is_glossary || $is_whitelabel || $is_contact_route || $is_monitor_route || $is_maintenance || $is_meta_ads_solar || is_page( 'wordpress-website-erstellen-lassen' ) || is_page_template( 'page-wordpress-website-erstellen-lassen.php' ) || $is_sst_route || $is_ga4_route || $is_case_study_route );
 	if ( $uses_legacy_design_system ) {
 		hu_enqueue_css( 'nexus-design-system', 'design-system.css', [ 'blocksy-child-style' ] );
 	}
@@ -633,6 +634,9 @@ function hu_enqueue_assets() {
 	}
 	if ( $is_references ) {
 		hu_enqueue_css( 'hu-referenzen-css', 'referenzen.css', [ 'nexus-system-css' ] );
+	}
+	if ( $is_webdesign ) {
+		hu_enqueue_css( 'hu-webdesign-css', 'webdesign-hannover.css', [ 'nexus-system-css' ] );
 	}
 	if ( $is_shop_page ) {
 		hu_enqueue_css( 'hu-shop-css', 'woocommerce-hannover.css', [ 'nexus-system-css' ] );

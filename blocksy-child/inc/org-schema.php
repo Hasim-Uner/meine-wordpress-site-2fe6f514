@@ -1416,6 +1416,16 @@ function hu_output_schema()
     // Service definitions (slug => data)
     $service_definitions = [
         'wordpress-website-uebernehmen' => hu_get_wordpress_takeover_service_definition(),
+        'webdesign-hannover' => [
+            'name'          => 'Webdesign Hannover',
+            'description'   => 'Gestaltung und Relaunch von WordPress-Websites für Unternehmen in Hannover und der Region.',
+            'serviceType'   => 'Webdesign',
+            'serviceOutput' => 'WordPress-Website für mobile Geräte und Desktop',
+            'areaServed'    => [
+                [ '@type' => 'City', 'name' => 'Hannover' ],
+                [ '@type' => 'AdministrativeArea', 'name' => 'Region Hannover' ],
+            ],
+        ],
         'woocommerce-agentur-hannover' => [
             'name'          => 'WooCommerce Agentur Hannover',
             'description'   => 'Entwicklung, Relaunch und Betreuung von WooCommerce-Shops in der Region Hannover.',
@@ -1983,6 +1993,24 @@ function hu_output_schema()
                         'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['answer']],
                     ];
                 }, hu_shop_faq_items()),
+            ];
+        }
+
+        if ('webdesign-hannover' === $slug && function_exists('hu_webdesign_faq_items')) {
+            // Dieselbe Quelle wie die sichtbaren Fragen im Template.
+            $schemas[] = [
+                '@context'   => 'https://schema.org',
+                '@type'      => 'FAQPage',
+                '@id'        => home_url('/webdesign-hannover/#fragen'),
+                'url'        => home_url('/webdesign-hannover/'),
+                'inLanguage' => 'de',
+                'mainEntity' => array_map(static function ($item) {
+                    return [
+                        '@type'          => 'Question',
+                        'name'           => (string) $item['question'],
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => (string) $item['answer']],
+                    ];
+                }, hu_webdesign_faq_items()),
             ];
         }
 

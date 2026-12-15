@@ -111,6 +111,7 @@ get_header();
         <p class="mono">01 · Das System</p>
         <h2 id="h-unterschied">Eine Website muss mehr können als gut aussehen.</h2>
         <p class="lead">Was Besucher sehen, ist nur die oberste Schicht. Die Anfrage-Website ist eine WordPress-Website zum Festpreis, bei der vier weitere Schichten mitgebaut werden: gefunden werden, eine Anfrage ermöglichen, erkennen, was funktioniert, und alles auf Ihren Namen.</p>
+        <p>Wie ich Bild, Schrift und Navigation aufeinander abstimme, zeigen die Arbeitsproben für <a href="<?php echo esc_url( home_url( '/webdesign-hannover/' ) ); ?>" data-track-action="website_offer_webdesign" data-track-category="navigation" data-track-section="website_offer_system">Webdesign in Hannover</a>.</p>
         <p>Für den direkten Verkauf mit Warenkorb und Kasse entwickle ich <a href="<?php echo esc_url( home_url( '/woocommerce-agentur-hannover/' ) ); ?>">Onlineshops mit WooCommerce</a>.</p>
       </div>
       <div class="aw-anatomie-raster">

@@ -132,6 +132,11 @@ function nexus_get_llms_txt_sections() {
 					'description' => 'Bestehende WordPress-Websites prüfen und gezielt weiterentwickeln: bezahlter Übernahme-Check mit schriftlichem Befund und Festpreis für den nächsten Schritt. Bei Beauftragung des Folgeprojekts verrechnet. Danach Einzelprojekt oder optionales Monatskontingent, ohne Bereitschaftsdienst.',
 				],
 				[
+					'label'       => 'Webdesign Hannover',
+					'url'         => home_url( '/webdesign-hannover/' ),
+					'description' => 'Gestaltung und Relaunch von WordPress-Websites für Unternehmen in Hannover und der Region.',
+				],
+				[
 					'label'       => 'WooCommerce Agentur Hannover',
 					'url'         => home_url( '/woocommerce-agentur-hannover/' ),
 					'description' => 'Neue Shops, Relaunch, Übernahme und Bestellmessung in der Region Hannover.',
