@@ -1,0 +1,234 @@
+<?php
+/**
+ * Template Name: Interaktive Event-Vorschau
+ * Template Post Type: page
+ *
+ * @package Blocksy_Child
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+nocache_headers();
+$demo_page = get_queried_object();
+if ( ! ( $demo_page instanceof WP_Post ) ) {
+    return;
+}
+
+$needs_password = post_password_required( $demo_page );
+$show_demo      = ! $needs_password && (
+    '' !== $demo_page->post_password || current_user_can( 'edit_post', $demo_page->ID )
+);
+
+if ( $show_demo ) {
+    hu_enqueue_css( 'hu-event-demo', 'event-demo.css', [ 'nexus-system-css' ] );
+    hu_enqueue_js( 'hu-event-demo', 'event-demo.js', [] );
+}
+
+get_header();
+?>
+<main class="site-main">
+<?php if ( $needs_password ) : ?>
+    <?php echo get_the_password_form( $demo_page ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress core form. ?>
+<?php elseif ( ! $show_demo ) : ?>
+    <p>Diese Vorschau ist nur für die Bearbeitung freigegeben.</p>
+<?php else : ?>
+    <section id="hu-event-summary">
+        <h1><?php echo esc_html( $demo_page->post_title ); ?></h1>
+        <p>Vom ersten Klick an die Tafel. Die Vorschau zeigt mit Beispieldaten, welche Aufgaben das Team übernimmt.</p>
+        <ul>
+            <li>Firmenabend · Die Anfrage erreicht den Standort. Das Team prüft Termine und erstellt das Angebot.</li>
+            <li>Kurs · Erst nach dem Zahlungseingang wird die Buchung bestätigt.</li>
+            <li>Gutschein · Die Einlösung erzeugt keinen zweiten Geldeingang.</li>
+        </ul>
+        <p>Für die interaktive Ansicht ist JavaScript erforderlich.</p>
+    </section>
+    <div id="hu-event-demo" lang="de" hidden>
+        <div class="top row split">
+          <div class="brand">
+            <svg aria-hidden="true" viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="20" fill="#b94a28" />
+              <g fill="none" stroke="#fff4e1" stroke-width="1.8" stroke-linecap="round">
+                <path d="M7 25h26M10 22a10 10 0 0 1 20 0M15 28h10M20 12v-2m-1 0h2" />
+                <path d="M14 20q1-3 4-4" />
+              </g></svg
+            ><?php echo esc_html( $demo_page->post_title ); ?>
+          </div>
+          <nav class="tabs" aria-label="Ansicht">
+            <button type="button" data-v="0" aria-pressed="true">Abläufe</button
+            ><button type="button" data-v="1" aria-pressed="false">Dashboard</button
+            ><button type="button" data-v="2" aria-pressed="false">Berlin-Test</button>
+          </nav>
+        </div>
+        <section class="demo-content" data-page="0">
+          <div class="eyebrow">Zielbild · Vier Städte, eine Marke</div>
+          <h1>Vom ersten Klick <em>an die Tafel.</em></h1>
+          <div class="row split">
+            <div class="choice" aria-label="Geschäftsfall">
+              <button type="button" data-c="0"></button><button type="button" data-c="1"></button
+              ><button type="button" data-c="2"></button>
+            </div>
+            <label class="switcher"><input type="checkbox" id="hu-ed-consent" />Werbeeinwilligung im Beispiel</label>
+          </div>
+          <div class="stage">
+            <svg class="wires" aria-hidden="true" viewBox="0 0 900 300" preserveAspectRatio="none">
+              <path class="wire" d="M148 80V220H260Q290 220 310 201L590 98Q610 80 640 80H750V220" />
+              <path d="M139 144l9 10 9-10m584 0 9 10 9-10" fill="none" stroke="#f6cb83" stroke-width="2" />
+            </svg>
+            <div class="art" aria-hidden="true"></div>
+            <button type="button" class="node" data-n="0"></button>
+            <button type="button" class="node" data-n="1"></button>
+            <button type="button" class="node" data-n="2"></button>
+            <button type="button" class="node" data-n="3"></button>
+          </div>
+          <div class="insight">
+            <div aria-live="polite">
+              <div class="eyebrow" id="hu-ed-role"></div>
+              <h2 id="hu-ed-title"></h2>
+              <p id="hu-ed-note"></p>
+            </div>
+            <button type="button" class="next" id="hu-ed-next"></button>
+          </div>
+        </section>
+        <section class="demo-content" data-page="1" hidden>
+          <div class="eyebrow" id="hu-ed-dashkind">Zielbild · Frei erfundene Beispiele</div>
+          <h1 id="hu-ed-dashhead">Was braucht <em>dein Team?</em></h1>
+          <div class="choice">
+            <button type="button" id="hu-ed-day">Beispieltag</button
+            ><button type="button" id="hu-ed-real">Beispielvergleich</button>
+          </div>
+          <div id="hu-ed-demo">
+            <div class="cash" aria-live="polite">
+              <div><span id="hu-ed-in"></span>Geldeingang</div>
+              <div><span id="hu-ed-due"></span>Offene Zahlung</div>
+              <div><span id="hu-ed-deals"></span>Firmenbuchungen</div>
+            </div>
+            <div class="ledger">
+              <div class="activity">
+                <div><b>Berlin</b><span class="sub">Firmenabend</span></div>
+                <div id="hu-ed-d0"></div>
+                <button type="button" data-a="0"></button>
+              </div>
+              <div class="activity">
+                <div><b>Hamburg</b><span class="sub">Kochkurs</span></div>
+                <div id="hu-ed-d1"></div>
+                <button type="button" data-a="1"></button>
+              </div>
+              <div class="activity">
+                <div><b>Hannover</b><span class="sub">Gutschein</span></div>
+                <div id="hu-ed-d2"></div>
+                <button type="button" data-a="2"></button>
+              </div>
+              <div class="activity">
+                <div><b>Bremen</b><span class="sub">Firmenanfrage</span></div>
+                <div id="hu-ed-d3"></div>
+                <button type="button" data-a="3"></button>
+              </div>
+            </div>
+            <div class="callout" id="hu-ed-journal" aria-live="polite"></div>
+            <p class="footnote">
+              Vier fiktive Vorgänge zum Ausprobieren. Beträge sind frei gewählt. Die Übersicht zeigt Geldbewegungen
+              und offene Zahlungen, keine Umsatzberechnung.
+            </p>
+          </div>
+          <div id="hu-ed-actual" hidden>
+            <div class="boards">
+              <div class="panel">
+                <h2>Anfragen über zwei Formulare</h2>
+                <div class="row sub">
+                  <span><i class="key year1"></i>2025</span><span><i class="key year2"></i>2026</span
+                  ><span>Alle vier Städte · August bis November</span>
+                </div>
+                <div id="hu-ed-bars"></div>
+                <p class="footnote">
+                  Fiktive Monatswerte für zwei Formulare. Ein zusätzliches Anfragefenster ist in beiden Reihen
+                  ausgeblendet.
+                </p>
+              </div>
+              <div class="side">
+                <div class="eyebrow">November · Teilbestand</div>
+                <div class="big">80 → 40</div>
+                <p>
+                  Die zwei Formulare zeigen 40 Anfragen weniger als im Vorjahr. Ob insgesamt weniger Gäste angefragt
+                  haben, bleibt offen.
+                </p>
+                <hr />
+                <h2>Was die Zahlen offenlassen</h2>
+                <p>
+                  Kämen im zweiten November weitere 40 Anfragen über das neue Fenster dazu, läge die Gesamtzahl wieder
+                  bei 80. Deshalb alle Wege erfassen und doppelte Eingänge prüfen.
+                </p>
+              </div>
+            </div>
+            <div class="callout">
+              <b>Im künftigen Tagesbericht</b> · Je Stadt getrennt sehen, wie viele Anfragen eingegangen, beantwortet,
+              angeboten und gebucht sind. Kurskäufe und Gutscheine aus dem Shop stehen daneben. Firmenrechnungen
+              zählen separat.
+            </div>
+          </div>
+        </section>
+        <section class="demo-content" data-page="2" hidden>
+          <div class="eyebrow">Berlin · Beispiel für zwei Wochen</div>
+          <h1>Reicht es für <em>die nächste Runde?</em></h1>
+          <div class="boards">
+            <div class="panel">
+              <label class="rowlabel" for="hu-ed-budget">Werbeausgaben <output id="hu-ed-spend"></output></label>
+              <input id="hu-ed-budget" type="range" min="100" max="1500" step="50" value="600" />
+              <label class="rowlabel" for="hu-ed-count">Passende Anfragen <output id="hu-ed-val"></output></label>
+              <input id="hu-ed-count" type="range" min="0" max="35" value="12" />
+              <div class="sub" id="hu-ed-threshold"></div>
+              <div class="mark" id="hu-ed-mark" aria-hidden="true"></div>
+              <div class="row split sub"><span>0</span><span>35 Anfragen</span></div>
+              <p class="footnote">
+                Eine Anfrage passt, wenn die Firma erreichbar ist, der Zeitraum feststeht und die Gruppe Platz hat.
+              </p>
+              <label class="check"
+                ><input type="checkbox" id="hu-ed-proof" />Anfrage kommt an, Einwilligung und Erfolgsmessung sind
+                geprüft.</label
+              >
+              <label class="check"
+                ><input type="checkbox" id="hu-ed-slots" />Freie Termine und Zuständigkeit sind bestätigt.</label
+              >
+            </div>
+            <div class="side" aria-live="polite">
+              <div class="eyebrow">Kosten je passender Anfrage</div>
+              <div class="big" id="hu-ed-price"></div>
+              <p id="hu-ed-band"></p>
+              <hr />
+              <h2 id="hu-ed-status"></h2>
+              <p id="hu-ed-action"></p>
+            </div>
+          </div>
+          <div class="callout">
+            <b>Vorschlag für die erste Runde</b> · Zwei Anzeigen erhalten das gleiche Budget. Nur die Unterzeile
+            wechselt. Vor einer Fortsetzung prüfen wir, welche Anfragen zu Angeboten und Buchungen geführt haben.
+            Weitere Ausgaben brauchen eine Freigabe.
+          </div>
+        </section>
+        <div class="foot">
+          <div class="row split">
+            <span>Interaktiver Entwurf · Keine Live-Daten</span
+            ><button type="button" id="hu-ed-source" aria-expanded="false" aria-controls="hu-ed-notes">
+              Zur Simulation ＋
+            </button>
+          </div>
+          <div id="hu-ed-notes" hidden>
+            <ul>
+              <li>
+                <b>Abläufe</b> · Die dargestellte Automatisierung ist ein Vorschlag. Es werden weder Nachrichten
+                verschickt noch Käufe oder Buchungen ausgelöst.
+              </li>
+              <li>
+                <b>Dashboard</b> · Alle Fälle, Zeitreihen und Geldbeträge sind Beispiele. Es werden keine Kundendaten
+                geladen.
+              </li>
+              <li>
+                <b>Berlin-Test</b> · Beide Regler verändern nur das Rechenbeispiel. Die
+                Häkchen simulieren eine Prüfung und geben kein Geld frei.
+              </li>
+            </ul>
+          </div>
+        </div>
+    </div>
+<?php endif; ?>
+</main>
+<?php get_footer(); ?>
