@@ -78,6 +78,7 @@ $modules = [
 	'seo-cockpit/seo-cockpit-indexnow.php', // IndexNow-Schlüsseldatei und automatische Meldungen
 	'seo-cockpit-retirement.php', // Einmalige Migration des ehemaligen SEO-Cockpits
 	'enqueue.php',        // CSS/JS Asset-Management
+	'event-demo.php',     // Geschützte Event-Vorschau ohne Editor-Seite
 	'homepage-wow.php',   // Noindex-Testseite fuer visuelle Homepage-Variante
 	'seo-meta.php',       // OG Tags, Canonical, Indexierungssteuerung
 	'sitemap.php',        // Native Sitemap: Legacy-Redirect, noindex-Ausschluss, keine Users-Sitemap

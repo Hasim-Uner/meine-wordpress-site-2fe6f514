@@ -1129,6 +1129,10 @@ function hu_get_contact_offer_description() {
  * @return string
  */
 function hu_get_resolved_document_title() {
+	if ( true === get_query_var( 'hu_event_preview' ) ) {
+		return 'Interaktive Event-Vorschau | Haşim Üner';
+	}
+
 	if ( is_front_page() ) {
 		return hu_get_homepage_title();
 	}
@@ -1296,8 +1300,12 @@ function hu_get_singular_post_seo_context( $post_id ) {
  * @return void
  */
 function hu_seo_meta_tags() {
-
 	if ( is_admin() || wp_doing_ajax() ) {
+		return;
+	}
+
+	if ( true === get_query_var( 'hu_event_preview' ) ) {
+		echo '<meta name="robots" content="noindex, nofollow">' . "\n";
 		return;
 	}
 

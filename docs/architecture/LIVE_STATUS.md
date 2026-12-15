@@ -958,6 +958,12 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   Zuordnung und Live-Prüfung: `docs/decisions/asset-system-retirement.md`.
 - **Intern:** Das Kundenportal (`template-portal.php`) zeigt hinterlegte Daten;
   `/startseite-wow/` ist eine `noindex`-Testroute.
+- **Event-Vorschau** (im Theme vorbereitet, Live-Prüfung ausstehend). Auf
+  `/la-cocina/` greift die virtuelle Vorschau nur bei freiem Pfad. Keine
+  Seitenanlage, kein Menüeintrag. Administratoren sehen dort „Gästepasswort
+  anzeigen“. Gäste geben das Passwort pro Aufruf ein. Die Simulation nutzt
+  Beispieldaten. Nach dem Deployment ausgeloggt mit und ohne Passwort prüfen,
+  insbesondere bei vorgeschaltetem Cache.
 
 - **Seitenanlage:** Theme-eigene Seiten stehen in `nexus_get_provisioned_pages()`
   (`inc/helpers.php`); Kontakt, Glossar und Service-Seiten haben eigene
