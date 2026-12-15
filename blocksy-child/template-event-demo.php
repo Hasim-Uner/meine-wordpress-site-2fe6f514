@@ -9,15 +9,23 @@
 defined( 'ABSPATH' ) || exit;
 
 nocache_headers();
-$demo_page = get_queried_object();
-if ( ! ( $demo_page instanceof WP_Post ) ) {
+$is_preview = true === get_query_var( 'hu_event_preview' );
+$demo_page  = get_queried_object();
+if ( $is_preview ) {
+    $demo_title = 'La Cocina';
+    $is_owner   = current_user_can( 'manage_options' );
+    $submitted  = 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' );
+    $given      = $submitted && is_string( $_POST['event_password'] ?? null ) ? wp_unslash( $_POST['event_password'] ) : '';
+    $show_demo  = $is_owner || hash_equals( hu_event_guest_password(), $given );
+} elseif ( $demo_page instanceof WP_Post ) {
+    $demo_title     = $demo_page->post_title;
+    $needs_password = post_password_required( $demo_page );
+    $show_demo      = ! $needs_password && (
+        '' !== $demo_page->post_password || current_user_can( 'edit_post', $demo_page->ID )
+    );
+} else {
     return;
 }
-
-$needs_password = post_password_required( $demo_page );
-$show_demo      = ! $needs_password && (
-    '' !== $demo_page->post_password || current_user_can( 'edit_post', $demo_page->ID )
-);
 
 if ( $show_demo ) {
     hu_enqueue_css( 'hu-event-demo', 'event-demo.css', [ 'nexus-system-css' ] );
@@ -27,13 +35,31 @@ if ( $show_demo ) {
 get_header();
 ?>
 <main class="site-main">
-<?php if ( $needs_password ) : ?>
+<?php if ( $is_preview && ! $show_demo ) : ?>
+    <section class="ct-container-narrow" data-vertical-spacing="top:bottom">
+        <h1>Interaktive Event-Vorschau</h1>
+        <form method="post" action="<?php echo esc_url( home_url( '/la-cocina/' ) ); ?>" class="post-password-form">
+            <?php if ( $submitted ) : ?>
+                <p role="alert">Das Passwort stimmt nicht. Bitte versuche es erneut.</p>
+            <?php endif; ?>
+            <p><label for="event-password">Gästepasswort</label>
+                <input id="event-password" name="event_password" type="password" autocomplete="current-password" required></p>
+            <button type="submit" class="ct-button">Vorschau öffnen</button>
+        </form>
+    </section>
+<?php elseif ( ! $is_preview && $needs_password ) : ?>
     <?php echo get_the_password_form( $demo_page ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress core form. ?>
 <?php elseif ( ! $show_demo ) : ?>
     <p>Diese Vorschau ist nur für die Bearbeitung freigegeben.</p>
 <?php else : ?>
+    <?php if ( $is_preview && $is_owner ) : ?>
+        <details class="ct-container-narrow">
+            <summary>Gästepasswort anzeigen</summary>
+            <code><?php echo esc_html( hu_event_guest_password() ); ?></code>
+        </details>
+    <?php endif; ?>
     <section id="hu-event-summary">
-        <h1><?php echo esc_html( $demo_page->post_title ); ?></h1>
+        <h1><?php echo esc_html( $demo_title ); ?></h1>
         <p>Vom ersten Klick an die Tafel. Die Vorschau zeigt mit Beispieldaten, welche Aufgaben das Team übernimmt.</p>
         <ul>
             <li>Firmenabend · Die Anfrage erreicht den Standort. Das Team bestätigt den Auftrag. Die Buchhaltung prüft die Zahlung separat.</li>
@@ -51,7 +77,7 @@ get_header();
                 <path d="M7 25h26M10 22a10 10 0 0 1 20 0M15 28h10M20 12v-2m-1 0h2" />
                 <path d="M14 20q1-3 4-4" />
               </g></svg
-            ><?php echo esc_html( $demo_page->post_title ); ?>
+            ><?php echo esc_html( $demo_title ); ?>
           </div>
           <nav class="tabs" aria-label="Ansicht">
             <button type="button" data-v="0" aria-pressed="true">Abläufe</button
