@@ -36,7 +36,7 @@ get_header();
         <h1><?php echo esc_html( $demo_page->post_title ); ?></h1>
         <p>Vom ersten Klick an die Tafel. Die Vorschau zeigt mit Beispieldaten, welche Aufgaben das Team übernimmt.</p>
         <ul>
-            <li>Firmenabend · Die Anfrage erreicht den Standort. Das Team prüft Termine und erstellt das Angebot.</li>
+            <li>Firmenabend · Die Anfrage erreicht den Standort. Das Team bestätigt den Auftrag. Die Buchhaltung prüft die Zahlung separat.</li>
             <li>Kurs · Erst nach dem Zahlungseingang wird die Buchung bestätigt.</li>
             <li>Gutschein · Die Einlösung erzeugt keinen zweiten Geldeingang.</li>
         </ul>
@@ -99,15 +99,36 @@ get_header();
           <div id="hu-ed-demo">
             <div class="cash" aria-live="polite">
               <div><span id="hu-ed-in"></span>Geldeingang</div>
-              <div><span id="hu-ed-due"></span>Offene Zahlung</div>
-              <div><span id="hu-ed-deals"></span>Firmenbuchungen</div>
+              <div><span id="hu-ed-due"></span>Offene Zahlungen</div>
+              <div><span id="hu-ed-deals"></span>Bestätigte Aufträge</div>
             </div>
-            <div class="ledger">
-              <div class="activity">
-                <div><b>Berlin</b><span class="sub">Firmenabend</span></div>
-                <div id="hu-ed-d0"></div>
-                <button type="button" data-a="0"></button>
+            <section class="ledger" aria-labelledby="hu-ed-case-heading">
+              <div class="row split">
+                <h2 id="hu-ed-case-heading">Firmenabend in Berlin</h2>
+                <span class="sub">Anfrage B-042 · 24 Gäste · Beispiel</span>
               </div>
+              <ol class="case-steps" aria-label="Stand der Anfrage">
+                <li>Anfrage</li><li>Angebot</li><li>Auftrag</li><li>Rechnung</li><li>Bezahlt</li>
+              </ol>
+              <div aria-live="polite">
+                <b id="hu-ed-case-status"></b>
+                <p id="hu-ed-case-text"></p>
+              </div>
+              <div class="row case-actions">
+                <button class="next" type="button" id="hu-ed-case-next"></button>
+                <button type="button" id="hu-ed-case-alt"></button>
+                <button type="button" id="hu-ed-case-lost"></button>
+                <button type="button" id="hu-ed-case-restart">Berlin zurücksetzen</button>
+              </div>
+              <details>
+                <summary>Wie wird das automatisch erfasst?</summary>
+                <p>Der Eingang legt einmalig einen Vorgang an. Angebot und Rechnung behalten seine Nummer.
+                   Eine verbindliche Online-Annahme oder ein Klick nach der Zusage zählt den Auftrag genau einmal.
+                   Die Buchhaltung bestätigt den Geldeingang getrennt. Nur eine eindeutig zugeordnete Zahlung über den
+                   ganzen offenen Betrag schließt die Rechnung. Teilzahlungen verringern den Restbetrag.</p>
+              </details>
+            </section>
+            <div class="ledger">
               <div class="activity">
                 <div><b>Hamburg</b><span class="sub">Kochkurs</span></div>
                 <div id="hu-ed-d1"></div>
@@ -126,7 +147,7 @@ get_header();
             </div>
             <div class="callout" id="hu-ed-journal" aria-live="polite"></div>
             <p class="footnote">
-              Vier fiktive Vorgänge zum Ausprobieren. Beträge sind frei gewählt. Die Übersicht zeigt Geldbewegungen
+              Vier fiktive Vorgänge zum Ausprobieren. Alle Klicks bleiben in dieser Vorschau. Beträge sind frei gewählt. Die Übersicht zeigt Geldbewegungen
               und offene Zahlungen, keine Umsatzberechnung.
             </p>
           </div>

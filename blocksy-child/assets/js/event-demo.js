@@ -69,9 +69,10 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         1,
       ],
       [
-        'Zusage erfassen',
-        'Die Geschäftsführung sieht, was gebucht ist.',
-        'Nach hinterlegter Zusage wechselt der Vorgang auf „gebucht“. Eine offene Rechnung bleibt offen, bis die Zahlung zugeordnet ist. Der Firmenabend zählt getrennt vom Shop.',
+        'Auftrag bestätigen',
+        'Die Zusage zählt als Auftrag.',
+        'Bei einer verbindlichen Online-Annahme übernimmt das System die Bestätigung. Bei einer E-Mail oder einem Anruf reicht ein Klick im Angebot. Zahlung und Rechnung folgen separat.',
+        1,
       ],
     ],
     [
@@ -119,6 +120,89 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       ],
     ],
   ];
+  // The example keeps each transition on one enquiry. Booking and cash are separate.
+  const amount = 1200;
+  const euro = (value) => value.toLocaleString('de-DE') + ' €';
+  const emptyCase = { stage: 'new', acceptedVia: '', paid: 0 };
+  function renderCase() {
+    const { stage, acceptedVia, paid } = state;
+    const remaining = amount - paid;
+    const route = acceptedVia === 'online' ? 'Online angenommen' : 'Durch das Team bestätigt';
+    const cases = {
+      new: [
+        0,
+        'Automatisch erfasst · Noch nicht übernommen',
+        'Stadt, Gruppengröße und Terminwunsch kommen aus dem Formular. Das zentrale Team sieht die Anfrage sofort. Wer sie übernimmt, ist für alle sichtbar.',
+        ['Ich übernehme', { stage: 'assigned' }],
+      ],
+      assigned: [
+        0,
+        'Bei dir in Bearbeitung',
+        'Du prüfst Termin und Plätze. Die Angaben stehen bereits im Angebot. In der Vorschau kannst du den Versand eines Angebots über ' +
+          euro(amount) +
+          ' nachspielen.',
+        ['Angebot versenden', { stage: 'offered' }],
+        ['Absage erfassen', { stage: 'lost' }],
+      ],
+      offered: [
+        1,
+        'Angebot versandt · ' + euro(amount),
+        'Erst die verbindliche Zusage zählt. Bei einer Zusage per Mail oder Telefon bestätigst du sie hier. Eine Online-Annahme kann das automatisch erledigen.',
+        ['Auftrag bestätigt', { stage: 'won', acceptedVia: 'team' }],
+        ['Online-Annahme simulieren', { stage: 'won', acceptedVia: 'online' }],
+        ['Absage erfassen', { stage: 'lost' }],
+      ],
+      lost: [
+        -1,
+        'Abgesagt · Kein Auftrag',
+        'Der Vorgang bleibt für die Auswertung erhalten. Die Erinnerung endet und es entsteht keine Rechnung.',
+      ],
+      won: [
+        2,
+        route + ' · Auftragswert ' + euro(amount),
+        'Der Auftrag zählt jetzt einmal. Es ist noch kein Geld eingegangen. Sobald die Rechnung vorliegt, verbindet ihre Nummer sie mit diesem Vorgang.',
+        ['Rechnung zuordnen', { stage: 'billed' }],
+      ],
+      billed: [
+        3,
+        'Rechnung R-042 · ' + euro(remaining) + ' offen',
+        (paid ? euro(paid) + ' sind bereits eingegangen. ' : '') +
+          'Die Buchhaltung bestätigt nur einen geprüften Eingang. Ein eindeutiger Abgleich mit dem Rechnungssystem kann diesen Schritt später übernehmen.',
+        ['Eingang von ' + euro(remaining) + ' bestätigen', { stage: 'settled', paid: amount }],
+        !paid && ['400 € Anzahlung simulieren', { paid: 400 }],
+      ],
+      settled: [
+        4,
+        'Vollständig bezahlt · ' + euro(amount),
+        'Der offene Betrag ist ausgeglichen. Der Auftrag wurde bereits bei der Zusage gezählt. Der Geldeingang erzeugt keinen zweiten Abschluss.',
+      ],
+    };
+    const [position, title, note, ...options] = cases[stage];
+    id('case-status').textContent = title;
+    id('case-text').textContent = note;
+    all('.case-steps li').forEach((el, i) => {
+      el.classList.toggle('reached', i <= position);
+      if (i === position) el.setAttribute('aria-current', 'step');
+      else el.removeAttribute('aria-current');
+    });
+    const controls = all('.case-actions button:not(#hu-ed-case-restart)');
+    const focused = controls.includes(document.activeElement);
+    controls.forEach((button, i) => {
+      const option = options[i];
+      button.hidden = !option;
+      button.textContent = option ? option[0] : '';
+      button.onclick = option
+        ? (event) => {
+            if (event.detail > 1 || state.stage !== stage || state.paid !== paid) return;
+            set(option[1]);
+          }
+        : null;
+    });
+    id('case-restart').hidden = stage === 'new';
+    if (focused && document.activeElement.hidden) {
+      (options[0] ? controls[0] : id('case-restart')).focus();
+    }
+  }
   const initial = {
     v: 0,
     c: 0,
@@ -129,6 +213,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     count: 12,
     budget: 600,
     real: false,
+    ...emptyCase,
     actions: 0,
     last: 4,
   };
@@ -146,11 +231,9 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       ? 'Simulation · Beispielvergleich'
       : 'Simulation · Frei erfundene Beispiele';
     const has = (i) => !!(state.actions & (1 << i));
+    renderCase();
     const records = [
-      [
-        ['Angebot versandt', 'Zusage ausstehend', 'Zusage einspielen'],
-        ['Gebucht', 'Rechnung über 1.200 € offen', 'Zusage zurücknehmen'],
-      ],
+      null,
       [
         ['Platz reserviert', '120 € noch offen', 'Zahlung einspielen'],
         ['Bezahlt', 'Bestätigung ausgelöst', 'Zahlung zurücknehmen'],
@@ -164,26 +247,27 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         ['Rückruf erledigt', 'Angebot vorbereiten', 'Rückruf wieder öffnen'],
       ],
     ];
-    all('[data-a]').forEach((btn, i) => {
+    all('[data-a]').forEach((btn) => {
+      const i = Number(btn.dataset.a);
       const [title, note, act] = records[i][+has(i)];
       id('d' + i).innerHTML = '<b>' + title + '</b><span class="sub">' + note + '</span>';
       btn.textContent = act;
       btn.setAttribute('aria-pressed', has(i));
     });
-    id('in').textContent = 100 + 120 * has(1) + ' €';
-    id('due').textContent = (1200 * has(0) + 120 * !has(1)).toLocaleString('de-DE') + ' €';
-    id('deals').textContent = has(0) ? '1' : '0';
+    id('in').textContent = euro(100 + 120 * has(1) + state.paid);
+    const openInvoice = state.stage === 'billed' ? amount - state.paid : 0;
+    id('due').textContent = euro(openInvoice + (has(1) ? 0 : 120));
+    id('deals').textContent = state.acceptedVia ? '1' : '0';
     id('journal').textContent =
       state.last === 4
-        ? 'Ein Tag zum Ausprobieren. Was ändert sich, wenn eine Firma zusagt, eine Zahlung ankommt oder ein Gutschein eingelöst wird?'
+        ? 'Die drei anderen Häuser zeigen einen Kurskauf, eine Gutscheineinlösung und einen Rückruf. Alle vier Vorgänge fließen in die Übersicht oben ein.'
         : !has(state.last)
           ? 'Der letzte Schritt wurde im Beispiel rückgängig gemacht.'
-          : [
-              'Berlin · Die Zusage zählt als Buchung. Die Rechnung bleibt offen, bis das Geld eingeht.',
-              'Hamburg · 120 € wechseln von „offen“ zu „eingegangen“. Die Bestellnummer schützt vor doppelter Zählung.',
-              'Hannover · Der Gutschein war schon bezahlt. Sein Wert wird beim Einlösen kein zweites Mal als Geldeingang verbucht.',
-              'Bremen · Die Erinnerung endet, das Team bereitet ein Angebot vor. Erst eine Zusage zählt als Buchung.',
-            ][state.last];
+          : {
+              1: 'Hamburg · 120 € wechseln von „offen“ zu „eingegangen“. Die Bestellnummer schützt vor doppelter Zählung.',
+              2: 'Hannover · Der Gutschein war schon bezahlt. Sein Wert wird beim Einlösen kein zweites Mal als Geldeingang verbucht.',
+              3: 'Bremen · Die Erinnerung endet, das Team bereitet ein Angebot vor. Erst eine Zusage zählt als Buchung.',
+            }[state.last];
     all('[data-page]').forEach((el, i) => (el.hidden = i !== state.v));
     all('[data-v]').forEach((el, i) => el.setAttribute('aria-pressed', i === state.v));
     all('[data-c]').forEach((el, i) => el.setAttribute('aria-pressed', i === state.c));
@@ -217,13 +301,15 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     const n = state.count;
     const minCount = Math.ceil(state.budget / 50);
     id('spend').textContent = state.budget.toLocaleString('de-DE') + ' €';
-    id('threshold').textContent = 'Für höchstens 50 € pro Anfrage braucht es mindestens ' + minCount + ' Anfragen.';
+    id('threshold').textContent =
+      'Für höchstens 50 € pro Anfrage braucht es mindestens ' + minCount + ' Anfragen.';
     id('count').value = n;
     id('val').textContent = n;
     id('mark').innerHTML = many(35, (i) => (i < n ? '<i class="on"></i>' : '<i></i>'));
     id('mark').children[minCount - 1].classList.add('threshold');
     id('price').textContent = n
-      ? (state.budget / n).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'
+      ? (state.budget / n).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) +
+        ' €'
       : '–';
     id('band').textContent =
       n === 0
@@ -275,9 +361,14 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   id('next').onclick = () => (state.n === 3 ? set({ v: 1, real: false }) : set({ n: state.n + 1 }));
   id('day').onclick = () => set({ real: false });
   id('real').onclick = () => set({ real: true });
-  all('[data-a]').forEach(
-    (btn, i) => (btn.onclick = () => set({ actions: state.actions ^ (1 << i), last: i })),
-  );
+  id('case-restart').onclick = () => {
+    set(emptyCase);
+    id('case-next').focus();
+  };
+  all('[data-a]').forEach((btn) => {
+    const i = Number(btn.dataset.a);
+    btn.onclick = () => set({ actions: state.actions ^ (1 << i), last: i });
+  });
   for (const k of ['consent', 'proof', 'slots']) id(k).onchange = (e) => set({ [k]: e.target.checked });
   id('budget').oninput = (e) => set({ budget: e.target.valueAsNumber });
   id('count').oninput = (e) => set({ count: e.target.valueAsNumber });
