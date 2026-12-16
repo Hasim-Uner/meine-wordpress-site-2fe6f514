@@ -173,8 +173,16 @@ function hu_reference_case_projects() {
 /** Eigener Shopify-Shop für nachhaltige Produkte, von Haşim bestätigt. */
 function hu_own_shop_results() {
 	return [
-		'Conversion-Rate'                    => [ '1 %', '4,5 %' ],
+		'Conversion-Rate'                    => [ 'rund 1 %', 'über 7 %' ],
 		'Durchschnittlicher Bestellwert'     => [ '22 €', '120 €' ],
 		'Kosten pro Bestellung'              => [ '84 €', '26 €' ],
+	];
+}
+
+/** Betreiberangaben zum früheren Shop, keine isolierten Maßnahmeneffekte. */
+function hu_domdar_profile() {
+	return [
+		'instagram' => 'https://www.instagram.com/domdar.de/',
+		'note'      => 'Die Werte stammen aus meiner Zeit als Shopbetreiber. Die Kaufquote ist eine rückblickende Schätzung. Mehrere Änderungen liefen gleichzeitig, ihr einzelner Anteil lässt sich daraus nicht bestimmen.',
 	];
 }

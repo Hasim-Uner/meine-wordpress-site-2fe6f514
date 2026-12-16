@@ -632,6 +632,9 @@ function hu_enqueue_assets() {
 	if ( $is_results_hub ) {
 		hu_enqueue_css( 'hu-ergebnisse-css', 'ergebnisse.css', [ 'nexus-system-css' ] );
 	}
+	if ( $is_webdesign || $is_references || $is_shop_page ) {
+		hu_enqueue_css( 'hu-domdar-css', 'domdar.css', [ 'nexus-system-css' ] );
+	}
 	if ( $is_references ) {
 		hu_enqueue_css( 'hu-referenzen-css', 'referenzen.css', [ 'nexus-system-css' ] );
 	}

@@ -162,6 +162,8 @@
 .shop-proof { background: var(--agentur-tinte); color: var(--papier); }
 .shop-h .shop-proof :is(h2,p,dt,dd) { color: inherit; }
 .shop-h .shop-proof .shop-label, .shop-proof dd b, .shop-h .shop-proof a:hover { color: var(--agentur-akzent-hell); }
+.shop-proof .domdar { background: var(--papier); margin-bottom: var(--s1); }
+.shop-proof .shop-source { font-size: 1rem; margin-bottom: var(--s2); }
 .shop-proof h2 + p { max-width: 66ch; }
 .shop-proof dl {
   display: grid;
@@ -172,7 +174,7 @@
   margin-block: var(--s4);
 }
 .shop-proof dt { font-size: 1.1rem; }
-.shop-proof dd { font: 400 clamp(1.25rem, 2.45vw, 2rem)/1.4 var(--mono); margin-top: var(--s1); }
+.shop-proof dd { font: 400 clamp(1.1rem, 1.8vw, 1.6rem)/1.4 var(--mono); margin-top: var(--s1); }
 .shop-proof dd span { color: var(--agentur-linie); }
 .shop-columns { align-items: start; grid-template-columns: repeat(2,1fr); margin-bottom: var(--s3); }
 .shop-columns p + p { margin: 0; }
@@ -209,7 +211,7 @@
   .shop-proof-link strong { grid-row: 2; margin-left: 0; }
   .shop-proof-link span { grid-row: 1/3; grid-column: 2; }
   .shop-h .shop-proof dl { grid-template-columns: 1fr; padding-block: var(--s3); margin-block: var(--s3); }
-  .shop-proof dd { font-size: 1.55rem; margin-top: var(--s0); }
+  .shop-proof dd { font-size: 1.25rem; margin-top: var(--s0); }
   .shop-columns p + p { margin-top: var(--s2); }
   .shop-person img { max-width: 23rem; }
   .shop-h .shop-demo figcaption { inset: auto var(--s1) var(--s1); padding: var(--s1); font-size: 1.04rem; }

@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $projects = hu_reference_case_projects();
+$domdar   = hu_domdar_profile();
 $routes   = hu_get_commercial_route_map();
 $img_url  = get_stylesheet_directory_uri() . '/assets/img/';
 
@@ -22,7 +23,7 @@ get_header();
 			<div class="referenzen-titel">
 				<p class="gegenstand">WordPress-Referenzen</p>
 				<h1>Ausgewählte<br><em>Projekte.</em></h1>
-				<p class="aufriss">Wie kommt die Anfrage zum Vertrieb? Wie finden Leser ältere Beiträge? Hier sehen Sie meine Arbeit an zwei bestehenden WordPress-Websites und die Ergebnisse aus meinem eigenen Shop.</p>
+				<p class="aufriss">Bei E3 New Energy geht es um den Weg zum Angebot, bei Civaka Azad um die Suche im Archiv. Bei Domdar stand ich selbst hinter der Ladentheke.</p>
 			</div>
 			<div class="referenzen-mappe" aria-hidden="true">
 				<?php foreach ( $projects as $index => $project ) : ?>
@@ -46,7 +47,7 @@ get_header();
 				<?php endforeach; ?>
 				<a href="#eigener-shop" data-track-action="references_open_shop" data-track-category="navigation" data-track-section="references_intro">
 					<span class="mono" aria-hidden="true">03</span>
-					<strong>Eigener Shop</strong>
+					<strong>Domdar</strong>
 					<span class="referenzen-rolle">Shopify</span>
 					<span aria-hidden="true">↓</span>
 				</a>
@@ -93,10 +94,14 @@ get_header();
 		<div class="blatt">
 			<div>
 				<p class="gegenstand">03 / Eigenprojekt · Shopify</p>
-				<h2 class="kopf leise" id="shop-title">Was bleibt von einer Bestellung?</h2>
-				<p>In meinem Shopify-Shop für nachhaltige Produkte habe ich die Produktfotos und Beschreibungen überarbeitet, Sets angeboten und den Weg durch die Kasse verkürzt.</p>
-				<p>Die Werte stammen aus meinem eigenen Betrieb. Mehrere Änderungen liefen gleichzeitig. Wie viel jede einzelne bewirkt hat, lässt sich daraus nicht ablesen.</p>
+				<h2 class="kopf leise" id="shop-title">Domdar. Vom einzelnen Glas zum Set.</h2>
+				<p>In meinem früheren Shop verkaufte ich nachhaltige Haushaltsartikel. Bei den Vorratsgläsern aus Borosilikatglas sollten Käufer schon auf der Produktseite erkennen, wie der Bambus- oder Korkverschluss sitzt.</p>
+				<p>Ich überarbeitete Bilder und Texte, stellte Sets zusammen und vereinfachte die Kasse. Auch SEO, Anzeigen, E-Mail-Marketing, Rabattaktionen und Server-Side-Tracking lagen bei mir.</p>
 				<a class="textlink" href="<?php echo esc_url( home_url( '/woocommerce-agentur-hannover/#strecke' ) ); ?>" data-track-action="references_shop_demo" data-track-category="proof" data-track-section="reference_shop">So prüfe ich den Kaufweg in WooCommerce <span aria-hidden="true">→</span></a>
+			</div>
+			<div>
+				<?php get_template_part( 'template-parts/domdar' ); ?>
+				<a class="textlink" href="<?php echo esc_url( $domdar['instagram'] ); ?>" data-track-action="references_domdar_instagram" data-track-category="proof" data-track-section="reference_shop">Neue Bildentwürfe · Domdar auf Instagram ↗</a>
 			</div>
 			<dl>
 				<?php foreach ( hu_own_shop_results() as $metric => $values ) : ?>
@@ -106,6 +111,7 @@ get_header();
 					</div>
 				<?php endforeach; ?>
 			</dl>
+			<p class="referenzen-hinweis"><?php echo esc_html( $domdar['note'] ); ?></p>
 		</div>
 	</section>
 
@@ -116,7 +122,7 @@ get_header();
 				<h2 class="kopf leise" id="agentur-title">White-Label-Projekte</h2>
 			</div>
 			<div>
-				<p>Für Agenturen entwickle ich WordPress-Websites, die unter ihrem Namen erscheinen. Ein Teil dieser Arbeit bleibt vertraulich. Projektnamen und Screenshots zeige ich nur mit Freigabe der jeweiligen Agentur.</p>
+				<p>Für Agenturen setze ich WooCommerce-Produktseiten und B2B-Landingpages unter ihrem Namen um. Zur Übergabe gehört je nach Auftrag ein Testkauf oder eine Testanfrage bis ins CRM. Kundennamen und Screenshots zeige ich nur mit Freigabe.</p>
 				<a class="textlink" href="<?php echo esc_url( $routes['whitelabel'] ); ?>" data-track-action="references_agency_collaboration" data-track-category="navigation" data-track-section="references_agency">So arbeite ich mit Agenturen <span aria-hidden="true">→</span></a>
 			</div>
 		</div>

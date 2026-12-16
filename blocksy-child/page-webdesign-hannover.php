@@ -10,11 +10,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $projects = array_column( hu_website_reference_projects(), null, 'name' );
-$examples = [
-	'hasimuener.org' => [ 'Journal', 'Wo beginnt der Text?', 'In meinem eigenen Journal geben die große Überschrift und der freie Raum dem Titel den Vorrang. Beim Lesen hält eine schmale Textspalte die Zeilen kurz.' ],
-	'E3 New Energy'  => [ 'Unternehmen', 'Welches Angebot passt zu mir?', 'Bei E3 New Energy habe ich die bestehende Website weiterentwickelt. Eigene Landingpages führen vom jeweiligen Angebot zum passenden Anfrageformular.' ],
-	'civaka-azad.org' => [ 'Archiv', 'Wie finde ich einen älteren Beitrag?', 'Bei Civaka Azad habe ich Navigation und Archive nach Themen strukturiert. So können Leser im Bestand stöbern, auch wenn sie das Datum des Beitrags nicht kennen.' ],
+$e3       = $projects['E3 New Energy'];
+$rat      = array_column( hu_public_reference_projects(), null, 'name' )['kurdischer-rat.org'];
+$images   = get_stylesheet_directory_uri() . '/assets/img/';
+$steps    = [
+	[ 'Startseite', $e3['screenshot'], $e3['alt'], 'Zwei Angebote, zwei Einstiege', 'Wer schon einen Hersteller im Kopf hat, wählt auf der Startseite direkt die passende Wärmepumpe.' ],
+	[ 'Angebot', 'webdesign-e3.webp', 'Viessmann-Wärmepumpe neben dem direkten Einstieg ins Anfrageformular', 'Vom Gerät zum Angebot', 'Auf der Produktseite stehen Modell, Einbausituation und der Weg zum Formular zusammen. Wer noch vergleicht, findet darunter die Vorteile.' ],
+	[ 'Anfrage', 'webdesign-form.webp', 'Erster Formularschritt mit vier Antworten zur vorhandenen Heizung', '„Womit wird aktuell geheizt?“', 'Diese Frage können viele Eigentümer sofort beantworten. Das Formular fragt Schritt für Schritt weiter. Die Angaben gehen ins Vertriebssystem.' ],
 ];
+$domdar  = hu_domdar_profile();
 $request = hu_get_contact_intake_url( 'project', 'website' );
 $offer   = hu_get_commercial_route( 'website' ) . '#angebot';
 get_header();
@@ -22,72 +26,138 @@ get_header();
 <div class="doku wd" data-track-page="webdesign_hannover">
 	<header class="blatt wd-cover">
 		<div>
-			<p class="gegenstand">Haşim Üner · Pattensen bei Hannover</p>
+			<p class="gegenstand">Haşim Üner · WordPress &amp; Design</p>
 			<h1>Webdesign<br><em>Hannover.</em></h1>
-			<p class="aufriss">Was soll ein Besucher auf Ihrer Website zuerst sehen? Und was soll er danach tun?</p>
-			<p>Ich gestalte und entwickle WordPress-Websites für Unternehmen in der Region Hannover. Vom ersten Entwurf bis zum Start sprechen Sie direkt mit mir.</p>
+			<p class="aufriss">Ich gestalte WordPress-Websites für Unternehmen in Hannover und der Region. Mit Ihnen entwickle ich den Weg vom ersten Blick aufs Angebot bis zur Anfrage oder Bestellung.</p>
 			<a class="tun" href="<?php echo esc_url( $request ); ?>" data-track-action="webdesign_request" data-track-category="lead_gen" data-track-section="hero">Projekt anfragen <span aria-hidden="true">→</span></a>
-			<a class="textlink" href="#kosten" data-track-action="webdesign_costs" data-track-category="navigation" data-track-section="hero">Umfang und Preis ↓</a>
+			<a class="textlink" href="#kosten" data-track-action="webdesign_costs" data-track-category="navigation" data-track-section="hero">Preise ansehen ↓</a>
 		</div>
-		<fieldset class="wd-samples">
-			<legend class="gegenstand">Arbeitsprobe wählen</legend>
-			<?php $number = 0; ?>
-			<?php foreach ( $examples as $name => $example ) : ?>
-				<?php
-				$project = $projects[ $name ];
-				++$number;
-				?>
-				<input class="nur-vorlesen" type="radio" name="arbeitsprobe" id="wd-<?php echo (int) $number; ?>" <?php echo 1 === $number ? 'checked' : ''; ?> aria-controls="wd-example-<?php echo (int) $number; ?>">
-				<label for="wd-<?php echo (int) $number; ?>"><?php echo esc_html( $example[0] ); ?></label>
-				<figure id="wd-example-<?php echo (int) $number; ?>">
-					<div class="wd-print">
-						<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/' . $project['screenshot'] ); ?>" width="960" height="600" alt="<?php echo esc_attr( $project['alt'] ); ?>" <?php echo 1 === $number ? 'fetchpriority="high"' : 'loading="lazy"'; ?>>
-					</div>
-					<figcaption>
-						<strong><?php echo esc_html( $example[1] ); ?></strong>
-						<p><?php echo esc_html( $example[2] ); ?></p>
-						<a class="textlink" href="<?php echo esc_url( $project['url'] ); ?>" data-track-action="webdesign_sample_<?php echo (int) $number; ?>" data-track-category="proof" data-track-section="examples"><?php echo esc_html( $name ); ?> ansehen <span aria-hidden="true">↗</span></a>
-					</figcaption>
-				</figure>
-			<?php endforeach; ?>
-		</fieldset>
+		<figure class="wd-shop">
+			<?php get_template_part( 'template-parts/domdar', null, [ 'hero' => true ] ); ?>
+			<figcaption>
+				<p class="gegenstand">Domdar · Mein früherer Shop · Neue Bildentwürfe</p>
+				<a class="textlink" href="#domdar">Zur Shopgeschichte ↓</a>
+			</figcaption>
+		</figure>
 	</header>
-
-	<section class="tafel" aria-labelledby="wd-process">
+	<nav class="blatt wd-nav" aria-label="Auf dieser Seite">
+		<a href="#domdar">Shop</a><a href="#arbeiten">Energie &amp; NGO</a><a href="#agentur">White-Label</a><a href="#ablauf">Ablauf</a><a href="#kosten">Kosten</a><a href="#fragen">FAQ</a>
+	</nav>
+	<section class="wd-paper" id="domdar" aria-labelledby="wd-own">
 		<div class="blatt wd-split">
-			<h2 class="kopf" id="wd-process">Wir beginnen mit einer Frage aus Ihrem Alltag.</h2>
 			<div>
-				<p class="aufriss">„Kommen Sie für einen Umbau auch nach Garbsen?“</p>
-				<p>Wenn ein Handwerksbetrieb diese Frage ständig am Telefon hört, gehört das Einsatzgebiet direkt zum Angebot. Daneben zeige ich einen vergleichbaren Umbau und einen kurzen Weg zum Ortstermin. So wird aus einem Kundengespräch ein Seitenentwurf.</p>
-				<ol>
-					<li><strong>Inhalte auswählen</strong>Wir sammeln typische Fragen aus Ihren Gesprächen, passende Fotos und Beispiele. Beim Relaunch prüfen wir auch, welche Seiten heute Besucher bringen.</li>
-					<li><strong>Entwurf ausprobieren</strong>Sie öffnen die wichtigste Seite auf Ihrem Handy und am Rechner. Finden Sie die Leistung, ein passendes Projekt und den Kontakt? Wir ändern Reihenfolge, Schrift oder Bildausschnitt, bevor die übrigen Seiten entstehen.</li>
-					<li><strong>Veröffentlichen</strong>Ich setze den Entwurf in WordPress um, prüfe das Formular und leite geänderte Adressen weiter. Sie bekommen die Zugänge und sehen, wie Sie Texte und Bilder selbst austauschen.</li>
-				</ol>
+				<p class="gegenstand">Domdar · E-Commerce · Shopify</p>
+				<h2 class="kopf" id="wd-own">Ein Glas oder <em>ein ganzes Set?</em></h2>
+				<p>In meinem Shop Domdar verkaufte ich nachhaltige Haushaltsartikel. Bei den luftdichten Vorratsgläsern aus Borosilikatglas konnten Kunden zwischen Bambus und Kork wählen.</p>
+				<p>Ich überarbeitete die Produktfotos, schrieb die Beschreibungen und stellte Sets zusammen. Im Warenkorb zeigte ich passende Ergänzungen. An der Kasse strich ich unnötige Schritte.</p>
+				<a class="textlink" href="<?php echo esc_url( $domdar['instagram'] ); ?>" data-track-action="webdesign_sample_1" data-track-category="proof" data-track-section="examples">Domdar auf Instagram ↗</a>
+			</div>
+			<div>
+				<h3>Vom Suchergebnis bis zum nächsten Einkauf</h3>
+				<p>Ich kümmerte mich um Suchmaschinenoptimierung und Anzeigen, testete Rabatte und schrieb E-Mails mit Folgeangeboten. Über Server-Side-Tracking erfasste ich Bestellungen für die Auswertung der Kampagnen.</p>
+				<dl>
+					<?php foreach ( hu_own_shop_results() as $metric => $values ) : ?>
+						<div><dt><?php echo esc_html( $metric ); ?></dt><dd><?php echo esc_html( implode( ' → ', $values ) ); ?></dd></div>
+					<?php endforeach; ?>
+				</dl>
+				<p class="wd-note"><?php echo esc_html( $domdar['note'] ); ?></p>
 			</div>
 		</div>
 	</section>
-
+	<section class="tafel wd-work" id="arbeiten" aria-labelledby="wd-proof">
+		<div class="blatt">
+			<p class="gegenstand">E3 New Energy · Leadgenerierung</p>
+			<h2 class="kopf" id="wd-proof">Wie wird aus einem Besuch <em>eine Anfrage?</em></h2>
+			<p class="aufriss">Für E3 New Energy habe ich die bestehende Website weiterentwickelt. Mein Beitrag reicht von den Landingpages über die Formulare und das Tracking bis zur Übergabe ins CRM.</p>
+			<fieldset class="wd-samples">
+				<legend class="nur-vorlesen">Schritt auf der E3-Website auswählen</legend>
+				<?php foreach ( $steps as $index => $step ) : ?>
+					<input class="nur-vorlesen" type="radio" name="arbeitsprobe" id="wd-<?php echo (int) $index; ?>" <?php echo 0 === $index ? 'checked' : ''; ?> aria-controls="wd-example-<?php echo (int) $index; ?>">
+					<label for="wd-<?php echo (int) $index; ?>"><span>0<?php echo (int) $index + 1; ?></span> <?php echo esc_html( $step[0] ); ?></label>
+					<figure id="wd-example-<?php echo (int) $index; ?>">
+						<a class="wd-print" href="<?php echo esc_url( $images . $step[1] ); ?>" aria-label="<?php echo esc_attr( $step[0] . ' vergrößern' ); ?>">
+							<img src="<?php echo esc_url( $images . $step[1] ); ?>" width="960" height="600" alt="<?php echo esc_attr( $step[2] ); ?>" loading="lazy">
+						</a>
+						<figcaption><h3><?php echo esc_html( $step[3] ); ?></h3><p><?php echo esc_html( $step[4] ); ?></p></figcaption>
+					</figure>
+				<?php endforeach; ?>
+			</fieldset>
+			<a class="textlink" href="<?php echo esc_url( $e3['url'] ); ?>" data-track-action="webdesign_sample_2" data-track-category="proof" data-track-section="examples">E3 New Energy ansehen ↗</a>
+			<div class="wd-ngo">
+				<div>
+					<p class="gegenstand">Kurdischer Rat · NGO</p>
+					<h3>Wer spricht hier und wie kann ich mitmachen?</h3>
+					<p>Beim Kurdischen Rat habe ich die Inhalte so geordnet, dass Auftrag und Beteiligung gleich am Anfang stehen. Hinter der Website können die Verantwortlichen Änderungen vor der Veröffentlichung prüfen und frühere Fassungen nachvollziehen.</p>
+					<a class="textlink" href="<?php echo esc_url( $rat['url'] ); ?>" data-track-action="webdesign_sample_3" data-track-category="proof" data-track-section="examples">Kurdischer Rat ansehen ↗</a>
+				</div>
+				<img src="<?php echo esc_url( $images . 'webdesign-rat.webp' ); ?>" width="1120" height="700" loading="lazy" alt="Startseite des Kurdischen Rats mit den Einstiegen Mitmachen und Über uns">
+			</div>
+		</div>
+	</section>
+	<section class="blatt wd-split" id="agentur" aria-labelledby="wd-label">
+		<div>
+			<p class="gegenstand">White-Label für Agenturen</p>
+			<h2 class="kopf" id="wd-label">Ihr Kunde. <em>Ihr Auftritt.</em></h2>
+			<p>Sie führen das Projekt und bleiben Ansprechpartner. Ich setze die vereinbarten Teile in WordPress unter Ihrem Namen um und dokumentiere die Übergabe für Ihr Team.</p>
+			<a class="textlink" href="<?php echo esc_url( hu_get_commercial_route( 'whitelabel' ) ); ?>" data-track-action="webdesign_whitelabel" data-track-category="navigation" data-track-section="agency">White-Label-Zusammenarbeit →</a>
+		</div>
+		<div class="wd-flows">
+			<h3>E-Commerce</h3>
+			<p>Ich setze Ihr Produktlayout in WooCommerce um und prüfe mit einer Testbestellung, ob die Kaufmessung den richtigen Bestellwert erfasst.</p>
+			<p class="wd-flow">Produkt <span>→</span> Kasse <span>→</span> Kaufmessung</p>
+			<h3>B2B-Leadgenerierung</h3>
+			<p>Ich baue die Landingpage und das Formular. Mit einer Testanfrage prüfe ich, ob der Vertrieb die Angaben und die vereinbarte Herkunft im CRM sieht.</p>
+			<p class="wd-flow">Landingpage <span>→</span> Formular <span>→</span> CRM</p>
+		</div>
+	</section>
+	<section class="wd-paper" id="ablauf" aria-labelledby="wd-process">
+		<div class="blatt wd-split">
+			<div>
+				<p class="gegenstand">Webdesign und Relaunch</p>
+				<h2 class="kopf" id="wd-process">„Kommen Sie auch <em>nach Garbsen?“</em></h2>
+				<p class="aufriss">Wenn ein Betrieb diese Frage täglich hört, gehört das Einsatzgebiet direkt zum Angebot. Daneben zeige ich einen Umbau aus der Region und den Weg zum Ortstermin.</p>
+			</div>
+			<ol>
+				<li><strong>Was fragen Ihre Kunden?</strong>Wir sammeln Fragen, Fotos und Arbeitsbeispiele. Daraus entsteht die Reihenfolge der Inhalte. Für die wichtigsten Leistungen legen wir fest, welche Seite die jeweilige Suchanfrage beantwortet.</li>
+				<li><strong>Wie wirkt der Entwurf auf dem Handy?</strong>Wir testen die Hauptseite mit Ihren Farben und Schriften am Smartphone und am Rechner. Bleibt das entscheidende Bilddetail sichtbar? Lässt sich ein Termin mit dem Daumen anfragen?</li>
+				<li><strong>Was passiert beim Start?</strong>Ich setze die Seiten in WordPress um, prüfe die Weiterleitungen und schicke eine Testanfrage. Nach Ihrer Freigabe geht die Website online. Ich zeige Ihnen, wie Sie Texte und Bilder selbst ändern.</li>
+			</ol>
+		</div>
+	</section>
 	<section id="kosten" class="blatt wd-split" aria-labelledby="wd-price">
 		<div>
-			<p class="gegenstand">Neubau und Relaunch</p>
-			<h2 class="kopf" id="wd-price">Was kostet Ihr Webdesign?</h2>
+			<p class="gegenstand">Preisbeispiele · netto</p>
+			<h2 class="kopf" id="wd-price">Was kostet Webdesign <em>in Hannover?</em></h2>
+			<p>Bei mir beginnt eine neue WordPress-Website bei <?php echo esc_html( hu_freelancer_website_price( true ) ); ?>. Darin stecken das Grundsystem und die erste Hauptseite mit einem bewährten Layout in Ihren Farben und Schriften.</p>
+			<a class="tun" href="<?php echo esc_url( $offer ); ?>" data-track-action="webdesign_calculate" data-track-category="navigation" data-track-section="price">Preis und Bauzeit berechnen →</a>
 		</div>
 		<div>
-			<p class="aufriss">Die WordPress-Website beginnt bei <strong><?php echo esc_html( hu_freelancer_website_price() ); ?> netto</strong> für das Grundsystem und die erste Hauptseite.</p>
-			<p>Weitere Seiten und Texterstellung kalkuliere ich nach Umfang. Hosting und externe Lizenzen stehen separat im Angebot. Im Rechner können Sie Neubau und Relaunch mit derselben Seitenzahl vergleichen.</p>
-			<a class="textlink" href="<?php echo esc_url( $offer ); ?>" data-track-action="webdesign_calculate" data-track-category="navigation" data-track-section="price">Preis und Bauzeit berechnen →</a>
-			<p>Das Design passt noch, aber die bisherige Betreuung hört auf? Dann prüfe ich zuerst, was sich bei einer <a class="satzlink" href="<?php echo esc_url( hu_get_commercial_route( 'takeover' ) ); ?>" data-track-action="webdesign_takeover" data-track-category="navigation" data-track-section="price">WordPress-Übernahme</a> weiterverwenden lässt.</p>
+			<h3>Ein Beispiel mit vier Seiten</h3>
+			<p>Eine Hauptseite und drei Standardseiten, etwa Leistungen, Team und Kontakt. Sie liefern die Texte.</p>
+			<dl>
+				<?php
+				$variants = [
+					'Neubau mit Basisgestaltung' => hu_website_quote( 4 ),
+					'Neubau mit einem eigenen Layout' => hu_website_quote( 4, 'neubau', false, [ 'design' => 'neu' ] ),
+					'Relaunch mit einem eigenen Layout' => hu_website_quote( 4, 'relaunch', false, [ 'design' => 'neu' ] ),
+				];
+				foreach ( $variants as $label => $variant ) :
+					?>
+					<div><dt><?php echo esc_html( $label ); ?></dt><dd><?php echo esc_html( hu_format_eur( $variant['price'] ) ); ?></dd></div>
+				<?php endforeach; ?>
+			</dl>
+			<p>Ein eigenes Layout umfasst den Entwurf für Desktop und Mobil. Sie können es mehrfach verwenden. Hosting, externe Lizenzen und zusätzliche Texte kommen bei Bedarf hinzu.</p>
+			<p>Nur die Betreuung wechselt? Dann prüfe ich bei einer <a class="satzlink" href="<?php echo esc_url( hu_get_commercial_route( 'takeover' ) ); ?>" data-track-action="webdesign_takeover" data-track-category="navigation" data-track-section="price">WordPress-Übernahme</a>, was bleiben kann.</p>
 		</div>
 	</section>
 	<section class="blatt wd-split wd-faq" aria-labelledby="fragen">
 		<div>
 			<p class="gegenstand">Häufige Fragen</p>
-			<h2 class="kopf" id="fragen">Vor dem Entwurf</h2>
+			<h2 class="kopf" id="fragen">Vor dem <em>Entwurf.</em></h2>
 		</div>
 		<div>
 			<?php foreach ( hu_webdesign_faq_items() as $item ) : ?>
-				<details>
+				<details name="wd-fragen">
 					<summary><h3><?php echo esc_html( $item['question'] ); ?></h3></summary>
 					<p><?php
 					$answer = esc_html( $item['answer'] );
@@ -100,11 +170,13 @@ get_header();
 			<?php endforeach; ?>
 		</div>
 	</section>
-	<section class="wd-close" aria-labelledby="wd-contact">
+	<section class="wd-close tafel" aria-labelledby="wd-contact">
 		<div class="blatt wd-split">
-			<h2 class="kopf" id="wd-contact">Welche Frage hören Sie immer wieder?</h2>
+			<img src="<?php echo esc_url( $images . 'hasim-freelancer-portrait-480x600.webp' ); ?>" width="480" height="600" alt="Haşim Üner" loading="lazy">
 			<div>
-				<p>Schicken Sie mir die Frage und, falls vorhanden, Ihre Website. Ich arbeite in Pattensen und komme für einen persönlichen Termin in der Region Hannover zu Ihnen.</p>
+				<p class="gegenstand">Haşim Üner · Pattensen bei Hannover</p>
+				<h2 class="kopf" id="wd-contact">Was soll Ihre Website <em>leichter machen?</em></h2>
+				<p>Schicken Sie mir eine Frage, die Ihre Kunden immer wieder stellen, und, falls vorhanden, den Link zu Ihrer Website. Für einen persönlichen Termin komme ich in Hannover und der Region zu Ihnen.</p>
 				<a class="tun" href="<?php echo esc_url( $request ); ?>" data-track-action="webdesign_close" data-track-category="lead_gen" data-track-section="close">Projekt beschreiben <span aria-hidden="true">→</span></a>
 			</div>
 		</div>

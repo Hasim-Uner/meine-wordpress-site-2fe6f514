@@ -487,13 +487,13 @@ get_header();
 			<div class="st-ueber-mich__raster">
 				<div class="st-ueber-mich__text">
 					<h2 class="st-h2" id="ueber-mich-h">Was braucht Ihr Vertrieb für den ersten Rückruf?</h2>
-					<p class="st-vorspann">Im B2B-Vertrieb wollte ich vor dem Rückruf wissen, was der Kunde braucht und ob wir ihm helfen können. Heute baue ich Formulare, die genau das abfragen. Im <a class="st-link" href="<?php echo esc_url( hu_get_commercial_route( 'references' ) . '#eigener-shop' ); ?>" data-track-action="home_own_shop" data-track-category="proof" data-track-section="about">eigenen Onlineshop</a> musste ich eine andere Frage beantworten. Was bleibt mir nach Werbung und Kosten von einer Bestellung?</p>
+					<p class="st-vorspann">Im B2B-Vertrieb wollte ich vor dem Rückruf wissen, was der Kunde braucht und ob wir ihm helfen können. Heute baue ich Formulare, die genau das abfragen. Im <a class="st-link" href="<?php echo esc_url( hu_get_commercial_route( 'references' ) . '#eigener-shop' ); ?>" data-track-action="home_own_shop" data-track-category="proof" data-track-section="about">eigenen Shop Domdar</a> rechnete ich nach, was nach Werbung und Rabatten pro Bestellung übrig blieb.</p>
 					<a class="st-link st-ueber-mich__link" href="<?php echo esc_url( $about_url ); ?>" data-track-action="home_about_story" data-track-category="trust" data-track-section="about">Woher dieser Blick kommt <span aria-hidden="true">→</span></a>
 				</div>
 				<ol class="st-werdegang" aria-label="Beruflicher Hintergrund">
 					<li><span class="st-werdegang__nr" aria-hidden="true">01</span><div><strong>Medienwissenschaft</strong><p>Struktur, Verständlichkeit und klare Seitenführung</p></div></li>
 					<li><span class="st-werdegang__nr" aria-hidden="true">02</span><div><strong>B2B-Vertrieb</strong><p>Vorqualifizierung, Einwände und Abschlusslogik</p></div></li>
-					<li><span class="st-werdegang__nr" aria-hidden="true">03</span><div><strong>E-Commerce</strong><p>Eigener Shop von Kampagne bis Marge verantwortet</p></div></li>
+					<li><span class="st-werdegang__nr" aria-hidden="true">03</span><div><strong>E-Commerce</strong><p>Domdar · Sortiment, Kampagnen und Kaufmessung</p></div></li>
 					<li><span class="st-werdegang__nr" aria-hidden="true">04</span><div><strong>WordPress &amp; Tracking</strong><p>Saubere Technik, Messung und Übergabe aus einer Hand</p></div></li>
 				</ol>
 			</div>

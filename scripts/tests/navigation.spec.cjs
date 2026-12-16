@@ -7,11 +7,11 @@ const { execFileSync } = require('node:child_process');
 // system.css, fonts and leiste.js. No WordPress, no network: every request to
 // the site origin is answered from the working tree.
 const theme = path.resolve(__dirname, '../../blocksy-child');
-const types = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.woff': 'font/woff', '.webp': 'image/webp' };
+const types = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.woff': 'font/woff', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 const rendered = {};
 const pageTemplates = {
-  webdesign: ['page-webdesign-hannover.php', 'assets/css/system.css,assets/css/webdesign-hannover.css'],
-  references: ['page-referenzen.php', 'assets/css/system.css,assets/css/referenzen.css'],
+  webdesign: ['page-webdesign-hannover.php', 'assets/css/system.css,assets/css/domdar.css,assets/css/webdesign-hannover.css'],
+  references: ['page-referenzen.php', 'assets/css/system.css,assets/css/domdar.css,assets/css/referenzen.css'],
   takeover: ['page-wordpress-website-uebernehmen.php', 'assets/css/system.css,assets/css/wordpress-uebernahme.css'],
   technical_seo: ['page-technisches-seo-wordpress.php', 'assets/css/system.css,assets/css/technisches-seo.css'],
 };
@@ -635,7 +635,8 @@ for (const width of [390, 1280]) {
     const shop = page.locator('#eigener-shop');
     await expect(shop).toContainText('Eigenprojekt · Shopify');
     await expect(shop.locator('dt')).toHaveCount(3);
-    await expect(shop.locator('a')).toHaveAttribute('href', 'https://hasimuener.de/woocommerce-agentur-hannover/#strecke');
+    await expect(shop.locator('[data-track-action="references_domdar_instagram"]')).toHaveAttribute('href', 'https://www.instagram.com/domdar.de/');
+    await expect(shop.locator('[data-track-action="references_shop_demo"]')).toHaveAttribute('href', 'https://hasimuener.de/woocommerce-agentur-hannover/#strecke');
     const dimensions = await page.locator('.referenzen-bild img').evaluateAll(images => images.map(img => ({ width: img.getAttribute('width'), height: img.getAttribute('height'), alt: img.alt })));
     expect(dimensions.every(img => img.width === '960' && img.height === '600' && img.alt.length > 0)).toBe(true);
     await page.locator('.referenzen-bild img').evaluateAll(async images => {
@@ -820,21 +821,40 @@ for (const width of [320, 390, 900, 1440]) {
     await open(page, 'webdesign', { width, height: 900 });
     const main = page.locator('.wd');
     await expect(main.locator('h1')).toHaveAccessibleName('Webdesign Hannover.');
-    await expect(main.locator('.tun')).toHaveCount(2);
-    for (const link of await main.locator('.tun').all()) {
+    await expect(main.locator('.tun[data-track-category=lead_gen]')).toHaveCount(2);
+    for (const link of await main.locator('.tun[data-track-category=lead_gen]').all()) {
       await expect(link).toHaveAttribute('href', 'https://hasimuener.de/kontakt/?type=project&focus=website');
     }
     await expect(main.locator('[data-track-action="webdesign_calculate"]')).toHaveAttribute('href', 'https://hasimuener.de/wordpress-website-erstellen-lassen/#angebot');
     const faq = main.locator('.wd-faq details');
-    await expect(faq).toHaveCount(6);
+    await expect(faq).toHaveCount(8);
     await faq.first().locator('summary').click();
     await expect(faq.first().locator('[data-track-action="webdesign_faq_calculate"]')).toHaveAttribute('href', 'https://hasimuener.de/wordpress-website-erstellen-lassen/#angebot');
-    await main.getByRole('radio').first().focus();
-    for (const [i, domain] of ['hasimuener.org', 'e3-newenergy.de', 'civaka-azad.org'].entries()) {
+    await faq.nth(1).locator('summary').press('Enter');
+    await expect(faq.first()).toHaveJSProperty('open', false);
+    await expect(faq.nth(1)).toHaveJSProperty('open', true);
+    await faq.nth(1).locator('summary').press('Enter');
+    await expect(main.locator('details[open]')).toHaveCount(0);
+
+    await expect(main.locator('[data-track-action="webdesign_sample_1"]')).toHaveAttribute('href', 'https://www.instagram.com/domdar.de/');
+    await expect(main.locator('[data-track-action="webdesign_sample_2"]')).toHaveAttribute('href', 'https://e3-newenergy.de/');
+    await expect(main.locator('[data-track-action="webdesign_sample_3"]')).toHaveAttribute('href', 'https://kurdischer-rat.org/');
+    await expect(main.locator('[data-track-action="webdesign_whitelabel"]')).toHaveAttribute('href', 'https://hasimuener.de/whitelabel-retainer/');
+    await main.locator('.domdar-logo').evaluate(img => img.decode());
+    await main.locator('#domdar-bambus').press('ArrowRight');
+    await expect(main.locator('#domdar-vorrat')).toBeVisible();
+    await expect(main.locator('#domdar-kueche')).toBeHidden();
+    await main.locator('#domdar-vorrat img').evaluate(img => img.decode());
+    await main.locator('#domdar-glas').press('ArrowLeft');
+    await expect(main.locator('#domdar-kueche')).toBeVisible();
+
+    const steps = main.locator('.wd-samples').getByRole('radio');
+    await steps.first().focus();
+    for (const [i, step] of ['Startseite', 'Angebot', 'Anfrage'].entries()) {
       if (i) await page.keyboard.press('ArrowRight');
-      await expect(main.getByRole('radio').nth(i)).toBeChecked();
-      const sample = main.locator('figure:visible');
-      await expect(sample.locator('a')).toHaveAttribute('href', 'https://' + domain + '/');
+      await expect(steps.nth(i)).toBeChecked();
+      const sample = main.locator('.wd-samples figure:visible');
+      await expect(sample.getByRole('link')).toHaveAccessibleName(step + ' vergrößern');
       await sample.locator('img').evaluate(img => img.decode());
       expect(await noHorizontalScroll(page)).toBe(true);
       if (!i) await page.screenshot({ path: testInfo.outputPath('webdesign.png'), fullPage: true, animations: 'disabled' });
