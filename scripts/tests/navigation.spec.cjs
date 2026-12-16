@@ -21,6 +21,9 @@ const html = context => {
   const output = execFileSync('php', pageTemplates[context]
     ? [path.join(__dirname, 'render-page.php'), context, ...pageTemplates[context]]
     : [path.join(__dirname, 'render-navigation.php'), context], { encoding: 'utf8' });
+  if (context === 'webdesign') {
+    return (rendered[context] = output.replace('</body>', '<script src="/wp-content/themes/blocksy-child/assets/js/leiste.js"></script><script src="/wp-content/themes/blocksy-child/assets/js/webdesign-hannover.js"></script></body>'));
+  }
   return (rendered[context] = pageTemplates[context]
     ? output.replace('</body>', '<script src="/wp-content/themes/blocksy-child/assets/js/leiste.js"></script></body>')
     : output);
@@ -861,3 +864,32 @@ for (const width of [320, 390, 900, 1440]) {
     }
   });
 }
+
+for (const width of [390, 1280]) {
+  test(`webdesign ${width}: the illustration follows the reader in both directions`, async ({ page }) => {
+    await open(page, 'webdesign', { width, height: 840 });
+    const story = page.locator('.wd-sequence');
+    await expect(story.locator('.wd-chapters li')).toHaveCount(4);
+    await expect(page.locator('#kosten dd').last()).toHaveText(/^ca\. [\d.]+00 €/);
+    for (const step of [1, 2, 3, 4, 2, 1]) {
+      await story.locator('li').nth(step - 1).evaluate(node => {
+        window.scrollBy(0, node.getBoundingClientRect().top - innerHeight * 0.4);
+      });
+      await expect(story).toHaveAttribute('data-step', String(step));
+      await expect(story.locator('.wd-frame').nth(step - 1)).toHaveCSS('opacity', '1');
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(story.locator('.wd-scene img')).toHaveCSS('transform', 'none');
+    expect(await noHorizontalScroll(page)).toBe(true);
+  });
+}
+
+test('webdesign: readable example and working FAQ without scripts', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await open(page, 'webdesign', { width: 360, height: 800 });
+  await expect(page.locator('.wd-project')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.wd-chapters li')).toHaveCount(4);
+  await page.locator('.wd-faq summary').first().click();
+  await expect(page.locator('.wd-faq details[open]')).toHaveCount(1);
+  await page.close();
+});

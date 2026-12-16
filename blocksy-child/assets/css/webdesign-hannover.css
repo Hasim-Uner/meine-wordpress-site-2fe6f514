@@ -14,14 +14,15 @@
   letter-spacing: -.065em;
   margin-block: var(--s3);
 }
-.wd em { font-family: var(--essay-display-font); font-weight: 400; }
-.wd em { color: var(--stempel); }
+.wd em { font-family: var(--essay-display-font); font-weight: 400; color: var(--stempel); }
 .wd h2.kopf { font-size: clamp(2.35rem, 4.3vw, 4rem); line-height: 1.03; letter-spacing: -.045em; }
 .wd h3 { font-size: clamp(1.35rem, 2.1vw, 2rem); }
 .wd .kopf, .wd h3, .wd p { margin-bottom: var(--s2); }
 .wd .wd-cover .tun { margin: var(--s1) var(--s2) var(--s1) 0; }
 .wd figure { margin: 0; }
 .wd img { display: block; width: 100%; height: auto; }
+.wd #kosten { padding-bottom: var(--s4); }
+.wd .wd-faq { padding-top: var(--s4); }
 .wd .wd-note { font-size: 1rem; color: var(--grau); }
 .wd-shop figcaption { padding-top: var(--s2); font-size: 1rem; }
 .wd-shop figcaption p { margin-bottom: var(--s0); }
@@ -120,4 +121,133 @@
   .wd-nav a { letter-spacing: normal; font-size: var(--mono-s); }
   .wd-nav { column-gap: var(--s0); }
   .wd-samples label { font-size: 1rem; }
+}
+
+/* Die Beispielseite bleibt im Bild, der Text scrollt im normalen Lesefluss. */
+.wd .wd-story { border-top: 1px solid var(--haar); }
+.wd-story h2.kopf { font-size: clamp(2.35rem, 5.7vw, 5.5rem); max-width: none; }
+.wd-sequence {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--s5);
+  align-items: start;
+  margin-top: var(--s4);
+}
+.wd-stage { position: sticky; top: max(calc(var(--leiste-h) + var(--s1)), 16svh); }
+.wd-scene {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.4;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--tinte);
+}
+.wd-scene img { height: 100%; object-fit: cover; }
+.wd-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--tinte), transparent);
+  opacity: .8;
+}
+.wd-frame {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--s2);
+  padding: 8%;
+  color: var(--papier);
+  opacity: 0;
+}
+.wd-frame small { font: 500 clamp(.68rem, 2.1cqw, 1rem) var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.wd-frame span { font: 400 8cqw/1 var(--essay-display-font); letter-spacing: -.04em; }
+.wd-frame b { font-size: clamp(.85rem, 3cqw, 1.25rem); font-weight: 500; }
+.wd-search span {
+  width: 100%;
+  padding: var(--s2);
+  background: var(--papier);
+  color: var(--tinte);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 4.4cqw/1.2 var(--serif);
+  letter-spacing: -.02em;
+}
+.wd-search svg { color: var(--stempel); }
+.wd-project svg { vertical-align: middle; }
+.wd-project b { padding: var(--s1) var(--s2); background: var(--papier); color: var(--tinte); }
+.wd-brief, .wd-order { inset: auto 7% 9%; background: var(--papier); color: var(--tinte); padding: 6%; gap: var(--s1); }
+.wd-brief small, .wd-order small { color: var(--stempel); }
+.wd-order span { font-style: italic; }
+.wd-sequence:not([data-step]) .wd-project,
+[data-step="1"] .wd-search, [data-step="2"] .wd-project,
+[data-step="3"] .wd-brief, [data-step="4"] .wd-order { opacity: 1; }
+.wd-meter { display: none; }
+.wd-ready .wd-meter { display: block; height: 4px; background: var(--haar); }
+.wd-meter span { display: block; height: 100%; background: var(--stempel); transform-origin: left; }
+[data-step="1"] .wd-meter span { transform: scaleX(.25); }
+[data-step="2"] .wd-meter span { transform: scaleX(.5); }
+[data-step="3"] .wd-meter span { transform: scaleX(.75); }
+.wd .wd-chapters { padding: 0; list-style: none; }
+.wd-chapters li { padding-block: var(--s3); }
+.wd-chapters h3 { font-size: clamp(1.6rem, 2.5vw, 2.5rem); letter-spacing: -.035em; }
+.wd-chapters .wd-current { border-color: var(--stempel); }
+.wd-chapters .wd-current h3 { color: var(--stempel); }
+.wd-epilogue { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2); border-top: 1px solid var(--haar); padding-top: var(--s4); }
+.wd-epilogue p { font-size: clamp(1.6rem, 3.2vw, 3rem); line-height: 1.08; letter-spacing: -.045em; margin: 0; }
+@media (min-width: 861px) and (min-height: 620px) {
+  .wd-ready .wd-chapters li { min-height: 48svh; }
+  .wd-ready .wd-chapters li:last-child { min-height: 64svh; }
+  .wd-scene { max-height: 66svh; }
+}
+@media (max-width: 860px) {
+  .wd-sequence { grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
+  .wd-stage { position: static; }
+  .wd-scene { aspect-ratio: 1.6; }
+  .wd-frame { gap: var(--s1); }
+  .wd-chapters li { padding-block: var(--s2); }
+  .wd-nav { justify-content: flex-start; column-gap: var(--s2); }
+  .wd-nav a { font-size: var(--mono-m); }
+}
+@media (max-width: 860px) and (min-height: 620px) {
+  .wd-ready .wd-stage {
+    position: sticky;
+    top: var(--leiste-h);
+    z-index: 2;
+    padding-block: var(--s1);
+    background: var(--papier);
+  }
+  .wd-scene { max-width: 62svh; margin-inline: auto; }
+  .wd-ready .wd-chapters li { min-height: 42svh; }
+}
+@media (max-height: 619px) {
+  .wd-stage { position: static; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wd-frame { transition: opacity var(--t-norm) var(--ease-weich), transform var(--t-gross) var(--ease-aus); }
+  .wd-ready .wd-frame { transform: translateY(var(--s2)); }
+  [data-step="1"] .wd-search, [data-step="2"] .wd-project,
+  [data-step="3"] .wd-brief, [data-step="4"] .wd-order { transform: none; }
+  .wd-scene img, .wd-meter span { transition: transform var(--t-gross) var(--ease-aus); }
+  [data-step="1"] .wd-scene img { transform: scale(1.16); }
+  [data-step="3"] .wd-scene img { transform: scale(1.12) translateX(-4%); }
+  .wd-chapters h3 { transition: color var(--t-norm) var(--ease-weich); }
+  @supports (animation-timeline: view()) {
+    .wd :is(.wd-ngo img, .wd-close img, .wd-split > div:first-child, .wd-work .kopf, .wd-epilogue) {
+      animation: wd-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .wd dl > div {
+      animation: wd-line linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+    @keyframes wd-rise { from { opacity: .6; transform: translateY(var(--s3)); } }
+    @keyframes wd-line { from { transform: translateX(calc(-1 * var(--s2))); opacity: .65; } }
+  }
 }

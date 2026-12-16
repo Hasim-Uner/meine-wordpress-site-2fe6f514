@@ -640,6 +640,7 @@ function hu_enqueue_assets() {
 	}
 	if ( $is_webdesign ) {
 		hu_enqueue_css( 'hu-webdesign-css', 'webdesign-hannover.css', [ 'nexus-system-css' ] );
+		hu_enqueue_js( 'hu-webdesign-story', 'webdesign-hannover.js' );
 	}
 	if ( $is_shop_page ) {
 		hu_enqueue_css( 'hu-shop-css', 'woocommerce-hannover.css', [ 'nexus-system-css' ] );

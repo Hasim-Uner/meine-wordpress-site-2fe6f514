@@ -28,7 +28,7 @@ get_header();
 		<div>
 			<p class="gegenstand">Haşim Üner · WordPress &amp; Design</p>
 			<h1>Webdesign<br><em>Hannover.</em></h1>
-			<p class="aufriss">Ich gestalte WordPress-Websites für Unternehmen in Hannover und der Region. Mit Ihnen entwickle ich den Weg vom ersten Blick aufs Angebot bis zur Anfrage oder Bestellung.</p>
+			<p class="aufriss">Als Webdesigner aus Pattensen bei Hannover gestalte ich Ihre WordPress-Website und mache sichtbar, welche Seiten Ihrem Vertrieb Aufträge bringen.</p>
 			<a class="tun" href="<?php echo esc_url( $request ); ?>" data-track-action="webdesign_request" data-track-category="lead_gen" data-track-section="hero">Projekt anfragen <span aria-hidden="true">→</span></a>
 			<a class="textlink" href="#kosten" data-track-action="webdesign_costs" data-track-category="navigation" data-track-section="hero">Preise ansehen ↓</a>
 		</div>
@@ -41,8 +41,69 @@ get_header();
 		</figure>
 	</header>
 	<nav class="blatt wd-nav" aria-label="Auf dieser Seite">
-		<a href="#domdar">Shop</a><a href="#arbeiten">Energie &amp; NGO</a><a href="#agentur">White-Label</a><a href="#ablauf">Ablauf</a><a href="#kosten">Kosten</a><a href="#fragen">FAQ</a>
+		<a href="#kundenweg">Vom Klick zum Auftrag</a><a href="#domdar">Shop</a><a href="#arbeiten">Energie &amp; NGO</a><a href="#agentur">White-Label</a><a href="#ablauf">Ablauf</a><a href="#kosten">Kosten</a><a href="#fragen">FAQ</a>
 	</nav>
+	<section class="wd-story" id="kundenweg" aria-labelledby="wd-story-title">
+		<div class="blatt">
+			<p class="gegenstand">Ein Beispiel aus dem Handwerk · Fiktives Küchenstudio</p>
+			<h2 class="kopf" id="wd-story-title">Eine Küche. <em>Zwei Perspektiven.</em></h2>
+			<p class="aufriss">Ihre Kundin möchte wissen, ob die Küche in ihren Altbau passt. Sie möchten wissen, welche Anfrage zum Auftrag wurde. So verbinde ich beide Seiten.</p>
+			<div class="wd-sequence">
+				<div class="wd-stage" aria-hidden="true">
+					<div class="wd-scene">
+						<img src="<?php echo esc_url( $images . 'webdesign-kueche.webp' ); ?>" width="1280" height="853" alt="" loading="lazy">
+						<div class="wd-frame wd-search">
+							<small>Die Suche</small>
+							<span>Einbauküche Altbau Garbsen <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg></span>
+						</div>
+						<div class="wd-frame wd-project">
+							<small>Garbsen · Eiche geölt</small>
+							<span>Eine Küche<br>für den Altbau.</span>
+							<b>Aufmaß anfragen <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></b>
+						</div>
+						<div class="wd-frame wd-brief">
+							<small>Anfrage zum Aufmaß</small>
+							<span>Was ist schon da?</span>
+							<b>✓ Grundriss</b><b>✓ Fotos vom Raum</b>
+						</div>
+						<div class="wd-frame wd-order">
+							<small>Vertrieb · Garbsen</small>
+							<span>Auftrag erteilt.</span>
+							<b>Gefunden über die Suche</b>
+							<b>Einstieg über „Küchen im Altbau“</b>
+						</div>
+					</div>
+					<div class="wd-meter"><span></span></div>
+				</div>
+				<ol class="wd-chapters" role="list">
+					<li>
+						<p class="gegenstand">01 / Suche</p>
+						<h3>„Kommen Sie auch nach Garbsen?“</h3>
+						<p>Die Kundin sucht nach einer Einbauküche für ihren Altbau. Ich gebe dieser Leistung eine eigene Seite. Im Titel steht, worum es geht. Gleich beim ersten Projekt sieht sie, wo das Studio plant und montiert.</p>
+					</li>
+					<li>
+						<p class="gegenstand">02 / Gestaltung</p>
+						<h3>Ein Foto macht Lust. Ein Detail gibt Sicherheit.</h3>
+						<p>Die Eiche gefällt ihr. Aber was passiert mit der schiefen Wand? Neben dem Foto zeige ich, wie der Tischler die Schränke eingepasst hat. Auch auf dem Handy bleibt genau dieser Ausschnitt sichtbar.</p>
+					</li>
+					<li>
+						<p class="gegenstand">03 / Anfrage</p>
+						<h3>„Brauche ich schon alle Maße?“</h3>
+						<p>Für den ersten Termin genügen Ort und Rückrufwunsch. Den Grundriss kann sie mitschicken, wenn er vorliegt. Ich teste am Handy, ob die Anfrage mit und ohne Anhang beim richtigen Ansprechpartner ankommt.</p>
+					</li>
+					<li>
+						<p class="gegenstand">04 / Vertrieb und Messung</p>
+						<h3>Welche Seite bringt Aufträge?</h3>
+						<p>Das Studio trägt im CRM ein, ob aus dem Termin ein Auftrag wurde. Mit Einwilligung lässt sich der Abschluss der Einstiegsseite zuordnen. Kommen über Altbauküchen viele Aufträge, lohnt sich vielleicht eine eigene Seite für kleine Küchen mit Dachschrägen.</p>
+					</li>
+				</ol>
+			</div>
+			<div class="wd-epilogue">
+				<p>Was passiert bei Ihnen <em>nach dem Klick?</em></p>
+				<a class="textlink" href="<?php echo esc_url( $request ); ?>" data-track-action="webdesign_journey" data-track-category="lead_gen" data-track-section="journey">Meinen Anfrageweg besprechen →</a>
+			</div>
+		</div>
+	</section>
 	<section class="wd-paper" id="domdar" aria-labelledby="wd-own">
 		<div class="blatt wd-split">
 			<div>
@@ -114,8 +175,8 @@ get_header();
 		<div class="blatt wd-split">
 			<div>
 				<p class="gegenstand">Webdesign und Relaunch</p>
-				<h2 class="kopf" id="wd-process">„Kommen Sie auch <em>nach Garbsen?“</em></h2>
-				<p class="aufriss">Wenn ein Betrieb diese Frage täglich hört, gehört das Einsatzgebiet direkt zum Angebot. Daneben zeige ich einen Umbau aus der Region und den Weg zum Ortstermin.</p>
+				<h2 class="kopf" id="wd-process">Was wir <em>vor dem Start</em> testen.</h2>
+				<p class="aufriss">Sie öffnen die wichtigste Seite auf Ihrem Handy und versuchen, einen Termin zu buchen. Wo Sie zögern, überarbeiten wir den Entwurf.</p>
 			</div>
 			<ol>
 				<li><strong>Was fragen Ihre Kunden?</strong>Wir sammeln Fragen, Fotos und Arbeitsbeispiele. Daraus entsteht die Reihenfolge der Inhalte. Für die wichtigsten Leistungen legen wir fest, welche Seite die jeweilige Suchanfrage beantwortet.</li>
@@ -142,11 +203,13 @@ get_header();
 					'Relaunch mit einem eigenen Layout' => hu_website_quote( 4, 'relaunch', false, [ 'design' => 'neu' ] ),
 				];
 				foreach ( $variants as $label => $variant ) :
+					$estimate = (int) round( $variant['price'], -2 );
+					$display  = $estimate === (int) $variant['price'] ? hu_format_eur( $estimate ) : 'ca. ' . hu_format_eur( $estimate );
 					?>
-					<div><dt><?php echo esc_html( $label ); ?></dt><dd><?php echo esc_html( hu_format_eur( $variant['price'] ) ); ?></dd></div>
+					<div><dt><?php echo esc_html( $label ); ?></dt><dd><?php echo esc_html( $display ); ?></dd></div>
 				<?php endforeach; ?>
 			</dl>
-			<p>Ein eigenes Layout umfasst den Entwurf für Desktop und Mobil. Sie können es mehrfach verwenden. Hosting, externe Lizenzen und zusätzliche Texte kommen bei Bedarf hinzu.</p>
+			<p>Die Beispiele sind auf volle hundert Euro gerundet. Im Rechner sehen Sie den genauen Betrag. Ein eigenes Layout umfasst den Entwurf für Desktop und Mobil. Hosting, externe Lizenzen und zusätzliche Texte kommen bei Bedarf hinzu.</p>
 			<p>Nur die Betreuung wechselt? Dann prüfe ich bei einer <a class="satzlink" href="<?php echo esc_url( hu_get_commercial_route( 'takeover' ) ); ?>" data-track-action="webdesign_takeover" data-track-category="navigation" data-track-section="price">WordPress-Übernahme</a>, was bleiben kann.</p>
 		</div>
 	</section>
