@@ -60,7 +60,7 @@ get_header();
     <?php endif; ?>
     <section id="hu-event-summary">
         <h1><?php echo esc_html( $demo_title ); ?></h1>
-        <p>Vom ersten Klick an die Tafel. Die Vorschau zeigt mit Beispieldaten, welche Aufgaben das Team übernimmt.</p>
+        <p>Vom ersten Klick an die Tafel. Im Beispiel findet eine Firma über die Suche oder eine Anzeige einen Kochabend in Berlin. Sie fragt für 24 Gäste an.</p>
         <ul>
             <li>Firmenabend · Die Anfrage erreicht den Standort. Das Team bestätigt den Auftrag. Die Buchhaltung prüft die Zahlung separat.</li>
             <li>Kurs · Erst nach dem Zahlungseingang wird die Buchung bestätigt.</li>
@@ -80,12 +80,63 @@ get_header();
             ><?php echo esc_html( $demo_title ); ?>
           </div>
           <nav class="tabs" aria-label="Ansicht">
-            <button type="button" data-v="0" aria-pressed="true">Abläufe</button
+            <button type="button" data-v="3" aria-pressed="true">Firmenabend</button>
+            <button type="button" data-v="0" aria-pressed="false">Abläufe</button
             ><button type="button" data-v="1" aria-pressed="false">Dashboard</button
             ><button type="button" data-v="2" aria-pressed="false">Berlin-Test</button>
           </nav>
         </div>
-        <section class="demo-content" data-page="0">
+        <section class="demo-content journey" data-page="3" aria-labelledby="hu-ed-story">
+          <div class="row split">
+            <div class="eyebrow">Berlin · Firmenabend · Beispieldaten</div>
+            <button type="button" id="hu-ed-again">Von vorn beginnen ↺</button>
+          </div>
+          <h1 id="hu-ed-story">Wie füllt sich <em>die Tafel?</em></h1>
+          <div class="supper">
+            <?php require __DIR__ . '/template-parts/event-table.php'; ?>
+            <div class="placecard" aria-live="polite">
+              <span id="hu-ed-reservation"></span>
+              <strong id="hu-ed-table-status"></strong>
+            </div>
+          </div>
+          <nav class="journey-steps" aria-label="Weg zum Firmenabend">
+            <button type="button" data-step="0"><span>01</span>Entdecken</button>
+            <button type="button" data-step="1"><span>02</span>Website</button>
+            <button type="button" data-step="2"><span>03</span>Anfrage</button>
+            <button type="button" data-step="3"><span>04</span>Auftrag</button>
+            <button type="button" data-step="4"><span>05</span>Zahlung</button>
+          </nav>
+          <div class="scene">
+            <div>
+              <h2 id="hu-ed-question" tabindex="-1"></h2>
+              <div class="channels" role="group" aria-label="Einstieg auswählen">
+                <button type="button" data-channel="search">Bei Google gefunden</button>
+                <button type="button" data-channel="ad">Anzeige gesehen</button>
+              </div>
+              <p id="hu-ed-effect"></p>
+              <label id="hu-ed-allow" hidden><input type="checkbox" id="hu-ed-opt-in" /> Im Beispiel der Werbemessung zustimmen</label>
+              <details id="hu-ed-method" hidden>
+                <summary>Wie wird die Anfrage gezählt?</summary>
+                <p>Ein Klick allein reicht nicht. Erst wenn das System den Eingang bestätigt, zählt die Anfrage einmal. Mit Zustimmung kann der Server die Bestätigung an die Werbeplattform melden.</p>
+              </details>
+            </div>
+            <div class="scene-example" aria-live="polite">
+              <div class="eyebrow" id="hu-ed-context"></div>
+              <strong id="hu-ed-message"></strong>
+              <p id="hu-ed-example"></p>
+            </div>
+          </div>
+          <div class="scene-actions row split">
+            <button type="button" id="hu-ed-back">← Zurück</button>
+            <button type="button" class="next" id="hu-ed-forward"></button>
+          </div>
+          <details class="scenario">
+            <summary>Was könnten <span id="hu-ed-budget-limit"></span> Werbung bringen?</summary>
+            <p>Bei 50 € pro passender Anfrage ergeben sich <span id="hu-ed-low"></span> Anfragen, bei 30 € sind es <span id="hu-ed-high"></span>. Das ist eine Beispielrechnung. Wie viele Firmen buchen, hängt auch vom Angebot und von freien Terminen ab.</p>
+            <button type="button" id="hu-ed-try-budget">Im Berlin-Test nachrechnen →</button>
+          </details>
+        </section>
+        <section class="demo-content" data-page="0" hidden>
           <div class="eyebrow">Zielbild · Vier Städte, eine Marke</div>
           <h1>Vom ersten Klick <em>an die Tafel.</em></h1>
           <div class="row split">
@@ -129,9 +180,10 @@ get_header();
               <div><span id="hu-ed-deals"></span>Bestätigte Aufträge</div>
             </div>
             <section class="ledger" aria-labelledby="hu-ed-case-heading">
+              <button type="button" id="hu-ed-return">← Zur Tafel</button>
               <div class="row split">
                 <h2 id="hu-ed-case-heading">Firmenabend in Berlin</h2>
-                <span class="sub">Anfrage B-042 · 24 Gäste · Beispiel</span>
+                <span class="sub" id="hu-ed-origin">Anfrage B-042 · 24 Gäste · Beispiel</span>
               </div>
               <ol class="case-steps" aria-label="Stand der Anfrage">
                 <li>Anfrage</li><li>Angebot</li><li>Auftrag</li><li>Rechnung</li><li>Bezahlt</li>
@@ -221,10 +273,10 @@ get_header();
               <label class="rowlabel" for="hu-ed-budget">Werbeausgaben <output id="hu-ed-spend"></output></label>
               <input id="hu-ed-budget" type="range" min="100" max="1500" step="50" value="600" />
               <label class="rowlabel" for="hu-ed-count">Passende Anfragen <output id="hu-ed-val"></output></label>
-              <input id="hu-ed-count" type="range" min="0" max="35" value="12" />
+              <input id="hu-ed-count" type="range" min="0" max="50" value="12" />
               <div class="sub" id="hu-ed-threshold"></div>
               <div class="mark" id="hu-ed-mark" aria-hidden="true"></div>
-              <div class="row split sub"><span>0</span><span>35 Anfragen</span></div>
+              <div class="row split sub"><span>0</span><span>50 Anfragen</span></div>
               <p class="footnote">
                 Eine Anfrage passt, wenn die Firma erreichbar ist, der Zeitraum feststeht und die Gruppe Platz hat.
               </p>
