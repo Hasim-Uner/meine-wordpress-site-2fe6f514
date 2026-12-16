@@ -60,4 +60,8 @@ check_demo( str_contains( $guest, 'hu-event-demo' ) && str_contains( $guest, 'de
 	&& ! str_contains( $guest, $key ), 'Guest access' );
 $admin = render_demo( true );
 check_demo( str_contains( $admin, $key ) && str_contains( $admin, 'hu-event-demo' ), 'Admin access' );
-echo "PASS event preview\n";
+if ( ( $argv[1] ?? '' ) === '--guest' ) {
+	echo $guest;
+} else {
+	echo "PASS event preview\n";
+}
