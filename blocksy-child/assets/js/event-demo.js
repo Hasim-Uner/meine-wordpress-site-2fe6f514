@@ -124,6 +124,193 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   const amount = 1200;
   const euro = (value) => value.toLocaleString('de-DE') + ' €';
   const emptyCase = { stage: 'new', acceptedVia: '', paid: 0 };
+  // A visit can be explored freely. Only the simulated receipt fixes the source.
+  const startVisit = { step: 0, channel: 'search', origin: '', consent: false, receiptConsent: false };
+  const channels = {
+    search: {
+      name: 'Google-Suche',
+      caption: 'Suchergebnis · Berlin',
+      headline: '„Kochevent für Firmen in Berlin“',
+      copy: 'Gemeinsam kochen in Berlin. Menü, Ablauf und freie Termine für Teams entdecken.',
+      reason:
+        'Die Firma sucht schon einen Kochabend. Wenn die Seite Stadt und Anlass klar benennt, erkennt das Team den passenden Treffer.',
+    },
+    ad: {
+      name: 'Anzeige',
+      caption: 'Beispielanzeige · Berlin',
+      headline: '„Heute kocht das ganze Büro.“',
+      copy: 'Ein Abend für euer Team in Berlin. Gemeinsam Pasta machen und an einer langen Tafel genießen.',
+      reason:
+        'Die Firma sucht noch nicht aktiv. Die Anzeige gibt ihr eine konkrete Idee für den nächsten Teamabend.',
+    },
+  };
+  function storyText(field, value) {
+    const element = id(field);
+    if (element.textContent !== value) element.textContent = value;
+  }
+  function renderJourney() {
+    const { step, origin, consent, stage, paid, acceptedVia } = state;
+    const source = channels[state.channel];
+    const booked = Boolean(acceptedVia);
+    const direct = origin === 'Beispiel ab Eingang';
+    const lost = stage === 'lost';
+    const received = Boolean(origin);
+    const website =
+      source === channels.search
+        ? 'Die Suche führt direkt zum Berliner Angebot. Ort und Gruppengröße helfen der Firma, die passende Küche zu wählen.'
+        : 'Die Seite greift die Pasta-Idee aus der Anzeige auf. Die Firma erkennt den Abend wieder und kann direkt einen Termin anfragen.';
+    const permission = state.receiptConsent
+      ? 'Mit Zustimmung ist eine Meldung an die Werbeplattform möglich.'
+      : 'Ohne Zustimmung bleibt die Anfrage intern. Die Werbeplattform erhält keine Meldung.';
+    const status = lost
+      ? 'Abgesagt'
+      : booked
+        ? '24 Plätze gebucht'
+        : received
+          ? '24 Plätze angefragt'
+          : '24 Gäste geplant';
+    storyText('reservation', received ? 'Berlin · B-042' : 'Berlin · ' + source.name);
+    storyText('table-status', status);
+    get('.placecard').classList.toggle('reserved', booked);
+
+    const progress = stage === 'settled' ? 5 : booked ? 4 : received ? 3 : step <= 2 ? step : 0;
+    all('[data-step]').forEach((button, i) => {
+      button.setAttribute('aria-pressed', i === step);
+      button.classList.toggle('passed', i < progress && !lost);
+    });
+    get('.channels').hidden = step !== 0 || received;
+    all('[data-channel]').forEach((el) =>
+      el.setAttribute('aria-pressed', el.dataset.channel === state.channel),
+    );
+    id('allow').hidden = step !== 2 || received;
+    id('opt-in').checked = consent;
+    id('method').hidden = step !== 2;
+    id('back').hidden = step === 0;
+    const scenes = [
+      [
+        received ? 'Wie kam die Anfrage zu uns?' : 'Wie findet die Firma uns?',
+        source.reason + (received ? ' Über „Von vorn beginnen“ lässt sich der andere Weg testen.' : ''),
+        source.caption,
+        source.headline,
+        source.copy,
+        'Zur Website →',
+      ],
+      [
+        'Passt der Abend zum Team?',
+        website,
+        'Website · Berlin',
+        'Pasta von Hand. Ein Abend für 24.',
+        'Gemeinsam Teig kneten, Ravioli füllen und am Ende zusammen essen. Welche Termine passen euch?',
+        'Anfrage ansehen →',
+      ],
+      received
+        ? [
+            'Was ist angekommen?',
+            'Berlin hat die Anfrage einmal erhalten. ' + permission,
+            'Posteingang · Berlin',
+            'B-042 · 24 Gäste',
+            'Berlin kann jetzt den Wunschtermin prüfen.',
+            'Zum Auftrag →',
+          ]
+        : [
+            'Was kommt beim Team an?',
+            'Berlin erhält Gruppengröße und Terminwunsch. Die Anfrage funktioniert auch ohne Zustimmung zur Werbemessung.',
+            'Entwurf · ' + source.name,
+            '„Ist im März ein Donnerstag frei?“',
+            '24 Personen · Berlin · Pastakurs. Der Versand wird nur hier durchgespielt.',
+            'Anfrage simulieren →',
+          ],
+      [
+        'Wann zählt der Auftrag?',
+        lost
+          ? 'Die Firma hat abgesagt. Die Plätze bleiben frei.'
+          : booked
+            ? 'Die Zusage zählt als Auftrag. Den Geldeingang prüft die Buchhaltung separat.'
+            : 'Erst die verbindliche Zusage reserviert die 24 Plätze. Eine Anfrage allein ist noch keine Buchung.',
+        'Vertrieb · Berlin',
+        booked
+          ? euro(amount) + ' Auftragswert'
+          : lost
+            ? 'Kein Auftrag'
+            : stage === 'offered'
+              ? 'Angebot verschickt'
+              : 'Noch keine Zusage',
+        received ? 'B-042 · ' + origin + ' · ' + status : 'Die Firma muss zuerst ihren Termin anfragen.',
+        booked
+          ? 'Zur Zahlung →'
+          : lost
+            ? 'Zur Auswertung →'
+            : received
+              ? 'Im Team bearbeiten →'
+              : 'Zur Anfrage →',
+      ],
+      [
+        'Was ist schon bezahlt?',
+        'Ein Auftrag und eine Zahlung sind zwei verschiedene Ereignisse. Eine Anzahlung verringert den Restbetrag.',
+        'Buchhaltung · Berlin',
+        euro(paid) + ' eingegangen',
+        booked
+          ? euro(amount - paid) + ' vom Auftrag über ' + euro(amount) + ' stehen noch aus.'
+          : 'Ohne Auftrag gibt es keine Rechnung.',
+        booked || lost ? 'Zum Dashboard →' : 'Zum Auftrag →',
+      ],
+    ];
+    if (direct) {
+      scenes[0] = [
+        'Wie kam die Anfrage zu uns?',
+        'Das Dashboard beginnt mit einer vorhandenen Anfrage. Wähle „Von vorn beginnen“, um die Herkunft selbst festzulegen.',
+        'Berlin · B-042',
+        'Herkunft unbekannt',
+        'In diesem Beispiel ist kein Werbeweg hinterlegt.',
+        'Zur Anfrage →',
+      ];
+      scenes[1][1] =
+        'So könnte die Angebotsseite aussehen. Welchen Weg die Firma genommen hat, ist in diesem Beispiel offen.';
+    }
+    const fields = ['question', 'effect', 'context', 'message', 'example', 'forward'];
+    fields.forEach((field, i) => storyText(field, scenes[step][i]));
+  }
+  function visit(step, patch = {}) {
+    set({ v: 3, step, ...patch });
+    id('question').focus({ preventScroll: true });
+    get('.supper').scrollIntoView({ block: 'nearest' });
+  }
+  all('[data-step]').forEach((button) => {
+    button.onclick = () => set({ step: Number(button.dataset.step) });
+  });
+  all('[data-channel]').forEach((el) => {
+    el.onclick = () => set({ channel: el.dataset.channel });
+  });
+  id('opt-in').onchange = (event) => set({ consent: event.target.checked });
+  id('back').onclick = () => visit(state.step - 1);
+  id('again').onclick = () => {
+    set({ ...startVisit, ...emptyCase });
+    get('[data-channel="search"]').focus();
+  };
+  id('forward').onclick = (event) => {
+    if (event.detail > 1) return;
+    const { step, origin, channel, acceptedVia, stage } = state;
+    if (step === 0 && origin === 'Beispiel ab Eingang') return visit(2);
+    if (step < 2) return visit(step + 1);
+    if (step === 2)
+      return origin ? visit(3) : visit(2, { origin: channels[channel].name, receiptConsent: state.consent });
+    if (step === 3 && !origin) return visit(2);
+    if (step === 3 && acceptedVia) return visit(4);
+    if (step === 4 && !acceptedVia && stage !== 'lost') return visit(3);
+    set({ v: 1, real: false });
+    id('return').focus();
+    get('.cash').scrollIntoView({ block: 'nearest' });
+  };
+  id('return').onclick = () => visit(state.acceptedVia ? 4 : state.origin ? 3 : 0);
+  const testBudget = Number(id('budget').max);
+  const lowCount = Math.floor(testBudget / 50);
+  id('budget-limit').textContent = euro(testBudget);
+  id('low').textContent = lowCount;
+  id('high').textContent = Math.floor(testBudget / 30);
+  id('try-budget').onclick = () => {
+    set({ v: 2, budget: testBudget, count: lowCount });
+    id('budget').focus();
+  };
   function renderCase() {
     const { stage, acceptedVia, paid } = state;
     const remaining = amount - paid;
@@ -194,7 +381,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       button.onclick = option
         ? (event) => {
             if (event.detail > 1 || state.stage !== stage || state.paid !== paid) return;
-            set(option[1]);
+            set({ origin: state.origin || 'Beispiel ab Eingang', ...option[1] });
           }
         : null;
     });
@@ -204,10 +391,10 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     }
   }
   const initial = {
-    v: 0,
+    v: 3,
+    ...startVisit,
     c: 0,
     n: 0,
-    consent: false,
     proof: false,
     slots: false,
     count: 12,
@@ -231,7 +418,9 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       ? 'Simulation · Beispielvergleich'
       : 'Simulation · Frei erfundene Beispiele';
     const has = (i) => !!(state.actions & (1 << i));
+    id('origin').textContent = 'Anfrage B-042 · 24 Gäste · ' + (state.origin || 'Beispiel ab Eingang');
     renderCase();
+    if (state.v === 3) renderJourney();
     const records = [
       null,
       [
@@ -268,8 +457,8 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
               2: 'Hannover · Der Gutschein war schon bezahlt. Sein Wert wird beim Einlösen kein zweites Mal als Geldeingang verbucht.',
               3: 'Bremen · Die Erinnerung endet, das Team bereitet ein Angebot vor. Erst eine Zusage zählt als Buchung.',
             }[state.last];
-    all('[data-page]').forEach((el, i) => (el.hidden = i !== state.v));
-    all('[data-v]').forEach((el, i) => el.setAttribute('aria-pressed', i === state.v));
+    all('[data-page]').forEach((el) => (el.hidden = Number(el.dataset.page) !== state.v));
+    all('[data-v]').forEach((el) => el.setAttribute('aria-pressed', Number(el.dataset.v) === state.v));
     all('[data-c]').forEach((el, i) => el.setAttribute('aria-pressed', i === state.c));
     all('[data-n]').forEach((el, i) => {
       const entry = paths[state.c][i],
@@ -295,7 +484,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     for (const k of ['consent', 'slots', 'proof']) id(k).checked = state[k];
     id('permission').textContent = state.consent
       ? state.c === 0
-        ? 'Mit Werbeeinwilligung kann Meta die Berliner Anfrage einer Anzeige zuordnen.'
+        ? 'Bei einer Anzeige kann die Werbeplattform mit Zustimmung eine Meldung erhalten.'
         : 'Mit Werbeeinwilligung kann Google Ads den bestätigten Kauf zuordnen.'
       : 'Ohne Werbeeinwilligung läuft der Vorgang intern weiter. Die Werbeplattform erhält keine Meldung.';
     const n = state.count;
@@ -303,9 +492,10 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     id('spend').textContent = state.budget.toLocaleString('de-DE') + ' €';
     id('threshold').textContent =
       'Für höchstens 50 € pro Anfrage braucht es mindestens ' + minCount + ' Anfragen.';
+    id('budget').value = state.budget;
     id('count').value = n;
     id('val').textContent = n;
-    id('mark').innerHTML = many(35, (i) => (i < n ? '<i class="on"></i>' : '<i></i>'));
+    id('mark').innerHTML = many(Number(id('count').max), (i) => (i < n ? '<i class="on"></i>' : '<i></i>'));
     id('mark').children[minCount - 1].classList.add('threshold');
     id('price').textContent = n
       ? (state.budget / n).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) +
@@ -356,13 +546,13 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     el.innerHTML = icon(i) + names[i];
     el.onclick = () => set({ c: i, n: 0 });
   });
-  all('[data-v]').forEach((el, i) => (el.onclick = () => set({ v: i })));
+  all('[data-v]').forEach((el) => (el.onclick = () => set({ v: Number(el.dataset.v) })));
   all('[data-n]').forEach((el, i) => (el.onclick = () => set({ n: i })));
   id('next').onclick = () => (state.n === 3 ? set({ v: 1, real: false }) : set({ n: state.n + 1 }));
   id('day').onclick = () => set({ real: false });
   id('real').onclick = () => set({ real: true });
   id('case-restart').onclick = () => {
-    set(emptyCase);
+    set({ ...emptyCase, ...startVisit });
     id('case-next').focus();
   };
   all('[data-a]').forEach((btn) => {

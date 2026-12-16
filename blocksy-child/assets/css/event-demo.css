@@ -395,7 +395,7 @@
 }
 #hu-event-demo .mark {
   display: flex;
-  gap: var(--s0);
+  gap: min(var(--s0), 0.35cqw);
   margin: var(--s1) 0 var(--s0);
   height: 31px;
 }
@@ -695,4 +695,227 @@
 }
 #hu-event-demo .ledger details p {
   margin-top: var(--s0);
+}
+
+/* Der Weg zum Firmenabend */
+#hu-event-demo .journey {
+  background: var(--agentur-papier);
+}
+#hu-event-demo :is(#hu-ed-again, #hu-ed-back, #hu-ed-return, #hu-ed-try-budget) {
+  font-size: var(--grad-klein);
+  text-decoration: underline;
+  text-underline-offset: var(--s0);
+  min-height: var(--tuer-h);
+}
+#hu-event-demo .supper {
+  height: clamp(164px, 23cqw, 270px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--r1);
+}
+#hu-event-demo .supper svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: -1;
+}
+#hu-event-demo .placecard {
+  text-align: center;
+  display: grid;
+  padding: var(--s1) var(--s2);
+  min-width: 12rem;
+  color: var(--ink);
+  background: var(--papier);
+  outline: 1px solid var(--line);
+  outline-offset: -5px;
+  transform: rotate(-2deg);
+  box-shadow: 0 4px 12px var(--agentur-holz);
+}
+#hu-event-demo .reserved {
+  background: var(--red);
+  color: var(--papier);
+}
+#hu-event-demo #hu-ed-reservation {
+  text-transform: uppercase;
+  font: 500 var(--mono-m) / 1.4 var(--mono);
+  letter-spacing: 0.08em;
+}
+#hu-event-demo #hu-ed-table-status {
+  font: italic clamp(17px, 2cqw, 22px) / 1.25 var(--essay-display-font);
+}
+#hu-event-demo .journey-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  position: relative;
+  isolation: isolate;
+  margin: var(--s2) 0;
+}
+#hu-event-demo .journey-steps::before {
+  content: '';
+  position: absolute;
+  inset: 1rem 10% auto;
+  border-top: 1px solid var(--matt);
+  z-index: -1;
+}
+#hu-event-demo .journey-steps button {
+  font-size: clamp(11px, 1.6cqw, 15px);
+  font-weight: 600;
+  display: grid;
+  justify-items: center;
+  gap: var(--s0);
+}
+#hu-event-demo .journey-steps span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--matt);
+  border-radius: 50%;
+  background: var(--agentur-papier);
+  font: 500 var(--mono-l) / 1 var(--mono);
+}
+#hu-event-demo .passed span {
+  background: var(--ink);
+  color: var(--papier);
+}
+#hu-event-demo .journey-steps [aria-pressed='true'] {
+  color: var(--red);
+}
+#hu-event-demo :is(.journey-steps [aria-pressed='true'] span, .journey .next) {
+  background: var(--red);
+  color: var(--papier);
+  border-color: var(--red);
+}
+#hu-event-demo .scene {
+  border-top: 1px solid var(--agentur-linie);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--s3);
+  padding-top: var(--s3);
+}
+#hu-event-demo .scene h2 {
+  font-size: clamp(23px, 3cqw, 32px);
+  margin: 0 0 var(--s1);
+}
+#hu-event-demo .scene p,
+#hu-event-demo .scenario p {
+  font: 400 1rem/1.5 var(--serif);
+  color: var(--grau);
+  max-width: 62ch;
+}
+#hu-event-demo .channels,
+#hu-event-demo #hu-ed-allow {
+  display: flex;
+  align-items: center;
+  gap: var(--s0);
+  margin-block: var(--s1);
+}
+#hu-event-demo .channels button {
+  font-weight: 600;
+  padding: var(--s0) var(--s1);
+  border: 1px solid var(--matt);
+  min-height: 44px;
+  border-radius: var(--r1);
+}
+#hu-event-demo .channels [aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--papier);
+}
+#hu-event-demo .scene-example {
+  padding: var(--s2) var(--s3);
+  background: var(--papier);
+  border-left: 3px solid var(--red);
+  align-self: start;
+}
+#hu-event-demo .scene-example strong {
+  display: block;
+  font: normal clamp(21px, 2.4cqw, 28px) / 1.2 var(--essay-display-font);
+  margin: var(--s1) 0 var(--s0);
+  text-wrap: balance;
+}
+#hu-event-demo .scene-actions {
+  padding: var(--s2) 0;
+}
+#hu-event-demo .journey .next {
+  font-size: 15px;
+  min-height: 44px;
+  white-space: normal;
+  margin-left: auto;
+}
+#hu-event-demo .journey summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: var(--s1);
+}
+#hu-event-demo .scenario {
+  border-top: 1px solid var(--agentur-linie);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hu-event-demo .journey-steps span {
+    transition: transform var(--t-norm) var(--ease-aus);
+  }
+  #hu-event-demo .journey-steps [aria-pressed='true'] span {
+    transform: scale(1.12);
+  }
+}
+@container (max-width: 790px) {
+  #hu-event-demo .scene {
+    grid-template-columns: 1fr;
+    gap: var(--s2);
+    padding-top: var(--s2);
+  }
+  #hu-event-demo .scene-example {
+    padding: var(--s2);
+  }
+  #hu-event-demo .placecard {
+    padding: var(--s0) var(--s1);
+    min-width: 10rem;
+  }
+  #hu-event-demo .top {
+    display: grid;
+    gap: var(--s0);
+    grid-template-columns: 1fr;
+  }
+  #hu-event-demo .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: normal;
+  }
+  #hu-event-demo .tabs button {
+    padding: var(--s0);
+    min-height: 44px;
+  }
+}
+@container (max-width: 470px) {
+  #hu-event-demo .tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #hu-event-demo .journey > .row:first-child {
+    gap: 0;
+  }
+  #hu-event-demo .journey .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  #hu-event-demo .channels button {
+    flex: 1;
+    align-self: stretch;
+    padding: var(--s0);
+  }
+  #hu-event-demo .journey .next {
+    flex: 1 1 55%;
+  }
+}
+
+#hu-event-demo .journey :is(button, summary, input):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+#hu-event-demo .supper {
+  scroll-margin-top: var(--leiste-h);
 }

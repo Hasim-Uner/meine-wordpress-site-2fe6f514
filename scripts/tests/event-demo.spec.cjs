@@ -1,0 +1,96 @@
+const { test, expect } = require('@playwright/test');
+const { execFileSync } = require('node:child_process');
+const path = require('node:path');
+
+const theme = path.resolve(__dirname, '../../blocksy-child');
+async function openDemo(page, width) {
+  // The PHP test checks the locked and unlocked branches before returning the guest view.
+  const html = execFileSync('php', [path.join(__dirname, 'event-demo.php'), '--guest'], { encoding: 'utf8' });
+  await page.setViewportSize({ width, height: 850 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setContent('<!doctype html><style>body{margin:0}</style>' + html);
+  for (const name of ['system', 'event-demo']) {
+    await page.addStyleTag({ path: path.join(theme, 'assets/css', name + '.css') });
+  }
+  await page.addScriptTag({ path: path.join(theme, 'assets/js/event-demo.js') });
+}
+
+for (const [width, channel, consent] of [
+  [320, 'search', false],
+  [390, 'ad', false],
+  [736, 'search', true],
+  [1120, 'ad', true],
+]) {
+  test('Firmenabend ' + width + ' · ' + channel + ' bis zur Zahlung', async ({ page }) => {
+    const requests = [];
+    page.on('request', (request) => requests.push(request.url()));
+    await openDemo(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const next = () => field('forward').press('Enter');
+    const fits = async () =>
+      expect(
+        await page.evaluate(() => {
+          const root = document.querySelector('#hu-event-demo');
+          return root.scrollWidth <= root.clientWidth && document.documentElement.scrollWidth <= innerWidth;
+        }),
+      ).toBe(true);
+    const source = channel === 'ad' ? 'Anzeige' : 'Google-Suche';
+    await page.locator('[data-channel="' + channel + '"]').press('Space');
+    await expect(field('reservation')).toContainText(source);
+    await fits();
+    await next();
+    await expect(field('effect')).toContainText(channel === 'ad' ? 'Pasta-Idee' : 'Suche');
+    await next();
+    await field('method').locator('summary').press('Enter');
+    await expect(field('method').locator('p')).toBeVisible();
+    if (consent) await field('opt-in').press('Space');
+    await field('back').click();
+    await next();
+    expect(await field('opt-in').isChecked()).toBe(consent);
+    await next();
+    await expect(field('effect')).toContainText(consent ? 'Mit Zustimmung' : 'Ohne Zustimmung');
+    await expect(field('table-status')).toHaveText('24 Plätze angefragt');
+    await page.locator('[data-step="0"]').click();
+    await page.locator('[data-step="2"]').click();
+    await expect(field('forward')).toContainText('Zum Auftrag');
+    await fits();
+    await next();
+    await next();
+    await expect(field('origin')).toContainText(source);
+    await field('case-next').click();
+    await field('case-next').click();
+    await field(channel === 'ad' ? 'case-next' : 'case-alt').click();
+    await expect(field('deals')).toHaveText('1');
+    await field('return').click();
+    await expect(field('table-status')).toHaveText('24 Plätze gebucht');
+    await expect(field('message')).toContainText('0 € eingegangen');
+    await fits();
+    await next();
+    await field('case-next').click();
+    await field('case-alt').click();
+    await field('return').click();
+    await expect(field('example')).toContainText('800 €');
+    await next();
+    await field('case-next').click();
+    await field('return').click();
+    await expect(field('message')).toHaveText('1.200 € eingegangen');
+    await field('again').click();
+    await expect(field('table-status')).toHaveText('24 Gäste geplant');
+    expect(requests).toEqual([]);
+  });
+}
+
+test('Berlin-Test · Grenzen des Beispiels', async ({ page }) => {
+  await openDemo(page, 320);
+  await page.locator('.scenario summary').click();
+  await expect(page.locator('#hu-ed-low')).toHaveText('30');
+  await expect(page.locator('#hu-ed-high')).toHaveText('50');
+  await page.locator('#hu-ed-try-budget').click();
+  await expect(page.locator('#hu-ed-budget')).toHaveValue('1500');
+  await expect(page.locator('#hu-ed-price')).toHaveText('50,00 €');
+  await page.locator('#hu-ed-count').press('End');
+  await expect(page.locator('#hu-ed-val')).toHaveText('50');
+  await expect(page.locator('#hu-ed-price')).toHaveText('30,00 €');
+  await page.locator('#hu-ed-count').press('Home');
+  await expect(page.locator('#hu-ed-price')).toHaveText('–');
+});
