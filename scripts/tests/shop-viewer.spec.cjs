@@ -12,7 +12,7 @@ async function openShop(page, fail = false) {
   const requests = [];
   const html = execFileSync('php', [
     path.join(__dirname, 'render-page.php'), 'woocommerce', 'page-woocommerce-agentur-hannover.php',
-    'assets/css/system.css,assets/css/woocommerce-hannover.css',
+    'assets/css/system.css,assets/css/domdar.css,assets/css/woocommerce-hannover.css',
   ], { encoding: 'utf8' });
   await page.route('**/*', route => {
     const { pathname } = new URL(route.request().url());

@@ -8,8 +8,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 function hu_webdesign_faq_items() {
 	return [
 		[
-			'question' => 'Was kostet Webdesign in Hannover bei Ihnen?',
-			'answer'   => sprintf( 'Die WordPress-Website beginnt bei %1$s netto für das Grundsystem und die erste Hauptseite. Weitere Seiten kosten je nach Seitentyp ab %2$s netto. Im Rechner sehen Sie Preis und Bauzeit für Ihre Seitenzahl.', hu_freelancer_website_price(), hu_format_eur( HU_WEBSITE_PAGE_STANDARD ) ),
+			'question' => 'Was kostet eine weitere Seite?',
+			'answer'   => sprintf( 'Eine zusätzliche Standardseite kostet %1$s netto, eine Verkaufsseite %2$s netto. Im Rechner sehen Sie Preis und Bauzeit für Ihre Seitenzahl.', hu_format_eur( HU_WEBSITE_PAGE_STANDARD ), hu_format_eur( HU_WEBSITE_PAGE_SALES ) ),
 			'anchor'   => 'Rechner',
 			'target'   => hu_get_commercial_route( 'website' ) . '#angebot',
 		],
@@ -19,7 +19,15 @@ function hu_webdesign_faq_items() {
 		],
 		[
 			'question' => 'Verliere ich beim Relaunch meine Google-Positionen?',
-			'answer'   => 'Vorher prüfen wir, welche Seiten heute Besucher bringen. Jede alte Adresse bekommt eine Weiterleitung auf die passende neue Seite. Die neue Website entsteht auf einer Testumgebung und geht erst nach Ihrer Abnahme live.',
+			'answer'   => 'Positionen können sich ändern. Vor dem Relaunch prüfe ich, welche Seiten über Google Besucher bekommen. Wichtige Adressen bleiben möglichst erhalten. Bei einem Wechsel leite ich die alte URL auf die passende neue Seite weiter und teste die Weiterleitung.',
+		],
+		[
+			'question' => 'Können Sie unser Corporate Design übernehmen?',
+			'answer'   => 'Ja. Schicken Sie mir Ihr Logo, die Schriften, Farben und ein typisches Beispiel, etwa eine Broschüre. Ich zeige Ihnen am Seitenentwurf, wie sich das Erscheinungsbild auf kleine Bildschirme übertragen lässt.',
+		],
+		[
+			'question' => 'Wie werden unsere Leistungen in Google und KI-Antworten auffindbar?',
+			'answer'   => 'Ich beschreibe jede Leistung mit Einsatzgebiet, Ablauf und konkreten Beispielen. Wichtige Angaben wie Preise und Voraussetzungen stehen als lesbarer Text auf der Seite. Das hilft Suchmaschinen, Zusammenhänge zu erkennen. Über Platzierungen oder die Auswahl als Quelle für KI-Antworten entscheiden die jeweiligen Anbieter.',
 		],
 		[
 			'question' => 'Muss ich die Texte selbst schreiben?',

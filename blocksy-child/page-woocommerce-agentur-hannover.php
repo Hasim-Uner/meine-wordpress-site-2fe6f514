@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $prices  = hu_shop_prices();
+$domdar  = hu_domdar_profile();
 $results = hu_own_shop_results();
 $request = hu_get_contact_intake_url( 'project', 'woocommerce' );
 $images  = get_stylesheet_directory_uri() . '/assets/img/';
@@ -100,7 +101,7 @@ get_header();
 			</figure>
 			<dialog class="shop-dialog" aria-label="Großansicht der Tischleuchte"></dialog>
 		</div>
-		<a class="shop-proof-link" href="#beweis">Eigener Onlineshop auf Shopify <strong>Conversion-Rate von <?php echo esc_html( implode( ' auf ', $results['Conversion-Rate'] ) ); ?></strong><span aria-hidden="true">↓</span></a>
+		<a class="shop-proof-link" href="#beweis">Domdar · Mein früherer Shopify-Shop <strong>Conversion-Rate von <?php echo esc_html( implode( ' auf ', $results['Conversion-Rate'] ) ); ?></strong><span aria-hidden="true">↓</span></a>
 	</header>
 
 	<div class="blatt">
@@ -143,18 +144,27 @@ get_header();
 
 	<section class="shop-proof">
 		<div class="blatt">
-			<p class="shop-label">Eigener Onlineshop · Shopify</p>
-			<h2 id="beweis">Was sich in meinem eigenen Shop verändert hat</h2>
-			<p>Ich habe nachhaltige Produkte über meinen eigenen Shopify-Shop verkauft. Für mich zählte, wie viel eine Bestellung nach Abzug der Kosten einbrachte. Dafür habe ich an denselben Stellen angesetzt, die ich heute bei WooCommerce prüfe.</p>
+			<div class="shop-columns">
+				<div>
+					<p class="shop-label">Domdar · Mein früherer Shopify-Shop</p>
+					<h2 id="beweis">Wie viel bleibt pro Bestellung?</h2>
+					<p>Ich verkaufte nachhaltige Haushaltsprodukte. Bei meinen luftdichten Vorratsgläsern aus Borosilikatglas konnte der Kunde zwischen Kork und Bambus wählen. Für mich als Händler kam eine zweite Frage dazu. Lohnt es sich, die Gläser einzeln zu bewerben oder als Set?</p>
+				</div>
+				<div>
+					<?php get_template_part( 'template-parts/domdar' ); ?>
+					<a href="<?php echo esc_url( $domdar['instagram'] ); ?>" data-track-action="shop_domdar_instagram" data-track-category="proof" data-track-section="shop_proof">Neue Bildentwürfe · Domdar auf Instagram ↗</a>
+				</div>
+			</div>
 			<dl>
 				<?php foreach ( $results as $metric => $values ) : ?>
 					<div><dt><?php echo esc_html( $metric ); ?></dt><dd><span><?php echo esc_html( $values[0] ); ?></span> → <b><?php echo esc_html( $values[1] ); ?></b></dd></div>
 				<?php endforeach; ?>
 			</dl>
 			<div class="shop-columns">
-				<p>Die Seiten luden schneller, an der Kasse gab es weniger Schritte. Ich beschrieb die Produkte genauer und zeigte bessere Bilder. Im Warenkorb bot ich Sets und passende Ergänzungen an.</p>
-				<p>Direkt nach dem Kauf gab es ein Folgeangebot, fürs Newsletter-Abo einen Rabatt. Bei E-Mails und bezahlten Anzeigen rechnete ich mit der Marge pro Bestellung.</p>
+				<p>Ich überarbeitete Fotos und Produkttexte für die Suche, bot Sets an und verkürzte den Weg durch die Kasse. Nach dem Kauf folgten passende Angebote per E-Mail.</p>
+				<p>Mit Server-Side-Tracking erfasste ich Bestellungen. Für Anzeigen und Newsletter-Rabatte rechnete ich aus, wie viel Marge nach dem Verkauf blieb. Genau diese Rechnung prüfe ich heute auch bei WooCommerce.</p>
 			</div>
+			<p class="shop-source"><?php echo esc_html( $domdar['note'] ); ?></p>
 			<a href="<?php echo esc_url( home_url( '/hasim-uener/' ) ); ?>">Mehr über meine Erfahrung als Shopbetreiber</a>
 		</div>
 	</section>
