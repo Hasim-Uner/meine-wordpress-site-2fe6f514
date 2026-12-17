@@ -438,6 +438,10 @@ function hu_funnel_context() {
 		$reader  = hu_funnel_reader_dossier( $slug );
 		$dossier = $reader['matched'] ? $reader['slug'] : '';
 
+		if ( function_exists( 'hu_is_agency_outsourcing_article' ) && hu_is_agency_outsourcing_article() ) {
+			return [ 'mode' => 'leser', 'door' => 'aufgabe', 'route' => 'whitelabel' ];
+		}
+
 		if ( in_array( $slug, hu_funnel_portal_post_slugs(), true ) ) {
 			return [ 'mode' => 'leser', 'door' => 'sofort', 'route' => 'energy' ];
 		}

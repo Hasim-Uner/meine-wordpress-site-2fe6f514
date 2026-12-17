@@ -297,7 +297,8 @@ unter „Weiterarbeiten“; die vorhandenen Abschnittsmarker
   Hannover-Seite ist hier kein nächster Schritt.
 - `/wordpress-projekte-auslagern/`: primär White-Label-Zusammenarbeit,
   sekundär die konkrete Aufgabe unter `/whitelabel-retainer/?case=aufgabe#aufgabe`.
-  Beide Wege bleiben im Agenturkontext.
+  Im Kopf steht der Test-Sprint. Unter dem Beitrag stehen die Leistungen des Sprints
+  (`#test-sprint`) und die Aufgabenbeschreibung (`cta_footer_whitelabel_task`).
 
 Auf `/conversion-optimierung/` kann der Besucher direkt am Fallbeleg eine
 Analyse anfragen (`cro_offer_proof_analysis`, Kategorie `lead_gen`, Abschnitt
@@ -642,6 +643,7 @@ Menüs, `fokus` den Marktcheck-Einstieg der Solar-Seite):
 | `/ga4-tracking-setup/`, `/server-side-tracking-b2b/` | voll | Tracking anfragen | „ab“ Messung-Setup | `/kontakt/?type=project&focus=tracking` | `nav_header_door_tracking` |
 | White-Label | voll | Test-Sprint anfragen | Test-Sprint | `/whitelabel-retainer/#aufgabe` | `nav_header_door_whitelabel` |
 | Portal-Einordnungen (Checkfox, Aroundhome, Wattfox, DAA) | leser | Sofortkontakt | Sofortkontakt-Setup | `/kontakt/?type=project&focus=sofortkontakt` | `nav_header_door_sofortkontakt` |
+| `/wordpress-projekte-auslagern/` | leser | Test-Sprint anfragen | Sprintpreis | `/whitelabel-retainer/#aufgabe` | `nav_header_door_whitelabel` |
 | B2B-Kampagnenratgeber (`hu_is_b2b_campaign_article`) | leser | Projekt anfragen | kein Betrag | `/kontakt/?type=project` | `nav_header_project` |
 | Übrige Beiträge, Dossier „Leadgenerierung“ | leser | Marktcheck | Marktcheck-Preis | `…/#marktcheck` | `nav_header_door_marktcheck` |
 | Übrige Beiträge, Dossier „Tracking“ | leser | Tracking anfragen | „ab“ Messung-Setup | wie oben | `nav_header_door_tracking` |

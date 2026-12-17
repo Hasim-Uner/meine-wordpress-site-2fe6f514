@@ -188,6 +188,9 @@ get_template_part( 'template-parts/blog-header' );
 		}
 
 		if ( $is_agency_outsourcing ) {
+			$article_context['eyebrow']         = __( 'Für Agenturen', 'blocksy-child' );
+			$article_context['title']           = __( 'Welche Aufgabe möchten Sie abgeben?', 'blocksy-child' );
+			$article_context['text']            = __( 'Sie behalten den Kundenkontakt. Ich übernehme die vereinbarte WordPress-Aufgabe und dokumentiere die Umsetzung für Ihr Team.', 'blocksy-child' );
 			$article_context['primary_label']   = __( 'White-Label-Zusammenarbeit ansehen', 'blocksy-child' );
 			$article_context['primary_url']     = $whitelabel_route_url;
 			$article_context['secondary_label'] = __( 'Aufgabe für Ihr Kundenprojekt beschreiben', 'blocksy-child' );
@@ -444,6 +447,15 @@ get_template_part( 'template-parts/blog-header' );
 
 		<?php if ( ! $is_provider_decision_request ) : ?>
 			<?php set_query_var( 'related_heading', __( 'Das könnte Sie auch interessieren', 'blocksy-child' ) ); set_query_var( 'related_count', 3 ); set_query_var( 'related_type', 'post' ); get_template_part( 'template-parts/related-content' ); ?>
+			<?php
+			if ( $is_agency_outsourcing ) {
+				set_query_var( 'cta_heading', __( 'Sie haben ein Kundenprojekt im Blick?', 'blocksy-child' ) );
+				set_query_var( 'cta_text', __( 'Schicken Sie mir die Aufgabe, den gewünschten Termin und die Kriterien für die Abnahme. Kundennamen können Sie weglassen.', 'blocksy-child' ) );
+				set_query_var( 'cta_url', $article_context['secondary_url'] );
+				set_query_var( 'cta_button_text', __( 'White-Label-Aufgabe beschreiben', 'blocksy-child' ) );
+				set_query_var( 'cta_action', 'cta_footer_whitelabel_task' );
+			}
+			?>
 			<?php get_template_part( 'template-parts/footer-cta' ); ?>
 		<?php endif; ?>
 	<?php endwhile; ?>

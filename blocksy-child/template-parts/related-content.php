@@ -135,6 +135,11 @@ if ( 'post' === $related_type && is_singular( 'post' ) && ! empty( $category_ids
 			'label' => __( 'Landingpage für Ihre Kampagne erstellen lassen', 'blocksy-child' ),
 			'url'   => hu_get_commercial_route( 'landingpage' ),
 		];
+	} elseif ( 'wordpress-projekte-auslagern' === $post_slug ) {
+		$primary_link = [
+			'label' => __( 'Umfang und Preis des WordPress-Test-Sprints', 'blocksy-child' ),
+			'url'   => hu_get_commercial_route( 'whitelabel' ) . '#test-sprint',
+		];
 	} elseif ( 'design-ist-mehr-als-aesthetik' === $post_slug ) {
 		$primary_link = [
 			'label' => __( 'Arbeitsproben für Webdesign in Hannover', 'blocksy-child' ),

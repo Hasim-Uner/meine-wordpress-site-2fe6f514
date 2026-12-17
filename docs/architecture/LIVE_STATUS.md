@@ -18,6 +18,8 @@ Abschnitt anzuhängen; der Verlauf gehört in Commit-Nachrichten.
 
 Die B2B-Ratgeber zu Meta Ads und Owned Leads verwenden im Lesekopf die
 Projektanfrage. Das Dossier und die Wege der PV-Portale bleiben erhalten.
+Der Beitrag zum Auslagern von WordPress-Projekten führt im Kopf und am
+Artikelende zur White-Label-Aufgabe.
 Der Kostenratgeber für Wartung führt zur Wartung und zur Übernahme, der für
 Server-Side Tracking zum Angebot und zum Paketvergleich. Der Designartikel
 und das E3-Projekt verweisen auf die Arbeitsproben unter

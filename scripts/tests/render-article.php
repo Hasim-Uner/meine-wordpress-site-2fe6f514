@@ -76,7 +76,7 @@ $doubles = [
 	'get_post' => static function ( ...$a ) { return null; },
 	'wp_parse_args' => static function ( $args, $defaults = [] ) { return array_merge( (array) $defaults, (array) $args ); },
 	'wp_create_nonce' => static function ( ...$a ) { return ''; },
-	'set_query_var' => static function ( ...$a ) { return ''; },
+	'set_query_var' => static function ( $key, $value ) { $GLOBALS['nav_test_query_vars'][ $key ] = $value; },
 	'get_query_var' => static function ( ...$a ) { return ''; },
 	'wp_reset_postdata' => static function ( ...$a ) { return ''; },
 	'is_single'             => static function ( $slug = '' ) { return '' === $slug || $slug === $GLOBALS['nav_test']['post']['slug']; },

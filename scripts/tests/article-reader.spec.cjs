@@ -320,3 +320,11 @@ for (const [slug, [primary, secondary, related]] of Object.entries({
     )).toBe(true);
   });
 }
+
+test('agency reader: header, scope and closing action stay on the white-label route', async ({ page }) => {
+  await open(page, 'wordpress-projekte-auslagern', 360);
+  const agency = 'https://hasimuener.de/whitelabel-retainer/';
+  await expect(page.locator('header.leiste [data-door="aufgabe"]')).toHaveAttribute('href', agency + '#aufgabe');
+  await expect(page.locator('[data-track-action="related_primary_service_click"]')).toHaveAttribute('href', agency + '#test-sprint');
+  await expect(page.locator('.nexus-footer-cta__btn')).toHaveAttribute('href', agency + '?case=aufgabe#aufgabe');
+});
