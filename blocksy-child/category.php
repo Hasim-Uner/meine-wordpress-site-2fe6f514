@@ -2,7 +2,7 @@
 /**
  * Editorial category archive in the shared Gutachten design system.
  *
- * SEO ownership, deep links and route-aware next steps stay unchanged. The
+ * Deep links connect each dossier to its specialist offers. The
  * template only replaces the legacy blog shell with the global site header and
  * the same document grammar used by the homepage.
  *
@@ -23,7 +23,7 @@ $primary_urls       = function_exists( 'nexus_get_primary_public_url_map' ) ? ne
 $audit_url          = $primary_urls['audit'] ?? ( function_exists( 'nexus_get_audit_url' ) ? nexus_get_audit_url() : home_url( '/solar-waermepumpen-leadgenerierung/#marktcheck' ) );
 $agentur_url        = $primary_urls['agentur'] ?? home_url( '/wordpress-agentur-hannover/' );
 $seo_url            = $primary_urls['seo'] ?? trailingslashit( $agentur_url ) . '#zusammenarbeit';
-$cro_url            = $primary_urls['cro'] ?? home_url( '/#angebot-funnel' );
+$cro_url            = $primary_urls['conversion'] ?? home_url( '/conversion-optimierung/' );
 $tracking_url       = home_url( '/server-side-tracking-b2b/' );
 $portal_url         = home_url( '/solar-leads-kaufen-alternative/#vergleich' );
 $cpl_url            = home_url( '/solar-leads-kosten-studie/#cpo' );
@@ -64,16 +64,16 @@ $category_deep_link_map = [
 		[ 'label' => 'Kosten pro Anfrage und Auftrag', 'url' => $cpl_url ],
 	],
 	'wordpress-performance' => [
-		[ 'label' => 'Core Web Vitals', 'url' => $primary_urls['cwv'] ?? home_url( '/wordpress-agentur-hannover/#zusammenarbeit' ) ],
+		[ 'label' => 'WordPress-Wartung', 'url' => $primary_urls['wartung'] ?? home_url( '/wordpress-wartung/' ) ],
 		[ 'label' => 'Technisches SEO', 'url' => $seo_url ],
 	],
 	'tracking' => [
 		[ 'label' => 'Server-Side Tracking', 'url' => $tracking_url ],
-		[ 'label' => 'CRO-System', 'url' => $cro_url ],
+		[ 'label' => 'Conversion-Tracking mit GA4', 'url' => $primary_urls['tracking'] ?? home_url( '/ga4-tracking-setup/' ) ],
 	],
 	'cro' => [
-		[ 'label' => 'CRO-System', 'url' => $cro_url ],
-		[ 'label' => 'Technisches SEO', 'url' => $seo_url ],
+		[ 'label' => 'Conversion-Optimierung für B2B', 'url' => $cro_url ],
+		[ 'label' => 'Landingpage erstellen lassen', 'url' => $primary_urls['landingpage'] ?? home_url( '/landingpage-erstellen-lassen/' ) ],
 	],
 ];
 
@@ -86,14 +86,14 @@ $is_energy_category = 'leadgenerierung' === $current_term_slug;
 
 $category_cta = $is_energy_category
 	? [
-		'title' => 'Von der Analyse zur eigenen Anfrage-Infrastruktur.',
-		'text'  => 'Der regionale Marktcheck prüft, ob Zielgebiet, Vertrieb, Website und Projektwerte für ein eigenes Anfragesystem tragfähig sind.',
+		'title' => 'Lohnt sich ein eigener Anfrageweg in Ihrer Region?',
+		'text'  => 'Für Solar- und Wärmepumpenbetriebe prüfe ich, wie gut Einzugsgebiet, Angebot und Vertrieb zusammenpassen.',
 		'label' => 'Regionalen Marktcheck starten',
 		'url'   => $audit_url,
 	]
 	: [
-		'title' => 'Das Thema auf der eigenen Website sauber lösen.',
-		'text'  => 'Wenn WordPress, Tracking, SEO oder Conversion nicht isoliert betrachtet werden sollen, reicht eine kurze Beschreibung des aktuellen Problems.',
+		'title' => 'Was möchten Sie an Ihrer Website ändern?',
+		'text'  => 'Beschreiben Sie kurz, was heute passiert und welches Ergebnis Sie sich wünschen.',
 		'label' => 'Projekt anfragen',
 		'url'   => $project_url,
 	];
@@ -221,8 +221,8 @@ $category_cta = $is_energy_category
 					</div>
 					<aside class="marg">
 						<div class="note">
-							<span class="label">Routing</span>
-							<?php echo esc_html( $is_energy_category ? 'Energie-Intent bleibt im Marktcheck-Funnel.' : 'Fachlicher Intent führt in die direkte Projektanfrage.' ); ?>
+							<span class="label">Für den Start</span>
+							<?php echo esc_html( $is_energy_category ? 'In welcher Region installieren Sie und welche Anlagen bieten Sie an?' : 'Wenn es um eine bestehende Seite geht, schicken Sie den Link gerne mit.' ); ?>
 						</div>
 					</aside>
 				</div>

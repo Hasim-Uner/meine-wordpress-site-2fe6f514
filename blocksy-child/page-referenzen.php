@@ -84,6 +84,9 @@ get_header();
 							<li><?php echo esc_html( $work ); ?></li>
 						<?php endforeach; ?>
 					</ul>
+					<?php if ( 'e3-new-energy' === $project['id'] ) : ?>
+						<p><a class="satzlink" href="<?php echo esc_url( home_url( '/webdesign-hannover/#arbeiten' ) ); ?>" data-track-action="references_e3_webdesign" data-track-category="proof" data-track-section="reference_e3-new-energy">So führt die E3-Website zum Anfrageformular</a></p>
+					<?php endif; ?>
 					<a class="textlink" href="<?php echo esc_url( $project['url'] ); ?>" target="_blank" rel="noopener noreferrer" data-track-action="references_visit_<?php echo esc_attr( $project['id'] ); ?>" data-track-category="trust" data-track-section="reference_<?php echo esc_attr( $project['id'] ); ?>">Website ansehen <span aria-hidden="true">↗</span><span class="nur-vorlesen"> (<?php echo esc_html( $project['name'] ); ?>, öffnet in neuem Tab)</span></a>
 				</div>
 			</div>

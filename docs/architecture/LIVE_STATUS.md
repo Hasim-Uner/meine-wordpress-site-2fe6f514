@@ -14,6 +14,20 @@ liegt in der Git-History: `git show ad69c5c:docs/architecture/LIVE_STATUS.md`.
 Neue Einträge ersetzen den betroffenen Absatz, statt oben einen datierten
 Abschnitt anzuhängen; der Verlauf gehört in Commit-Nachrichten.
 
+## Interne Verweise im Theme
+
+Die B2B-Ratgeber zu Meta Ads und Owned Leads verwenden im Lesekopf die
+Projektanfrage. Das Dossier und die Wege der PV-Portale bleiben erhalten.
+Der Kostenratgeber für Wartung führt zur Wartung und zur Übernahme, der für
+Server-Side Tracking zum Angebot und zum Paketvergleich. Der Designartikel
+und das E3-Projekt verweisen auf die Arbeitsproben unter
+`/webdesign-hannover/#arbeiten`. Die PV-Fallstudie bietet im Preisabschnitt
+einen separaten Weg zur laufenden Meta-Ads-Betreuung. Das Glossar verwendet
+fachliche Leistungsziele für die Karten und den CRO-Alias.
+
+Das beschreibt den Code. Die Live-Abnahme dieser Änderungen einschließlich
+Glossar-Synchronisierung steht aus.
+
 ## Grundlage und Grenzen
 
 - Paket 2 (Referenzen und fokussierte Navigation, PR #587), Paket 3

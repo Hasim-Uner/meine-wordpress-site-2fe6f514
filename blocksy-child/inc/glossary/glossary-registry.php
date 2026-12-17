@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string
  */
 function nexus_get_glossary_registry_version() {
-	return '2026-12-04-glossary-v11-relaunch';
+	return '2026-12-17-glossary-v12-service-links';
 }
 
 /**

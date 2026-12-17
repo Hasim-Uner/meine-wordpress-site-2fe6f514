@@ -113,6 +113,13 @@ $services = [
 		'track'  => 'agentur_to_website_offer',
 	],
 	[
+		'url'    => home_url( '/webdesign-hannover/' ),
+		'label'  => 'Gestaltung',
+		'title'  => 'Webdesign in Hannover',
+		'detail' => 'Arbeitsproben zu Seitenaufbau, Navigation und Formularen.',
+		'track'  => 'agentur_to_webdesign',
+	],
+	[
 		'key'    => 'takeover',
 		'label'  => 'Bestand',
 		'title'  => 'Bestehende Website übernehmen',
@@ -381,7 +388,7 @@ get_header();
 				<p class="agentur-label">04 · Arbeit am Bestand</p>
 				<h2 id="woocommerce-titel">Bestehende WooCommerce-Shops weiterentwickeln.</h2>
 				<p>Ihr Shop läuft bereits. Ich prüfe, ob Käufe korrekt gemessen werden, behebe technische Hürden in Warenkorb und Checkout und übernehme die Wartung. Änderungen werden vor dem Livegang auf Staging geprüft.</p>
-				<p class="agentur-shop-grenze">Shop-Neubauten und große Shop-Projekte gehören nicht zu diesem Angebot. Den Umfang klären wir anhand Ihres bestehenden Shops, seiner Plugins und Schnittstellen.</p>
+				<p class="agentur-shop-grenze">Den Umfang klären wir anhand Ihres bestehenden Shops, seiner Plugins und Schnittstellen. Sie planen einen neuen Shop? Hier finden Sie mein Angebot für <a class="satzlink" href="<?php echo esc_url( home_url( '/woocommerce-agentur-hannover/#neubau' ) ); ?>" data-track-action="agentur_to_woocommerce_new" data-track-category="internal_link">WooCommerce-Neubau und Relaunch</a>.</p>
 				<div class="ausgang">
 					<a class="tun still" href="<?php echo esc_url( $shop_contact_url ); ?>" data-track-action="cta_agentur_woocommerce_project" data-track-category="lead_gen">Bestehenden Shop prüfen lassen <span class="pf" aria-hidden="true">→</span></a>
 				</div>

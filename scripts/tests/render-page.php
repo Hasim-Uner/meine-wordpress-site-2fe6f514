@@ -36,6 +36,10 @@ if ( 'page-meta-ads-solar-betreuung.php' === $template ) {
 	require_once get_stylesheet_directory() . '/inc/meta-ads-solar.php';
 }
 
+if ( 'page-wordpress-agentur.php' === $template ) {
+	require_once get_stylesheet_directory() . '/inc/snippets.php';
+}
+
 if ( 'page-woocommerce-agentur-hannover.php' === $template ) {
 	require_once get_stylesheet_directory() . '/inc/woocommerce-hannover.php';
 }

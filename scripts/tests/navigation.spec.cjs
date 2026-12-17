@@ -11,6 +11,8 @@ const types = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/wo
 const rendered = {};
 const pageTemplates = {
   webdesign: ['page-webdesign-hannover.php', 'assets/css/system.css,assets/css/domdar.css,assets/css/webdesign-hannover.css'],
+  agentur_local: ['page-wordpress-agentur.php', 'assets/css/system.css,assets/css/agentur-decision.css'],
+  case_offer: ['page-case-study-solar.php', 'assets/css/system.css,assets/css/e3-case-v2.css'],
   references: ['page-referenzen.php', 'assets/css/system.css,assets/css/domdar.css,assets/css/referenzen.css'],
   takeover: ['page-wordpress-website-uebernehmen.php', 'assets/css/system.css,assets/css/wordpress-uebernahme.css'],
   technical_seo: ['page-technisches-seo-wordpress.php', 'assets/css/system.css,assets/css/technisches-seo.css'],
@@ -19,7 +21,7 @@ const html = context => {
   if (rendered[context]) return rendered[context];
   if (context === 'seo_guide') return (rendered[context] = execFileSync('php', [path.join(__dirname, 'render-article.php'), 'technisches-seo-performance-fundament', 'assets/css/design-system.css,assets/css/system.css,assets/css/single.css,assets/css/single-editorial.css,assets/css/seo-cornerstone.css,assets/css/article-reader-body.css,assets/css/article-reader-toc.css,assets/css/single-reader-unified.css'], { encoding: 'utf8' }));
   const output = execFileSync('php', pageTemplates[context]
-    ? [path.join(__dirname, 'render-page.php'), context, ...pageTemplates[context]]
+    ? [path.join(__dirname, 'render-page.php'), context === 'case_offer' ? 'case_study' : context, ...pageTemplates[context]]
     : [path.join(__dirname, 'render-navigation.php'), context], { encoding: 'utf8' });
   if (context === 'webdesign') {
     return (rendered[context] = output.replace('</body>', '<script src="/wp-content/themes/blocksy-child/assets/js/leiste.js"></script><script src="/wp-content/themes/blocksy-child/assets/js/webdesign-hannover.js"></script></body>'));
@@ -628,6 +630,7 @@ for (const width of [390, 1280]) {
     await open(page, 'references', { width, height: 900 });
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     await expect(page.locator('#e3-new-energy, #civaka-azad')).toHaveCount(2);
+    await expect(page.locator('#e3-new-energy [data-track-action="references_e3_webdesign"]')).toHaveAttribute('href', 'https://hasimuener.de/webdesign-hannover/#arbeiten');
     await expect(page.locator('#e3-new-energy a[target="_blank"]')).toHaveAttribute('href', 'https://e3-newenergy.de/');
     await expect(page.locator('#civaka-azad a[target="_blank"]')).toHaveAttribute('href', 'https://civaka-azad.org/');
     await expect(page.locator('#e3-new-energy')).not.toContainText(/\d[\d.,]*\s*(?:%|€)|1\.750/);
@@ -893,3 +896,24 @@ test('webdesign: readable example and working FAQ without scripts', async ({ bro
   await expect(page.locator('.wd-faq details[open]')).toHaveCount(1);
   await page.close();
 });
+
+for (const [context, links] of Object.entries({
+  agentur_local: {
+    agentur_to_webdesign: '/webdesign-hannover/',
+    agentur_to_woocommerce_new: '/woocommerce-agentur-hannover/#neubau',
+  },
+  case_offer: {
+    case_to_meta_ads_solar: '/meta-ads-solar-betreuung/',
+    cta_case_study_to_diagnostic_request: '/solar-waermepumpen-leadgenerierung/#marktcheck',
+  },
+})) {
+  test(`context links: ${context} keeps distinct project paths`, async ({ page }) => {
+    await open(page, context, { width: 360, height: 800 });
+    for (const [action, target] of Object.entries(links)) {
+      const link = page.locator(`main [data-track-action="${action}"]`);
+      await expect(link).toHaveAttribute('href', new URL(target, page.url()).href);
+      await expect(link).toBeVisible();
+      expect(await link.evaluate(a => [...a.getClientRects()].every(r => r.left >= 0 && r.right <= innerWidth))).toBe(true);
+    }
+  });
+}

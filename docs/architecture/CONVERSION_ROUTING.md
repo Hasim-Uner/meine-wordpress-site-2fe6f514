@@ -34,7 +34,7 @@ A page can remain the canonical SEO destination for its query while its CTA rout
 | `/wordpress-agentur-hannover/` | Local `wordpress agentur hannover` search intent | Local SEO acquisition + decision hub: Agenturmodell vs. direkte Verantwortung | Project request without preset focus (`hu_get_navigation_project_request_url()`, since 2026-09-26) | Context owners: Website, Conversion Tracking, Conversion-Optimierung; proof: public references `/#referenzen` and case study |
 | `/technisches-seo-wordpress/` | Bestehende WordPress-Website mit technischem SEO-Problem | Befund, separat vereinbarte Korrektur und dokumentierte Abnahme | `SEO-Projekt anfragen` → `/kontakt/?type=project&focus=seo` | Fachartikel, eigenes prüfbares Arbeitsbeispiel, alternative Angebote nach Anlass |
 | `/wordpress-wartung/` | Unternehmen mit bestehender WordPress-Website, die laufende Wartung suchen | WordPress-Wartung mit Anfrage-Test: Monatspreise für Website und WooCommerce, Ausfall-Reaktion werktags, Übernahme-Check angerechnet | `Wartung anfragen` → `/kontakt/?type=project&focus=wartung`; Positionen hero/price/close | Interaktiver Anfrage-Test im Hero, Status des wöchentlichen Monitors für hasimuener.de, Link zu `/anfrage-monitor/` (noindex), Beispiel eines privaten Monatsberichts und Ratgeber zu Wartungskosten |
-| `/meta-ads-solar-betreuung/` | PV-Betriebe mit eigenem Vertrieb und laufenden Meta-Kampagnen, die die Betreuung übergeben wollen (route `meta_ads_solar`, seit 2026-12-12) | Laufende Betreuung von Facebook- und Instagram-Kampagnen mit monatlicher Entscheidung zusammen mit dem Vertrieb; kein öffentlicher Preis | `Betreuung besprechen` → `/kontakt/?type=project&focus=meta_ads_betreuung` (`cta_meta_solar_hero_request`, `cta_meta_solar_handover_request`, `cta_meta_solar_close_request`); Leser einer Akquise-Mail dürfen direkt auf die Mail antworten | Beispielbericht (`meta_solar_hero_to_report`), PV-Referenzfall (`meta_solar_hero_case`, `meta_solar_case_link`), Werdegang (`meta_solar_work_about`), Mail/Telefon im Abschluss (`meta_solar_close_mail`, `meta_solar_close_phone`); Druck des Übergabeprotokolls (`meta_solar_handover_print`). Bewusste Energie-Ausnahme: kein Marktcheck-Weg, weil der Leser schon Kampagnen fährt und keine Marktdiagnose sucht. Eingänge von `/performance-marketing/` (`perf_proof_meta_ads_solar`) und aus dem Fußverzeichnis (`cta_footer_nav_meta_ads_solar`). Kein Eintrag im Hauptmenü oder im Türregister |
+| `/meta-ads-solar-betreuung/` | PV-Betriebe mit eigenem Vertrieb und laufenden Meta-Kampagnen, die die Betreuung übergeben wollen (route `meta_ads_solar`, seit 2026-12-12) | Laufende Betreuung von Facebook- und Instagram-Kampagnen mit monatlicher Entscheidung zusammen mit dem Vertrieb; kein öffentlicher Preis | `Betreuung besprechen` → `/kontakt/?type=project&focus=meta_ads_betreuung` (`cta_meta_solar_hero_request`, `cta_meta_solar_handover_request`, `cta_meta_solar_close_request`); Leser einer Akquise-Mail dürfen direkt auf die Mail antworten | Beispielbericht (`meta_solar_hero_to_report`), PV-Referenzfall (`meta_solar_hero_case`, `meta_solar_case_link`), Werdegang (`meta_solar_work_about`), Mail/Telefon im Abschluss (`meta_solar_close_mail`, `meta_solar_close_phone`); Druck des Übergabeprotokolls (`meta_solar_handover_print`). Bewusste Energie-Ausnahme: kein Marktcheck-Weg, weil der Leser schon Kampagnen fährt und keine Marktdiagnose sucht. Eingänge aus dem Angebotsabschnitt der PV-Fallstudie (`case_to_meta_ads_solar`), von `/performance-marketing/` (`perf_proof_meta_ads_solar`) und aus dem Fußverzeichnis (`cta_footer_nav_meta_ads_solar`). Kein Eintrag im Hauptmenü oder im Türregister |
 | `/wordpress-website-uebernehmen/` | Unternehmen mit bestehender WordPress-Website | Übernahme-Check, danach abgegrenzte Weiterentwicklung | `Übernahme-Check anfragen` → `/kontakt/?type=project&focus=takeover` | E3-Projektbeleg, Website-/Relaunch-Angebot und leiser Agenturweg |
 | `/referenzen/` | WordPress-Referenzen und Projektbelege | Kompakte Projektfälle aus dem Referenzkanon, ohne vertrauliche Kennzahlen | Allgemeine Projektanfrage; Agentur-Zweitweg | Neue eigenständige Übersicht; bestehende Ergebnisse-Redirects bleiben erhalten |
 | `/ergebnisse/` | Retired proof hub (since 2026-09-25) | 301 to `/case-study-solar-leadgenerierung/`; excluded from sitemap and `llms.txt` | none | Menu item „Referenzen“ → `/referenzen/`; route `results` → case study |
@@ -282,6 +282,15 @@ Kontext vor den allgemeinen Dossier-Zielen. Dieselben Ziele erscheinen
 unter „Weiterarbeiten“; die vorhandenen Abschnittsmarker
 `article_context_bridge` und `article_next_steps` bleiben erhalten.
 
+- `/meta-ads-fuer-b2b/` und `/owned-leads-statt-ad-miete/` behalten das
+  Dossier Leadgenerierung. Für diese beiden B2B-Ratgeber gilt die Projekttür
+  im Kopf. Die Kontextlinks führen zu Performance Marketing und GA4, der
+  Service-Link unter dem Artikel zum Landingpage-Angebot.
+- `/b2b-landingpage-optimieren/` trennt die Analyse einer bestehenden Strecke
+  vom Auftrag für eine neue Landingpage. Das CRO-Archiv bietet beide Wege.
+- `/wordpress-wartung-kosten/` führt zur Wartung und zum Übernahme-Check.
+  `/server-side-tracking-kosten/` und `/server-side-tracking-gtm/` führen zur
+  Server-Side-Leistung und zum Paketvergleich auf `/ga4-tracking-setup/#messleiter`.
 - `/wordpress-seo-keine-anfragen/`: primär Umfang und Preis der
   Anfragesystem-Analyse auf `/conversion-optimierung/`, sekundär
   `hu_get_contact_intake_url('analysis', 'conversion')`. Die lokale
@@ -633,6 +642,7 @@ Menüs, `fokus` den Marktcheck-Einstieg der Solar-Seite):
 | `/ga4-tracking-setup/`, `/server-side-tracking-b2b/` | voll | Tracking anfragen | „ab“ Messung-Setup | `/kontakt/?type=project&focus=tracking` | `nav_header_door_tracking` |
 | White-Label | voll | Test-Sprint anfragen | Test-Sprint | `/whitelabel-retainer/#aufgabe` | `nav_header_door_whitelabel` |
 | Portal-Einordnungen (Checkfox, Aroundhome, Wattfox, DAA) | leser | Sofortkontakt | Sofortkontakt-Setup | `/kontakt/?type=project&focus=sofortkontakt` | `nav_header_door_sofortkontakt` |
+| B2B-Kampagnenratgeber (`hu_is_b2b_campaign_article`) | leser | Projekt anfragen | kein Betrag | `/kontakt/?type=project` | `nav_header_project` |
 | Übrige Beiträge, Dossier „Leadgenerierung“ | leser | Marktcheck | Marktcheck-Preis | `…/#marktcheck` | `nav_header_door_marktcheck` |
 | Übrige Beiträge, Dossier „Tracking“ | leser | Tracking anfragen | „ab“ Messung-Setup | wie oben | `nav_header_door_tracking` |
 | Übrige Beiträge, sonst | leser | Projekt anfragen | kein Betrag | wie oben | `nav_header_project` |
@@ -732,7 +742,7 @@ agency|energy` entfallen; ältere Zeitreihen enden am 2026-10-01.
 Die eigene Route wird nicht mehr ausgeblendet, sondern markiert (3-px-Kante in
 `--stempel`, Etikett „Ihr Weg“); `hu_funnel_context()` liefert sie (beide
 Tracking-Seiten zählen als Tracking; Fallstudie, Portal-Einordnungen und das
-Dossier „Leadgenerierung“ als Energie; Dossier „Tracking“ als Tracking). Auf
+Dossier „Leadgenerierung“ außer den beiden B2B-Kampagnenratgebern als Energie; Dossier „Tracking“ als Tracking). Auf
 der Seite, die den Anker besitzt, zeigt die Tür auf den Anker der Seite
 (White-Label-Seite: `#aufgabe`). Solar hat keine Zeile im globalen Register. Auf der Startseite bleibt es
 wegen der eigenen Nebenwege und des Abschlusses weg; auf `/kontakt/` ebenso, die

@@ -56,7 +56,6 @@ get_template_part( 'template-parts/blog-header' );
 		$energy_url   = function_exists( 'nexus_get_energy_systems_url' ) ? nexus_get_energy_systems_url() : home_url( '/solar-waermepumpen-leadgenerierung/' );
 		$agentur_url  = $primary_urls['agentur'] ?? home_url( '/wordpress-agentur-hannover/' );
 		$seo_url      = $primary_urls['seo'] ?? home_url( '/technisches-seo-wordpress/' );
-		$cro_url      = $primary_urls['cro'] ?? home_url( '/#angebot-funnel' );
 		$tracking_url = home_url( '/server-side-tracking-b2b/' );
 		$portal_url   = home_url( '/solar-leads-kaufen-alternative/#vergleich' );
 		$cpl_url      = home_url( '/solar-leads-kosten-studie/#cpo' );
@@ -116,6 +115,16 @@ get_template_part( 'template-parts/blog-header' );
 				$article_context['secondary_label'] = __( 'Lohnt sich ein eigener Anfrageweg? Marktcheck', 'blocksy-child' );
 				$article_context['secondary_url'] = $audit_url;
 			}
+		} elseif ( hu_is_b2b_campaign_article( $post_slug ) ) {
+			$article_context = [
+				'eyebrow'         => __( 'B2B-Kampagnen', 'blocksy-child' ),
+				'title'           => __( 'Welche Anzeigen bringen Ihrem Vertrieb passende Anfragen?', 'blocksy-child' ),
+				'text'            => __( 'Wenn die Herkunft der Anfragen unklar ist, prüfen Sie zuerst die Messung. Steht die Zuordnung, können Sie Kampagnen und Zielseiten nach der Qualität der Anfragen beurteilen.', 'blocksy-child' ),
+				'primary_label'   => __( 'Performance Marketing für B2B', 'blocksy-child' ),
+				'primary_url'     => $primary_urls['performance_marketing'] ?? home_url( '/performance-marketing/' ),
+				'secondary_label' => __( 'Conversion-Tracking einrichten lassen', 'blocksy-child' ),
+				'secondary_url'   => hu_get_commercial_route( 'tracking_setup' ),
+			];
 		} elseif ( array_intersect( [ 'markteinordnung', 'owned-leads' ], $post_cat_slugs ) ) {
 			$article_context = [
 				'eyebrow'         => __( 'Portal-Abhängigkeit', 'blocksy-child' ),
@@ -126,22 +135,42 @@ get_template_part( 'template-parts/blog-header' );
 				'secondary_label' => __( 'Kosten pro Anfrage und Auftrag ansehen', 'blocksy-child' ),
 				'secondary_url'   => $cpl_url,
 			];
-		} elseif ( in_array( 'tracking', $post_cat_slugs, true ) ) {
+		} elseif ( 'server-side-tracking-kosten' === $post_slug || in_array( 'tracking', $post_cat_slugs, true ) ) {
 			$article_context = [
 				'eyebrow'         => __( 'Tracking & Daten', 'blocksy-child' ),
-				'title'           => __( 'Tracking ist nur wertvoll, wenn daraus bessere Entscheidungen entstehen.', 'blocksy-child' ),
-				'text'            => __( 'Dieser Artikel gehört in die Datenebene: Consent, Server-Side Tracking, CRM-Rückführung und saubere Signale.', 'blocksy-child' ),
+				'title'           => __( 'Brauchen Sie für die Messung einen eigenen Server?', 'blocksy-child' ),
+				'text'            => __( 'Vergleichen Sie die Messung im Browser mit Server-Side Tracking. Die Pakete zeigen, wann die Anbindung an Ihr CRM dazukommt.', 'blocksy-child' ),
 				'primary_label'   => __( 'Server-Side Tracking ansehen', 'blocksy-child' ),
 				'primary_url'     => $tracking_url,
-				'secondary_label' => __( 'CRO-System ansehen', 'blocksy-child' ),
-				'secondary_url'   => $cro_url,
+				'secondary_label' => __( 'Tracking-Pakete vergleichen', 'blocksy-child' ),
+				'secondary_url'   => hu_get_commercial_route( 'tracking_setup' ) . '#messleiter',
+			];
+		} elseif ( 'wordpress-wartung-kosten' === $post_slug ) {
+			$article_context = [
+				'eyebrow'         => __( 'WordPress-Wartung', 'blocksy-child' ),
+				'title'           => __( 'Was ist im Monatspreis enthalten?', 'blocksy-child' ),
+				'text'            => __( 'Vergleichen Sie die laufende Wartung für Websites und Shops. Wenn Ihre Website bisher jemand anderes betreut, klärt der Übernahme-Check zuerst den technischen Zustand.', 'blocksy-child' ),
+				'primary_label'   => __( 'Wartungsleistungen und Preise', 'blocksy-child' ),
+				'primary_url'     => hu_get_commercial_route( 'maintenance' ),
+				'secondary_label' => __( 'Übernahme-Check ansehen', 'blocksy-child' ),
+				'secondary_url'   => hu_get_commercial_route( 'takeover' ),
+			];
+		} elseif ( 'b2b-landingpage-optimieren' === $post_slug ) {
+			$article_context = [
+				'eyebrow'         => __( 'B2B-Landingpages', 'blocksy-child' ),
+				'title'           => __( 'Bestehende Seite verbessern oder neu starten?', 'blocksy-child' ),
+				'text'            => __( 'Ihre Seite hat Besucher, aber kaum Anfragen? Ich prüfe, wo der Weg zum Formular schwierig wird. Für ein neues Angebot können Sie direkt eine Landingpage mit Formular planen.', 'blocksy-child' ),
+				'primary_label'   => __( 'Anfrageweg analysieren lassen', 'blocksy-child' ),
+				'primary_url'     => hu_get_commercial_route( 'conversion' ),
+				'secondary_label' => __( 'Neue Landingpage erstellen lassen', 'blocksy-child' ),
+				'secondary_url'   => hu_get_commercial_route( 'landingpage' ),
 			];
 		} elseif ( array_intersect( [ 'seo', 'cro', 'wordpress-performance', 'strategie', 'wordpress-growth-agentur' ], $post_cat_slugs ) ) {
 			$article_context = [
 				'eyebrow'         => __( 'WordPress-System', 'blocksy-child' ),
 				'title'           => __( 'Einzelhebel wirken erst im verbundenen System.', 'blocksy-child' ),
 				'text'            => __( 'Dieser Beitrag ordnet Technik, Sichtbarkeit, Performance oder Conversion in den gesamten Anfragepfad ein.', 'blocksy-child' ),
-				'primary_label'   => __( 'Anfrage-Architektur ansehen', 'blocksy-child' ),
+				'primary_label'   => __( 'WordPress-Agentur in Hannover', 'blocksy-child' ),
 				'primary_url'     => $agentur_url,
 				'secondary_label' => __( 'Technisches SEO ansehen', 'blocksy-child' ),
 				'secondary_url'   => $seo_url,

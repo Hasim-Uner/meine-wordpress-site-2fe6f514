@@ -49,6 +49,18 @@ $GLOBALS['article_test'] = [
 	'served'  => false,
 ];
 
+// Editor-owned bodies are outside the fixture. Use their live dossier for routing.
+$reader_categories = [
+	'meta-ads-fuer-b2b'           => 'leadgenerierung',
+	'owned-leads-statt-ad-miete'  => 'leadgenerierung',
+	'server-side-tracking-kosten' => 'wordpress-performance',
+	'server-side-tracking-gtm'    => 'tracking',
+];
+if ( isset( $reader_categories[ $slug ] ) ) {
+	$GLOBALS['nav_test']['post']['categories'] = [ $reader_categories[ $slug ] ];
+	$GLOBALS['article_test']['excerpt'] = 'Beispiel für die Prüfung der Artikelverweise.';
+}
+
 // The reviewed reader references use their actual versioned content,
 // shortcode callbacks, canon and modules instead of an empty article double.
 if ( in_array( $slug, [ 'wordpress-wartung-kosten', 'website-relaunch', 'wordpress-projekte-auslagern', 'b2b-landingpage-optimieren', 'design-ist-mehr-als-aesthetik' ], true ) ) {
