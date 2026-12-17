@@ -24,7 +24,7 @@ async function open(page, { width = 1440, height = 900, off = false, search = ''
   // Native assertions wait for their DOM and actual stylesheet instead.
   if (awaitFonts) await page.evaluate(() => document.fonts.ready);
 }
-const sections = ['klick', 'angebote', 'arbeiten', 'ueber-mich', 'strecke', 'uebergabe', 'pruefstand', 'fragen', 'anfrage'];
+const sections = ['klick', 'strecke', 'angebote', 'arbeiten', 'pruefstand', 'ueber-mich', 'uebergabe', 'fragen', 'anfrage'];
 const heroTitle = 'WordPress vom ersten Klick bis zum Auftrag.';
 
 for (const width of [360, 768, 1024, 1440]) {
@@ -70,18 +70,23 @@ for (const width of [360, 768, 1024, 1440]) {
     expect(await ways.evaluateAll(els => els.map(el => el.dataset.trackAction))).toEqual(['home_door_maintenance', 'home_door_whitelabel', 'home_door_energy']);
     // One filled action: offers and the assessment stay quiet, the project request leads.
     await expect(page.locator('#angebote .tun:not(.still)')).toHaveCount(0);
-    await expect(page.locator('#angebote .st-angebot .tun.still')).toHaveCount(3);
+    await expect(page.locator('#angebote .st-angebot .tun.still')).toHaveCount(4);
     // Two starting points as tabs: new build active, existing website hidden but in the DOM.
     await expect(page.locator('#angebote [role="tablist"]')).toBeVisible();
-    await expect(page.locator('#angebote [role="tab"]')).toHaveText(['Neu bauen', 'Bestehende Website verbessern']);
+    await expect(page.locator('#angebote [role="tab"]')).toHaveText(['Neu bauen', 'Bestehende übernehmen']);
     await expect(page.locator('#angebote [role="tab"][aria-selected="true"]')).toHaveText('Neu bauen');
     await expect(page.locator('#neubau')).toBeVisible();
     await expect(page.locator('#bestand')).toBeHidden();
     expect(await page.locator('#angebote [role="tab"]').evaluateAll(els => els.map(el => el.dataset.trackAction))).toEqual(['home_offers_tab_new', 'home_offers_tab_existing']);
     expect(await page.locator('#angebote [role="tab"]').first().evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
     // Existing website: one line per service, name, canon price and sub page.
-    await expect(page.locator('#angebote .st-angebotsliste li')).toHaveCount(5);
-    await expect(page.locator('#angebote .st-angebotsliste li a[href^="https://hasimuener.de/"]')).toHaveCount(5);
+    await expect(page.locator('#angebote .st-angebotsliste li')).toHaveCount(6);
+    await expect(page.locator('#angebote .st-angebotsliste li a[href^="https://hasimuener.de/"]')).toHaveCount(6);
+    // Takeover leads the existing-site tab; the shop card and the work samples sit in the new-build tab.
+    await expect(page.locator('#angebote .st-angebotsliste li').first()).toHaveAttribute('id', 'angebot-weiterentwicklung');
+    await expect(page.locator('#angebot-shop [data-track-action="home_offer_shop"]')).toHaveAttribute('href', 'https://hasimuener.de/kontakt/?type=project&focus=woocommerce');
+    await expect(page.locator('#angebot-shop [data-track-action="home_offer_shop_detail"]')).toHaveAttribute('href', 'https://hasimuener.de/woocommerce-agentur-hannover/');
+    await expect(page.locator('#angebot-website [data-track-action="home_offer_website_samples"]')).toHaveAttribute('href', 'https://hasimuener.de/webdesign-hannover/');
     await expect(page.locator('#angebote .st-weiter')).toHaveCount(0);
     // Case: Solar businesses first into the Marktcheck, other trades to the request route.
     await expect(page.locator('#arbeiten [data-track-action="home_work_marktcheck"]')).toHaveAttribute('href', 'https://hasimuener.de/solar-waermepumpen-leadgenerierung/#marktcheck');
@@ -92,13 +97,17 @@ for (const width of [360, 768, 1024, 1440]) {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('#st-h1')).toHaveText(heroTitle);
     await expect(page.locator('#klick .st-belege li')).toHaveCount(2);
-    const ownership = page.locator('#klick .st-belege li').nth(1);
-    await expect(ownership).toHaveText('Code, Zugänge und Hosting bleiben in Ihrer Hand.');
-    await expect(ownership.locator('a')).toHaveCount(0);
+    const shopProof = page.locator('#klick .st-belege li').nth(1).locator('a');
+    await expect(shopProof).toHaveAttribute('data-track-action', 'home_hero_shop_proof');
+    await expect(shopProof).toHaveAttribute('href', 'https://hasimuener.de/referenzen/#eigener-shop');
+    await expect(page.locator('#klick .st-hero__besitz')).toHaveText('Code, Zugänge und Hosting bleiben in Ihrer Hand.');
+    // The own shop backs the order side of the case, with its source note.
+    await expect(page.locator('#arbeiten .st-shopbeleg dl > div')).toHaveCount(3);
+    await expect(page.locator('#arbeiten .st-shopbeleg__quelle')).toContainText('Schätzung');
     await expect(page.locator('[data-track-action="home_takeover_intro"]')).toHaveAttribute('href', 'https://hasimuener.de/wordpress-website-uebernehmen/');
     await expect(page.locator('[data-track-action="home_own_shop"]')).toHaveAttribute('href', 'https://hasimuener.de/referenzen/#eigener-shop');
     const about = page.locator('#ueber-mich');
-    await expect(about.getByRole('heading', { level: 2 })).toHaveText('Was braucht Ihr Vertrieb für den ersten Rückruf?');
+    await expect(about.getByRole('heading', { level: 2 })).toHaveText('Ich habe Anfragen selbst zurückgerufen und einen eigenen Shop geführt.');
     await expect(about.getByRole('link', { name: 'Woher dieser Blick kommt' })).toHaveAttribute('href', 'https://hasimuener.de/hasim-uener/');
     const proof = page.locator('#pruefstand.tafel');
     await expect(proof.locator('.st-pruefungen li')).toHaveCount(2);
@@ -165,7 +174,7 @@ for (const width of [360, 768, 1024, 1440]) {
 
 test('homepage: offer tabs follow WAI-ARIA keys and open from an anchor', async ({ page }) => {
   await open(page, { search: '#angebot-tracking' });
-  await expect(page.locator('#angebote [role="tab"][aria-selected="true"]')).toHaveText('Bestehende Website verbessern');
+  await expect(page.locator('#angebote [role="tab"][aria-selected="true"]')).toHaveText('Bestehende übernehmen');
   await expect(page.locator('#bestand')).toBeVisible();
   await expect(page.locator('#neubau')).toBeHidden();
   await expect(page.locator('#bestand')).toHaveAttribute('role', 'tabpanel');
@@ -212,7 +221,7 @@ test('homepage: FAQ schema and retained anchors', async ({ page }) => {
   const visible = await page.locator('#fragen details').evaluateAll(els => els.map(el => ({ q: el.querySelector('summary').textContent, a: el.querySelector('.antwort').textContent })));
   const schema = await page.locator('#fragen script[type="application/ld+json"]').textContent();
   expect(JSON.parse(schema).mainEntity.map(entry => ({ q: entry.name, a: entry.acceptedAnswer.text }))).toEqual(visible);
-  expect(visible.length).toBe(4);
+  expect(visible.length).toBe(6);
   expect(visible.map(entry => entry.q).join(' ')).not.toContain('Protokoll');
   const fragments = await page.locator('a[href^="#"]:not([href="#"])').evaluateAll(links => [...new Set(links.map(link => link.hash.slice(1)))]);
   for (const id of new Set([...fragments, 'ueber-mich', 'pruefstand', 'angebot-funnel', 'systemprojekt', 'arbeiten', 'referenzen', 'kontakt', 'angebot-website', 'angebot-landingpage', 'angebot-anfragestrecke', 'angebot-conversion', 'angebot-tracking', 'angebot-weiterentwicklung'])) {
@@ -291,7 +300,7 @@ test('homepage instrument: a direct station fragment opens its native panel', as
     'Ein Interessent hat geschrieben, und Ihr Vertrieb weiß nichts davon.',
     'Sie zahlen für Werbung und wissen nicht, welche Kunden bringt.',
     'Ihr Vertrieb ruft zurück, ohne zu wissen, woher der Kunde kommt.',
-    'Niemand weiß, wann eine Antwort kommt.',
+    'Niemand weiß, welche Anfrage zum Auftrag wurde.',
   ]);
   expect(errors).toEqual([]);
 });

@@ -396,6 +396,12 @@ function hu_get_site_footer_navigation_contract() {
 						'category' => 'navigation',
 					],
 					[
+						'label'    => __( 'WooCommerce-Shop', 'blocksy-child' ),
+						'url'      => home_url( '/woocommerce-agentur-hannover/' ),
+						'track'    => 'cta_footer_nav_shop',
+						'category' => 'navigation',
+					],
+					[
 						'label'    => __( 'Landingpage', 'blocksy-child' ),
 						'url'      => $routes['landingpage'],
 						'track'    => 'cta_footer_nav_landingpage',
@@ -417,6 +423,12 @@ function hu_get_site_footer_navigation_contract() {
 						'label'    => __( 'Technisches SEO', 'blocksy-child' ),
 						'url'      => $routes['technical_seo'],
 						'track'    => 'cta_footer_nav_technical_seo',
+						'category' => 'navigation',
+					],
+					[
+						'label'    => __( 'Webdesign Hannover', 'blocksy-child' ),
+						'url'      => home_url( '/webdesign-hannover/' ),
+						'track'    => 'cta_footer_nav_webdesign_local',
 						'category' => 'navigation',
 					],
 					[
