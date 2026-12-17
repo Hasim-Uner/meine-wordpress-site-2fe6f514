@@ -42,14 +42,17 @@ for (const [width, channel, consent] of [
     await expect(field('effect')).toContainText(channel === 'ad' ? 'Pasta-Idee' : 'Suche');
     await next();
     await field('method').locator('summary').press('Enter');
-    await expect(field('method').locator('p')).toBeVisible();
+    await expect(field('method').locator('p').first()).toBeVisible();
     if (consent) await field('opt-in').press('Space');
     await field('back').click();
     await next();
     expect(await field('opt-in').isChecked()).toBe(consent);
     await next();
-    await expect(field('effect')).toContainText(consent ? 'Mit Zustimmung' : 'Ohne Zustimmung');
+    await expect(field('effect')).toContainText(consent ? /mit Zustimmung/i : /Ohne Zustimmung/);
     await expect(field('table-status')).toHaveText('24 Plätze angefragt');
+    await expect(field('attempts')).toHaveText('1 Versuch');
+    await expect(field('inbox')).toHaveText('1 Anfrage');
+    await expect(field('reported')).toHaveText(channel === 'ad' && consent ? '1 Meldung' : '0 Meldungen');
     await page.locator('[data-step="0"]').click();
     await page.locator('[data-step="2"]').click();
     await expect(field('forward')).toContainText('Zum Auftrag');
@@ -94,3 +97,58 @@ test('Berlin-Test · Grenzen des Beispiels', async ({ page }) => {
   await page.locator('#hu-ed-count').press('Home');
   await expect(page.locator('#hu-ed-price')).toHaveText('–');
 });
+
+for (const [width, consent] of [
+  [320, false],
+  [1120, true],
+]) {
+  test('Anfrage ' + width + ' · erst nach erfolgreichem Speichern zählen', async ({ page }) => {
+    const requests = [];
+    page.on('request', (request) => requests.push(request.url()));
+    await openDemo(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const receipt = async (attempts, inbox, reports) => {
+      await expect(field('attempts')).toHaveText(attempts);
+      await expect(field('inbox')).toHaveText(inbox);
+      await expect(field('reported')).toHaveText(reports);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    };
+    await page.locator('[data-channel="ad"]').press('Enter');
+    await page.locator('[data-step="2"]').press('Enter');
+    for (const [key, value] of [
+      ['city', 'berlin'],
+      ['date', 'Freitag im April'],
+    ]) {
+      await field(key).selectOption('');
+      await expect(field('fail')).toBeHidden();
+      await field('forward').press('Enter');
+      await expect(field(key)).toBeFocused();
+      await expect(field(key)).toHaveAttribute('aria-invalid', 'true');
+      await receipt('0 Versuche', '0 Anfragen', '0 Meldungen');
+      await field(key).selectOption(value);
+    }
+    if (consent) await field('opt-in').press('Space');
+    await field('fail').press('Enter');
+    await expect(field('table-status')).toHaveText('Eingang fehlt');
+    await receipt('1 Versuch', '0 Anfragen', '0 Meldungen');
+    await page.locator('[data-v="1"]').press('Enter');
+    await expect(field('origin')).toHaveText('0 Anfragen');
+    await expect(field('case-next')).toHaveText('Zur Anfrage');
+    await field('case-next').press('Enter');
+    await expect(field('date')).toHaveValue('Freitag im April');
+    expect(await field('opt-in').isChecked()).toBe(consent);
+    await field('forward').press('Enter');
+    await expect(field('request')).toBeHidden();
+    await receipt('2 Versuche', '1 Anfrage', consent ? '1 Meldung' : '0 Meldungen');
+    await page.locator('[data-v="1"]').press('Enter');
+    await expect(field('origin')).toContainText('Freitag im April · Anzeige');
+    await field('return').press('Enter');
+    await field('back').press('Enter');
+    await receipt('2 Versuche', '1 Anfrage', consent ? '1 Meldung' : '0 Meldungen');
+    await field('again').press('Enter');
+    await page.locator('[data-step="2"]').press('Enter');
+    await expect(field('opt-in')).not.toBeChecked();
+    await receipt('0 Versuche', '0 Anfragen', '0 Meldungen');
+    expect(requests).toEqual([]);
+  });
+}
