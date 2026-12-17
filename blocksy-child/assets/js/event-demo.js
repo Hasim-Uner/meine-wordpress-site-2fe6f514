@@ -125,7 +125,17 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   const euro = (value) => value.toLocaleString('de-DE') + ' €';
   const emptyCase = { stage: 'new', acceptedVia: '', paid: 0 };
   // A visit can be explored freely. Only the simulated receipt fixes the source.
-  const startVisit = { step: 0, channel: 'search', origin: '', consent: false, receiptConsent: false };
+  const startVisit = {
+    step: 0,
+    channel: 'search',
+    origin: '',
+    optIn: false,
+    receiptConsent: false,
+    city: 'berlin',
+    date: id('date').options[0].value,
+    attempts: 0,
+    drafting: false,
+  };
   const channels = {
     search: {
       name: 'Google-Suche',
@@ -148,8 +158,86 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     const element = id(field);
     if (element.textContent !== value) element.textContent = value;
   }
+  // Only a saved request reaches the team. The ad report is a separate, optional outcome.
+  function requestScene() {
+    const { city, date, attempts, origin, receiptConsent, optIn, channel } = state;
+    const received = Boolean(origin);
+    const ad = channel === 'ad' && origin !== 'Beispiel ab Eingang';
+    const report = received && ad && receiptConsent;
+    const missing = !city || !date;
+    const failed = !received && attempts > 0;
+    const draft = !received && state.step === 2;
+    id('receipt').hidden = state.step !== 2;
+    id('request').hidden = !draft;
+    id('fail').hidden = !draft || missing || failed;
+    id('city').value = city;
+    id('date').value = date;
+    id('opt-in').checked = optIn;
+    id('city').setAttribute('aria-invalid', !city);
+    id('date').setAttribute('aria-invalid', !date);
+
+    const row = (key, count, singular, plural) => {
+      storyText(key, count + ' ' + (count === 1 ? singular : plural));
+      id(key).parentElement.classList.toggle('recorded', count > 0);
+    };
+    row('attempts', attempts, 'Versuch', 'Versuche');
+    row('inbox', Number(received), 'Anfrage', 'Anfragen');
+    row('reported', Number(report), 'Meldung', 'Meldungen');
+
+    if (received) {
+      const permission = !receiptConsent
+        ? 'Ohne Zustimmung erhält die Werbeplattform keine Meldung.'
+        : report
+          ? 'Mit Zustimmung erhält die Werbeplattform im Beispiel eine Meldung zur Anzeige.'
+          : 'Auch mit Zustimmung bleibt die Anfrage der Google-Suche zugeordnet.';
+      return [
+        'Was ist angekommen?',
+        'Berlin hat die Anfrage einmal erhalten. ' + permission,
+        'Posteingang · Berlin',
+        'B-042 · Pastakurs für 24',
+        date + ' · ' + origin,
+        'Zum Auftrag →',
+      ];
+    }
+
+    const inputHint = !city
+      ? 'Wähle Berlin, damit die Anfrage direkt beim richtigen Team landet.'
+      : 'Wähle einen Terminwunsch, damit das Team die Verfügbarkeit prüfen kann.';
+    const effect = missing
+      ? inputHint
+      : failed
+        ? 'Die Anfrage ließ sich nicht speichern. Versuche es mit den gleichen Angaben noch einmal.'
+        : 'Die Firma plant einen Pastakurs für 24 Gäste. Probiere aus, was bei einer fehlenden Angabe oder einem Speicherfehler passiert.';
+    const note = missing
+      ? 'Der Entwurf bleibt hier, bis Stadt und Termin feststehen.'
+      : failed
+        ? 'Weder das Berliner Team noch die Werbeplattform haben eine Meldung erhalten.'
+        : ad && optIn
+          ? 'Nach dem Speichern erhält die Werbeplattform im Beispiel eine Meldung.'
+          : !ad && optIn
+            ? 'Die Firma kam über die Suche. Es gibt keine Anzeige, der die Anfrage zugerechnet wird.'
+            : 'Die Anfrage erreicht Berlin auch ohne Werbeeinwilligung.';
+    return [
+      missing ? 'Was fehlt noch?' : failed ? 'Hat der Klick gereicht?' : 'Was braucht das Team?',
+      effect,
+      'Simulation · ' + channels[channel].name,
+      missing ? 'Angaben unvollständig' : failed ? 'Nicht gespeichert' : 'Bereit zum Absenden',
+      note,
+      missing ? 'Angaben ergänzen →' : failed ? 'Erneut versuchen →' : 'Anfrage simulieren →',
+    ];
+  }
+
+  function sendExample(fails) {
+    if (state.origin || state.step !== 2) return;
+    if (!state.city || !state.date) {
+      id(state.city ? 'date' : 'city').focus();
+      return;
+    }
+    const receipt = fails ? {} : { origin: channels[state.channel].name, receiptConsent: state.optIn };
+    visit(2, { attempts: state.attempts + 1, ...receipt });
+  }
   function renderJourney() {
-    const { step, origin, consent, stage, paid, acceptedVia } = state;
+    const { step, origin, stage, paid, acceptedVia } = state;
     const source = channels[state.channel];
     const booked = Boolean(acceptedVia);
     const direct = origin === 'Beispiel ab Eingang';
@@ -159,9 +247,6 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       source === channels.search
         ? 'Die Suche führt direkt zum Berliner Angebot. Ort und Gruppengröße helfen der Firma, die passende Küche zu wählen.'
         : 'Die Seite greift die Pasta-Idee aus der Anzeige auf. Die Firma erkennt den Abend wieder und kann direkt einen Termin anfragen.';
-    const permission = state.receiptConsent
-      ? 'Mit Zustimmung ist eine Meldung an die Werbeplattform möglich.'
-      : 'Ohne Zustimmung bleibt die Anfrage intern. Die Werbeplattform erhält keine Meldung.';
     const status = lost
       ? 'Abgesagt'
       : booked
@@ -169,8 +254,11 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         : received
           ? '24 Plätze angefragt'
           : '24 Gäste geplant';
-    storyText('reservation', received ? 'Berlin · B-042' : 'Berlin · ' + source.name);
-    storyText('table-status', status);
+    storyText(
+      'reservation',
+      received ? 'Berlin · B-042' : (state.city ? 'Berlin' : 'Stadt offen') + ' · ' + source.name,
+    );
+    storyText('table-status', !received && state.attempts ? 'Eingang fehlt' : status);
     get('.placecard').classList.toggle('reserved', booked);
 
     const progress = stage === 'settled' ? 5 : booked ? 4 : received ? 3 : step <= 2 ? step : 0;
@@ -182,8 +270,6 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     all('[data-channel]').forEach((el) =>
       el.setAttribute('aria-pressed', el.dataset.channel === state.channel),
     );
-    id('allow').hidden = step !== 2 || received;
-    id('opt-in').checked = consent;
     id('method').hidden = step !== 2;
     id('back').hidden = step === 0;
     const scenes = [
@@ -203,23 +289,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         'Gemeinsam Teig kneten, Ravioli füllen und am Ende zusammen essen. Welche Termine passen euch?',
         'Anfrage ansehen →',
       ],
-      received
-        ? [
-            'Was ist angekommen?',
-            'Berlin hat die Anfrage einmal erhalten. ' + permission,
-            'Posteingang · Berlin',
-            'B-042 · 24 Gäste',
-            'Berlin kann jetzt den Wunschtermin prüfen.',
-            'Zum Auftrag →',
-          ]
-        : [
-            'Was kommt beim Team an?',
-            'Berlin erhält Gruppengröße und Terminwunsch. Die Anfrage funktioniert auch ohne Zustimmung zur Werbemessung.',
-            'Entwurf · ' + source.name,
-            '„Ist im März ein Donnerstag frei?“',
-            '24 Personen · Berlin · Pastakurs. Der Versand wird nur hier durchgespielt.',
-            'Anfrage simulieren →',
-          ],
+      requestScene(),
       [
         'Wann zählt der Auftrag?',
         lost
@@ -273,7 +343,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   function visit(step, patch = {}) {
     set({ v: 3, step, ...patch });
     id('question').focus({ preventScroll: true });
-    get('.supper').scrollIntoView({ block: 'nearest' });
+    get(step === 2 ? '.journey-steps' : '.supper').scrollIntoView({ block: 'nearest' });
   }
   all('[data-step]').forEach((button) => {
     button.onclick = () => set({ step: Number(button.dataset.step) });
@@ -281,7 +351,9 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   all('[data-channel]').forEach((el) => {
     el.onclick = () => set({ channel: el.dataset.channel });
   });
-  id('opt-in').onchange = (event) => set({ consent: event.target.checked });
+  id('opt-in').onchange = (event) => set({ optIn: event.target.checked });
+  for (const key of ['city', 'date']) id(key).onchange = (event) => set({ [key]: event.target.value });
+  id('fail').onclick = () => sendExample(true);
   id('back').onclick = () => visit(state.step - 1);
   id('again').onclick = () => {
     set({ ...startVisit, ...emptyCase });
@@ -289,11 +361,10 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   };
   id('forward').onclick = (event) => {
     if (event.detail > 1) return;
-    const { step, origin, channel, acceptedVia, stage } = state;
+    const { step, origin, acceptedVia, stage } = state;
     if (step === 0 && origin === 'Beispiel ab Eingang') return visit(2);
     if (step < 2) return visit(step + 1);
-    if (step === 2)
-      return origin ? visit(3) : visit(2, { origin: channels[channel].name, receiptConsent: state.consent });
+    if (step === 2) return origin ? visit(3) : sendExample(false);
     if (step === 3 && !origin) return visit(2);
     if (step === 3 && acceptedVia) return visit(4);
     if (step === 4 && !acceptedVia && stage !== 'lost') return visit(3);
@@ -364,7 +435,15 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         'Der offene Betrag ist ausgeglichen. Der Auftrag wurde bereits bei der Zusage gezählt. Der Geldeingang erzeugt keinen zweiten Abschluss.',
       ],
     };
-    const [position, title, note, ...options] = cases[stage];
+    const pending = state.drafting && !state.origin;
+    const [position, title, note, ...options] = pending
+      ? [
+          -1,
+          'Noch kein Eingang',
+          'Berlin kann erst nach dem Speichern ein Angebot vorbereiten.',
+          ['Zur Anfrage'],
+        ]
+      : cases[stage];
     id('case-status').textContent = title;
     id('case-text').textContent = note;
     all('.case-steps li').forEach((el, i) => {
@@ -381,7 +460,9 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       button.onclick = option
         ? (event) => {
             if (event.detail > 1 || state.stage !== stage || state.paid !== paid) return;
-            set({ origin: state.origin || 'Beispiel ab Eingang', ...option[1] });
+            if (pending) return visit(2);
+            const sample = state.origin ? {} : { origin: 'Beispiel ab Eingang', attempts: 1 };
+            set({ ...sample, ...option[1] });
           }
         : null;
     });
@@ -393,6 +474,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   const initial = {
     v: 3,
     ...startVisit,
+    consent: false,
     c: 0,
     n: 0,
     proof: false,
@@ -418,7 +500,10 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       ? 'Simulation · Beispielvergleich'
       : 'Simulation · Frei erfundene Beispiele';
     const has = (i) => !!(state.actions & (1 << i));
-    id('origin').textContent = 'Anfrage B-042 · 24 Gäste · ' + (state.origin || 'Beispiel ab Eingang');
+    id('origin').textContent =
+      state.drafting && !state.origin
+        ? '0 Anfragen'
+        : 'Anfrage B-042 · 24 Gäste · ' + state.date + ' · ' + (state.origin || 'Beispiel ab Eingang');
     renderCase();
     if (state.v === 3) renderJourney();
     const records = [
@@ -535,6 +620,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   }
   function set(patch) {
     Object.assign(state, patch);
+    if (state.step === 2 && !state.origin) state.drafting = true;
     render();
   }
   const msg = document.createElement('div');
