@@ -1982,6 +1982,80 @@
   }
 }
 
+/* Besitz-Zusage unter den Hero-Aktionen (seit 17.12.2026): eine leise
+   Zeile statt einer zweiten Belegkarte; die Karte traegt jetzt den Shop-Beleg. */
+.st[data-st-home] .st-hero__besitz {
+  margin: var(--s1) 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--grau);
+}
+
+/* 04 Fall: zweiter Beleg fuer Bestellungen, ruhiger als die Messtafel. */
+.st[data-st-home] .st-shopbeleg {
+  display: grid;
+  gap: var(--s3) var(--s4);
+  margin-top: var(--s5);
+  padding: var(--s3);
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--stempel);
+  border-radius: var(--r1);
+  background: var(--zone);
+}
+.st[data-st-home] .st-shopbeleg .st-h3 { margin: var(--s1) 0 var(--s2); max-inline-size: 28ch; }
+.st[data-st-home] .st-shopbeleg__text > p { max-inline-size: 62ch; line-height: 1.6; }
+.st[data-st-home] .st-shopbeleg__punkte {
+  display: grid;
+  gap: var(--s1) var(--s3);
+  margin: var(--s2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.st[data-st-home] .st-shopbeleg__punkte li {
+  padding-left: var(--s2);
+  border-left: 2px solid color-mix(in srgb, var(--stempel) 55%, var(--haar));
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--grau);
+}
+.st[data-st-home] .st-shopbeleg__punkte strong { color: var(--tinte); font-weight: 600; }
+.st[data-st-home] .st-shopbeleg__wege {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s3);
+  margin: var(--s2) 0 0;
+}
+.st[data-st-home] .st-shopbeleg__wege .st-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.st[data-st-home] .st-shopbeleg__werte dl { display: grid; gap: 0; margin: var(--s1) 0 0; }
+.st[data-st-home] .st-shopbeleg__werte dl > div {
+  display: grid;
+  gap: 2px;
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--haar);
+}
+.st[data-st-home] .st-shopbeleg__werte dt { font-size: 0.85rem; color: var(--grau); }
+.st[data-st-home] .st-shopbeleg__werte dd {
+  margin: 0;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+}
+.st[data-st-home] .st-shopbeleg__vorher { color: var(--grau); }
+.st[data-st-home] .st-shopbeleg__werte strong { font-family: var(--serif-display); font-size: 1.6rem; font-weight: 500; color: var(--stempel); }
+.st[data-st-home] .st-shopbeleg__quelle { margin: var(--s2) 0 0; font-size: 0.8rem; line-height: 1.5; color: var(--grau); }
+
+@media (min-width: 640px) {
+  .st[data-st-home] .st-shopbeleg__punkte { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 960px) {
+  .st[data-st-home] .st-shopbeleg { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); padding: var(--s4); }
+}
+
 .st[data-st-home] .st-fall__route .st-link {
   display: inline-flex;
   align-items: center;

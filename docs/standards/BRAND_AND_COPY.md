@@ -73,7 +73,8 @@ Die Startseite ist zugleich Marke und direkte Freelancer-Money-Page. Sie überni
 - `/` = Money Page für `wordpress freelancer hannover`, `wordpress freelancer` und unterstützend `wordpress experte hannover`
 - Zielgruppe: direkte Auftraggeber, die mit der ausführenden Person arbeiten wollen
 - Differenzierung: Entwicklung + Tracking/Attribution + Server-Side Tracking + Funnel/CRO + technisches SEO + Performance/Accessibility
-- Die Startseite spricht Geschäftsführer auf verlorene Anfragen an. Der Prüfstand führt zur unabhängigen Ladezeitmessung und zum öffentlichen Quellcode.
+- Die Startseite spricht Betriebe an, die eine WordPress-Website oder einen WooCommerce-Shop neu bauen oder übernehmen lassen wollen, und zeigt die Strecke vom ersten Klick bis zum Auftrag. Belege: PV-Fall für Anfragen, eigener Shop (Domdar, Shopify) für Bestellungen. Der Prüfstand führt zur unabhängigen Ladezeitmessung und zum öffentlichen Quellcode.
+- Bei wenigen Referenzen überzeugt die Copy durch Fachwissen: konkret zeigen, woran Anfragen oder Bestellungen hängen (Strecke, Marge nach Werbung, Kasse, Kaufmessung), statt Kundenlisten zu behaupten. Domdar nie als WooCommerce- oder Kundenprojekt bezeichnen.
 - Primärer nächster Schritt: Projektanfrage / Scope klären
 
 ### White-Label für Agenturen
@@ -284,7 +285,7 @@ Regeln:
 - Copy dieser Route: kurze Sätze, Punkt statt Gedankenstrich-Kette. Ein Gedanke pro Satz.
 - Benachbarte Kategoriebegriffe nicht wahllos ergänzen. Der Versuch mit `Webdesign-Agentur`, `Internetagentur` und `Webagentur` verschlechterte 2026 die Money-Query ohne belegten Zusatznutzen.
 - Regressionen auf dieser Route prüft `agents/skills/seo-drift/scripts/drift-report.sh`.
-- Plan 07.11.2026: Ein kurzer WooCommerce-Abschnitt bedient ausschließlich bestehende Shops: Tracking, Checkout-Conversion und Wartung. Keine Shop-Neubauten und keine neue Shop-Route. Anfrage über den bestehenden Fokus `implementation_scope`. Die alte Freelancer-URL bleibt bei ihrer vorhandenen 301 auf `/`; Agentur- und Freelancer-Query-Owner bleiben getrennt.
+- Plan 07.11.2026 (abgelöst): WooCommerce nur für bestehende Shops. Seit 14.12.2026 hat `/woocommerce-agentur-hannover/` eine eigene Shop-Route mit Neubau, Übernahme und Wartung (Fokus `woocommerce`); seit 17.12.2026 bietet die Startseite Shop-Projekte als eigene Karte an und verlinkt die Route. Die alte Freelancer-URL bleibt bei ihrer vorhandenen 301 auf `/`; Agentur- und Freelancer-Query-Owner bleiben getrennt.
 
 ## Route: Webdesign Hannover
 
@@ -305,7 +306,7 @@ Regeln:
 - Targetet nicht `wordpress agentur hannover`
 - Targetet keine White-Label-Queries
 - SEO-Titel: `WordPress Freelancer Hannover: Websites & Tracking | Haşim Üner`. Hannover steht im SEO-Titel sowie in Kicker, Person, FAQ und Schema, nicht in der H1
-- Die H1 nennt WordPress und das Ergebnis für den Leser (seit 2026-12-15: „WordPress vom ersten Klick bis zum Auftrag.“), keine reine Leistungsliste, und trägt keinen Ortsnamen. Das Problem verlorener Anfragen trägt Abschnitt 05 (Strecke)
+- Die H1 nennt WordPress und das Ergebnis für den Leser (seit 2026-12-15: „WordPress vom ersten Klick bis zum Auftrag.“), keine reine Leistungsliste, und trägt keinen Ortsnamen. Abschnitt 02 (Strecke) erklärt die H1 direkt danach: sechs Stationen vom Klick bis zum Auftrag
 - `WordPress Freelancer` darf auf dieser Route in SEO-Title, Metazeile und Rollenbeschreibung stehen
 - GitHub, versionierter Code, Staging, Review und kontrollierte Deployments dürfen als Workflow-/Qualitätsbeleg sichtbar erklärt werden
 - Lighthouse-Werte nur als Labtest bezeichnen; kein Ersatz für CrUX-/Felddaten

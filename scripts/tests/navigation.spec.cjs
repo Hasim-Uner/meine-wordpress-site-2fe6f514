@@ -367,7 +367,7 @@ for (const [width, columns] of [[390, 1], [600, 2], [1280, 4]]) {
     await expect(directory.getByRole('list')).toHaveCount(4);
     await expect(directory.getByRole('list', { name: 'Profil & Belege' }).getByRole('link')).toHaveText(['Über mich', 'Referenzen', 'PV-Fallstudie', 'Blog', 'Glossar']);
     await expect(directory.getByRole('list', { name: 'Solar & Wärmepumpe' }).getByRole('link')).toHaveText(['Eigenes Anfragesystem', 'Meta Ads für PV-Betriebe']);
-    await expect(directory.getByRole('list', { name: 'Website & WordPress' }).getByRole('link')).toHaveText(['WordPress-Website', 'Landingpage', 'Übernahme & Weiterentwicklung', 'WordPress-Wartung', 'Technisches SEO', 'WordPress Agentur Hannover']);
+    await expect(directory.getByRole('list', { name: 'Website & WordPress' }).getByRole('link')).toHaveText(['WordPress-Website', 'WooCommerce-Shop', 'Landingpage', 'Übernahme & Weiterentwicklung', 'WordPress-Wartung', 'Technisches SEO', 'Webdesign Hannover', 'WordPress Agentur Hannover']);
     await expect(directory.getByRole('list', { name: 'Messung & Conversion' }).getByRole('link')).toHaveText(['Conversion-Tracking', 'Server-Side Tracking', 'Conversion-Optimierung', 'Performance Marketing']);
     await expect(directory.getByRole('link', { name: 'Impressum' })).toHaveCount(0);
     await expect(page.getByRole('navigation', { name: 'Rechtliches' }).getByRole('link', { name: 'Impressum' })).toHaveAttribute('aria-current', 'page');
@@ -385,7 +385,7 @@ test.describe('footer without JavaScript', () => {
     const directory = page.getByRole('navigation', { name: 'Weitere Seiten' });
     const controls = directory.locator('summary:visible');
     await expect(controls).toHaveText(['Website & WordPress', 'Messung & Conversion', 'Profil & Belege', 'Solar & Wärmepumpe']);
-    await expect(directory.locator('a')).toHaveCount(17);
+    await expect(directory.locator('a')).toHaveCount(19);
     await expect(directory.getByRole('link')).toHaveCount(0);
     await page.locator('.fuss .direkt a').last().focus();
     for (const summary of await controls.all()) {
@@ -411,7 +411,7 @@ test.describe('footer without JavaScript', () => {
     expect(await noHorizontalScroll(page)).toBe(true);
     await page.setViewportSize({ width: 640, height: 900 });
     await expect(controls).toHaveCount(0);
-    await expect(directory.getByRole('link')).toHaveCount(17);
+    await expect(directory.getByRole('link')).toHaveCount(19);
     await page.locator('.fuss .direkt a').last().focus();
     await page.keyboard.press('Tab');
     await expect(directory.getByRole('link').first()).toBeFocused();

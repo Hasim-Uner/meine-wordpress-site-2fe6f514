@@ -212,6 +212,24 @@ verlinkt seit 2026-10-01 `/wordpress-website-erstellen-lassen/`
 | 02 Landingpage | `home_offer_landingpage` | `/kontakt/?type=project&focus=landingpage` | `home_offer_landingpage_detail` → `/landingpage-erstellen-lassen/` |
 | 03 Anfragestrecke | `home_offer_anfragestrecke` | `/kontakt/?type=project&focus=anfragestrecke` | `home_offer_anfragestrecke_case` (`proof`) → Fallstudie |
 
+**Stand 17.12.2026:** Reihenfolge Klick → Strecke → Preise → Fall → Prüfstand →
+Über mich → Übergabe → Fragen → Anfrage. Die Strecke erklärt direkt nach dem
+Hero die H1; Station 06 heißt „Auftrag“ (`#station-auftrag`). Neubau hat vier
+Karten: 01 Website (zusätzlich `home_offer_website_samples` (`proof`) →
+`/webdesign-hannover/`), 02 WooCommerce-Shop (`home_offer_shop` →
+`/kontakt/?type=project&focus=woocommerce`, `home_offer_shop_detail` (`proof`) →
+`/woocommerce-agentur-hannover/`, Anker `#angebot-shop`), 03 Landingpage,
+04 Anfragestrecke. Der Bestandstab heißt „Bestehende übernehmen“ und beginnt
+mit Übernahme-Check und Weiterentwicklung; neu ist die Zeile WordPress-Wartung
+(`home_offer_maintenance_detail`, `#angebot-wartung`). Im Hero ersetzt der
+Shop-Beleg (`home_hero_shop_proof` (`proof`) → `/referenzen/#eigener-shop`) die
+Besitz-Kachel; die Besitz-Zusage steht als Zeile unter den Aktionen. Im Fall
+folgt der Shop-Beleg (`#shop-beleg`, `home_case_shop_route` →
+`/woocommerce-agentur-hannover/#strecke`, `home_case_own_shop` →
+`/referenzen/#eigener-shop`). Der Prüfstand verlinkt zusätzlich den
+Shop-Kaufweg (`home_reference_shop_demo`). Die Schrittliste unter den
+Abschlusskarten entfällt; es entfällt kein Hook.
+
 Seit 2026-11-19 stehen nur 01 bis 03 als Karten. Mit JS wechseln „Neue Website“
 (`home_offers_tab_new`, Gruppe `#neubau`) und „Website steht schon“
 (`home_offers_tab_existing`, Gruppe `#bestand`) als Tabs; ein Anker in die
@@ -780,10 +798,12 @@ ohne Bedienelement sichtbar. Der Link zur aktuellen Seite trägt
 | Gruppe | Link | Destination | Event | Category |
 |---|---|---|---|---|
 | Website & WordPress | WordPress-Website | `/wordpress-website-erstellen-lassen/` | `cta_footer_nav_website_offer` | `navigation` |
+| Website & WordPress | WooCommerce-Shop | `/woocommerce-agentur-hannover/` | `cta_footer_nav_shop` | `navigation` |
 | Website & WordPress | Landingpage | `/landingpage-erstellen-lassen/` | `cta_footer_nav_landingpage` | `navigation` |
 | Website & WordPress | Übernahme & Weiterentwicklung | `/wordpress-website-uebernehmen/` | `cta_footer_nav_takeover` | `navigation` |
 | Website & WordPress | WordPress-Wartung | `/wordpress-wartung/` | `cta_footer_nav_maintenance` | `navigation` |
 | Website & WordPress | Technisches SEO | `/technisches-seo-wordpress/` | `cta_footer_nav_technical_seo` | `navigation` |
+| Website & WordPress | Webdesign Hannover | `/webdesign-hannover/` | `cta_footer_nav_webdesign_local` | `navigation` |
 | Website & WordPress | WordPress Agentur Hannover | `/wordpress-agentur-hannover/` | `cta_footer_nav_agentur_local` | `navigation` |
 | Messung & Conversion | Conversion-Tracking | `/ga4-tracking-setup/` | `cta_footer_nav_tracking` | `navigation` |
 | Messung & Conversion | Server-Side Tracking | `/server-side-tracking-b2b/` | `cta_footer_nav_server_side_tracking` | `navigation` |

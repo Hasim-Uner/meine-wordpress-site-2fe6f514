@@ -105,7 +105,7 @@ nav_check( ( $by_label['Eigenes Anfragesystem'] ?? '' ) === $routes['energy'], '
 nav_check( '/meta-ads-solar-betreuung/' === nav_path( $routes['meta_ads_solar'] ) && ( $by_label['Meta Ads für PV-Betriebe'] ?? '' ) === $routes['meta_ads_solar'], 'Meta Ads uses the PV management route' );
 nav_check( '/case-study-solar-leadgenerierung/' === nav_path( $by_label['PV-Fallstudie'] ?? '' ), 'PV proof keeps its case study target' );
 $action_groups = [
-	[ 'website_offer', 'landingpage', 'takeover', 'maintenance', 'technical_seo', 'agentur_local' ],
+	[ 'website_offer', 'shop', 'landingpage', 'takeover', 'maintenance', 'technical_seo', 'webdesign_local', 'agentur_local' ],
 	[ 'tracking', 'server_side_tracking', 'conversion', 'performance_marketing' ],
 	[ 'about', 'references', 'case_study_proof', 'insights', 'glossary' ],
 	[ 'energy', 'meta_ads_solar' ],
