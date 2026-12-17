@@ -293,3 +293,38 @@ test('next reader: landingpage tables are scrollable without JavaScript',async({
   await expect(page.locator('.faq-item').first()).toHaveAttribute('open','');
   await context.close();
 });
+
+const campaignPaths = ['/performance-marketing/', '/ga4-tracking-setup/', '/landingpage-erstellen-lassen/'];
+for (const [slug, [primary, secondary, related]] of Object.entries({
+  'meta-ads-fuer-b2b': campaignPaths,
+  'owned-leads-statt-ad-miete': campaignPaths,
+  'b2b-landingpage-optimieren': ['/conversion-optimierung/', '/landingpage-erstellen-lassen/', '/conversion-optimierung/'],
+  'wordpress-wartung-kosten': ['/wordpress-wartung/', '/wordpress-website-uebernehmen/', '/wordpress-wartung/'],
+  'server-side-tracking-kosten': ['/server-side-tracking-b2b/', '/ga4-tracking-setup/#messleiter', '/server-side-tracking-gtm/'],
+  'server-side-tracking-gtm': ['/server-side-tracking-b2b/', '/ga4-tracking-setup/#messleiter', '/server-side-tracking-b2b/'],
+})) {
+  test(`reader: ${slug} routes by topic even in a mixed archive`, async ({ page }) => {
+    await open(page, slug, 360);
+    const destination = path => new URL(path, page.url()).href;
+    for (const selector of ['.nexus-article-context__actions', '.nexus-article-next__links']) {
+      const urls = await page.locator(selector + ' a').evaluateAll(nodes => nodes.map(a => a.href));
+      expect(urls.slice(-2)).toEqual([destination(primary), destination(secondary)]);
+    }
+    await expect(page.locator('[data-track-action="related_primary_service_click"]')).toHaveAttribute('href', destination(related));
+    await expect(page.locator('header.leiste [data-door="marktcheck"]')).toHaveCount(0);
+    if (primary === '/performance-marketing/') {
+      await expect(page.locator('header.leiste [data-door="projekt"]')).toHaveAttribute('href', destination('/kontakt/?type=project'));
+    }
+    expect(await page.locator('.nexus-article-context__actions a').evaluateAll(nodes =>
+      nodes.every(a => a.getBoundingClientRect().left >= 0 && a.getBoundingClientRect().right <= innerWidth)
+    )).toBe(true);
+  });
+}
+
+test('agency reader: header, scope and closing action stay on the white-label route', async ({ page }) => {
+  await open(page, 'wordpress-projekte-auslagern', 360);
+  const agency = 'https://hasimuener.de/whitelabel-retainer/';
+  await expect(page.locator('header.leiste [data-door="aufgabe"]')).toHaveAttribute('href', agency + '#aufgabe');
+  await expect(page.locator('[data-track-action="related_primary_service_click"]')).toHaveAttribute('href', agency + '#test-sprint');
+  await expect(page.locator('.nexus-footer-cta__btn')).toHaveAttribute('href', agency + '?case=aufgabe#aufgabe');
+});

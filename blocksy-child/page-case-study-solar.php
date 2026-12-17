@@ -314,7 +314,7 @@ get_header();
 							</ul>
 						</div>
 					<?php endforeach; ?>
-					<p class="fs-klein">Die Kampagnen bei Google und Meta aus dem Fall sind in beiden Preisen nicht enthalten. Für Solar- und Wärmepumpenbetriebe gibt es das Anfragesystem mit Kampagnenstruktur ab <?php echo esc_html( hu_foundation_price_display() ); ?> netto.</p>
+					<p class="fs-klein">Die Kampagnen bei Google und Meta aus dem Fall sind in beiden Preisen nicht enthalten. Sie schalten schon Anzeigen? Ich übernehme die <a class="fs-link" href="<?php echo esc_url( hu_get_commercial_route( 'meta_ads_solar' ) ); ?>" <?php echo $track( 'case_to_meta_ads_solar', 'navigation', 'angebot' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>Meta-Ads-Betreuung für PV-Betriebe</a>. Für Solar- und Wärmepumpenbetriebe gibt es das Anfragesystem mit Kampagnenstruktur ab <?php echo esc_html( hu_foundation_price_display() ); ?> netto.</p>
 				</div>
 			</section>
 

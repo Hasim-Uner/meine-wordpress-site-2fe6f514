@@ -83,9 +83,8 @@ if ( 'post' === $related_type && is_singular( 'post' ) && ! empty( $category_ids
 			'text'  => __( 'Wenn Tracking, Consent oder Datenqualität das eigentliche Problem sind:', 'blocksy-child' ),
 		],
 		'cro' => [
-			'label' => __( 'Conversion-Pfad', 'blocksy-child' ),
-			'url'   => function_exists( 'nexus_get_primary_public_url' ) ? nexus_get_primary_public_url( 'cro', home_url( '/#angebot-funnel' ) ) : home_url( '/#angebot-funnel' ),
-			'text'  => __( 'Wenn der nächste Hebel in Angebotslogik und Nutzerführung liegt:', 'blocksy-child' ),
+			'label' => __( 'Conversion-Optimierung für B2B', 'blocksy-child' ),
+			'url'   => hu_get_commercial_route( 'conversion' ),
 		],
 		'wordpress-performance' => [
 			'label' => __( 'Core Web Vitals', 'blocksy-child' ),
@@ -127,6 +126,35 @@ if ( 'post' === $related_type && is_singular( 'post' ) && ! empty( $category_ids
 			$primary_link = $primary_link_map[ $slug ];
 			break;
 		}
+	}
+
+	// A specific article can have a more useful next step than its archive.
+	$post_slug = (string) get_post_field( 'post_name', $current_id );
+	if ( hu_is_b2b_campaign_article( $post_slug ) ) {
+		$primary_link = [
+			'label' => __( 'Landingpage für Ihre Kampagne erstellen lassen', 'blocksy-child' ),
+			'url'   => hu_get_commercial_route( 'landingpage' ),
+		];
+	} elseif ( 'wordpress-projekte-auslagern' === $post_slug ) {
+		$primary_link = [
+			'label' => __( 'Umfang und Preis des WordPress-Test-Sprints', 'blocksy-child' ),
+			'url'   => hu_get_commercial_route( 'whitelabel' ) . '#test-sprint',
+		];
+	} elseif ( 'design-ist-mehr-als-aesthetik' === $post_slug ) {
+		$primary_link = [
+			'label' => __( 'Arbeitsproben für Webdesign in Hannover', 'blocksy-child' ),
+			'url'   => home_url( '/webdesign-hannover/#arbeiten' ),
+		];
+	} elseif ( 'server-side-tracking-kosten' === $post_slug ) {
+		$primary_link = [
+			'label' => __( 'Wie Server-Side Tracking mit dem Tag Manager funktioniert', 'blocksy-child' ),
+			'url'   => home_url( '/server-side-tracking-gtm/' ),
+		];
+	} elseif ( 'wordpress-wartung-kosten' === $post_slug ) {
+		$primary_link = [
+			'label' => __( 'WordPress-Wartung mit Anfrage-Test', 'blocksy-child' ),
+			'url'   => hu_get_commercial_route( 'maintenance' ),
+		];
 	}
 }
 

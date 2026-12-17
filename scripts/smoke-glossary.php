@@ -40,7 +40,7 @@ function get_post_meta( ...$args ) { return ''; }
 function get_option( $key, $default = '' ) { return $default; }
 function hu_get_commercial_route( $key, $fallback = '' ) { return home_url( '/kontakt/?type=project' ); }
 function nexus_get_primary_public_url( $key, $fallback = '' ) {
-	$routes = [ 'home' => '/', 'cro' => '/#angebot-funnel', 'conversion' => '/conversion-optimierung/', 'tracking' => '/ga4-tracking-setup/', 'cwv' => '/wordpress-agentur-hannover/#zusammenarbeit', 'seo' => '/wordpress-agentur-hannover/#zusammenarbeit', 'results' => '/ergebnisse/', 'agentur' => '/wordpress-agentur-hannover/', 'energy' => '/solar-waermepumpen-leadgenerierung/', 'solar_leads_alternative' => '/solar-leads-kaufen-alternative/' ];
+	$routes = [ 'home' => '/', 'cro' => '/#angebot-funnel', 'conversion' => '/conversion-optimierung/', 'tracking' => '/ga4-tracking-setup/', 'cwv' => '/technisches-seo-wordpress/#pruefumfang', 'seo' => '/technisches-seo-wordpress/', 'results' => '/case-study-solar-leadgenerierung/', 'wartung' => '/wordpress-wartung/', 'landingpage' => '/landingpage-erstellen-lassen/', 'performance_marketing' => '/performance-marketing/', 'website' => '/wordpress-website-erstellen-lassen/', 'agentur' => '/wordpress-agentur-hannover/', 'energy' => '/solar-waermepumpen-leadgenerierung/', 'solar_leads_alternative' => '/solar-leads-kaufen-alternative/' ];
 	return isset( $routes[ $key ] ) ? home_url( $routes[ $key ] ) : $fallback;
 }
 function get_header() { echo '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glossar · Layoutprüfung</title><link rel="stylesheet" href="preview.css"></head><body><main id="main">'; }
@@ -75,6 +75,19 @@ glossary_check( count( $items ) === count( $visible_terms ), 'Every visible publ
 glossary_check( $registry['cta-hierarchie']['index_policy'] === 'noindex', 'Keep existing noindex policy.' );
 glossary_check( $registry['wordpress-agentur-hannover']['index_policy'] === 'alias', 'Keep local query owner.' );
 glossary_check( ! in_array( 'wordpress-agentur-hannover', array_column( $items, 'slug' ), true ), 'Local service is not a dictionary term.' );
+glossary_check( nexus_get_glossary_primary_url( 'conversion-rate-optimization' ) === home_url( '/conversion-optimierung/' ), 'CRO alias opens the specialist offer.' );
+foreach ( [
+	'message-match'  => '/landingpage-erstellen-lassen/',
+	'lead'           => '/conversion-optimierung/',
+	'cost-per-lead'  => '/performance-marketing/',
+	'crm'            => '/ga4-tracking-setup/',
+	'lcp'            => '/technisches-seo-wordpress/#pruefumfang',
+	'canonical-url'  => '/technisches-seo-wordpress/',
+	'staging'        => '/wordpress-wartung/',
+] as $slug => $path ) {
+	$service = nexus_get_glossary_related_primary_items( $registry[ $slug ] );
+	glossary_check( home_url( $path ) === $service[0]['url'], 'Specific service destination for ' . $slug );
+}
 $previous = '';
 foreach ( $items as $item ) {
 	glossary_check( strnatcasecmp( $previous, $item['title'] ) <= 0, 'Directory must be alphabetical.' );

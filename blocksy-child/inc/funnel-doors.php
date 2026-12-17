@@ -226,6 +226,13 @@ function hu_funnel_portal_post_slugs() {
 }
 
 /**
+ * These campaign guides share an archive with PV portal reviews, but address all B2B teams.
+ */
+function hu_is_b2b_campaign_article( string $slug ) : bool {
+	return in_array( $slug, [ 'meta-ads-fuer-b2b', 'owned-leads-statt-ad-miete' ], true );
+}
+
+/**
  * Resolve the dossier of an article: slug, label and archive URL.
  *
  * Eine Funktion fuer Lesemodus der Leiste und Tuerentscheidung. Reihenfolge:
@@ -431,11 +438,15 @@ function hu_funnel_context() {
 		$reader  = hu_funnel_reader_dossier( $slug );
 		$dossier = $reader['matched'] ? $reader['slug'] : '';
 
+		if ( function_exists( 'hu_is_agency_outsourcing_article' ) && hu_is_agency_outsourcing_article() ) {
+			return [ 'mode' => 'leser', 'door' => 'aufgabe', 'route' => 'whitelabel' ];
+		}
+
 		if ( in_array( $slug, hu_funnel_portal_post_slugs(), true ) ) {
 			return [ 'mode' => 'leser', 'door' => 'sofort', 'route' => 'energy' ];
 		}
 
-		if ( 'leadgenerierung' === $dossier ) {
+		if ( 'leadgenerierung' === $dossier && ! hu_is_b2b_campaign_article( $slug ) ) {
 			return [ 'mode' => 'leser', 'door' => 'marktcheck', 'route' => 'energy' ];
 		}
 
