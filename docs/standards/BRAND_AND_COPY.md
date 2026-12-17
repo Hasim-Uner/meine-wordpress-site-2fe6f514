@@ -42,6 +42,7 @@ Sperrliste aufgenommen — nicht andersherum.
 
 - Entity / Marke: **Haşim Üner**, hasimuener.de
 - Fachliche Klammer: **WordPress · Tracking · Conversion**
+- Wortwahl Tracking (seit 2026-12-17): Auf der Startseite und in der E-Mail-Signatur spricht die Copy Betriebe auf Deutsch an: `Erfolgsmessung`, `Messung`, `Messplan` oder konkret, was der Kunde sieht (welche Anzeige oder Seite eine Anfrage gebracht hat). `Tracking` bleibt dort, wo danach gesucht wird oder ein Fachbegriff erwartet wird: SEO-Titles, Navigation, Linktexte zum Tracking-Angebot, Produktnamen (`Conversion-Tracking`, `Server-Side Tracking`), Fachseiten und White-Label. Die interne Klammer oben bleibt für Entity und Schema unverändert.
 - Öffentliche Rolle: **WordPress-Entwickler** für Unternehmen; für Agenturen zusätzlich White-Label-Partner. Die Startseite bleibt aus SEO-Gründen Query-Owner für `wordpress freelancer` / `wordpress freelancer hannover`, ohne „Freelancer“ zur globalen Entity-Rolle zu machen.
 - Kernkompetenzen: WordPress-Entwicklung, technisches SEO, Tracking/Attribution, Server-Side Tracking, Landingpages/Funnel, Conversion-Optimierung
 - Performance-Marketing ist eine vorhandene Kompetenz und kann als Leistung sichtbar sein, ist aber **nicht** der globale Rollen-Claim

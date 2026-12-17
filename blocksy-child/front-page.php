@@ -232,12 +232,12 @@ $offers = [
 	[
 		'id' => 'angebot-anfragestrecke',
 		'nr'      => '04',
-		'tags'    => 'Landingpage · Vorqualifizierung · Tracking · CRM',
+		'tags'    => 'Landingpage · Vorqualifizierung · Messung · CRM',
 		'title'   => 'Anfragestrecke',
 		'price'   => $strecke_price,
 		'situation' => 'Ihr Vertrieb möchte vor dem ersten Rückruf wissen, was der Interessent braucht.',
 		'price_note' => sprintf( 'netto · Festpreis · mit CRM-Anbindung %s', $strecke_crm ),
-		'text'    => 'Ich ergänze Ihre Website um eine Landingpage mit Formular und Conversion-Tracking. Ihr Team bekommt Projekt, Region und Zeitrahmen, der Interessent eine Bestätigung mit Terminlink. Serverseitiges Tracking ist nur in der Variante mit CRM-Anbindung enthalten. Dort landen die Anfragen samt verfügbarer Quelle direkt im CRM.',
+		'text'    => 'Ich ergänze Ihre Website um eine Landingpage mit Formular und Erfolgsmessung: Sie sehen, welche Anzeige oder Seite eine Anfrage gebracht hat. Ihr Team bekommt Projekt, Region und Zeitrahmen, der Interessent eine Bestätigung mit Terminlink. Die Messung über den eigenen Server ist nur in der Variante mit CRM-Anbindung enthalten. Dort landen die Anfragen samt verfügbarer Quelle direkt im CRM.',
 		'request' => $project_link( 'anfragestrecke' ),
 		'hook'    => 'home_offer_anfragestrecke',
 		'cta'     => 'Anfragestrecke anfragen',
@@ -318,7 +318,7 @@ $handover = [
 	[ 'Code und Repository', 'In Ihrem Account, mit jeder Änderung und ihrem Grund.', false ],
 	[ 'Zugänge und Konten', 'Domain, Hosting und jeder eingesetzte Dienst laufen auf Ihren Namen.', false ],
 	[ 'Dokumentation', 'Aufbau, Pflege und offene Punkte, geschrieben für den nächsten Entwickler.', false ],
-	[ 'Tracking-Plan', 'Jedes Event mit Auslöser und Consent-Verhalten, in GA4 geprüft.', true ],
+	[ 'Messplan', 'Jede gemessene Aktion mit Auslöser und Consent-Verhalten, in GA4 geprüft.', true ],
 	[ 'Testanfrage im CRM', 'Eine Anfrage mit ihrer Quelle bis ins CRM verfolgt und protokolliert.', true ],
 ];
 
@@ -334,8 +334,8 @@ $faqs = [
 		'a' => 'Das entscheidet der Befund, nicht meine Vorliebe. Trägt der vorhandene Aufbau, baue ich darauf weiter. Ein Theme oder Page Builder wird nur ersetzt, wenn er Ladezeit, Pflege oder eine Anbindung nachweisbar blockiert, und die Begründung steht dann im Befund.',
 	],
 	[
-		'q' => 'Brauchen wir Website, Tracking und CRM zusammen?',
-		'a' => 'Der Umfang richtet sich nach Ihrem Ziel. Website, Landingpage und Conversion-Tracking sind eigenständig anfragbar. Server-Side, Meta und CRM werden bei passendem Bedarf vereinbart; zusätzliche Einrichtung und laufende Kosten stehen vor dem Start fest. Wer alles zusammen will, bucht die Anfragestrecke zum Festpreis.',
+		'q' => 'Brauchen wir Website, Erfolgsmessung und CRM zusammen?',
+		'a' => 'Der Umfang richtet sich nach Ihrem Ziel. Website, Landingpage und Erfolgsmessung sind eigenständig anfragbar. Messung über den eigenen Server, Meta-Anbindung und CRM werden bei passendem Bedarf vereinbart; zusätzliche Einrichtung und laufende Kosten stehen vor dem Start fest. Wer alles zusammen will, bucht die Anfragestrecke zum Festpreis.',
 	],
 	[
 		'q' => 'Übernehmen Sie auch eine Website oder einen Shop, den jemand anders gebaut hat?',
@@ -517,7 +517,7 @@ get_header();
 					<p>Der Betrieb kaufte Anfragen bei Portalen ein. Für seine eigenen Kampagnen habe ich Landingpages und ein Formular mit <?php echo nexus_glossary_link( 'lead-qualifizierung', 'Vorqualifizierung' ); ?> gebaut und beides an das CRM angebunden. So sah der Vertrieb vor dem Rückruf, ob jemand Photovoltaik, eine Wärmepumpe oder beides suchte. Die bestehende Unternehmenswebsite lief weiter.</p>
 					<p class="st-fall__demo"><a class="st-link" href="<?php echo esc_url( $e3_case_url . '#uebergabe' ); ?>" data-track-action="home_case_crm_demo" data-track-category="proof" data-track-section="beweis">Formular ausprobieren und CRM-Eintrag ansehen <span aria-hidden="true">→</span></a></p>
 					<ol class="st-verlauf" aria-label="Verlauf des Projekts">
-						<li><span class="st-klein-label"><?php echo esc_html( $e3['homepage_build_label'] ); ?></span><span>Aufbau von Landingpages, Formular, Tracking und Übergabe an den Vertrieb</span></li>
+						<li><span class="st-klein-label"><?php echo esc_html( $e3['homepage_build_label'] ); ?></span><span>Aufbau von Landingpages, Formular, Erfolgsmessung und Übergabe an den Vertrieb</span></li>
 						<li><span class="st-klein-label"><?php echo esc_html( $e3['cpl_reached_label'] ); ?></span><span>Rund <?php echo esc_html( $fest( hu_e3_metric( 'cpl_after' ) ) ); ?> pro eigener Anfrage erreicht</span></li>
 						<li><span class="st-klein-label">nach <?php echo esc_html( hu_e3_metric( 'timeframe', 'display_dative' ) ); ?></span><span><?php echo esc_html( hu_e3_metric( 'lead_count' ) ); ?> Anfragen insgesamt</span></li>
 					</ol>
@@ -634,7 +634,7 @@ get_header();
 					<li><span class="st-werdegang__nr" aria-hidden="true">01</span><div><strong>Medienwissenschaft</strong><p>Struktur, Verständlichkeit und klare Seitenführung</p></div></li>
 					<li><span class="st-werdegang__nr" aria-hidden="true">02</span><div><strong>B2B-Vertrieb</strong><p>Vorqualifizierung, Einwände und Abschlusslogik</p></div></li>
 					<li><span class="st-werdegang__nr" aria-hidden="true">03</span><div><strong>E-Commerce</strong><p>Domdar · Sortiment, Kampagnen und Kaufmessung</p></div></li>
-					<li><span class="st-werdegang__nr" aria-hidden="true">04</span><div><strong>WordPress &amp; Tracking</strong><p>Saubere Technik, Messung und Übergabe aus einer Hand</p></div></li>
+					<li><span class="st-werdegang__nr" aria-hidden="true">04</span><div><strong>WordPress &amp; Erfolgsmessung</strong><p>Saubere Technik, belastbare Zahlen und Übergabe aus einer Hand</p></div></li>
 				</ol>
 			</div>
 		</div>
