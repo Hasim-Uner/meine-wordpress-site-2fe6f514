@@ -62,7 +62,7 @@ get_header();
         <h1><?php echo esc_html( $demo_title ); ?></h1>
         <p>Vom ersten Klick an die Tafel. Im Beispiel findet eine Firma über die Suche oder eine Anzeige einen Kochabend in Berlin. Sie fragt für 24 Gäste an.</p>
         <ul>
-            <li>Firmenabend · Die Anfrage erreicht den Standort. Das Team bestätigt den Auftrag. Die Buchhaltung prüft die Zahlung separat.</li>
+            <li>Firmenabend · Nur eine gespeicherte Anfrage zählt. Auch ohne Werbeeinwilligung erreicht sie den Standort. Das Team bestätigt den Auftrag. Die Buchhaltung prüft die Zahlung separat.</li>
             <li>Kurs · Erst nach dem Zahlungseingang wird die Buchung bestätigt.</li>
             <li>Gutschein · Die Einlösung erzeugt keinen zweiten Geldeingang.</li>
         </ul>
@@ -114,20 +114,51 @@ get_header();
                 <button type="button" data-channel="ad">Anzeige gesehen</button>
               </div>
               <p id="hu-ed-effect"></p>
-              <label id="hu-ed-allow" hidden><input type="checkbox" id="hu-ed-opt-in" /> Im Beispiel der Werbemessung zustimmen</label>
+              <div class="request-fields" id="hu-ed-request" role="group" aria-label="Beispielanfrage für 24 Gäste" hidden>
+                <label>Standort
+                  <select id="hu-ed-city" required aria-describedby="hu-ed-effect">
+                    <option value="berlin">Berlin</option>
+                    <option value="">Stadt fehlt</option>
+                  </select>
+                </label>
+                <label>Terminwunsch
+                  <select id="hu-ed-date" required aria-describedby="hu-ed-effect">
+                    <option>Donnerstag im März</option>
+                    <option>Freitag im April</option>
+                    <option value="">Termin fehlt</option>
+                  </select>
+                </label>
+                <label id="hu-ed-allow"><input type="checkbox" id="hu-ed-opt-in" /> Werbemessung erlauben (freiwillig)</label>
+              </div>
               <details id="hu-ed-method" hidden>
                 <summary>Wie wird die Anfrage gezählt?</summary>
-                <p>Ein Klick allein reicht nicht. Erst wenn das System den Eingang bestätigt, zählt die Anfrage einmal. Mit Zustimmung kann der Server die Bestätigung an die Werbeplattform melden.</p>
+                <p>Der Server bestätigt, dass die Anfrage gespeichert ist. Erst dann zählt sie. Die Vorgangsnummer verhindert, dass dieselbe Bestätigung zweimal zählt.</p>
+                <p>Bei einer Anzeige kann der Server den Eingang mit Zustimmung an die Werbeplattform melden. Die Anfrage erreicht Berlin auch ohne diese Erlaubnis.</p>
               </details>
             </div>
             <div class="scene-example" aria-live="polite">
               <div class="eyebrow" id="hu-ed-context"></div>
               <strong id="hu-ed-message"></strong>
               <p id="hu-ed-example"></p>
+              <ol id="hu-ed-receipt" aria-label="Weg der Beispielanfrage" hidden>
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 21 3l-6 18-4-7-8-4Zm8 4L21 3"/></svg>
+                  <span>Formular</span><b id="hu-ed-attempts"></b>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13 6 5h12l3 8v6H3Zm0 0h5l2 3h4l2-3h5"/></svg>
+                  <span>Team Berlin</span><b id="hu-ed-inbox"></b>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h6l10-5v15L9 14H3Zm6 0v5H6l2 6h3l-2-6m12-5v5"/></svg>
+                  <span>Werbeplattform</span><b id="hu-ed-reported"></b>
+                </li>
+              </ol>
             </div>
           </div>
           <div class="scene-actions row split">
             <button type="button" id="hu-ed-back">← Zurück</button>
+            <button type="button" id="hu-ed-fail" hidden>Speicherfehler simulieren</button>
             <button type="button" class="next" id="hu-ed-forward"></button>
           </div>
           <details class="scenario">
