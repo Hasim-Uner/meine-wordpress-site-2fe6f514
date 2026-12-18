@@ -64,7 +64,7 @@
 #article-content .hu-kurz {
 	margin: 0 0 var(--s4);
 	padding: var(--s3);
-	border-radius: 3px;
+	border-radius: var(--r1);
 	background: var(--zone);
 }
 
@@ -127,7 +127,7 @@
 	display: block;
 	margin-bottom: var(--s0);
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-weight: 500;
 	letter-spacing: 0.15em;
 	text-transform: uppercase;
@@ -145,9 +145,14 @@
 	text-decoration-color: var(--stempel);
 }
 
-#article-content .hu-notiz a:hover,
 #article-content .hu-notiz a:focus-visible {
 	color: var(--stempel);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #article-content .hu-notiz a:hover {
+	  color: var(--stempel);
+  }
 }
 
 /* ── Leitsatz, Verweis, Phase ───────────────────────────────── */
@@ -171,7 +176,7 @@
 #article-content p.hu-verweis {
 	margin: var(--s4) 0 0;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-weight: 500;
 	line-height: 1.4;
 	letter-spacing: 0.14em;
@@ -317,7 +322,7 @@
 	border-bottom: 1px solid var(--strich);
 	background: transparent;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-weight: 500;
 	letter-spacing: 0.14em;
 	text-align: left;
@@ -446,7 +451,7 @@
 		display: block;
 		margin-top: var(--s0);
 		font-family: var(--mono);
-		font-size: var(--mono-s);
+		font-size: var(--mono-m);
 		font-weight: 500;
 		letter-spacing: 0.14em;
 		text-transform: uppercase;
@@ -620,7 +625,7 @@
 #article-content .hu-kette__nr {
 	display: block;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	letter-spacing: 0.14em;
 	font-variant-numeric: tabular-nums;
 	color: var(--matt);
@@ -665,7 +670,7 @@
 	display: block;
 	margin-bottom: 0.15rem;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-style: normal;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
@@ -818,7 +823,7 @@
 	#article-content .hu-kette__rueck-text {
 		margin-top: 0;
 		padding: var(--s2);
-		border-radius: 3px;
+		border-radius: var(--r1);
 		background: var(--zone);
 	}
 }
@@ -906,7 +911,7 @@
 	grid-column: 3 / 7;
 	margin-bottom: var(--s1);
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-weight: 500;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
@@ -966,7 +971,7 @@
 #article-content .hu-schleife__nr {
 	display: block;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	letter-spacing: 0.14em;
 	font-variant-numeric: tabular-nums;
 	text-transform: uppercase;
@@ -1018,7 +1023,7 @@
 	display: block;
 	margin-bottom: 0.15rem;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-style: normal;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
@@ -1132,7 +1137,7 @@
 	display: inline-block;
 	width: 18px;
 	height: 10px;
-	border-radius: 1px;
+	border-radius: var(--r1);
 }
 
 #article-content .hu-besser-legende i.is-vorher {
@@ -1346,7 +1351,7 @@
 	clear: right;
 	margin: var(--s3) 0 var(--s4);
 	border: 1px solid var(--strich);
-	border-radius: 3px;
+	border-radius: var(--r1);
 }
 
 #article-content .hu-pruef__kopf {
@@ -1390,7 +1395,7 @@
 
 #article-content .hu-pruef li::marker {
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	color: var(--matt);
 }
 
@@ -1461,7 +1466,7 @@
 	grid-column: 2;
 	padding-top: 0.3rem;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-variant-numeric: tabular-nums;
 	color: var(--matt);
 }
@@ -1475,7 +1480,7 @@
 	height: 18px;
 	margin: 0.15rem 0 0;
 	border: 1.5px solid var(--strich);
-	border-radius: 2px;
+	border-radius: var(--r1);
 	background: var(--papier);
 	cursor: pointer;
 	appearance: none;
@@ -1550,9 +1555,11 @@
 	cursor: pointer;
 }
 
-#article-content .hu-knopf-text:hover {
-	color: var(--tinte);
-	text-decoration-color: var(--stempel);
+@media (hover: hover) and (pointer: fine) {
+  #article-content .hu-knopf-text:hover {
+	  color: var(--tinte);
+	  text-decoration-color: var(--stempel);
+  }
 }
 
 #article-content .hu-knopf-text:focus-visible {
@@ -1585,9 +1592,11 @@
 		color var(--t-mikro) ease;
 }
 
-#article-content .hu-tun:hover {
-	background: transparent;
-	color: var(--stempel);
+@media (hover: hover) and (pointer: fine) {
+  #article-content .hu-tun:hover {
+	  background: transparent;
+	  color: var(--stempel);
+  }
 }
 
 /* Dekorativer Pfeil; die Glossar-Verlinkung laesst Links samt Kindern aus. */
@@ -1602,9 +1611,11 @@
 	color: var(--tinte);
 }
 
-#article-content .hu-tun--still:hover {
-	background: var(--strich);
-	color: var(--papier);
+@media (hover: hover) and (pointer: fine) {
+  #article-content .hu-tun--still:hover {
+	  background: var(--strich);
+	  color: var(--papier);
+  }
 }
 
 #article-content .hu-tun:focus-visible {
@@ -1756,7 +1767,7 @@
 	top: calc(var(--s1) + 0.2em);
 	left: 0;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-variant-numeric: tabular-nums;
 	color: var(--matt);
 }

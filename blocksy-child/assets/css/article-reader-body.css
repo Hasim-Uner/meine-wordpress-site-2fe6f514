@@ -63,12 +63,20 @@
 	color: var(--grau);
 }
 
-.nexus-article-reader-header ~ .nexus-share-rail .nexus-share-rail__btn:hover,
 .nexus-article-reader-header ~ .nexus-share-rail .nexus-share-rail__btn:focus-visible {
 	border-color: var(--haar);
 	background: var(--zone);
 	color: var(--stempel);
 	transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nexus-article-reader-header ~ .nexus-share-rail .nexus-share-rail__btn:hover {
+	  border-color: var(--haar);
+	  background: var(--zone);
+	  color: var(--stempel);
+	  transform: none;
+  }
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-back-to-top {
@@ -79,11 +87,18 @@
 	box-shadow: none;
 }
 
-.nexus-article-reader-header ~ .nexus-single-container .nexus-back-to-top:hover,
 .nexus-article-reader-header ~ .nexus-single-container .nexus-back-to-top:focus-visible {
 	background: var(--zone);
 	color: var(--stempel);
 	transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nexus-article-reader-header ~ .nexus-single-container .nexus-back-to-top:hover {
+	  background: var(--zone);
+	  color: var(--stempel);
+	  transform: none;
+  }
 }
 
 /* ── Artikelkopf: wie ein Gutachtenkopf, nicht wie ein SaaS-Hero ── */
@@ -128,7 +143,7 @@
 	gap: var(--s1);
 	margin: 0 0 var(--s2);
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-weight: 500;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
@@ -144,7 +159,7 @@
 	max-inline-size: 20ch;
 	margin: 0;
 	font-family: var(--serif-display);
-	font-size: clamp(2.8rem, 2rem + 4vw, 5rem);
+	font-size: var(--grad-h1);
 	font-weight: 480;
 	line-height: 1.02;
 	letter-spacing: -0.045em;
@@ -189,7 +204,7 @@
 .nexus-article-reader-header ~ .nexus-single-container .nexus-author-info .by,
 .nexus-article-reader-header ~ .nexus-single-container .nexus-author-info .name {
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
 }
@@ -254,7 +269,7 @@
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-context__eyebrow,
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-context__checks-title {
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-weight: 500;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
@@ -313,7 +328,7 @@
 	background: transparent;
 	color: var(--tinte);
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	text-decoration: none;
@@ -334,7 +349,6 @@
 	color: var(--papier) !important;
 }
 
-.nexus-article-reader-header ~ .nexus-single-container .nexus-article-context__link:hover,
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-context__link:focus-visible {
 	border-color: var(--stempel);
 	background: var(--zone);
@@ -342,10 +356,25 @@
 	transform: none;
 }
 
-.nexus-article-reader-header ~ .nexus-single-container .nexus-article-context__link--primary:hover,
+@media (hover: hover) and (pointer: fine) {
+  .nexus-article-reader-header ~ .nexus-single-container .nexus-article-context__link:hover {
+	  border-color: var(--stempel);
+	  background: var(--zone);
+	  color: var(--stempel);
+	  transform: none;
+  }
+}
+
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-context__link--primary:focus-visible {
 	background: transparent;
 	color: var(--stempel) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nexus-article-reader-header ~ .nexus-single-container .nexus-article-context__link--primary:hover {
+	  background: transparent;
+	  color: var(--stempel) !important;
+  }
 }
 
 /* ── Lesespalte + Inhaltsverzeichnis ─────────────────────────── */
@@ -385,7 +414,7 @@
 .nexus-article-reader-header ~ .nexus-single-container .sticky-toc__label {
 	margin: 0 0 var(--s1);
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-weight: 500;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
@@ -409,17 +438,24 @@
 	background: transparent;
 	color: var(--matt);
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	line-height: 1.4;
 	text-decoration: none;
 	transform: none;
 }
 
-.nexus-article-reader-header ~ .nexus-single-container .sticky-toc a:hover,
 .nexus-article-reader-header ~ .nexus-single-container .sticky-toc a.active {
 	background: transparent;
 	color: var(--tinte);
 	transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nexus-article-reader-header ~ .nexus-single-container .sticky-toc a:hover {
+	  background: transparent;
+	  color: var(--tinte);
+	  transform: none;
+  }
 }
 
 /* ── Prosa ───────────────────────────────────────────────────── */
@@ -461,7 +497,7 @@
 	padding-top: var(--s3);
 	border-top: 1px solid var(--strich);
 	font-family: var(--serif-display);
-	font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.55rem);
+	font-size: var(--grad-h2);
 	font-weight: 500;
 	line-height: 1.08;
 	letter-spacing: -0.025em;
@@ -478,7 +514,7 @@
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-content h3 {
 	margin: var(--s4) 0 var(--s1);
 	font-family: var(--serif-display);
-	font-size: clamp(1.25rem, 1.1rem + 0.65vw, 1.65rem);
+	font-size: var(--grad-text);
 	font-weight: 500;
 	line-height: 1.2;
 	color: var(--tinte);
@@ -505,9 +541,14 @@
 	text-underline-offset: 0.18em;
 }
 
-.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content a:not(.nexus-btn):not(.nexus-inline-cta__btn):not(.callout-cta):not(.hu-checkfox__button):not(.hu-aroundhome__button):not(.hu-cpo-calculator__cta):hover,
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-content a:not(.nexus-btn):not(.nexus-inline-cta__btn):not(.callout-cta):not(.hu-checkfox__button):not(.hu-aroundhome__button):not(.hu-cpo-calculator__cta):focus-visible {
 	color: var(--stempel);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nexus-article-reader-header ~ .nexus-single-container .nexus-article-content a:not(.nexus-btn):not(.nexus-inline-cta__btn):not(.callout-cta):not(.hu-checkfox__button):not(.hu-aroundhome__button):not(.hu-cpo-calculator__cta):hover {
+	  color: var(--stempel);
+  }
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-content ul,
@@ -561,7 +602,7 @@
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-content figcaption {
 	margin-top: var(--s1);
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	line-height: 1.5;
 	color: var(--matt);
 	text-align: left;
@@ -704,7 +745,7 @@
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-content th {
 	background: var(--zone);
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-weight: 600;
 	letter-spacing: 0.04em;
 	color: var(--tinte);
@@ -828,7 +869,7 @@
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-inline-cta__tag {
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--stempel);
@@ -883,7 +924,7 @@
 	display: block;
 	margin: 0 0 var(--s1);
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-weight: 500;
 	line-height: 1.4;
 	letter-spacing: 0.14em;
@@ -949,9 +990,14 @@
 	color: var(--stempel);
 }
 
-.nexus-article-reader-header ~ .nexus-single-container .nexus-article-next__link:hover,
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-next__link:focus-visible {
 	color: var(--stempel);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nexus-article-reader-header ~ .nexus-single-container .nexus-article-next__link:hover {
+	  color: var(--stempel);
+  }
 }
 
 /* ── Leserfeedback (single-editorial.js baut das Markup) ───── */
@@ -1000,12 +1046,14 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 		color var(--t-mikro) ease;
 }
 
-.nexus-article-reader-header ~ .nexus-single-container .nexus-reader-like__button:hover,
-.nexus-article-reader-header ~ .nexus-single-container .nexus-reader-like__share:hover,
-.nexus-article-reader-header ~ .nexus-single-container .nexus-rating__btn:hover {
-	background: var(--strich);
-	color: var(--papier);
-	transform: none;
+@media (hover: hover) and (pointer: fine) {
+  .nexus-article-reader-header ~ .nexus-single-container .nexus-reader-like__button:hover,
+  .nexus-article-reader-header ~ .nexus-single-container .nexus-reader-like__share:hover,
+  .nexus-article-reader-header ~ .nexus-single-container .nexus-rating__btn:hover {
+	  background: var(--strich);
+	  color: var(--papier);
+	  transform: none;
+  }
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-reader-like__button:focus-visible,
@@ -1023,11 +1071,18 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-reader-like__button.is-selected,
-.nexus-article-reader-header ~ .nexus-single-container .nexus-reader-like__button.is-selected:hover,
 .nexus-article-reader-header ~ .nexus-single-container .nexus-rating__btn.is-selected {
 	border-color: var(--stempel);
 	background: var(--stempel);
 	color: var(--papier);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nexus-article-reader-header ~ .nexus-single-container .nexus-reader-like__button.is-selected:hover {
+	  border-color: var(--stempel);
+	  background: var(--stempel);
+	  color: var(--papier);
+  }
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-reader-like__button.is-selected svg {
@@ -1054,7 +1109,7 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 	min-height: 1.4em;
 	margin: var(--s1) 0 0;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	letter-spacing: 0.06em;
 	color: var(--grau);
 }
@@ -1068,7 +1123,7 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 .nexus-article-reader-header ~ .nexus-single-container .nexus-blog-notify {
 	margin: var(--s5) auto 0;
 	border: 0;
-	border-radius: 3px;
+	border-radius: var(--r1);
 	background: var(--zone);
 	box-shadow: none;
 	overflow: visible;
@@ -1143,11 +1198,13 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 		color var(--t-mikro) ease;
 }
 
-.nexus-article-reader-header ~ .nexus-single-container .nexus-blog-notify__button:hover:not(:disabled) {
-	background: transparent;
-	color: var(--stempel);
-	box-shadow: none;
-	transform: none;
+@media (hover: hover) and (pointer: fine) {
+  .nexus-article-reader-header ~ .nexus-single-container .nexus-blog-notify__button:hover:not(:disabled) {
+	  background: transparent;
+	  color: var(--stempel);
+	  box-shadow: none;
+	  transform: none;
+  }
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-blog-notify__button:focus-visible {
@@ -1208,7 +1265,7 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 .nexus-article-reader-header ~ .nexus-single-container .nexus-bottom-share h3 {
 	margin: 0;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--grad-text);
 	font-weight: 500;
 	line-height: 1.4;
 	letter-spacing: 0.14em;
@@ -1257,12 +1314,20 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 		color var(--t-mikro) ease;
 }
 
-.nexus-article-reader-header ~ .nexus-single-container .nexus-bottom-share .nexus-share-btn:hover,
 .nexus-article-reader-header ~ .nexus-single-container .nexus-bottom-share .nexus-share-btn:focus-visible {
 	border-color: var(--strich);
 	background: transparent;
 	color: var(--stempel);
 	transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nexus-article-reader-header ~ .nexus-single-container .nexus-bottom-share .nexus-share-btn:hover {
+	  border-color: var(--strich);
+	  background: transparent;
+	  color: var(--stempel);
+	  transform: none;
+  }
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-bottom-share .nexus-share-btn:focus-visible {
@@ -1362,9 +1427,14 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 	text-underline-offset: 0.2em;
 }
 
-.nexus-article-reader-header ~ .nexus-single-container .related-content__primary-link a:hover,
 .nexus-article-reader-header ~ .nexus-single-container .related-content__primary-link a:focus-visible {
 	color: var(--stempel);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nexus-article-reader-header ~ .nexus-single-container .related-content__primary-link a:hover {
+	  color: var(--stempel);
+  }
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .related-content__list {
@@ -1391,7 +1461,7 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 	display: block;
 	margin-bottom: var(--s0);
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-weight: 500;
 	line-height: 1.4;
 	letter-spacing: 0.14em;
@@ -1416,9 +1486,14 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 	transition: color var(--t-mikro) ease;
 }
 
-.nexus-article-reader-header ~ .nexus-single-container .related-content__title a:hover,
 .nexus-article-reader-header ~ .nexus-single-container .related-content__title a:focus-visible {
 	color: var(--stempel);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nexus-article-reader-header ~ .nexus-single-container .related-content__title a:hover {
+	  color: var(--stempel);
+  }
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .related-content__excerpt {
@@ -1443,7 +1518,7 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 	margin: 0;
 	padding: clamp(var(--s3), 5vw, var(--s5));
 	border: 0;
-	border-radius: 3px;
+	border-radius: var(--r1);
 	background: var(--papier);
 	box-shadow: none;
 	text-align: left;
@@ -1503,12 +1578,20 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 	content: "→" / "";
 }
 
-.nexus-article-reader-header ~ .nexus-single-container .nexus-footer-cta a.nexus-footer-cta__btn:hover,
 .nexus-article-reader-header ~ .nexus-single-container .nexus-footer-cta a.nexus-footer-cta__btn:focus-visible {
 	background: transparent;
 	color: var(--stempel) !important;
 	box-shadow: none;
 	transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nexus-article-reader-header ~ .nexus-single-container .nexus-footer-cta a.nexus-footer-cta__btn:hover {
+	  background: transparent;
+	  color: var(--stempel) !important;
+	  box-shadow: none;
+	  transform: none;
+  }
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-footer-cta a.nexus-footer-cta__btn:focus-visible {
@@ -1539,7 +1622,7 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 .nexus-article-reader-header ~ .nexus-single-container .nexus-footer-cta .trust-section__inline {
 	margin: 0;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	line-height: 1.6;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
@@ -1572,7 +1655,7 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 		padding: var(--s0) var(--s1);
 		background: var(--strich);
 		font-family: var(--mono);
-		font-size: var(--mono-s);
+		font-size: var(--mono-m);
 		line-height: 1.2;
 		letter-spacing: 0.06em;
 		white-space: nowrap;
@@ -1585,10 +1668,16 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 			transform var(--t-mikro) var(--ease-aus);
 	}
 
-	.nexus-article-reader-header ~ .nexus-share-rail .nexus-share-rail__btn:hover::after,
 	.nexus-article-reader-header ~ .nexus-share-rail .nexus-share-rail__btn:focus-visible::after {
 		opacity: 1;
 		transform: translate(0, -50%);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+	  .nexus-article-reader-header ~ .nexus-share-rail .nexus-share-rail__btn:hover::after {
+		  opacity: 1;
+		  transform: translate(0, -50%);
+	  }
 	}
 }
 
@@ -1601,7 +1690,7 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 		inset-inline-start: 0;
 		margin-bottom: var(--s1);
 		font-family: var(--mono);
-		font-size: var(--mono-s);
+		font-size: var(--mono-m);
 		color: var(--matt);
 	}
 }
@@ -1641,10 +1730,6 @@ html:not(.hu-js) .nexus-article-reader-header ~ .nexus-single-container .nexus-r
 	.nexus-article-reader-header ~ .nexus-single-container .nexus-article-context,
 	.nexus-article-reader-header ~ .nexus-single-container .nexus-post-layout {
 		inline-size: min(100% - (var(--s2) * 2), 1100px);
-	}
-
-	.nexus-article-reader-header ~ .nexus-single-container .nexus-title {
-		font-size: clamp(2.25rem, 10vw, 2.625rem);
 	}
 
 	.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content {

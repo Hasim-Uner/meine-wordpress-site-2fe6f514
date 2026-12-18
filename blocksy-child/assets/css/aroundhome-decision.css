@@ -65,7 +65,7 @@
 	margin-block-end: var(--s2);
 	color: var(--stempel);
 	font-family: var(--mono);
-	font-size: var(--grad-klein);
+	font-size: var(--mono-m);
 	font-weight: 700;
 	letter-spacing: 0.11em;
 	line-height: 1.45;
@@ -91,7 +91,7 @@
 	max-inline-size: 24ch;
 	margin-block-end: 0;
 	color: var(--tinte);
-	font-size: clamp(2rem, 4vw, 3.2rem);
+	font-size: var(--grad-h2);
 	font-weight: 720;
 	letter-spacing: -0.035em;
 	line-height: 1.04;
@@ -109,7 +109,7 @@
 /* Hero */
 
 .hu-aroundhome__hero {
-	padding-block: clamp(var(--s4), 6vw, var(--s6));
+	padding-block: var(--s5);
 	border-block-end: 1px solid var(--haar);
 }
 
@@ -129,7 +129,7 @@
 	max-inline-size: 20ch;
 	margin-block-end: var(--s3);
 	color: var(--tinte);
-	font-size: clamp(2.3rem, 4.5vw, 3.9rem);
+	font-size: var(--grad-h1);
 	font-weight: 740;
 	letter-spacing: -0.05em;
 	line-height: 0.98;
@@ -174,10 +174,12 @@
 	color: var(--papier);
 }
 
-.hu-aroundhome__button--primary:hover {
-	background: var(--tinte);
-	color: var(--papier);
-	transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .hu-aroundhome__button--primary:hover {
+	  background: var(--tinte);
+	  color: var(--papier);
+	  transform: translateY(-2px);
+  }
 }
 
 .hu-aroundhome__button--secondary {
@@ -186,10 +188,12 @@
 	color: var(--tinte);
 }
 
-.hu-aroundhome__button--secondary:hover {
-	border-color: var(--stempel);
-	background: color-mix(in srgb, var(--stempel) 12%, transparent);
-	color: var(--tinte);
+@media (hover: hover) and (pointer: fine) {
+  .hu-aroundhome__button--secondary:hover {
+	  border-color: var(--stempel);
+	  background: color-mix(in srgb, var(--stempel) 12%, transparent);
+	  color: var(--tinte);
+  }
 }
 
 .hu-aroundhome__hero-note {
@@ -309,9 +313,11 @@
 	text-decoration: none;
 }
 
-.hu-aroundhome__jump a:hover {
-	background: var(--zone);
-	color: var(--tinte);
+@media (hover: hover) and (pointer: fine) {
+  .hu-aroundhome__jump a:hover {
+	  background: var(--zone);
+	  color: var(--tinte);
+  }
 }
 
 /* Short answer */
@@ -353,7 +359,7 @@
 .hu-aroundhome__path-card h3 {
 	margin-block-end: var(--s1);
 	color: var(--tinte);
-	font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+	font-size: var(--grad-text);
 	font-weight: 720;
 	letter-spacing: -0.025em;
 	line-height: 1.12;
@@ -431,7 +437,7 @@
 	max-inline-size: 24ch;
 	color: var(--tinte);
 	hyphens: auto;
-	font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+	font-size: var(--grad-h2-leise);
 }
 
 .hu-aroundhome .hu-cpo-calculator__text {
@@ -936,7 +942,7 @@
 .hu-aroundhome .hu-aroundhome__faq-list summary > h3 {
 	margin: 0;
 	font-family: inherit;
-	font-size: 1.05rem;
+	font-size: var(--grad-text);
 	font-weight: 700;
 	line-height: 1.35;
 }
@@ -983,7 +989,7 @@
 .hu-aroundhome__method h2 {
 	margin-block-end: var(--s3);
 	color: var(--tinte);
-	font-size: clamp(1.5rem, 2.5vw, 2rem);
+	font-size: var(--grad-h2-leise);
 	letter-spacing: -0.025em;
 }
 
@@ -1108,11 +1114,7 @@
 	}
 
 	.hu-aroundhome__hero {
-		padding-block: var(--s4) var(--s5);
-	}
-
-	.hu-aroundhome__hero h1 {
-		font-size: clamp(2rem, 10vw, 2.75rem);
+		padding-block: var(--s5);
 	}
 
 	.hu-aroundhome__hero-actions,
@@ -1208,9 +1210,13 @@
    single-reader-unified.css) und damit auch den Text dieses Knopfes. Die
    Verdopplung der Klasse hebt die Spezifität über die Linkregel des Editorials. */
 .single-post .nexus-article-content.nexus-article-content--decision a.hu-aroundhome__button--primary,
-.single-post .nexus-article-content.nexus-article-content--decision a.hu-aroundhome__button--primary:hover,
 .single-post .nexus-article-content.nexus-article-content--decision a.hu-aroundhome__button--primary:focus-visible {
 	color: var(--papier);
+}
+@media (hover: hover) and (pointer: fine) {
+  .single-post .nexus-article-content.nexus-article-content--decision a.hu-aroundhome__button--primary:hover {
+	  color: var(--papier);
+  }
 }
 
 /* Der Leser setzt jedes strong im Artikel auf Tinte (article-reader-body.css);
