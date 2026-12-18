@@ -1132,10 +1132,6 @@
   font-size: 0.9rem;
 }
 
-.hu-about .about-personal > p {
-  max-width: 58ch;
-}
-
 .hu-about .about-personal ul {
   display: flex;
   flex-wrap: wrap;

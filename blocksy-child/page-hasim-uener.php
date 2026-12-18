@@ -28,7 +28,6 @@ $response       = hu_response_promise( 'phrase' );
 
 $linkedin_url = 'https://www.linkedin.com/in/hasim-uener/';
 $github_url   = 'https://github.com/Hasim-hannover';
-$blog_url     = 'https://hasimuener.org/';
 $repo_url     = 'https://github.com/Hasim-Uner/meine-wordpress-site-2fe6f514';
 
 $portrait_alt = 'Haşim Üner, WordPress-Entwickler aus Pattensen bei Hannover';
@@ -292,7 +291,6 @@ get_header();
 			</div>
 
 			<div class="about-personal">
-				<p>Abseits der Kundenarbeit schreibe ich auf <a class="satzlink" href="<?php echo esc_url( $blog_url ); ?>" rel="me noopener noreferrer" target="_blank" data-track-action="link_about_blog" data-track-category="navigation" data-track-section="about_coda">hasimuener.org</a> über Medien und Öffentlichkeit.</p>
 				<ul role="list">
 					<li><a class="satzlink" href="<?php echo esc_url( $linkedin_url ); ?>" rel="me noopener noreferrer" target="_blank" data-track-action="link_about_linkedin" data-track-category="navigation" data-track-section="about_cta">LinkedIn ↗</a></li>
 					<li><a class="satzlink" href="<?php echo esc_url( $github_url ); ?>" rel="me noopener noreferrer" target="_blank" data-track-action="link_about_github" data-track-category="navigation" data-track-section="about_cta">GitHub-Profil ↗</a></li>
