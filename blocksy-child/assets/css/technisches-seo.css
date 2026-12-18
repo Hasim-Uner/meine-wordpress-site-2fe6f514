@@ -12,7 +12,7 @@
 .seo-angebot .seo-angebot-liste dd { margin: 0; }
 .seo-angebot .seo-angebot-schritte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); margin: 0; padding-left: var(--s3); }
 .seo-angebot .seo-angebot-schritte li { padding-left: var(--s1); }
-.seo-angebot .seo-angebot-schritte h3 { font-size: var(--grad-text); margin-bottom: var(--s2); }
+.seo-angebot .seo-angebot-schritte h3 { margin-bottom: var(--s2); }
 .seo-angebot .seo-angebot-grenze { max-width: var(--satz); border-left: 2px solid var(--stempel); padding-left: var(--s3); }
 .seo-angebot .seo-angebot-links { display: flex; flex-wrap: wrap; gap: var(--s3); }
 .seo-angebot .seo-angebot-wege { display: grid; gap: var(--s3); width: 100%; list-style: none; padding: 0; margin: 0; }

@@ -37,9 +37,11 @@
 .cro-offer-page .marg .label,
 .cro-offer-page .textlink { color: var(--grau); }
 
-.cro-offer-page .textlink:hover,
-.cro-offer-page .fragen summary:hover,
-.cro-offer-page .satzlink:hover { color: var(--tinte); }
+@media (hover: hover) and (pointer: fine) {
+  .cro-offer-page .textlink:hover,
+  .cro-offer-page .fragen summary:hover,
+  .cro-offer-page .satzlink:hover { color: var(--tinte); }
+}
 
 .cro-offer-page .satzlink { text-decoration-color: var(--matt); }
 
@@ -149,7 +151,7 @@
 
 .cro-offer-page .cro-hero-proof-stats dt {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--matt);
@@ -174,7 +176,9 @@
 .cro-offer-page .cro-hero-proof-link { margin-top: var(--s2); }
 
 .cro-offer-page .cro-hero-proof .textlink { color: var(--tinte); }
-.cro-offer-page .cro-hero-proof .textlink:hover { color: var(--stempel); }
+@media (hover: hover) and (pointer: fine) {
+  .cro-offer-page .cro-hero-proof .textlink:hover { color: var(--stempel); }
+}
 
 @container cro-hero (min-width: 44rem) {
   .cro-offer-page .cro-hero-body {
@@ -213,7 +217,7 @@
   gap: var(--s0) var(--s2);
   padding-bottom: var(--s1);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.1em;
   line-height: 1.6;
   text-transform: uppercase;
@@ -271,7 +275,6 @@
 
 .cro-offer-page .station h3 {
   margin: 0 0 var(--s0);
-  font-size: 1.1rem;
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.2;
@@ -279,7 +282,7 @@
 }
 
 .cro-offer-page .station p {
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
   line-height: 1.42;
   color: var(--grau);
 }
@@ -308,7 +311,7 @@
   left: var(--s2);
   padding-inline: var(--s0);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.1em;
   line-height: 1.6;
   text-transform: uppercase;
@@ -437,7 +440,7 @@
 .cro-offer-page .ablauf b { font-weight: 600; }
 
 .cro-offer-page .nicht {
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
   color: var(--grau);
 }
 
