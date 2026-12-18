@@ -672,7 +672,7 @@
   }
 
   .agentur-decision .agentur-stationen li {
-    font: 500 .6rem/1.3 var(--mono);
+    font: 500 var(--mono-m)/1.3 var(--mono);
     text-transform: uppercase;
     hyphens: none;
   }
