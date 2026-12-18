@@ -43,7 +43,7 @@ function hu_brand_alternate_names() {
  *
  * `sameAs` is an identity claim ("this node IS that presence") and matches the
  * profiles visibly linked via rel="me" on /hasim-uener/: LinkedIn, the personal
- * GitHub account (`Hasim-hannover`) and the publicist journal (`hasimuener.org`).
+ * GitHub account (`Hasim-hannover`).
  *
  * GitHub: `Hasim-hannover` is the personal user account. `Hasim-Uner` is the
  * organization account that owns the production repositories and belongs to
@@ -55,7 +55,6 @@ function hu_person_same_as_urls() {
     return [
         'https://www.linkedin.com/in/hasim-uener/',
         'https://github.com/Hasim-hannover',
-        'https://hasimuener.org/',
     ];
 }
 
@@ -184,7 +183,7 @@ function hu_get_person_node() {
         // Lint prueft, dass der Normalizer auf diesem Knoten ein No-Op ist.
         // 'Medienwissenschaft' und 'B2B-Vertrieb' standen hier als Quellwerte
         // und wurden nur beim Rendern ersetzt. Medienwissenschaft gehoert zur
-        // publizistischen Sphaere (hasimuener.org, ORCID) und hat am
+        // publizistischen Sphaere und hat am
         // kommerziellen Person-Knoten nichts zu suchen: knowsAbout traegt die
         // fachliche Aussage, waehrend sameAs die Identitaet ueber beide
         // Spaeren hinweg belegt.

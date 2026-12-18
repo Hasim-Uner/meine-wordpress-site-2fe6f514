@@ -554,7 +554,13 @@ hu_lint_assert(
 // not verifiable).
 $about_template = (string) file_get_contents( __DIR__ . '/../blocksy-child/page-hasim-uener.php' );
 
-foreach ( [ 'https://www.linkedin.com/in/hasim-uener/', 'https://github.com/Hasim-hannover', 'https://hasimuener.org/' ] as $visible_profile ) {
+hu_lint_assert(
+	false === strpos( $about_template, 'hasimuener.org' )
+		&& false === strpos( implode( ' ', $person_same_as ), 'hasimuener.org' ),
+	'Retired journal is absent from the profile and Person.sameAs'
+);
+
+foreach ( [ 'https://www.linkedin.com/in/hasim-uener/', 'https://github.com/Hasim-hannover' ] as $visible_profile ) {
 	hu_lint_assert(
 		false !== strpos( $about_template, $visible_profile ),
 		"person hub links the profile visibly: {$visible_profile}"

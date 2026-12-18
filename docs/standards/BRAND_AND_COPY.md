@@ -520,8 +520,8 @@ nach Angebot. Kein verpflichtender Wizard.
 Seit der CRO-Kürzung vom 06.10.2026 steht vor dem Konfigurator nur E3
 New Energy als Hauptbeleg. Der Beitrag wird korrekt als Weiterentwicklung und
 Anfrageweg beschrieben, nicht als eigener Website-Neubau; vertrauliche
-Kennzahlen bleiben unsichtbar. hasimuener.org und Civaka Azad werden auf dieser
-Produktseite nicht mehr als eigene Referenzkarten wiederholt. Nach dem Rechner
+Kennzahlen bleiben unsichtbar. Civaka Azad wird auf dieser
+Produktseite nicht mehr als eigene Referenzkarte wiederholt. Nach dem Rechner
 folgen nur drei Differenzierungsprinzipien (Klarheit, geprüfter Anfrageweg,
 Eigentum), ein kompakter Drei-Stufen-Ablauf und sechs Kauf-Fragen.
 

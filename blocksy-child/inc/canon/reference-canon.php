@@ -41,25 +41,16 @@ function hu_public_reference_projects() {
 			'tag'        => 'Informationsarchitektur',
 			'discipline' => 'Informationsarchitektur',
 			'role'       => 'Redaktioneller Bestand',
-			'text'       => 'Redaktioneller Bestand mit vielen Inhalten: Navigation und Archive so strukturiert, dass Themen auffindbar bleiben.',
+			'text'       => 'Ich habe die Navigation und die Archive nach Themen gegliedert, damit Leser auch ältere Beiträge finden.',
 			'stack'      => [ 'WordPress', 'Informationsarchitektur', 'Content-System' ],
-		],
-		[
-			'name'       => 'hasimuener.org',
-			'url'        => 'https://hasimuener.org/',
-			'tag'        => 'Eigenes Projekt · Editorial Design',
-			'discipline' => 'Editorial Design',
-			'role'       => 'Eigenes redaktionelles Projekt',
-			'text'       => 'Eigenes redaktionelles Projekt: Typografie, Raster und Lesefluss als tragende Gestaltung statt dekorativer Effekte.',
-			'stack'      => [ 'WordPress', 'Frontend', 'Performance' ],
 		],
 		[
 			'name'       => 'kurdischer-rat.org',
 			'url'        => 'https://kurdischer-rat.org/',
-			'tag'        => 'Organisation · Workflow',
+			'tag'        => 'Veröffentlichungsprozess',
 			'discipline' => 'Organisationsplattform',
 			'role'       => 'Organisationswebsite',
-			'text'       => 'Organisationswebsite mit klarer Informationshierarchie und einem versionierten Prozess für kontrollierte Veröffentlichungen.',
+			'text'       => 'Ich habe die Seitenstruktur geordnet und mit Git einen Ablauf eingerichtet, in dem Änderungen vor der Veröffentlichung überprüft werden können.',
 			'stack'      => [ 'WordPress', 'Git', 'Workflow' ],
 		],
 	];
@@ -83,7 +74,7 @@ function hu_whitelabel_reference_projects() {
 				'tag'        => 'Anfragestrecke · Solar & Wärmepumpe',
 				'discipline' => 'Anfragestrecke',
 				'role'       => 'Funnel-Architektur',
-				'text'       => 'Die komplette Anfragestrecke für Endkunden gebaut: Landingpages in WordPress, mehrstufige Formularstrecken, Server-Side-Tracking und die Übergabe jeder Anfrage ins CRM.',
+				'text'       => 'Ich habe die bestehende WordPress-Website weiterentwickelt, mehrstufige Formulare mit dem CRM verbunden und serverseitiges Tracking eingerichtet.',
 				'stack'      => [ 'Landingpages', 'Server-Side-Tracking', 'CRM-Anbindung' ],
 			],
 		],
@@ -117,12 +108,6 @@ function hu_website_reference_projects() {
 		],
 	];
 	$portraits = [
-		'hasimuener.org' => [
-			'title' => 'Ein Journal, das zum Lesen einlädt.',
-			'text' => 'Mein eigenes redaktionelles Projekt. Typografie, Seitenraster und Lesefluss geben Essays und längeren Texten einen ruhigen Rahmen.',
-			'screenshot' => 'hasimuener-org-anfrage-website.webp',
-			'alt' => 'Startseite von hasimuener.org mit dem Schriftzug Macht. Medien. Perspektive. und einem redaktionellen Titelbild',
-		],
 		'civaka-azad.org' => [
 			'title' => 'Viele Inhalte. Klare Wege.',
 			'text' => 'Ein redaktioneller Bestand braucht Orientierung. Ich habe Navigation und Archive so strukturiert, dass Leser zu den passenden Themen finden.',

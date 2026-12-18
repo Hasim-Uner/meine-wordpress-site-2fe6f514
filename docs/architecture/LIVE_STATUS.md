@@ -651,8 +651,8 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   Der Optionspreis zeigt den tatsächlichen Aufpreis der gewählten Layoutzahl.
   Kurze unterbrechbare Bestätigung bei Preisänderung und abhängigen Optionen;
   Preis sofort korrekt, Reduced Motion auch bei laufenden Animationen.
-  Früher Arbeitsbeleg und drei vollständige Projektporträts: E3 New Energy,
-  hasimuener.org und Civaka Azad; E3 als Weiterentwicklung vom Klick bis CRM,
+  Die Referenzdaten enthalten zwei Projektporträts, E3 New Energy
+  und Civaka Azad; E3 als Weiterentwicklung vom Klick bis CRM,
   ohne vertrauliche Zahlen oder Link zum anonymisierten Fall.
   Referenzdaten aus `hu_website_reference_projects()`. Tablet/Mobil stapeln.
   Sticky-Auswahl ausblenden, wenn Umfangswahl, Zusammenfassungs-CTA oder
