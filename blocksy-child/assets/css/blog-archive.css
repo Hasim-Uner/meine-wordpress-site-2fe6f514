@@ -15,16 +15,11 @@
 .blog-index__kopf > h1 {
   max-width: 21ch;
   margin-top: var(--s3);
-  font-size: clamp(2.625rem, 1.5rem + 3.6vw, 4.5rem);
-  line-height: 1.04;
-  letter-spacing: -.045em;
-  text-wrap: balance;
 }
 .blog-index__kopf > .aufriss {
   max-width: 58ch;
   margin-top: var(--s3);
   color: var(--grau);
-  font-size: clamp(1.125rem, 1rem + .4vw, 1.5rem);
   line-height: 1.5;
 }
 .blog-index__topics {
@@ -54,9 +49,15 @@
 .blog-index__topics a > span {
   color: var(--stempel);
 }
-.blog-index__topics a:hover, .blog-index__topics a:focus-visible {
+.blog-index__topics a:focus-visible {
   border-color: var(--stempel);
   color: var(--stempel);
+}
+@media (hover: hover) and (pointer: fine) {
+  .blog-index__topics a:hover {
+    border-color: var(--stempel);
+    color: var(--stempel);
+  }
 }
 .blog-index .blog-index__featured {
   padding-block: var(--s2) var(--s5);
@@ -90,7 +91,7 @@
   margin-right: var(--s1);
   color: var(--matt);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: .12em;
   text-transform: uppercase;
 }
@@ -103,10 +104,17 @@
   text-decoration: none;
   text-underline-offset: .3em;
 }
-.blog-index__filter a:hover, .blog-index__filter a:focus-visible, .blog-index__filter a.is-active {
+.blog-index__filter a:focus-visible, .blog-index__filter a.is-active {
   color: var(--tinte);
   text-decoration: underline;
   text-decoration-color: var(--stempel);
+}
+@media (hover: hover) and (pointer: fine) {
+  .blog-index__filter a:hover {
+    color: var(--tinte);
+    text-decoration: underline;
+    text-decoration-color: var(--stempel);
+  }
 }
 
 /* One card and image contract for the index and all four category archives.
@@ -152,7 +160,7 @@
 }
 .blog-card__placeholder-label {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: .08em;
   text-transform: uppercase;
 }
@@ -184,7 +192,7 @@
   gap: var(--s0) var(--s1);
   color: var(--matt);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   line-height: 1.5;
   letter-spacing: .05em;
   text-transform: uppercase;
@@ -217,15 +225,27 @@
 .blog-card__read > span {
   transition: transform var(--t-mikro) var(--ease-aus);
 }
-.blog-card__link:hover h2, .blog-card__link:hover h3, .blog-card__link:focus-visible h2, .blog-card__link:focus-visible h3 {
+.blog-card__link:focus-visible h2, .blog-card__link:focus-visible h3 {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .14em;
 }
+@media (hover: hover) and (pointer: fine) {
+  .blog-card__link:hover h2, .blog-card__link:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .14em;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .blog-card__link:hover .blog-card__read > span, .blog-card__link:focus-visible .blog-card__read > span {
+  .blog-card__link:focus-visible .blog-card__read > span {
   transform: translateX(2px);
 }
+  @media (hover: hover) and (pointer: fine) {
+    .blog-card__link:hover .blog-card__read > span {
+    transform: translateX(2px);
+  }
+  }
 }
 .blog-card--featured {
   border-top: 1px solid var(--haar);
@@ -242,7 +262,7 @@
 }
 .blog-card--featured h2 {
   max-width: 24ch;
-  font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.65rem);
+  font-size: var(--grad-h2-leise);
   line-height: 1.1;
   letter-spacing: -.035em;
   overflow-wrap: anywhere;
@@ -284,10 +304,16 @@
   border-left: 1px solid var(--haar);
 }
 
-.blog-index__entry:hover,
 .blog-index__entry:focus-visible {
   background: var(--tinte);
   color: var(--papier);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blog-index__entry:hover {
+    background: var(--tinte);
+    color: var(--papier);
+  }
 }
 
 .blog-index__entry-number,
@@ -308,7 +334,7 @@
 .blog-index__entry-kicker {
   margin-top: var(--s1);
   color: var(--stempel);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -338,18 +364,28 @@
   font-size: var(--mono-m);
 }
 
-.blog-index__entry:hover .blog-index__entry-number,
 .blog-index__entry:focus-visible .blog-index__entry-number,
-.blog-index__entry:hover .blog-index__entry-copy,
 .blog-index__entry:focus-visible .blog-index__entry-copy {
   color: color-mix(in srgb, var(--papier) 70%, transparent);
 }
 
-.blog-index__entry:hover .blog-index__entry-kicker,
+@media (hover: hover) and (pointer: fine) {
+  .blog-index__entry:hover .blog-index__entry-number,
+  .blog-index__entry:hover .blog-index__entry-copy {
+    color: color-mix(in srgb, var(--papier) 70%, transparent);
+  }
+}
+
 .blog-index__entry:focus-visible .blog-index__entry-kicker,
-.blog-index__entry:hover .blog-index__entry-arrow,
 .blog-index__entry:focus-visible .blog-index__entry-arrow {
   color: var(--papier);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blog-index__entry:hover .blog-index__entry-kicker,
+  .blog-index__entry:hover .blog-index__entry-arrow {
+    color: var(--papier);
+  }
 }
 
 /* ── Pagination ─────────────────────────────────────────────── */
@@ -374,15 +410,21 @@
   padding-inline: var(--s1);
   border: 1px solid var(--haar);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   text-decoration: none;
 }
 
-.blog-index__pagination .page-numbers:hover,
 .blog-index__pagination .page-numbers:focus-visible,
 .blog-index__pagination .page-numbers.current {
   border-color: var(--strich);
   background: var(--zone);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blog-index__pagination .page-numbers:hover {
+    border-color: var(--strich);
+    background: var(--zone);
+  }
 }
 
 /* ── Abschluss / E-Mail ─────────────────────────────────────── */
@@ -411,7 +453,7 @@
 
 .blog-index__abschluss .haupt h2 {
   max-width: 14ch;
-  font-size: clamp(2.15rem, 1.5rem + 2.1vw, 3.35rem);
+  font-size: var(--grad-h2);
   line-height: 1;
 }
 
@@ -463,7 +505,7 @@ body.blog-bell-modal-open {
 .blog-bell__modal-panel h2 {
   max-width: 13ch;
   margin-top: var(--s1);
-  font-size: clamp(2.25rem, 1.55rem + 2.2vw, 3.5rem);
+  font-size: var(--grad-h2);
   line-height: 1;
 }
 
@@ -526,7 +568,6 @@ body.blog-bell-modal-open {
 .blog-bell__feedback {
   min-height: 1.5em;
 }
-
 
 @media (max-width: 1100px) {
   .blog-card-grid {

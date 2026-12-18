@@ -1,10 +1,10 @@
 /* Glossar: directory and reading layout on the canonical system.css core. */
 .glossary [hidden] { display: none !important; }
 .glossary .blatt { max-width: 74rem; }
-.glossary .glossary-head { padding-block: var(--s5) var(--s4); }
+.glossary .glossary-head { padding-block: var(--s5); }
 .glossary .glossary-eyebrow {
   font-family: var(--mono);
-  font-size: 0.875rem;
+  font-size: var(--mono-l);
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.06em;
@@ -13,11 +13,9 @@
 }
 .glossary h1 {
   margin-block: var(--s1) var(--s2);
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1.1;
   max-width: 27ch;
 }
+.glossary h1 .stempelfarbe { color: inherit; }
 .glossary .glossary-intro { max-width: 59ch; color: var(--grau); }
 .glossary .glossary-relaunch {
   margin-block-end: var(--s3);
@@ -70,7 +68,9 @@
   border-radius: 0;
   cursor: pointer;
 }
-.glossary-filter:hover { border-color: var(--tinte); color: var(--tinte); background: var(--zone); }
+@media (hover: hover) and (pointer: fine) {
+  .glossary-filter:hover { border-color: var(--tinte); color: var(--tinte); background: var(--zone); }
+}
 .glossary-filter[aria-pressed="true"] { background: var(--tinte); color: var(--papier); border-color: var(--tinte); }
 .glossary-list-head {
   display: flex;
@@ -92,8 +92,13 @@
   padding-block: var(--s3);
   text-decoration: none;
 }
-.glossary-entry:hover { background: var(--zone); }
-.glossary-entry:hover h3, .glossary-entry:focus-visible h3 { color: var(--stempel); }
+@media (hover: hover) and (pointer: fine) {
+  .glossary-entry:hover { background: var(--zone); }
+}
+.glossary-entry:focus-visible h3 { color: var(--stempel); }
+@media (hover: hover) and (pointer: fine) {
+  .glossary-entry:hover h3 { color: var(--stempel); }
+}
 .glossary-topic, .glossary-destination { display: block; color: var(--grau); font-size: 0.875rem; }
 .glossary-topic { margin-bottom: var(--s0); }
 .glossary .glossary-entry h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
@@ -118,13 +123,13 @@
 .glossary-single .glossary-head { padding-block: var(--s3); border-bottom: 1px solid var(--strich); }
 .glossary .glossary-definition { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 1.5; }
 .glossary .glossary-body > section { padding-block: var(--s3); }
-.glossary .glossary-body h2 { font-size: 1.375rem; line-height: 1.25; font-weight: 600; margin-bottom: var(--s2); }
+.glossary .glossary-body h2 { font-size: var(--grad-h2-leise); line-height: 1.25; font-weight: 600; margin-bottom: var(--s2); }
 .glossary-body p + p { margin-top: var(--s2); }
 .glossary .glossary-example { margin-block: var(--s3); }
 .glossary .glossary-body .glossary-example { padding: var(--s3); border: 0; }
 .glossary .glossary-body .glossary-example + section { border: 0; }
 .glossary .glossary-example h2 { color: var(--tinte); }
-.glossary-example code { font-family: var(--mono); font-size: 0.9375rem; color: inherit; background: transparent; padding: 0; }
+.glossary-example code { font-family: var(--mono); font-size: var(--mono-l); color: inherit; background: transparent; padding: 0; }
 .glossary-example pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -137,7 +142,7 @@
 }
 .glossary-example dl { margin: var(--s2) 0 0; }
 .glossary-example dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--s2); padding-block: var(--s1); border-top: 1px solid var(--haar); }
-.glossary-example dt { font-family: var(--mono); font-size: 0.9375rem; overflow-wrap: anywhere; }
+.glossary-example dt { font-family: var(--mono); font-size: var(--mono-l); overflow-wrap: anywhere; }
 .glossary-example dd { margin: 0; }
 .glossary .glossary-benchmarks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: var(--s2); border-block: 1px solid var(--haar); }
 .glossary-benchmarks div { padding: var(--s2); border-right: 1px solid var(--haar); }
@@ -151,7 +156,9 @@
 .glossary .glossary-related { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); list-style: none; padding: 0; margin: 0; }
 .glossary-related a, .glossary-service a, .glossary-sources a { text-decoration: underline; text-underline-offset: 0.2em; }
 .glossary-related a { display: inline-block; padding-block: var(--s1); }
-.glossary-related a:hover, .glossary-service a:hover, .glossary-sources a:hover { color: var(--stempel); }
+@media (hover: hover) and (pointer: fine) {
+  .glossary-related a:hover, .glossary-service a:hover, .glossary-sources a:hover { color: var(--stempel); }
+}
 .glossary .glossary-service { margin-top: var(--s2); font-size: 1rem; }
 .glossary .glossary-sources { padding-block: var(--s2); font-size: 0.875rem; color: var(--grau); }
 @media (max-width: 640px) {
