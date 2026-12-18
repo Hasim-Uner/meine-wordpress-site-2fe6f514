@@ -3,10 +3,10 @@
   width: 100%;
   max-width: none;
   padding-inline: max(clamp(1.25rem, 4vw, 3rem), calc((100% - 1200px) / 2));
-  background: var(--agentur-papier);
-  color: var(--agentur-tinte-2);
-  border-bottom: 1px solid var(--agentur-linie);
-  font: 500 var(--mono-m)/1.4 var(--agentur-mono);
+  background: var(--papier);
+  color: var(--grau);
+  border-bottom: 1px solid var(--haar);
+  font: 500 var(--mono-m)/1.4 var(--mono);
   text-transform: uppercase;
   letter-spacing: .06em;
 }
@@ -61,61 +61,29 @@
 }
 
 .agentur-decision .agentur-dunkel {
-  --agentur-trennlinie: color-mix(in srgb, var(--papier) 20%, var(--agentur-holz));
-  --agentur-heller-text: color-mix(in srgb, var(--papier) 83%, var(--agentur-holz));
-  background: var(--agentur-holz);
+  background: var(--tinte);
   color: var(--papier);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .agentur-decision .agentur-dunkel .tun:hover { color: var(--geraet-stempel); border-color: currentColor; }
+}
+
 .agentur-decision section.agentur-dunkel { border-top: 0; }
-.agentur-decision .agentur-dunkel .agentur-label { color: var(--agentur-akzent-hell); }
+.agentur-decision .agentur-dunkel .agentur-label { color: var(--geraet-stempel); }
 .agentur-decision .agentur-dunkel :is(.agentur-kopfzeile > p, .agentur-metazeile) {
-  color: var(--agentur-heller-text);
-}
-
-.agentur-decision .tun {
-  min-height: 48px;
-  max-width: 100%;
-  padding: var(--s2) var(--s3);
-  border-radius: var(--r1);
-  line-height: 1.35;
-  color: white;
-  transition: none;
-}
-
-.agentur-decision .tun:hover {
-  background: var(--tinte);
-  color: white;
-}
-
-.agentur-decision .agentur-dunkel .tun:hover {
-  background: var(--agentur-akzent-hell);
-  color: var(--tinte);
-}
-
-.agentur-decision .tun.still { color: var(--tinte); }
-.agentur-decision .tun.still:hover { color: var(--papier); }
-
-.agentur-decision .tun .pf,
-.agentur-decision .tun:hover .pf {
-  transform: none;
-  transition: none;
-}
-
-.agentur-decision a:focus-visible,
-.agentur-decision summary:focus-visible {
-  outline: 2px solid var(--stempel);
-  outline-offset: 3px;
+  color: var(--haar);
 }
 
 .agentur-decision .agentur-dunkel a:focus-visible {
-  outline-color: var(--agentur-akzent-hell);
+  outline-color: var(--geraet-stempel);
 }
 
 /* Einstieg und Portrait */
 .agentur-decision .agentur-hero {
   padding-block: var(--s5);
 }
+.agentur-decision #anfrage { padding-block: var(--s5); }
 
 .agentur-decision .agentur-hero > .agentur-breite {
   display: grid;
@@ -127,26 +95,11 @@
 .agentur-decision .agentur-hero h1 {
   max-width: none;
   margin-top: var(--s3);
-  font-size: clamp(2.4rem, 1.3rem + 4.65vw, 4.85rem);
-  line-height: .98;
-  letter-spacing: -.04em;
-  color: var(--tinte);
-  text-wrap: balance;
-}
-
-.agentur-decision .agentur-hero h1 span {
-  display: block;
-  margin-bottom: var(--s1);
-  font-size: .42em;
-  letter-spacing: -.02em;
-  line-height: 1.2;
-  color: var(--grau);
 }
 
 .agentur-decision .agentur-hero .aufriss {
   max-width: 52ch;
   margin-top: var(--s4);
-  line-height: 1.6;
 }
 
 .agentur-decision .agentur-hero-text .agentur-metazeile {
@@ -198,7 +151,9 @@
   white-space: nowrap;
 }
 
-.agentur-decision .agentur-proofline:hover .agentur-label { text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) {
+  .agentur-decision .agentur-proofline:hover .agentur-label { text-decoration: underline; }
+}
 
 /* Zwei Abläufe mit je denselben Stationen */
 .agentur-decision .agentur-strecke-reihe {
@@ -316,7 +271,7 @@
 
 .agentur-decision .agentur-szene h4 {
   margin-block: var(--s2) var(--s1);
-  font-size: 1.2rem;
+  font-size: var(--grad-text);
   line-height: 1.25;
 }
 
@@ -338,7 +293,7 @@
   padding: var(--s4);
 }
 
-.agentur-decision .agentur-fall-zahl { border-right: 1px solid var(--agentur-trennlinie); }
+.agentur-decision .agentur-fall-zahl { border-right: 1px solid var(--grau); }
 
 .agentur-decision .agentur-fall-zahl strong {
   color: var(--papier);
@@ -348,7 +303,7 @@
 }
 
 .agentur-decision .agentur-fall-zahl sup {
-  color: var(--agentur-akzent-hell);
+  color: var(--geraet-stempel);
   font-size: .32em;
   vertical-align: super;
 }
@@ -360,7 +315,7 @@
   color: var(--papier);
   font: 600 var(--mono-l)/1.5 var(--mono);
   letter-spacing: .05em;
-  text-decoration-color: var(--agentur-akzent-hell);
+  text-decoration-color: var(--geraet-stempel);
   text-underline-offset: .25em;
 }
 
@@ -382,7 +337,9 @@
   overflow-wrap: anywhere;
 }
 
-.agentur-decision .beleg-link:hover { border-top-color: var(--strich); }
+@media (hover: hover) and (pointer: fine) {
+  .agentur-decision .beleg-link:hover { border-top-color: var(--strich); }
+}
 
 /* Vergleich */
 .agentur-decision .agentur-tabelle {
@@ -396,7 +353,7 @@
 .agentur-decision .agentur-tabelle :is(th, td) {
   padding: var(--s2);
   border: 0;
-  border-top: 1px solid var(--agentur-trennlinie);
+  border-top: 1px solid var(--grau);
   text-align: left;
   vertical-align: top;
   overflow-wrap: anywhere;
@@ -414,18 +371,18 @@
 }
 
 .agentur-decision .agentur-tabelle tbody th {
-  color: var(--agentur-heller-text);
+  color: var(--haar);
   font: 500 var(--mono-m)/1.5 var(--mono);
   text-transform: uppercase;
   letter-spacing: .07em;
 }
 
-.agentur-decision .agentur-tabelle td { color: var(--agentur-heller-text); }
+.agentur-decision .agentur-tabelle td { color: var(--haar); }
 
 .agentur-decision .agentur-tabelle :is(th, td):last-child {
   color: var(--papier);
-  border-left: 2px solid var(--agentur-akzent-hell);
-  background: color-mix(in srgb, var(--papier) 5%, var(--agentur-holz));
+  border-left: 2px solid var(--geraet-stempel);
+  background: color-mix(in srgb, var(--papier) 5%, var(--tinte));
 }
 
 .agentur-decision .agentur-tabelle td strong { color: inherit; }
@@ -436,12 +393,12 @@
   gap: var(--s3) var(--s5);
   margin-top: var(--s5);
   padding-top: var(--s3);
-  border-top: 1px solid var(--agentur-trennlinie);
+  border-top: 1px solid var(--grau);
 }
 
 .agentur-decision .agentur-vergleich-grenze p:not(.agentur-label) {
   max-width: 58ch;
-  color: var(--agentur-heller-text);
+  color: var(--haar);
 }
 
 .agentur-decision .agentur-vergleich-grenze .agentur-textlink {
@@ -480,7 +437,11 @@
   transform-origin: left;
 }
 
-.agentur-decision .agentur-index a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+.agentur-decision .agentur-index a:focus-visible::after { transform: scaleX(1); }
+
+@media (hover: hover) and (pointer: fine) {
+  .agentur-decision .agentur-index a:hover::after { transform: scaleX(1); }
+}
 
 .agentur-decision .agentur-index strong {
   color: var(--tinte);
@@ -492,7 +453,11 @@
   color: var(--stempel);
 }
 
-.agentur-decision .agentur-index a:is(:hover, :focus-visible) .agentur-index-pfeil { transform: translateX(4px); }
+.agentur-decision .agentur-index a:focus-visible .agentur-index-pfeil { transform: translateX(4px); }
+
+@media (hover: hover) and (pointer: fine) {
+  .agentur-decision .agentur-index a:hover .agentur-index-pfeil { transform: translateX(4px); }
+}
 
 .agentur-decision :is(.agentur-shop, .agentur-faq, .agentur-abschluss) {
   display: grid;
@@ -660,7 +625,11 @@
     transition: none;
   }
 
-  .agentur-decision .agentur-index a:is(:hover, :focus-visible) .agentur-index-pfeil { transform: none; }
+  .agentur-decision .agentur-index a:focus-visible .agentur-index-pfeil { transform: none; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .agentur-decision .agentur-index a:hover .agentur-index-pfeil { transform: none; }
+  }
 }
 
 @media (max-width: 1000px) {
@@ -672,7 +641,7 @@
 
   .agentur-decision .agentur-fall-zahl {
     border-right: 0;
-    border-bottom: 1px solid var(--agentur-trennlinie);
+    border-bottom: 1px solid var(--grau);
   }
 
   .agentur-decision .beleg-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -691,15 +660,6 @@
 }
 
 @media (max-width: 640px) {
-  .agentur-decision section,
-  .agentur-decision .agentur-hero { padding-block: var(--s4); }
-
-  .agentur-decision .agentur-hero { padding-top: var(--s3); }
-
-  .agentur-decision .agentur-hero h1 {
-    font-size: clamp(2.15rem, 8.5vw, 2.8rem);
-  }
-
   .agentur-decision .agentur-hero .aufriss {
     margin-top: var(--s3);
     line-height: 1.55;
@@ -717,7 +677,7 @@
     hyphens: none;
   }
 
-  .agentur-decision .agentur-klammer { font-size: .6rem; }
+  .agentur-decision .agentur-klammer { font-size: var(--mono-m); }
 
   .agentur-decision :is(.agentur-fall-zahl, .agentur-fall-text, .agentur-pruefliste) { padding: var(--s3); }
 
@@ -741,7 +701,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s1);
     padding-block: var(--s2);
-    border-top: 1px solid var(--agentur-trennlinie);
+    border-top: 1px solid var(--grau);
   }
 
   .agentur-decision .agentur-tabelle tbody th:first-child,
@@ -754,8 +714,8 @@
   .agentur-decision .agentur-tabelle td::before {
     content: attr(data-k);
     display: block;
-    color: var(--agentur-heller-text);
-    font: 500 var(--mono-s)/1.4 var(--mono);
+    color: var(--haar);
+    font: 500 var(--mono-m)/1.4 var(--mono);
     letter-spacing: .08em;
     text-transform: uppercase;
   }
