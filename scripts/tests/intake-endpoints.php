@@ -75,7 +75,7 @@ foreach ( [ 'contact' => $contact, 'whitelabel' => $whitelabel, 'marketcheck' =>
 	} );
 }
 foreach ( [ 'contact' => [ $contact, 'message' ], 'whitelabel' => [ $whitelabel, 'task' ] ] as $kind => list( $payload, $field ) ) {
-	foreach ( [ 'cyrillic' => 'Привет, хороший сайт', 'links' => 'see https://a.example and https://b.example', 'markup' => '[url=https://a.example]x[/url]', 'keyword' => 'Best online Casino bonus' ] as $label => $text ) {
+	foreach ( [ 'cyrillic' => 'Привет, хороший сайт', 'han' => 'Projekt · 漢字', 'links' => 'see https://a.example and https://b.example', 'markup' => '[url=https://a.example]x[/url]', 'keyword' => 'Best online Casino bonus' ] as $label => $text ) {
 		run_case( "$kind spam $label", static function () use ( $kind, $payload, $field, $text ) {
 			$payload[ $field ] = $text;
 			$payload['form_elapsed_ms'] = 45000;
@@ -83,8 +83,8 @@ foreach ( [ 'contact' => [ $contact, 'message' ], 'whitelabel' => [ $whitelabel,
 			check( $r->status === 200 && $r->data['ok'] === true && ! $GLOBALS['intake_test']['events'], 'Content spam is dropped silently' );
 		} );
 	}
-	run_case( "$kind real enquiry with one link and umlauts passes", static function () use ( $kind, $payload, $field ) {
-		$payload[ $field ] = 'Unsere Seite https://firma.example lädt langsam, Anfragen über das Formular gehen verloren. Können Sie das prüfen?';
+	run_case( "$kind real enquiry with middle dot, one link and umlauts passes", static function () use ( $kind, $payload, $field ) {
+		$payload[ $field ] = 'Relaunch · Unsere Seite https://firma.example lädt langsam, Anfragen über das Formular gehen verloren. Können Sie das prüfen?';
 		$payload['form_elapsed_ms'] = 64000;
 		$r = call_intake( $kind, $payload );
 		check( 201 === $r->status && true === $r->data['ok'], 'Legitimate enquiry still accepted' );
