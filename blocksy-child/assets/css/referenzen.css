@@ -124,7 +124,7 @@
 .referenzen-shop .blatt { align-items: center; row-gap: var(--s3); }
 .referenzen-shop .kopf, .referenzen-shop p { margin-bottom: var(--s2); }
 .referenzen-shop .domdar + a { margin-top: var(--s1); }
-.referenzen-shop .referenzen-hinweis { grid-column: 1 / -1; color: var(--grau); font-size: 1rem; }
+.referenzen-shop .referenzen-hinweis { grid-column: 1 / -1; color: var(--grau); font-size: var(--grad-klein); }
 .referenzen-shop dl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--s2); margin: 0; border-top: 1px solid var(--haar); }
 .referenzen-shop dl > div { padding-block: var(--s2); border-bottom: 1px solid var(--haar); }
 .referenzen-shop dt { color: var(--grau); font-size: var(--grad-klein); }
