@@ -123,7 +123,13 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   // The example keeps each transition on one enquiry. Booking and cash are separate.
   const amount = 1200;
   const euro = (value) => value.toLocaleString('de-DE') + ' €';
-  const emptyCase = { stage: 'new', acceptedVia: '', paid: 0 };
+  const emptyCase = { stage: 'new', owner: '', sent: false, acceptedVia: '', paid: 0 };
+  // The table and dashboard act on the same enquiry, including when switching mid-offer.
+  const takeBerlin = { stage: 'assigned', owner: 'Team Berlin' };
+  const takeCentral = { stage: 'assigned', owner: 'Zentrale' };
+  const offer = { stage: 'offered', sent: true, acceptedVia: '' };
+  const acceptByTeam = { stage: 'won', acceptedVia: 'team' };
+  const decline = { stage: 'lost' };
   // A visit can be explored freely. Only the simulated receipt fixes the source.
   const startVisit = {
     step: 0,
@@ -236,6 +242,107 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     const receipt = fails ? {} : { origin: channels[state.channel].name, receiptConsent: state.optIn };
     visit(2, { attempts: state.attempts + 1, ...receipt });
   }
+  function salesScene() {
+    const { step, origin, stage, owner, acceptedVia, sent, paid, date } = state;
+    const active = step === 3 && Boolean(origin);
+    const booked = Boolean(acceptedVia);
+    const lost = stage === 'lost';
+    const price = euro(amount);
+    const plan = id('plan');
+    plan.hidden = !active;
+    plan.classList.toggle('booked', booked);
+    storyText(
+      'seats',
+      booked ? '24 Plätze gebucht' : lost ? '24 Plätze bleiben frei' : '0 von 24 Plätzen gebucht',
+    );
+    storyText('value', euro(booked ? amount : 0));
+    storyText('paid', euro(paid));
+
+    const replay = sent && (lost || stage === 'won');
+    const decisions = {
+      new: [
+        ['Team Berlin übernimmt', takeBerlin],
+        ['Zentrale übernimmt', takeCentral],
+      ],
+      assigned: [['Angebot versenden', offer]],
+      offered: [
+        ['Zusage bestätigen', acceptByTeam],
+        ['Absage erfassen', decline],
+      ],
+    };
+    id('sales').classList.toggle('replay', replay);
+    const options = replay ? [['Andere Antwort testen', offer]] : decisions[stage] || [];
+    id('sales').hidden = !active || !options.length;
+    ['decide', 'alternative'].forEach((key, i) => {
+      const button = id(key);
+      const option = options[i];
+      button.hidden = !option;
+      storyText(key, option ? option[0] : '');
+      button.onclick =
+        active && option
+          ? (event) => {
+              if (event.detail > 1 || state.stage !== stage) return;
+              set(option[1]);
+              id('question').focus({ preventScroll: true });
+              get('.scene').scrollIntoView({ block: 'nearest' });
+            }
+          : null;
+    });
+    if (!origin)
+      return [
+        'Liegt die Anfrage vor?',
+        'Erst wenn Berlin die Anfrage erhalten hat, kann jemand den Termin prüfen.',
+        'Vertrieb · Berlin',
+        'Noch kein Eingang',
+        'Die Firma muss zuerst ihren Termin anfragen.',
+        'Zur Anfrage →',
+      ];
+    const scenes = {
+      new: [
+        'Wer übernimmt die Anfrage?',
+        'Wer die Anfrage übernimmt, prüft den Termin und antwortet der Firma. Beide Teams sehen sofort, wer sich kümmert.',
+        'Anfrage für 24 Gäste',
+      ],
+      assigned: [
+        'Passt der Termin?',
+        (owner === 'Zentrale' ? 'Die Zentrale' : 'Das Berliner Team') +
+          ' hat den Termin geprüft. Die Tafel ist frei für 24 Gäste zu je ' +
+          euro(amount / 24) +
+          ', insgesamt ' +
+          price +
+          '.',
+        'Angebot in Vorbereitung',
+      ],
+      offered: [
+        'Was antwortet die Firma?',
+        'Das Angebot ist verschickt. Erst wenn die Firma verbindlich zusagt, sind die 24 Plätze gebucht.',
+        'Angebot über ' + price,
+      ],
+      lost: [
+        'Was bleibt nach der Absage?',
+        'Die Anfrage bleibt für die Auswertung erhalten. Das Team kann den Termin wieder anbieten.',
+        'Absage · kein Auftrag',
+      ],
+    };
+    const [question, effect, title] = booked
+      ? [
+          'Was ist jetzt gebucht?',
+          paid
+            ? 'Die Zahlung gehört zum selben Auftrag. Der Auftragswert bleibt bei ' + price + '.'
+            : 'Ein Auftrag für 24 Gäste ist bestätigt. Die ' + price + ' stehen noch aus.',
+          'Firmenabend bestätigt',
+        ]
+      : scenes[stage];
+    return [
+      question,
+      effect,
+      'B-042 · ' + (owner || 'Berlin · Noch nicht vergeben'),
+      title,
+      date + ' · Pastakurs',
+      booked ? 'Zur Zahlung →' : 'Im Dashboard ansehen →',
+    ];
+  }
+
   function renderJourney() {
     const { step, origin, stage, paid, acceptedVia } = state;
     const source = channels[state.channel];
@@ -248,12 +355,14 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         ? 'Die Suche führt direkt zum Berliner Angebot. Ort und Gruppengröße helfen der Firma, die passende Küche zu wählen.'
         : 'Die Seite greift die Pasta-Idee aus der Anzeige auf. Die Firma erkennt den Abend wieder und kann direkt einen Termin anfragen.';
     const status = lost
-      ? 'Abgesagt'
+      ? '24 Plätze frei'
       : booked
         ? '24 Plätze gebucht'
-        : received
-          ? '24 Plätze angefragt'
-          : '24 Gäste geplant';
+        : stage === 'offered'
+          ? 'Angebot verschickt'
+          : received
+            ? '24 Plätze angefragt'
+            : '24 Gäste geplant';
     storyText(
       'reservation',
       received ? 'Berlin · B-042' : (state.city ? 'Berlin' : 'Stadt offen') + ' · ' + source.name,
@@ -264,12 +373,13 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     const progress = stage === 'settled' ? 5 : booked ? 4 : received ? 3 : step <= 2 ? step : 0;
     all('[data-step]').forEach((button, i) => {
       button.setAttribute('aria-pressed', i === step);
-      button.classList.toggle('passed', i < progress && !lost);
+      button.classList.toggle('passed', i < progress);
     });
     get('.channels').hidden = step !== 0 || received;
     all('[data-channel]').forEach((el) =>
       el.setAttribute('aria-pressed', el.dataset.channel === state.channel),
     );
+    id('forward').classList.toggle('secondary', step === 3 && received && !booked && !lost);
     id('method').hidden = step !== 2;
     id('back').hidden = step === 0;
     const scenes = [
@@ -290,30 +400,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         'Anfrage ansehen →',
       ],
       requestScene(),
-      [
-        'Wann zählt der Auftrag?',
-        lost
-          ? 'Die Firma hat abgesagt. Die Plätze bleiben frei.'
-          : booked
-            ? 'Die Zusage zählt als Auftrag. Den Geldeingang prüft die Buchhaltung separat.'
-            : 'Erst die verbindliche Zusage reserviert die 24 Plätze. Eine Anfrage allein ist noch keine Buchung.',
-        'Vertrieb · Berlin',
-        booked
-          ? euro(amount) + ' Auftragswert'
-          : lost
-            ? 'Kein Auftrag'
-            : stage === 'offered'
-              ? 'Angebot verschickt'
-              : 'Noch keine Zusage',
-        received ? 'B-042 · ' + origin + ' · ' + status : 'Die Firma muss zuerst ihren Termin anfragen.',
-        booked
-          ? 'Zur Zahlung →'
-          : lost
-            ? 'Zur Auswertung →'
-            : received
-              ? 'Im Team bearbeiten →'
-              : 'Zur Anfrage →',
-      ],
+      salesScene(),
       [
         'Was ist schon bezahlt?',
         'Ein Auftrag und eine Zahlung sind zwei verschiedene Ereignisse. Eine Anzahlung verringert den Restbetrag.',
@@ -343,7 +430,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   function visit(step, patch = {}) {
     set({ v: 3, step, ...patch });
     id('question').focus({ preventScroll: true });
-    get(step === 2 ? '.journey-steps' : '.supper').scrollIntoView({ block: 'nearest' });
+    get(step === 2 || step === 3 ? '.journey-steps' : '.supper').scrollIntoView({ block: 'nearest' });
   }
   all('[data-step]').forEach((button) => {
     button.onclick = () => set({ step: Number(button.dataset.step) });
@@ -391,27 +478,28 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         0,
         'Automatisch erfasst · Noch nicht übernommen',
         'Stadt, Gruppengröße und Terminwunsch kommen aus dem Formular. Das zentrale Team sieht die Anfrage sofort. Wer sie übernimmt, ist für alle sichtbar.',
-        ['Ich übernehme', { stage: 'assigned' }],
+        ['Team Berlin übernimmt', takeBerlin],
+        ['Zentrale übernimmt', takeCentral],
       ],
       assigned: [
         0,
-        'Bei dir in Bearbeitung',
+        state.owner + ' prüft den Termin',
         'Du prüfst Termin und Plätze. Die Angaben stehen bereits im Angebot. In der Vorschau kannst du den Versand eines Angebots über ' +
           euro(amount) +
           ' nachspielen.',
-        ['Angebot versenden', { stage: 'offered' }],
-        ['Absage erfassen', { stage: 'lost' }],
+        ['Angebot versenden', offer],
+        ['Absage erfassen', decline],
       ],
       offered: [
         1,
         'Angebot versandt · ' + euro(amount),
         'Erst die verbindliche Zusage zählt. Bei einer Zusage per Mail oder Telefon bestätigst du sie hier. Eine Online-Annahme kann das automatisch erledigen.',
-        ['Auftrag bestätigt', { stage: 'won', acceptedVia: 'team' }],
+        ['Auftrag bestätigt', acceptByTeam],
         ['Online-Annahme simulieren', { stage: 'won', acceptedVia: 'online' }],
-        ['Absage erfassen', { stage: 'lost' }],
+        ['Absage erfassen', decline],
       ],
       lost: [
-        -1,
+        state.sent ? 1 : 0,
         'Abgesagt · Kein Auftrag',
         'Der Vorgang bleibt für die Auswertung erhalten. Die Erinnerung endet und es entsteht keine Rechnung.',
       ],
@@ -448,7 +536,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     id('case-text').textContent = note;
     all('.case-steps li').forEach((el, i) => {
       el.classList.toggle('reached', i <= position);
-      if (i === position) el.setAttribute('aria-current', 'step');
+      if (i === position && stage !== 'lost') el.setAttribute('aria-current', 'step');
       else el.removeAttribute('aria-current');
     });
     const controls = all('.case-actions button:not(#hu-ed-case-restart)');
@@ -503,7 +591,11 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     id('origin').textContent =
       state.drafting && !state.origin
         ? '0 Anfragen'
-        : 'Anfrage B-042 · 24 Gäste · ' + state.date + ' · ' + (state.origin || 'Beispiel ab Eingang');
+        : 'Anfrage B-042 · 24 Gäste · ' +
+          state.date +
+          ' · ' +
+          (state.origin || 'Beispiel ab Eingang') +
+          (state.owner ? ' · ' + state.owner : '');
     renderCase();
     if (state.v === 3) renderJourney();
     const records = [

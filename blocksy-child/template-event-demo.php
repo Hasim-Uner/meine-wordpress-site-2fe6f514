@@ -114,6 +114,10 @@ get_header();
                 <button type="button" data-channel="ad">Anzeige gesehen</button>
               </div>
               <p id="hu-ed-effect"></p>
+              <div id="hu-ed-sales" role="group" aria-labelledby="hu-ed-question" hidden>
+                <button type="button" id="hu-ed-decide"></button>
+                <button type="button" id="hu-ed-alternative"></button>
+              </div>
               <div class="request-fields" id="hu-ed-request" role="group" aria-label="Beispielanfrage für 24 Gäste" hidden>
                 <label>Standort
                   <select id="hu-ed-city" required aria-describedby="hu-ed-effect">
@@ -140,6 +144,27 @@ get_header();
               <div class="eyebrow" id="hu-ed-context"></div>
               <strong id="hu-ed-message"></strong>
               <p id="hu-ed-example"></p>
+              <div id="hu-ed-plan" hidden>
+                <div class="seating">
+                  <?php for ( $side = 0; $side < 2; $side++ ) : ?>
+                    <svg viewBox="0 0 288 18" aria-hidden="true">
+                      <?php for ( $seat = 0; $seat < 12; $seat++ ) : ?>
+                        <g transform="translate(<?php echo (int) ( 12 + 24 * $seat ); ?> 9)">
+                          <circle r="8"/>
+                          <path d="M-4 0l3 3 5-6"/>
+                        </g>
+                      <?php endfor; ?>
+                    </svg>
+                    <?php if ( 0 === $side ) : ?>
+                      <b id="hu-ed-seats"></b>
+                    <?php endif; ?>
+                  <?php endfor; ?>
+                </div>
+                <dl>
+                  <div><dt>Auftragswert</dt><dd id="hu-ed-value"></dd></div>
+                  <div><dt>Geld eingegangen</dt><dd id="hu-ed-paid"></dd></div>
+                </dl>
+              </div>
               <ol id="hu-ed-receipt" aria-label="Weg der Beispielanfrage" hidden>
                 <li>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 21 3l-6 18-4-7-8-4Zm8 4L21 3"/></svg>

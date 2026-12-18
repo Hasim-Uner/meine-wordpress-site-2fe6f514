@@ -1030,3 +1030,94 @@
     gap: var(--s0);
   }
 }
+
+/* Der Sitzplan spiegelt die beiden Reihen an der Tafel. */
+#hu-event-demo #hu-ed-sales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin-top: var(--s2);
+}
+#hu-event-demo #hu-ed-sales button,
+#hu-event-demo .journey .next.secondary {
+  padding: var(--s1) var(--s2);
+  font-weight: 600;
+  border-radius: var(--r1);
+  border: 1px solid var(--matt);
+  min-height: 44px;
+  background: transparent;
+  color: var(--ink);
+}
+#hu-event-demo #hu-ed-sales:not(.replay) #hu-ed-decide {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--papier);
+}
+#hu-event-demo #hu-ed-sales.replay button {
+  flex: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: var(--s0);
+}
+#hu-event-demo #hu-ed-plan .seating {
+  display: grid;
+  gap: var(--s0);
+  margin: var(--s2) auto;
+  max-width: 22rem;
+  text-align: center;
+}
+#hu-event-demo .seating svg {
+  width: 100%;
+  display: block;
+  fill: none;
+  stroke: var(--matt);
+  stroke-width: 1.5;
+}
+#hu-event-demo .seating b {
+  border: 1px solid var(--line);
+  padding: var(--s0);
+  background: var(--agentur-papier);
+}
+#hu-event-demo .seating path {
+  opacity: 0;
+  stroke: var(--papier);
+  stroke-width: 2;
+}
+#hu-event-demo .booked .seating circle {
+  fill: var(--red);
+  stroke: var(--red);
+}
+#hu-event-demo .booked .seating path {
+  opacity: 1;
+}
+#hu-event-demo #hu-ed-plan dl {
+  margin: 0;
+  padding-top: var(--s1);
+  border-top: 1px dashed var(--matt);
+}
+#hu-event-demo #hu-ed-plan dl div {
+  display: flex;
+  gap: var(--s0);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-block: var(--s0);
+}
+#hu-event-demo #hu-ed-plan dd {
+  font: 600 var(--mono-l) / 1.5 var(--mono);
+  margin: 0;
+}
+@container (max-width: 470px) {
+  #hu-event-demo #hu-ed-sales button {
+    flex: 1 1 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hu-event-demo .seating path {
+    transition: opacity var(--t-norm) var(--ease-weich);
+  }
+  #hu-event-demo .seating circle {
+    fill: var(--papier);
+    transition: fill var(--t-norm) var(--ease-weich);
+  }
+}
