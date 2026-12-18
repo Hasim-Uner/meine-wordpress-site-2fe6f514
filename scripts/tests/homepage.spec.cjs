@@ -239,7 +239,13 @@ for (const [width, height] of [[320, 740], [390, 844], [768, 900], [1100, 900], 
     await expect(page.locator('#klick .st-seitennav')).toHaveCount(0);
     const geometry = await page.locator('#klick').evaluate(hero => {
       const rect = selector => hero.querySelector(selector).getBoundingClientRect();
+      const probe = document.createElement('span');
+      probe.style.cssText = 'position: absolute; visibility: hidden; font-size: var(--grad-h1)';
+      hero.append(probe);
+      const displaySize = parseFloat(getComputedStyle(probe).fontSize);
+      probe.remove();
       return {
+        displaySize,
         firstScreen: ['.st-hero__kopfzeile', '.st-hero__h1', '.tun'].every(selector => rect(selector).top >= 0 && rect(selector).bottom <= innerHeight),
         waysBelowActions: rect('.st-hero__wege').top >= rect('.st-hero__ctas').bottom,
         proofBeforePortrait: rect('.st-belege').bottom <= rect('.st-hero__portrait').top,
@@ -266,7 +272,7 @@ for (const [width, height] of [[320, 740], [390, 844], [768, 900], [1100, 900], 
     expect(geometry.lines).toHaveLength(3);
     expect(Math.max(...geometry.lines) - Math.min(...geometry.lines)).toBeLessThan(2);
     if (width === 1280 || width === 1440) expect(geometry.firstScreen).toBe(true);
-    if (width >= 1440) expect(geometry.h1Size).toBeGreaterThan(85);
+    expect(geometry.h1Size).toBe(geometry.displaySize);
     await page.screenshot({ path: test.info().outputPath(`startseite-hero-${width}.png`), animations: 'disabled' });
     if (width === 390 || width === 1440) {
       const style = '.leiste { visibility: hidden; }';
