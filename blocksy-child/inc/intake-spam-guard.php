@@ -110,7 +110,9 @@ function nexus_intake_spam_reason( $payload ) {
 	$joined = implode( "\n", $texts );
 
 	if ( '' !== $joined ) {
-		if ( preg_match( '/[\p{Cyrillic}\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}]/u', $joined ) ) {
+		// Shared punctuation such as the middle dot in project summaries can
+		// match Han via Unicode Script_Extensions. Keep scanning the rest.
+		if ( preg_match( '/(?!\p{P})[\p{Cyrillic}\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}]/u', $joined ) ) {
 			return 'script';
 		}
 
