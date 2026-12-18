@@ -33,7 +33,7 @@ body.hu-tracking-setup-page {
 .hu-tracking-register__marke {
 	flex-shrink: 0;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-weight: 500;
 	letter-spacing: 0.16em;
 	text-transform: uppercase;
@@ -66,11 +66,17 @@ body.hu-tracking-setup-page {
 	transition: color var(--t-norm) var(--ease-weich);
 }
 
-.hu-page-toc.hu-tracking-register a:hover,
 .hu-page-toc.hu-tracking-register a:focus-visible,
 .hu-page-toc.hu-tracking-register a[aria-current="location"] {
 	padding-left: 0;
 	border-left: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hu-page-toc.hu-tracking-register a:hover {
+	  padding-left: 0;
+	  border-left: 0;
+  }
 }
 
 .hu-page-toc.hu-tracking-register a:focus-visible {
@@ -97,8 +103,10 @@ body.hu-tracking-setup-page {
 	transition: transform var(--t-norm) var(--ease-aus);
 }
 
-.hu-page-toc.hu-tracking-register a:hover {
-	color: var(--tinte);
+@media (hover: hover) and (pointer: fine) {
+  .hu-page-toc.hu-tracking-register a:hover {
+	  color: var(--tinte);
+  }
 }
 
 .hu-page-toc.hu-tracking-register a[aria-current="location"],
@@ -179,7 +187,7 @@ body.hu-tracking-setup-page {
 .hu-tracking-chain__status {
 	display: block;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	letter-spacing: 0.11em;
 	text-transform: uppercase;
 	color: var(--matt);
@@ -212,7 +220,7 @@ body.hu-tracking-setup-page {
 	gap: var(--s1) var(--s3);
 	margin-top: var(--s2);
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	color: var(--matt);
@@ -242,7 +250,7 @@ body.hu-tracking-setup-page {
 
 .hu-tracking-output dt {
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--matt);
@@ -265,7 +273,7 @@ body.hu-tracking-setup-page {
 	margin: 0;
 	padding: var(--s1) 0;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--matt);
@@ -288,7 +296,7 @@ body.hu-tracking-setup-page {
 .hu-tracking-proof-ledger__grid span {
 	display: block;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--stempel);
@@ -341,7 +349,7 @@ body.hu-tracking-setup-page {
 .hu-tracking-offer-card__level {
 	margin: 0 !important;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--matt);
@@ -350,7 +358,7 @@ body.hu-tracking-setup-page {
 .hu-tracking-offer-card h3 {
 	margin: var(--s1) 0 0;
 	font-family: var(--serif-display);
-	font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+	font-size: var(--grad-text);
 	line-height: 1.15;
 	color: var(--tinte);
 }
@@ -366,7 +374,7 @@ body.hu-tracking-setup-page {
 
 .hu-tracking-offer-card__price small {
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	font-weight: 500;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
@@ -386,7 +394,7 @@ body.hu-tracking-setup-page {
 	margin: auto 0 0 !important;
 	padding-top: var(--s2);
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	line-height: 1.5;
 	letter-spacing: 0.04em;
 	color: var(--matt);
@@ -438,7 +446,7 @@ body.hu-tracking-setup-page {
 .hu-tracking-offer-contract span {
 	display: block;
 	font-family: var(--mono);
-	font-size: var(--mono-s);
+	font-size: var(--mono-m);
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--matt);
@@ -500,7 +508,7 @@ body.hu-tracking-setup-page {
 	.hu-tracking-register__marke::before {
 		content: "Reg.";
 		font-family: var(--mono);
-		font-size: var(--mono-s);
+		font-size: var(--mono-m);
 		font-weight: 500;
 		letter-spacing: 0.16em;
 		text-transform: uppercase;
@@ -521,7 +529,7 @@ body.hu-tracking-setup-page {
 		gap: 0.7rem;
 		min-height: 38px;
 		padding: 0.35rem 0.4rem;
-		font-size: var(--mono-s);
+		font-size: var(--mono-m);
 		letter-spacing: 0.09em;
 		transition:
 			color var(--t-norm) var(--ease-weich),

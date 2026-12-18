@@ -73,7 +73,6 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 
 .ga4-page .ga4-product-hero h1 {
   max-width: 19ch;
-  font-size: clamp(2rem, 1.25rem + 3vw, 3.45rem);
   line-height: 1.05;
 }
 
@@ -95,7 +94,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 .ga4-page .ga4-hero-facts span {
   display: block;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--matt);
@@ -129,7 +128,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 .ga4-page .ga4-monitor-pill,
 .ga4-page .ga4-monitor-tag {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
@@ -172,7 +171,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   background: transparent;
   color: var(--grau);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
@@ -182,8 +181,10 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
     border-color var(--t-mikro) var(--ease-weich);
 }
 
-.ga4-page .ga4-monitor-tabs button:hover {
-  color: var(--tinte);
+@media (hover: hover) and (pointer: fine) {
+  .ga4-page .ga4-monitor-tabs button:hover {
+    color: var(--tinte);
+  }
 }
 
 .ga4-page .ga4-monitor-tabs button.is-active {
@@ -263,7 +264,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 .ga4-page .ga4-m-step__badge {
   display: block;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -341,7 +342,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   display: block;
   margin-top: var(--s0);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--matt);
@@ -399,7 +400,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 
 .ga4-page .ga4-chart-eyebrow {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--matt);
@@ -413,7 +414,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   border: 1px solid var(--haar);
   border-radius: var(--r1);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--stempel);
@@ -435,7 +436,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   background: var(--papier);
   color: var(--grau);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
@@ -445,11 +446,13 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
     color var(--t-mikro) var(--ease-weich);
 }
 
-.ga4-page .ga4-chart-switch button:hover,
-.ga4-page .ga4-view-switch button:hover,
-.ga4-page .ga4-pill-row button:hover {
-  border-color: var(--tinte);
-  color: var(--tinte);
+@media (hover: hover) and (pointer: fine) {
+  .ga4-page .ga4-chart-switch button:hover,
+  .ga4-page .ga4-view-switch button:hover,
+  .ga4-page .ga4-pill-row button:hover {
+    border-color: var(--tinte);
+    color: var(--tinte);
+  }
 }
 
 .ga4-page .ga4-chart-switch button.is-active,
@@ -466,7 +469,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   gap: var(--s1) var(--s3);
   margin-top: var(--s2);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--grau);
@@ -523,7 +526,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   grid-template-columns: 68fr 32fr;
   align-items: end;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -615,7 +618,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 
 .ga4-page .ga4-bar-status {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.04em;
   line-height: 1.4;
   color: var(--tinte);
@@ -646,7 +649,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 .ga4-page .ga4-verdict-card__role {
   display: block;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--stempel);
@@ -658,7 +661,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 
 .ga4-page .ga4-verdict-card h3 {
   margin-top: var(--s0);
-  font-size: 1.05rem;
+  font-size: var(--grad-text);
   line-height: 1.3;
   color: var(--tinte);
 }
@@ -686,7 +689,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 
 .ga4-page .ga4-symptom-grid span {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--stempel);
@@ -694,7 +697,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 
 .ga4-page .ga4-symptom-grid h3 {
   margin-top: var(--s0);
-  font-size: 1.02rem;
+  font-size: var(--grad-text);
 }
 
 .ga4-page .ga4-symptom-grid p {
@@ -749,7 +752,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   border: 1px solid var(--haar);
   border-radius: var(--r1);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   color: var(--tinte);
 }
 
@@ -812,9 +815,11 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   border-top-style: dashed;
 }
 
-.ga4-page .ga4-p-node:hover {
-  border-color: var(--tinte);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .ga4-page .ga4-p-node:hover {
+    border-color: var(--tinte);
+    transform: translateY(-2px);
+  }
 }
 
 .ga4-page .ga4-p-node.is-active {
@@ -827,7 +832,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 .ga4-page .ga4-p-node__nr,
 .ga4-page .ga4-p-node__role {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -845,7 +850,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 
 .ga4-page .ga4-p-node__role {
   margin-top: auto;
-  color: var(--matt);
+  color: var(--grau);
 }
 
 .ga4-page .ga4-pipeline-inspector {
@@ -864,7 +869,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 .ga4-page .ga4-inspector-code__label {
   display: block;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--stempel);
@@ -872,7 +877,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 
 .ga4-page .ga4-inspector-main h3 {
   margin-top: var(--s1);
-  font-size: 1.25rem;
+  font-size: var(--grad-text);
   line-height: 1.25;
   color: var(--tinte);
 }
@@ -891,7 +896,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   border-left: 2px solid var(--stempel);
   background: var(--zone2);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   color: var(--tinte) !important;
 }
 
@@ -903,7 +908,14 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   border-radius: var(--r1);
 }
 
+.ga4-page .ga4-inspector-code code {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
 .ga4-page .ga4-inspector-code pre {
+  background: var(--papier);
   margin: var(--s1) 0 0;
   overflow-x: auto;
   font-family: var(--mono);
@@ -957,7 +969,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   display: block;
   margin-top: var(--s0);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   color: var(--stempel);
 }
 
@@ -968,7 +980,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   border: 1px solid var(--tinte);
   border-radius: var(--r0);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--papier);
@@ -978,10 +990,12 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
     color var(--t-mikro) var(--ease-weich);
 }
 
-.ga4-page .ga4-qa-btn:hover {
-  background: var(--stempel);
-  border-color: var(--stempel);
-  color: var(--papier);
+@media (hover: hover) and (pointer: fine) {
+  .ga4-page .ga4-qa-btn:hover {
+    background: var(--stempel);
+    border-color: var(--stempel);
+    color: var(--papier);
+  }
 }
 
 .ga4-page .protokoll.ga4-qa-rows {
@@ -1006,9 +1020,14 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   transition: background-color var(--t-mikro) var(--ease-weich);
 }
 
-.ga4-page .protokoll.ga4-qa-rows button.z.ga4-qa-row:hover,
 .ga4-page .protokoll.ga4-qa-rows button.z.ga4-qa-row.is-active {
   background: var(--papier);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ga4-page .protokoll.ga4-qa-rows button.z.ga4-qa-row:hover {
+    background: var(--papier);
+  }
 }
 
 .ga4-page .protokoll.ga4-qa-rows .z span {
@@ -1041,7 +1060,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   border: 1px solid var(--haar);
   border-radius: var(--r1);
   font-style: normal;
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1074,7 +1093,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 
 .ga4-page .ga4-case-proof h3 {
   margin-top: var(--s0);
-  font-size: 1.25rem;
+  font-size: var(--grad-text);
 }
 
 .ga4-page .ga4-case-proof p {
@@ -1177,7 +1196,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 .ga4-page .ga4-q-group legend {
   padding: 0;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--tinte);
@@ -1212,7 +1231,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 
 .ga4-page .ga4-finder-stage-tag {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--stempel);
@@ -1220,7 +1239,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 
 .ga4-page .ga4-finder-result h3 {
   margin-top: var(--s1);
-  font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+  font-size: var(--grad-text);
 }
 
 .ga4-page .ga4-finder-price {
@@ -1233,7 +1252,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 .ga4-page .ga4-finder-price small {
   margin-left: var(--s1);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--matt);
@@ -1242,7 +1261,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 .ga4-page .ga4-finder-scope {
   margin-top: var(--s1);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   color: var(--grau);
 }
 
@@ -1457,8 +1476,10 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
     animation: none;
   }
 
-  .ga4-page .ga4-p-node:hover {
-    transform: none;
+  @media (hover: hover) and (pointer: fine) {
+    .ga4-page .ga4-p-node:hover {
+      transform: none;
+    }
   }
 
   .ga4-page .ga4-monitor-tabs button,
