@@ -152,3 +152,68 @@ for (const [width, consent] of [
     expect(requests).toEqual([]);
   });
 }
+
+for (const [width, owner] of [
+  [320, 'Team Berlin'],
+  [1120, 'Zentrale'],
+]) {
+  test('Vertrieb ' + width + ' · ein Angebot mit zwei möglichen Antworten', async ({ page }) => {
+    const requests = [];
+    page.on('request', (request) => requests.push(request.url()));
+    await openDemo(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const press = (name) => field(name).press('Enter');
+    const order = () => page.locator('[data-step="3"]').press('Enter');
+    const checkTotals = async (value, paid, count) => {
+      await expect(field('value')).toHaveText(value);
+      await expect(field('paid')).toHaveText(paid);
+      await expect(field('deals')).toHaveText(count);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    };
+    await order();
+    await expect(field('plan')).toBeHidden();
+    await press('forward');
+    await field('date').selectOption('Freitag im April');
+    await press('forward');
+    await press('forward');
+    await expect(field('plan').locator('circle')).toHaveCount(24);
+    await expect(field('example')).toContainText('Freitag im April');
+    await press(owner === 'Zentrale' ? 'alternative' : 'decide');
+    await expect(field('question')).toBeFocused();
+    await expect(field('effect')).toContainText('24 Gäste zu je 50 €, insgesamt 1.200 €');
+    await expect(field('context')).toContainText(owner);
+    await press('forward');
+    await expect(field('origin')).toContainText(owner);
+    await press('return');
+    await press('decide');
+    await expect(field('table-status')).toHaveText('Angebot verschickt');
+    await checkTotals('0 €', '0 €', '0');
+    await press('alternative');
+    await expect(field('seats')).toHaveText('24 Plätze bleiben frei');
+    await checkTotals('0 €', '0 €', '0');
+    await press('forward');
+    await expect(field('case-status')).toContainText('Kein Auftrag');
+    await expect(page.locator('.case-steps .reached')).toHaveCount(2);
+    await expect(field('case-next')).toBeHidden();
+    await press('return');
+    await press('decide');
+    await expect(field('message')).toHaveText('Angebot über 1.200 €');
+    await press('decide');
+    await expect(field('seats')).toHaveText('24 Plätze gebucht');
+    await expect(field('plan')).toHaveClass(/booked/);
+    await checkTotals('1.200 €', '0 €', '1');
+    await press('forward');
+    await press('forward');
+    await press('case-next');
+    await press('case-alt');
+    await press('return');
+    await order();
+    await checkTotals('1.200 €', '400 €', '1');
+    await expect(field('sales')).toBeHidden();
+    await press('again');
+    await order();
+    await expect(field('plan')).toBeHidden();
+    await expect(field('deals')).toHaveText('0');
+    expect(requests).toEqual([]);
+  });
+}
