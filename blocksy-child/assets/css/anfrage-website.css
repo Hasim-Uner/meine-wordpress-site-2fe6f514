@@ -1550,14 +1550,11 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   .anfrage-website .aw-modell--hero .aw-schicht {
-    animation:aw-landen 1.2s var(--ease-aus) backwards,aw-schweben 7s ease-in-out infinite;
-    animation-delay:calc(var(--i) * 70ms),calc(1.5s + var(--i) * .3s);
+    animation:aw-landen var(--t-gross) var(--ease-aus) backwards;
+    animation-delay:calc(var(--i) * 70ms);
   }
   @keyframes aw-landen {
     from { transform:translateZ(calc(var(--i) * var(--gap) * 2.4 + var(--a) * .16)); }
-  }
-  @keyframes aw-schweben {
-    50% { transform:translateZ(calc(var(--i) * var(--gap) * 1.2)); }
   }
   .anfrage-website .aw-modell--buehne .ui--seo .r--1,
   .anfrage-website .aw-modell--buehne .ui--anfrage .ok,
