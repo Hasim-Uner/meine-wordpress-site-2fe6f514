@@ -149,16 +149,8 @@
 .anfrage-website .aw-projekt-aktionen .aw-projekt-link,
 .anfrage-website .aw-projekt-aktionen .btn {
   margin-top:0;
-  min-height:44px;
   max-width:100%;
   overflow-wrap:anywhere;
-  font-size:var(--grad-klein);
-  letter-spacing:0;
-  text-transform:none;
-}
-
-.anfrage-website .aw-projekt-aktionen .btn {
-  padding:var(--s1) var(--s2);
 }
 
 .anfrage-website .aw-projekt-link {
@@ -202,15 +194,6 @@
   }
 }
 
-.anfrage-website {
-  --aw-paper: var(--papier);
-  --aw-ink: var(--tinte);
-  --aw-muted: var(--grau);
-  --aw-zone: var(--zone);
-  --aw-zone2: var(--zone2);
-  --aw-line: var(--haar);
-}
-
 .anfrage-website h1, .anfrage-website h2, .anfrage-website h3 {
   font-weight:600;
   line-height:1.08;
@@ -251,21 +234,24 @@
   display:inline-flex;
   align-items:center;
   gap:.6em;
-  min-height:50px;
+  min-height:46px;
   justify-content:center;
   padding:var(--s1) var(--s2);
-  background:var(--stempel);
-  color:var(--papier);
+  background:var(--aktion);
+  color:var(--aktion-text);
   text-decoration:none;
-  font-family:var(--serif);
-  font-size:var(--grad-text);
-  font-weight:600;
+  font-family:var(--mono);
+  font-size:var(--mono-l);
+  font-weight:500;
   border:0;
-  border-radius:var(--r1);
+  border-radius:var(--r0);
   cursor:pointer;
   line-height:1.4;
   max-width:100%;
-  transition:background-color var(--t-mikro) var(--ease-aus), border-color var(--t-mikro) var(--ease-aus), color var(--t-mikro) var(--ease-aus)
+  transition:background-color var(--t-mikro) var(--ease-aus), border-color var(--t-mikro) var(--ease-aus), color var(--t-mikro) var(--ease-aus);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere
 }
 
 .anfrage-website .btn span {
@@ -273,12 +259,13 @@
   transition:transform .18s var(--ease-aus)
 }
 
-.anfrage-website .btn:hover {
-  background:var(--tinte)
-}
-
-.anfrage-website .btn:hover span {
-  transform:translateX(3px)
+@media (hover: hover) and (pointer: fine) {
+  .anfrage-website .btn:hover {
+    background:var(--tinte)
+  }
+  .anfrage-website .btn:hover span {
+    transform:translateX(3px)
+  }
 }
 
 .anfrage-website .btn:active {
@@ -288,33 +275,20 @@
 .anfrage-website .btn--sekundaer {
   background:transparent;
   color:var(--tinte);
-  border:1px solid var(--haar);
+  border:1px solid var(--strich);
 }
 
-.anfrage-website .btn--sekundaer:hover {
-  background:var(--zone);
-  color:var(--tinte);
-  border-color:var(--tinte);
+@media (hover: hover) and (pointer: fine) {
+  .anfrage-website .btn--sekundaer:hover {
+    background:var(--zone);
+    color:var(--tinte);
+    border-color:var(--tinte);
+  }
 }
 
 .anfrage-website :is(a, button, summary, input, select):focus-visible {
   outline:2px solid var(--stempel);
   outline-offset:var(--s0);
-}
-
-.anfrage-website .btn--klein {
-  min-height:40px;
-  padding:0 16px;
-  font-size:.7rem
-}
-
-.anfrage-website .btn--glut {
-  background:var(--stempel);
-  color:var(--papier)
-}
-
-.anfrage-website .btn--glut:hover {
-  background:var(--stempel)
 }
 
 .anfrage-website .leise {
@@ -325,9 +299,11 @@
   text-decoration-color:var(--haar)
 }
 
-.anfrage-website .leise:hover {
-  color:var(--tinte);
-  text-decoration-color:currentColor
+@media (hover: hover) and (pointer: fine) {
+  .anfrage-website .leise:hover {
+    color:var(--tinte);
+    text-decoration-color:currentColor
+  }
 }
 
 .anfrage-website .mikro {
@@ -443,7 +419,7 @@
 }
 
 .anfrage-website .hero {
-  padding-block:var(--s2) var(--s4);
+  padding-block:var(--s5);
 }
 .anfrage-website .hero .wrap {
   display:grid;
@@ -590,8 +566,10 @@
   color:var(--papier)
 }
 
-.anfrage-website .schalter button:not([aria-pressed="true"]):hover {
-  color:var(--tinte)
+@media (hover: hover) and (pointer: fine) {
+  .anfrage-website .schalter button:not([aria-pressed="true"]):hover {
+    color:var(--tinte)
+  }
 }
 
 .anfrage-website .stempel {
@@ -765,7 +743,7 @@
 }
 
 .anfrage-website .vorlauf {
-  border:1.5px dashed var(--aw-line);
+  border:1.5px dashed var(--haar);
   border-radius:var(--r1);
   padding:var(--s2);
   background:var(--papier)
@@ -815,7 +793,7 @@
 }
 
 .anfrage-website .phase.ende .mono {
-  color:var(--aw-zone2)
+  color:var(--zone2)
 }
 
 .anfrage-website .phase b {
@@ -919,8 +897,10 @@
   transition:color var(--t-mikro) var(--ease-weich)
 }
 
-.anfrage-website :is(.fragen,.aw-price-details) summary:hover {
-  color:var(--stempel)
+@media (hover: hover) and (pointer: fine) {
+  .anfrage-website :is(.fragen,.aw-price-details) summary:hover {
+    color:var(--stempel)
+  }
 }
 
 .anfrage-website summary::-webkit-details-marker {
@@ -1026,9 +1006,7 @@
 
 .anfrage-website .leiste-unten .btn {
   grid-area:btn;
-  min-height:48px;
   max-width:100%;
-  font-size:var(--grad-klein);
   padding:var(--s1) var(--s2);
   overflow-wrap:anywhere;
 }
@@ -1055,7 +1033,7 @@
     padding:8px 8px 8px 18px;
     gap:var(--s3);
     transform:translate(-50%,130%);
-    box-shadow:0 1px 2px color-mix(in srgb, var(--aw-ink) 12%, transparent),0 8px 24px color-mix(in srgb, var(--aw-ink) 16%, transparent)
+    box-shadow:0 1px 2px color-mix(in srgb, var(--tinte) 12%, transparent),0 8px 24px color-mix(in srgb, var(--tinte) 16%, transparent)
   }
   .anfrage-website .leiste-unten.zeigen {
     transform:translate(-50%,0)
@@ -1093,10 +1071,6 @@
 
 .anfrage-website .v-anfragen {
   align-content:start;
-}
-
-.anfrage-website .leiste-unten .btn {
-  color:var(--papier);
 }
 
 .anfrage-website .leiste-unten p {
@@ -1164,7 +1138,6 @@
   text-wrap:balance;
 }
 @media (min-width: 980px) { .anfrage-website .aw-einstieg { display: none; } }
-.anfrage-website .hero-akzent { color: var(--stempel); }
 .anfrage-website .formel { padding: var(--s3); border-top: 0; }
 .anfrage-website .aw-produktkarte {
   position:relative;
@@ -1299,32 +1272,34 @@
   gap:var(--s2);
   min-height:46px;
   margin-top:var(--s1);
-  padding:0 var(--s2);
+  padding:var(--s1) var(--s2);
   border:1px solid var(--tinte);
-  border-radius:var(--r1);
+  border-radius:var(--r0);
   background:var(--tinte);
   color:var(--papier);
   text-decoration:none;
-  font-weight:650;
+  font:500 var(--mono-l)/1.4 var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.1em;
   transition:transform var(--t-mikro) var(--ease-aus),background-color var(--t-mikro) var(--ease-aus),border-color var(--t-mikro) var(--ease-aus);
 }
 .anfrage-website .aw-produkt-cta:active {
   transform:scale(0.985);
 }
 .anfrage-website .aw-produkt-cta span {
-  color:var(--stempel);
+  color:inherit;
   transition:transform var(--t-mikro) var(--ease-aus);
 }
-@media (hover:hover) {
-  .anfrage-website .aw-produkt-cta:hover {
-    transform:translateY(-2px);
-    background:color-mix(in srgb,var(--tinte) 92%,var(--stempel));
-    border-color:var(--tinte);
+@media (hover: hover) and (pointer: fine) {
+    .anfrage-website .aw-produkt-cta:hover {
+      transform:translateY(-2px);
+      background:color-mix(in srgb,var(--tinte) 92%,var(--stempel));
+      border-color:var(--tinte);
+    }
+    .anfrage-website .aw-produkt-cta:hover span {
+      transform:translateX(3px);
+    }
   }
-  .anfrage-website .aw-produkt-cta:hover span {
-    transform:translateX(3px);
-  }
-}
 .anfrage-website .aw-hero-checks { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); padding: 0; margin: var(--s2) 0 0; list-style: none; font-size: var(--grad-klein); color: var(--grau); }
 .anfrage-website .aw-hero-checks li::before { content: "✓"; color: var(--stempel); margin-right: var(--s0); }
 .anfrage-website .aw-kapitel {
@@ -1346,18 +1321,22 @@
 .anfrage-website .aw-kapitel a + a { border-left:1px solid var(--haar); }
 .anfrage-website .aw-kapitel span { font:var(--mono-l) var(--mono); color:var(--stempel); }
 .anfrage-website .aw-kapitel a::after { content:"↓"; margin-left:auto; color:var(--stempel); }
-.anfrage-website .aw-kapitel a:hover { background:var(--zone2); }
+@media (hover: hover) and (pointer: fine) {
+  .anfrage-website .aw-kapitel a:hover { background:var(--zone2); }
+}
 .anfrage-website :is(#beleg, #angebot, #erweiterungen, #unterschied, #zeit, #fragen, #anfrage) { scroll-margin-top: calc(var(--leiste-h, 54px) + var(--s3)); }
 .anfrage-website .aw-referenzen .wrap { padding-bottom: var(--s3); }
 .anfrage-website .aw-projekt .bild img { object-position: top; }
-.anfrage-website .aw-schema-label { margin-left: auto; font: var(--mono-m) var(--mono); color: var(--aw-muted); }
+.anfrage-website .aw-schema-label { margin-left: auto; font: var(--mono-m) var(--mono); color: var(--grau); }
 .anfrage-website .aw-pruefung { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--haar); }
 .anfrage-website .aw-pruefung-copy { max-width: 58ch; }
 .anfrage-website .aw-pruefung p { max-width: 58ch; font-size: var(--grad-klein); color: var(--grau); }
 .anfrage-website .aw-pruefung-lokal { margin-top: var(--s1); opacity: .88; }
 .anfrage-website .aw-pruefung strong { color: var(--tinte); }
 .anfrage-website #unterschied .aw-pruefung a { color: var(--tinte); text-decoration-color: color-mix(in srgb, var(--stempel) 55%, transparent); }
-.anfrage-website #unterschied .aw-pruefung a:hover { color: var(--stempel); }
+@media (hover: hover) and (pointer: fine) {
+  .anfrage-website #unterschied .aw-pruefung a:hover { color: var(--stempel); }
+}
 /* CRO cut: one proof, one calculator, three differentiators. */
 .anfrage-website .aw-projekte--fokus { grid-template-columns: minmax(0, 1fr); }
 .anfrage-website .aw-projekte--fokus .aw-projekt { max-width: none; }
@@ -1505,21 +1484,11 @@
 /* Hero: geschlossenes Modell über der Preiskarte. */
 .anfrage-website .hero h1 {
   margin-top:var(--s3);
-  max-width:17ch;
-  font-size:var(--grad-h1);
-  line-height:1.02;
-  letter-spacing:-.025em;
-  text-wrap:balance;
 }
 .anfrage-website .hero .hero-akzent {
   display:block;
   margin-top:var(--s2);
-  font-size:clamp(1.2rem,.85rem + 1.1vw,1.6rem);
-  line-height:1.25;
-  letter-spacing:-.01em;
-  text-wrap:balance;
 }
-.anfrage-website .hero .hero-akzent span { display:inline-block; }
 .anfrage-website .hero .lead { max-width:52ch; margin-top:var(--s3); }
 .anfrage-website .hero .aw-hero-checks {
   gap:var(--s0) var(--s3);
@@ -1566,7 +1535,7 @@
   --aw-seite1:color-mix(in srgb,var(--tinte) 82%,var(--papier));
   --aw-seite2:color-mix(in srgb,var(--tinte) 92%,var(--stempel));
 }
-.anfrage-website .aw-modell--hero .aw-schicht--eigentum .aw-etikett { color:var(--papier); }
+.anfrage-website .aw-modell--hero .aw-schicht--eigentum :is(.aw-etikett, .ui--eigentum i) { color:var(--papier); }
 .anfrage-website .aw-hero-objekt .betrag { font-size:clamp(2.35rem,1.8rem + 1.8vw,3rem); }
 .anfrage-website .aw-hero-objekt .aw-produktzeit { margin-top:var(--s1); }
 @media (min-width:720px) and (max-width:979.98px) {
@@ -1575,18 +1544,17 @@
   .anfrage-website .aw-zeichnung .aw-modell { --a:18vw; }
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .anfrage-website .aw-hero-objekt:hover .aw-modell--hero { --gap:calc(var(--a) * .21); }
+  @media (hover: hover) and (pointer: fine) {
+    .anfrage-website .aw-hero-objekt:hover .aw-modell--hero { --gap:calc(var(--a) * .21); }
+  }
 }
 @media (prefers-reduced-motion:no-preference) {
   .anfrage-website .aw-modell--hero .aw-schicht {
-    animation:aw-landen 1.2s var(--ease-aus) backwards,aw-schweben 7s ease-in-out infinite;
-    animation-delay:calc(var(--i) * 70ms),calc(1.5s + var(--i) * .3s);
+    animation:aw-landen var(--t-gross) var(--ease-aus) backwards;
+    animation-delay:calc(var(--i) * 70ms);
   }
   @keyframes aw-landen {
     from { transform:translateZ(calc(var(--i) * var(--gap) * 2.4 + var(--a) * .16)); }
-  }
-  @keyframes aw-schweben {
-    50% { transform:translateZ(calc(var(--i) * var(--gap) * 1.2)); }
   }
   .anfrage-website .aw-modell--buehne .ui--seo .r--1,
   .anfrage-website .aw-modell--buehne .ui--anfrage .ok,
@@ -1684,9 +1652,11 @@
   cursor:pointer;
   transition:border-color var(--t-mikro) var(--ease-aus),color var(--t-mikro) var(--ease-aus),background-color var(--t-mikro) var(--ease-aus),transform var(--t-mikro) var(--ease-aus);
 }
-.anfrage-website .aw-buehne-nav button:hover {
-  border-color:var(--tinte);
-  color:var(--tinte);
+@media (hover: hover) and (pointer: fine) {
+  .anfrage-website .aw-buehne-nav button:hover {
+    border-color:var(--tinte);
+    color:var(--tinte);
+  }
 }
 .anfrage-website .aw-buehne-nav button:active {
   transform:scale(0.95);
@@ -1853,7 +1823,6 @@
 .anfrage-website .aw-zusagen strong::before { content:"✓"; margin-right:var(--s0); color:var(--stempel); }
 .anfrage-website .aw-zusagen span { font-size:var(--grad-klein); color:var(--grau); }
 
-
 .anfrage-website .aw-lieferumfang-kompakt {
   margin-top:var(--s4);
   padding:0 var(--s3);
@@ -1905,9 +1874,11 @@
   background:var(--papier);
   color:var(--stempel);
 }
-.anfrage-website .aw-lieferumfang-kompakt > summary:hover::after,
-.anfrage-website .aw-erweiterungen-kompakt > summary:hover::after {
-  border-color:var(--stempel);
+@media (hover: hover) and (pointer: fine) {
+  .anfrage-website .aw-lieferumfang-kompakt > summary:hover::after,
+  .anfrage-website .aw-erweiterungen-kompakt > summary:hover::after {
+    border-color:var(--stempel);
+  }
 }
 .anfrage-website .aw-lieferumfang-inhalt {
   padding-bottom:var(--s3);
@@ -1947,7 +1918,6 @@
 
 }
 @media (max-width: 719.98px) {
-
   .anfrage-website .aw-produkt-kopf {
     align-items:flex-start;
   }
@@ -2124,7 +2094,7 @@
 .anfrage-website .aw-zeitkalkulation > span { font-size: var(--grad-klein); color: var(--grau); }
 .anfrage-website .aw-zeitkalkulation b { font-size: var(--grad-klein); font-weight: 600; font-variant-numeric: tabular-nums; }
 .anfrage-website .aw-zeitkalkulation a { margin-left: auto; font-size: var(--grad-klein); color: var(--grau); padding-block: 0; }
-.anfrage-website .aw-zusammenfassung .btn { display: flex; justify-content: space-between; width: 100%; min-height: 48px; padding-inline: var(--s2); font-size: var(--grad-klein); letter-spacing: 0; text-transform: none; }
+.anfrage-website .aw-zusammenfassung .btn { display: flex; justify-content: space-between; width: 100%; }
 .anfrage-website .aw-price-details { border-block: 1px solid var(--haar); margin-top: var(--s1); padding-block: 0; }
 .anfrage-website .aw-price-details summary { font-size: var(--grad-klein); min-height: 44px; display: flex; align-items: center; }
 .anfrage-website .aw-eigentum { padding-top: var(--s1); font-size: var(--grad-klein); line-height: 1.45; color: var(--grau); }
@@ -2218,7 +2188,7 @@
 }
 @media (max-width: 479.98px) {
   .anfrage-website .leiste-unten { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "info info" "edit btn"; gap: var(--s0) var(--s1); }
-  .anfrage-website .leiste-unten .btn { min-height: 44px; padding: var(--s0) var(--s2); justify-self: end; }
+  .anfrage-website .leiste-unten .btn { padding: var(--s0) var(--s2); justify-self: end; }
 }
 @media (min-width:42rem) {
   .anfrage-website .groessen button {
@@ -2240,7 +2210,6 @@
   .anfrage-website .groessen button b { grid-column: 2; grid-row: 2 / span 2; align-self: center; }
 }
 @media (max-width: 379.98px) {
-  .anfrage-website .hero h1 { font-size:var(--grad-h2); }
   .anfrage-website .bahn { grid-template-columns: minmax(0, 1fr); }
   .anfrage-website .gruppe summary { flex-wrap: wrap; }
   .anfrage-website .aw-extras-panel summary { flex-wrap: wrap; }
@@ -2249,7 +2218,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .anfrage-website .groessen button, .anfrage-website .aw-option, .anfrage-website .btn, .anfrage-website .btn span, .anfrage-website .aw-projekt-link, .anfrage-website .aw-buehne-nav button, .anfrage-website .stepper button, .anfrage-website .aw-kapazitaet-fuell, .anfrage-website .aw-preis-delta, .anfrage-website .aw-zb-seg { transition: none; }
-  .anfrage-website .btn:hover span, .anfrage-website .btn:active, .anfrage-website .aw-produkt-cta:hover, .anfrage-website .aw-produkt-cta:active, .anfrage-website .groessen button:hover, .anfrage-website .groessen button:active, .anfrage-website .aw-buehne-nav button:active, .anfrage-website .stepper button:active { transform: none; }
+  .anfrage-website .btn:active, .anfrage-website .aw-produkt-cta:active, .anfrage-website .groessen button:active, .anfrage-website .aw-buehne-nav button:active, .anfrage-website .stepper button:active { transform: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .anfrage-website .btn:hover span, .anfrage-website .aw-produkt-cta:hover, .anfrage-website .groessen button:hover { transform: none; }
+  }
 }
 
 @media (max-width: 979.98px) {
@@ -2305,7 +2277,9 @@
 .anfrage-website .aw-seitentypen .aw-seitenzeile p { font-size:var(--grad-text); }
 .anfrage-website .stepper { border-color:var(--matt); }
 .anfrage-website .stepper button { font-size:1.25rem; font-weight:600; }
-.anfrage-website .stepper button:not(:disabled):hover { background:var(--tinte); color:var(--papier); }
+@media (hover: hover) and (pointer: fine) {
+  .anfrage-website .stepper button:not(:disabled):hover { background:var(--tinte); color:var(--papier); }
+}
 .anfrage-website .stepper output { min-width:2.75rem; font-size:var(--grad-text); font-weight:600; }
 .anfrage-website .aw-art-frage { margin-top:var(--s3); font-size:var(--grad-klein); font-weight:600; color:var(--tinte); }
 .anfrage-website .aw-art-frage + .art { margin-top:var(--s1); }
