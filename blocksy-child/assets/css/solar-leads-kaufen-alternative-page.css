@@ -7,42 +7,15 @@
    ========================================================================== */
 
 .hu-intercept.hu-buy {
-	--buy-copper: #d77a55;
-	--buy-copper-strong: #b85c39;
-	--buy-copper-soft: #f0c8b7;
-	--buy-accent-on-light: #98401f;
-	--buy-dark: #151513;
-	--buy-dark-deep: #0e100f;
-	--buy-dark-warm: #1b1714;
-	--buy-on-dark: #f7f3ec;
-	--buy-on-dark-muted: rgba(247, 243, 236, 0.74);
-	--buy-on-dark-faint: rgba(247, 243, 236, 0.56);
-	--buy-dark-line: rgba(247, 243, 236, 0.16);
-	--buy-dark-surface: rgba(247, 243, 236, 0.055);
-	--buy-cream: #f3efe7;
-	--buy-white: #fffdf9;
-	--buy-ink: #20221e;
-	--buy-ink-muted: #595b53;
-	--buy-ink-faint: #71736a;
-	--buy-light-line: #d7d1c5;
-	--buy-light-surface: #ebe5da;
-	--buy-radius-sm: 0.55rem;
-	--buy-radius: 1rem;
-	--buy-radius-lg: 1.5rem;
 	--buy-max: 74rem;
-	--buy-narrow: 52rem;
-	--buy-gutter: clamp(1.25rem, 4vw, 3.5rem);
-	--buy-band-space: clamp(4rem, 9vw, 7.5rem);
-	--buy-shadow: 0 1.25rem 3.5rem -2.4rem rgba(28, 27, 23, 0.38);
-	--buy-ease: cubic-bezier(0.22, 1, 0.36, 1);
-	background: var(--buy-dark);
-	color: var(--buy-on-dark);
+	background: var(--tinte);
+	color: var(--papier);
 }
 
 .hu-buy .hu-buy__band {
 	position: relative;
 	isolation: isolate;
-	padding: var(--buy-band-space) 0;
+	padding: var(--s6) 0;
 	overflow: hidden;
 	overflow: clip;
 }
@@ -59,44 +32,40 @@
 
 .hu-buy .hu-buy__band--dark {
 	color-scheme: only dark;
-	color: var(--buy-on-dark);
-	background: var(--buy-dark);
+	color: var(--papier);
+	background: var(--tinte);
 }
 
 .hu-buy .hu-buy__band--deep {
-	background:
-		linear-gradient(115deg, rgba(215, 122, 85, 0.06), transparent 38%),
-		var(--buy-dark-deep);
+	background: var(--tinte);
 }
 
 .hu-buy .hu-buy__band--warm {
-	background:
-		radial-gradient(circle at 88% 12%, rgba(215, 122, 85, 0.14), transparent 34rem),
-		var(--buy-dark-warm);
+	background: var(--tinte);
 }
 
 .hu-buy .hu-buy__band--light {
 	color-scheme: only light;
-	color: var(--buy-ink-muted);
-	background: var(--buy-white);
+	color: var(--grau);
+	background: var(--papier);
 }
 
 .hu-buy .hu-buy__band--cream {
-	background: var(--buy-cream);
+	background: var(--zone);
 }
 
 .hu-buy .hu-buy__band--white {
-	background: var(--buy-white);
+	background: var(--papier);
 }
 
 .hu-buy .hu-buy__container {
 	width: min(100%, var(--buy-max));
 	margin-inline: auto;
-	padding-inline: var(--buy-gutter);
+	padding-inline: var(--s3);
 }
 
 .hu-buy .hu-buy__container--narrow {
-	width: min(100%, var(--buy-narrow));
+	width: min(100%, var(--satz));
 }
 
 .hu-buy .hu-buy__cover {
@@ -112,36 +81,38 @@
 
 .hu-buy .hu-buy__eyebrow {
 	margin: 0 0 0.9rem;
-	font-size: 0.78rem;
-	font-weight: 750;
+	font-size: var(--mono-l);
+	font-weight: 500;
 	line-height: 1.4;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
+	font-family: var(--mono);
 }
 
 .hu-buy .hu-buy__band--dark .hu-buy__eyebrow {
-	color: var(--buy-copper);
+	color: var(--geraet-stempel);
 }
 
 .hu-buy .hu-buy__band--light .hu-buy__eyebrow {
-	color: var(--buy-accent-on-light);
+	color: var(--stempel);
 }
 
 .hu-buy .hu-buy__h1,
 .hu-buy .hu-buy__h2,
 .hu-buy .hu-buy__proof-title {
-	font-family: var(--serif-display, "Satoshi", "Figtree", system-ui, sans-serif);
+	font-family: var(--serif-display);
 	text-wrap: balance;
 }
 
 .hu-buy .hu-buy__h1 {
 	max-width: 20ch;
 	margin: 0 0 1.05rem;
-	font-size: clamp(2.35rem, 3.8vw, 3.4rem);
-	font-weight: 720;
-	line-height: 1.02;
+	font-size: var(--grad-h1);
+	font-weight: 500;
+	line-height: 1.04;
 	letter-spacing: -0.045em;
-	color: var(--buy-on-dark);
+	color: var(--tinte);
+	overflow-wrap: anywhere;
 }
 
 .hu-buy .hu-buy__h1-line {
@@ -155,26 +126,26 @@
 .hu-buy .hu-buy__h2 {
 	max-width: 25ch;
 	margin: 0;
-	font-size: clamp(2rem, 4.3vw, 3.65rem);
+	font-size: var(--grad-h2);
 	font-weight: 700;
 	line-height: 1.06;
 	letter-spacing: -0.035em;
 }
 
 .hu-buy .hu-buy__band--dark .hu-buy__h2 {
-	color: var(--buy-on-dark);
+	color: var(--papier);
 }
 
 .hu-buy .hu-buy__band--light .hu-buy__h2 {
-	color: var(--buy-ink);
+	color: var(--tinte);
 }
 
 .hu-buy .hu-buy__lead {
 	max-width: 62ch;
 	margin: 0 0 1.8rem;
-	font-size: clamp(1.08rem, 1.7vw, 1.3rem);
+	font-size: var(--grad-text);
 	line-height: 1.65;
-	color: var(--buy-on-dark-muted);
+	color: var(--grau);
 }
 
 .hu-buy .hu-buy__section-head {
@@ -195,16 +166,16 @@
 .hu-buy .hu-buy__section-lead {
 	max-width: 64ch;
 	margin: 0;
-	font-size: clamp(1rem, 1.5vw, 1.14rem);
+	font-size: var(--grad-text);
 	line-height: 1.7;
 }
 
 .hu-buy .hu-buy__band--dark .hu-buy__section-lead {
-	color: var(--buy-on-dark-muted);
+	color: var(--haar);
 }
 
 .hu-buy .hu-buy__band--light .hu-buy__section-lead {
-	color: var(--buy-ink-muted);
+	color: var(--grau);
 }
 
 .hu-buy a {
@@ -215,35 +186,17 @@
 .hu-buy summary:focus-visible {
 	outline: 0.18rem solid currentColor;
 	outline-offset: 0.3rem;
-	border-radius: 0.2rem;
+	border-radius: var(--r1);
 }
 
 /* ── Hero ─────────────────────────────────────────────────────────── */
 
 .hu-buy .hu-buy__band--hero {
 	--buy-max: 82rem;
-	padding-top: clamp(2.5rem, 5vw, 4.5rem);
-	padding-bottom: clamp(3.25rem, 6vw, 5rem);
-	background:
-		linear-gradient(rgba(255, 255, 255, 0.027) 1px, transparent 1px),
-		linear-gradient(90deg, rgba(255, 255, 255, 0.027) 1px, transparent 1px),
-		radial-gradient(circle at 78% 22%, rgba(215, 122, 85, 0.22), transparent 30rem),
-		linear-gradient(140deg, #1d1916 0%, #111311 58%, #0d0f0e 100%);
-	background-size: 3.75rem 3.75rem, 3.75rem 3.75rem, auto, auto;
-}
-
-.hu-buy .hu-buy__band--hero::after {
-	content: "";
-	position: absolute;
-	top: clamp(4rem, 10vw, 8rem);
-	right: max(-8rem, -8vw);
-	width: clamp(16rem, 34vw, 31rem);
-	aspect-ratio: 1;
-	border: 1px solid rgba(215, 122, 85, 0.24);
-	border-radius: 50%;
-	box-shadow: 0 0 0 3rem rgba(215, 122, 85, 0.025), 0 0 0 7rem rgba(215, 122, 85, 0.018);
-	pointer-events: none;
-	z-index: -1;
+	background: var(--papier);
+	padding-block: var(--s5);
+	color: var(--tinte);
+	color-scheme: only light;
 }
 
 .hu-buy .hu-buy__hero-grid {
@@ -260,15 +213,17 @@
 .hu-buy .hu-buy__band--hero .hu-buy__lead {
 	max-width: 60ch;
 	margin-bottom: 1.2rem;
-	font-size: clamp(1rem, 1.2vw, 1.1rem);
+	font-size: var(--grad-text);
 	line-height: 1.55;
+	color: var(--grau);
 }
 
 .hu-buy .hu-intercept__byline {
 	margin: 0 0 1.15rem;
-	color: var(--buy-on-dark-muted);
-	background: rgba(247, 243, 236, 0.04);
-	border-color: var(--buy-dark-line);
+	color: var(--grau);
+	background: var(--zone);
+	border-color: var(--haar);
+	border-radius: var(--r0);
 }
 
 .hu-buy .hu-buy__actions {
@@ -284,52 +239,48 @@
 
 .hu-buy .hu-buy__button {
 	display: inline-flex;
-	min-height: 3.25rem;
+	min-height: 46px;
 	align-items: center;
 	justify-content: center;
-	gap: 0.65rem;
-	padding: 0.9rem 1.25rem;
-	border: 1px solid transparent;
-	border-radius: var(--buy-radius-sm);
-	font-size: 0.96rem;
-	font-weight: 750;
-	line-height: 1.25;
+	gap: var(--s1);
+	padding: var(--s1) var(--s2);
+	border: 1px solid var(--aktion);
+	border-radius: var(--r0);
+	font-size: var(--mono-l);
+	font-weight: 500;
+	line-height: 1.4;
 	text-align: center;
 	text-decoration: none;
-	transition: transform 180ms var(--buy-ease), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-}
-
-.hu-buy .hu-buy__button--primary {
-	color: #171512;
-	background: linear-gradient(180deg, #e28a66 0%, var(--buy-copper) 100%);
-	border-color: #e89573;
-	box-shadow: 0 0.75rem 2rem -1.1rem rgba(215, 122, 85, 0.75);
+	transition: color var(--t-mikro) var(--ease-weich), background-color var(--t-mikro) var(--ease-weich);
+	background: var(--aktion);
+	color: var(--aktion-text);
+	font-family: var(--mono);
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	overflow-wrap: anywhere;
 }
 
 .hu-buy .hu-buy__button--secondary {
 	color: inherit;
 	background: transparent;
 	border-color: currentColor;
-	opacity: 0.9;
 }
 
 .hu-buy .hu-buy__band--light .hu-buy__button--secondary {
-	color: var(--buy-ink);
+	color: var(--tinte);
 }
 
-@media (hover: hover) {
-	.hu-buy .hu-buy__button:hover {
-		transform: translateY(-0.12rem);
-	}
-
+@media (hover: hover) and (pointer: fine) {
 	.hu-buy .hu-buy__button--primary:hover {
-		background: linear-gradient(180deg, #eb9875 0%, #df7e58 100%);
-		box-shadow: 0 1rem 2.4rem -1.1rem rgba(215, 122, 85, 0.9);
+		background: var(--grau);
+		border-color: var(--grau);
+		color: var(--papier);
 	}
 
 	.hu-buy .hu-buy__button--secondary:hover {
-		border-color: var(--buy-copper);
-		background: rgba(215, 122, 85, 0.08);
+		border-color: var(--tinte);
+		background: var(--zone);
+		color: var(--tinte);
 	}
 }
 
@@ -337,17 +288,16 @@
 	margin: 1rem 0 0;
 	font-size: 0.82rem;
 	line-height: 1.55;
-	color: var(--buy-on-dark-faint);
+	color: var(--haar);
 }
 
 .hu-buy .hu-buy__proof {
 	position: relative;
 	padding: clamp(1.3rem, 2.4vw, 1.8rem);
-	border: 1px solid rgba(215, 122, 85, 0.38);
-	border-radius: var(--buy-radius-lg);
-	background: rgba(9, 11, 10, 0.72);
-	box-shadow: 0 2rem 5rem -3rem rgba(0, 0, 0, 0.9);
-	backdrop-filter: blur(0.75rem);
+	border: 1px solid var(--tinte);
+	border-radius: var(--r1);
+	background: var(--tinte);
+	color: var(--papier);
 }
 
 .hu-buy .hu-buy__proof::before {
@@ -357,17 +307,18 @@
 	width: 0.62rem;
 	height: 0.62rem;
 	border-radius: 50%;
-	background: var(--buy-copper);
-	box-shadow: 0 0 0 0.35rem rgba(215, 122, 85, 0.12);
+	background: var(--geraet-stempel);
+	box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--stempel) 12%, transparent);
 }
 
 .hu-buy .hu-buy__proof-kicker {
 	margin: 0 0 0.6rem;
-	font-size: 0.72rem;
-	font-weight: 750;
+	font-size: var(--mono-l);
+	font-weight: 500;
 	letter-spacing: 0.13em;
 	text-transform: uppercase;
-	color: var(--buy-copper);
+	color: var(--geraet-stempel);
+	font-family: var(--mono);
 }
 
 .hu-buy .hu-buy__proof-title {
@@ -376,15 +327,15 @@
 	font-size: clamp(1.35rem, 1.8vw, 1.7rem);
 	line-height: 1.14;
 	letter-spacing: -0.025em;
-	color: var(--buy-on-dark);
+	color: var(--papier);
 }
 
 .hu-buy .hu-buy__proof-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	margin: 0;
-	border-top: 1px solid var(--buy-dark-line);
-	border-left: 1px solid var(--buy-dark-line);
+	border-top: 1px solid var(--grau);
+	border-left: 1px solid var(--grau);
 }
 
 .hu-buy .hu-buy__proof-grid > div {
@@ -393,8 +344,8 @@
 	min-height: 5.75rem;
 	flex-direction: column;
 	padding: 0.85rem;
-	border-right: 1px solid var(--buy-dark-line);
-	border-bottom: 1px solid var(--buy-dark-line);
+	border-right: 1px solid var(--grau);
+	border-bottom: 1px solid var(--grau);
 }
 
 .hu-buy .hu-buy__proof-grid dt {
@@ -402,7 +353,7 @@
 	margin-top: 0.45rem;
 	font-size: 0.72rem;
 	line-height: 1.4;
-	color: var(--buy-on-dark-faint);
+	color: var(--haar);
 }
 
 .hu-buy .hu-buy__proof-grid dd {
@@ -412,19 +363,19 @@
 	font-weight: 780;
 	line-height: 1.08;
 	letter-spacing: -0.035em;
-	color: var(--buy-on-dark);
+	color: var(--papier);
 	font-variant-numeric: tabular-nums;
 }
 
 .hu-buy .hu-buy__proof-grid dd span {
-	color: var(--buy-copper);
+	color: var(--geraet-stempel);
 }
 
 .hu-buy .hu-buy__proof-note {
 	margin: 0.75rem 0 0.55rem;
 	font-size: 0.78rem;
 	line-height: 1.45;
-	color: var(--buy-on-dark-faint);
+	color: var(--haar);
 }
 
 .hu-buy .hu-buy__text-link {
@@ -433,20 +384,20 @@
 	gap: 0.45rem;
 	font-weight: 700;
 	line-height: 1.5;
-	color: var(--buy-copper-soft);
+	color: var(--geraet-stempel);
 	text-decoration-thickness: 1px;
 }
 
 .hu-buy .hu-buy__band--light .hu-buy__text-link {
-	color: var(--buy-accent-on-light);
+	color: var(--stempel);
 }
 
 .hu-buy .hu-buy__jump {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	margin-top: clamp(2rem, 4vw, 3rem);
-	border-top: 1px solid var(--buy-dark-line);
-	border-bottom: 1px solid var(--buy-dark-line);
+	border-top: 1px solid var(--grau);
+	border-bottom: 1px solid var(--grau);
 }
 
 .hu-buy .hu-buy__jump a {
@@ -454,9 +405,9 @@
 	align-items: center;
 	gap: 0.8rem;
 	padding: 1rem 1.2rem;
-	color: var(--buy-on-dark-muted);
+	color: var(--tinte);
 	text-decoration: none;
-	border-right: 1px solid var(--buy-dark-line);
+	border-right: 1px solid var(--grau);
 }
 
 .hu-buy .hu-buy__jump a:last-child {
@@ -464,9 +415,8 @@
 }
 
 .hu-buy .hu-buy__jump span {
-	font-size: 0.72rem;
-	font-weight: 750;
-	color: var(--buy-copper);
+	font: 500 var(--mono-m) var(--mono);
+	color: var(--stempel);
 }
 
 /* ── Vergleich ────────────────────────────────────────────────────── */
@@ -479,19 +429,18 @@
 
 .hu-buy .hu-buy__compare-card {
 	padding: clamp(1.5rem, 3.5vw, 2.6rem);
-	border: 1px solid var(--buy-light-line);
-	border-radius: var(--buy-radius-lg);
-	background: rgba(255, 253, 249, 0.72);
-	box-shadow: var(--buy-shadow);
+	border: 1px solid var(--haar);
+	border-radius: var(--r1);
+	background: color-mix(in srgb, var(--papier) 72%, transparent);
 }
 
 .hu-buy .hu-buy__compare-card--rent {
-	border-top: 0.3rem solid #8b8378;
+	border-top: 0.3rem solid var(--matt);
 }
 
 .hu-buy .hu-buy__compare-card--own {
-	border-top: 0.3rem solid var(--buy-copper-strong);
-	background: var(--buy-white);
+	border-top: 0.3rem solid var(--stempel);
+	background: var(--papier);
 }
 
 .hu-buy .hu-buy__compare-label {
@@ -500,14 +449,14 @@
 	font-weight: 750;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
-	color: var(--buy-ink-faint);
+	color: var(--matt);
 }
 
 .hu-buy .hu-buy__compare-card h3 {
 	margin: 0 0 1.6rem;
 	font-size: clamp(1.35rem, 2.2vw, 1.85rem);
 	line-height: 1.15;
-	color: var(--buy-ink);
+	color: var(--tinte);
 }
 
 .hu-buy .hu-buy__fact-list {
@@ -523,22 +472,22 @@
 	grid-template-columns: minmax(7.5rem, 0.7fr) minmax(0, 1.6fr);
 	gap: 1rem;
 	padding: 1rem 0;
-	border-top: 1px solid var(--buy-light-line);
+	border-top: 1px solid var(--haar);
 }
 
 .hu-buy .hu-buy__fact-list strong {
-	color: var(--buy-ink);
+	color: var(--tinte);
 	line-height: 1.35;
 }
 
 .hu-buy .hu-buy__compare-card--own .hu-buy__fact-list strong {
-	color: var(--buy-accent-on-light);
+	color: var(--stempel);
 }
 
 .hu-buy .hu-buy__fact-list span {
 	font-size: 0.94rem;
 	line-height: 1.55;
-	color: var(--buy-ink-muted);
+	color: var(--grau);
 }
 
 .hu-buy .hu-buy__source-bar {
@@ -548,21 +497,21 @@
 	align-items: center;
 	margin-top: 1.5rem;
 	padding: 1rem 1.2rem;
-	border-left: 0.22rem solid var(--buy-copper-strong);
-	background: rgba(255, 253, 249, 0.6);
+	border-left: 0.22rem solid var(--stempel);
+	background: color-mix(in srgb, var(--papier) 60%, transparent);
 	font-size: 0.88rem;
 	line-height: 1.5;
 }
 
 .hu-buy .hu-buy__source-bar span {
 	font-weight: 700;
-	color: var(--buy-ink);
+	color: var(--tinte);
 }
 
 .hu-buy .hu-buy__source-bar a,
-.hu-buy .hu-buy__inline-action a,
+.hu-buy .hu-buy__inline-action a:not(.hu-buy__button),
 .hu-buy .hu-buy__final-note a {
-	color: var(--buy-accent-on-light);
+	color: var(--stempel);
 	font-weight: 700;
 }
 
@@ -571,16 +520,16 @@
 .hu-buy .hu-buy__reason-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	border-top: 1px solid var(--buy-dark-line);
-	border-left: 1px solid var(--buy-dark-line);
+	border-top: 1px solid var(--grau);
+	border-left: 1px solid var(--grau);
 }
 
 .hu-buy .hu-buy__reason-card {
 	min-height: 15rem;
 	padding: clamp(1.5rem, 3vw, 2.5rem);
-	border-right: 1px solid var(--buy-dark-line);
-	border-bottom: 1px solid var(--buy-dark-line);
-	background: rgba(247, 243, 236, 0.018);
+	border-right: 1px solid var(--grau);
+	border-bottom: 1px solid var(--grau);
+	background: color-mix(in srgb, var(--papier) 1.8%, transparent);
 }
 
 .hu-buy .hu-buy__index {
@@ -588,7 +537,7 @@
 	margin-bottom: clamp(2rem, 5vw, 4rem);
 	font-size: 0.76rem;
 	font-weight: 750;
-	color: var(--buy-copper);
+	color: var(--geraet-stempel);
 }
 
 .hu-buy .hu-buy__reason-card h3 {
@@ -596,7 +545,7 @@
 	margin: 0 0 0.75rem;
 	font-size: clamp(1.15rem, 2vw, 1.5rem);
 	line-height: 1.2;
-	color: var(--buy-on-dark);
+	color: var(--papier);
 }
 
 .hu-buy .hu-buy__reason-card p {
@@ -604,7 +553,7 @@
 	margin: 0;
 	font-size: 0.96rem;
 	line-height: 1.65;
-	color: var(--buy-on-dark-muted);
+	color: var(--haar);
 }
 
 .hu-buy .hu-buy__equation {
@@ -614,32 +563,32 @@
 	align-items: center;
 	margin: clamp(2rem, 5vw, 3.5rem) 0 1.5rem;
 	padding: 1.25rem;
-	border: 1px solid rgba(215, 122, 85, 0.38);
-	border-radius: var(--buy-radius);
-	background: rgba(215, 122, 85, 0.07);
+	border: 1px solid color-mix(in srgb, var(--stempel) 38%, transparent);
+	border-radius: var(--r1);
+	background: color-mix(in srgb, var(--stempel) 7%, transparent);
 }
 
 .hu-buy .hu-buy__equation span,
 .hu-buy .hu-buy__equation strong {
 	padding: 0.45rem 0.65rem;
-	border-radius: 0.35rem;
-	background: rgba(247, 243, 236, 0.055);
+	border-radius: var(--r1);
+	background: color-mix(in srgb, var(--papier) 5.5%, transparent);
 	font-size: 0.93rem;
-	color: var(--buy-on-dark);
+	color: var(--papier);
 }
 
 .hu-buy .hu-buy__equation b {
-	color: var(--buy-copper);
+	color: var(--geraet-stempel);
 }
 
 .hu-buy .hu-buy__equation strong {
-	background: var(--buy-copper);
-	color: #171512;
+	background: var(--aktion);
+	color: var(--aktion-text);
 }
 
 .hu-cost .hu-buy__equation span {
-	color: var(--buy-ink);
-	background: var(--buy-white);
+	color: var(--tinte);
+	background: var(--papier);
 }
 
 /* Der gemeinsame Rechner bleibt lokal; diese Route ordnet seine Felder und
@@ -720,10 +669,10 @@
 	position: relative;
 	min-height: 17rem;
 	padding: clamp(1.5rem, 3vw, 2.25rem);
-	border: 1px solid var(--buy-light-line);
-	border-radius: var(--buy-radius);
-	background: var(--buy-white);
-	box-shadow: 0 1rem 2.5rem -2.2rem rgba(32, 34, 30, 0.5);
+	border: 1px solid var(--haar);
+	border-radius: var(--r1);
+	background: var(--papier);
+	box-shadow: 0 1rem 2.5rem -2.2rem color-mix(in srgb, var(--tinte) 50%, transparent);
 }
 
 .hu-buy .hu-buy__model-number {
@@ -731,26 +680,26 @@
 	margin-bottom: clamp(2.5rem, 6vw, 5rem);
 	font-size: 0.75rem;
 	font-weight: 800;
-	color: var(--buy-accent-on-light);
+	color: var(--stempel);
 }
 
 .hu-buy .hu-buy__model-card h3 {
 	margin: 0 0 0.7rem;
 	font-size: clamp(1.2rem, 2vw, 1.55rem);
-	color: var(--buy-ink);
+	color: var(--tinte);
 }
 
 .hu-buy .hu-buy__model-card p {
 	margin: 0;
 	font-size: 0.96rem;
 	line-height: 1.65;
-	color: var(--buy-ink-muted);
+	color: var(--grau);
 }
 
 .hu-buy .hu-buy__provider-nav {
 	margin-top: clamp(2rem, 5vw, 3.5rem);
 	padding-top: 1.5rem;
-	border-top: 1px solid var(--buy-light-line);
+	border-top: 1px solid var(--haar);
 }
 
 .hu-buy .hu-buy__provider-nav p {
@@ -759,7 +708,7 @@
 	font-weight: 750;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: var(--buy-ink-faint);
+	color: var(--matt);
 }
 
 .hu-buy .hu-buy__provider-nav ul {
@@ -774,10 +723,10 @@
 .hu-buy .hu-buy__provider-nav a {
 	display: inline-flex;
 	padding: 0.6rem 0.85rem;
-	border: 1px solid var(--buy-light-line);
-	border-radius: 999px;
-	background: var(--buy-cream);
-	color: var(--buy-ink);
+	border: 1px solid var(--haar);
+	border-radius: var(--r1);
+	background: var(--zone);
+	color: var(--tinte);
 	font-size: 0.88rem;
 	font-weight: 700;
 	text-decoration: none;
@@ -799,9 +748,9 @@
 	grid-template-columns: auto minmax(0, 1fr);
 	gap: 1.2rem;
 	padding: clamp(1.4rem, 3vw, 2rem);
-	border: 1px solid var(--buy-dark-line);
-	border-radius: var(--buy-radius);
-	background: var(--buy-dark-surface);
+	border: 1px solid var(--grau);
+	border-radius: var(--r1);
+	background: var(--geraet-zone);
 }
 
 .hu-buy .hu-buy__quality-number {
@@ -809,24 +758,24 @@
 	width: 2.5rem;
 	height: 2.5rem;
 	place-items: center;
-	border: 1px solid rgba(215, 122, 85, 0.5);
+	border: 1px solid color-mix(in srgb, var(--stempel) 50%, transparent);
 	border-radius: 50%;
 	font-size: 0.7rem;
 	font-weight: 800;
-	color: var(--buy-copper);
+	color: var(--geraet-stempel);
 }
 
 .hu-buy .hu-buy__quality-grid h3 {
 	margin: 0 0 0.45rem;
 	font-size: 1.08rem;
-	color: var(--buy-on-dark);
+	color: var(--papier);
 }
 
 .hu-buy .hu-buy__quality-grid p {
 	margin: 0;
 	font-size: 0.94rem;
 	line-height: 1.62;
-	color: var(--buy-on-dark-muted);
+	color: var(--haar);
 }
 
 /* ── System ──────────────────────────────────────────────────────── */
@@ -847,7 +796,7 @@
 	bottom: 0;
 	left: 2.1rem;
 	width: 1px;
-	background: var(--buy-light-line);
+	background: var(--haar);
 }
 
 .hu-buy .hu-buy__layers li {
@@ -866,32 +815,32 @@
 	width: 4.25rem;
 	height: 4.25rem;
 	place-items: center;
-	border: 1px solid var(--buy-light-line);
+	border: 1px solid var(--haar);
 	border-radius: 50%;
-	background: var(--buy-cream);
+	background: var(--zone);
 	font-size: 0.76rem;
 	font-weight: 800;
-	color: var(--buy-accent-on-light);
+	color: var(--stempel);
 }
 
 .hu-buy .hu-buy__layer-body {
 	padding: 1.1rem 1.35rem 1.25rem;
-	border: 1px solid var(--buy-light-line);
-	border-radius: var(--buy-radius);
-	background: var(--buy-white);
+	border: 1px solid var(--haar);
+	border-radius: var(--r1);
+	background: var(--papier);
 }
 
 .hu-buy .hu-buy__layer-body h3 {
 	margin: 0 0 0.45rem;
 	font-size: 1.08rem;
-	color: var(--buy-ink);
+	color: var(--tinte);
 }
 
 .hu-buy .hu-buy__layer-body p {
 	margin: 0;
 	font-size: 0.95rem;
 	line-height: 1.62;
-	color: var(--buy-ink-muted);
+	color: var(--grau);
 }
 
 .hu-buy .hu-buy__inline-action {
@@ -901,9 +850,9 @@
 	justify-content: space-between;
 	margin-top: clamp(2rem, 5vw, 3.25rem);
 	padding: clamp(1.25rem, 3vw, 2rem);
-	border: 1px solid var(--buy-light-line);
-	border-radius: var(--buy-radius-lg);
-	background: var(--buy-light-surface);
+	border: 1px solid var(--haar);
+	border-radius: var(--r1);
+	background: var(--zone2);
 }
 
 .hu-buy .hu-buy__inline-action p {
@@ -934,7 +883,7 @@
 	position: relative;
 	padding-left: 1.5rem;
 	line-height: 1.55;
-	color: var(--buy-on-dark-muted);
+	color: var(--haar);
 }
 
 .hu-buy .hu-buy__case-mechanism li::before {
@@ -944,23 +893,23 @@
 	left: 0;
 	width: 0.55rem;
 	height: 0.18rem;
-	background: var(--buy-copper);
+	background: var(--geraet-stempel);
 }
 
 .hu-buy .hu-buy__case-stats {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	margin: 0;
-	border-top: 1px solid var(--buy-dark-line);
-	border-left: 1px solid var(--buy-dark-line);
-	background: rgba(247, 243, 236, 0.02);
+	border-top: 1px solid var(--grau);
+	border-left: 1px solid var(--grau);
+	background: color-mix(in srgb, var(--papier) 2%, transparent);
 }
 
 .hu-buy .hu-buy__case-stats > div {
 	min-height: 10rem;
 	padding: 1.35rem;
-	border-right: 1px solid var(--buy-dark-line);
-	border-bottom: 1px solid var(--buy-dark-line);
+	border-right: 1px solid var(--grau);
+	border-bottom: 1px solid var(--grau);
 }
 
 .hu-buy .hu-buy__case-stats dt {
@@ -969,7 +918,7 @@
 	font-weight: 750;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
-	color: var(--buy-copper);
+	color: var(--geraet-stempel);
 }
 
 .hu-buy .hu-buy__case-stats dd {
@@ -978,14 +927,14 @@
 	font-weight: 780;
 	line-height: 1;
 	letter-spacing: -0.04em;
-	color: var(--buy-on-dark);
+	color: var(--papier);
 	font-variant-numeric: tabular-nums;
 }
 
 .hu-buy .hu-buy__case-stats span {
 	font-size: 0.78rem;
 	line-height: 1.45;
-	color: var(--buy-on-dark-faint);
+	color: var(--haar);
 }
 
 /* ── Ressourcen ──────────────────────────────────────────────────── */
@@ -993,15 +942,15 @@
 .hu-buy .hu-buy__resource-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	border-top: 1px solid var(--buy-light-line);
-	border-left: 1px solid var(--buy-light-line);
+	border-top: 1px solid var(--haar);
+	border-left: 1px solid var(--haar);
 }
 
 .hu-buy .hu-buy__resource-card {
 	min-height: 14rem;
 	padding: clamp(1.4rem, 3vw, 2.2rem);
-	border-right: 1px solid var(--buy-light-line);
-	border-bottom: 1px solid var(--buy-light-line);
+	border-right: 1px solid var(--haar);
+	border-bottom: 1px solid var(--haar);
 }
 
 .hu-buy .hu-buy__resource-card > span {
@@ -1009,7 +958,7 @@
 	margin-bottom: clamp(2rem, 5vw, 3.5rem);
 	font-size: 0.72rem;
 	font-weight: 800;
-	color: var(--buy-accent-on-light);
+	color: var(--stempel);
 }
 
 .hu-buy .hu-buy__resource-card h3 {
@@ -1019,8 +968,8 @@
 }
 
 .hu-buy .hu-buy__resource-card h3 a {
-	color: var(--buy-ink);
-	text-decoration-color: rgba(152, 64, 31, 0.38);
+	color: var(--tinte);
+	text-decoration-color: color-mix(in srgb, var(--stempel) 38%, transparent);
 	text-decoration-thickness: 1px;
 }
 
@@ -1028,7 +977,7 @@
 	margin: 0;
 	font-size: 0.94rem;
 	line-height: 1.62;
-	color: var(--buy-ink-muted);
+	color: var(--grau);
 }
 
 /* ── FAQ ─────────────────────────────────────────────────────────── */
@@ -1036,13 +985,13 @@
 .hu-buy .hu-buy__faq-list {
 	display: grid;
 	gap: 0;
-	border-top: 1px solid var(--buy-dark-line);
+	border-top: 1px solid var(--grau);
 }
 
 .hu-buy .hu-buy__faq-item {
 	padding: 0;
 	border: 0;
-	border-bottom: 1px solid var(--buy-dark-line);
+	border-bottom: 1px solid var(--grau);
 	background: transparent;
 }
 
@@ -1052,7 +1001,7 @@
 	font-size: clamp(1rem, 1.8vw, 1.16rem);
 	font-weight: 700;
 	line-height: 1.45;
-	color: var(--buy-on-dark);
+	color: var(--papier);
 	cursor: pointer;
 	list-style: none;
 }
@@ -1070,11 +1019,11 @@
 	width: 2rem;
 	height: 2rem;
 	place-items: center;
-	border: 1px solid var(--buy-dark-line);
+	border: 1px solid var(--grau);
 	border-radius: 50%;
 	font-size: 1.25rem;
 	font-weight: 400;
-	color: var(--buy-copper);
+	color: var(--geraet-stempel);
 }
 
 .hu-buy .hu-buy__faq-item[open] summary::after {
@@ -1087,15 +1036,13 @@
 	padding: 0 3rem 1.4rem 0;
 	font-size: 0.98rem;
 	line-height: 1.7;
-	color: var(--buy-on-dark-muted);
+	color: var(--haar);
 }
 
 /* ── Final ───────────────────────────────────────────────────────── */
 
 .hu-buy .hu-buy__band--final {
-	background:
-		radial-gradient(circle at 50% -15%, rgba(215, 122, 85, 0.28), transparent 30rem),
-		var(--buy-cream);
+	background: var(--zone);
 }
 
 .hu-buy .hu-buy__final-inner {
@@ -1112,14 +1059,14 @@
 	margin: 1.4rem auto 2rem;
 	font-size: clamp(1rem, 1.7vw, 1.16rem);
 	line-height: 1.7;
-	color: var(--buy-ink-muted);
+	color: var(--grau);
 }
 
 .hu-buy .hu-buy__final-note {
 	margin: 1rem 0 0;
 	font-size: 0.88rem;
 	line-height: 1.55;
-	color: var(--buy-ink-faint);
+	color: var(--matt);
 }
 
 /* ── Responsive, Kontrast, Bewegung ─────────────────────────────── */
@@ -1141,6 +1088,9 @@
 
 	.hu-buy .hu-buy__proof {
 		max-width: 38rem;
+		background: var(--tinte);
+		color: var(--papier);
+		border: 1px solid var(--tinte);
 	}
 
 	.hu-buy .hu-buy__inline-action {
@@ -1161,7 +1111,7 @@
 
 	.hu-buy .hu-buy__jump a {
 		border-right: 0;
-		border-bottom: 1px solid var(--buy-dark-line);
+		border-bottom: 1px solid var(--grau);
 	}
 
 	.hu-buy .hu-buy__jump a:last-child {
@@ -1187,10 +1137,6 @@
 }
 
 @media (max-width: 36rem) {
-	.hu-buy .hu-buy__h1 {
-		font-size: clamp(2.15rem, 9.8vw, 2.7rem);
-	}
-
 	.hu-buy .hu-buy__actions,
 	.hu-buy .hu-buy__button {
 		width: 100%;
@@ -1229,20 +1175,6 @@
 	}
 }
 
-@media (prefers-contrast: more) {
-	.hu-buy .hu-buy__band--dark {
-		--buy-on-dark-muted: rgba(255, 255, 255, 0.9);
-		--buy-on-dark-faint: rgba(255, 255, 255, 0.78);
-		--buy-dark-line: rgba(255, 255, 255, 0.38);
-	}
-
-	.hu-buy .hu-buy__band--light {
-		--buy-ink-muted: #35372f;
-		--buy-ink-faint: #484a42;
-		--buy-light-line: #918b80;
-	}
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.hu-buy .hu-buy__button {
 		transition: none;
@@ -1253,8 +1185,8 @@
 	.hu-buy .hu-buy__band,
 	.hu-buy .hu-buy__band--dark,
 	.hu-buy .hu-buy__band--light {
-		color: #111 !important;
-		background: #fff !important;
+		color: var(--tinte) !important;
+		background: var(--papier) !important;
 	}
 
 	.hu-buy .hu-buy__button,
@@ -1269,7 +1201,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .hu-buy .solar-model-choice {
-  margin-top: var(--buy-gutter);
+  margin-top: var(--s3);
 }
 @media (max-width: 48rem) {
   .hu-buy .solar-model-choice,
@@ -1277,3 +1209,13 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Auf Papier erben auch Autorenzeile und Nebenlinks die helle Umgebung. */
+.hu-buy .hu-buy__band--hero .hu-buy__eyebrow { color: var(--stempel); }
+.hu-buy .hu-buy__band--hero .hu-buy__microcopy { color: var(--grau); }
+.hu-buy .hu-buy__band--hero :is(.hu-intercept__byline-author, .hu-intercept__byline-author-link, .hu-intercept__byline-date, .hu-intercept__byline-sep) { color: var(--grau); }
+.hu-buy .hu-buy__h1 em {
+	font: inherit;
+	color: var(--tinte);
+}
+.hu-buy .hu-buy__band--hero :focus-visible { outline: 3px solid var(--stempel); outline-offset: 3px; }
