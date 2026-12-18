@@ -90,7 +90,7 @@
 .contact-page .contact-after__text {
     margin: 0.4rem 0 0;
     color: var(--tinte);
-    font-size: 0.96rem;
+    font-size: var(--grad-text);
     line-height: 1.6;
 }
 
@@ -101,7 +101,7 @@
     gap: 0.25rem 0.8rem;
     margin: 1rem 0 0;
     color: var(--grau);
-    font-size: 0.875rem;
+    font-size: var(--grad-klein);
 }
 
 .contact-page .contact-alternatives a {
@@ -151,7 +151,7 @@
 }
 
 .contact-page .contact-route-list a strong {
-    font-size: 0.94rem;
+    font-size: var(--grad-text);
     font-weight: 650;
 }
 
@@ -173,7 +173,7 @@
     min-height: 44px;
     margin-top: var(--s2);
     color: var(--grau);
-    font-size: 0.84rem;
+    font-size: var(--grad-klein);
     text-decoration-color: var(--haar);
     text-underline-offset: 0.22em;
 }
@@ -576,17 +576,16 @@
 
 .contact-page .contact-btn,
 .contact-page .contact-submit {
-    min-height: 3.25rem;
+    min-height: 46px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.65rem;
-    padding: 0.78rem 1.15rem;
-    border-radius: 0;
-    font: inherit;
-    font-size: 0.9rem;
-    font-weight: 720;
-    line-height: 1.2;
+    gap: var(--s1);
+    padding: var(--s1) var(--s2);
+    border-radius: var(--r0);
+    font: 500 var(--mono-l)/1.4 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
     text-decoration: none;
     cursor: pointer;
     transition: background-color var(--t-mikro) var(--ease-weich), border-color var(--t-mikro) var(--ease-weich), color var(--t-mikro) var(--ease-weich), transform var(--t-mikro) var(--ease-weich);
@@ -600,9 +599,9 @@
 
 .contact-page .contact-btn--primary,
 .contact-page .contact-submit {
-    border: 1px solid var(--stempel);
-    background: var(--stempel);
-    color: var(--papier);
+    border: 1px solid var(--aktion);
+    background: var(--aktion);
+    color: var(--aktion-text);
 }
 
 .contact-page .contact-btn--primary::after,
@@ -862,17 +861,12 @@
 }
 
 /* ══ Dichte der Kontaktseite ══════════════════════════════════
-   Frueher als \3c style id="contact-density-polish"> im Fuss-Template. Die
+   Frueher als Inline-CSS „contact-density-polish“ im Fuss-Template. Die
    Regeln gehoeren der Kontaktseite und stehen deshalb hier, am Ende der
    Datei, damit sie wie vorher die aelteren Regeln oben ueberstimmen. Die
    Fuss-Regeln haengen an :has(.contact-page--scoped), weil der Fuss ausserhalb
    des Seitenblocks steht. Das Tuerregister zeigt der Fuss auf /kontakt/ nicht,
    die frueheren Regeln fuer .fuss .wahl entfallen deshalb. */
-
-.contact-page.contact-page--scoped {
-    padding-top: clamp(2.25rem, 3.8vw, 3.5rem);
-    padding-bottom: var(--s4);
-}
 
 .contact-page--scoped .contact-page__shell {
     width: min(100%, 84rem);
@@ -907,10 +901,6 @@ body:has(.contact-page--scoped) .fuss > .blatt {
 }
 
 @media (max-width: 820px) {
-    .contact-page.contact-page--scoped {
-        padding-top: 2rem;
-    }
-
     .contact-page--scoped .contact-page__shell {
         grid-template-columns: 1fr;
         gap: var(--s3);
