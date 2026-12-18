@@ -681,7 +681,7 @@
 
 .hu-about .about-decision p {
   color: var(--grau);
-  font-size: 0.94rem;
+  font-size: var(--grad-text);
 }
 
 .hu-about .about-decision-symbol {
@@ -730,7 +730,7 @@
   padding: var(--s3);
   border-left: 2px solid var(--stempel);
   background: var(--papier);
-  font-size: 1.12rem;
+  font-size: var(--grad-text);
   font-weight: 500;
   line-height: 1.5;
 }
@@ -1103,7 +1103,7 @@
 
 .hu-about .about-agency p:not(.mono) {
   color: var(--grau);
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
 }
 
 .hu-about .about-agency .textlink {
@@ -1113,7 +1113,7 @@
 .hu-about .about-reply {
   margin-top: var(--s2);
   color: var(--grau);
-  font-size: 0.9rem;
+  font-size: var(--grad-klein);
 }
 
 .hu-about .about-exits {
@@ -1121,7 +1121,7 @@
   flex-wrap: wrap;
   gap: var(--s1) var(--s2);
   margin-top: var(--s3);
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
 }
 
 .hu-about .about-personal {
@@ -1131,7 +1131,7 @@
   gap: var(--s3);
   padding-block: var(--s4);
   color: var(--grau);
-  font-size: 0.9rem;
+  font-size: var(--grad-text);
 }
 
 .hu-about .about-personal ul {
