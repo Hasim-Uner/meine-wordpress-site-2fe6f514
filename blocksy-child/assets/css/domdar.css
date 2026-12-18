@@ -39,7 +39,7 @@
   left: 6%;
   bottom: 28%;
   color: var(--papier);
-  font: 400 7cqw/1 var(--essay-display-font);
+  font: 400 7cqw/1 var(--serif-display);
   letter-spacing: -.045em;
 }
 @media (prefers-reduced-motion: no-preference) {
