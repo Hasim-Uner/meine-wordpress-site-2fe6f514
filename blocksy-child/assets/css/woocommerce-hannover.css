@@ -1,23 +1,20 @@
 /* Shop – Satzspiegel und Produktansicht */
 .doku.shop-h, .shop-h :is(h1,h2,h3,p,li,blockquote,summary,label) {
-  font-family: var(--essay-display-font);
   overflow-wrap: anywhere;
 }
 .shop-h .blatt { max-width: 77rem; }
 .shop-h :is(h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote) { margin: 0; }
 .shop-h :is(h2,h3) { scroll-margin-block-start: var(--s6); }
-.shop-h :is(h1,h2) { text-wrap: balance; font-weight: 400; }
-.shop-h h2 { font-size: var(--grad-h2); line-height: 1.06; letter-spacing: -.035em; }
-.shop-h h3 { font-size: clamp(1.25rem, 1rem + .55vw, 1.6rem); font-weight: 400; line-height: 1.22; }
-.shop-h em { color: var(--stempel); font-style: italic; }
+.shop-h :not(h1) > em { color: var(--stempel); font-style: italic; }
 .shop-h p { line-height: 1.55; }
 .shop-h p + p, .shop-h h2 + p { margin-top: var(--s2); }
 .shop-h a:not(.tun) { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
-.shop-h a:not(.tun):hover, .shop-h summary:hover { color: var(--stempel); }
-.shop-h :focus-visible { outline: 3px solid var(--stempel); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .shop-h a:not(.tun):hover, .shop-h summary:hover { color: var(--stempel); }
+}
 .shop-h .shop-label, .shop-h small {
   display: block;
-  font: 500 .72rem/1.5 var(--mono);
+  font: 500 var(--mono-m)/1.5 var(--mono);
   text-transform: uppercase;
   letter-spacing: .09em;
   color: var(--stempel);
@@ -38,15 +35,14 @@
   align-items: center;
   column-gap: clamp(2rem, 5vw, 5rem);
 }
-.shop-cover { padding-top: var(--s5); row-gap: var(--s4); }
-.shop-h h1 { font-size: clamp(2.4rem, 4.45vw, 3.8rem); max-width: none; line-height: 1.02; letter-spacing: -.043em; }
-.shop-h .shop-lead { margin-top: var(--s3); max-width: 48ch; font-size: clamp(1.1rem, 1.46vw, 1.27rem); line-height: 1.45; }
+.shop-cover { row-gap: var(--s4); padding-block: var(--s5); }
+.shop-h h1 { max-width: none; }
+.shop-h .shop-lead { margin-top: var(--s3); max-width: 48ch; line-height: 1.45; }
 .shop-wege { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: var(--s3) 0 var(--s2); }
-.shop-h .tun { justify-content: center; min-height: 3.25rem; letter-spacing: .06em; }
-.shop-h .tun span { font-size: 1.18rem; }
+.shop-h .tun { justify-content: center; }
 .shop-wege a:not(.tun) { font-size: 1rem; }
-.shop-h .shop-meta { font-size: .96rem; color: var(--grau); line-height: 1.65; }
-.shop-meta b { font: 600 .85rem var(--mono); white-space: nowrap; color: var(--tinte); }
+.shop-h .shop-meta { font-size: var(--grad-klein); color: var(--grau); line-height: 1.65; }
+.shop-meta b { font: 600 var(--mono-l) var(--mono); white-space: nowrap; color: var(--tinte); }
 .shop-demo { position: relative; isolation: isolate; background: var(--zone); }
 .shop-demo img { width: 100%; height: auto; display: block; }
 .shop-demo img + img { position: absolute; inset: 0; visibility: hidden; }
@@ -63,11 +59,11 @@
   padding: var(--s2);
   margin: 0;
   gap: var(--s1);
-  font: 1.2rem/1.22 var(--essay-display-font);
+  font: var(--grad-klein)/1.4 var(--serif);
   text-align: left;
 }
 .shop-demo small { margin-bottom: var(--s0); }
-.shop-demo label { display: flex; flex-direction: column; align-items: center; gap: var(--s0); cursor: pointer; font-size: .88rem; }
+.shop-demo label { display: flex; flex-direction: column; align-items: center; gap: var(--s0); cursor: pointer; font-size: var(--grad-klein); font-family: var(--serif); }
 .shop-h .shop-demo input {
   appearance: none;
   display: grid;
@@ -98,9 +94,8 @@
 }
 .shop-proof-link strong { font-weight: normal; margin-left: auto; }
 .shop-proof-link span { font: 1.5rem var(--mono); color: var(--stempel); }
-.shop-h .shop-answer { margin: var(--s4) auto; max-width: 69ch; font-size: 1.14rem; }
+.shop-h .shop-answer { margin: var(--s4) auto; max-width: var(--satz); }
 .shop-split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: var(--s4) var(--s6); }
-.shop-h section { padding-block: var(--s6); }
 .shop-h section.shop-split { border-top: 1px solid var(--haar); }
 .shop-h .shop-cases, .shop-h .shop-strecke { list-style: none; padding: 0; }
 .shop-cases li + li, .shop-faq details + details { border-top: 1px solid var(--haar); }
@@ -127,7 +122,7 @@
 /* Kaufweg – gemeinsame Grundlinie für die Stationen */
 .shop-path, .shop-contact { background: var(--zone); }
 .shop-h .shop-strecke { display: grid; margin-top: var(--s5); }
-.shop-strecke li { position: relative; padding: 0 0 var(--s4) var(--s3); border-left: 1px solid var(--agentur-linie); }
+.shop-strecke li { position: relative; padding: 0 0 var(--s4) var(--s3); border-left: 1px solid var(--haar); }
 .shop-strecke li::before {
   content: "";
   position: absolute;
@@ -141,9 +136,9 @@
 }
 .shop-strecke li:last-child { border-color: transparent; padding-bottom: 0; }
 .shop-strecke svg { display: block; color: var(--stempel); }
-.shop-strecke h3 { margin-top: var(--s2); font-size: 1.28rem; }
+.shop-strecke h3 { margin-top: var(--s2); }
 .shop-strecke em { display: block; margin-block: var(--s1); font-size: 1.16rem; line-height: 1.25; }
-.shop-strecke p { font-size: 1rem; line-height: 1.48; max-width: 56ch; }
+.shop-strecke p { line-height: 1.48; max-width: 56ch; }
 .shop-strecke small { border-top: 1px solid var(--haar); padding-top: var(--s2); margin-bottom: var(--s0); }
 @media (min-width: 1024px) {
   .shop-h .shop-strecke { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -153,29 +148,33 @@
     grid-template-rows: subgrid;
     align-items: start;
     border-left: 0;
-    border-top: 1px solid var(--agentur-linie);
+    border-top: 1px solid var(--haar);
     padding: var(--s3) var(--s2) 0 0;
   }
   .shop-strecke li::before { transform: translateY(-50%); }
 }
 /* Eigener Shop */
-.shop-proof { background: var(--agentur-tinte); color: var(--papier); }
+.shop-proof { background: var(--tinte); color: var(--papier); }
+.shop-h .shop-proof a:focus-visible { outline-color: var(--geraet-stempel); }
+@media (hover: hover) and (pointer: fine) {
+  .shop-h .shop-proof a:hover { color: var(--geraet-stempel); }
+}
 .shop-h .shop-proof :is(h2,p,dt,dd) { color: inherit; }
-.shop-h .shop-proof .shop-label, .shop-proof dd b, .shop-h .shop-proof a:hover { color: var(--agentur-akzent-hell); }
+.shop-h .shop-proof .shop-label, .shop-proof dd b { color: var(--geraet-stempel); }
 .shop-proof .domdar { background: var(--papier); margin-bottom: var(--s1); }
-.shop-proof .shop-source { font-size: 1rem; margin-bottom: var(--s2); }
+.shop-proof .shop-source { margin-bottom: var(--s2); }
 .shop-proof h2 + p { max-width: 66ch; }
 .shop-proof dl {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
   gap: var(--s2);
-  border-block: 1px solid var(--agentur-tinte-2);
+  border-block: 1px solid var(--grau);
   padding-block: var(--s4);
   margin-block: var(--s4);
 }
 .shop-proof dt { font-size: 1.1rem; }
 .shop-proof dd { font: 400 clamp(1.1rem, 1.8vw, 1.6rem)/1.4 var(--mono); margin-top: var(--s1); }
-.shop-proof dd span { color: var(--agentur-linie); }
+.shop-proof dd span { color: var(--haar); }
 .shop-columns { align-items: start; grid-template-columns: repeat(2,1fr); margin-bottom: var(--s3); }
 .shop-columns p + p { margin: 0; }
 .shop-offers h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s0); }
@@ -191,7 +190,7 @@
 .shop-contact .shop-wege { gap: var(--s1); margin: var(--s1) 0; }
 .shop-contact .tun { margin: 0; }
 .shop-h #shop-url { flex: 1 1 13rem; min-width: 0; height: 3.25rem; border: 1px solid var(--grau); background: var(--papier); padding: var(--s1); font-size: 1rem; }
-.shop-contact small { color: var(--grau); text-transform: none; letter-spacing: normal; font-size: .84rem; }
+.shop-contact small { color: var(--grau); text-transform: none; letter-spacing: normal; font-size: var(--grad-klein); }
 .shop-faq summary::-webkit-details-marker { display: none; }
 .shop-faq summary::after { content: "+"; }
 .shop-faq details[open] summary::after { content: "−"; }
@@ -201,12 +200,8 @@
   .shop-cover, .shop-split, .shop-columns { grid-template-columns: minmax(0,1fr); }
   .shop-cover, .shop-split { row-gap: var(--s3); }
   .shop-h .blatt { max-width: 42rem; }
-  .shop-h h1 { font-size: clamp(2rem, 8.8vw, 3.45rem); }
   .shop-h .shop-label { margin-bottom: var(--s2); }
-  .shop-cover .shop-label { font-size: .67rem; }
-  .shop-h .shop-lead { margin-top: var(--s2); font-size: 1.08rem; }
-  .shop-h .shop-meta { font-size: .91rem; }
-  .shop-h .shop-answer { font-size: 1.05rem; }
+  .shop-h .shop-lead { margin-top: var(--s2); }
   .shop-h .shop-proof-link:not(.tun) { display: grid; grid-template-columns: 1fr auto; gap: var(--s0); }
   .shop-proof-link strong { grid-row: 2; margin-left: 0; }
   .shop-proof-link span { grid-row: 1/3; grid-column: 2; }
@@ -214,14 +209,13 @@
   .shop-proof dd { font-size: 1.25rem; margin-top: var(--s0); }
   .shop-columns p + p { margin-top: var(--s2); }
   .shop-person img { max-width: 23rem; }
-  .shop-h .shop-demo figcaption { inset: auto var(--s1) var(--s1); padding: var(--s1); font-size: 1.04rem; }
+  .shop-h .shop-demo figcaption { inset: auto var(--s1) var(--s1); padding: var(--s1); }
 }
 @media (max-width: 560px) {
   .shop-wege > *, .shop-split .tun { width: 100%; text-align: center; }
   .shop-wege { margin-top: var(--s2); gap: var(--s1); }
   .shop-h .shop-meta { line-height: 1.45; }
   .shop-h .shop-answer { margin-block: var(--s3); }
-  .shop-h section { padding-block: var(--s4); }
 }
 
 /* Optional 3D view. Preserve the poster footprint, including while the dialog is open. */
@@ -314,9 +308,11 @@ body:has(.shop-dialog[open]) {
   text-transform: none;
   letter-spacing: normal;
 }
-.shop-viewer button:hover {
-  background: var(--zone2);
-  color: var(--stempel);
+@media (hover: hover) and (pointer: fine) {
+  .shop-viewer button:hover {
+    background: var(--zone2);
+    color: var(--stempel);
+  }
 }
 .shop-viewer :focus-visible {
   outline: 3px solid var(--stempel);
@@ -360,10 +356,12 @@ body:has(.shop-dialog[open]) {
   background: var(--ink);
   color: var(--papier);
 }
-.shop-product .shop-start:hover,
-.shop-viewer .film:hover {
-  color: var(--papier);
-  background: var(--agentur-tinte-2);
+@media (hover: hover) and (pointer: fine) {
+  .shop-product .shop-start:hover,
+  .shop-viewer .film:hover {
+    color: var(--papier);
+    background: var(--grau);
+  }
 }
 .shop-start::before,
 .shop-viewer i {
@@ -437,7 +435,7 @@ body:has(.shop-dialog[open]) {
   border: 0;
   padding: 0;
   margin: 0;
-  background: linear-gradient(to right, var(--agentur-tinte), var(--agentur-akzent-hell)) center/100% 3px
+  background: linear-gradient(to right, var(--tinte), var(--geraet-stempel)) center/100% 3px
     no-repeat;
   cursor: pointer;
 }
