@@ -1489,7 +1489,7 @@ function hu_output_schema()
                             '@type'       => 'Service',
                             '@id'         => home_url( '/wordpress-agentur-hannover/#woocommerce' ),
                             'name'        => 'WooCommerce-Bestandsoptimierung',
-                            'description' => 'Tracking, Checkout-Conversion und Wartung bestehender WooCommerce-Shops. Keine Shop-Neubauten.',
+                            'description' => 'Bei bestehenden WooCommerce-Shops prüfe ich die Kaufmessung, behebe Probleme im Warenkorb und an der Kasse und übernehme die Wartung.',
                             'provider'    => [ '@id' => home_url( '/#organization' ) ],
                         ],
                     ],

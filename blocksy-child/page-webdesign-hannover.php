@@ -181,7 +181,7 @@ get_header();
 			<ol>
 				<li><strong>Was fragen Ihre Kunden?</strong>Wir sammeln Fragen, Fotos und Arbeitsbeispiele. Daraus entsteht die Reihenfolge der Inhalte. Für die wichtigsten Leistungen legen wir fest, welche Seite die jeweilige Suchanfrage beantwortet.</li>
 				<li><strong>Wie wirkt der Entwurf auf dem Handy?</strong>Wir testen die Hauptseite mit Ihren Farben und Schriften am Smartphone und am Rechner. Bleibt das entscheidende Bilddetail sichtbar? Lässt sich ein Termin mit dem Daumen anfragen?</li>
-				<li><strong>Was passiert beim Start?</strong>Ich setze die Seiten in WordPress um, prüfe die Weiterleitungen und schicke eine Testanfrage. Nach Ihrer Freigabe geht die Website online. Ich zeige Ihnen, wie Sie Texte und Bilder selbst ändern.</li>
+				<li><strong>Was passiert beim Start?</strong>Bei der <a class="satzlink" href="<?php echo esc_url( hu_get_commercial_route( 'agentur_local' ) ); ?>" data-track-action="webdesign_to_agentur_local" data-track-category="navigation" data-track-section="ablauf">WordPress-Umsetzung in Hannover</a> prüfe ich die Weiterleitungen und schicke eine Testanfrage. Nach Ihrer Freigabe geht die Website online. Ich zeige Ihnen, wie Sie Texte und Bilder selbst ändern.</li>
 			</ol>
 		</div>
 	</section>
