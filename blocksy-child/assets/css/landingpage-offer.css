@@ -14,7 +14,7 @@
 
 .lp-offer-page .lp-produktvergleich p {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
   line-height: 1.6;
   color: var(--grau);
 }
@@ -28,14 +28,14 @@
 .lp-offer-page .lp-kurzinfo {
   max-inline-size: var(--satz);
   margin-block-start: var(--s2);
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
   line-height: 1.6;
   color: var(--grau);
 }
 
 .lp-offer-page .lp-nebenweg {
   margin-block-start: var(--s1);
-  font-size: 0.9rem;
+  font-size: var(--grad-text);
   color: var(--grau);
 }
 
@@ -111,7 +111,7 @@
 
 .lp-offer-page .angebot-preis .netto {
   margin-top: var(--s1);
-  font-size: 0.9rem;
+  font-size: var(--grad-text);
   color: var(--grau);
 }
 
@@ -128,7 +128,7 @@
   position: relative;
   margin: 0;
   padding: 0 0 0 var(--s3);
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
   line-height: 1.4;
 }
 
@@ -154,7 +154,7 @@
 .lp-offer-page .angebot-preis .antwort {
   margin-top: var(--s2);
   font-family: var(--serif);
-  font-size: 0.82rem;
+  font-size: var(--grad-klein);
   letter-spacing: 0;
   text-transform: none;
   color: var(--matt);
@@ -198,7 +198,6 @@
 
 .lp-offer-page .angebot-posten h3 {
   grid-column: 2;
-  font-size: 1.2rem;
   letter-spacing: -0.015em;
   line-height: 1.2;
 }
@@ -207,7 +206,7 @@
   grid-column: 1 / -1;
   max-width: 52ch;
   margin-top: var(--s1);
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
   line-height: 1.55;
   color: var(--grau);
 }
@@ -239,7 +238,7 @@
   padding-block: var(--s1);
   cursor: pointer;
   list-style-position: inside;
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
   font-weight: 600;
   line-height: 1.5;
   color: var(--tinte);
@@ -257,7 +256,7 @@
 .lp-offer-page .lp-details > p {
   max-inline-size: var(--satz);
   margin-block-end: var(--s2);
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
   line-height: 1.6;
   color: var(--grau);
 }
@@ -280,7 +279,7 @@
 .lp-offer-page .lp-grenzen {
   margin: 0 0 var(--s2);
   padding-inline-start: var(--s3);
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
   line-height: 1.6;
   color: var(--grau);
 }

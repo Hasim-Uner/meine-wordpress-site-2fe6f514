@@ -39,7 +39,6 @@
 .uebernahme .uebernahme-liste dt { font-weight: 600; }
 .uebernahme .uebernahme-liste dd { display: grid; justify-items: start; gap: var(--s2); margin: 0; }
 .uebernahme .uebernahme-befund { max-width: var(--satz); border-left: 2px solid var(--stempel); padding-left: var(--s3); }
-.uebernahme .uebernahme-befund h3 { font-size: var(--grad-h2-leise); }
 .uebernahme .fragen { width: 100%; }
 .uebernahme .uebernahme-abschluss > div { max-width: var(--satz); }
 

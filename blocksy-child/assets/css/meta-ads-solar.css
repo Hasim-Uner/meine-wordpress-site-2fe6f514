@@ -19,7 +19,7 @@
   padding: 0;
   list-style: none;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--matt);
@@ -38,7 +38,9 @@
   transition: color var(--t-norm) var(--ease-weich);
 }
 
-.mas .mas-pfad a:hover { color: var(--stempel); }
+@media (hover: hover) and (pointer: fine) {
+  .mas .mas-pfad a:hover { color: var(--stempel); }
+}
 
 .mas .mas-kopf__raster {
   display: grid;
@@ -99,7 +101,7 @@
   margin-top: var(--s4);
   padding-left: var(--s2);
   border-left: 2px solid var(--stempel);
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
   line-height: 1.5;
 }
 
@@ -130,7 +132,7 @@
   border-bottom: 1px solid var(--haar);
 }
 
-.mas .mas-bericht__kopf .mono { font-size: var(--mono-s); }
+.mas .mas-bericht__kopf .mono { font-size: var(--mono-m); }
 
 .mas .mas-bericht__leitfrage { margin-top: var(--s3); }
 
@@ -160,7 +162,7 @@
   position: relative;
   padding-top: var(--s2);
   border-top: 1px solid var(--strich);
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
   line-height: 1.4;
 }
 
@@ -199,7 +201,7 @@
 .mas .mas-strang .mono {
   display: block;
   margin-bottom: var(--s0);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
 }
 
 .mas .mas-strang li:last-child .mono { color: var(--stempel); }
@@ -226,7 +228,7 @@
 .mas .mas-befund dt {
   padding-top: 0.3em;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.12em;
   line-height: 1.5;
   text-transform: uppercase;
@@ -261,7 +263,7 @@
   border-top: 2px solid var(--stempel);
 }
 
-.mas .mas-entscheid .mono { font-size: var(--mono-s); }
+.mas .mas-entscheid .mono { font-size: var(--mono-m); }
 
 .mas .mas-entscheid p:not(.mas-entscheid__fuss) {
   margin-top: var(--s1);
@@ -291,7 +293,7 @@
 
 .mas .mas-weitere h3 {
   margin: 0 0 var(--s1);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
 }
 
 .mas .mas-weitere ol {
@@ -314,7 +316,7 @@
 .mas .mas-weitere .mono {
   display: block;
   margin-bottom: var(--s0);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
 }
 
 .mas .mas-weitere__sieht { color: var(--grau); }
@@ -358,7 +360,9 @@
 }
 
 .mas .mas-technik summary::-webkit-details-marker { display: none; }
-.mas .mas-technik summary:hover { color: var(--stempel); }
+@media (hover: hover) and (pointer: fine) {
+  .mas .mas-technik summary:hover { color: var(--stempel); }
+}
 
 .mas .mas-technik summary::after {
   content: "+";
@@ -381,13 +385,13 @@
 
 .mas .mas-technik dt {
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
 }
 
 .mas .mas-technik dd {
   margin: 0;
   max-width: 62ch;
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
   line-height: 1.55;
   color: var(--grau);
 }
@@ -410,7 +414,7 @@
 .mas .mas-rolle h3 {
   margin: 0;
   padding-top: 0.3em;
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   color: var(--stempel);
 }
 
@@ -501,7 +505,7 @@
 
 .mas .mas-legende b {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -566,7 +570,7 @@
 .mas .mas-fragen__tags {
   display: inline-block;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--matt);
@@ -753,7 +757,7 @@
 
   .mas-protokoll__druckkopf span {
     font-family: var(--mono);
-    font-size: var(--mono-s);
+    font-size: var(--mono-m);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--grau);
