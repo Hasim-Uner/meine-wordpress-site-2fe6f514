@@ -1147,7 +1147,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .hu-about .about-loop-pulse {
-    animation: about-signal-travel 3.2s var(--ease-aus) infinite;
+    animation: about-signal-travel 3.2s var(--ease-aus);
   }
 
   .hu-about .about-loop-connector:nth-of-type(4) .about-loop-pulse {
@@ -1156,7 +1156,7 @@
 
   .hu-about .about-portrait-dot,
   .hu-about .about-discovery-pulse {
-    animation: about-pulse 2.8s var(--ease-weich) infinite;
+    animation: about-pulse 2.8s var(--ease-weich);
   }
 
   .hu-about .about-step.is-active .about-language-row i,
