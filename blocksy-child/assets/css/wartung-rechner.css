@@ -36,7 +36,7 @@
 .hu-wartung-rechner__titel {
 	margin: 0 0 var(--s3);
 	font-family: var(--serif-display);
-	font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+	font-size: var(--grad-text);
 	line-height: 1.2;
 }
 
