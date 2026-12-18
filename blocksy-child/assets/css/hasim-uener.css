@@ -27,8 +27,6 @@
   grid-template-columns: minmax(0, 1.24fr) minmax(19rem, 0.76fr);
   gap: var(--s5);
   align-items: center;
-  min-height: min(46rem, calc(100svh - var(--leiste-h)));
-  padding-block: var(--s5);
 }
 
 .hu-about .about-hero-copy {
@@ -37,8 +35,6 @@
 
 .hu-about .about-hero h1 {
   max-width: 16ch;
-  font-size: var(--grad-h1);
-  letter-spacing: -0.035em;
 }
 
 .hu-about .about-hero .aufriss {
@@ -110,7 +106,7 @@
 
 .hu-about .about-loop-kicker {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.14em;
   color: var(--stempel);
 }
@@ -158,7 +154,7 @@
   align-items: center;
   gap: var(--s1);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.06em;
   color: var(--matt);
 }
@@ -246,7 +242,7 @@
   background: var(--tinte);
   color: var(--papier);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.08em;
 }
 
@@ -264,7 +260,7 @@
   gap: var(--s1) var(--s2);
   align-items: baseline;
   padding-top: var(--s2);
-  font-size: 0.82rem;
+  font-size: var(--grad-klein);
   line-height: 1.45;
 }
 
@@ -296,7 +292,7 @@
   color: var(--grau);
   text-decoration: none;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.06em;
   transition:
     color var(--t-norm) var(--ease-weich),
@@ -312,10 +308,16 @@
   font-size: 0.92em;
 }
 
-.hu-about .about-index a:hover,
 .hu-about .about-index a.is-current {
   color: var(--tinte);
   background: var(--zone);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hu-about .about-index a:hover {
+    color: var(--tinte);
+    background: var(--zone);
+  }
 }
 
 .hu-about .about-index a.is-current span {
@@ -410,7 +412,7 @@
 .hu-about .about-section-kicker {
   margin: 0 0 var(--s2) !important;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--stempel);
@@ -471,7 +473,7 @@
   z-index: 1;
   margin: 0 0 var(--s4);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--matt);
@@ -490,7 +492,7 @@
 
 .hu-about .about-language-row span {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   color: var(--matt);
 }
 
@@ -512,7 +514,7 @@
   margin-top: var(--s2);
   color: var(--stempel);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.06em;
 }
 
@@ -529,7 +531,7 @@
   border: 1px solid var(--haar);
   text-align: center;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
 }
 
 .hu-about .about-shortlist-flow b {
@@ -576,7 +578,7 @@
 
 .hu-about .about-return-flow span {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   color: var(--grau);
 }
 
@@ -647,9 +649,11 @@
   border-left: 1px solid var(--haar);
 }
 
-.hu-about .about-decision:hover {
-  background: var(--zone);
-  transform: translateY(calc(var(--s0) * -1));
+@media (hover: hover) and (pointer: fine) {
+  .hu-about .about-decision:hover {
+    background: var(--zone);
+    transform: translateY(calc(var(--s0) * -1));
+  }
 }
 
 .hu-about .about-decision-head {
@@ -658,7 +662,7 @@
   gap: var(--s1);
   align-items: center;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.08em;
 }
 
@@ -673,12 +677,11 @@
 
 .hu-about .about-decision h3 {
   margin: 0 0 var(--s2);
-  font-size: 1.45rem;
 }
 
 .hu-about .about-decision p {
   color: var(--grau);
-  font-size: 0.94rem;
+  font-size: var(--grad-text);
 }
 
 .hu-about .about-decision-symbol {
@@ -727,7 +730,7 @@
   padding: var(--s3);
   border-left: 2px solid var(--stempel);
   background: var(--papier);
-  font-size: 1.12rem;
+  font-size: var(--grad-text);
   font-weight: 500;
   line-height: 1.5;
 }
@@ -798,7 +801,7 @@
   color: color-mix(in srgb, var(--papier) 72%, var(--tinte));
   text-align: center;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
 }
 
 .hu-about .about-discovery-lines {
@@ -860,7 +863,7 @@
   color: color-mix(in srgb, var(--papier) 72%, var(--tinte));
   text-align: center;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
 }
 
 /* ══ Haltung 06 ════════════════════════════════════════════════ */
@@ -923,7 +926,7 @@
 .hu-about .about-ownership-row span {
   color: var(--matt);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -950,12 +953,12 @@
   background: var(--tinte);
   color: var(--papier);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.06em;
 }
 
 .hu-about .about-ownership-footer b {
-  color: var(--stempel);
+  color: var(--geraet-stempel);
   font-weight: 400;
 }
 
@@ -1011,7 +1014,7 @@
   align-self: center;
   color: var(--stempel);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
 }
 
 .hu-about .about-origin-line strong {
@@ -1096,12 +1099,11 @@
 
 .hu-about .about-agency h3 {
   margin-block: var(--s2);
-  font-size: 1.3rem;
 }
 
 .hu-about .about-agency p:not(.mono) {
   color: var(--grau);
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
 }
 
 .hu-about .about-agency .textlink {
@@ -1111,7 +1113,7 @@
 .hu-about .about-reply {
   margin-top: var(--s2);
   color: var(--grau);
-  font-size: 0.9rem;
+  font-size: var(--grad-klein);
 }
 
 .hu-about .about-exits {
@@ -1119,7 +1121,7 @@
   flex-wrap: wrap;
   gap: var(--s1) var(--s2);
   margin-top: var(--s3);
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
 }
 
 .hu-about .about-personal {
@@ -1129,7 +1131,7 @@
   gap: var(--s3);
   padding-block: var(--s4);
   color: var(--grau);
-  font-size: 0.9rem;
+  font-size: var(--grad-text);
 }
 
 .hu-about .about-personal ul {
@@ -1145,7 +1147,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .hu-about .about-loop-pulse {
-    animation: about-signal-travel 3.2s var(--ease-aus) infinite;
+    animation: about-signal-travel 3.2s var(--ease-aus);
   }
 
   .hu-about .about-loop-connector:nth-of-type(4) .about-loop-pulse {
@@ -1154,7 +1156,7 @@
 
   .hu-about .about-portrait-dot,
   .hu-about .about-discovery-pulse {
-    animation: about-pulse 2.8s var(--ease-weich) infinite;
+    animation: about-pulse 2.8s var(--ease-weich);
   }
 
   .hu-about .about-step.is-active .about-language-row i,
@@ -1277,7 +1279,6 @@
   .hu-about .about-hero {
     grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
     gap: var(--s4);
-    min-height: auto;
   }
 
   .hu-about .about-loop {
@@ -1324,7 +1325,6 @@
 @media (max-width: 720px) {
   .hu-about .about-hero {
     grid-template-columns: minmax(0, 1fr);
-    padding-top: var(--s4);
   }
 
   .hu-about .about-portrait {
