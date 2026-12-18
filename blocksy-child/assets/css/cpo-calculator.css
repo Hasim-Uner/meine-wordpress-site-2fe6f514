@@ -16,7 +16,7 @@
 .hu-cpo-calculator__eyebrow {
 	margin: 0 0 8px;
 	color: var(--stempel);
-	font-size: 0.78rem;
+	font-size: var(--mono-m);
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
@@ -25,7 +25,7 @@
 .hu-cpo-calculator__title {
 	margin: 0 0 10px;
 	color: var(--tinte);
-	font-size: clamp(1.35rem, 2vw, 1.85rem);
+	font-size: var(--grad-h2-leise);
 	line-height: 1.18;
 }
 
@@ -279,10 +279,16 @@
 	white-space: normal;
 }
 
-.hu-cpo-calculator__cta:hover,
 .hu-cpo-calculator__cta:focus {
 	background: var(--tinte);
 	color: var(--papier);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hu-cpo-calculator__cta:hover {
+	  background: var(--tinte);
+	  color: var(--papier);
+  }
 }
 
 @media (max-width: 860px) {
@@ -312,7 +318,11 @@
 /* Im Artikel gewinnt sonst die Linkfarbe des Lesers über den Knopf; die
    Verdopplung der Klasse hebt die Spezifität über die Linkregel des Editorials. */
 .nexus-article-content.nexus-article-content .hu-cpo-calculator a.hu-cpo-calculator__cta,
-.nexus-article-content.nexus-article-content .hu-cpo-calculator a.hu-cpo-calculator__cta:hover,
 .nexus-article-content.nexus-article-content .hu-cpo-calculator a.hu-cpo-calculator__cta:focus {
 	color: var(--papier);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nexus-article-content.nexus-article-content .hu-cpo-calculator a.hu-cpo-calculator__cta:hover {
+	  color: var(--papier);
+  }
 }

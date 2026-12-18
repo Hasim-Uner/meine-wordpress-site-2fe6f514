@@ -47,7 +47,7 @@
 	margin-bottom: 14px;
 	color: var(--stempel);
 	font-family: var(--mono);
-	font-size: 0.75rem;
+	font-size: var(--mono-m);
 	font-weight: 700;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
@@ -58,7 +58,7 @@
 	margin-bottom: 18px;
 	color: var(--tinte);
 	font-family: var(--serif-display);
-	font-size: clamp(2.05rem, 3.2vw, 3.25rem);
+	font-size: var(--grad-h1);
 	font-weight: 730;
 	letter-spacing: -0.035em;
 	line-height: 1.06;
@@ -103,9 +103,11 @@
 	color: var(--papier);
 }
 
-.hu-checkfox__button--primary:hover {
-	background: var(--tinte);
-	color: var(--papier);
+@media (hover: hover) and (pointer: fine) {
+  .hu-checkfox__button--primary:hover {
+	  background: var(--tinte);
+	  color: var(--papier);
+  }
 }
 
 .hu-checkfox__button--secondary {
@@ -114,9 +116,11 @@
 	color: var(--tinte);
 }
 
-.hu-checkfox__button--secondary:hover {
-	border-color: var(--stempel);
-	color: var(--tinte);
+@media (hover: hover) and (pointer: fine) {
+  .hu-checkfox__button--secondary:hover {
+	  border-color: var(--stempel);
+	  color: var(--tinte);
+  }
 }
 
 .hu-checkfox__decision-visual {
@@ -240,9 +244,11 @@ html:has(.nexus-blog-header.is-open) .hu-checkfox__bar {
 	white-space: nowrap;
 }
 
-.hu-checkfox__bar-cta:hover {
-	background: var(--tinte);
-	color: var(--papier);
+@media (hover: hover) and (pointer: fine) {
+  .hu-checkfox__bar-cta:hover {
+	  background: var(--tinte);
+	  color: var(--papier);
+  }
 }
 
 .hu-checkfox__toc ul {
@@ -279,8 +285,10 @@ html:has(.nexus-blog-header.is-open) .hu-checkfox__bar {
 	white-space: nowrap;
 }
 
-.hu-checkfox__toc a:hover {
-	color: var(--tinte);
+@media (hover: hover) and (pointer: fine) {
+  .hu-checkfox__toc a:hover {
+	  color: var(--tinte);
+  }
 }
 
 .hu-checkfox__toc a[aria-current='true'] {
@@ -310,7 +318,7 @@ html:has(.nexus-blog-header.is-open) .hu-checkfox__bar {
 	max-width: 36ch;
 	margin-bottom: 12px;
 	font-family: var(--serif-display);
-	font-size: clamp(1.5rem, 2.4vw, 2rem);
+	font-size: var(--grad-h2-leise);
 	font-weight: 720;
 	letter-spacing: -0.025em;
 	line-height: 1.12;
@@ -581,7 +589,7 @@ html:has(.nexus-blog-header.is-open) .hu-checkfox__bar {
 
 .hu-checkfox__compare-lane h3 {
 	margin-bottom: 8px;
-	font-size: 1.1rem;
+	font-size: var(--grad-text);
 	font-weight: 720;
 }
 
@@ -822,7 +830,11 @@ html:has(.nexus-blog-header.is-open) .hu-checkfox__bar {
    single-reader-unified.css) und damit auch den Text dieses Knopfes. Die
    Verdopplung der Klasse hebt die Spezifität über die Linkregel des Editorials. */
 .single-post .nexus-article-content.nexus-article-content--decision a.hu-checkfox__button--primary,
-.single-post .nexus-article-content.nexus-article-content--decision a.hu-checkfox__button--primary:hover,
 .single-post .nexus-article-content.nexus-article-content--decision a.hu-checkfox__button--primary:focus-visible {
 	color: var(--papier);
+}
+@media (hover: hover) and (pointer: fine) {
+  .single-post .nexus-article-content.nexus-article-content--decision a.hu-checkfox__button--primary:hover {
+	  color: var(--papier);
+  }
 }
