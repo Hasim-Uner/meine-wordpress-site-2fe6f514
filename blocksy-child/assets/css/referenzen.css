@@ -5,7 +5,6 @@
   grid-template-columns: 1fr 1.1fr;
   align-items: center;
   gap: var(--s5) var(--s4);
-  padding-block: var(--s5) var(--s4);
 }
 .referenzen .gegenstand { display: flex; align-items: center; gap: var(--s1); }
 .referenzen .gegenstand::before {
@@ -13,13 +12,6 @@
   width: var(--s4);
   height: 1px;
   background: currentColor;
-}
-.referenzen h1 { font-weight: 650; letter-spacing: -0.055em; line-height: 1; }
-.referenzen h1 em {
-  color: var(--stempel);
-  font-family: var(--essay-display-font);
-  font-weight: 400;
-  font-size: 1.17em;
 }
 .referenzen .aufriss { max-width: 39ch; color: var(--grau); }
 .referenzen-mappe { position: relative; aspect-ratio: 1.24; margin-inline: var(--s2); }
@@ -63,8 +55,10 @@
   text-decoration: none;
 }
 .referenzen-index a > :last-child { margin-left: auto; font-size: 1.4em; }
-.referenzen-index a:hover, .referenzen-index a:focus-visible,
-.referenzen .referenzen-index .mono { color: var(--stempel); }
+.referenzen-index a:focus-visible, .referenzen .referenzen-index .mono { color: var(--stempel); }
+@media (hover: hover) and (pointer: fine) {
+  .referenzen-index a:hover { color: var(--stempel); }
+}
 .referenzen-rolle, .referenzen-bild figcaption { color: var(--grau); font-size: var(--grad-klein); }
 .referenzen .referenzen-projekt {
   display: grid;
@@ -97,7 +91,9 @@
   cursor: pointer;
   font: var(--mono-m)/1.5 var(--mono);
 }
-.referenzen-bild button:hover { text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) {
+  .referenzen-bild button:hover { text-decoration: underline; }
+}
 .referenzen-rahmen button { margin-top: var(--s2); }
 .referenzen-rahmen button span { font-size: 1.5em; vertical-align: middle; }
 .referenzen-zoom {
@@ -118,17 +114,17 @@
   .referenzen-rahmen button { display: none; }
 }
 .referenzen-copy { grid-area: text; }
-.referenzen-copy h3 { font-size: 1.25em; margin-bottom: var(--s1); }
+.referenzen-copy h3 { margin-bottom: var(--s1); }
 .referenzen-copy p { color: var(--grau); }
 .referenzen-copy h4 { margin-top: var(--s3); font-weight: 700; font-size: 1em; }
 .referenzen-copy ul { list-style: none; padding: 0; margin: var(--s1) 0 var(--s3); }
 .referenzen-copy li { display: flex; gap: var(--s1); padding-block: var(--s1); border-bottom: 1px solid var(--haar); }
 .referenzen-copy li::before { content: "→"; color: var(--stempel); }
 .referenzen-index a:last-child { grid-column: 1 / -1; border-top: 0; }
-.referenzen-shop .blatt { align-items: center; padding-block: var(--s5); row-gap: var(--s3); }
+.referenzen-shop .blatt { align-items: center; row-gap: var(--s3); }
 .referenzen-shop .kopf, .referenzen-shop p { margin-bottom: var(--s2); }
 .referenzen-shop .domdar + a { margin-top: var(--s1); }
-.referenzen-shop .referenzen-hinweis { grid-column: 1 / -1; color: var(--grau); font-size: 1rem; }
+.referenzen-shop .referenzen-hinweis { grid-column: 1 / -1; color: var(--grau); font-size: var(--grad-klein); }
 .referenzen-shop dl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--s2); margin: 0; border-top: 1px solid var(--haar); }
 .referenzen-shop dl > div { padding-block: var(--s2); border-bottom: 1px solid var(--haar); }
 .referenzen-shop dt { color: var(--grau); font-size: var(--grad-klein); }
@@ -151,8 +147,10 @@
 .referenzen-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .referenzen-abzug { transition: transform var(--t-gross) var(--ease-aus); }
-  .referenzen-mappe:hover .referenzen-abzug:first-child { transform: translate(-2%, -3%) rotate(-9deg); }
-  .referenzen-mappe:hover .referenzen-abzug:last-of-type { transform: translate(2%, 3%) rotate(7deg); }
+  @media (hover: hover) and (pointer: fine) {
+    .referenzen-mappe:hover .referenzen-abzug:first-child { transform: translate(-2%, -3%) rotate(-9deg); }
+    .referenzen-mappe:hover .referenzen-abzug:last-of-type { transform: translate(2%, 3%) rotate(7deg); }
+  }
 }
 @media (max-width: 960px) {
   .referenzen-rolle { display: none; }
@@ -163,10 +161,9 @@
   .referenzen-abschluss { grid-template-columns: minmax(0, 1fr); }
   .referenzen .kopfteil { gap: var(--s4); }
   .referenzen-agentur .blatt { gap: var(--s2); }
-  .referenzen h1 { font-size: clamp(var(--grad-h1), 13vw, calc(var(--grad-h1) + var(--s2))); }
   .referenzen .aufriss { margin-top: var(--s2); }
   .referenzen-mappe { width: min(88%, 44ch); justify-self: center; }
-  .referenzen-abzug { padding: var(--s0); font-size: var(--mono-s); }
+  .referenzen-abzug { padding: var(--s0); font-size: var(--mono-m); }
   .referenzen-abzug img { margin-bottom: var(--s0); }
   .referenzen-index a + a { border-top: none; }
   .referenzen .referenzen-fall .referenzen-projekt {
