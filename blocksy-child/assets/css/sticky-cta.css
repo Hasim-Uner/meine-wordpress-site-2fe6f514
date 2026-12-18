@@ -29,7 +29,7 @@ body {
 	border-radius: 0;
 	padding: 0;
 	transform: translateY(100%);
-	transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+	transition: transform var(--t-norm) var(--ease-aus);
 	color: var(--tinte);
 	font-family: var(--serif);
 }
@@ -76,23 +76,34 @@ body {
 .hu-sticky-cta__primary {
 	display: inline-flex;
 	align-items: center;
-	gap: 6px;
-	flex-shrink: 0;
-	padding: 12px 18px;
+	gap: var(--s1);
+	flex-shrink: 1;
+	padding: var(--s1) var(--s2);
 	border-radius: var(--r0);
-	background: var(--stempel);
-	color: var(--papier);
-	font-weight: 700;
-	font-size: 0.92rem;
+	background: var(--aktion);
+	color: var(--aktion-text);
+	font-weight: 500;
+	font-size: var(--mono-l);
 	text-decoration: none;
-	transition: background-color 0.18s ease, color 0.18s ease;
-	min-height: 48px;
+	transition: background-color var(--t-mikro) var(--ease-weich), color var(--t-mikro) var(--ease-weich);
+	min-height: 46px;
+	font-family: var(--mono);
+	line-height: 1.4;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	overflow-wrap: anywhere;
 }
 
-.hu-sticky-cta__primary:hover,
 .hu-sticky-cta__primary:focus-visible {
 	background: var(--tinte);
 	color: var(--papier);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hu-sticky-cta__primary:hover {
+	  background: var(--tinte);
+	  color: var(--papier);
+  }
 }
 
 .hu-sticky-cta__primary:focus-visible {
@@ -124,11 +135,18 @@ body {
 	transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
 
-.hu-sticky-cta__close:hover,
 .hu-sticky-cta__close:focus-visible {
 	color: var(--tinte);
 	border-color: var(--tinte);
 	background: var(--zone);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hu-sticky-cta__close:hover {
+	  color: var(--tinte);
+	  border-color: var(--tinte);
+	  background: var(--zone);
+  }
 }
 
 .hu-sticky-cta__close:focus-visible {
@@ -151,6 +169,7 @@ body {
 @media (min-width: 761px) {
 	.hu-sticky-cta {
 		display: none !important;
+		transition: transform var(--t-norm) var(--ease-aus);
 	}
 
 	body {
@@ -160,7 +179,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
 	.hu-sticky-cta {
-		transition: none;
+		transition: transform var(--t-norm) var(--ease-aus);
 	}
 }
-
