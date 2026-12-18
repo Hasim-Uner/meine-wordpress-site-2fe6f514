@@ -111,10 +111,27 @@ const open=from=>{load().then(c=>c.open({returnTo:from})).catch(()=>{location.hr
 orb.addEventListener('click',()=>open(orb));
 // Footer entry: a real link to the form, enhanced into the chat.
 document.querySelectorAll('[data-hu-chat-open]').forEach(link=>{link.addEventListener('pointerenter',warm,{once:true});link.addEventListener('focus',warm,{once:true});link.addEventListener('click',e=>{e.preventDefault();open(link)})});
-// The launcher steps aside while the footer is visible; it never opens the chat on its own.
+// Keep the footer and the mobile homepage introduction clear of the launcher.
+if(!('IntersectionObserver' in window))return;
 const footer=document.querySelector('footer.fuss, #colophon, footer[role="contentinfo"]');
-if(!footer||!('IntersectionObserver' in window))return;
-new IntersectionObserver(entries=>{root.classList.toggle('is-docked',entries.some(entry=>entry.isIntersecting))}).observe(footer);})();
+const hero=document.querySelector('[data-st-home] [data-st-hero]');
+const compact=matchMedia('(max-width: 767px)');
+const visible=new Set();
+const dock=()=>root.classList.toggle('is-docked',visible.has(footer)||(compact.matches&&visible.has(hero)));
+const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target);
+  }
+  dock();
+});
+if(footer)observer.observe(footer);
+if(hero){
+  visible.add(hero);
+  dock();
+  observer.observe(hero);
+  compact.addEventListener('change',dock);
+}
+})();
 </script>
 	<?php
 }

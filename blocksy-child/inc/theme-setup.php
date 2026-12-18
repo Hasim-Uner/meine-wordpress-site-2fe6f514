@@ -11,6 +11,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Public HTML only. Keep WordPress embeds and the Customizer frameable.
+add_action( 'template_redirect', 'hu_public_document_headers', 20 );
+function hu_public_document_headers() {
+	if ( headers_sent() || is_embed() || is_feed() || is_trackback() || is_customize_preview() || wp_is_json_request() ) {
+		return;
+	}
+
+	// Add a separate, cumulative policy. Leave asset origins and inline scripts
+	// untouched for WordPress, the chat module and the on-demand calendar.
+	header( "Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'", false );
+	$defaults = [
+		'X-Frame-Options'    => 'SAMEORIGIN',
+		'Referrer-Policy'    => 'strict-origin-when-cross-origin',
+		'Permissions-Policy' => 'camera=(), microphone=(), geolocation=()',
+	];
+	$existing = [];
+	foreach ( headers_list() as $line ) {
+		$existing[] = strtolower( explode( ':', $line, 2 )[0] );
+	}
+	foreach ( $defaults as $name => $value ) {
+		if ( ! in_array( strtolower( $name ), $existing, true ) ) {
+			header( $name . ': ' . $value );
+		}
+	}
+}
+
 // ── 1b. MENÜ-SLOT: POSITIONIERTES HAUPTMENÜ ──────────────────────
 add_action( 'after_setup_theme', 'blocksy_child_register_slim_nav_menu', 20 );
 function blocksy_child_register_slim_nav_menu() {

@@ -7,7 +7,7 @@ const facade = execFileSync('php', [path.join(__dirname, 'render-chat.php')], { 
 const system = readFileSync(path.join(theme, 'assets/css/system.css'), 'utf8');
 const answer = 'event: text\ndata: {"text":"Gern. Was soll Ihre Website leisten?"}\n\n';
 
-async function setup(page, { fail = false, delayed = false } = {}) {
+async function setup(page, { fail = false, delayed = false, home = false } = {}) {
   const requests = [];
   let release;
   const responseReady = delayed ? new Promise(resolve => { release = resolve; }) : Promise.resolve();
@@ -31,7 +31,7 @@ async function setup(page, { fail = false, delayed = false } = {}) {
     return route.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="de"><head>
       <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${system}</style>
       <style>body{margin:0}main{min-height:2600px;padding:24px}#contact{margin-top:1800px}footer.fuss{min-height:400px;padding:24px}</style>
-      </head><body><main><h1>WordPress-Projekte</h1><section id="contact"><h2>Projekt anfragen</h2>
+      </head><body><main>${home ? '<div data-st-home><section data-st-hero style="height:1200px">Projektbelege</section></div>' : '<h1>WordPress-Projekte</h1>'}<section id="contact"><h2>Projekt anfragen</h2>
       <label>E-Mail<input id="contact-email" type="email"></label></section></main>
       <footer class="fuss" role="contentinfo">Kontakt <a href="/kontakt/" data-hu-chat-open>KI-Assistent fragen</a></footer>${facade}</body></html>` });
   });
@@ -150,4 +150,19 @@ test('without JavaScript the normal enquiry stays available and no inert launche
   await expect(page.locator('.hu-chat')).toBeHidden();
   await expect(page.locator('#contact-email')).toBeVisible();
   await context.close();
+});
+
+test('mobile homepage keeps project proof clear and restores the launcher after the hero', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setup(page, { home: true });
+  const button = page.locator('.hu-chat__orb');
+  await expect(button).toBeHidden();
+  await page.setViewportSize({ width: 1024, height: 844 });
+  await expect(button).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(button).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, 1300));
+  await expect(button).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(button).toBeHidden();
 });

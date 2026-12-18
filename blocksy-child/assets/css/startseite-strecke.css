@@ -1660,6 +1660,12 @@
   border-bottom: 0;
 }
 
+.st[data-st-home] .st-belege__text strong {
+  display: block;
+  color: var(--tinte);
+  font-weight: 600;
+}
+
 .st[data-st-home] .st-hero--messflaeche .st-belege__besitz {
   display: flex;
   align-items: center;
@@ -1733,6 +1739,15 @@
 @media (max-width: 767px) {
   .st[data-st-home] .st-hero--messflaeche .st-hero__kopfzeile {
     margin-bottom: var(--s2);
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-hero__h1 {
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-hero__unten {
+    margin-top: var(--s2);
   }
 
   .st[data-st-home] .st-hero--messflaeche .st-belege {
