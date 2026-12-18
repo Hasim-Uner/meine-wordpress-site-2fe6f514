@@ -1,7 +1,6 @@
 /* Wartungsangebot auf den gemeinsamen Dokument- und Graphit-Tokens. */
 
 .wartung .kopfteil {
-  padding-block: var(--s6) var(--s5);
   border-bottom: 1px solid var(--haar);
 }
 
@@ -14,14 +13,10 @@
 
 .wartung .wartung-einstieg h1 {
   max-width: none;
-  font-weight: 650;
-  overflow-wrap: anywhere;
 }
 
 .wartung .wartung-einstieg h1 span {
   display: block;
-  max-width: 13ch;
-  color: var(--stempel);
 }
 
 .wartung .wartung-einstieg .aufriss { max-width: 43ch; }
@@ -118,7 +113,9 @@
   cursor: pointer;
 }
 
-.wartung .wartung-demo__optionen label:hover { color: var(--tinte); }
+@media (hover: hover) and (pointer: fine) {
+  .wartung .wartung-demo__optionen label:hover { color: var(--tinte); }
+}
 
 .wartung #wartung-demo-fail:checked ~ .wartung-demo__optionen [for="wartung-demo-fail"],
 .wartung #wartung-demo-pass:checked ~ .wartung-demo__optionen [for="wartung-demo-pass"] {
@@ -277,10 +274,6 @@
   background: var(--papier);
 }
 
-.wartung .wartung-paket h3,
-.wartung .wartung-pakete__details h3,
-.wartung .wartung-schritte h3 { font-size: var(--grad-text); }
-
 .wartung .wartung-paket__preis {
   display: flex;
   align-items: baseline;
@@ -387,10 +380,6 @@
 .wartung .wartung-abschluss__aktion { display: grid; justify-items: start; gap: var(--s0); }
 .wartung .wartung-klein { font-size: var(--grad-klein); }
 
-@media (max-width: 1050px) {
-  .wartung .wartung-einstieg h1 { font-size: var(--grad-h2); }
-}
-
 @media (max-width: 760px) {
   .wartung .wartung-einstieg,
   .wartung .wartung-pakete__details,
@@ -401,7 +390,6 @@
   .wartung .wartung-abschluss { grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
 
   .wartung .wartung-einstieg { gap: var(--s3); }
-  .wartung .wartung-einstieg h1 { font-size: var(--grad-h1); }
   .wartung .wartung-pakete__details > div:first-child { padding: var(--s1) 0; }
 }
 
