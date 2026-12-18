@@ -51,6 +51,9 @@
      --zone und bleibt sichtbar leichter als --grau (7,36:1). */
   --matt: #736b62;
   --stempel: #b8420f;
+  /* Hier auflösen, bevor .tafel die Farben für Text und Fläche tauscht. */
+  --aktion: var(--stempel);
+  --aktion-text: var(--papier);
   --haar: #dedad3;
   --strich: #171412;
 
@@ -281,6 +284,25 @@ body.nx-custom-header-active {
   color: inherit;
 }
 
+/* Grundrollen mit niedriger Spezifität für noch nicht migrierte Seiten. */
+.doku h1 :where(em, span) {
+  font: inherit;
+  color: inherit;
+}
+
+.doku h2 { font-size: var(--grad-h2); }
+
+.doku h3 {
+  font-size: var(--grad-text);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.doku figcaption {
+  font-family: var(--serif);
+  font-size: var(--grad-klein);
+}
+
 .doku p { margin: 0; }
 .doku a { color: inherit; }
 
@@ -294,11 +316,13 @@ body.nx-custom-header-active {
   width: 100%;
 }
 
+/* Blocksy setzt bei typisierten Eingaben im Fokus eine transparente Kontur. */
+.doku input[type]:focus-visible,
 .doku :focus-visible,
 .leiste :focus-visible,
 .fuss :focus-visible {
-  outline: 2px solid var(--stempel);
-  outline-offset: 2px;
+  outline: 3px solid var(--stempel);
+  outline-offset: 3px;
 }
 
 /* ══ Raster ═══════════════════════════════════════════════════ */
@@ -316,7 +340,7 @@ body.nx-custom-header-active {
 }
 
 .doku .reihe > .spalte-links { grid-column: 1; }
-.doku .reihe > .haupt { grid-column: 2; max-width: var(--satz); }
+.doku .reihe > .haupt { grid-column: 2; max-width: min(var(--satz), 720px); }
 .doku .reihe > .marg { grid-column: 3; }
 .doku .reihe > .voll { grid-column: 2 / -1; }
 .doku .reihe > .ganz { grid-column: 1 / -1; }
@@ -387,7 +411,7 @@ body.nx-custom-header-active {
 
 .doku .kapitel .titel {
   font-family: var(--mono);
-  font-size: var(--mono-m);
+  font-size: var(--mono-l);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--grau);
@@ -434,7 +458,7 @@ body.nx-custom-header-active {
 
 .doku .marg .label {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--stempel);
@@ -449,7 +473,12 @@ body.nx-custom-header-active {
 
 /* Sprungziele muessen unter der Leiste landen, nicht darunter
    verschwinden. */
-.doku [id] { scroll-margin-top: calc(var(--leiste-h) + var(--s3)); }
+.doku [id],
+.doku :focus-visible,
+.fuss :focus-visible {
+  scroll-margin-block-start: calc(var(--leiste-h) + var(--s3));
+  scroll-margin-block-end: var(--s5);
+}
 
 .doku h2.kopf {
   font-size: var(--grad-h2);
@@ -462,11 +491,15 @@ body.nx-custom-header-active {
   max-width: 24ch;
 }
 
+.doku .vorspann,
+.doku .aufriss {
+  font-size: var(--grad-text);
+  max-width: min(var(--satz), 720px);
+}
+
 .doku .vorspann {
   margin-top: var(--s2);
   color: var(--grau);
-  font-size: 1.05em;
-  max-width: 58ch;
 }
 
 .doku .vorspann em {
@@ -490,28 +523,24 @@ body.nx-custom-header-active {
   align-items: center;
   gap: var(--s1);
   min-height: 46px;
-  padding: 0.65rem 1.15rem;
-  background: var(--stempel);
-  color: var(--papier);
+  max-width: 100%;
+  padding: var(--s1) var(--s2);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  background: var(--aktion);
+  color: var(--aktion-text);
   text-decoration: none;
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: var(--mono-l);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 500;
-  border: 1px solid var(--stempel);
+  border: 1px solid var(--aktion);
   border-radius: var(--r0);
   cursor: pointer;
   transition:
-    background-color var(--t-mikro) ease,
-    color var(--t-mikro) ease;
-}
-
-.doku .tun:hover,
-.leiste .tun:hover,
-.fuss .tun:hover {
-  background: transparent;
-  color: var(--stempel);
+    background-color var(--t-mikro) var(--ease-weich),
+    color var(--t-mikro) var(--ease-weich);
 }
 
 .doku .tun.still,
@@ -521,23 +550,13 @@ body.nx-custom-header-active {
   border-color: var(--strich);
 }
 
-.doku .tun.still:hover,
-.fuss .tun.still:hover {
-  background: var(--strich);
-  color: var(--papier);
-}
-
 /* Der Pfeil sitzt optisch tief, wenn er mathematisch mittig steht. */
 .doku .tun .pf,
 .leiste .tun .pf,
 .fuss .tun .pf {
   transform: translateY(-0.5px);
-  transition: transform 180ms var(--ease-aus);
+  transition: transform var(--t-norm) var(--ease-aus);
 }
-
-.doku .tun:hover .pf,
-.leiste .tun:hover .pf,
-.fuss .tun:hover .pf { transform: translate(3px, -0.5px); }
 
 .doku .textlink,
 .fuss .textlink {
@@ -546,7 +565,7 @@ body.nx-custom-header-active {
   color: var(--stempel);
   text-decoration: none;
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: var(--mono-l);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   /* 4 px oben heben das Ziel ueber 24 px, ohne die Linie zu verschieben:
@@ -569,11 +588,6 @@ body.nx-custom-header-active {
   transition: transform var(--t-norm) var(--ease-aus);
 }
 
-.doku .textlink:hover,
-.fuss .textlink:hover { color: var(--tinte); }
-.doku .textlink:hover::after,
-.fuss .textlink:hover::after { transform: scaleX(1.02); }
-
 /* Fliesstextlinks: der Satz bleibt Satz, die Linie markiert. */
 .doku .satzlink {
   color: var(--tinte);
@@ -583,8 +597,6 @@ body.nx-custom-header-active {
   text-underline-offset: 3px;
   transition: color var(--t-norm) var(--ease-weich);
 }
-
-.doku .satzlink:hover { color: var(--stempel); }
 
 .doku .ausgang {
   display: flex;
@@ -596,11 +608,16 @@ body.nx-custom-header-active {
 
 /* ══ Dokumentkopf ═════════════════════════════════════════════ */
 
-.doku .kopfteil { padding-block: clamp(2rem, 4vw, 3.25rem) var(--s5); }
+/* Einstieg und Abschluss rahmen die längeren Kapitel (--s6).
+   Normale Köpfe erben Papier, die dunkle Variante trägt zusätzlich .tafel. */
+.doku .kopfteil,
+.doku .abschluss { padding-block: var(--s5); }
+
+.doku .kopfteil.tafel { border-radius: var(--r0); }
 
 .doku .gegenstand {
   font-family: var(--mono);
-  font-size: var(--mono-m);
+  font-size: var(--mono-l);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--stempel);
@@ -611,14 +628,13 @@ body.nx-custom-header-active {
   font-size: var(--grad-h1);
   letter-spacing: -0.028em;
   line-height: 1.04;
+  overflow-wrap: anywhere;
   max-width: 17ch;
 }
 
 .doku .aufriss {
   margin-top: var(--s3);
-  font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
   line-height: 1.55;
-  max-width: 60ch;
 }
 
 .doku .aufriss .erst { font-weight: 500; }
@@ -647,7 +663,7 @@ body.nx-custom-header-active {
 
 .doku .meta dt {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--matt);
@@ -691,7 +707,6 @@ body.nx-custom-header-active {
 }
 
 .doku .fragen summary::-webkit-details-marker { display: none; }
-.doku .fragen summary:hover { color: var(--stempel); }
 
 .doku .fragen summary::after {
   content: "";
@@ -867,16 +882,11 @@ body.nx-custom-header-active {
   transition: color var(--t-norm) var(--ease-weich), text-decoration-color var(--t-norm) var(--ease-weich);
 }
 
-.doku .messleiter .name a:hover {
-  color: var(--stempel);
-  text-decoration-color: var(--stempel);
-}
-
 .doku .messleiter .hier {
   display: inline-block;
   margin-left: var(--s1);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -915,7 +925,7 @@ body.nx-custom-header-active {
 
 .doku .messleiter .preis span {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--matt);
@@ -969,11 +979,6 @@ body.nx-custom-header-active {
   overscroll-behavior-x: contain;
 }
 
-.doku .tabelle:focus-visible {
-  outline: 2px solid var(--stempel);
-  outline-offset: 2px;
-}
-
 .doku .tabelle table { min-width: 40rem; }
 
 .doku .tabelle th,
@@ -988,7 +993,7 @@ body.nx-custom-header-active {
 
 .doku .tabelle thead th {
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1002,14 +1007,10 @@ body.nx-custom-header-active {
 
 /* ══ Abschluss ════════════════════════════════════════════════ */
 
-.doku .abschluss {
-  padding-block: clamp(2rem, 4vw, 3rem) clamp(3rem, 6vw, 4.5rem);
-}
-
 .doku .abschluss .tafel { padding: clamp(1.8rem, 4.5vw, 3.2rem); }
 
 .doku .abschluss h2 {
-  font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.4rem);
+  font-size: var(--grad-h2);
   letter-spacing: -0.025em;
   max-width: 16ch;
 }
@@ -1117,7 +1118,6 @@ body.nx-custom-header-active {
   transition: transform var(--t-norm) var(--ease-aus);
 }
 
-.leiste nav a:hover { color: var(--tinte); }
 /* "page": der Link ist diese Seite. "true": die Seite liegt im Bereich des
    Punkts (Server-Side-Fachseite unter Tracking, Fallstudie unter Ergebnisse). */
 .leiste nav a[aria-current="page"],
@@ -1130,7 +1130,7 @@ body.nx-custom-header-active {
 .leiste .tun {
   min-height: 34px;
   padding: var(--s0) var(--s2);
-  font-size: 0.7rem;
+  font-size: var(--mono-m);
 }
 
 /* ── Klappe und Blatt fuer schmale Schirme ──────────────────── */
@@ -1151,8 +1151,6 @@ body.nx-custom-header-active {
   color: var(--grau);
   transition: color var(--t-norm) var(--ease-weich);
 }
-
-.leiste .klappe:hover { color: var(--tinte); }
 
 .leiste .klappe .balken {
   display: block;
@@ -1207,7 +1205,7 @@ body.nx-custom-header-active {
   display: block;
   margin-top: var(--s2);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--matt);
@@ -1264,10 +1262,10 @@ body.nx-custom-header-active {
   align-items: stretch;
   min-height: var(--tuer-h);
   text-decoration: none;
-  border: 1px solid var(--stempel);
+  border: 1px solid var(--aktion);
   border-radius: var(--r0);
-  background: var(--stempel);
-  color: var(--papier);
+  background: var(--aktion);
+  color: var(--aktion-text);
   font-family: var(--mono);
   font-size: var(--tuer-schrift);
   letter-spacing: 0.1em;
@@ -1275,8 +1273,8 @@ body.nx-custom-header-active {
   font-weight: 500;
   white-space: nowrap;
   transition:
-    background-color var(--t-mikro) ease,
-    color var(--t-mikro) ease;
+    background-color var(--t-mikro) var(--ease-weich),
+    color var(--t-mikro) var(--ease-weich);
 }
 
 .leiste .tuer span {
@@ -1286,7 +1284,7 @@ body.nx-custom-header-active {
 }
 
 .leiste .tuer .preis {
-  border-left: 1px solid color-mix(in srgb, var(--papier) 35%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--aktion-text) 35%, transparent);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
 }
@@ -1295,16 +1293,8 @@ body.nx-custom-header-active {
   display: inline-block;
   margin-left: 0.45rem;
   transform: translateY(-0.5px);
-  transition: transform 180ms var(--ease-aus);
+  transition: transform var(--t-norm) var(--ease-aus);
 }
-
-.leiste .tuer:hover {
-  background: transparent;
-  color: var(--stempel);
-}
-
-.leiste .tuer:hover .preis { border-left-color: var(--stempel); }
-.leiste .tuer:hover .pf { transform: translate(3px, -0.5px); }
 
 /* Kurztext nur auf schmalen Schirmen (unten). */
 .leiste .tuer .kurz { display: none; }
@@ -1335,7 +1325,7 @@ body.nx-custom-header-active {
   min-width: 0;
   overflow: hidden;
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--matt);
@@ -1360,7 +1350,6 @@ body.nx-custom-header-active {
 
 .leiste .pfad a::after { display: none; }
 .leiste .pfad a:first-child { flex: none; }
-.leiste .pfad a:hover { color: var(--tinte); }
 
 /* ── Fokusmodus: die Leiter der Seite statt Hauptmenue ──────────
    Solar-Seite. Wortmarke links, rechts drei Textlinks mit Betrag auf die
@@ -1408,9 +1397,6 @@ body.nx-custom-header-active {
   color: var(--tinte);
   font-variant-numeric: tabular-nums;
 }
-
-.leiste .leiter a:hover,
-.leiste .leiter a:hover b { color: var(--stempel); }
 
 .leiste .leiter .trenn {
   width: 1px;
@@ -1460,10 +1446,6 @@ body.nx-custom-header-active {
   }
   .leiste--fokus .leiter a b { color: inherit; }
   .leiste--fokus .leiter a b::before { content: "· "; }
-  .leiste--fokus .leiter a:hover {
-    background: transparent;
-    color: var(--stempel);
-  }
   .leiste .rechts > .tuer .lang { display: none; }
   .leiste .rechts > .tuer .kurz { display: flex; }
   .leiste .rechts > .tuer span { padding-inline: 0.6rem; }
@@ -1520,7 +1502,7 @@ body.nx-custom-header-active {
   gap: var(--s0) var(--s2);
   padding-block: var(--s1);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--grau);
@@ -1548,7 +1530,7 @@ body.nx-custom-header-active {
   display: inline-block;
   margin-left: var(--s1);
   font-family: var(--mono);
-  font-size: var(--mono-s);
+  font-size: var(--mono-m);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--stempel);
@@ -1589,21 +1571,14 @@ body.nx-custom-header-active {
 
 .fuss .tueren .wie {
   font-size: 0.92rem;
-  transition: color var(--t-mikro) ease;
+  transition: color var(--t-mikro) var(--ease-weich);
 }
 
 .fuss .tueren .pf {
   color: var(--matt);
   transition:
-    transform 180ms var(--ease-aus),
-    color var(--t-mikro) ease;
-}
-
-.fuss .tueren a:hover .wie { color: var(--stempel); }
-
-.fuss .tueren a:hover .pf {
-  transform: translateX(3px);
-  color: var(--stempel);
+    transform var(--t-norm) var(--ease-aus),
+    color var(--t-mikro) var(--ease-weich);
 }
 
 .fuss .direkt {
@@ -1638,11 +1613,6 @@ body.nx-custom-header-active {
   transition: color var(--t-norm) var(--ease-weich), text-decoration-color var(--t-norm) var(--ease-weich);
 }
 
-.fuss .direkt a:hover {
-  color: var(--stempel);
-  text-decoration-color: var(--stempel);
-}
-
 .fuss .direkt .profil {
   display: inline-flex;
   align-items: center;
@@ -1672,24 +1642,12 @@ body.nx-custom-header-active {
   transition: background-color var(--t-norm) var(--ease-weich);
 }
 
-.fuss .direkt .frag:hover {
-  background: var(--stempel);
-  color: var(--papier);
-}
-
-.fuss .direkt .frag:focus-visible {
-  outline: 2px solid var(--stempel);
-  outline-offset: 3px;
-}
-
 .fuss .direkt .frag .punkt {
   width: 0.45em;
   height: 0.45em;
   border-radius: 50%;
   background: var(--stempel);
 }
-
-.fuss .direkt .frag:hover .punkt { background: var(--papier); }
 
 /* Verzeichnis: mehr Breite fuer die langen WordPress-Bezeichnungen. */
 .fuss .verzeichnis {
@@ -1725,7 +1683,6 @@ body.nx-custom-header-active {
   transition: color var(--t-norm) var(--ease-weich);
 }
 
-.fuss .verzeichnis a:hover { color: var(--stempel); }
 .fuss .verzeichnis a[aria-current="page"] { color: var(--tinte); }
 
 .fuss .absender {
@@ -1784,8 +1741,6 @@ body.nx-custom-header-active {
   transition: color var(--t-norm) var(--ease-weich);
 }
 
-.fuss .schluss a:hover { color: var(--stempel); }
-
 @media (max-width: 760px) {
   .fuss .absender { grid-template-columns: minmax(0, 1fr); }
   .fuss .verzeichnis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1836,8 +1791,6 @@ body.nx-custom-header-active {
   .doku .reihe > .ganz,
   .doku .reihe > .breit { grid-column: 1; }
 
-  .doku .reihe > .haupt { max-width: 68ch; }
-
   .doku .kapitel {
     position: static;
     display: flex;
@@ -1859,6 +1812,86 @@ body.nx-custom-header-active {
   .doku .abschluss .tafel .marg { margin-top: var(--s4); }
 }
 
+/* Touch-Geräte behalten nach dem Tippen keinen Hover-Zustand. */
+@media (hover: hover) and (pointer: fine) {
+  .doku .tun:hover,
+  .leiste .tun:hover,
+  .leiste .tuer:hover,
+  .fuss .tun:hover {
+    background: transparent;
+    border-color: var(--stempel);
+    color: var(--stempel);
+  }
+
+  .doku .tun.still:hover,
+  .fuss .tun.still:hover {
+    border-color: var(--strich);
+    background: var(--strich);
+    color: var(--papier);
+  }
+
+  .doku .tun:hover .pf,
+  .leiste .tun:hover .pf,
+  .leiste .tuer:hover .pf,
+  .fuss .tun:hover .pf { transform: translate(3px, -0.5px); }
+
+  .doku .textlink:hover,
+  .fuss .textlink:hover { color: var(--tinte); }
+
+  .doku .textlink:hover::after,
+  .fuss .textlink:hover::after { transform: scaleX(1.02); }
+
+  .doku .satzlink:hover { color: var(--stempel); }
+
+  .doku .fragen summary:hover { color: var(--stempel); }
+
+  .doku .messleiter .name a:hover {
+    color: var(--stempel);
+    text-decoration-color: var(--stempel);
+  }
+
+  .leiste nav a:where(:not([aria-current])):hover { color: var(--tinte); }
+
+  .leiste .klappe:hover { color: var(--tinte); }
+
+  .leiste .tuer:hover .preis { border-left-color: var(--stempel); }
+
+  .leiste .pfad a:hover { color: var(--tinte); }
+
+  .leiste .leiter a:hover,
+  .leiste .leiter a:hover b { color: var(--stempel); }
+
+  .fuss .tueren a:hover .wie { color: var(--stempel); }
+
+  .fuss .tueren a:hover .pf {
+    transform: translateX(3px);
+    color: var(--stempel);
+  }
+
+  .fuss .direkt a:hover {
+    color: var(--stempel);
+    text-decoration-color: var(--stempel);
+  }
+
+  .fuss .direkt .frag:hover {
+    background: var(--stempel);
+    color: var(--papier);
+  }
+
+  .fuss .direkt .frag:hover .punkt { background: var(--papier); }
+
+  .fuss .verzeichnis a:hover { color: var(--stempel); }
+
+  .fuss .schluss a:hover { color: var(--stempel); }
+}
+
+@media (max-width: 560px) and (hover: hover) and (pointer: fine) {
+  .leiste--fokus .leiter a:hover {
+    background: transparent;
+    color: var(--stempel);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .doku *,
   .doku *::before,
@@ -1869,8 +1902,10 @@ body.nx-custom-header-active {
   .fuss *,
   .fuss *::before,
   .fuss *::after {
+    animation-delay: 0s !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
