@@ -110,8 +110,8 @@ aroundhome kosten fuer handwerker;/aroundhome-solar-einordnung/;commercial;owned
 aroundhome solaranlage;/aroundhome-solar-einordnung/;commercial;owned;gsc-export-28d-2026-07-30.csv (Pos. 13,4, 8 Impr.);aroundhome
 wattfox leads kaufen;/wattfox-solar-leads-einordnung/;commercial;owned;gsc-export-28d-2026-07-30.csv (Pos. 18,0, 2 Impr. auf /solar-leads-kaufen-alternative/) — Anbieter-Query bleibt beim Anbieterartikel;wattfox|solar leads kaufen
 # Ortsqualifizierte WordPress-Queries. Agentur- und Freelancer-Intent werden
-# seit 2026-08-16 getrennt. WooCommerce seit Plan 2026-11-07 nur für bestehende
-# Shops (Tracking, Checkout-Conversion, Wartung), keine Shop-Neubauten.
+# seit 2026-08-16 getrennt. Die WooCommerce-Seite bündelt Neubau, Relaunch
+# und Übernahme. Der Bestandscheck auf der WordPress-Seite verweist für Neubau und Relaunch dorthin.
 webdesign hannover;/webdesign-hannover/;local;owned;Gestaltung und Relaunch in der Region Hannover;wordpress freelancer hannover|wordpress agentur hannover|woocommerce agentur hannover
 webdesigner hannover;/webdesign-hannover/;local;owned;Gestaltung und Relaunch in der Region Hannover;wordpress freelancer hannover|wordpress agentur hannover|woocommerce agentur hannover
 woocommerce agentur hannover;/woocommerce-agentur-hannover/;local;owned;Hebel 3 — Shop-Entwicklung und Übernahme in Hannover;wordpress freelancer hannover|wordpress agentur hannover

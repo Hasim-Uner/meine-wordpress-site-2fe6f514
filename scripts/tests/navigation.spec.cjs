@@ -898,7 +898,11 @@ test('webdesign: readable example and working FAQ without scripts', async ({ bro
 });
 
 for (const [context, links] of Object.entries({
+  webdesign: {
+    webdesign_to_agentur_local: '/wordpress-agentur-hannover/',
+  },
   agentur_local: {
+    cta_agentur_woocommerce_project: '/kontakt/?type=project&focus=implementation_scope',
     agentur_to_webdesign: '/webdesign-hannover/',
     agentur_to_woocommerce_new: '/woocommerce-agentur-hannover/#neubau',
   },
