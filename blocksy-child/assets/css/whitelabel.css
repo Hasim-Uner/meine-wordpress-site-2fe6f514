@@ -123,7 +123,7 @@
   border: 0;
 }
 .st .wl-hero .st-belege__zahl { font-size: 1.65rem; }
-.st .wl-hero .st-belege__text { color: var(--grau); font-size: .85rem; }
+.st .wl-hero .st-belege__text { color: var(--grau); font-size: var(--grad-klein); }
 .st .wl-belege__pfeil { font-family: var(--mono); color: var(--stempel); font-size: .9rem; align-self: end; transition: transform var(--t-mikro) var(--ease-aus); }
 @media (hover: hover) and (pointer: fine) {
   .st .wl-hero .st-belege li:hover {
@@ -158,7 +158,7 @@
 .wl-stempel.is-set { visibility: visible; }
 .wl-stempel.is-finding { color: var(--matt); }
 .wl-messmarke, .wl-messrahmen { position: absolute; pointer-events: none; z-index: 2; }
-.wl-messmarke { padding-top: var(--s0); border-top: 1px solid color-mix(in srgb, var(--stempel) 65%, transparent); font-family: var(--mono); font-size: .75rem; line-height: 1.45; letter-spacing: .02em; text-transform: uppercase; opacity: 0; transform: translateY(4px); transition: transform var(--t-norm) var(--ease-weich), opacity var(--t-norm) var(--ease-aus); }
+.wl-messmarke { padding-top: var(--s0); border-top: 1px solid color-mix(in srgb, var(--stempel) 65%, transparent); font-family: var(--mono); font-size: var(--mono-m); line-height: 1.45; letter-spacing: .02em; text-transform: uppercase; opacity: 0; transform: translateY(4px); transition: transform var(--t-norm) var(--ease-weich), opacity var(--t-norm) var(--ease-aus); }
 .wl-messmarke b, .wl-messmarke span { display: block; font-weight: 400; }
 .wl-messmarke b { color: var(--stempel); }
 .wl-messmarke span { color: var(--matt); }
@@ -187,7 +187,7 @@
 .st .wl-protokoll__kennzahl, .st .wl-protokoll__status { min-height: 3em; }
 .wl-protokoll__balken { height: 2px; margin: var(--s2) 0 var(--s1); background: var(--haar); }
 .wl-protokoll__balken i { display: block; width: 100%; height: 100%; background: var(--stempel); transform: scaleX(var(--wl-progress, 0)); transform-origin: left; }
-.st .wl-protokoll__erklaerung { margin: var(--s2) 0; max-inline-size: 48ch; color: var(--grau); font-size: .95rem; line-height: 1.5; }
+.st .wl-protokoll__erklaerung { margin: var(--s2) 0; max-inline-size: 48ch; color: var(--grau); font-size: var(--grad-text); line-height: 1.5; }
 .wl-protokoll__details { border-top: 1px solid var(--haar); }
 .wl-protokoll__details > summary { display: flex; align-items: center; gap: var(--s0); width: fit-content; min-height: 44px; padding-block: var(--s0); color: var(--tinte); font-size: .9rem; cursor: pointer; }
 .wl-protokoll__details > summary::marker { color: var(--stempel); }
@@ -200,7 +200,7 @@
 .wl-pl-wert[data-ergebnis="ok"]::after { content: "✓"; color: var(--stempel); }
 .wl-pl-wert[data-ergebnis="befund"]::after { content: "!"; }
 .wl-protokoll__liste [data-wl-pruefung="lcp"] .wl-pl-satz { min-height: 2.9em; }
-.wl-pl-satz { grid-column: 1 / -1; font-size: .78rem; line-height: 1.45; color: var(--matt); }
+.wl-pl-satz { grid-column: 1 / -1; font-size: var(--grad-klein); line-height: 1.45; color: var(--matt); }
 .wl-protokoll__controls { margin-top: var(--s2); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
 .wl-protokoll__controls button { min-height: 44px; padding: var(--s0) var(--s1); background: transparent; border: 1px solid var(--haar); border-radius: var(--r0); color: var(--tinte); font: inherit; font-size: .85rem; cursor: pointer; transition: border-color var(--t-mikro) var(--ease-weich); }
 .wl-protokoll__controls button[aria-pressed="true"] { border-color: var(--stempel); }
@@ -215,7 +215,7 @@
 @property --wl-luft { syntax: "<length>"; inherits: true; initial-value: 54px; }
 .st .wl-schichten { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin-top: var(--s4); }
 .st .wl-schichten__felder { min-width: 0; }
-.st .wl-schichten__satz { max-inline-size: 44ch; font-family: var(--serif-display); font-size: 1.2rem; line-height: 1.3; letter-spacing: -.015em; color: var(--tinte); }
+.st .wl-schichten__satz { max-inline-size: 44ch; font-family: var(--serif-display); font-size: var(--grad-text); line-height: 1.3; letter-spacing: -.015em; color: var(--tinte); }
 .st .wl-schichten .st-stationen { margin-top: var(--s3); }
 @media (min-width: 768px) {
   .st .wl-feld summary { grid-template-columns: 2rem minmax(0, 1fr) 1.5rem; }
@@ -293,7 +293,7 @@
 /* Die Anfrage: ein Punkt an derselben Stelle jeder Platte, der von unten nach oben nacheinander aufleuchtet. */
 .wl-platte__puls { position: absolute; left: .75rem; top: 50%; width: 9px; height: 9px; margin-top: -4px; border-radius: 50%; background: var(--stempel); opacity: .18; animation: wl-anfrage 2.8s var(--ease-weich); animation-delay: calc(var(--i) * .55s); }
 @keyframes wl-anfrage { 0%, 22%, 100% { opacity: .18; transform: scale(.7); box-shadow: 0 0 0 0 transparent; } 7% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 0 7px color-mix(in srgb, var(--stempel) 22%, transparent); } }
-.wl-stack__legende { position: absolute; left: var(--s2); bottom: var(--s2); display: flex; gap: var(--s1); align-items: center; font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--matt); }
+.wl-stack__legende { position: absolute; left: var(--s2); bottom: var(--s2); display: flex; gap: var(--s1); align-items: center; font-family: var(--mono); font-size: var(--mono-m); text-transform: uppercase; letter-spacing: .06em; color: var(--matt); }
 .wl-stack__punkt { width: 8px; height: 8px; border-radius: 50%; background: var(--stempel); }
 @media (hover: hover) and (pointer: fine) { .wl-platte:not(.is-aktiv):hover { background: var(--zone); } }
 @supports (animation-timeline: view()) {
@@ -422,7 +422,7 @@
   padding-bottom: var(--s1);
   border-bottom: 1px solid var(--haar);
   font-family: var(--serif-display);
-  font-size: 1.35rem;
+  font-size: var(--grad-text);
   font-weight: 500;
   letter-spacing: -0.02em;
   text-decoration: none;
@@ -442,7 +442,7 @@
   border: 1px solid var(--haar);
   border-left: 2px solid var(--stempel);
   border-radius: var(--r1);
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
   line-height: 1.55;
   color: var(--tinte);
 }
@@ -585,8 +585,8 @@
   font-size: var(--mono-m);
   color: var(--matt);
 }
-.st .wl-ablauf__name { font-family: var(--serif-display); font-size: 1.3rem; font-weight: 500; line-height: 1.2; }
-.st .wl-ablauf__text { grid-column: 2; font-size: .97rem; line-height: 1.55; color: var(--grau); }
+.st .wl-ablauf__name { font-family: var(--serif-display); font-size: var(--grad-text); font-weight: 500; line-height: 1.2; }
+.st .wl-ablauf__text { grid-column: 2; font-size: var(--grad-text); line-height: 1.55; color: var(--grau); }
 .st .wl-absicherung__links {
   margin-top: var(--s3);
   padding-top: var(--s2);
@@ -687,7 +687,7 @@
 }
 .st .wl-marge__mass { text-transform: none; letter-spacing: 0.08em; }
 .st .wl-marge .st-balken { height: 18px; border-radius: var(--r1); overflow: hidden; }
-.st .wl-marge__name { margin-bottom: var(--s2); font-size: .94rem; color: var(--grau); }
+.st .wl-marge__name { margin-bottom: var(--s2); font-size: var(--grad-text); color: var(--grau); }
 .st[data-st-final] .wl-marge .st-kennzahlen {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 0;
@@ -819,7 +819,7 @@
 /* Neben dem Formular eine Stufe kleiner, wie die Kopfspalte der
    zweispaltigen Abschnitte. */
 .st .wl-anfrage .st-anfrage__h2 {
-  font-size: clamp(1.6rem, 1.15rem + 1.2vw, 2.25rem);
+  font-size: var(--grad-h2-leise);
   max-inline-size: 22ch;
 }
 
@@ -871,7 +871,7 @@
 
 .st .wl-request__pflicht {
   margin-top: var(--s0);
-  font-size: 0.9rem;
+  font-size: var(--grad-klein);
   color: var(--grau);
 }
 
@@ -890,7 +890,7 @@
 
 .st .wl-request__field label span,
 .st .wl-request__optional summary span {
-  font-size: 0.85rem;
+  font-size: var(--grad-klein);
   font-weight: 400;
   color: var(--grau);
 }
@@ -930,7 +930,7 @@
 
 .st .wl-request__hint {
   margin-top: var(--s0);
-  font-size: 0.85rem;
+  font-size: var(--grad-klein);
   color: var(--grau);
 }
 
@@ -1045,7 +1045,7 @@
 .st .wl-request__legal,
 .st .wl-request__fallback,
 .st .wl-request__ohne-js {
-  font-size: 0.85rem;
+  font-size: var(--grad-klein);
   color: var(--grau);
 }
 

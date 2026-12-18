@@ -414,7 +414,7 @@
 
 .st .st-hero__notiz {
   margin-top: var(--s1);
-  font-size: 0.92rem;
+  font-size: var(--grad-klein);
   color: var(--grau);
 }
 
@@ -453,7 +453,7 @@
 .st .st-belege__zahl--messwert { color: var(--stempel); }
 
 .st .st-belege__text {
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
   line-height: 1.45;
   color: var(--grau);
 }
@@ -575,14 +575,14 @@
 
 .st .st-pruefungen__text {
   margin-top: var(--s1);
-  font-size: 1rem;
+  font-size: var(--grad-text);
   line-height: 1.55;
 }
 
 .st .st-pruefungen__messung {
   margin-top: var(--s1);
   font-family: var(--mono);
-  font-size: 0.82rem;
+  font-size: var(--grad-klein);
   color: var(--grau);
 }
 
@@ -594,7 +594,7 @@
 
 .st .st-pruefungen__klein {
   margin-top: var(--s1);
-  font-size: 0.8rem;
+  font-size: var(--grad-klein);
   color: var(--matt);
 }
 
@@ -658,13 +658,13 @@
 }
 .st .st-station__name {
   font-family: var(--serif-display);
-  font-size: 1.35rem;
+  font-size: var(--grad-text);
   font-weight: 500;
   letter-spacing: -0.025em;
 }
 .st .st-station__teaser {
   grid-column: 2;
-  font-size: 1rem;
+  font-size: var(--grad-text);
   line-height: 1.45;
   color: var(--grau);
 }
@@ -673,7 +673,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--s2) var(--s4);
   padding-bottom: var(--s3);
-  font-size: 0.97rem;
+  font-size: var(--grad-text);
   color: var(--grau);
 }
 .st .st-station__detail .st-klein-label { margin-bottom: var(--s0); }
@@ -681,7 +681,7 @@
   grid-column: 1 / -1;
   padding-top: var(--s1);
   border-top: 1px dashed var(--haar);
-  font-size: 0.92rem;
+  font-size: var(--grad-klein);
   color: var(--tinte);
 }
 /* White-Label verwendet weiterhin die Stationspunkte der Strecke. */
@@ -727,7 +727,7 @@
 
 .st .st-angebot__titel {
   margin-top: var(--s1);
-  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+  font-size: var(--grad-text);
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
@@ -747,7 +747,7 @@
 .st .st-angebot__text .st-angebot__umfang {
   margin-top: var(--s2);
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: var(--mono-l);
   line-height: 1.7;
   letter-spacing: 0.02em;
   color: var(--grau);
@@ -766,7 +766,7 @@
   margin: var(--s4) 0 0;
   padding: 0;
   list-style: none;
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
 }
 
 .st .st-ausgaenge li {
@@ -803,7 +803,7 @@
 .st .st-fall__h3 {
   margin-top: var(--s1);
   max-inline-size: 24ch;
-  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+  font-size: var(--grad-text);
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
@@ -872,12 +872,12 @@
 
 .st .st-referenzen__name {
   font-family: var(--serif-display);
-  font-size: 1.35rem;
+  font-size: var(--grad-text);
   letter-spacing: -0.015em;
 }
 
 .st .st-referenzen__liste li > p:last-child {
-  font-size: 0.95rem;
+  font-size: var(--grad-text);
   color: var(--grau);
 }
 
@@ -1196,19 +1196,19 @@
 .st[data-st-final] .st-hero__ctas { align-items: center; gap: var(--s1) var(--s3); }
 .st[data-st-final] .st-hero__meta { margin: var(--s3) 0 0; }
 .st[data-st-final] .st-hero__portrait { width: 48px; height: 48px; border-radius: 50%; }
-.st[data-st-final] .st-hero__person { font-size: 0.88rem; line-height: 1.45; color: var(--grau); }
+.st[data-st-final] .st-hero__person { font-size: var(--grad-klein); line-height: 1.45; color: var(--grau); }
 .st[data-st-final] .st-hero__person strong { color: var(--tinte); }
 .st[data-st-final] .st-belege { grid-column: 1 / -1; }
 .st[data-st-final] .st-fall { border: 0; margin-top: var(--s4); padding: 0; }
 .st[data-st-final] .st-fall__text > p:not(.st-klein-label) { margin-top: var(--s2); }
 .st[data-st-final] .st-verlauf { list-style: none; margin: var(--s3) 0 0; padding: 0; border-top: 1px solid var(--tinte); }
-.st[data-st-final] .st-verlauf li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s1); padding-block: var(--s1); border-bottom: 1px solid var(--haar); font-size: 0.94rem; line-height: 1.5; color: var(--grau); }
+.st[data-st-final] .st-verlauf li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s1); padding-block: var(--s1); border-bottom: 1px solid var(--haar); font-size: var(--grad-text); line-height: 1.5; color: var(--grau); }
 .st[data-st-final] .st-verlauf .st-klein-label { color: var(--tinte); }
 .st[data-st-final] .st-messtafel { margin: 0; padding: var(--s3); border: 1px solid var(--haar); border-radius: var(--r1); min-width: 0; }
 .st[data-st-final] .st-messtafel__kopf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1); padding-bottom: var(--s1); margin-bottom: var(--s3); border-bottom: 1px solid var(--haar); }
 .st[data-st-final] .st-messtafel__kopf .st-klein-label { color: var(--tinte); }
 .st[data-st-final] .st-vergleich + .st-vergleich { margin-top: var(--s2); }
-.st[data-st-final] .st-vergleich__kopf { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); margin-bottom: var(--s1); font-size: 0.88rem; line-height: 1.4; color: var(--grau); }
+.st[data-st-final] .st-vergleich__kopf { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); margin-bottom: var(--s1); font-size: var(--grad-klein); line-height: 1.4; color: var(--grau); }
 .st[data-st-final] .st-vergleich__kopf strong { font-family: var(--mono); font-size: 1.5rem; font-weight: 500; white-space: nowrap; color: var(--tinte); }
 .st[data-st-final] .st-balken { height: 16px; background: var(--haar); }
 .st[data-st-final] .st-balken i { display: block; width: 100%; height: 100%; background: var(--matt); transform: scaleX(var(--st-anteil)); transform-origin: left; }
@@ -1240,7 +1240,7 @@
 }
 .st[data-st-final] .st-messtafel figcaption { margin-top: var(--s2); font-size: var(--grad-klein); line-height: 1.5; color: var(--grau); }
 .st[data-st-final] .st-folge { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--haar); }
-.st[data-st-final] .st-folge > p { max-inline-size: 34ch; font-family: var(--serif-display); font-size: 1.35rem; line-height: 1.3; }
+.st[data-st-final] .st-folge > p { max-inline-size: 34ch; font-family: var(--serif-display); font-size: var(--grad-text); line-height: 1.3; }
 .st[data-st-final] .st-referenzen { margin-top: var(--s5); }
 .st[data-st-final] .st-referenzen__liste { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: var(--s3); }
 .st[data-st-final] .st-referenzen__liste li { display: grid; gap: var(--s0) var(--s4); padding-block: var(--s2); }
@@ -1277,15 +1277,15 @@
   .st[data-st-final] .st-ausgangslage__tab { transition: none; }
 }
 .st[data-st-final] .st-angebot { grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s2); padding-block: var(--s3); }
-.st[data-st-final] .st-angebot__titel { margin: 0; font-size: 1.4rem; }
-.st[data-st-final] .st-angebot__lage { margin-top: var(--s1); font-size: 0.86rem; line-height: 1.45; color: var(--grau); }
+.st[data-st-final] .st-angebot__titel { margin: 0; }
+.st[data-st-final] .st-angebot__lage { margin-top: var(--s1); font-size: var(--grad-klein); line-height: 1.45; color: var(--grau); }
 .st[data-st-final] .st-angebot__text, .st[data-st-final] .st-angebot__preise { grid-column: 2; }
 @media (max-width: 767px) {
   .st[data-st-final] .st-angebot__text,
   .st[data-st-final] .st-angebot__preise { grid-column: 1 / -1; }
 }
-.st[data-st-final] .st-angebot__text { font-size: 0.97rem; line-height: 1.6; color: var(--grau); }
-.st[data-st-final] .st-angebot__mehr { font-size: 0.88rem; color: var(--matt); }
+.st[data-st-final] .st-angebot__text { font-size: var(--grad-text); line-height: 1.6; color: var(--grau); }
+.st[data-st-final] .st-angebot__mehr { font-size: var(--grad-klein); color: var(--matt); }
 .st[data-st-final] .st-angebot__preis { margin-top: 0; font-family: var(--serif-display); font-size: 1.75rem; font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; }
 .st[data-st-final] .st-angebot__preis small { display: block; margin-top: var(--s0); font-family: var(--serif); font-size: var(--grad-klein); font-weight: 400; line-height: 1.45; letter-spacing: 0; color: var(--grau); }
 .st[data-st-final] .st-angebot__wege { display: flex; flex-direction: column; align-items: flex-start; margin-top: var(--s1); }
@@ -1293,7 +1293,7 @@
 /* Sechs Angebote, sechs stille Buttons: gefuellt ist auf der Seite nur
    "Projekt anfragen". Die Preisspalte ist schmal, der Text darf umbrechen. */
 .st[data-st-final] .st-angebot__wege .tun { width: 100%; justify-content: space-between; white-space: normal; }
-.st[data-st-final] .st-weiter { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); padding-block: var(--s3); border-bottom: 1px solid var(--haar); font-size: 0.97rem; }
+.st[data-st-final] .st-weiter { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); padding-block: var(--s3); border-bottom: 1px solid var(--haar); font-size: var(--grad-text); }
 .st[data-st-final] .st-weiter > p { flex: 1 1 30ch; }
 .st[data-st-final] .st-ueber-mich .st-weiter { margin-top: var(--s2); }
 .st[data-st-final] .st-ueber-mich .st-weiter span { white-space: nowrap; }
@@ -1301,21 +1301,21 @@
    Karten. Mobil untereinander, ab 768 px in drei Spalten. */
 .st[data-st-final] .st-angebotsliste { list-style: none; margin: 0; padding: 0; }
 .st[data-st-final] .st-angebotsliste li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s0) var(--s3); align-items: baseline; padding-block: var(--s2); border-bottom: 1px solid var(--haar); }
-.st[data-st-final] .st-angebotsliste__name { font-family: var(--serif-display); font-size: 1.15rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
-.st[data-st-final] .st-angebotsliste__preis { font-family: var(--mono); font-size: .875rem; font-variant-numeric: tabular-nums; color: var(--grau); }
-.st[data-st-final] .st-angebotsliste .st-link { justify-self: start; display: inline-block; padding-block: var(--s0); font-size: .88rem; }
+.st[data-st-final] .st-angebotsliste__name { font-family: var(--serif-display); font-size: var(--grad-text); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
+.st[data-st-final] .st-angebotsliste__preis { font-family: var(--mono); font-size: var(--mono-l); font-variant-numeric: tabular-nums; color: var(--grau); }
+.st[data-st-final] .st-angebotsliste .st-link { justify-self: start; display: inline-block; padding-block: var(--s0); font-size: var(--mono-l); }
 .st[data-st-final] .st-preisnotiz { margin-top: var(--s3); font-size: var(--grad-klein); color: var(--matt); }
-.st[data-st-final] .st-einwand { margin-top: var(--s3); padding-top: var(--s2); border-top: 1px solid var(--haar); font-size: 0.97rem; color: var(--grau); }
+.st[data-st-final] .st-einwand { margin-top: var(--s3); padding-top: var(--s2); border-top: 1px solid var(--haar); font-size: var(--grad-text); color: var(--grau); }
 .st[data-st-final] .st-einwand strong { color: var(--tinte); }
 .st[data-st-final] .st-ablauf { margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--haar); }
 .st[data-st-final] .st-ablauf ol, .st[data-st-final] .st-danach { display: grid; gap: var(--s3); list-style: none; padding: 0; margin: var(--s3) 0 0; }
-.st[data-st-final] .st-ablauf h4 { margin-block: var(--s1); font-family: var(--serif-display); font-size: 1.3rem; line-height: 1.25; font-weight: 500; }
-.st[data-st-final] .st-ablauf li > p:last-child, .st[data-st-final] .st-danach li { font-size: 0.94rem; line-height: 1.55; color: var(--grau); }
+.st[data-st-final] .st-ablauf h4 { margin-block: var(--s1); font-family: var(--serif-display); font-size: var(--grad-text); line-height: 1.25; font-weight: 500; }
+.st[data-st-final] .st-ablauf li > p:last-child, .st[data-st-final] .st-danach li { font-size: var(--grad-text); line-height: 1.55; color: var(--grau); }
 .st[data-st-final] .st-ablauf .st-klein-label, .st[data-st-final] .st-danach .st-klein-label { color: var(--stempel); }
 .st[data-st-final] .st-eignung { display: grid; gap: var(--s3) var(--s5); margin-top: var(--s5); }
 .st[data-st-final] .st-eignung > div > p { margin-top: var(--s2); color: var(--grau); }
 .st[data-st-final] .st-eignung ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--haar); }
-.st[data-st-final] .st-eignung li { padding-block: var(--s2); border-bottom: 1px solid var(--haar); font-size: 0.97rem; color: var(--grau); }
+.st[data-st-final] .st-eignung li { padding-block: var(--s2); border-bottom: 1px solid var(--haar); font-size: var(--grad-text); color: var(--grau); }
 .st[data-st-final] .st-eignung li strong { display: block; color: var(--tinte); }
 .st[data-st-final] .st-schluss { padding: 0; grid-template-areas: "kopf" "wege" "danach"; }
 .st[data-st-final] .st-schluss .st-anfrage__h2 { max-inline-size: 26ch; }
@@ -1337,7 +1337,7 @@
 @media (min-width: 1024px) {
   .st[data-st-final] .st-belege { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); padding-top: var(--s3); }
   .st[data-st-final] .st-belege a { grid-template-columns: auto minmax(0, 1fr); gap: var(--s1); padding: 0; border: 0; }
-  .st[data-st-final] .st-belege__text { font-size: 0.85rem; }
+  .st[data-st-final] .st-belege__text { font-size: var(--grad-klein); }
   .st[data-st-final] .st-belege__zahl { font-family: var(--serif-display); font-size: 1.8rem; }
   .st[data-st-final] .st-fall { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); }
   .st[data-st-final] .st-angebot { grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 1.55fr) 15rem; gap: var(--s3); }
@@ -1401,10 +1401,9 @@
 .st[data-st-final] .st-hero--messflaeche .st-hero__unten { display: grid; gap: var(--s3); align-items: end; margin-top: var(--s3); }
 .st[data-st-final] .st-hero--messflaeche .st-hero__satz { margin: 0; max-inline-size: 46ch; font-size: var(--grad-text); }
 .st[data-st-final] .st-hero--messflaeche .st-hero__ctas { margin: 0; }
-.st[data-st-final] .st-hero--messflaeche .st-hero__notiz { font-size: .875rem; }
 /* Drei Sonderwege als leise Zeile am Ende des Heros.
    Ohne Trennpunkte: Beim Umbruch stuende sonst ein Punkt allein am Zeilenrand. */
-.st[data-st-final] .st-hero--messflaeche .st-hero__wege { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s3); margin: var(--s1) 0 0; font-size: .9375rem; }
+.st[data-st-final] .st-hero--messflaeche .st-hero__wege { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s3); margin: var(--s1) 0 0; font-size: var(--mono-l); }
 .st[data-st-final] .st-hero--messflaeche .st-hero__wege .st-link { display: inline-block; padding-block: .5rem; white-space: nowrap; }
 /* Auffangnetz, keine Tafel: Haarlinie auf Papier, damit es nicht lauter
    steht als die Angebote darueber. */
@@ -1422,7 +1421,7 @@
 .st[data-st-final] .st-hero--messflaeche .st-belege { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin-top: var(--s4); padding-top: var(--s3); }
 .st[data-st-final] .st-hero--messflaeche .st-belege a { grid-template-columns: auto minmax(0, 1fr); gap: var(--s2); padding: 0; border: 0; align-items: center; min-height: 44px; }
 .st[data-st-final] .st-hero--messflaeche .st-belege__zahl { font-family: var(--serif-display); font-size: 1.8rem; }
-.st[data-st-final] .st-hero--messflaeche .st-belege__text { font-size: .85rem; }
+.st[data-st-final] .st-hero--messflaeche .st-belege__text { font-size: var(--grad-klein); }
 .st[data-st-final] .st-belege__besitz { align-self: center; }
 
 @media (min-width: 768px) {
@@ -1442,7 +1441,6 @@
   .st[data-st-final] .st-hero--messflaeche .st-hero__titel { grid-column: 1 / -1; grid-row: 2; }
   .st[data-st-final] .st-hero--messflaeche .st-hero__meta { position: relative; z-index: 1; grid-column: 2; grid-row: 2; display: flex; flex-direction: column; align-items: stretch; gap: var(--s1); margin: .35em 0 0; }
   .st[data-st-final] .st-hero--messflaeche .st-hero__portrait { width: 100%; height: auto; }
-  .st[data-st-final] .st-hero--messflaeche .st-hero__person { font-size: .82rem; }
   .st[data-st-final] .st-hero--messflaeche .st-hero__unten { grid-column: 1 / -1; grid-row: 3; }
   .st[data-st-final] .st-hero--messflaeche .st-belege { grid-column: 1 / -1; grid-row: 4; margin-top: calc(var(--s4) + var(--s1)); }
 }
@@ -1541,7 +1539,7 @@
 .st-livegang__station { position: relative; min-width: 0; padding-right: var(--s2); }
 .st-livegang__punkt { position: relative; display: block; width: 11px; height: 11px; border-radius: 50%; background: var(--stempel); }
 .st-livegang__station--sie .st-livegang__punkt { box-shadow: 0 0 0 4px color-mix(in srgb, var(--stempel) 18%, transparent), 0 0 22px 2px color-mix(in srgb, var(--stempel) 55%, transparent); }
-.st .st-livegang__name { display: flex; align-items: baseline; gap: var(--s0); margin: var(--s2) 0 0; font-family: var(--serif-display); font-size: clamp(1.0625rem, 1.4vw, 1.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; color: var(--tinte); }
+.st .st-livegang__name { display: flex; align-items: baseline; gap: var(--s0); margin: var(--s2) 0 0; font-family: var(--serif-display); font-size: var(--grad-text); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; color: var(--tinte); }
 .st .st-livegang__station--sie .st-livegang__name { color: var(--stempel); }
 .st-livegang__nr { font-family: var(--mono); font-size: var(--mono-m); letter-spacing: 0; color: var(--matt); }
 .st .st-livegang__wert { margin: var(--s1) 0 0; font-family: var(--mono); font-size: var(--mono-l); line-height: 1.4; color: var(--tinte); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -1550,10 +1548,10 @@
    steht von Anfang an im Fluss und wird erst neben einer echten LCP
    sichtbar; ein spaetes Einblenden wuerde den Block verschieben. */
 [data-st-lcp-grenze]:not([data-st-an]) { visibility: hidden; }
-.st-livegang__einheit { display: block; margin-top: .15rem; font-family: var(--mono); font-size: .75rem; text-transform: uppercase; color: var(--matt); }
-.st .st-livegang__notiz { margin: var(--s0) 0 0; font-size: .82rem; line-height: 1.45; color: var(--grau); }
-.st .st-livegang__station .st-link { display: inline-block; margin-top: var(--s1); padding-block: var(--s0); font-size: .84rem; }
-.st .st-livegang__fuss { margin-top: var(--s3); max-width: 80ch; font-size: .82rem; line-height: 1.5; color: var(--grau); }
+.st-livegang__einheit { display: block; margin-top: .15rem; font-family: var(--mono); font-size: var(--mono-m); text-transform: uppercase; color: var(--matt); }
+.st .st-livegang__notiz { margin: var(--s0) 0 0; font-size: var(--grad-klein); line-height: 1.45; color: var(--grau); }
+.st .st-livegang__station .st-link { display: inline-block; margin-top: var(--s1); padding-block: var(--s0); font-size: var(--mono-l); }
+.st .st-livegang__fuss { margin-top: var(--s3); max-width: 80ch; font-size: var(--grad-klein); line-height: 1.5; color: var(--grau); }
 .st[data-st-final] .st-pruefstand .st-referenzen { margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--haar); }
 @media (max-width: 767px) {
   /* Senkrecht wie die Hero-Spur: Punkt links, Linie je Station bis zur
@@ -2005,7 +2003,7 @@
    Zeile statt einer zweiten Belegkarte; die Karte traegt jetzt den Shop-Beleg. */
 .st[data-st-home] .st-hero__besitz {
   margin: var(--s1) 0 0;
-  font-size: 0.85rem;
+  font-size: var(--grad-klein);
   line-height: 1.5;
   color: var(--grau);
 }
@@ -2033,7 +2031,7 @@
 .st[data-st-home] .st-shopbeleg__punkte li {
   padding-left: var(--s2);
   border-left: 2px solid color-mix(in srgb, var(--stempel) 55%, var(--haar));
-  font-size: 0.94rem;
+  font-size: var(--grad-text);
   line-height: 1.5;
   color: var(--grau);
 }
@@ -2057,15 +2055,15 @@
   padding: var(--s2) 0;
   border-bottom: 1px solid var(--haar);
 }
-.st[data-st-home] .st-shopbeleg__werte dt { font-size: 0.85rem; color: var(--grau); }
+.st[data-st-home] .st-shopbeleg__werte dt { font-size: var(--grad-klein); color: var(--grau); }
 .st[data-st-home] .st-shopbeleg__werte dd {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: var(--grad-text);
   font-variant-numeric: tabular-nums;
 }
 .st[data-st-home] .st-shopbeleg__vorher { color: var(--grau); }
 .st[data-st-home] .st-shopbeleg__werte strong { font-family: var(--serif-display); font-size: 1.6rem; font-weight: 500; color: var(--stempel); }
-.st[data-st-home] .st-shopbeleg__quelle { margin: var(--s2) 0 0; font-size: 0.8rem; line-height: 1.5; color: var(--grau); }
+.st[data-st-home] .st-shopbeleg__quelle { margin: var(--s2) 0 0; font-size: var(--grad-klein); line-height: 1.5; color: var(--grau); }
 
 @media (min-width: 640px) {
   .st[data-st-home] .st-shopbeleg__punkte { grid-template-columns: repeat(2, minmax(0, 1fr)); }
