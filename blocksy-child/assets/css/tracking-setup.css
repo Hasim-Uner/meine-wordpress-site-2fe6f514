@@ -150,7 +150,7 @@ body.hu-tracking-setup-page {
 	height: 0.4rem;
 	border-radius: 50%;
 	background: var(--stempel);
-	animation: hu-tracking-signal 7s linear infinite;
+	animation: hu-tracking-signal 3s var(--ease-weich) forwards;
 }
 
 @keyframes hu-tracking-signal {

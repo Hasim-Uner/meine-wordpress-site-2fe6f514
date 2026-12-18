@@ -145,7 +145,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   height: 7px;
   border-radius: 50%;
   background: var(--stempel);
-  animation: ga4-pulse-dot 2.2s ease-out infinite;
+  animation: ga4-pulse-dot 2.2s ease-out;
 }
 
 .ga4-page .ga4-monitor-tag {
@@ -214,7 +214,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   stroke: var(--stempel);
   stroke-width: 2;
   stroke-dasharray: 8 10;
-  animation: ga4-bus-flow 1.4s linear infinite;
+  animation: ga4-bus-flow 1.4s linear;
   transition: opacity var(--t-norm) var(--ease-weich), stroke var(--t-norm) var(--ease-weich);
 }
 
