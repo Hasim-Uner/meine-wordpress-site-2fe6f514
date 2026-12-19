@@ -1,19 +1,8 @@
 /* Startseite: die Strecke.
  *
- * Sieben Aufgaben, ein Skript:
- * 1. Die Linie in der Randspalte fuellt sich beim Lesen (transform: scaleY,
- *    Update in requestAnimationFrame, Geometrie nur bei Groessenaenderung).
- *    Die Lesekante liegt bei 45 % der Fensterhoehe; am Ende ist alles erreicht.
- * 2. Die Ladezeit dieses Aufrufs steht auf der Startseite in der Station
- *    "Seite" und auf White-Label im Livegang-Protokoll (Station 05).
- * 3. Native Stationen klappen exklusiv auf; die Messtafel erscheint einmal.
- * 4. „Leistungen" in der Kopfleiste ist nur aktiv, solange #angebote im
- *    Blick ist.
- * 5. Auf Seiten mit data-st-einblenden blenden Bloecke unter dem ersten
- *    Bildschirm beim ersten Sichtkontakt ein.
- * 6. Das Livegang-Protokoll zeigt die Herkunft des Besuchs, wenn
- *    document.referrer oder utm_source eine Quelle nennt.
- * 7. Die Preise wechseln als Tabs zwischen Neubau und Bestand.
+ * Stationen, Preistabs, aktuelle Navigation, Herkunft und Messwerte.
+ * Nur White-Label nutzt noch die durchgehende Randlinie. Auf der
+ * Startseite steuert motion.js die sechs Stationen und die Kennzahlen.
  *
  * Das Besuchsprotokoll im Hero (Abschnitte, Scrolltiefe, Klick, Etikett und
  * Signal) ist am 19.11.2026 entfallen.
@@ -31,7 +20,6 @@
     var root = document.querySelector('[data-st]');
     if (!root) return;
 
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     /* ── Hilfen ─────────────────────────────────────────────── */
 
@@ -189,38 +177,15 @@
     var ausgangslage = root.querySelector('[data-st-ausgangslage]');
     var tabs = ausgangslage ? Array.prototype.slice.call(ausgangslage.querySelectorAll('[role="tab"]')) : [];
     var tafeln = tabs.map(function (tab) { return document.getElementById(tab.getAttribute('aria-controls')); });
-    var hoehenAnimation;
 
-    function zeigeTab(index, optionen) {
-        optionen = optionen || {};
-        var vorher = ausgangslage.offsetHeight;
-        var schonAktiv = tabs[index].getAttribute('aria-selected') === 'true' && !tafeln[index].hidden;
+    function zeigeTab(index, fokus) {
         tabs.forEach(function (tab, i) {
             var an = i === index;
             tab.setAttribute('aria-selected', an ? 'true' : 'false');
             tab.tabIndex = an ? 0 : -1;
             tafeln[i].hidden = !an;
-            tafeln[i].classList.remove('is-einblenden');
         });
-        if (optionen.fokus) tabs[index].focus();
-        if (!optionen.animieren || schonAktiv || reduced.matches) return;
-        // Kurzer Crossfade der neuen Tafel (CSS) und eine weiche Hoehe, damit
-        // die Folgesektion nicht springt. Nur transform/opacity in CSS; die
-        // Hoehe laeuft einmal ueber die Web Animations API.
-        void tafeln[index].offsetWidth;
-        tafeln[index].classList.add('is-einblenden');
-        var nachher = ausgangslage.offsetHeight;
-        if (hoehenAnimation) hoehenAnimation.cancel();
-        if (ausgangslage.animate && vorher !== nachher) {
-            // Waehrend die Hoehe waechst, ragt die neue Tafel nicht in die Preisnotiz.
-            ausgangslage.style.overflow = 'hidden';
-            hoehenAnimation = ausgangslage.animate([{ height: vorher + 'px' }, { height: nachher + 'px' }],
-                { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-            var dieseAnimation = hoehenAnimation;
-            dieseAnimation.onfinish = dieseAnimation.oncancel = function () {
-                if (hoehenAnimation === dieseAnimation) ausgangslage.style.overflow = '';
-            };
-        }
+        if (fokus) tabs[index].focus();
     }
 
     function tafelVonZiel(hash) {
@@ -261,12 +226,12 @@
         }
 
         tabs.forEach(function (tab, i) {
-            tab.addEventListener('click', function () { zeigeTab(i, { animieren: true }); });
+            tab.addEventListener('click', function () { zeigeTab(i); });
             tab.addEventListener('keydown', function (event) {
                 var ziel = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
                 if (ziel === undefined) return;
                 event.preventDefault();
-                zeigeTab((ziel + tabs.length) % tabs.length, { animieren: true, fokus: true });
+                zeigeTab((ziel + tabs.length) % tabs.length, true);
             });
         });
         // Klick auf einen Seitenanker in die verborgene Gruppe: vor dem
@@ -304,7 +269,7 @@
 
     function vermessen() {
         var y = window.scrollY || window.pageYOffset || 0;
-        fuellungen = Array.prototype.map.call(root.querySelectorAll('[data-st-fuellung]'), function (el) {
+        fuellungen = root.hasAttribute('data-st-home') ? [] : Array.prototype.map.call(root.querySelectorAll('[data-st-fuellung]'), function (el) {
             var rail = el.parentNode.getBoundingClientRect();
             return { el: el, oben: rail.top + y + el.offsetTop, hoehe: el.offsetHeight || 1 };
         });
@@ -390,18 +355,7 @@
         });
     }
     var messtafel = root.querySelector('[data-st-messtafel]');
-    if (messtafel) {
-        if (reduced.matches || !('IntersectionObserver' in window)) {
-            messtafel.setAttribute('data-st-gesehen', '');
-        } else {
-            var messSicht = new IntersectionObserver(function (eintraege) {
-                if (!eintraege.some(function (e) { return e.isIntersecting; })) return;
-                messtafel.setAttribute('data-st-gesehen', '');
-                messSicht.disconnect();
-            }, { threshold: 0.2 });
-            messSicht.observe(messtafel);
-        }
-    }
+    if (messtafel) messtafel.setAttribute('data-st-gesehen', '');
 
     /* ── 4. Kopfleiste ───────────────────────────────────────── */
 
@@ -423,46 +377,11 @@
         }, { rootMargin: '-45% 0px -45% 0px' }).observe(angebote);
     }
 
-    /* ── 5. Einblenden ──────────────────────────────────────── */
-
-    /* Nur Bloecke, die beim Start unter dem Fenster liegen: Was schon zu
-       sehen ist, verschwindet nicht nachtraeglich. Die Tafeln selbst
-       stehen, ihr Inhalt blendet ein; die Stationen haben ihren eigenen
-       Auftritt. */
-    function einblenden() {
-        if (!root.hasAttribute('data-st-einblenden') || reduced.matches || !('IntersectionObserver' in window)) return;
-        var fenster = window.innerHeight || document.documentElement.clientHeight;
-        var auftritt = new IntersectionObserver(function (eintraege) {
-            eintraege.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                e.target.setAttribute('data-st-gesehen', '');
-                auftritt.unobserve(e.target);
-            });
-        }, { rootMargin: '0px 0px -8% 0px' });
-        /* Erst alle Positionen lesen, dann schreiben: Abwechselnd gelesen
-           und geschrieben, rechnete der Browser je Block den Stil neu. */
-        var ziele = Array.prototype.filter.call(root.querySelectorAll(
-            '.st-abschnitt:not(.st-hero) .st-inhalt > :not([data-st-stationen]):not(.tafel):not(.st-pruefungen), ' +
-            '.st-tafel__kopf, .st-pruefungen > li, .st-schluss > .st-anfrage__h2, .st-einstiege > *'
-        ), function (el) {
-            return el.getBoundingClientRect().top >= fenster;
-        });
-        ziele.forEach(function (el) {
-            el.classList.add('st-auftritt');
-            auftritt.observe(el);
-        });
-    }
-
     /* ── Start ──────────────────────────────────────────────── */
 
     root.setAttribute('data-st-bereit', '');
     vermessen();
     aktualisieren();
-    /* Einblenden betrifft nur Bloecke unter dem ersten Bildschirm und
-       wartet deshalb, bis der Browser Luft hat: nicht im Ladeweg. */
-    if ('requestIdleCallback' in window) window.requestIdleCallback(einblenden, { timeout: 1500 });
-    else window.setTimeout(einblenden, 300);
-
     window.addEventListener('scroll', planen, { passive: true });
     window.addEventListener('resize', neuVermessen, { passive: true });
     window.addEventListener('load', neuVermessen, { once: true });
@@ -471,11 +390,5 @@
     }
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(neuVermessen);
-    }
-    if (reduced.addEventListener) {
-        reduced.addEventListener('change', function () {
-            if (reduced.matches && messtafel) messtafel.setAttribute('data-st-gesehen', '');
-            planen();
-        });
     }
 })();

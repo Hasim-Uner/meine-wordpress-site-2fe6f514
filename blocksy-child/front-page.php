@@ -421,9 +421,9 @@ get_header();
 			<h2 class="st-h2" id="strecke-h">Sechs Stationen vom ersten Klick bis zum Auftrag. An jeder kann ein Kunde verloren gehen.</h2>
 			<p class="st-vorspann">Anfragen, die nie ankommen, stehen in keinem Bericht. Darum sieht eine Website oft gesund aus, während sie Interessenten verliert. Zu jeder Station steht hier, was dort bricht und was ich dagegen baue.</p>
 			<?php // #angebot-funnel: frueherer Anker des Angebots "Anfragestrecken", von CRO-Links im ganzen Theme verlinkt. ?>
-			<ol class="st-stationen" id="angebot-funnel" data-st-stationen>
+			<ol class="st-stationen" id="angebot-funnel" data-st-stationen data-motion="linie" data-motion-track>
 				<?php foreach ( $stations as $i => $station ) : ?>
-					<li><details class="st-station" name="station"<?php echo 0 === $i ? ' open' : ''; ?>>
+					<li data-motion-step><details class="st-station" data-motion="rueckmeldung" name="station"<?php echo 0 === $i ? ' open' : ''; ?>>
 						<summary id="station-<?php echo esc_attr( $station['slug'] ); ?>"><span class="st-station__nr"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><span class="st-station__name"><?php echo esc_html( $station['name'] ); ?></span><span class="st-station__teaser"><?php echo esc_html( $station['teaser'] ); ?></span></summary>
 						<div class="st-station__detail" id="station-<?php echo esc_attr( $station['slug'] ); ?>-detail">
 							<div><p class="st-klein-label">Was bricht</p><p><?php echo esc_html( $station['bricht'] ); ?></p></div>
@@ -533,7 +533,7 @@ get_header();
 					<div class="st-vergleich"><div class="st-vergleich__kopf"><span>Gekaufte Portal-Anfrage vorher</span><strong><?php echo $zahl( hu_e3_metric( 'cpl_before' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?></strong></div><div class="st-balken" aria-hidden="true"><i style="--st-anteil: 1"></i></div></div>
 					<div class="st-vergleich st-vergleich--nach"><div class="st-vergleich__kopf"><span>Eigene Anfrage <?php echo esc_html( $e3['cpl_reached_label'] ); ?></span><strong><?php echo $zahl( hu_e3_metric( 'cpl_after' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?></strong></div><div class="st-balken" aria-hidden="true"><i style="--st-anteil: <?php echo esc_attr( (string) $cpl_ratio ); ?>"></i></div></div>
 					<div class="st-skala" aria-hidden="true"><?php foreach ( range( 0, 3 ) as $tick ) : ?><span style="--st-position: <?php echo esc_attr( (string) ( $tick / 3 * 100 ) ); ?>%"><?php echo esc_html( hu_format_eur( $cpl_before * $tick / 3 ) ); ?></span><?php endforeach; ?></div>
-					<dl class="st-kennzahlen">
+					<dl class="st-kennzahlen" data-motion="aufbau" data-motion-stagger>
 						<div><dt><?php echo esc_html( hu_e3_metric( 'cpl_reduction', 'label' ) ); ?></dt><dd><span class="st-kennzahl"><?php echo $zahl( $cpl_drop ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?></span></dd></div>
 						<div><dt>Anfragen insgesamt in <?php echo esc_html( hu_e3_metric( 'timeframe', 'display_dative' ) ); ?></dt><dd><span class="st-kennzahl"><?php echo esc_html( hu_e3_metric( 'lead_count' ) ); ?></span></dd></div>
 						<div><dt><?php echo esc_html( hu_e3_metric( 'sales_conversion', 'label' ) ); ?></dt><dd><span class="st-kennzahl"><?php echo $zahl( hu_e3_metric( 'sales_conversion' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?></span></dd></div>
@@ -666,7 +666,7 @@ get_header();
 		<?php echo $marke( '08', 'Fragen' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
 		<div class="st-inhalt st-zweispaltig">
 			<h2 class="st-h2" id="fragen-h">Häufige Fragen vor dem Projektstart</h2>
-			<div class="fragen">
+			<div class="fragen" data-motion="rueckmeldung">
 				<?php foreach ( $faqs as $faq ) : ?>
 					<details name="home-faq">
 						<summary><?php echo esc_html( $faq['q'] ); ?></summary>
