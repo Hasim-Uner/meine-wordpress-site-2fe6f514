@@ -625,7 +625,7 @@ get_header();
 						$answer_parts = $link ? explode( $link['label'], $answer, 2 ) : [];
 						?>
 						<details name="agentur-faq">
-							<summary data-track-action="agentur_faq_open" data-track-label="<?php echo esc_attr( (string) ( $index + 1 ) ); ?>" data-track-category="engagement" data-track-section="agentur_faq"><span><?php echo esc_html( $question ); ?></span><span class="agentur-faq-plus" aria-hidden="true">+</span></summary>
+							<summary data-track-action="agentur_faq_open" data-track-label="<?php echo esc_attr( (string) ( $index + 1 ) ); ?>" data-track-category="engagement" data-track-section="agentur_faq"><?php echo esc_html( $question ); ?></summary>
 							<p class="antwort"><?php
 								if ( 2 === count( $answer_parts ) ) {
 									echo esc_html( $answer_parts[0] );
