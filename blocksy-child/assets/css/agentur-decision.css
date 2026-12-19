@@ -898,12 +898,10 @@
 }
 
 .agentur-decision .agentur-fragen summary {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
-  gap: var(--s2);
   min-height: 52px;
-  padding-block: var(--s2);
+  padding: var(--s2) var(--s4) var(--s2) 0;
   color: var(--tinte);
   font-weight: 500;
   cursor: pointer;
@@ -912,18 +910,7 @@
 
 .agentur-decision .agentur-fragen summary::-webkit-details-marker { display: none; }
 
-.agentur-decision .agentur-faq-plus {
-  display: inline-grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  font: 400 1.25rem/1 var(--mono);
-  color: var(--stempel);
-  transition: transform var(--t-norm) var(--ease-aus);
-}
-
 .agentur-decision .agentur-fragen details[open] summary { color: var(--stempel); }
-.agentur-decision .agentur-fragen details[open] .agentur-faq-plus { transform: rotate(45deg); }
 
 .agentur-decision .agentur-fragen .antwort {
   max-width: 64ch;
