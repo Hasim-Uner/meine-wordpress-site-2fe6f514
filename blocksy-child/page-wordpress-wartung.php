@@ -55,7 +55,7 @@ get_header();
 			</div>
 
 			<div class="wartung-vorschau">
-				<div class="tafel tafel--graphit wartung-demo">
+				<div class="tafel tafel--graphit wartung-demo" data-motion="linie">
 					<div class="wartung-demo__kopf">
 						<span class="mono">Interaktives Beispiel</span>
 						<span class="wartung-demo__online">Website erreichbar</span>
@@ -102,7 +102,7 @@ get_header();
 		<div class="blatt">
 			<h2 class="kopf" id="wartung-preis-titel">Wartungsvertrag für Website oder Shop</h2>
 			<p class="vorspann">Monatlicher Festpreis. Den Anfrage-Test und den privaten Monatsbericht bekommen Sie in beiden Varianten.</p>
-			<div class="wartung-pakete__raster">
+			<div class="wartung-pakete__raster" data-motion="aufbau" data-motion-stagger>
 				<article class="tafel wartung-paket">
 					<h3>WordPress-Website</h3>
 					<p class="wartung-paket__preis"><strong><?php echo esc_html( $price ); ?></strong><span>netto / Monat</span></p>
@@ -191,7 +191,7 @@ get_header();
 				<h2 class="kopf leise" id="wartung-fragen-titel">Häufige Fragen zur WordPress-Wartung</h2>
 				<p class="vorspann"><a class="satzlink" href="<?php echo esc_url( home_url( '/wordpress-wartung-kosten/' ) ); ?>" data-track-action="maintenance_to_cost_guide" data-track-category="internal_link" data-track-section="maintenance_faq">Ratgeber zu Wartungskosten und Eigenaufwand <span aria-hidden="true">→</span></a></p>
 			</div>
-			<div class="fragen" data-faq-group>
+			<div class="fragen" data-motion="rueckmeldung" data-faq-group>
 				<?php foreach ( hu_maintenance_faq_items() as $item ) : ?>
 					<details name="wartung-faq">
 						<summary><?php echo esc_html( $item['question'] ); ?></summary>
