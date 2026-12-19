@@ -77,23 +77,84 @@
 .wd li { padding-block: var(--s2); border-top: 1px solid var(--haar); }
 .wd li::marker { font: var(--mono-l) var(--mono); color: var(--stempel); }
 .wd li strong { display: block; margin-bottom: var(--s0); }
-.wd dl { margin: var(--s3) 0; }
-.wd dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1); padding-block: var(--s2); border-bottom: 1px solid var(--haar); }
-.wd dt { font-weight: 500; }
-.wd dd { margin: 0; color: var(--stempel); white-space: nowrap; font-weight: 700; }
+.wd #domdar dl { margin: var(--s3) 0; }
+.wd #domdar dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1); padding-block: var(--s2); border-bottom: 1px solid var(--haar); }
+.wd #domdar dt { font-weight: 500; }
+.wd #domdar dd { margin: 0; color: var(--stempel); white-space: nowrap; font-weight: 700; }
+
+/* Preisblatt: ein Bezug, drei Beträge, gemeinsame rechte Kante. */
+.wd #kosten .wd-amount { white-space: nowrap; }
+.wd .wd-quote {
+  padding: var(--s3);
+  border-radius: var(--r1);
+  font-variant-numeric: tabular-nums;
+}
+.wd-quote h3 { color: var(--tinte); }
+.wd-quote p { color: var(--grau); font-size: var(--grad-klein); text-wrap: pretty; }
+.wd-quote p:last-child { margin-bottom: 0; }
+.wd-quote dl { margin: var(--s3) 0; border-bottom: 1px solid var(--haar); }
+.wd-quote dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: var(--s1);
+  align-items: baseline;
+  padding-block: var(--s2);
+  border-top: 1px solid var(--haar);
+}
+.wd-quote dt { font-weight: 500; }
+.wd-quote dd {
+  margin: 0;
+  color: var(--stempel);
+  white-space: nowrap;
+  font: 500 var(--grad-text) var(--mono);
+  letter-spacing: -.04em;
+}
 .wd .wd-close .wd-split { align-items: center; padding-block: var(--s5); }
 .wd-close img { max-width: 23rem; justify-self: center; }
-.wd-faq details + details { border-top: 1px solid var(--haar); }
-.wd-faq summary { position: relative; display: block; cursor: pointer; padding: var(--s2) var(--s4) var(--s2) 0; min-height: 44px; }
+/* Die Nummer ist ein optisches Register, der native Schalter trägt den Zustand. */
+.wd-faq { border-top: 1px solid var(--haar); counter-reset: frage; }
+.wd-faq details { counter-increment: frage; border-bottom: 1px solid var(--haar); }
+.wd-faq details:first-child { border-top: 1px solid var(--strich); }
+.wd-faq summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--s4) 1fr;
+  cursor: pointer;
+  padding: var(--s2) var(--s3) var(--s2) 0;
+  min-height: 44px;
+  align-items: baseline;
+}
 .wd-faq summary::-webkit-details-marker { display: none; }
-.wd-faq summary h3 { margin: 0; line-height: 1.3; }
-.wd-faq summary::after { content: "+"; position: absolute; right: 0; top: var(--s2); color: var(--stempel); font: 1.5rem var(--mono); }
-.wd-faq details[open] summary::after { content: "−"; }
+.wd-faq summary span::before {
+  content: counter(frage, decimal-leading-zero);
+  font: 500 var(--mono-l) var(--mono);
+  color: var(--stempel);
+}
+.wd-faq summary h3 { margin: 0; line-height: 1.3; text-wrap: balance; }
+.wd-faq summary::before, .wd-faq summary::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: var(--s2);
+  height: 2px;
+  background: var(--stempel);
+}
+.wd-faq summary::after { transform: rotate(90deg); }
+.wd-faq details[open] summary::after { transform: none; }
+.wd-faq details[open] h3 { color: var(--stempel); }
 .wd-faq summary:focus-visible { outline: 2px solid var(--stempel); outline-offset: 2px; }
-.wd-faq details p { padding-bottom: var(--s2); }
-@media (prefers-reduced-motion: no-preference) {
-  .wd-samples input:checked + label + figure { animation: wd-print-in .35s ease-out; }
-  @keyframes wd-print-in { from { opacity: .4; transform: translateY(var(--s1)); } }
+.wd-faq details p { padding: 0 var(--s2) var(--s1) var(--s4); max-width: 62ch; text-wrap: pretty; }
+.wd-faq .satzlink, .wd-quote .satzlink { text-underline-offset: .2em; }
+.wd .domdar-motiv span { animation: none; }
+.wd :is(.tun, .textlink, .satzlink) { transition: none; }
+@media (hover: hover) and (pointer: fine) {
+  .wd-faq summary:hover h3 { color: var(--stempel); }
+}
+@media (max-width: 520px) {
+  .wd .wd-quote { padding: var(--s2); }
+  .wd-quote dt { font-size: var(--grad-klein); hyphens: auto; }
+  .wd-quote dd { font-size: var(--mono-l); }
 }
 @media (max-width: 860px) {
   .wd .wd-cover, .wd .wd-split, .wd-ngo, .wd-samples input:checked + label + figure {
@@ -126,7 +187,7 @@
   align-items: start;
   margin-top: var(--s4);
 }
-.wd-stage { position: sticky; top: max(calc(var(--leiste-h) + var(--s1)), 16svh); }
+.wd-sequence[data-step] .wd-stage { position: sticky; top: max(calc(var(--leiste-h) + var(--s1)), 16svh); }
 .wd-scene {
   position: relative;
   isolation: isolate;
@@ -136,13 +197,6 @@
   background: var(--tinte);
 }
 .wd-scene img { height: 100%; object-fit: cover; }
-.wd-scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, var(--tinte), transparent);
-  opacity: .8;
-}
 .wd-frame {
   position: absolute;
   z-index: 1;
@@ -171,6 +225,11 @@
   letter-spacing: -.02em;
 }
 .wd-search svg { color: var(--stempel); }
+.wd-project {
+  inset: auto auto 7% 7%;
+  padding: 5%;
+  background: var(--tinte);
+}
 .wd-project svg { vertical-align: middle; }
 .wd-project b { padding: var(--s1) var(--s2); background: var(--papier); color: var(--tinte); }
 .wd-brief, .wd-order { inset: auto 7% 9%; background: var(--papier); color: var(--tinte); padding: 6%; gap: var(--s1); }
@@ -179,8 +238,8 @@
 .wd-sequence:not([data-step]) .wd-project,
 [data-step="1"] .wd-search, [data-step="2"] .wd-project,
 [data-step="3"] .wd-brief, [data-step="4"] .wd-order { opacity: 1; }
-.wd-meter { display: none; }
-.wd-ready .wd-meter { display: block; height: 4px; background: var(--haar); }
+.wd-meter { height: 4px; background: var(--haar); margin-top: var(--s1); }
+.wd-sequence:not([data-step]) .wd-meter { visibility: hidden; }
 .wd-meter span { display: block; height: 100%; background: var(--stempel); transform-origin: left; }
 [data-step="1"] .wd-meter span { transform: scaleX(.25); }
 [data-step="2"] .wd-meter span { transform: scaleX(.5); }
@@ -188,18 +247,20 @@
 .wd .wd-chapters { padding: 0; list-style: none; }
 .wd-chapters li { padding-block: var(--s3); }
 .wd-chapters h3 { letter-spacing: -.035em; }
-.wd-chapters .wd-current { border-color: var(--stempel); }
-.wd-chapters .wd-current h3 { color: var(--stempel); }
+[data-step="1"] li:first-child, [data-step="2"] li:nth-child(2),
+[data-step="3"] li:nth-child(3), [data-step="4"] li:nth-child(4) {
+  border-color: var(--stempel);
+}
 .wd-epilogue { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2); border-top: 1px solid var(--haar); padding-top: var(--s4); }
 .wd-epilogue p { font-size: clamp(1.6rem, 3.2vw, 3rem); line-height: 1.08; letter-spacing: -.045em; margin: 0; }
 @media (min-width: 861px) and (min-height: 620px) {
-  .wd-ready .wd-chapters li { min-height: 48svh; }
-  .wd-ready .wd-chapters li:last-child { min-height: 64svh; }
+  .wd-sequence[data-step] .wd-chapters li { min-height: 48svh; }
+  .wd-sequence[data-step] .wd-chapters li:last-child { min-height: 64svh; }
   .wd-scene { max-height: 66svh; }
 }
 @media (max-width: 860px) {
   .wd-sequence { grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
-  .wd-stage { position: static; }
+  .wd-sequence[data-step] .wd-stage { position: static; }
   .wd-scene { aspect-ratio: 1.6; }
   .wd-frame { gap: var(--s1); }
   .wd-chapters li { padding-block: var(--s2); }
@@ -207,7 +268,7 @@
   .wd-nav a { font-size: var(--mono-m); }
 }
 @media (max-width: 860px) and (min-height: 620px) {
-  .wd-ready .wd-stage {
+  .wd-sequence[data-step] .wd-stage {
     position: sticky;
     top: var(--leiste-h);
     z-index: 2;
@@ -215,32 +276,38 @@
     background: var(--papier);
   }
   .wd-scene { max-width: 62svh; margin-inline: auto; }
-  .wd-ready .wd-chapters li { min-height: 42svh; }
+  .wd-sequence[data-step] .wd-chapters li { min-height: 42svh; }
 }
 @media (max-height: 619px) {
-  .wd-stage { position: static; }
+  .wd-sequence[data-step] .wd-stage { position: static; }
 }
+/* Nur die Legende wechselt. Das Küchenfoto bleibt als Bezugspunkt stehen. */
 @media (prefers-reduced-motion: no-preference) {
-  .wd-frame { transition: opacity var(--t-norm) var(--ease-weich), transform var(--t-gross) var(--ease-aus); }
-  .wd-ready .wd-frame { transform: translateY(var(--s2)); }
-  [data-step="1"] .wd-search, [data-step="2"] .wd-project,
-  [data-step="3"] .wd-brief, [data-step="4"] .wd-order { transform: none; }
-  .wd-scene img, .wd-meter span { transition: transform var(--t-gross) var(--ease-aus); }
-  [data-step="1"] .wd-scene img { transform: scale(1.16); }
-  [data-step="3"] .wd-scene img { transform: scale(1.12) translateX(-4%); }
-  .wd-chapters h3 { transition: color var(--t-norm) var(--ease-weich); }
-  @supports (animation-timeline: view()) {
-    .wd :is(.wd-ngo img, .wd-close img, .wd-split > div:first-child, .wd-work .kopf, .wd-epilogue) {
-      animation: wd-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
+  .wd-sequence[data-step] .wd-frame { transition: opacity var(--t-norm) var(--ease-weich); }
+  .wd-sequence[data-step] .wd-meter span { transition: transform var(--t-norm) var(--ease-aus); }
+
+  /* Die Kapitel sind unterschiedlich lang. Die Leiste folgt derselben Lesekante
+     wie der Bildwechsel, sonst bleibt es bei den vier diskreten Schritten. */
+  @supports (animation-timeline: view()) and (timeline-scope: --kapitel) {
+    .wd-sequence[data-step] { timeline-scope: --kapitel; }
+    .wd-chapters { view-timeline: --kapitel block; view-timeline-inset: 59% 40%; }
+    .wd-sequence[data-step] .wd-meter span {
+      transition: none;
+      /* Einzelangaben erhalten die Zeitachse auch im Lightning-CSS-Build. */
+      animation-name: wd-weg;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --kapitel;
     }
-    .wd dl > div {
-      animation: wd-line linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 24%;
-    }
-    @keyframes wd-rise { from { opacity: .6; transform: translateY(var(--s3)); } }
-    @keyframes wd-line { from { transform: translateX(calc(-1 * var(--s2))); opacity: .65; } }
+    @keyframes wd-weg { from { transform: scaleX(.04); } to { transform: scaleX(1); } }
+  }
+
+  .wd-quote .wd-seen > div { animation: wd-zeile var(--t-norm) var(--ease-aus) backwards; }
+  .wd-seen[data-motion-stagger] > :nth-child(2) { animation-delay: calc(var(--t-norm) / 4); }
+  .wd-seen[data-motion-stagger] > :nth-child(3) { animation-delay: calc(var(--t-norm) / 2); }
+  @keyframes wd-zeile { from { transform: translateY(var(--s1)); } }
+
+  .wd:has(.wd-sequence[data-step]) [data-motion="rueckmeldung"] summary:not(:focus-visible)::after {
+    transition: transform var(--t-mikro) var(--ease-weich);
   }
 }

@@ -48,7 +48,7 @@ get_header();
 			<p class="gegenstand">Ein Beispiel aus dem Handwerk · Fiktives Küchenstudio</p>
 			<h2 class="kopf" id="wd-story-title">Eine Küche. <em>Zwei Perspektiven.</em></h2>
 			<p class="aufriss">Ihre Kundin möchte wissen, ob die Küche in ihren Altbau passt. Sie möchten wissen, welche Anfrage zum Auftrag wurde. So verbinde ich beide Seiten.</p>
-			<div class="wd-sequence">
+			<div class="wd-sequence" data-motion="linie">
 				<div class="wd-stage" aria-hidden="true">
 					<div class="wd-scene">
 						<img src="<?php echo esc_url( $images . 'webdesign-kueche.webp' ); ?>" width="1280" height="853" alt="" loading="lazy">
@@ -189,13 +189,13 @@ get_header();
 		<div>
 			<p class="gegenstand">Preisbeispiele · netto</p>
 			<h2 class="kopf" id="wd-price">Was kostet Webdesign <em>in Hannover?</em></h2>
-			<p>Bei mir beginnt eine neue WordPress-Website bei <?php echo esc_html( hu_freelancer_website_price( true ) ); ?>. Darin stecken das Grundsystem und die erste Hauptseite mit einem bewährten Layout in Ihren Farben und Schriften.</p>
+			<p>Bei mir beginnt eine neue WordPress-Website bei <span class="wd-amount"><?php echo esc_html( hu_freelancer_website_price( true ) ); ?></span>. Darin stecken das Grundsystem und die erste Hauptseite mit einem bewährten Layout in Ihren Farben und Schriften.</p>
 			<a class="tun" href="<?php echo esc_url( $offer ); ?>" data-track-action="webdesign_calculate" data-track-category="navigation" data-track-section="price">Preis und Bauzeit berechnen →</a>
 		</div>
-		<div>
+		<div class="wd-quote tafel">
 			<h3>Ein Beispiel mit vier Seiten</h3>
 			<p>Eine Hauptseite und drei Standardseiten, etwa Leistungen, Team und Kontakt. Sie liefern die Texte.</p>
-			<dl>
+			<dl data-motion="aufbau" data-motion-stagger>
 				<?php
 				$variants = [
 					'Neubau mit Basisgestaltung' => hu_website_quote( 4 ),
@@ -213,7 +213,7 @@ get_header();
 			<p>Nur die Betreuung wechselt? Dann prüfe ich bei einer <a class="satzlink" href="<?php echo esc_url( hu_get_commercial_route( 'takeover' ) ); ?>" data-track-action="webdesign_takeover" data-track-category="navigation" data-track-section="price">WordPress-Übernahme</a>, was bleiben kann.</p>
 		</div>
 	</section>
-	<section class="blatt wd-split wd-faq" aria-labelledby="fragen">
+	<section class="blatt wd-split wd-faq" data-motion="rueckmeldung" aria-labelledby="fragen">
 		<div>
 			<p class="gegenstand">Häufige Fragen</p>
 			<h2 class="kopf" id="fragen">Vor dem <em>Entwurf.</em></h2>
@@ -221,7 +221,7 @@ get_header();
 		<div>
 			<?php foreach ( hu_webdesign_faq_items() as $item ) : ?>
 				<details name="wd-fragen">
-					<summary><h3><?php echo esc_html( $item['question'] ); ?></h3></summary>
+					<summary><span aria-hidden="true"></span><h3><?php echo esc_html( $item['question'] ); ?></h3></summary>
 					<p><?php
 					$answer = esc_html( $item['answer'] );
 					if ( isset( $item['anchor'] ) ) {

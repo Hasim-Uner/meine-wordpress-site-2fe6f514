@@ -1,42 +1,32 @@
-/* Der Text bleibt die Quelle. Die Illustration folgt dem nächsten Kapitel. */
+/* Nur die Illustration folgt der Lesekante. Die Preise erscheinen einmal. */
 (() => {
-  const story = document.querySelector('.wd-sequence');
-  if (!story || !('IntersectionObserver' in window)) return;
+  const story = document.querySelector('.wd-sequence[data-motion="linie"]');
+  if (!story || !window.IntersectionObserver || navigator.connection?.saveData) return;
 
-  const chapters = [...story.querySelectorAll('.wd-chapters li')];
-  const stage = story.querySelector('.wd-stage');
-  let frame = 0;
-  let active = -1;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches) return;
 
-  function update() {
-    frame = 0;
-    const screen = stage.getBoundingClientRect();
-    const stacked = screen.width > story.clientWidth * 0.8;
-    const line = stacked ? Math.max(innerHeight * 0.54, screen.bottom + (innerHeight - screen.bottom) * 0.4) : innerHeight * 0.52;
-    let next = 0;
-    chapters.forEach((chapter, i) => {
-      if (chapter.getBoundingClientRect().top <= line) next = i;
-    });
-    if (next === active) return;
-    active = next;
-    story.dataset.step = String(active + 1);
-    chapters.forEach((chapter, i) => chapter.classList.toggle('wd-current', i === active));
-  }
-
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(update);
-  }
-
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      window.addEventListener('scroll', schedule, { passive: true });
-      window.addEventListener('resize', schedule);
-      schedule();
-    } else {
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
+  const chapters = [...story.querySelectorAll('li')];
+  const prices = document.querySelector('.wd-quote [data-motion="aufbau"]');
+  const observer = new IntersectionObserver(entries => {
+    if (reduce.matches) return;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      if (entry.target === prices) {
+        prices.classList.add('wd-seen');
+        observer.unobserve(prices);
+      } else {
+        story.dataset.step = chapters.indexOf(entry.target) + 1;
+      }
     }
-  }).observe(story);
-  story.classList.add('wd-ready');
-  update();
+  }, { rootMargin: '-59% 0px -40%' });
+
+  chapters.forEach(item => observer.observe(item));
+  if (prices) observer.observe(prices);
+  story.dataset.step = 1;
+  reduce.addEventListener?.('change', () => {
+    observer.disconnect();
+    prices?.classList.remove('wd-seen');
+    delete story.dataset.step;
+  }, { once: true });
 })();
