@@ -546,7 +546,7 @@
          *      .nx-reveal.nx-visible { opacity:1; transform:translateY(0); }
          */
         initReveal: function (selector) {
-            selector = selector || '.nx-reveal, .reveal, .reveal-stagger, .agentur-decision .auf';
+            selector = selector || '.nx-reveal, .reveal, .reveal-stagger';
             var elements = document.querySelectorAll(selector);
             if (!elements.length) return;
 
@@ -585,9 +585,6 @@
                     return;
                 }
 
-                if (el.classList.contains('auf') && el.closest('.agentur-decision')) {
-                    el.classList.add('agentur-reveal-ready');
-                }
                 observer.observe(el);
             });
         },

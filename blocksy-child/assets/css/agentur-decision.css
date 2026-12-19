@@ -461,26 +461,19 @@
 .agentur-decision .agentur-index a {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(7rem, .45fr) minmax(0, 1.1fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, .45fr) minmax(0, 1.6fr) auto;
   align-items: baseline;
-  gap: var(--s3);
+  gap: var(--s0) var(--s3);
   padding-block: var(--s3);
   border-bottom: 1px solid var(--haar);
   color: var(--grau);
   text-decoration: none;
 }
 
-.agentur-decision .agentur-index a::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 1px;
-  background: var(--stempel);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.agentur-decision .agentur-index a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+.agentur-decision .agentur-index .agentur-label { grid-row: span 2; }
+.agentur-decision .agentur-index strong + span { grid-area: 2 / 2; max-width: 56ch; }
+.agentur-decision .agentur-index-pfeil { grid-area: 1 / 3; }
+.agentur-decision .agentur-index a:is(:hover, :focus-visible) { border-color: var(--stempel); }
 
 .agentur-decision .agentur-index strong {
   color: var(--tinte);
@@ -491,8 +484,6 @@
   justify-self: end;
   color: var(--stempel);
 }
-
-.agentur-decision .agentur-index a:is(:hover, :focus-visible) .agentur-index-pfeil { transform: translateX(4px); }
 
 .agentur-decision :is(.agentur-shop, .agentur-faq, .agentur-abschluss) {
   display: grid;
@@ -594,13 +585,14 @@
 
 .agentur-decision .agentur-fragen summary::-webkit-details-marker { display: none; }
 
-.agentur-decision .agentur-fragen summary span {
-  color: var(--stempel);
-  text-align: center;
+.agentur-decision .agentur-fragen summary span { display: none; }
+.agentur-decision .agentur-fragen summary { padding-right: var(--s3); }
+.agentur-decision .agentur-fragen details[open] summary { color: var(--stempel); }
+.agentur-decision .agentur-faq-kopf p:not(.agentur-label) {
+  border-top: 1px solid var(--haar);
+  padding-top: var(--s2);
+  font-size: var(--grad-klein);
 }
-
-.agentur-decision .agentur-fragen details[open] summary span { transform: rotate(45deg); }
-
 .agentur-decision .agentur-fragen .antwort {
   max-width: 64ch;
   margin-bottom: var(--s3);
@@ -625,42 +617,9 @@
 .agentur-decision .agentur-abschluss p { max-width: 54ch; }
 .agentur-decision .agentur-abschluss .agentur-metazeile { margin-top: var(--s3); }
 
-/* Nur bei verfügbarer, aktivierter Beobachtung bleibt ein Element zunächst zurückgesetzt. */
-@media (prefers-reduced-motion: no-preference) {
-  .agentur-decision .agentur-reveal-ready {
-    transition: opacity 600ms var(--ease-aus), transform 600ms var(--ease-aus);
-  }
-
-  .agentur-decision .agentur-reveal-ready:not(.is-visible, :focus-within) {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: none;
-  }
-
-  .agentur-decision .agentur-szene:nth-child(2) { transition-delay: 60ms; }
-  .agentur-decision .agentur-szene:nth-child(3) { transition-delay: 120ms; }
-
-  .agentur-decision .agentur-strecke :is(.agentur-stationen, .agentur-klammer)::before {
-    transform-origin: left;
-    transition: transform 600ms var(--ease-aus);
-  }
-
-  .agentur-decision .agentur-strecke.agentur-reveal-ready:not(.is-visible) :is(.agentur-stationen, .agentur-klammer)::before {
-    transform: scaleX(0);
-  }
-
-  .agentur-decision .agentur-index a::after,
-  .agentur-decision .agentur-index-pfeil { transition: transform var(--t-norm) var(--ease-aus); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .agentur-decision .agentur-reveal-ready {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .agentur-decision .agentur-index a:is(:hover, :focus-visible) .agentur-index-pfeil { transform: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .agentur-decision[data-motion-ready] .agentur-index-pfeil { transition: transform var(--t-norm) var(--ease-aus); }
+  .agentur-decision[data-motion-ready] .agentur-index a:hover .agentur-index-pfeil { transform: translateX(3px); }
 }
 
 @media (max-width: 1000px) {
@@ -686,7 +645,8 @@
     gap: var(--s1) var(--s2);
   }
 
-  .agentur-decision .agentur-index .agentur-label { grid-column: 1 / -1; }
+  .agentur-decision .agentur-index .agentur-label { grid-area: 1 / 1 / auto / -1; }
+  .agentur-decision .agentur-index strong + span { grid-area: 3 / 1 / auto / -1; }
   .agentur-decision .agentur-index-pfeil { grid-area: 2 / 2; }
 }
 

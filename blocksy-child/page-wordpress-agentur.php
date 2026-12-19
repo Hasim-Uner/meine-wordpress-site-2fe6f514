@@ -216,7 +216,7 @@ get_header();
 
 	<section id="belege" aria-labelledby="belege-titel" data-track-section="agentur_proof">
 		<div class="agentur-breite">
-			<div class="agentur-kopfzeile auf">
+			<div class="agentur-kopfzeile">
 				<div>
 					<p class="agentur-label">01 · Beleg</p>
 					<h2 id="belege-titel">Ein Ansprechpartner, der auch die Kampagne versteht.</h2>
@@ -224,7 +224,7 @@ get_header();
 				<p>Fehlen passende Anfragen, liegt die Ursache selten nur in der Anzeige oder nur auf der Website. Meist liegt sie dazwischen: bei der Erwartung, die eine Anzeige weckt, einer Information, die auf der Seite fehlt, oder einem Formular, das die falschen Fragen stellt. Diese Strecke prüfe und baue ich als eine Person.</p>
 			</div>
 
-			<figure class="agentur-strecke auf" aria-label="Von der Anzeige bis zum Rückruf. Häufig gibt es Übergaben zwischen Kampagne, Webentwicklung, Tracking und Vertrieb. Hier betreut Haşim Üner die Strecke mit Ihrem Vertrieb.">
+			<figure class="agentur-strecke" aria-label="Von der Anzeige bis zum Rückruf. Häufig gibt es Übergaben zwischen Kampagne, Webentwicklung, Tracking und Vertrieb. Hier betreut Haşim Üner die Strecke mit Ihrem Vertrieb.">
 				<?php foreach ( [ 'Häufig', 'Hier' ] as $row_label ) : ?>
 					<?php $direct = 'Hier' === $row_label; ?>
 					<div class="agentur-strecke-reihe<?php echo $direct ? ' agentur-strecke-direkt' : ''; ?>">
@@ -251,18 +251,18 @@ get_header();
 
 			<div class="agentur-projektphasen">
 				<h3 id="projektphasen-titel" class="agentur-phasen-titel">Was das im Projekt heißt</h3>
-				<div class="agentur-szenen">
-					<div class="agentur-szene auf">
+				<div class="agentur-szenen" data-motion="aufbau" data-motion-stagger>
+					<div class="agentur-szene">
 						<p class="agentur-label">Im ersten Gespräch</p>
 						<h4>Welche Anfragen sind wertvoll?</h4>
 						<p>Wir klären, welche Anfragen für Ihr Unternehmen wertvoll sind. Davon hängen Seitenaufbau und Formular ab.</p>
 					</div>
-					<div class="agentur-szene auf">
+					<div class="agentur-szene">
 						<p class="agentur-label">Beim Bau</p>
 						<h4>Das Formular fragt, was der Vertrieb braucht.</h4>
 						<p>Das Formular fragt ab, was Ihr Vertrieb für den ersten Rückruf braucht. Die Messung zeigt, woher jede Anfrage kommt.</p>
 					</div>
-					<div class="agentur-szene auf">
+					<div class="agentur-szene">
 						<p class="agentur-label">Im Betrieb</p>
 						<h4>Änderung ohne Ticket.</h4>
 						<p>Ich sehe mir mit Ihrem Vertrieb konkrete Anfragen an und ändere Anzeige, Seite oder Formular selbst. Ohne Ticket zwischen zwei Teams.</p>
@@ -270,7 +270,7 @@ get_header();
 				</div>
 			</div>
 
-			<div class="agentur-fall agentur-dunkel auf">
+			<div class="agentur-fall agentur-dunkel">
 				<div class="agentur-fall-zahl">
 					<p class="agentur-label">Dokumentierter Fall</p>
 					<strong>−<?php echo esc_html( (string) HU_E3_CPL_REDUCTION_PERCENT ); ?><sup>%</sup></strong>
@@ -308,7 +308,7 @@ get_header();
 
 	<section id="vergleich" class="agentur-dunkel" aria-labelledby="vergleich-titel" data-track-section="agentur_comparison">
 		<div class="agentur-breite">
-			<div class="agentur-kopfzeile auf">
+			<div class="agentur-kopfzeile">
 				<div>
 					<p class="agentur-label">02 · Größere Agentur oder direkt</p>
 					<h2 id="vergleich-titel">Nicht das Etikett entscheidet. Ihr Projekt entscheidet.</h2>
@@ -316,7 +316,7 @@ get_header();
 				<p>Jede Übergabe kostet Kontext. Manche Projekte brauchen trotzdem ein großes Team. So sehen Sie, welches Modell Ihr Risiko senkt.</p>
 			</div>
 
-			<table class="agentur-tabelle auf" role="table" aria-labelledby="vergleich-titel">
+			<table class="agentur-tabelle" role="table" aria-labelledby="vergleich-titel">
 				<thead role="rowgroup">
 					<tr role="row">
 						<th scope="col" role="columnheader">Anforderung</th>
@@ -341,7 +341,7 @@ get_header();
 				</tbody>
 			</table>
 
-			<div class="agentur-vergleich-grenze auf">
+			<div class="agentur-vergleich-grenze">
 				<p class="agentur-label">Nicht passend</p>
 				<div>
 					<p>Große Shops, reine Design-Relaunches, 24/7-Bereitschaft, mehrere volle Teams parallel. Dafür ist eine größere Agentur die bessere Wahl.</p>
@@ -353,7 +353,7 @@ get_header();
 
 	<section id="zusammenarbeit" aria-labelledby="zusammenarbeit-titel" data-track-section="agentur_collaboration">
 		<div class="agentur-breite">
-			<div class="agentur-kopfzeile auf">
+			<div class="agentur-kopfzeile">
 				<div>
 					<p class="agentur-label">03 · Leistungen</p>
 					<h2 id="zusammenarbeit-titel">Was ich für Unternehmen in Hannover baue.</h2>
@@ -362,7 +362,7 @@ get_header();
 			</div>
 
 			<nav aria-label="Leistungen">
-				<ul class="agentur-index auf">
+				<ul class="agentur-index" data-motion="rueckmeldung">
 					<?php foreach ( $services as $service ) : ?>
 						<li>
 							<a href="<?php echo esc_url( $service['url'] ?? hu_get_commercial_route( $service['key'] ) ); ?>" data-track-action="<?php echo esc_attr( $service['track'] ); ?>" data-track-category="internal_link">
@@ -384,7 +384,7 @@ get_header();
 
 	<section id="woocommerce" aria-labelledby="woocommerce-titel" data-track-section="agentur_woocommerce">
 		<div class="agentur-breite agentur-shop">
-			<div class="auf">
+			<div>
 				<p class="agentur-label">04 · Arbeit am Bestand</p>
 				<h2 id="woocommerce-titel">Bestehende WooCommerce-Shops weiterentwickeln.</h2>
 				<p>Ihr Shop läuft bereits. Ich prüfe, ob Käufe korrekt gemessen werden, behebe technische Hürden in Warenkorb und Checkout und übernehme die Wartung. Änderungen werden vor dem Livegang auf Staging geprüft.</p>
@@ -393,7 +393,7 @@ get_header();
 					<a class="tun still" href="<?php echo esc_url( $shop_contact_url ); ?>" data-track-action="cta_agentur_woocommerce_project" data-track-category="lead_gen">Bestehenden Shop prüfen lassen <span class="pf" aria-hidden="true">→</span></a>
 				</div>
 			</div>
-			<ul class="agentur-pruefliste auf" aria-label="Was ich am Shop prüfe">
+			<ul class="agentur-pruefliste" aria-label="Was ich am Shop prüfe">
 				<li>Werden Käufe korrekt gemessen?</li>
 				<li>Wo hakt es in Warenkorb und Checkout?</li>
 				<li>Änderungen zuerst auf Staging</li>
@@ -404,7 +404,7 @@ get_header();
 
 	<section id="hannover" aria-labelledby="hannover-titel" data-track-section="agentur_local">
 		<div class="agentur-breite">
-			<div class="agentur-kopfzeile auf">
+			<div class="agentur-kopfzeile">
 				<div>
 					<p class="agentur-label">05 · Lokal erreichbar</p>
 					<h2 id="hannover-titel">Vor Ort, wenn es hilft. Remote, wenn es reicht.</h2>
@@ -412,7 +412,7 @@ get_header();
 				<p>Sitz in Pattensen bei Hannover. Workshops und Reviews vor Ort nach Vereinbarung, auch in Hildesheim, Braunschweig, Wolfsburg und Celle. Entwicklung, Tracking und Abstimmung laufen remote, im ganzen DACH-Raum.</p>
 			</div>
 
-			<p class="agentur-orte auf" role="group" aria-label="Vor Ort in <?php echo esc_attr( implode( ', ', $places ) ); ?>">
+			<p class="agentur-orte" role="group" aria-label="Vor Ort in <?php echo esc_attr( implode( ', ', $places ) ); ?>">
 				<?php foreach ( $places as $index => $place ) : ?>
 					<?php if ( $index > 0 ) : ?>
 						<span class="agentur-ort-trenner" aria-hidden="true">·</span>
@@ -421,7 +421,7 @@ get_header();
 				<?php endforeach; ?>
 			</p>
 
-			<dl class="agentur-ort-fakten auf">
+			<dl class="agentur-ort-fakten">
 				<div><dt class="agentur-label">Sitz</dt><dd>Pattensen bei Hannover</dd></div>
 				<div><dt class="agentur-label">Vor Ort</dt><dd>Region Hannover und Niedersachsen</dd></div>
 				<div><dt class="agentur-label">Remote</dt><dd>Deutschland, Österreich, Schweiz</dd></div>
@@ -439,7 +439,7 @@ get_header();
 
 			<?php if ( ! empty( $faqs ) ) : ?>
 				<?php // name= öffnet immer nur eine Antwort; data-faq-group ist der JS-Rückfall in nexus-core.js. ?>
-				<div class="agentur-fragen auf" data-faq-group>
+				<div class="agentur-fragen" data-motion="rueckmeldung" data-faq-group>
 					<?php foreach ( $faqs as $index => $item ) : ?>
 						<?php
 						$question = isset( $item['question'] ) ? (string) $item['question'] : '';
@@ -470,8 +470,8 @@ get_header();
 
 	<section id="anfrage" class="agentur-dunkel" aria-labelledby="anfrage-titel" data-track-section="agentur_final_cta">
 		<div class="agentur-breite agentur-abschluss">
-			<img class="auf" src="<?php echo esc_url( $portrait_src ); ?>" width="768" height="960" loading="lazy" decoding="async" alt="">
-			<div class="auf">
+			<img src="<?php echo esc_url( $portrait_src ); ?>" width="768" height="960" loading="lazy" decoding="async" alt="">
+			<div>
 				<p class="agentur-label">Nächster Schritt</p>
 				<h2 id="anfrage-titel">Nicht die größte Struktur gewinnt. Die passende.</h2>
 				<p>Drei Angaben reichen: Website, Ziel, Engpass. Sie bekommen eine klare Einordnung. Auch ein Nein, wenn ein größeres Team besser passt.</p>
