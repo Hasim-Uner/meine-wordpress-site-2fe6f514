@@ -41,7 +41,7 @@ $scenarios = [
 
 get_header();
 ?>
-<div id="primary" class="doku wartung" data-track-page="wordpress_maintenance">
+<div id="primary" class="doku wartung" data-motion-page data-track-page="wordpress_maintenance">
 	<header class="kopfteil" id="hero" data-track-section="maintenance_hero">
 		<div class="blatt wartung-einstieg">
 			<div class="wartung-einstieg__text">

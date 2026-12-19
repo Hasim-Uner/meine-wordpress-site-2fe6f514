@@ -23,7 +23,7 @@ $request = hu_get_contact_intake_url( 'project', 'website' );
 $offer   = hu_get_commercial_route( 'website' ) . '#angebot';
 get_header();
 ?>
-<div class="doku wd" data-track-page="webdesign_hannover">
+<div class="doku wd" data-motion-page data-track-page="webdesign_hannover">
 	<header class="blatt wd-cover">
 		<div>
 			<p class="gegenstand">Haşim Üner · WordPress &amp; Design</p>
@@ -76,22 +76,22 @@ get_header();
 					<div class="wd-meter"><span></span></div>
 				</div>
 				<ol class="wd-chapters" role="list">
-					<li>
+					<li data-motion-step>
 						<p class="gegenstand">01 / Suche</p>
 						<h3>„Kommen Sie auch nach Garbsen?“</h3>
 						<p>Die Kundin sucht nach einer Einbauküche für ihren Altbau. Ich gebe dieser Leistung eine eigene Seite. Im Titel steht, worum es geht. Gleich beim ersten Projekt sieht sie, wo das Studio plant und montiert.</p>
 					</li>
-					<li>
+					<li data-motion-step>
 						<p class="gegenstand">02 / Gestaltung</p>
 						<h3>Ein Foto macht Lust. Ein Detail gibt Sicherheit.</h3>
 						<p>Die Eiche gefällt ihr. Aber was passiert mit der schiefen Wand? Neben dem Foto zeige ich, wie der Tischler die Schränke eingepasst hat. Auch auf dem Handy bleibt genau dieser Ausschnitt sichtbar.</p>
 					</li>
-					<li>
+					<li data-motion-step>
 						<p class="gegenstand">03 / Anfrage</p>
 						<h3>„Brauche ich schon alle Maße?“</h3>
 						<p>Für den ersten Termin genügen Ort und Rückrufwunsch. Den Grundriss kann sie mitschicken, wenn er vorliegt. Ich teste am Handy, ob die Anfrage mit und ohne Anhang beim richtigen Ansprechpartner ankommt.</p>
 					</li>
-					<li>
+					<li data-motion-step>
 						<p class="gegenstand">04 / Vertrieb und Messung</p>
 						<h3>Welche Seite bringt Aufträge?</h3>
 						<p>Das Studio trägt im CRM ein, ob aus dem Termin ein Auftrag wurde. Mit Einwilligung lässt sich der Abschluss der Einstiegsseite zuordnen. Kommen über Altbauküchen viele Aufträge, lohnt sich vielleicht eine eigene Seite für kleine Küchen mit Dachschrägen.</p>

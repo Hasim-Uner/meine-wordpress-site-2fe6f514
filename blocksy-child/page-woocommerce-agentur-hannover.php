@@ -55,7 +55,7 @@ $stages = [
 
 get_header();
 ?>
-<div class="doku shop-h" data-track-page="woocommerce_agentur_hannover">
+<div class="doku shop-h" data-motion-page data-track-page="woocommerce_agentur_hannover">
 	<header id="hero" class="blatt shop-cover">
 		<div>
 			<p class="shop-label">WooCommerce-Agentur Hannover · ein Entwickler, kein Team</p>

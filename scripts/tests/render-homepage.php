@@ -30,6 +30,7 @@ $asset = '/wp-content/themes/blocksy-child/';
 <?php echo nav_test_render( 'template-parts/site-footer.php' ); ?>
 <script src="<?php echo esc_attr( $asset ); ?>assets/js/leiste.js"></script>
 <script src="<?php echo esc_attr( $asset ); ?>assets/js/startseite-strecke.js"></script>
+<script src="<?php echo esc_attr( $asset ); ?>assets/js/motion.js"></script>
 <script src="<?php echo esc_attr( $asset ); ?>assets/js/glossary-links.js"></script>
 </body>
 </html>

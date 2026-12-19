@@ -378,7 +378,7 @@ get_header();
 ?>
 
 <?php // data-st-final grenzt die Homepage-Deltas von der gemeinsamen White-Label-Basis ab. ?>
-<div class="doku st" id="top" data-track-section="homepage" data-st data-st-final data-st-home>
+<div class="doku st" data-motion-page id="top" data-track-section="homepage" data-st data-st-final data-st-home>
 
 	<section class="st-abschnitt st-hero st-hero--messflaeche st-messflaeche tafel" id="klick" aria-labelledby="st-h1" data-st-abschnitt="01" data-track-section="hero" data-st-hero>
 		<?php echo $marke( '01', 'Klick' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
