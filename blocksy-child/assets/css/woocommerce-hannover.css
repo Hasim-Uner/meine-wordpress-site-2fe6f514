@@ -110,7 +110,7 @@
 }
 .shop-h .shop-cases li:first-child a:not(.tun) { padding-top: 0; }
 .shop-cases small { margin-top: var(--s1); }
-.shop-cases a::after, .shop-faq summary::after {
+.shop-cases a::after {
   content: "↘";
   position: absolute;
   right: 0;
@@ -178,7 +178,7 @@
 .shop-columns { align-items: start; grid-template-columns: repeat(2,1fr); margin-bottom: var(--s3); }
 .shop-columns p + p { margin: 0; }
 .shop-offers h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s0); }
-.shop-offers b { color: var(--stempel); font: 500 1rem var(--mono); }
+.shop-offers b { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; color: var(--stempel); font: 500 1rem var(--mono); }
 .shop-offers p { margin-top: var(--s1); color: var(--grau); }
 .shop-offers p + h3 { border-top: 1px solid var(--haar); margin-top: var(--s3); padding-top: var(--s3); }
 .shop-split .tun, .shop-person a { margin-top: var(--s3); }
@@ -192,8 +192,37 @@
 .shop-h #shop-url { flex: 1 1 13rem; min-width: 0; height: 3.25rem; border: 1px solid var(--grau); background: var(--papier); padding: var(--s1); font-size: 1rem; }
 .shop-contact small { color: var(--grau); text-transform: none; letter-spacing: normal; font-size: var(--grad-klein); }
 .shop-faq summary::-webkit-details-marker { display: none; }
-.shop-faq summary::after { content: "+"; }
-.shop-faq details[open] summary::after { content: "−"; }
+/* Einzelaufträge und Monatsbetrag teilen die rechte Preiskante. */
+.shop-h .shop-offers .shop-monat { border-top: 2px solid var(--strich); }
+.shop-offers .shop-monat b { background: var(--zone); padding: var(--s0) var(--s1); }
+.shop-h .shop-offers p { max-width: 55ch; text-wrap: pretty; }
+.shop-faq details[open] h3 { color: var(--stempel); }
+.shop-faq details[open] p {
+  margin-bottom: var(--s3);
+  padding: 0 0 0 var(--s2);
+  border-left: 2px solid var(--stempel);
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .shop-faq > div + div { padding-top: var(--s3); }
+  .shop-faq h2 { margin-top: var(--s1); }
+}
+@media (max-width: 1023px) {
+  .shop-h .shop-strecke[data-step]::after {
+    inset: 0 auto 0 0;
+    height: auto;
+    width: 2px;
+    transform-origin: top;
+    transform: scaleY(var(--fortschritt));
+    animation-name: none;
+    transition: transform var(--t-norm) var(--ease-aus);
+  }
+  @supports (animation-timeline: view()) {
+    .shop-h .shop-strecke[data-step]::after { animation-name: shop-kaufweg; transition: none; }
+    @keyframes shop-kaufweg { from { transform: scaleY(.04); } to { transform: scaleY(1); } }
+  }
+}
 .shop-faq details p { padding-bottom: var(--s3); }
 .shop-faq details:first-child summary { padding-top: 0; }
 @media (max-width: 899px) {
@@ -500,4 +529,8 @@ body:has(.shop-dialog[open]) {
   .shop-viewer.big .light {
     width: 35%;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-h .shop-strecke[data-step]::after { animation: none; transition: none; transform: none; }
 }

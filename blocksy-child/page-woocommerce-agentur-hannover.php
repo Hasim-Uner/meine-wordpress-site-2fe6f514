@@ -128,9 +128,9 @@ get_header();
 		<div class="blatt">
 			<p class="shop-label">Der Kaufweg · Beispiel Tischleuchte</p>
 			<h2 id="strecke">Was zwischen Klick und Kauf zählt</h2>
-			<ol class="shop-strecke" role="list">
+			<ol class="shop-strecke" data-motion="linie" data-motion-track role="list">
 				<?php foreach ( $stages as $key => $stage ) : ?>
-					<li>
+					<li data-motion-step>
 						<svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="<?php echo esc_attr( $stage[4] ); ?>"/></svg>
 						<h3 id="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $stage[0] ); ?></h3>
 						<em><?php echo esc_html( $stage[1] ); ?></em>
@@ -185,7 +185,7 @@ get_header();
 				<p>Wenn die Messung im Browser an ihre Grenzen stößt, richte ich <a href="<?php echo esc_url( home_url( '/server-side-tracking-b2b/' ) ); ?>">Server-Side-Tracking für Ihre Anzeigen</a> ein.</p>
 				<h3 id="neubau">Neuer Shop oder Relaunch <b>ab <?php echo esc_html( $prices['new'] ); ?></b></h3>
 				<p>Wir klären Sortiment, Datenübernahme, Versand und Zahlarten. Vor dem Start testen wir den Kauf bis zur Bestätigung. Sie verkaufen ohne Warenkorb? Dafür gibt es die <a href="<?php echo esc_url( home_url( '/wordpress-website-erstellen-lassen/' ) ); ?>">WordPress-Website für Kundenanfragen</a>.</p>
-				<h3>Laufende Betreuung <b><?php echo esc_html( $prices['care'] ); ?> / Monat</b></h3>
+				<h3 class="shop-monat">Laufende Betreuung <b><?php echo esc_html( $prices['care'] ); ?> / Monat</b></h3>
 				<p>Die <a href="<?php echo esc_url( home_url( '/wordpress-wartung/' ) ); ?>">WordPress-Wartung für Shops</a> umfasst Updates und Backups. Ich prüfe auch regelmäßig, ob Warenkorb und Kasse funktionieren.</p>
 			</div>
 		</section>
@@ -220,7 +220,7 @@ get_header();
 			</div>
 		</div>
 	</section>
-	<section class="blatt shop-split shop-faq">
+	<section class="blatt shop-split shop-faq" data-motion="rueckmeldung">
 		<div><p class="shop-label">Häufige Fragen</p><h2 id="fragen">Vor dem Auftrag</h2></div>
 		<div>
 			<?php foreach ( hu_shop_faq_items() as $item ) : ?>
