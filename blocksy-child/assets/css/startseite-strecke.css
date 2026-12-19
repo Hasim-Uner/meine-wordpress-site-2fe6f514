@@ -1096,47 +1096,7 @@
 }
 
 /* ══ Einblenden ═══════════════════════════════════════════════
-   Nur auf Seiten mit data-st-einblenden und nur fuer Bloecke, die beim
-   Laden unter dem ersten Bildschirm liegen: Das Skript setzt dort
-   .st-auftritt und beim ersten Sichtkontakt data-st-gesehen. Was schon im
-   Blick ist, blendet nicht nachtraeglich aus.
-
-   Eine Animation mit fill-mode backwards statt eines Uebergangs: Nach
-   dem Einblenden gilt wieder der normale Stil, der Hover der Kacheln
-   laeuft ohne den Versatz, mit dem Kacheln und Einstiege einander
-   folgen. */
-
-.st .st-auftritt:not([data-st-gesehen]) {
-  opacity: 0;
-  transform: translateY(var(--s3));
-}
-
-.st .st-auftritt[data-st-gesehen] {
-  animation: st-auftritt var(--t-gross) var(--ease-aus) backwards;
-}
-
-@keyframes st-auftritt {
-  from {
-    opacity: 0;
-    transform: translateY(var(--s3));
-  }
-}
-
-.st .st-pruefungen > .st-auftritt:nth-child(2),
-.st .st-einstiege > .st-auftritt:nth-child(2) { animation-delay: 80ms; }
-
-.st .st-pruefungen > .st-auftritt:nth-child(3) { animation-delay: 160ms; }
-
-@media print {
-  .st .st-auftritt:not([data-st-gesehen]) {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* ══ Bewegung reduziert ═══════════════════════════════════════
-   Alles ruhig, nichts fehlt: keine Einblendung und kein Uebergang.
-   Die Fuellung folgt ohne Uebergang dem Scrollstand. */
+   Die Kennzahlen der Startseite übernimmt motion.js. */
 
 @media (prefers-reduced-motion: reduce) {
   .st[data-st-bereit] .st-rail__fuellung { transition: none; }
@@ -1160,17 +1120,12 @@
   .st .st-station__nr,
   .st .st-pruefungen li { transition: none; }
 
-  .st .st-auftritt[data-st-gesehen] { animation: none; }
 
   @media (hover: hover) and (pointer: fine) {
     .st .st-link:hover > span[aria-hidden="true"],
     .st .st-pruefungen li:hover { transform: none; }
   }
 
-  .st .st-auftritt:not([data-st-gesehen]) {
-    opacity: 1;
-    transform: none;
-  }
 
 }
 
@@ -1266,14 +1221,11 @@
 .st[data-st-final] .st-angebote[data-st-tabs-an] { border-top: 0; }
 .st[data-st-final] [data-st-tabs-an] .st-angebotsgruppe,
 .st[data-st-final] [data-st-tabs-an] .st-angebotsgruppe + .st-angebotsgruppe { margin-top: 0; border-top: 1px solid var(--tinte); }
-.st[data-st-final] .st-angebotsgruppe.is-einblenden { animation: st-tafel-ein 220ms var(--ease-aus) both; }
-@keyframes st-tafel-ein { from { opacity: 0; transform: translateY(6px); } }
 @media (max-width: 767px) {
   .st[data-st-final] .st-ausgangslage { display: grid; width: 100%; }
   .st[data-st-final] .st-ausgangslage__tab { padding-inline: var(--s1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .st[data-st-final] .st-angebotsgruppe.is-einblenden { animation: none; }
   .st[data-st-final] .st-ausgangslage__tab { transition: none; }
 }
 .st[data-st-final] .st-angebot { grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s2); padding-block: var(--s3); }
@@ -1784,7 +1736,7 @@
 
 .st[data-st-home] .st-angebotsgruppe:not([hidden]) {
   display: grid;
-  gap: var(--s2);
+  gap: 0;
 }
 
 .st[data-st-home] .st-angebotsgruppe[hidden] {
@@ -1792,34 +1744,22 @@
 }
 
 .st[data-st-home] .st-angebot {
-  background: var(--papier);
-  border: 1px solid var(--haar);
-  border-radius: var(--r1);
-  padding: var(--s3);
-  transition:
-    border-color var(--t-mikro) var(--ease-aus),
-    transform var(--t-mikro) var(--ease-aus),
-    box-shadow var(--t-mikro) var(--ease-aus);
+  border-top: 1px solid var(--haar);
+  padding-block: var(--s3);
 }
-
-@media (hover: hover) and (pointer: fine) {
-  .st[data-st-home] .st-angebot:hover {
-    border-color: var(--stempel);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 26px -18px color-mix(in srgb, var(--tinte) 28%, transparent);
-  }
+.st[data-st-home] .st-angebot__kopf { border-left: 2px solid var(--stempel); padding-left: var(--s2); }
+.st[data-st-home] .st-angebot__preis {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
-
-.st[data-st-home] #angebot-anfragestrecke {
-  border-color: color-mix(in srgb, var(--stempel) 45%, var(--haar));
-  border-top: 3px solid var(--stempel);
-  background: color-mix(in srgb, var(--stempel) 3%, var(--papier));
-}
-
-.st[data-st-home] #angebot-anfragestrecke .st-angebot__nr {
-  color: var(--stempel);
-  border-color: color-mix(in srgb, var(--stempel) 45%, transparent);
-  background: color-mix(in srgb, var(--stempel) 8%, var(--papier));
+.st[data-st-home] .st-angebot__wege { align-items: flex-end; }
+.st[data-st-home] .st-angebotsliste__preis { text-align: right; color: var(--tinte); }
+.st[data-st-home] .st-preisnotiz {
+  margin: 0;
+  padding: var(--s2);
+  background: var(--zone);
+  border-top: 1px solid var(--strich);
+  color: var(--grau);
 }
 
 .st[data-st-home] .st-angebot__nr {
@@ -2110,22 +2050,6 @@
   background: color-mix(in srgb, var(--tinte) 4%, transparent);
   border: 1px solid var(--haar);
   border-radius: var(--r1);
-  transition:
-    opacity var(--t-gross) var(--ease-aus),
-    transform var(--t-gross) var(--ease-aus);
-}
-
-.st[data-st-home][data-st-bereit] .st-messtafel:not([data-st-gesehen]) .st-kennzahlen > div {
-  opacity: 0;
-  transform: translateY(var(--s1));
-}
-
-.st[data-st-home][data-st-bereit] .st-messtafel .st-kennzahlen > div:nth-child(2) {
-  transition-delay: 80ms;
-}
-
-.st[data-st-home][data-st-bereit] .st-messtafel .st-kennzahlen > div:nth-child(3) {
-  transition-delay: 160ms;
 }
 
 @media (max-width: 767px) {
@@ -2249,17 +2173,6 @@
 
 .st[data-st-home] .st-station[open] .st-station__nr {
   color: var(--stempel);
-}
-
-@keyframes st-station-auf {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-}
-
-.st[data-st-home] .st-station[open] .st-station__detail {
-  animation: st-station-auf 200ms var(--ease-aus) both;
 }
 
 .st[data-st-home] .st-station__detail {
@@ -2412,31 +2325,10 @@
   }
 }
 
-/* 08 Fragen: einheitliches +/× wie in #strecke */
-.st[data-st-home] .fragen summary {
-  gap: var(--s2);
-}
-
-.st[data-st-home] .fragen summary::after {
-  content: "+";
-  width: auto;
-  height: auto;
-  border: 0;
-  font-family: var(--mono);
-  font-size: 1.4rem;
-  font-weight: 400;
-  line-height: 1;
-  color: var(--grau);
-  transform: rotate(0deg);
-  transition:
-    transform var(--t-norm) var(--ease-weich),
-    color var(--t-mikro) var(--ease-weich);
-}
-
-.st[data-st-home] .fragen details[open] summary::after {
-  transform: rotate(45deg);
-  color: var(--stempel);
-}
+/* 08 Fragen */
+.st[data-st-home] .fragen .antwort { max-width: 54ch; padding-right: var(--s2); }
+.st[data-st-home] .fragen details[open] { border-left: 2px solid var(--stempel); }
+.st[data-st-home] .fragen details[open] summary { color: var(--stempel); }
 
 @media (hover: hover) and (pointer: fine) {
   .st[data-st-home] .fragen summary:hover {
@@ -2565,3 +2457,20 @@
     }
   }
 }
+
+/* Die Messwerte stehen sofort. Nur die sechs Stationen haben einen Verlauf. */
+.st[data-st-home] .st-hero--messflaeche :is(.st-hero__satz, .st-hero__ctas, .st-hero__wege, .st-hero__meta) { animation: none; }
+.st[data-st-home][data-motion-page] :is(.st-balken i, .st-station, .st-rail__punkt, .st-marke, .st-ausgangslage__tab, .st-angebotsliste li, .fragen details, .st-urlform__feld, .st-liste li, .st-ueber-mich__link, .tun, .st-link, .st-pruefungen li, .st-einstieg),
+.st[data-st-home] .st-rail__punkt::after { transition: none; }
+.st[data-st-home] .st-station summary { position: relative; }
+.st[data-st-home] .st-station[open] summary::after { transform: none; }
+.st[data-st-home] .st-station:not([open]) summary::after { transform: rotate(90deg); }
+.st[data-st-home] .st-stationen[data-step] { padding-top: var(--s1); }
+.st[data-st-home] .st-stationen[data-step]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--haar);
+}
+.st[data-st-home] .st-station[data-motion] summary::after { grid-area: auto; content: ""; }
