@@ -657,7 +657,11 @@ function nexus_get_primary_public_url( $key, $fallback = '' ) {
  * Shared description for the local agency page metadata and Service schema.
  */
 function hu_get_agentur_meta_description() {
-	return 'WordPress Agentur Hannover: Websites und Landingpages, gebaut von einem Entwickler mit Erfahrung in Kampagnen und B2B-Vertrieb. Ein Ansprechpartner, Preis vor dem Start.';
+	return sprintf(
+		'WordPress Agentur Hannover ohne Übergaben: Neubau ab %1$s, Übernahme-Check %2$s netto, Tracking & Wartung direkt vom Entwickler aus Pattensen.',
+		hu_freelancer_website_price(),
+		hu_freelancer_takeover_check_price()
+	);
 }
 
 /**
@@ -670,40 +674,44 @@ function hu_get_agentur_meta_description() {
 function nexus_get_agentur_faq_items() {
 	return [
 		[
-			'question' => 'Welche WordPress Agentur in Hannover passt für B2B-Projekte?',
-			'answer'   => 'Das entscheidet das Arbeitsmodell, nicht die Größe. Brauchen Sie mehrere Teams parallel, feste Vertretung oder ein SLA, nehmen Sie eine größere Agentur. Gehören WordPress, SEO, Tracking und Conversion zusammen, spart ein direkter Ansprechpartner Übergaben.',
+			'question' => 'Welche WordPress-Agentur in Hannover passt für B2B-Projekte?',
+			'answer'   => 'Das entscheidet das Arbeitsmodell, nicht die Größe. Brauchen Sie mehrere Teams parallel, feste Vertretung oder ein SLA, nehmen Sie eine größere Agentur. Gehören WordPress, technisches SEO, Tracking und Conversion zusammen, spart ein direkter Ansprechpartner Übergaben und Missverständnisse.',
 		],
 		[
-			'question' => 'Übernehmen Sie auch die Werbekampagnen?',
-			'answer'   => 'Ja, wenn es zum Projekt passt. Ich habe selbst Kampagnen gesteuert und baue Website, Messung und Kampagne so auf, dass sie zusammen arbeiten. Wie das abläuft, steht unter Performance Marketing.',
+			'question' => 'Was passiert bei Urlaub, Krankheit oder einem späteren Wechsel?',
+			'answer'   => sprintf( '%s Domain, Hosting, Code-Repository und Zugänge laufen auf Ihren Namen. Die wichtigsten Abläufe sind so dokumentiert, dass jeder andere WordPress-Entwickler übernehmen kann. Eine feste Vertretung oder 24/7-Bereitschaft biete ich als Einzelunternehmer nicht an.', HU_HANDOVER_PROMISE ),
+		],
+		[
+			'question' => 'Was kostet eine WordPress-Website oder ein Relaunch?',
+			'answer'   => sprintf( '%1$s Festpreis für Grundsystem und erste Hauptseite. Weitere Standardseiten kosten %2$s, Leistungs- oder Verkaufsseiten %3$s netto. Eine einzelne Landingpage liegt bei %4$s netto. Im Umfangsrechner sehen Sie Preis und Produktionszeit vor dem ersten Gespräch.', hu_freelancer_website_price( true ), hu_format_eur( HU_WEBSITE_PAGE_STANDARD ), hu_format_eur( HU_WEBSITE_PAGE_SALES ), hu_landingpage_price( true ) ),
+		],
+		[
+			'question' => 'Übernehmen Sie auch eine bestehende WordPress-Website von einer anderen Agentur?',
+			'answer'   => sprintf( 'Ja, auch fremde Installationen. Vorab mache ich den Übernahme-Check für %s mit schriftlichem Befund zu Technik, Plugins, Zugängen und Risiken. Bei Beauftragung des Folgeprojekts wird er angerechnet. Der Befund gehört Ihnen, und ein Relaunch wird nur empfohlen, wenn der Bestand den nächsten Schritt blockiert.', hu_freelancer_takeover_check_price( true ) ),
+		],
+		[
+			'question' => 'Wie stellen Sie Qualität, Datenschutz und Barrierefreiheit vor dem Livegang sicher?',
+			'answer'   => 'Änderungen entstehen versioniert in einer getrennten Testumgebung (Staging), nie direkt auf der Live-Seite. Vor der Freigabe prüfe ich Mobilansicht, Ladezeit, Tastaturbedienung, Kontraste, Consent-Verhalten und eine echte Testanfrage bis ins Postfach oder CRM. Rechtstexte liefern Sie selbst oder über Ihren Anbieter.',
+		],
+		[
+			'question' => 'Bieten Sie WordPress-SEO und Ladezeit-Optimierung in Hannover an?',
+			'answer'   => sprintf( 'Ja, technisch: Seitenrollen, interne Verlinkung, Title, Canonical, strukturierte Daten, Core Web Vitals und Weiterleitungen beim Relaunch. Für bestehende Seiten startet die Prüfung beim technischen SEO-Befund für %s, bei Beauftragung der Korrekturen angerechnet. Pauschale Text- oder Linkpakete biete ich nicht an.', hu_seo_finding_price( true ) ),
+		],
+		[
+			'question' => 'Bieten Sie WordPress-Wartung in Hannover an?',
+			'answer'   => sprintf( 'Ja. %1$s netto im Monat, für WooCommerce-Shops %2$s. Enthalten sind Updates, externe Backups, Überwachung und jeden Monat eine echte Testanfrage. Bei Ausfall reagiere ich %3$s. Monatlich kündbar, keine 24/7-Bereitschaft. Davor steht der Übernahme-Check.', hu_maintenance_price(), hu_maintenance_price( true ), hu_maintenance_outage_promise() ),
+		],
+		[
+			'question' => 'Übernehmen Sie auch Tracking und Werbekampagnen?',
+			'answer'   => sprintf( 'Ja, wenn es zum Projekt passt. Conversion-Tracking im Browser (GA4, Google Tag Manager, Consent Mode, Google Ads) startet bei %s. Ich habe selbst Kampagnen gesteuert und verbinde Seite, Messung und Kampagne so, dass sie zusammen arbeiten. Mehr dazu steht unter Performance Marketing.', hu_tracking_price( 'measurement', 'setup', 'display' ) . ' netto' ),
 			'link'     => [
 				'label' => 'Performance Marketing',
 				'url'   => home_url( '/performance-marketing/' ),
 			],
 		],
 		[
-			'question' => 'Was kostet eine WordPress-Website?',
-			'answer'   => sprintf( '%1$s Festpreis für Grundsystem und erste Hauptseite. Weitere Seiten ab %2$s netto, je nach Seitentyp. Umfang, Preis und Zeitrahmen stehen fest, bevor es losgeht.', hu_freelancer_website_price( true ), hu_format_eur( HU_WEBSITE_PAGE_UTILITY ) ),
-		],
-		[
-			'question' => 'Erstellen Sie komplette WordPress-Websites oder optimieren Sie nur bestehende Seiten?',
-			'answer'   => 'Beides. Neubau, Relaunch, Landingpage oder Weiterentwicklung. Bestehende Seiten prüfe ich zuerst und setze beim Engpass an.',
-		],
-		[
-			'question' => 'Bieten Sie WordPress SEO in Hannover an?',
-			'answer'   => 'Ja, technisch: Seitenrollen, interne Verlinkung, Title, Canonical, strukturierte Daten, Ladezeit und Weiterleitungen beim Relaunch. Texte und Linkaufbau gibt es nicht als Pauschalpaket. Erst wird geprüft, welcher Hebel fehlt.',
-		],
-		[
-			'question' => 'Brauche ich für mehr Anfragen einen Relaunch?',
-			'answer'   => 'Selten. Ein Relaunch lohnt sich nur, wenn die alte Struktur den nächsten Schritt blockiert. Oft reichen ein klareres Angebot, bessere Messung oder ein anderes Formular.',
-		],
-		[
-			'question' => 'Bieten Sie WordPress-Wartung in Hannover an?',
-			'answer'   => sprintf( 'Ja. %1$s netto im Monat, für WooCommerce-Shops %2$s. Updates, Backups und jeden Monat eine echte Testanfrage. Bei Ausfall reagiere ich %3$s. Keine 24/7-Bereitschaft, kein Vertretungsteam. Davor steht der Übernahme-Check.', hu_maintenance_price(), hu_maintenance_price( true ), hu_maintenance_outage_promise() ),
-		],
-		[
 			'question' => 'Arbeiten Sie nur für Unternehmen aus Hannover?',
-			'answer'   => 'Nein. Vor Ort in der Region Hannover nach Vereinbarung, sonst remote im ganzen DACH-Raum.',
+			'answer'   => 'Nein. Mein Sitz ist in Pattensen bei Hannover. Gespräche, Workshops und Abnahmen vor Ort sind in der Region Hannover und in Niedersachsen nach Vereinbarung möglich; Entwicklung, Tracking und Abstimmung laufen remote im ganzen DACH-Raum.',
 		],
 	];
 }
