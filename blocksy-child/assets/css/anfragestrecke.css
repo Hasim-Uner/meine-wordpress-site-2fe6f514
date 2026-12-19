@@ -2930,7 +2930,7 @@
 .strecke-doc .system-konfigurator h3 { margin: .55rem 0 .35rem; font-size: clamp(1.35rem, 1.05rem + .9vw, 2rem); }
 .strecke-doc .system-konfigurator-hinweis,
 .strecke-doc .system-klarstellung,
-.strecke-doc .system-nebenkosten { color: var(--matt); line-height: 1.55; }
+.strecke-doc .system-nebenkosten { color: var(--grau); line-height: 1.55; }
 .strecke-doc .system-produkte { min-width: 0; margin: 1.4rem 0 0; padding: 0; border: 0; border-top: 1px solid var(--haar); }
 .strecke-doc .system-produkt {
   display: grid;
@@ -2938,23 +2938,27 @@
   gap: .9rem;
   align-items: center;
   min-height: 5.5rem;
-  padding: 1rem 0;
+  padding: var(--s2);
   border-bottom: 1px solid var(--haar);
   cursor: pointer;
-  transition: opacity var(--t-norm) var(--ease-weich), transform var(--t-norm) var(--ease-weich);
+  transition: opacity var(--t-norm) var(--ease-weich), transform var(--t-norm) var(--ease-weich), background-color var(--t-mikro) var(--ease-weich), box-shadow var(--t-mikro) var(--ease-weich);
+}
+.strecke-doc .system-produkt.is-active {
+  background: var(--zone);
+  box-shadow: inset 2px 0 0 var(--stempel);
 }
 .strecke-doc .system-produkt input { width: 1.05rem; height: 1.05rem; accent-color: var(--stempel); }
 .strecke-doc .system-produkt-text { display: grid; gap: .22rem; }
-.strecke-doc .system-produkt-text b { color: var(--papier); font-size: 1rem; font-weight: 500; }
-.strecke-doc .system-produkt-text small { color: var(--matt); font-size: .82rem; line-height: 1.4; }
-.strecke-doc .system-produkt-preis { color: var(--matt); font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; white-space: nowrap; }
+.strecke-doc .system-produkt-text b { color: var(--tinte); font-size: 1rem; font-weight: 500; }
+.strecke-doc .system-produkt-text small { color: var(--grau); font-size: .82rem; line-height: 1.4; }
+.strecke-doc .system-produkt-preis { color: var(--grau); font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; white-space: nowrap; }
 .strecke-doc .system-produkt.is-active .system-produkt-preis { color: var(--stempel); }
 .strecke-doc .system-preis { display: grid; gap: .3rem; margin: 1rem 0 .45rem; }
 .strecke-doc .system-preis strong { color: var(--stempel); font-family: var(--mono); font-size: clamp(2.4rem, 1.8rem + 2vw, 4rem); font-weight: 500; letter-spacing: -.055em; line-height: 1; }
 .strecke-doc .system-preis span,
-.strecke-doc .system-auswahl { color: var(--matt); font-family: var(--mono); font-size: .75rem; letter-spacing: .04em; }
+.strecke-doc .system-auswahl { color: var(--grau); font-family: var(--mono); font-size: .75rem; letter-spacing: .04em; }
 .strecke-doc .system-inklusive { list-style: none; margin: 1.45rem 0; padding: 0; border-top: 1px solid var(--haar); }
-.strecke-doc .system-inklusive li { position: relative; padding: .65rem 0 .65rem 1.35rem; border-bottom: 1px solid var(--haar); color: var(--papier); font-size: .86rem; }
+.strecke-doc .system-inklusive li { position: relative; padding: .65rem 0 .65rem 1.35rem; border-bottom: 1px solid var(--haar); color: var(--tinte); font-size: .86rem; }
 .strecke-doc .system-inklusive li::before { content: '✓'; position: absolute; left: 0; color: var(--stempel); }
 .strecke-doc .system-konfigurator .ausgang { margin-top: 1.35rem; }
 .strecke-doc .sofortkontakt-bruecke { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2rem; align-items: end; margin-top: var(--s3); padding: 1.25rem 0; border-top: 1px solid var(--haar); border-bottom: 1px solid var(--haar); }
@@ -2979,10 +2983,35 @@
    ohne JavaScript bedienbar; ihre Inhalte und vorhandenen Sprungziele liegen
    vollstaendig im Dokument. */
 .strecke-doc #ergebnisse { padding-top: var(--s4); }
+.strecke-doc #anteil {
+  background: var(--zone);
+  box-shadow: 0 0 0 100vmax var(--zone);
+  clip-path: inset(0 -100vmax);
+}
 .strecke-doc .solar-fallbeleg { margin-top: var(--s3); }
+.strecke-doc .solar-passung-grenze {
+  margin-top: var(--s3);
+  padding: var(--s2) var(--s3);
+  background: var(--papier);
+  border: 1px solid var(--haar);
+  border-left: 2px solid var(--tinte);
+}
 .strecke-doc .solar-passung-grenze p { margin-top: var(--s2); color: var(--grau); max-width: 52ch; }
 .strecke-doc .solar-vertiefungen { margin-top: var(--s3); border-top: 1px solid var(--strich); }
 .strecke-doc .solar-vertiefung { border-bottom: 1px solid var(--haar); }
+.strecke-doc .solar-vertiefung:first-child {
+  margin-block: var(--s2);
+  padding-inline: var(--s3);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-left: 2px solid var(--stempel);
+  transition: border-color var(--t-mikro) var(--ease-weich);
+}
+@media (hover: hover) and (pointer: fine) {
+  .strecke-doc .solar-vertiefung:first-child:hover {
+    border-color: var(--stempel);
+  }
+}
 .strecke-doc .solar-vertiefung > summary {
   display: flex;
   align-items: center;
@@ -3027,5 +3056,6 @@
 .strecke-doc .solar-fragen-liste p { margin-top: var(--s1); color: var(--grau); max-width: 66ch; }
 .strecke-doc .solar-fragen-liste .erst { color: var(--tinte); }
 @media (prefers-reduced-motion: reduce) {
+  .strecke-doc .solar-vertiefung:first-child,
   .strecke-doc .solar-detail-plus { transition: none; }
 }

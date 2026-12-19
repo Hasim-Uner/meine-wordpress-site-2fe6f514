@@ -306,7 +306,7 @@ get_header();
             <div id="summary-dashboard" hidden><dt>Individuelles Daten-Dashboard</dt><dd>Nach Angebot</dd></div>
           </dl>
           </details>
-          <p class="aw-eigentum"><strong>Unverbindlich anfragen.</strong>Festpreis und Starttermin vor Auftrag bestätigt. Freigabezeiten sowie Domain, Hosting und externe Dienste separat.</p>
+          <p class="aw-eigentum"><strong>Unverbindlich anfragen.</strong> Festpreis und Starttermin vor Auftrag bestätigt. Freigabezeiten sowie Domain, Hosting und externe Dienste separat.</p>
           <p class="aw-live-status" id="konfiguration-status" role="status" aria-live="polite" aria-atomic="true"></p>
         </aside>
       </div>
@@ -439,7 +439,7 @@ get_header();
   </section>
 
   <section class="abschluss" id="anfrage" aria-labelledby="h-anfrage">
-    <div class="wrap">
+    <div class="wrap tafel">
       <div class="aw-abschluss-kopf"><p class="mono">Ihr nächster Schritt</p><h2 id="h-anfrage">Was soll Ihre neue Website leisten?</h2><p class="aw-close-scope" id="abschluss-umfang">3 Seiten · Neubau</p><p class="aw-close-price"><span id="abschluss-preis"><?php echo esc_html( $eur( $quote['price'] ) ); ?></span><small id="abschluss-preiszusatz">netto · zzgl. USt.</small></p></div>
       <div>
         <p>Ihre Auswahl wird in die Anfrage übernommen. Ergänzen Sie, was Ihr Unternehmen anbietet und wann die Website stehen soll. Ich prüfe den Umfang und antworte mit Rückfragen oder einem Angebot. Beauftragt wird erst nach Ihrer Zusage.</p>

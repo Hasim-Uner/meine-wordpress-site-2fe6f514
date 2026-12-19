@@ -255,11 +255,11 @@
 	align-items: start;
 	inline-size: min(100% - (var(--s3) * 2), 1100px);
 	max-inline-size: none;
-	margin: 0 auto var(--s5);
-	padding-block: var(--s3);
+	margin: 0 auto var(--s4);
+	padding: var(--s2) var(--s3);
 	border-top: 1px solid var(--strich);
 	border-bottom: 1px solid var(--haar);
-	background: transparent;
+	background: var(--zone);
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-context--provider {
@@ -280,7 +280,7 @@
 	max-inline-size: 26ch;
 	margin-top: var(--s1);
 	font-family: var(--serif-display);
-	font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem);
+	font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
 	font-weight: 500;
 	line-height: 1.15;
 	color: var(--tinte);
@@ -424,6 +424,7 @@
 .nexus-article-reader-header ~ .nexus-single-container .sticky-toc ul {
 	margin: 0;
 	padding: 0;
+	border-left: 1px solid var(--haar);
 	list-style: none;
 }
 
@@ -433,7 +434,9 @@
 
 .nexus-article-reader-header ~ .nexus-single-container .sticky-toc a {
 	display: block;
-	padding-block: var(--s0);
+	margin-left: -1px;
+	padding: var(--s0) 0 var(--s0) var(--s2);
+	border-left: 2px solid transparent;
 	border-radius: 0;
 	background: transparent;
 	color: var(--matt);
@@ -442,11 +445,16 @@
 	line-height: 1.4;
 	text-decoration: none;
 	transform: none;
+	transition:
+		color var(--t-mikro) var(--ease-weich),
+		border-color var(--t-mikro) var(--ease-weich);
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .sticky-toc a.active {
+	border-left-color: var(--stempel);
 	background: transparent;
 	color: var(--tinte);
+	font-weight: 600;
 	transform: none;
 }
 
@@ -640,10 +648,13 @@
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-delivery-flow__track > li {
+	box-sizing: border-box;
 	min-inline-size: 0;
 	margin: 0;
-	padding: var(--s2) 0 0;
-	border-top: 1px solid var(--haar);
+	padding: var(--s2);
+	border: 1px solid var(--haar);
+	border-top: 2px solid var(--tinte);
+	background: var(--zone);
 	overflow-wrap: anywhere;
 }
 
@@ -686,9 +697,12 @@
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-control-model__grid > section {
+	box-sizing: border-box;
 	min-inline-size: 0;
-	padding: var(--s2) 0 0;
-	border-top: 1px solid var(--haar);
+	padding: var(--s2);
+	border: 1px solid var(--haar);
+	border-top: 2px solid var(--tinte);
+	background: var(--zone);
 	overflow-wrap: anywhere;
 }
 
@@ -705,6 +719,157 @@
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-risk-matrix:focus-visible {
 	outline: 2px solid var(--stempel);
 	outline-offset: 3px;
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-note {
+	margin: var(--s4) 0;
+	padding: var(--s2) var(--s3);
+	border-left: 2px solid var(--stempel);
+	background: var(--zone);
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-note p {
+	margin: 0;
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-note p + p {
+	margin-top: var(--s1);
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-note--quiet {
+	border-left-color: var(--tinte);
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-article dl {
+	margin: var(--s3) 0 var(--s4);
+	padding: 0;
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-article dt {
+	margin-top: var(--s2);
+	font-family: var(--mono);
+	font-size: var(--mono-m);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--stempel);
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-article dt:first-child {
+	margin-top: 0;
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-article dt strong {
+	font-weight: inherit;
+	color: inherit;
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-article dd {
+	margin: 0;
+	padding: var(--s0) 0 var(--s2);
+	border-bottom: 1px solid var(--haar);
+	color: var(--grau);
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-readiness-checklist {
+	margin: var(--s4) 0;
+	padding: var(--s3);
+	border: 1px solid var(--haar);
+	border-top: 2px solid var(--tinte);
+	background: var(--zone);
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-readiness-checklist ol {
+	display: grid;
+	gap: var(--s1);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: readiness;
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-readiness-checklist li {
+	display: grid;
+	grid-template-columns: 2rem minmax(0, 1fr);
+	gap: var(--s1);
+	align-items: baseline;
+	margin: 0;
+	padding: 0;
+	counter-increment: readiness;
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-readiness-checklist li::before {
+	content: counter(readiness, decimal-leading-zero);
+	font-family: var(--mono);
+	font-size: var(--mono-m);
+	font-variant-numeric: tabular-nums;
+	color: var(--stempel);
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-cta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--s2) var(--s3);
+	margin: var(--s4) 0;
+	padding: var(--s3);
+	border: 1px solid var(--haar);
+	border-top: 2px solid var(--stempel);
+	background: var(--zone);
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-cta p {
+	margin: 0;
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-cta__eyebrow {
+	margin-bottom: var(--s0);
+	font-family: var(--mono);
+	font-size: var(--mono-m);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--stempel);
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-cta .callout-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--s1);
+	padding: var(--s1) var(--s2);
+	border: 1px solid var(--tinte);
+	border-radius: var(--r1);
+	background: var(--tinte);
+	color: var(--papier);
+	font-family: var(--mono);
+	font-size: var(--mono-m);
+	text-decoration: none;
+	transition:
+		background var(--t-mikro) var(--ease-weich),
+		border-color var(--t-mikro) var(--ease-weich),
+		color var(--t-mikro) var(--ease-weich);
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-cta .callout-cta:focus-visible {
+	outline: 2px solid var(--stempel);
+	outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-cta .callout-cta:hover {
+		border-color: var(--stempel);
+		background: var(--stempel);
+		color: var(--papier);
+	}
+}
+
+.nexus-article-reader-header ~ .nexus-single-container #article-content :is(#fragen, #faq) ~ h3 {
+	padding-top: var(--s3);
+	border-top: 1px solid var(--haar);
+}
+
+.nexus-article-reader-header ~ .nexus-single-container #article-content :is(#fragen, #faq) ~ h2 ~ h3 {
+	padding-top: 0;
+	border-top: 0;
 }
 
 @container (min-width: 34rem) {
@@ -913,6 +1078,13 @@
 	box-shadow: none;
 	color: var(--tinte);
 	text-align: left;
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-rating,
+.nexus-article-reader-header ~ .nexus-single-container .nexus-bottom-share {
+	margin-top: var(--s3);
+	padding-top: var(--s2);
+	border-top-color: var(--haar);
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-next__eyebrow,

@@ -1369,7 +1369,7 @@
 .st[data-st-final] .st-hero--messflaeche .st-hero__meta { align-items: flex-end; gap: var(--s3); margin-top: var(--s4); }
 /* Portrait an der Stelle des frueheren Besuchsprotokolls: dieselbe Datei
    wie frueher im Abschluss, Seitenverhaeltnis aus width/height (4:5). */
-.st[data-st-final] .st-hero--messflaeche .st-hero__portrait { width: clamp(7.5rem, 18vw, 12rem); height: auto; border-radius: var(--r0); }
+.st[data-st-final] .st-hero--messflaeche .st-hero__portrait { width: clamp(7.5rem, 18vw, 12rem); height: auto; border: 1px solid var(--haar); border-radius: var(--r0); }
 .st[data-st-final] .st-hero--messflaeche .st-belege { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin-top: var(--s4); padding-top: var(--s3); }
 .st[data-st-final] .st-hero--messflaeche .st-belege a { grid-template-columns: auto minmax(0, 1fr); gap: var(--s2); padding: 0; border: 0; align-items: center; min-height: 44px; }
 .st[data-st-final] .st-hero--messflaeche .st-belege__zahl { font-family: var(--serif-display); font-size: 1.8rem; }

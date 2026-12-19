@@ -369,8 +369,10 @@ get_header();
 					<div class="z"><span>05 · Einordnung</span><b><?php echo esc_html( sprintf( 'Unter den vorqualifizierten CRM-Leads lag die Abschlussquote bei rund %s; daran hatte der Vertrieb einen wesentlichen Anteil.', $close_rate ) ); ?></b></div>
 				</div>
 				<p class="fall-grenze"><?php echo esc_html( $e3_canon['timeline']['compact'] ); ?> Vergleich zweier Anfragequellen, kein Durchschnitt über den gesamten Zeitraum und kein isolierter Effekt der Conversion-Optimierung.</p>
-				<p><a class="textlink" href="<?php echo esc_url( $case_url ); ?>" data-track-action="cro_offer_proof_case" data-track-category="proof" data-track-section="cro_offer_proof">Fallstudie mit Herleitung</a></p>
-				<p><a class="textlink" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cro_offer_proof_analysis" data-track-category="lead_gen" data-track-section="cro_offer_proof">Analyse Ihres Anfragewegs anfragen</a> · <?php echo esc_html( $analysis_price ); ?> netto, bei Umsetzung angerechnet.</p>
+				<div class="cro-beleg-aktionen">
+					<p><a class="textlink" href="<?php echo esc_url( $case_url ); ?>" data-track-action="cro_offer_proof_case" data-track-category="proof" data-track-section="cro_offer_proof">Fallstudie mit Herleitung</a></p>
+					<p><a class="textlink" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cro_offer_proof_analysis" data-track-category="lead_gen" data-track-section="cro_offer_proof">Analyse Ihres Anfragewegs anfragen</a> · <?php echo esc_html( $analysis_price ); ?> netto, bei Umsetzung angerechnet.</p>
+				</div>
 			</div>
 			<aside class="marg"><div class="note"><span class="label">Selbst nachmessen</span>Die Technik dieser Seite können Sie prüfen, bevor Sie anfragen: <a class="satzlink" href="<?php echo esc_url( $psi_url ); ?>" target="_blank" rel="noopener" data-track-action="cro_offer_proof_pagespeed" data-track-category="proof" data-track-section="cro_offer_proof">Ladezeit messen<span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a>.</div></aside>
 		</div>
@@ -393,14 +395,21 @@ get_header();
 		</section>
 	<?php endif; ?>
 
-	<section id="anfrage" aria-labelledby="h-ende" data-track-section="cro_offer_close">
+	<section class="abschluss" id="anfrage" aria-labelledby="h-ende" data-track-section="cro_offer_close">
 		<div class="blatt reihe">
-			<div class="spalte-links"><div class="kapitel" aria-hidden="true"><span class="nr">→</span><span class="titel">Start</span><span class="strich"></span></div></div>
-			<div class="haupt">
-				<h2 class="kopf" id="h-ende">Wie viele Anfragen kommen heute, und wie viele davon passen?</h2>
-				<p class="aufriss">Schreiben Sie kurz, was Sie anbieten, wie viele Anfragen im Monat eingehen und woher die Besucher kommen. Sie bekommen <?php echo esc_html( $response_window ); ?> Rückfragen oder einen Terminvorschlag.</p>
-				<div class="ausgang"><a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cro_offer_cta_close_analysis" data-track-category="lead_gen" data-track-section="cro_offer_close">Analyse anfragen <span class="pf" aria-hidden="true">→</span></a></div>
-				<p class="direkt"><span>Lieber direkt: <a href="<?php echo esc_url( 'mailto:' . $contact_email, [ 'mailto' ] ); ?>" data-track-action="cro_offer_close_mail" data-track-category="lead_gen" data-track-section="cro_offer_close"><?php echo esc_html( $contact_email ); ?></a></span><a href="<?php echo esc_url( hu_get_contact_phone( 'link' ), [ 'tel' ] ); ?>" data-track-action="cro_offer_close_tel" data-track-category="lead_gen" data-track-section="cro_offer_close"><?php echo esc_html( $contact_phone ); ?></a></p>
+			<div class="ganz">
+				<div class="tafel">
+					<div class="reihe">
+						<div class="spalte-links"><div class="kapitel" aria-hidden="true"><span class="nr">→</span><span class="titel">Start</span><span class="strich"></span></div></div>
+						<div class="haupt">
+							<p class="mono stempelfarbe">Nächster Schritt</p>
+							<h2 class="kopf" id="h-ende">Wie viele Anfragen kommen heute, und wie viele davon passen?</h2>
+							<p class="aufriss">Schreiben Sie kurz, was Sie anbieten, wie viele Anfragen im Monat eingehen und woher die Besucher kommen. Sie bekommen <?php echo esc_html( $response_window ); ?> Rückfragen oder einen Terminvorschlag.</p>
+							<div class="ausgang"><a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cro_offer_cta_close_analysis" data-track-category="lead_gen" data-track-section="cro_offer_close">Analyse anfragen <span class="pf" aria-hidden="true">→</span></a></div>
+							<p class="direkt"><span>Lieber direkt: <a href="<?php echo esc_url( 'mailto:' . $contact_email, [ 'mailto' ] ); ?>" data-track-action="cro_offer_close_mail" data-track-category="lead_gen" data-track-section="cro_offer_close"><?php echo esc_html( $contact_email ); ?></a></span><a href="<?php echo esc_url( hu_get_contact_phone( 'link' ), [ 'tel' ] ); ?>" data-track-action="cro_offer_close_tel" data-track-category="lead_gen" data-track-section="cro_offer_close"><?php echo esc_html( $contact_phone ); ?></a></p>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</section>

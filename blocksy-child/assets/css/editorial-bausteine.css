@@ -64,6 +64,7 @@
 #article-content .hu-kurz {
 	margin: 0 0 var(--s4);
 	padding: var(--s3);
+	border-top: 2px solid var(--tinte);
 	border-radius: var(--r1);
 	background: var(--zone);
 }
@@ -158,8 +159,10 @@
 /* ── Leitsatz, Verweis, Phase ───────────────────────────────── */
 
 #article-content p.hu-leitsatz {
-	max-width: 30ch;
+	max-width: 34ch;
 	margin: var(--s3) 0;
+	padding-left: var(--s3);
+	border-left: 2px solid var(--haar);
 	font-family: var(--serif-display);
 	font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.55rem);
 	font-weight: 500;
@@ -191,6 +194,10 @@
 #article-content .hu-phase {
 	display: inline-block;
 	margin-right: var(--s1);
+	padding: 0.15rem var(--s1);
+	border: 1px solid color-mix(in srgb, var(--stempel) 35%, transparent);
+	border-radius: var(--r1);
+	background: color-mix(in srgb, var(--stempel) 10%, var(--papier));
 	font-family: var(--mono);
 	font-size: var(--mono-l);
 	font-weight: 500;
@@ -246,8 +253,10 @@
 
 #article-content .hu-praxis {
 	margin: var(--s4) 0;
-	padding: var(--s3) 0 0 2.6rem;
-	border-top: 1px solid var(--strich);
+	padding: var(--s3);
+	border: 1px solid var(--haar);
+	border-left: 2px solid var(--stempel);
+	background: var(--zone);
 }
 
 #article-content .hu-praxis > p {
@@ -260,13 +269,14 @@
 }
 
 #article-content .hu-praxis > p.hu-praxis__label {
-	margin: 0 0 var(--s1) -2.6rem;
+	margin: 0 0 var(--s1) 0;
 	font-family: var(--mono);
 	font-size: var(--mono-m);
 	font-weight: 500;
 	line-height: 1.4;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
+	color: var(--stempel);
 }
 
 /* ── Liste mit Strich ───────────────────────────────────────── */
@@ -349,6 +359,12 @@
 	font-weight: 600;
 	white-space: nowrap;
 	color: var(--tinte);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	#article-content .hu-tabelle tbody tr:hover td {
+		background: var(--zone);
+	}
 }
 
 #article-content .hu-tabelle--risse td:last-child {
@@ -697,7 +713,7 @@
 	margin-left: calc(var(--hu-kette-punkt) / 2);
 	border: 1px dashed var(--grau);
 	border-top: 0;
-	border-radius: 0 0 3px 3px;
+	border-radius: 0 0 var(--r1) var(--r1);
 }
 
 #article-content .hu-kette__bogen::before {

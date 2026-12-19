@@ -1866,7 +1866,11 @@
   scroll-margin-top:calc(var(--leiste-h,54px) + var(--s3));
 }
 .anfrage-website .aw-erweiterungen-kompakt {
-  border-block:1px solid var(--haar);
+  margin-top:var(--s2);
+  padding:0 var(--s3);
+  border:1px solid var(--haar);
+  border-radius:var(--r1);
+  background:color-mix(in srgb,var(--zone) 52%,var(--papier));
 }
 .anfrage-website .aw-erweiterungen-kompakt > summary .mono {
   color:var(--stempel);
@@ -1886,7 +1890,10 @@
 .anfrage-website .aw-erweiterungen-grid > div { border-top: 1px solid var(--haar); padding-top: var(--s2); }
 .anfrage-website .aw-erweiterungen-grid h3 { font-size: var(--grad-text); }
 .anfrage-website .aw-erweiterungen-grid p { margin-top: var(--s1); font-size: var(--grad-klein); line-height: 1.6; color: var(--grau); }
-.anfrage-website .aw-bahn-kompakt .phase { min-height: 104px; }
+.anfrage-website .aw-bahn-kompakt { counter-reset: aw-phase; }
+.anfrage-website .aw-bahn-kompakt .phase { min-height: 104px; counter-increment: aw-phase; border-top: 2px solid var(--tinte); }
+.anfrage-website .aw-bahn-kompakt .phase .mono::before { content: "0" counter(aw-phase) " · "; color: var(--stempel); font-variant-numeric: tabular-nums; }
+.anfrage-website .aw-bahn-kompakt .phase:nth-child(2) { background: var(--zone); border-top-color: var(--stempel); }
 .anfrage-website .aw-zeit-komponenten { margin-top: var(--s3); }
 .anfrage-website .aw-zeit-komponenten .aw-zeit-details { margin: 0; padding: 0 0 var(--s3); border-bottom: 0; }
 @media (max-width: 899.98px) {
@@ -1904,7 +1911,8 @@
     white-space:normal;
   }
 
-  .anfrage-website .aw-lieferumfang-kompakt {
+  .anfrage-website .aw-lieferumfang-kompakt,
+  .anfrage-website .aw-erweiterungen-kompakt {
     padding-inline:var(--s2);
   }
   .anfrage-website .aw-lieferumfang-kompakt > summary,
@@ -2103,8 +2111,9 @@
 .anfrage-website .aw-plan-details p { font-size: var(--grad-klein); line-height: 1.65; }
 .anfrage-website #fragen .haupt { grid-column: 2 / -1; max-width: 72ch; }
 .anfrage-website .aw-abschluss-kopf .mono { color: var(--stempel); margin-bottom: var(--s2); }
+.anfrage-website .abschluss .wrap.tafel { padding: var(--s4); border: 1px solid var(--haar); border-top: 2px solid var(--stempel); border-radius: var(--r1); }
 .anfrage-website .abschluss .aw-close-scope { font: var(--grad-klein) var(--mono); margin-top: var(--s3); }
-.anfrage-website .abschluss .aw-close-price { color: var(--tinte); font: 600 var(--grad-h2-leise) var(--serif-display); margin-top: var(--s1); font-variant-numeric: tabular-nums; }
+.anfrage-website .abschluss .aw-close-price { color: var(--stempel); font: 600 var(--grad-h2-leise) var(--serif-display); margin-top: var(--s1); font-variant-numeric: tabular-nums; }
 .anfrage-website .aw-close-price small { display: block; color: var(--grau); font: var(--grad-klein) var(--serif); margin-top: var(--s0); }
 .anfrage-website .abschluss .aktion { margin-top: var(--s3); }
 .anfrage-website .aw-zeit-details > p:first-child { font-size: .95rem; }
@@ -2138,6 +2147,7 @@
   .anfrage-website .bahn { display: grid; grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 719.98px) {
+  .anfrage-website .abschluss .wrap.tafel { padding: var(--s3) var(--s2); }
   .anfrage-website .hero h1 { margin-top:var(--s2); }
   .anfrage-website .hero .lead, .anfrage-website .hero .aw-hero-checks { margin-top:var(--s2); }
   .anfrage-website .hero .aktion { margin-top:var(--s3); gap:var(--s1); }
