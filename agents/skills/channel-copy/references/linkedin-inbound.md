@@ -40,3 +40,27 @@ Höchstens 3000 Zeichen. Der Linter `channel-check.py linkedin` erwartet mindest
 - Bewusstseinsstufe: Leser sind meist problem-unaware oder problem-aware. Nächster Schritt ist das Erkennen im eigenen Aufbau, nicht eine Anfrage.
 - Positionierungskette bestimmt, welcher eine Unterschied im Beitrag steht; Begriffe und Ton nach BRAND Preferred Terms und Tone.
 - Posting nur mit `--strip`-Fassung und Freigabe des Inhabers.
+
+## Auswertung: Wer liest mit?
+
+Ziel ist Auffindbarkeit bei den Zielgruppen aus `docs/standards/BRAND_AND_COPY.md` (Commercial Architecture), nicht Reichweite. Viele Impressionen bei den falschen Lesern sind ein Fehlschuss.
+
+Eingang (keine API: Composio liest nur Profil-Basisdaten, Windsor `linkedin_personal` ist für neue Teams gesperrt, `linkedin_organic` gilt nur für Unternehmensseiten):
+- Analyse-Export des Inhabers: LinkedIn → Analysen → Beitragsimpressionen → Exportieren (Excel, bis 365 Tage).
+- Beitragstexte: Datenexport `Shares.csv` (Einstellungen → Datenschutz → Kopie Ihrer Daten).
+- Anfragen, Profilbesuche von Wunschkontakten, DMs: nur was der Inhaber nennt.
+- Rohdaten und Bericht liegen in `.ai/memory/linkedin/` (gitignored), nie im Repo.
+
+Ablauf:
+1. Jeden Beitrag einordnen: Gegenthese, angesprochene Zielgruppe, Bewusstseinsstufe, Format, Wochentag und Uhrzeit.
+2. Zielgruppen-Fit zuerst: Jobtitel, Branchen, Unternehmensgröße und Standort der Leser gegen die Zielgruppen aus BRAND. Bewertet wird, ob die Richtigen erreicht wurden.
+3. Resonanz danach: Interaktionsrate = (Reaktionen + Kommentare + Reposts) / Impressionen. Kommentare von Zielgruppen-Lesern wiegen mehr als Reaktionen.
+4. Top und Flop mit Mechanismus begründen: warum hat der Hook getragen oder nicht.
+5. Ableiten: höchstens drei Themen für die nächsten Beiträge (je Gegenthese plus Zielgruppe) und genau ein Test (eine Variable).
+
+Grenzen:
+- Nur gemessene Zahlen aus dem Export; keine Schätzungen, keine Benchmarks ohne Quelle.
+- Unter zehn Beiträgen im Zeitraum sind Muster Hypothesen, keine Befunde.
+- Anfragen aus LinkedIn bewertet `revenue-learning-loop`, nicht diese Auswertung.
+
+Bericht: `.ai/memory/linkedin/auswertung-JJJJ-MM.md` mit Zeitraum, Zielgruppen-Fit, Top/Flop mit Begründung, drei Themen, ein Test. Neue Beiträge danach mit dem Gerüst oben.
