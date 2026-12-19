@@ -695,7 +695,7 @@ test('meta ads betreuung entry: visible offer, own budget field, server error, t
   await page.goto('https://example.test/kontakt/?type=project&focus=meta_ads_betreuung&utm_source=akquise&utm_campaign=ausschreibung');
 
   // Server-rendered context: own heading, visible offer, no Marktcheck way.
-  await expect(page.locator('h1')).toHaveText('Ihre laufenden Meta-Kampagnen besprechen.');
+  await expect(page.locator('h1')).toHaveText('Ihre Meta-Kampagnen besprechen.');
   await expect(page.locator('[data-offer-scope]')).toHaveText('Vorhaben: Meta-Ads-Betreuung für PV-Betriebe');
   await expect(page.locator('[name="focus"]')).toHaveValue('meta_ads_betreuung');
   expect(await page.locator('a[href*="marktcheck"], a[href*="solar-waermepumpen-leadgenerierung"]').count()).toBe(0);
