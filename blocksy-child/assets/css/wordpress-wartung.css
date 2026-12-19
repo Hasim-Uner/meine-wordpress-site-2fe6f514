@@ -214,7 +214,7 @@
 .wartung .wartung-demo__befund p { color: var(--grau); font-size: var(--grad-klein); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .wartung .wartung-demo__weg::after { animation: wartung-signal var(--t-gross) var(--ease-aus) both; }
+  .wartung[data-motion-ready] [data-motion="linie"]:focus-within .wartung-demo__weg::after { animation: wartung-signal var(--t-norm) var(--ease-aus) both; }
 }
 
 @keyframes wartung-signal {
@@ -261,7 +261,8 @@
 
 .wartung .wartung-pakete__raster {
   align-items: stretch;
-  gap: var(--s2);
+  gap: 1px;
+  background: var(--grau);
   margin-top: var(--s3);
 }
 
@@ -290,9 +291,19 @@
   color: var(--tinte);
 }
 
+.wartung .wartung-paket__preis { padding-block: var(--s1); font-variant-numeric: tabular-nums; }
+.wartung .wartung-paket__preis span { font: 500 var(--mono-l) var(--mono); }
 .wartung .wartung-pakete__details {
-  margin-top: var(--s3);
-  gap: var(--s2);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+}
+.wartung .wartung-pakete__details > div:first-child {
+  background: var(--papier);
+  border-bottom: 1px solid var(--strich);
+  padding: var(--s3);
+}
+@media (min-width: 761px) {
+  .wartung .wartung-inhalt { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) var(--s4); }
 }
 
 .wartung .wartung-pakete__details > div {
@@ -390,7 +401,7 @@
   .wartung .wartung-abschluss { grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
 
   .wartung .wartung-einstieg { gap: var(--s3); }
-  .wartung .wartung-pakete__details > div:first-child { padding: var(--s1) 0; }
+  .wartung .wartung-pakete__details > div:first-child { padding: var(--s2); }
 }
 
 @media (max-width: 560px) {
@@ -401,3 +412,8 @@
   .wartung .wartung-bericht__beispiel,
   .wartung .wartung-pakete__details > .wartung-uebernahme { padding: var(--s2); }
 }
+
+.wartung .wartung-fragen details { padding-inline: var(--s2); border-left: 2px solid transparent; }
+.wartung .wartung-fragen details[open] { border-left-color: var(--stempel); background: var(--zone); }
+.wartung .wartung-fragen details[open] summary { color: var(--stempel); }
+.wartung .wartung-fragen .antwort { padding-right: var(--s1); max-width: 56ch; text-wrap: pretty; }
