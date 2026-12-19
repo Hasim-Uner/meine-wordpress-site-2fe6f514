@@ -24,7 +24,7 @@ const html = context => {
     ? [path.join(__dirname, 'render-page.php'), context === 'case_offer' ? 'case_study' : context, ...pageTemplates[context]]
     : [path.join(__dirname, 'render-navigation.php'), context], { encoding: 'utf8' });
   if (context === 'webdesign') {
-    return (rendered[context] = output.replace('</body>', '<script src="/wp-content/themes/blocksy-child/assets/js/leiste.js"></script><script src="/wp-content/themes/blocksy-child/assets/js/webdesign-hannover.js"></script></body>'));
+    return (rendered[context] = output.replace('</body>', '<script src="/wp-content/themes/blocksy-child/assets/js/leiste.js"></script><script src="/wp-content/themes/blocksy-child/assets/js/motion.js"></script></body>'));
   }
   return (rendered[context] = pageTemplates[context]
     ? output.replace('</body>', '<script src="/wp-content/themes/blocksy-child/assets/js/leiste.js"></script></body>')
@@ -882,10 +882,21 @@ for (const width of [390, 1280]) {
       await expect(story.locator('.wd-frame').nth(step - 1)).toHaveCSS('opacity', '1');
     }
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(page.locator('[data-motion-ready], [data-motion-seen], .wd-sequence[data-step]')).toHaveCount(0);
+    await expect(page.locator('.wd-project')).toHaveCSS('opacity', '1');
     await expect(story.locator('.wd-scene img')).toHaveCSS('transform', 'none');
     expect(await noHorizontalScroll(page)).toBe(true);
   });
 }
+
+test('webdesign: Save-Data keeps the static illustration and all prices', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }));
+  await open(page, 'webdesign', { width: 390, height: 844 });
+  await expect(page.locator('[data-motion-ready], .wd-sequence[data-step]')).toHaveCount(0);
+  await expect(page.locator('.wd-project')).toHaveCSS('opacity', '1');
+  await expect(page.locator('#kosten dd')).toHaveCount(3);
+  await expect(page.locator('#kosten dd').last()).toBeVisible();
+});
 
 test('webdesign: readable example and working FAQ without scripts', async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });

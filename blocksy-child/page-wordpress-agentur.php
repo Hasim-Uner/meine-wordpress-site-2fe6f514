@@ -183,7 +183,7 @@ $places          = [ 'Pattensen', 'Hannover', 'Hildesheim', 'Braunschweig', 'Wol
 get_header();
 ?>
 
-<div class="site-main doku agentur-decision" data-track-page="wordpress_agentur_hannover_decision">
+<div class="site-main doku agentur-decision" data-motion-page data-track-page="wordpress_agentur_hannover_decision">
 	<header id="hero" class="agentur-hero" data-track-section="agentur_hero">
 		<div class="agentur-breite">
 			<div class="agentur-hero-text">

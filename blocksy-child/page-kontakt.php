@@ -260,7 +260,7 @@ $topic_cards = [
 ];
 ?>
 
-<div class="<?php echo esc_attr( $page_classes ); ?>" data-track-section="contact_page">
+<div class="<?php echo esc_attr( $page_classes ); ?>" data-track-section="contact_page" data-motion-page>
 	<div class="contact-page__shell">
 		<aside class="contact-intro" aria-labelledby="contact-title">
 			<?php // Zwei Gruppen, damit mobil das Formular direkt auf den Titel folgen kann (contact.css). ?>

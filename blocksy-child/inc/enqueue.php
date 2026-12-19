@@ -638,9 +638,17 @@ function hu_enqueue_assets() {
 	if ( $is_references ) {
 		hu_enqueue_css( 'hu-referenzen-css', 'referenzen.css', [ 'nexus-system-css' ] );
 	}
+	// Nur die sechs freigegebenen Templates schalten Motion per Datenattribut ein.
+	if ( is_front_page() || $is_webdesign || $is_shop_page || $is_maintenance || $is_contact_route || is_page( [ 'wordpress-agentur', 'wordpress-agentur-hannover' ] ) ) {
+		// Bei einem unvollständigen Asset-Upload bleibt der Prototyp bedienbar.
+		if ( $is_webdesign && ! file_exists( get_stylesheet_directory() . '/assets/js/motion.js' ) ) {
+			hu_enqueue_js( 'hu-webdesign-story', 'webdesign-hannover.js' );
+		} else {
+			hu_enqueue_js( 'hu-motion', 'motion.js' );
+		}
+	}
 	if ( $is_webdesign ) {
 		hu_enqueue_css( 'hu-webdesign-css', 'webdesign-hannover.css', [ 'nexus-system-css' ] );
-		hu_enqueue_js( 'hu-webdesign-story', 'webdesign-hannover.js' );
 	}
 	if ( $is_shop_page ) {
 		hu_enqueue_css( 'hu-shop-css', 'woocommerce-hannover.css', [ 'nexus-system-css' ] );

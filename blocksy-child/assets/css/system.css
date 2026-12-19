@@ -1910,3 +1910,81 @@ body.nx-custom-header-active {
     scroll-behavior: auto !important;
   }
 }
+
+/* Präzision 2027. Anker, Fokus und Antworten reagieren ohne Wartezeit. */
+:root:has([data-motion-page]) { scroll-behavior: auto; }
+[data-motion-page] :is(.tun, .textlink, .satzlink, .fragen summary, .fragen .huelle) { transition: none; }
+[data-motion-page] .domdar-motiv span { animation: none; }
+[data-motion-page] [data-motion="rueckmeldung"] summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+}
+[data-motion-page] [data-motion="rueckmeldung"] summary::-webkit-details-marker { display: none; }
+[data-motion-page] [data-motion="rueckmeldung"] summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+[data-motion-page] [data-motion="rueckmeldung"] summary::before,
+[data-motion-page] [data-motion="rueckmeldung"] summary::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: var(--s2);
+  height: 2px;
+  background: var(--stempel);
+  border: 0;
+  transform-origin: center;
+  transition: none;
+}
+[data-motion-page] [data-motion="rueckmeldung"] summary::after { transform: rotate(90deg); }
+[data-motion-page] [data-motion="rueckmeldung"] details[open] summary::after { transform: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion-ready] [data-motion-seen]:not(:focus-within) > * {
+    animation: motion-zeile var(--t-norm) var(--ease-aus) backwards;
+  }
+  [data-motion-ready] [data-motion-seen][data-motion-stagger] > :nth-child(2) { animation-delay: calc(var(--t-norm) / 4); }
+  [data-motion-ready] [data-motion-seen][data-motion-stagger] > :nth-child(3) { animation-delay: calc(var(--t-norm) / 2); }
+  @keyframes motion-zeile { from { transform: translateY(var(--s1)); } }
+
+  [data-motion-ready] [data-motion="rueckmeldung"] summary:not(:focus-visible)::after {
+    transition: transform var(--t-mikro) var(--ease-weich);
+  }
+
+  /* Ein Strich für die gesamte Reihe. Ohne Zeitachse folgt er den Stationen. */
+  [data-motion-track][data-step] { position: relative; }
+  [data-motion-track][data-step]::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--stempel);
+    transform-origin: left;
+    transform: scaleX(var(--fortschritt));
+    transition: transform var(--t-norm) var(--ease-aus);
+  }
+  @supports (animation-timeline: view()) {
+    [data-motion-track][data-step] { view-timeline: --stationen block; view-timeline-inset: 59% 40%; }
+    [data-motion-track][data-step]::after {
+      transition: none;
+      animation-name: motion-strecke;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --stationen;
+    }
+    @keyframes motion-strecke { from { transform: scaleX(.04); } to { transform: scaleX(1); } }
+  }
+
+  /* Die Leiste bleibt stehen. Nur der Inhalt wechselt die Deckkraft. */
+  :root:has([data-motion-ready]) .leiste { view-transition-name: leiste; }
+  :root:has([data-motion-ready])::view-transition-group(leiste),
+  :root:has([data-motion-ready])::view-transition-new(leiste) { animation: none; }
+  :root:has([data-motion-ready])::view-transition-old(leiste) { display: none; }
+  :root:has([data-motion-ready])::view-transition-group(root) { animation: none; }
+  :root:has([data-motion-ready])::view-transition-old(root) { animation: motion-aus var(--t-norm) var(--ease-weich) both; }
+  :root:has([data-motion-ready])::view-transition-new(root) { animation: motion-wechsel var(--t-norm) var(--ease-weich) both; }
+  @keyframes motion-aus { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes motion-wechsel { from { opacity: 0; } to { opacity: 1; } }
+}

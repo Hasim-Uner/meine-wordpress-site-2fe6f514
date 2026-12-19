@@ -131,17 +131,6 @@
   color: var(--stempel);
 }
 .wd-faq summary h3 { margin: 0; line-height: 1.3; text-wrap: balance; }
-.wd-faq summary::before, .wd-faq summary::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 50%;
-  width: var(--s2);
-  height: 2px;
-  background: var(--stempel);
-}
-.wd-faq summary::after { transform: rotate(90deg); }
-.wd-faq details[open] summary::after { transform: none; }
 .wd-faq details[open] h3 { color: var(--stempel); }
 .wd-faq summary:focus-visible { outline: 2px solid var(--stempel); outline-offset: 2px; }
 .wd-faq details p { padding: 0 var(--s2) var(--s1) var(--s4); max-width: 62ch; text-wrap: pretty; }
@@ -300,14 +289,5 @@
       animation-timeline: --kapitel;
     }
     @keyframes wd-weg { from { transform: scaleX(.04); } to { transform: scaleX(1); } }
-  }
-
-  .wd-quote .wd-seen > div { animation: wd-zeile var(--t-norm) var(--ease-aus) backwards; }
-  .wd-seen[data-motion-stagger] > :nth-child(2) { animation-delay: calc(var(--t-norm) / 4); }
-  .wd-seen[data-motion-stagger] > :nth-child(3) { animation-delay: calc(var(--t-norm) / 2); }
-  @keyframes wd-zeile { from { transform: translateY(var(--s1)); } }
-
-  .wd:has(.wd-sequence[data-step]) [data-motion="rueckmeldung"] summary:not(:focus-visible)::after {
-    transition: transform var(--t-mikro) var(--ease-weich);
   }
 }
