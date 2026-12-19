@@ -1,6 +1,6 @@
 ---
 name: channel-copy
-description: Print-Brief an eine namentlich genannte Geschäftsführung und LinkedIn-Inbound-Beiträge aus Audits oder eigenen Konzepten. Mechanik, Rechtsrahmen, Linter. Nicht für Kaltakquise per Mail, Telefon oder DM.
+description: Print-Brief an eine namentlich genannte Geschäftsführung, LinkedIn-Inbound-Beiträge aus Audits oder eigenen Konzepten und Auswertung des LinkedIn-Analyse-Exports. Mechanik, Rechtsrahmen, Linter. Nicht für Kaltakquise per Mail, Telefon oder DM.
 ---
 
 # Channel Copy
@@ -8,6 +8,7 @@ description: Print-Brief an eine namentlich genannte Geschäftsführung und Link
 Quellen:
 - `docs/standards/BRAND_AND_COPY.md`: Fakten stehen nie als Text, Tone, Anti-Patterns
 - Kanal: `references/direct-mail.md` oder `references/linkedin-inbound.md`, nur einer
+- LinkedIn-Export auswerten oder Themen planen: `references/linkedin-inbound.md`, Abschnitt „Auswertung“
 
 Der Entwurf in `.ai/memory/` hat einen kanalspezifischen Prüfbericht:
 
