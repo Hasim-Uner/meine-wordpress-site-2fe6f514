@@ -719,13 +719,22 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--s3);
-  padding-block: var(--s3);
+  padding: var(--s3) var(--s2);
   border-bottom: 1px solid var(--haar);
+  border-radius: var(--r1);
+  transition: background-color var(--t-mikro) var(--ease-weich);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ga4-page .ga4-product-features li:hover {
+    background: var(--zone);
+  }
 }
 
 .ga4-page .ga4-product-features__nr {
   font-family: var(--mono);
   font-size: var(--mono-m);
+  font-variant-numeric: tabular-nums;
   color: var(--stempel);
   padding-top: var(--s0);
 }
@@ -1490,6 +1499,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   .ga4-page .ga4-pill-row button,
   .ga4-page .ga4-bar-fill,
   .ga4-page .ga4-p-node,
+  .ga4-page .ga4-product-features li,
   .ga4-page .ga4-qa-btn,
   .ga4-page .protokoll.ga4-qa-rows button.z.ga4-qa-row,
   .ga4-page .protokoll.ga4-qa-rows .z .ga4-qa-badge,
