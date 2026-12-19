@@ -123,12 +123,11 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   // The example keeps each transition on one enquiry. Booking and cash are separate.
   const amount = 1200;
   const euro = (value) => value.toLocaleString('de-DE') + ' €';
-  const emptyCase = { stage: 'new', owner: '', sent: false, acceptedVia: '', paid: 0 };
+  const emptyCase = { stage: 'new', owner: '', sent: false, acceptedVia: '', duplicate: false, paid: 0 };
   // The table and dashboard act on the same enquiry, including when switching mid-offer.
   const takeBerlin = { stage: 'assigned', owner: 'Team Berlin' };
   const takeCentral = { stage: 'assigned', owner: 'Zentrale' };
-  const offer = { stage: 'offered', sent: true, acceptedVia: '' };
-  const acceptByTeam = { stage: 'won', acceptedVia: 'team' };
+  const offer = { stage: 'offered', sent: true, acceptedVia: '', duplicate: false };
   const decline = { stage: 'lost' };
   // A visit can be explored freely. Only the simulated receipt fixes the source.
   const startVisit = {
@@ -242,12 +241,63 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     const receipt = fails ? {} : { origin: channels[state.channel].name, receiptConsent: state.optIn };
     visit(2, { attempts: state.attempts + 1, ...receipt });
   }
+  // Both surfaces use the same offer. A later confirmation cannot reopen an invoice or change its payment.
+  function confirmation(via) {
+    if (state.stage === 'offered') return { stage: 'won', acceptedVia: via };
+    if (state.acceptedVia && state.acceptedVia !== via && !state.duplicate) return { duplicate: true };
+    return null;
+  }
+
+  function applyDecision(change) {
+    set(change);
+    id('question').focus({ preventScroll: true });
+    const scene = get('.scene');
+    scene.scrollIntoView({ block: scene.offsetHeight > window.innerHeight ? 'start' : 'nearest' });
+  }
+
+  for (const via of ['online', 'team']) {
+    id(via).onclick = () => {
+      const change = confirmation(via);
+      if (change) applyDecision(change);
+    };
+  }
+
+  function renderRoutes(active) {
+    const { stage, acceptedVia, duplicate } = state;
+    const visible = active && (stage === 'offered' || Boolean(acceptedVia));
+    id('routes').hidden = !visible;
+    if (!visible) return;
+    const labels = {
+      online: ['Online zusagen', 'System bucht sofort', 'Online zugesagt', 'Automatisch gebucht'],
+      team: ['Zusage eintragen', 'Nach dem Anruf', 'Zusage eingetragen', 'Vom Team gebucht'],
+    };
+    for (const [via, [action, note, done, result]] of Object.entries(labels)) {
+      const first = acceptedVia === via;
+      const recorded = first || duplicate;
+      id(via).disabled = recorded;
+      id(via + '-line').classList.toggle('recorded', recorded);
+      storyText(via + '-label', recorded ? done : action);
+      const second = via === 'team' ? 'Auch per Telefon' : 'Auch online';
+      const hint = acceptedVia ? second : note;
+      storyText(via + '-note', first ? result : duplicate ? 'Bereits gebucht' : hint);
+    }
+    storyText(
+      'result',
+      duplicate
+        ? '2 Bestätigungen · 1 Auftrag'
+        : acceptedVia
+          ? '1 Bestätigung · 1 Auftrag'
+          : 'B-042 · 0 Aufträge',
+    );
+  }
+
   function salesScene() {
     const { step, origin, stage, owner, acceptedVia, sent, paid, date } = state;
     const active = step === 3 && Boolean(origin);
     const booked = Boolean(acceptedVia);
     const lost = stage === 'lost';
     const price = euro(amount);
+    renderRoutes(active);
     const plan = id('plan');
     plan.hidden = !active;
     plan.classList.toggle('booked', booked);
@@ -265,13 +315,10 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         ['Zentrale übernimmt', takeCentral],
       ],
       assigned: [['Angebot versenden', offer]],
-      offered: [
-        ['Zusage bestätigen', acceptByTeam],
-        ['Absage erfassen', decline],
-      ],
+      offered: [null, ['Absage erfassen', decline]],
     };
-    id('sales').classList.toggle('replay', replay);
-    const options = replay ? [['Andere Antwort testen', offer]] : decisions[stage] || [];
+    id('sales').classList.toggle('replay', replay || stage === 'offered');
+    const options = replay ? [['Zurück zum offenen Angebot', offer]] : decisions[stage] || [];
     id('sales').hidden = !active || !options.length;
     ['decide', 'alternative'].forEach((key, i) => {
       const button = id(key);
@@ -282,9 +329,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         active && option
           ? (event) => {
               if (event.detail > 1 || state.stage !== stage) return;
-              set(option[1]);
-              id('question').focus({ preventScroll: true });
-              get('.scene').scrollIntoView({ block: 'nearest' });
+              applyDecision(option[1]);
             }
           : null;
     });
@@ -314,8 +359,8 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         'Angebot in Vorbereitung',
       ],
       offered: [
-        'Was antwortet die Firma?',
-        'Das Angebot ist verschickt. Erst wenn die Firma verbindlich zusagt, sind die 24 Plätze gebucht.',
+        'Wie sagt die Firma zu?',
+        'Online bucht das System die Plätze automatisch. Bei einer telefonischen Zusage bestätigt das Team den Auftrag mit einem Klick.',
         'Angebot über ' + price,
       ],
       lost: [
@@ -326,10 +371,15 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     };
     const [question, effect, title] = booked
       ? [
-          'Was ist jetzt gebucht?',
-          paid
-            ? 'Die Zahlung gehört zum selben Auftrag. Der Auftragswert bleibt bei ' + price + '.'
-            : 'Ein Auftrag für 24 Gäste ist bestätigt. Die ' + price + ' stehen noch aus.',
+          state.duplicate ? 'Zwei Zusagen, zwei Aufträge?' : 'Wer hat die Plätze gebucht?',
+          (state.duplicate
+            ? 'Für B-042 bleibt es bei einem Auftrag. '
+            : acceptedVia === 'online'
+              ? 'Das System hat die 24 Plätze automatisch gebucht. '
+              : 'Das Team hat die telefonische Zusage mit einem Klick bestätigt. ') +
+            (paid
+              ? 'Der Auftrag bleibt bei ' + price + ', davon sind ' + euro(paid) + ' bezahlt.'
+              : 'Die ' + price + ' sind noch offen.'),
           'Firmenabend bestätigt',
         ]
       : scenes[stage];
@@ -494,8 +544,8 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         1,
         'Angebot versandt · ' + euro(amount),
         'Erst die verbindliche Zusage zählt. Bei einer Zusage per Mail oder Telefon bestätigst du sie hier. Eine Online-Annahme kann das automatisch erledigen.',
-        ['Auftrag bestätigt', acceptByTeam],
-        ['Online-Annahme simulieren', { stage: 'won', acceptedVia: 'online' }],
+        ['Telefonische Zusage bestätigen', confirmation('team')],
+        ['Online-Annahme simulieren', confirmation('online')],
         ['Absage erfassen', decline],
       ],
       lost: [
@@ -533,7 +583,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         ]
       : cases[stage];
     id('case-status').textContent = title;
-    id('case-text').textContent = note;
+    id('case-text').textContent = state.duplicate ? 'Beide Bestätigungen gehören zu B-042. ' + note : note;
     all('.case-steps li').forEach((el, i) => {
       el.classList.toggle('reached', i <= position);
       if (i === position && stage !== 'lost') el.setAttribute('aria-current', 'step');

@@ -916,6 +916,7 @@
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
+#hu-event-demo .scene,
 #hu-event-demo .supper {
   scroll-margin-top: var(--leiste-h);
 }
@@ -1119,5 +1120,94 @@
   #hu-event-demo .seating circle {
     fill: var(--papier);
     transition: fill var(--t-norm) var(--ease-weich);
+  }
+}
+
+/* Zwei Bestätigungen können zum gleichen Angebot gehören. */
+#hu-event-demo .reply-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--s1);
+  margin-block: var(--s2) var(--s1);
+}
+#hu-event-demo .reply-paths button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--s0);
+  padding: var(--s1) var(--s0);
+  background: var(--papier);
+  border: 1px solid var(--ink);
+  border-radius: var(--r1);
+}
+#hu-event-demo .reply-paths button b {
+  font-size: var(--grad-klein);
+  text-decoration: underline;
+  text-underline-offset: var(--s0);
+}
+#hu-event-demo .reply-paths button span {
+  color: var(--grau);
+  font-size: var(--grad-klein);
+  text-wrap: balance;
+}
+#hu-event-demo .reply-paths button:disabled {
+  cursor: default;
+  filter: none;
+  opacity: 1;
+  text-decoration: none;
+  background: var(--agentur-papier-2);
+  border-color: var(--stempel);
+}
+#hu-event-demo .reply-paths button:disabled b {
+  text-decoration: none;
+}
+#hu-event-demo .reply-paths button:disabled svg {
+  color: var(--stempel);
+}
+#hu-event-demo .reply-paths svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+#hu-event-demo .reply-paths button svg {
+  width: 2rem;
+  height: 2rem;
+}
+#hu-event-demo .merge-path {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2rem;
+  color: var(--matt);
+}
+#hu-event-demo .merge-path path {
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 3 4;
+}
+#hu-event-demo .merge-path .recorded {
+  stroke: var(--stempel);
+  stroke-dasharray: none;
+  stroke-width: 2.5;
+}
+#hu-event-demo #hu-ed-result {
+  grid-column: 1 / -1;
+  justify-self: center;
+  text-align: center;
+  background: var(--ink);
+  color: var(--papier);
+  padding: var(--s1) var(--s2);
+  font: 600 var(--mono-l) / 1.4 var(--mono);
+  border-radius: var(--r1);
+}
+#hu-event-demo #hu-ed-sales.replay {
+  margin-top: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hu-event-demo .reply-paths button {
+    transition: background-color var(--t-norm) var(--ease-weich);
+  }
+  #hu-event-demo .merge-path path {
+    transition: stroke var(--t-norm) var(--ease-weich);
   }
 }
