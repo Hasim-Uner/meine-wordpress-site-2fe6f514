@@ -61,6 +61,8 @@
         var flowPrevButton = form.querySelector('[data-contact-prev]');
         var flowStepLabel = form.querySelector('[data-contact-step-label]');
         var flowProgressValue = form.querySelector('[data-contact-progress-value]');
+        var motionPage = form.closest('[data-motion-page]');
+        var scrollBehavior = motionPage ? 'instant' : 'smooth';
         var flowProgressFill = form.querySelector('[data-contact-progress-fill]');
         var currentFlowIndex = 0;
         var contactAutoAdvanceTimer = 0;
@@ -168,7 +170,7 @@
             var formPanel = document.getElementById('kontakt-form');
             if (formPanel) {
                 requestAnimationFrame(function () {
-                    formPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    formPanel.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
                 });
             }
         }
@@ -382,7 +384,7 @@
                         var target = document.getElementById(controlId);
                         if (target) {
                             target.focus();
-                            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            target.scrollIntoView({ behavior: scrollBehavior, block: 'center' });
                         }
                     });
                     li.appendChild(link);
@@ -394,7 +396,7 @@
             });
 
             errorSummary.classList.remove('is-hidden');
-            errorSummary.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            errorSummary.scrollIntoView({ behavior: scrollBehavior, block: 'center' });
             errorSummary.focus();
         }
 
@@ -510,7 +512,11 @@
             }
 
             if (flowProgressFill) {
-                flowProgressFill.style.width = percentage + '%';
+                if (motionPage) {
+                    flowProgressFill.style.transform = 'scaleX(' + percentage / 100 + ')';
+                } else {
+                    flowProgressFill.style.width = percentage + '%';
+                }
             }
 
             setDisplayed(flowPrevButton, currentFlowIndex > 0, 'inline-flex');

@@ -74,6 +74,8 @@
 .contact-page .contact-after {
     margin: var(--s2) 0 0;
     max-width: 40ch;
+    border-left: 2px solid var(--stempel);
+    padding-left: var(--s2);
 }
 
 .contact-page .contact-after__label {
@@ -88,7 +90,8 @@
 }
 
 .contact-page .contact-after__text {
-    margin: 0.4rem 0 0;
+    margin: var(--s0) 0 0;
+    text-wrap: pretty;
     color: var(--tinte);
     font-size: var(--grad-text);
     line-height: 1.6;
@@ -124,14 +127,13 @@
 
 .contact-page .contact-route-list a {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) var(--s2);
     gap: var(--s0) var(--s2);
     align-items: center;
-    padding-block: var(--s2);
+    padding-block: var(--s1);
     border-top: 1px solid var(--haar);
     color: var(--tinte);
     text-decoration: none;
-    transition: color var(--t-mikro) var(--ease-weich), padding-left var(--t-mikro) var(--ease-weich);
 }
 
 .contact-page .contact-route-list a::after {
@@ -151,19 +153,18 @@
 }
 
 .contact-page .contact-route-list a strong {
-    font-size: var(--grad-text);
-    font-weight: 650;
+    font-size: var(--grad-klein);
+    font-weight: 600;
+    overflow-wrap: anywhere;
 }
 
 .contact-page .contact-route-list a:focus-visible {
     color: var(--stempel);
-    padding-left: var(--s0);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .contact-page .contact-route-list a:hover {
       color: var(--stempel);
-      padding-left: var(--s0);
   }
 }
 
@@ -171,8 +172,10 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    margin-top: var(--s2);
-    color: var(--grau);
+    margin-top: var(--s1);
+    border-top: 1px solid var(--strich);
+    width: 100%;
+    color: var(--tinte);
     font-size: var(--grad-klein);
     text-decoration-color: var(--haar);
     text-underline-offset: 0.22em;
@@ -244,11 +247,11 @@
 
 .contact-page .contact-flow-progress__bar span {
     display: block;
-    width: 33.333%;
+    width: 100%;
+    transform: scaleX(.33333);
     height: 100%;
     background: var(--stempel);
     transform-origin: left;
-    transition: width var(--t-norm) var(--ease-aus);
 }
 
 /* ── Aktiver Schritt ───────────────────────────────────────── */
@@ -418,7 +421,6 @@
     font-size: 1rem;
     line-height: 1.45;
     box-shadow: none;
-    transition: border-color var(--t-mikro) var(--ease-weich), background-color var(--t-mikro) var(--ease-weich), box-shadow var(--t-mikro) var(--ease-weich);
 }
 
 .contact-page .contact-field textarea {
@@ -506,7 +508,6 @@
     color: var(--stempel);
     font-family: var(--mono);
     font-size: 1rem;
-    transition: transform var(--t-mikro) var(--ease-weich), border-color var(--t-mikro) var(--ease-weich);
 }
 
 .contact-page .contact-optional[open] .contact-optional__toggle > span:last-child {
@@ -588,7 +589,6 @@
     letter-spacing: 0.1em;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color var(--t-mikro) var(--ease-weich), border-color var(--t-mikro) var(--ease-weich), color var(--t-mikro) var(--ease-weich), transform var(--t-mikro) var(--ease-weich);
 }
 
 .contact-page .contact-btn--ghost {
@@ -905,4 +905,16 @@ body:has(.contact-page--scoped) .fuss > .blatt {
         grid-template-columns: 1fr;
         gap: var(--s3);
     }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .contact-page[data-motion-ready] .contact-flow-progress__bar[data-motion="rueckmeldung"] span {
+        transition: transform var(--t-norm) var(--ease-aus);
+    }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .contact-page[data-motion-ready] .contact-route-list[data-motion="rueckmeldung"] a::after {
+        transition: transform var(--t-norm) var(--ease-aus);
+    }
+    .contact-page[data-motion-ready] .contact-route-list a:hover::after { transform: translateX(3px); }
 }

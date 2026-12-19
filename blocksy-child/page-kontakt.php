@@ -280,7 +280,7 @@ $topic_cards = [
 
 			<div class="contact-intro__mehr">
 				<?php // Die Weiche steht immer da: auch wer über einen Angebotslink kommt, kann eine Agentur sein. ?>
-				<nav class="contact-route-list" aria-label="Andere Einstiege">
+				<nav class="contact-route-list" data-motion="rueckmeldung" aria-label="Andere Einstiege">
 					<p class="contact-route-list__label">Andere Einstiege</p>
 					<a href="<?php echo esc_url( $agency_url ); ?>" data-track-action="contact_route_agency" data-track-category="contact" data-track-section="contact_routes">
 						<span>Für Agenturen</span><strong>White-Label-Aufgabe beschreiben</strong>
@@ -359,7 +359,7 @@ $topic_cards = [
 						<span data-contact-step-label><?php echo esc_html( sprintf( 'Schritt 1 von %d', $visible_step_count ) ); ?></span>
 						<strong data-contact-progress-value><?php echo esc_html( (string) (int) round( 100 / max( 1, $visible_step_count ) ) . '%' ); ?></strong>
 					</div>
-					<div class="contact-flow-progress__bar" aria-hidden="true"><span data-contact-progress-fill></span></div>
+					<div class="contact-flow-progress__bar" data-motion="rueckmeldung" aria-hidden="true"><span data-contact-progress-fill></span></div>
 				</div>
 				<?php endif; ?>
 
