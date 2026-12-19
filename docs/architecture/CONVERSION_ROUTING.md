@@ -15,6 +15,15 @@ Not:
 
 A page can remain the canonical SEO destination for its query while its CTA routes to a different next step.
 
+## Offer navigation
+
+`hu_offer_header()` in `inc/funnel-doors.php` defines the sections and enquiry
+destination for each participating offer. Both header menus use the same anchors.
+The header follows the service's contact focus, including analysis for CRO and
+the local form at `#anfrage` for Server-Side Tracking. The website calculator
+synchronizes both header links with the selected scope. The homepage, editorial
+pages, dedicated Solar and White-Label headers and footer keep their own routing.
+
 ## Commercial routes
 
 | Route | Primary audience / intent | Page role | Primary CTA | Secondary CTA / bridge |

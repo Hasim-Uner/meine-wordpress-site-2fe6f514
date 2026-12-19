@@ -4,120 +4,6 @@ body.hu-tracking-setup-page {
 	--hu-wayfinding-offset: 76px;
 }
 
-/* ── Register / TOC ──────────────────────────────────────────────
-   Exact interaction language of the results register: horizontal document
-   register by default, compact left rail on large pointer devices. */
-.hu-page-toc.hu-tracking-register {
-	position: sticky;
-	top: var(--hu-wayfinding-offset);
-	z-index: 40;
-	display: flex;
-	align-items: center;
-	gap: clamp(0.75rem, 2vw, 1.5rem);
-	width: 100%;
-	max-width: none;
-	min-height: 48px;
-	margin: 0;
-	padding-inline: clamp(1.25rem, 4vw, 3rem);
-	background: var(--papier);
-	border: 0;
-	border-bottom: 1px solid var(--haar);
-	overflow-x: auto;
-	scrollbar-width: none;
-}
-
-.hu-page-toc.hu-tracking-register::-webkit-scrollbar {
-	display: none;
-}
-
-.hu-tracking-register__marke {
-	flex-shrink: 0;
-	font-family: var(--mono);
-	font-size: var(--mono-m);
-	font-weight: 500;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
-	white-space: nowrap;
-	color: var(--matt);
-}
-
-.hu-tracking-register__eintraege {
-	display: flex;
-	align-items: center;
-	gap: clamp(0.75rem, 2vw, 1.4rem);
-}
-
-.hu-page-toc.hu-tracking-register a {
-	position: relative;
-	display: flex;
-	align-items: baseline;
-	gap: 0.4rem;
-	min-height: 44px;
-	padding: 0.4rem 0;
-	font-family: var(--mono);
-	font-size: var(--mono-m);
-	font-weight: 500;
-	letter-spacing: 0.11em;
-	text-transform: uppercase;
-	white-space: nowrap;
-	color: var(--grau);
-	text-decoration: none;
-	border-left: 0;
-	transition: color var(--t-norm) var(--ease-weich);
-}
-
-.hu-page-toc.hu-tracking-register a:focus-visible,
-.hu-page-toc.hu-tracking-register a[aria-current="location"] {
-	padding-left: 0;
-	border-left: 0;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hu-page-toc.hu-tracking-register a:hover {
-	  padding-left: 0;
-	  border-left: 0;
-  }
-}
-
-.hu-page-toc.hu-tracking-register a:focus-visible {
-	outline: 3px solid var(--stempel);
-	outline-offset: 3px;
-}
-
-.hu-tracking-register__nr {
-	color: var(--matt);
-	font-variant-numeric: tabular-nums;
-	transition: color var(--t-norm) var(--ease-weich);
-}
-
-.hu-page-toc.hu-tracking-register a::after {
-	content: "";
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0.15rem;
-	height: 1px;
-	background: var(--stempel);
-	transform: scaleX(0);
-	transform-origin: left;
-	transition: transform var(--t-norm) var(--ease-aus);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hu-page-toc.hu-tracking-register a:hover {
-	  color: var(--tinte);
-  }
-}
-
-.hu-page-toc.hu-tracking-register a[aria-current="location"],
-.hu-page-toc.hu-tracking-register a[aria-current="location"] .hu-tracking-register__nr {
-	color: var(--stempel);
-}
-
-.hu-page-toc.hu-tracking-register a[aria-current="location"]::after {
-	transform: scaleX(1);
-}
-
 .ga4-page .kopfteil .mono { margin-top: var(--s2); }
 .ga4-page .kopfteil .meta { margin-top: var(--s4); }
 
@@ -470,104 +356,6 @@ body.hu-tracking-setup-page {
 	color: var(--grau);
 }
 
-/* Desktop rail: same dimensions and states as the Results register. */
-@media (min-width: 1280px) and (min-height: 620px) and (hover: hover) and (pointer: fine) {
-	.hu-page-toc.hu-tracking-register[data-hu-rail="true"] {
-		position: fixed;
-		top: calc(50% + 2.75rem);
-		left: 0;
-		z-index: 45;
-		display: block;
-		width: 3.5rem;
-		min-height: 0;
-		max-height: calc(100vh - 7rem);
-		margin: 0;
-		padding: 0.9rem 0.5rem;
-		overflow: hidden auto;
-		background: var(--papier);
-		border: 1px solid var(--haar);
-		border-left: 0;
-		border-radius: 0 3px 3px 0;
-		transform: translateY(-50%);
-		transition: width var(--t-norm) var(--ease-aus);
-	}
-
-	.hu-page-toc.hu-tracking-register:hover,
-	.hu-page-toc.hu-tracking-register:focus-within {
-		width: 15rem;
-	}
-
-	.hu-tracking-register__marke {
-		display: block;
-		padding: 0 0.4rem 0.7rem;
-		margin-bottom: 0.3rem;
-		border-bottom: 1px solid var(--haar);
-		font-size: 0;
-	}
-
-	.hu-tracking-register__marke::before {
-		content: "Reg.";
-		font-family: var(--mono);
-		font-size: var(--mono-m);
-		font-weight: 500;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-		color: var(--matt);
-	}
-
-	.hu-page-toc.hu-tracking-register:hover .hu-tracking-register__marke::before,
-	.hu-page-toc.hu-tracking-register:focus-within .hu-tracking-register__marke::before {
-		content: "Register";
-	}
-
-	.hu-tracking-register__eintraege {
-		display: block;
-	}
-
-	.hu-page-toc.hu-tracking-register a {
-		align-items: center;
-		gap: 0.7rem;
-		min-height: 38px;
-		padding: 0.35rem 0.4rem;
-		font-size: var(--mono-m);
-		letter-spacing: 0.09em;
-		transition:
-			color var(--t-norm) var(--ease-weich),
-			background-color var(--t-norm) var(--ease-weich);
-	}
-
-	.hu-page-toc.hu-tracking-register a:hover {
-		background-color: var(--zone);
-	}
-
-	.hu-tracking-register__txt {
-		display: none;
-	}
-
-	.hu-page-toc.hu-tracking-register:hover .hu-tracking-register__txt,
-	.hu-page-toc.hu-tracking-register:focus-within .hu-tracking-register__txt {
-		display: block;
-	}
-
-	.hu-page-toc.hu-tracking-register a::after {
-		display: none;
-	}
-
-	.hu-page-toc.hu-tracking-register a[aria-current="location"] {
-		background-color: var(--zone);
-	}
-
-	.hu-page-toc.hu-tracking-register a[aria-current="location"]::before {
-		content: "";
-		position: absolute;
-		left: 0;
-		top: 0.3rem;
-		bottom: 0.3rem;
-		width: 2px;
-		background: var(--stempel);
-	}
-}
-
 @media (max-width: 980px) {
 	.hu-tracking-chain {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -595,16 +383,6 @@ body.hu-tracking-setup-page {
 }
 
 @media (max-width: 680px) {
-	.hu-page-toc.hu-tracking-register {
-		position: sticky;
-		top: var(--hu-wayfinding-offset);
-		padding-inline: 1rem;
-	}
-
-	.hu-tracking-register__marke {
-		display: none;
-	}
-
 	.hu-tracking-chain,
 	.hu-tracking-output,
 	.hu-tracking-proof-ledger__grid,
@@ -626,11 +404,5 @@ body.hu-tracking-setup-page {
 	.hu-tracking-chain::after {
 		animation: none;
 		left: 4%;
-	}
-
-	.hu-page-toc.hu-tracking-register,
-	.hu-page-toc.hu-tracking-register a,
-	.hu-page-toc.hu-tracking-register a::after {
-		transition: none;
 	}
 }

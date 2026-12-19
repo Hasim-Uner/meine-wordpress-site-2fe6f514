@@ -40,9 +40,6 @@ get_header();
 			</figcaption>
 		</figure>
 	</header>
-	<nav class="blatt wd-nav" aria-label="Auf dieser Seite">
-		<a href="#kundenweg">Vom Klick zum Auftrag</a><a href="#domdar">Shop</a><a href="#arbeiten">Energie &amp; NGO</a><a href="#agentur">White-Label</a><a href="#ablauf">Ablauf</a><a href="#kosten">Kosten</a><a href="#fragen">FAQ</a>
-	</nav>
 	<section class="wd-story" id="kundenweg" aria-labelledby="wd-story-title">
 		<div class="blatt">
 			<p class="gegenstand">Ein Beispiel aus dem Handwerk · Fiktives Küchenstudio</p>

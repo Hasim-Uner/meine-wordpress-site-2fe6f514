@@ -1302,28 +1302,6 @@
   }
 .anfrage-website .aw-hero-checks { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); padding: 0; margin: var(--s2) 0 0; list-style: none; font-size: var(--grad-klein); color: var(--grau); }
 .anfrage-website .aw-hero-checks li::before { content: "✓"; color: var(--stempel); margin-right: var(--s0); }
-.anfrage-website .aw-kapitel {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-}
-.anfrage-website .aw-kapitel a {
-  display:flex;
-  align-items:center;
-  gap:var(--s2);
-  padding:var(--s2);
-  background:var(--zone);
-  border-block:1px solid var(--haar);
-  color:var(--tinte);
-  font-weight:600;
-  text-decoration:none;
-  transition:background-color var(--t-mikro) var(--ease-weich);
-}
-.anfrage-website .aw-kapitel a + a { border-left:1px solid var(--haar); }
-.anfrage-website .aw-kapitel span { font:var(--mono-l) var(--mono); color:var(--stempel); }
-.anfrage-website .aw-kapitel a::after { content:"↓"; margin-left:auto; color:var(--stempel); }
-@media (hover: hover) and (pointer: fine) {
-  .anfrage-website .aw-kapitel a:hover { background:var(--zone2); }
-}
 .anfrage-website :is(#beleg, #angebot, #erweiterungen, #unterschied, #zeit, #fragen, #anfrage) { scroll-margin-top: calc(var(--leiste-h, 54px) + var(--s3)); }
 .anfrage-website .aw-referenzen .wrap { padding-bottom: var(--s3); }
 .anfrage-website .aw-projekt .bild img { object-position: top; }
@@ -2164,7 +2142,6 @@
   .anfrage-website .hero .lead, .anfrage-website .hero .aw-hero-checks { margin-top:var(--s2); }
   .anfrage-website .hero .aktion { margin-top:var(--s3); gap:var(--s1); }
   .anfrage-website .aw-produktkarte { padding:var(--s2); }
-  .anfrage-website .aw-kapitel a { gap:var(--s0); padding:var(--s1); font-size:var(--grad-klein); }
   .anfrage-website .aw-config-heading { align-items: start; flex-direction: column; gap: var(--s1); }
   .anfrage-website .aw-zusammenfassung { padding: var(--s2); }
   .anfrage-website .aw-option { grid-template-columns: 20px minmax(0, 1fr); }
@@ -2182,9 +2159,6 @@
   .anfrage-website .aw-seitenzeile .aw-fixpreis { display:flex; flex-wrap:wrap; gap:var(--s1); align-items:center; }
   .anfrage-website .hero .aktion .btn, .anfrage-website .abschluss .aktion .btn { width:100%; justify-content:space-between; }
   .anfrage-website .hero .aw-hero-checks { gap:var(--s0) var(--s2); }
-  .anfrage-website .aw-kapitel { grid-template-columns:minmax(0,1fr); }
-  .anfrage-website .aw-kapitel a { gap:var(--s2); min-height:44px; padding-inline:var(--s2); }
-  .anfrage-website .aw-kapitel a + a { border-left:0; border-top:0; }
 }
 @media (max-width: 479.98px) {
   .anfrage-website .leiste-unten { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "info info" "edit btn"; gap: var(--s0) var(--s1); }

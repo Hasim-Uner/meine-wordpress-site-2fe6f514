@@ -1120,8 +1120,10 @@ body.nx-custom-header-active {
 
 /* "page": der Link ist diese Seite. "true": die Seite liegt im Bereich des
    Punkts (Server-Side-Fachseite unter Tracking, Fallstudie unter Ergebnisse). */
+.leiste[data-offer-nav] nav a[aria-current="location"],
 .leiste nav a[aria-current="page"],
 .leiste nav a[aria-current="true"] { color: var(--stempel); }
+.leiste[data-offer-nav] nav a[aria-current="location"]::after,
 .leiste nav a[aria-current="page"]::after,
 .leiste nav a[aria-current="true"]::after { transform: scaleX(1); }
 

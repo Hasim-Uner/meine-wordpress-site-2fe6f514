@@ -294,7 +294,7 @@
         timeline(result);
 
         var requestUrl = inquiryLink(state);
-        $$('[data-website-cta]').forEach(function (cta) { cta.href = requestUrl; });
+        document.querySelectorAll('[data-website-product] [data-website-cta], [data-offer-nav] .tuer').forEach(function (cta) { cta.href = requestUrl; });
         if (previousPrice !== $('#gesamt').textContent) confirmChange($('#gesamt'));
         if (newDesign && detailsWereHidden) confirmChange($('#design-details'));
     }

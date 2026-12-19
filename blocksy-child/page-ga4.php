@@ -71,36 +71,6 @@ function hu_render_tracking_setup_breadcrumb() {
 }
 add_action( 'wp_body_open', 'hu_render_tracking_setup_breadcrumb', 30 );
 
-/**
- * Render sticky section index for /ga4-tracking-setup/.
- *
- * @return void
- */
-function hu_render_tracking_setup_toc() {
-	$items = [
-		[ 'id' => 'diagnose', 'label' => 'Diagnose' ],
-		[ 'id' => 'umfang', 'label' => 'Lieferumfang' ],
-		[ 'id' => 'architektur', 'label' => 'Architektur' ],
-		[ 'id' => 'pruefung', 'label' => 'Abnahme' ],
-		[ 'id' => 'angebot', 'label' => 'Preis & Stufen' ],
-		[ 'id' => 'faq', 'label' => 'Fragen' ],
-	];
-	?>
-	<nav class="hu-page-toc hu-tracking-register" aria-label="Abschnitte dieses Dokuments" data-hu-rail="true" data-track-section="page_toc">
-		<span class="hu-tracking-register__marke" aria-hidden="true">Register</span>
-		<div class="hu-tracking-register__eintraege">
-			<?php foreach ( $items as $index => $item ) : ?>
-				<a href="#<?php echo esc_attr( $item['id'] ); ?>" data-track-action="toc_<?php echo esc_attr( sanitize_key( $item['id'] ) ); ?>" data-track-category="navigation">
-					<span class="hu-tracking-register__nr" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
-					<span class="hu-tracking-register__txt"><?php echo esc_html( $item['label'] ); ?></span>
-				</a>
-			<?php endforeach; ?>
-		</div>
-	</nav>
-	<?php
-}
-add_action( 'wp_body_open', 'hu_render_tracking_setup_toc', 31 );
-
 $contact_url    = function_exists( 'hu_get_contact_intake_url' )
 	? hu_get_contact_intake_url( 'project', 'tracking' )
 	: add_query_arg(

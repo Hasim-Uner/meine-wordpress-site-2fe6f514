@@ -70,16 +70,6 @@ $tracking_focus_types = isset( $focus_options['tracking']['types'] )
 	? implode( ',', array_map( 'sanitize_key', (array) $focus_options['tracking']['types'] ) )
 	: 'project';
 
-// ── Register REG. 01-06 ────────────────────────────────────────
-$register_items = [
-	[ 'id' => 'umfang', 'label' => 'Lieferumfang', 'action' => 'toc_scope' ],
-	[ 'id' => 'pruefung', 'label' => 'Signal & Diff', 'action' => 'toc_acceptance' ],
-	[ 'id' => 'pakete', 'label' => 'Preise & Stufen', 'action' => 'toc_packages' ],
-	[ 'id' => 'vertiefung', 'label' => 'DSGVO & Technik', 'action' => 'toc_details' ],
-	[ 'id' => 'faq', 'label' => 'Fragen', 'action' => 'toc_faq' ],
-	[ 'id' => 'anfrage', 'label' => 'Anfrage', 'action' => 'toc_form' ],
-];
-
 // ── Hero-Routing-Prüfstand: 3 klickbare Szenarien ──────────────
 $monitor_scenarios = [
 	[
@@ -515,18 +505,6 @@ get_header();
 			</aside>
 		</div>
 	</header>
-
-	<nav class="hu-page-toc sst-register" aria-label="Abschnitte dieses Dokuments" data-sst-register data-track-section="toc">
-		<span class="sst-register__marke" aria-hidden="true"><span class="sst-register__short">Reg.</span><span class="sst-register__full">Register</span></span>
-		<div class="sst-register__entries">
-			<?php foreach ( $register_items as $idx => $reg ) : ?>
-				<a href="#<?php echo esc_attr( $reg['id'] ); ?>" data-track-action="<?php echo esc_attr( $reg['action'] ); ?>" data-track-category="server_side_tracking_b2b" data-track-section="toc"<?php echo 0 === $idx ? ' aria-current="location"' : ''; ?>>
-					<span class="sst-register__nr" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $idx + 1 ) ); ?></span>
-					<span class="sst-register__txt"><?php echo esc_html( $reg['label'] ); ?></span>
-				</a>
-			<?php endforeach; ?>
-		</div>
-	</nav>
 
 	<section id="umfang" data-track-section="umfang">
 		<div class="blatt reihe">

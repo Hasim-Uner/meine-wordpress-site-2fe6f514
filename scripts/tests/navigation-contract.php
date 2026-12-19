@@ -292,6 +292,34 @@ $expect_current = [
 // Mark per context which way the footer register flags as "Ihr Weg" and where its doors point.
 $footer_door_order = [ 'projekt', 'tracking', 'aufgabe' ];
 
+$offer_headers = [
+	'wordpress-wartung' => [ 'Wartung', '/kontakt/?type=project&focus=wartung', '#preis #blindes-feld #bericht #zusage #fragen' ],
+	'ga4-tracking-setup' => [ 'Tracking', '/kontakt/?type=project&focus=tracking', '#diagnose #umfang #architektur #pruefung #angebot #faq' ],
+	'wordpress-website-erstellen-lassen' => [ 'Website', '/kontakt/?type=project&focus=website', '#unterschied #beleg #angebot #zeit #fragen' ],
+	'wordpress-website-uebernehmen' => [ 'Übernahme', '/kontakt/?type=project&focus=takeover', '#beleg #uebernahme-check #weiterentwicklung #voraussetzungen' ],
+	'woocommerce-agentur-hannover' => [ 'Shop', '/kontakt/?type=project&focus=woocommerce', '#ausgangslagen #strecke #beweis #angebot #fragen' ],
+	'landingpage-erstellen-lassen' => [ 'Landingpage', '/kontakt/?type=project&focus=landingpage', '#beleg #umfang #zusaetze #fragen' ],
+	'conversion-optimierung' => [ 'Analyse', '/kontakt/?type=analysis&focus=conversion', '#anlass #strecke #analyse #beleg #fragen' ],
+	'technisches-seo-wordpress' => [ 'SEO', '/kontakt/?type=project&focus=seo', '#pruefumfang #abnahme #arbeitsbeispiel #abgrenzung' ],
+	'wordpress-agentur-hannover' => [ 'Projekt', '/kontakt/?type=project', '#belege #vergleich #zusammenarbeit #woocommerce #hannover #faq' ],
+	'webdesign-hannover' => [ 'Website', '/kontakt/?type=project&focus=website', '#kundenweg #domdar #arbeiten #ablauf #kosten #fragen' ],
+	'performance-marketing' => [ 'Projekt', '/kontakt/?type=project', '#diagnose #reihenfolge #umfang #beleg #fragen' ],
+	'meta-ads-solar-betreuung' => [ 'Betreuung', '/kontakt/?type=project&focus=meta_ads_betreuung', '#bericht #zusammenarbeit #fall #uebergabe' ],
+	'server-side-tracking-b2b' => [ 'Tracking', '#anfrage', '#umfang #pruefung #pakete #vertiefung #faq #anfrage' ],
+];
+
+foreach ( $offer_headers as $slug => $expected ) {
+	$GLOBALS['nav_test'] = [ 'path' => '/' . $slug . '/', 'front' => false, 'page' => $slug, 'template' => '' ];
+	$_SERVER['REQUEST_URI'] = $GLOBALS['nav_test']['path'];
+	$html = nav_test_render( 'template-parts/site-header.php' );
+	foreach ( [ 'data-leiste-zeile', 'data-leiste-blatt' ] as $part ) {
+		$links = nav_links( $html, "//*[@{$part}]//nav//a" );
+		nav_check( explode( ' ', $expected[2] ) === array_column( $links, 'href' ), "{$slug}: {$part} section order" );
+		$cta = nav_links( $html, "//*[@{$part}]//a[@data-door]" );
+		nav_check( [ $expected[1] ] === array_map( static fn( $link ) => str_replace( 'https://hasimuener.de', '', $link['href'] ), $cta ), "{$slug}: {$part} request" );
+	}
+}
+
 foreach ( nav_test_contexts() as $context => $definition ) {
 	nav_test_use_context( $context );
 	$mode        = $expect_funnel[ $context ][0];
@@ -331,6 +359,7 @@ foreach ( nav_test_contexts() as $context => $definition ) {
 		nav_check( ! in_array( '#marktcheck', array_column( $register, 'href' ), true ), 'solar: global footer keeps the specialisation in its directory' );
 	}
 
+	$expected_offer = null;
 	$header_html = nav_test_render( 'template-parts/site-header.php' );
 	$row         = nav_links( $header_html, '//nav[@aria-label="Hauptnavigation"]//a' );
 	$sheet       = nav_links( $header_html, '//div[@data-leiste-blatt]//nav//a' );
@@ -355,19 +384,25 @@ foreach ( nav_test_contexts() as $context => $definition ) {
 
 	if ( 'voll' === $mode ) {
 		nav_check( array_column( $row, 'href' ) === array_column( $sheet, 'href' ), "{$context}: row and sheet list the same targets in the same order" );
-		nav_check( [ 'Leistungen', 'Für Agenturen', 'Referenzen', 'Über mich' ] === array_column( $sheet, 'text' ), "{$context}: main navigation focuses on services, agencies, evidence and person" );
-		nav_check( 'nav_header_about' === $sheet[3]['track'], "{$context}: person link keeps its tracking action" );
-		nav_check( 1 === $header_x->query( '//nav[@aria-label="Hauptnavigation"]//a[@class="beleg"]' )->length && 'Referenzen' === $row[2]['text'], "{$context}: hairline sits before references" );
-		nav_check( ! in_array( 'Solar & Wärmepumpe', array_column( $sheet, 'text' ), true ), "{$context}: energy is not a primary-menu topic" );
+		$expected_offer = $offer_headers[ $definition['page'] ] ?? null;
+		if ( $expected_offer ) {
+			nav_check( $header_el->hasAttribute( 'data-offer-nav' ), "{$context}: offer header" );
+			nav_check( explode( ' ', $expected_offer[2] ) === array_column( $sheet, 'href' ), "{$context}: exact offer sections in document order" );
+		} else {
+			nav_check( [ 'Leistungen', 'Für Agenturen', 'Referenzen', 'Über mich' ] === array_column( $sheet, 'text' ), "{$context}: main navigation focuses on services, agencies, evidence and person" );
+			nav_check( 'nav_header_about' === $sheet[3]['track'], "{$context}: person link keeps its tracking action" );
+			nav_check( 1 === $header_x->query( '//nav[@aria-label="Hauptnavigation"]//a[@class="beleg"]' )->length && 'Referenzen' === $row[2]['text'], "{$context}: hairline sits before references" );
+			nav_check( ! in_array( 'Solar & Wärmepumpe', array_column( $sheet, 'text' ), true ), "{$context}: energy is not a primary-menu topic" );
 
-		$current = [];
-		foreach ( $sheet as $link ) {
-			if ( '' !== $link['current'] ) {
-				$current[ $link['text'] ] = $link['current'];
+			$current = [];
+			foreach ( $sheet as $link ) {
+				if ( '' !== $link['current'] ) {
+					$current[ $link['text'] ] = $link['current'];
+				}
 			}
-		}
-		nav_check( $expect_current[ $context ] === $current, "{$context}: aria-current " . json_encode( $current, JSON_UNESCAPED_UNICODE ) );
+			nav_check( $expect_current[ $context ] === $current, "{$context}: aria-current " . json_encode( $current, JSON_UNESCAPED_UNICODE ) );
 
+		}
 		$toggle = $header_x->query( '//button[@data-leiste-klappe]' )->item( 0 );
 		nav_check(
 			$toggle && 'false' === $toggle->getAttribute( 'aria-expanded' )
@@ -397,6 +432,11 @@ foreach ( nav_test_contexts() as $context => $definition ) {
 		nav_check( [] === $doors_html, "{$context}: no header door" );
 	} else {
 		$spec = $door_spec[ $door_key ];
+		if ( $expected_offer ) {
+			$spec[0] = $expected_offer[0] . ' anfragen';
+			$spec[1] = $expected_offer[0];
+			$spec[3] = $expected_offer[1];
+		}
 		nav_check( count( $doors_html ) === ( 'voll' === $mode ? 2 : 1 ), "{$context}: door " . ( 'voll' === $mode ? 'in row and sheet' : 'in the row' ) );
 
 		foreach ( $doors_html as $door_link ) {
@@ -429,6 +469,9 @@ foreach ( nav_test_contexts() as $context => $definition ) {
 
 	foreach ( array_merge( $row, $sheet, $trail, $footer_nav ) as $link ) {
 		$href = $link['href'];
+		if ( $expected_offer && in_array( $href, explode( ' ', $expected_offer[2] ), true ) ) {
+			continue;
+		}
 		if ( 0 !== strpos( $href, 'https://hasimuener.de' ) ) {
 			nav_check( 1 === preg_match( '#^(mailto:|tel:|https://www\.linkedin\.com/)#', $href ), "{$context}: external link is intended: {$href}" );
 			continue;
