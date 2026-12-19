@@ -67,12 +67,17 @@ const wideDoors = ['imprint', 'tracking', 'whitelabel', 'case_study'];
 
 for (const width of [1081, 1280, 1440]) {
   for (const context of wideDoors) {
-    test(`desktop ${width} (${context}): one row, four links, door apart from the menu`, async ({ page }) => {
+    test(`desktop ${width} (${context}): one row, section or site links, door apart from the menu`, async ({ page }) => {
       await open(page, context, { width, height: 800 });
       await expect(page.locator('[data-leiste][data-leiste-bereit]')).toHaveCount(1);
       const links = rowNav(page).getByRole('link');
-      await expect(links).toHaveText(['Leistungen', 'Für Agenturen', 'Referenzen', 'Über mich']);
-      await expect(links.nth(1)).toHaveAttribute('href', 'https://hasimuener.de/whitelabel-retainer/');
+      if (context === 'tracking') {
+        await expect(links).toHaveText(['Diagnose', 'Umfang', 'Technik', 'Abnahme', 'Preise', 'FAQ']);
+        await expect(links.nth(1)).toHaveAttribute('href', '#umfang');
+      } else {
+        await expect(links).toHaveText(['Leistungen', 'Für Agenturen', 'Referenzen', 'Über mich']);
+        await expect(links.nth(1)).toHaveAttribute('href', 'https://hasimuener.de/whitelabel-retainer/');
+      }
       await expect(rowDoor(page)).toBeVisible();
       await expect(klappe(page)).toBeHidden();
       await expect(sheet(page)).toBeHidden();
@@ -97,6 +102,7 @@ test('desktop: the door is one bordered field per value, the hairline sits befor
   expect(style.radius).toBe('0px');
   expect(style.height).toBe(40);
   expect(style.divider).toBe('1px');
+  await open(page, 'imprint', { width: 1280, height: 800 });
   const beleg = await page.locator('.leiste nav .beleg').evaluate(el => ({ line: getComputedStyle(el).borderLeftWidth, text: el.textContent }));
   expect(beleg).toEqual({ line: '1px', text: 'Referenzen' });
 });

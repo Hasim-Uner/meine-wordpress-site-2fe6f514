@@ -66,7 +66,8 @@ for (const width of [320, 360, 768, 1440]) {
     await expect(references).toHaveCount(1);
     await expect(references.nth(0)).toContainText('E3 New Energy');
     await expect(page.locator('#qualitaet, #durch, #m-anfragen, #m-klassisch')).toHaveCount(0);
-    await expect(page.locator('.aw-kapitel a')).toHaveCount(3);
+    await expect(page.locator('.aw-kapitel')).toHaveCount(0);
+    await expect(page.locator('[data-offer-nav] .rechts nav a')).toHaveCount(5);
     await expect(page.locator('.aw-produktkarte')).toBeVisible();
     await expect(page.locator('.aw-hero-objekt .aw-modell--hero .aw-schicht')).toHaveCount(5);
     await expect(page.locator('#unterschied .aw-modell--buehne .aw-schicht')).toHaveCount(5);
@@ -209,7 +210,7 @@ test('presets, project-wide tracking and CTA contract agree with PHP canon', asy
         await expect(page.locator('#gesamt')).toHaveText(euro(quote.price));
         await expect(page.locator('#bauzeit')).toHaveText((tracking || art === 'relaunch' || quote.days !== 1) ? workingDays(quote.days) : workingDays(quote.days));
 
-        const hrefs = await page.locator('[data-website-cta]').evaluateAll(els => els.map(el => el.href));
+        const hrefs = await page.locator('[data-website-cta], [data-offer-nav] .tuer').evaluateAll(els => els.map(el => el.href));
         expect(new Set(hrefs).size).toBe(1);
         const params = Object.fromEntries(new URL(hrefs[0]).searchParams);
         expect(params).toEqual({

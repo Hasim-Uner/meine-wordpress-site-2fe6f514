@@ -99,12 +99,6 @@ get_header();
     </div>
   </section>
 
-  <nav class="wrap aw-kapitel" aria-label="Auf dieser Seite">
-    <a href="#unterschied" data-track-action="website_offer_chapter_system" data-track-category="navigation"><span aria-hidden="true">01</span>Das System</a>
-    <a href="#beleg" data-track-action="website_offer_chapter_proof" data-track-category="navigation"><span aria-hidden="true">02</span>Projektbeleg</a>
-    <a href="#angebot" data-track-action="website_offer_chapter_scope" data-track-category="navigation"><span aria-hidden="true">03</span>Preis &amp; Umfang</a>
-  </nav>
-
   <section class="abschnitt aw-unterschied aw-anatomie tafel" id="unterschied" aria-labelledby="h-unterschied" data-aw-anatomie>
     <div class="wrap">
       <div class="aw-anatomie-kopf">

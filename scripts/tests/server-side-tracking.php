@@ -56,8 +56,8 @@ sst_check( str_contains( $html, 'sst.ihre-domain.de' ), 'Hero monitor shows firs
 
 // 3. REG. 01-06 register links resolve to existing sections.
 $expected_anchors = [ 'umfang', 'pruefung', 'pakete', 'vertiefung', 'faq', 'anfrage' ];
-$reg_links        = $xpath->query( '//nav[@data-sst-register]//a[@href]' );
-sst_check( 6 === $reg_links->length, 'Floating register contains all 6 entries (REG. 01-06)' );
+$reg_links        = $xpath->query( '//header[@data-offer-nav]//*[@data-leiste-zeile]//nav//a[@href]' );
+sst_check( 6 === $reg_links->length, 'Header navigation contains all 6 entries (REG. 01-06)' );
 $found_anchors = [];
 foreach ( $reg_links as $link ) {
 	$href = ltrim( (string) $link->getAttribute( 'href' ), '#' );

@@ -1,7 +1,7 @@
 /**
  * Kopfleiste.
  *
- * Zwei Aufgaben, mehr nicht: das Klappblatt auf schmalen Schirmen oeffnen
+ * Aktiven Angebotsabschnitt anzeigen, das Klappblatt auf schmalen Schirmen oeffnen
  * und schliessen, und die gemessene Hoehe der Leiste als --leiste-h
  * veroeffentlichen, damit Sprungziele und seitenlokale sticky-Elemente
  * dagegen rechnen koennen.
@@ -26,6 +26,9 @@
         var blatt = leiste.querySelector('[data-leiste-blatt]');
 
         beobachteHoehe(leiste);
+        if (leiste.hasAttribute('data-offer-nav')) {
+            markiereAbschnitt(leiste);
+        }
 
         if (!klappe || !blatt) {
             leiste.setAttribute('data-leiste-bereit', '');
@@ -91,6 +94,41 @@
                einem hidden gesetzten Blatt einschliessen. */
             schliessen(leiste, klappe, blatt, blatt.contains(document.activeElement));
         }, { passive: true });
+    }
+
+    function markiereAbschnitt(leiste) {
+        var links = Array.from(leiste.querySelectorAll('nav a[href^="#"]'));
+        var ziele = Array.from(leiste.querySelectorAll('.rechts nav a[href^="#"]'))
+            .map(function (link) { return document.getElementById(link.hash.slice(1)); })
+            .filter(Boolean);
+        var aktiv;
+        var geplant = false;
+
+        function messen() {
+            geplant = false;
+            var grenze = leiste.getBoundingClientRect().bottom + window.innerHeight * 0.2;
+            var id = '';
+            ziele.forEach(function (ziel) {
+                if (ziel.getBoundingClientRect().top <= grenze) id = '#' + ziel.id;
+            });
+            if (id === aktiv) return;
+            aktiv = id;
+            links.forEach(function (link) {
+                if (link.hash === id) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+        }
+
+        function planen() {
+            if (geplant) return;
+            geplant = true;
+            window.requestAnimationFrame(messen);
+        }
+
+        window.addEventListener('scroll', planen, { passive: true });
+        window.addEventListener('resize', planen);
+        window.addEventListener('pageshow', planen);
+        messen();
     }
 
     function oeffnen(leiste, klappe, blatt) {

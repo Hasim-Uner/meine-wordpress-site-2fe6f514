@@ -50,28 +50,6 @@ add_action( 'wp_body_open', function () {
 	<?php
 }, 30 );
 
-add_action( 'wp_body_open', function () {
-	$items = [
-		[ 'id' => 'belege', 'label' => 'Beleg' ],
-		[ 'id' => 'vergleich', 'label' => 'Vergleich' ],
-		[ 'id' => 'zusammenarbeit', 'label' => 'Leistung' ],
-		[ 'id' => 'woocommerce', 'label' => 'WooCommerce' ],
-		[ 'id' => 'hannover', 'label' => 'Hannover' ],
-		[ 'id' => 'faq', 'label' => 'FAQ' ],
-	];
-	?>
-	<nav class="hu-page-toc hu-results-register" aria-label="Abschnitte dieses Dokuments" data-hu-rail="true" data-hu-results-register-ready="true" data-track-section="page_toc">
-		<span class="hu-results-register__marke" aria-hidden="true"><span class="hu-results-register__marke-short">Reg.</span><span class="hu-results-register__marke-full">Register</span></span>
-		<div class="hu-results-register__entries">
-			<?php foreach ( $items as $index => $item ) : ?>
-				<?php $number = str_pad( (string) ( $index + 1 ), 2, '0', STR_PAD_LEFT ); ?>
-				<a href="#<?php echo esc_attr( $item['id'] ); ?>" data-track-action="toc_agentur_<?php echo esc_attr( sanitize_key( $item['id'] ) ); ?>" data-track-category="navigation"><span class="hu-results-register__nr"><?php echo esc_html( $number ); ?></span><span class="hu-results-register__txt"><?php echo esc_html( $item['label'] ); ?></span></a>
-			<?php endforeach; ?>
-		</div>
-	</nav>
-	<?php
-}, 31 );
-
 // Ohne Vorauswahl: Wer „WordPress Agentur“ sucht, will meist eine neue
 // Website oder einen Relaunch. Die Kontaktseite fragt das Vorhaben selbst ab,
 // statt jede Anfrage als „Bestehende Website weiterentwickeln“ abzulegen.

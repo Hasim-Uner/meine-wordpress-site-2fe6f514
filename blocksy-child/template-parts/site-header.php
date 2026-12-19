@@ -84,6 +84,12 @@ foreach ( $navigation_groups as $navigation_group ) {
 	$nav_items = array_merge( $nav_items, (array) ( $navigation_group['items'] ?? [] ) );
 }
 
+$offer = 'voll' === $leiste_modus && function_exists( 'hu_offer_header' ) ? hu_offer_header() : [];
+if ( $offer && $funnel_door ) {
+	$nav_items   = $offer['links'];
+	$funnel_door = array_replace( $funnel_door, $offer['door'] );
+}
+
 foreach ( $nav_items as $nav_item ) {
 	$current = $nav_item['current'] ?? '';
 
@@ -157,6 +163,7 @@ if ( 'leser' === $leiste_modus && function_exists( 'hu_funnel_reader_dossier' ) 
 <header
 	class="leiste leiste--<?php echo esc_attr( $leiste_modus ); ?><?php echo is_front_page() ? ' st-messkopf tafel' : ''; // raw-ok -- static class. ?><?php echo null !== $reader_dossier ? ' nexus-article-reader-header' : ''; // raw-ok -- static class. ?>"
 	data-leiste
+	<?php if ( $offer ) : ?>data-offer-nav<?php endif; ?>
 	data-leiste-modus="<?php echo esc_attr( $leiste_modus ); ?>"
 	role="banner"
 	<?php echo $reader_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from static attribute names and an escaped slug. ?>

@@ -20,21 +20,6 @@
 .wd-shop figcaption { padding-top: var(--s2); font-size: var(--grad-klein); }
 .wd-shop figcaption p { margin-bottom: var(--s0); }
 .wd .wd-shop .gegenstand { font-size: var(--mono-m); letter-spacing: .12em; }
-.wd-nav { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--s2); }
-.wd-nav a {
-  display: flex;
-  align-items: center;
-  min-height: 48px;
-  padding-block: var(--s2);
-  font: var(--mono-m) var(--mono);
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  text-decoration: none;
-}
-.wd-nav a::before { content: "↓"; margin-right: var(--s1); color: var(--stempel); }
-@media (hover: hover) and (pointer: fine) {
-  .wd-nav a:hover { color: var(--stempel); }
-}
 .wd .tafel, .wd .wd-paper { border-radius: 0; padding: 0; }
 .wd .wd-work { padding-block: var(--s6); }
 .wd .wd-work .kopf { max-width: 23ch; }
@@ -154,15 +139,11 @@
   .wd-ngo { padding-bottom: 0; }
   .wd-samples input:checked + label + figure { padding-block: var(--s2) 0; }
   .wd-samples label span { display: block; }
-  .wd-nav a { padding-block: var(--s0); }
   .wd-close img { max-width: 12rem; justify-self: start; }
 }
 @media (max-width: 520px) {
   .wd .wd-cover { gap: var(--s2); }
   .wd .wd-cover .tun { margin-right: var(--s1); }
-  .wd-nav a::before { display: none; }
-  .wd-nav a { letter-spacing: normal; font-size: var(--mono-m); }
-  .wd-nav { column-gap: var(--s0); }
   .wd-samples label { font-size: 1rem; }
 }
 

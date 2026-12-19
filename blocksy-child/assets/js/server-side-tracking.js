@@ -249,14 +249,6 @@
 	}
 
 	function initScrollRegie() {
-		var nav = root.querySelector('[data-sst-register]');
-		var links = nav ? Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')) : [];
-		var sections = links
-			.map(function (link) {
-				var id = link.getAttribute('href').slice(1);
-				return id ? document.getElementById(id) : null;
-			})
-			.filter(Boolean);
 
 		var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		var revealNodes = Array.prototype.slice.call(root.querySelectorAll('[data-sst-reveal]'));
@@ -276,61 +268,11 @@
 			});
 		}
 
-		var activeId = '';
 		var queued = false;
-
-		function getThreshold() {
-			var leiste = document.querySelector('.leiste');
-			var headerHeight = leiste ? leiste.getBoundingClientRect().height : 52;
-			return Math.max(64, Math.round(headerHeight)) + 48;
-		}
-
-		function setActiveSection(nextId) {
-			if (!nextId || nextId === activeId) {
-				return;
-			}
-			activeId = nextId;
-
-			links.forEach(function (link) {
-				var isCurrent = link.getAttribute('href') === '#' + activeId;
-				if (isCurrent) {
-					link.setAttribute('aria-current', 'location');
-					if (nav && nav.scrollWidth > nav.clientWidth + 2) {
-						nav.scrollLeft = Math.max(0, link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2);
-					}
-				} else {
-					link.removeAttribute('aria-current');
-				}
-			});
-
-			sections.forEach(function (section) {
-				section.classList.toggle('aktiv', section.id === activeId);
-			});
-		}
 
 		function evaluateScroll() {
 			queued = false;
 			sweepVisibility();
-
-			if (!sections.length) {
-				return;
-			}
-
-			var threshold = getThreshold();
-			var nextId = sections[0].id;
-			var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-
-			if (atBottom) {
-				nextId = sections[sections.length - 1].id;
-			} else {
-				sections.forEach(function (section) {
-					if (section.getBoundingClientRect().top <= threshold) {
-						nextId = section.id;
-					}
-				});
-			}
-
-			setActiveSection(nextId);
 		}
 
 		function queueEvaluate() {

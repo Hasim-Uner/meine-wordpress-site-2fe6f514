@@ -151,7 +151,10 @@ Contract und Abnahme: `CHAT_ASSISTANT.md`.
   lesen dieselbe Entscheidung. Modus `voll`: Wortmarke, Leistungen
   (`/#angebote`), Für Agenturen, Haarlinie, Referenzen (`/referenzen/`, Ziel
   aus `hu_get_results_nav_url()`), Über mich und die passende Anfragetür.
-  Kopfzeile und Klappblatt führen dieselben vier Punkte. Solar bleibt als
+  Kopfzeile und Klappblatt führen dieselben vier Punkte. Auf den 13 Seiten
+  in `hu_offer_header()` ersetzen Sprunglinks die vier Punkte. Die Anfragetür
+  übernimmt den jeweiligen Leistungsbezug. Der Website-Konfigurator aktualisiert
+  beide Links im Kopf. Fuß und WordPress-Menü bleiben unabhängig. Solar bleibt als
   Spezialisierung im ruhigeren Fußverzeichnis erreichbar. Modus `leser` (Einzelbeiträge): Wortmarke,
   Artikelpfad „Wissen / Dossier“, die Tür, kein Hauptmenü; der frühere
   Lesekopf (`article-reader-header.php`, `blog-header.css`) ist entfallen, die

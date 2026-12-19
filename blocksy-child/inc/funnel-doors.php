@@ -485,3 +485,124 @@ function hu_funnel_context() {
 
 	return [ 'mode' => 'voll', 'door' => 'projekt', 'route' => '' ];
 }
+
+/**
+ * Section links and intake for offer pages. Only the header uses this map.
+ * Keep footer doors and the saved WordPress menu independent.
+ */
+function hu_offer_header() {
+	if ( is_front_page() || ! is_page() ) {
+		return [];
+	}
+
+	$offers = [
+		'wordpress-wartung' => [
+			'short' => 'Wartung',
+			'focus' => 'wartung',
+			'links' => [ 'preis' => 'Pakete & Preise', 'blindes-feld' => 'Prüfung', 'bericht' => 'Bericht', 'zusage' => 'Zusage', 'fragen' => 'FAQ' ],
+		],
+		'ga4-tracking-setup' => [
+			'short' => 'Tracking',
+			'focus' => 'tracking',
+			'links' => [ 'diagnose' => 'Diagnose', 'umfang' => 'Umfang', 'architektur' => 'Technik', 'pruefung' => 'Abnahme', 'angebot' => 'Preise', 'faq' => 'FAQ' ],
+		],
+		'wordpress-website-erstellen-lassen' => [
+			'short' => 'Website',
+			'focus' => 'website',
+			'links' => [ 'unterschied' => 'System', 'beleg' => 'Beispiel', 'angebot' => 'Preis & Umfang', 'zeit' => 'Ablauf', 'fragen' => 'FAQ' ],
+		],
+		'wordpress-website-uebernehmen' => [
+			'short' => 'Übernahme',
+			'focus' => 'takeover',
+			'links' => [ 'beleg' => 'Beispiel', 'uebernahme-check' => 'Check', 'weiterentwicklung' => 'Ausbau', 'voraussetzungen' => 'Voraussetzungen' ],
+		],
+		'woocommerce-agentur-hannover' => [
+			'short' => 'Shop',
+			'focus' => 'woocommerce',
+			'links' => [ 'ausgangslagen' => 'Einstieg', 'strecke' => 'Kaufweg', 'beweis' => 'Ergebnis', 'angebot' => 'Preise', 'fragen' => 'FAQ' ],
+		],
+		'landingpage-erstellen-lassen' => [
+			'short' => 'Landingpage',
+			'focus' => 'landingpage',
+			'links' => [ 'beleg' => 'Beispiel', 'umfang' => 'Umfang', 'zusaetze' => 'Extras', 'fragen' => 'FAQ' ],
+		],
+		'conversion-optimierung' => [
+			'short' => 'Analyse',
+			'focus' => 'conversion',
+			'links' => [ 'anlass' => 'Anlass', 'strecke' => 'Kundenweg', 'analyse' => 'Analyse', 'beleg' => 'Beispiel', 'fragen' => 'FAQ' ],
+		],
+		'technisches-seo-wordpress' => [
+			'short' => 'SEO',
+			'focus' => 'seo',
+			'links' => [ 'pruefumfang' => 'Prüfumfang', 'abnahme' => 'Abnahme', 'arbeitsbeispiel' => 'Beispiel', 'abgrenzung' => 'Eignung' ],
+		],
+		'wordpress-agentur-hannover' => [
+			'short' => 'Projekt',
+			'focus' => '',
+			'links' => [ 'belege' => 'Beleg', 'vergleich' => 'Vergleich', 'zusammenarbeit' => 'Leistung', 'woocommerce' => 'Shop', 'hannover' => 'Hannover', 'faq' => 'FAQ' ],
+		],
+		'webdesign-hannover' => [
+			'short' => 'Website',
+			'focus' => 'website',
+			'links' => [ 'kundenweg' => 'Kundenweg', 'domdar' => 'Shop', 'arbeiten' => 'Projekte', 'ablauf' => 'Ablauf', 'kosten' => 'Kosten', 'fragen' => 'FAQ' ],
+		],
+		'performance-marketing' => [
+			'short' => 'Projekt',
+			'focus' => '',
+			'links' => [ 'diagnose' => 'Diagnose', 'reihenfolge' => 'Ablauf', 'umfang' => 'Umfang', 'beleg' => 'Beleg', 'fragen' => 'FAQ' ],
+		],
+		'meta-ads-solar-betreuung' => [
+			'short' => 'Betreuung',
+			'focus' => 'meta_ads_betreuung',
+			'links' => [ 'bericht' => 'Bericht', 'zusammenarbeit' => 'Betreuung', 'fall' => 'Ergebnis', 'uebergabe' => 'Übergabe' ],
+		],
+		'server-side-tracking-b2b' => [
+			'short' => 'Tracking',
+			'focus' => '#anfrage',
+			'links' => [ 'umfang' => 'Umfang', 'pruefung' => 'Abnahme', 'pakete' => 'Preise', 'vertiefung' => 'Technik', 'faq' => 'FAQ', 'anfrage' => 'Anfrage' ],
+		],
+	];
+
+	foreach ( $offers as $slug => $offer ) {
+		if ( ! is_page( $slug ) ) {
+			continue;
+		}
+
+		$focus = $offer['focus'];
+		$url   = hu_get_commercial_route_map()['project_request'];
+		if ( '#anfrage' === $focus ) {
+			$url = $focus;
+		} elseif ( '' !== $focus ) {
+			$url = hu_get_contact_intake_url( 'conversion' === $focus ? 'analysis' : 'project', $focus );
+		}
+
+		$actions = [
+			'wordpress-website-erstellen-lassen' => [
+				'unterschied' => 'website_offer_chapter_system',
+				'beleg'       => 'website_offer_chapter_proof',
+				'angebot'     => 'website_offer_chapter_scope',
+			],
+			'server-side-tracking-b2b' => [
+				'umfang' => 'toc_scope', 'pruefung' => 'toc_acceptance', 'pakete' => 'toc_packages',
+				'vertiefung' => 'toc_details', 'faq' => 'toc_faq', 'anfrage' => 'toc_form',
+			],
+		];
+		$prefix = 'wordpress-agentur-hannover' === $slug ? 'toc_agentur_' : 'toc_';
+		$links  = [];
+		foreach ( $offer['links'] as $id => $label ) {
+			$links[] = [
+				'label'    => $label,
+				'url'      => '#' . $id,
+				'track'    => $actions[ $slug ][ $id ] ?? $prefix . $id,
+				'category' => 'server-side-tracking-b2b' === $slug ? 'server_side_tracking_b2b' : 'navigation',
+			];
+		}
+
+		return [
+			'links' => $links,
+			'door'  => [ 'short' => $offer['short'], 'label' => $offer['short'] . ' anfragen', 'url' => $url ],
+		];
+	}
+
+	return [];
+}
