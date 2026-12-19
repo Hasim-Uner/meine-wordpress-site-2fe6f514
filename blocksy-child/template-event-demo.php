@@ -114,6 +114,31 @@ get_header();
                 <button type="button" data-channel="ad">Anzeige gesehen</button>
               </div>
               <p id="hu-ed-effect"></p>
+              <div id="hu-ed-routes" hidden>
+                <div class="reply-paths" role="group" aria-labelledby="hu-ed-question">
+                  <button type="button" id="hu-ed-online">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                      <path d="M15 25H4V5h24v12M4 11h24M8 8h1m3 0h1M18 15l11 6-5 1 3 6-3 1-3-6-3 4z"/>
+                    </svg>
+                    <b id="hu-ed-online-label"></b><span id="hu-ed-online-note"></span>
+                  </button>
+                  <button type="button" id="hu-ed-team">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                      <path d="M6 5h5l3 7-4 3q2 5 7 7l3-4 7 3v5q0 3-4 3C13 28 4 19 3 9q0-4 3-4ZM19 10l3 3 7-8"/>
+                    </svg>
+                    <b id="hu-ed-team-label"></b><span id="hu-ed-team-note"></span>
+                  </button>
+                  <svg class="merge-path" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true">
+                    <path id="hu-ed-online-line" d="M48 0V5Q48 15 58 15H90Q100 15 100 25V30"/>
+                    <path id="hu-ed-team-line" d="M152 0V5Q152 15 142 15H110Q100 15 100 25V30"/>
+                  </svg>
+                  <strong id="hu-ed-result" role="status"></strong>
+                </div>
+                <details id="hu-ed-match">
+                  <summary>Warum zählt der Auftrag nur einmal?</summary>
+                  <p>Beide Zusagen gehören zum Angebot B-042. Das System prüft die Nummer und ergänzt die zweite Bestätigung beim bestehenden Auftrag.</p>
+                </details>
+              </div>
               <div id="hu-ed-sales" role="group" aria-labelledby="hu-ed-question" hidden>
                 <button type="button" id="hu-ed-decide"></button>
                 <button type="button" id="hu-ed-alternative"></button>

@@ -198,7 +198,7 @@ for (const [width, owner] of [
     await press('return');
     await press('decide');
     await expect(field('message')).toHaveText('Angebot über 1.200 €');
-    await press('decide');
+    await press('team');
     await expect(field('seats')).toHaveText('24 Plätze gebucht');
     await expect(field('plan')).toHaveClass(/booked/);
     await checkTotals('1.200 €', '0 €', '1');
@@ -213,6 +213,78 @@ for (const [width, owner] of [
     await press('again');
     await order();
     await expect(field('plan')).toBeHidden();
+    await expect(field('deals')).toHaveText('0');
+    expect(requests).toEqual([]);
+  });
+}
+
+for (const [width, first] of [
+  [320, 'online'],
+  [1120, 'team'],
+]) {
+  test('Automatisierung · ' + first + ' zuerst, beide Zusagen zählen einmal', async ({ page }) => {
+    const requests = [];
+    page.on('request', (request) => requests.push(request.url()));
+    await openDemo(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const press = (name) => field(name).press('Enter');
+    const other = first === 'online' ? 'team' : 'online';
+    const check = async (count, paid = '0 €') => {
+      await expect(field('result')).toHaveText(
+        count === 2 ? '2 Bestätigungen · 1 Auftrag' : '1 Bestätigung · 1 Auftrag',
+      );
+      await expect(field('routes').locator('.recorded')).toHaveCount(count);
+      await expect(field('seats')).toHaveText('24 Plätze gebucht');
+      await expect(field('deals')).toHaveText('1');
+      await expect(field('value')).toHaveText('1.200 €');
+      await expect(field('paid')).toHaveText(paid);
+      await expect(field(first)).toBeDisabled();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    };
+    await page.locator('[data-step="2"]').press('Enter');
+    await press('forward');
+    await press('forward');
+    await press('decide');
+    await press('decide');
+    await expect(field('result')).toHaveText('B-042 · 0 Aufträge');
+    await field(first).press('Space');
+    await expect(field('question')).toBeFocused();
+    await check(1);
+    await field('match').locator('summary').press('Enter');
+    await expect(field('match').locator('p')).toBeVisible();
+    await press(other);
+    await check(2);
+    await expect(field(other)).toBeDisabled();
+    await page.locator('[data-v="1"]').press('Enter');
+    await expect(field('case-status')).toContainText(
+      first === 'online' ? 'Online angenommen' : 'Durch das Team bestätigt',
+    );
+    await expect(field('case-text')).toContainText('Beide Bestätigungen');
+    await press('return');
+    await press('back');
+    await check(2);
+    await press('decide');
+    await expect(field('result')).toHaveText('B-042 · 0 Aufträge');
+    await expect(field('deals')).toHaveText('0');
+    await press('forward');
+    await press(first === 'online' ? 'case-alt' : 'case-next');
+    await press('case-next');
+    await press('case-alt');
+    await press('return');
+    await press('back');
+    await check(1, '400 €');
+    await press(other);
+    await check(2, '400 €');
+    await press('forward');
+    await expect(field('example')).toContainText('800 €');
+    await press('forward');
+    await press('case-next');
+    await press('return');
+    await press('back');
+    await check(2, '1.200 €');
+    await expect(field('sales')).toBeHidden();
+    await press('again');
+    await expect(field('routes')).toBeHidden();
     await expect(field('deals')).toHaveText('0');
     expect(requests).toEqual([]);
   });
