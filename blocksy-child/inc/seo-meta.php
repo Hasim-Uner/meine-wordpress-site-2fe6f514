@@ -258,7 +258,7 @@ function hu_get_forced_singular_seo_map() {
 				'description' => 'Ihre Website führt Gespräche, bei denen Sie nicht dabei sind. Wie Haşim Üner Websites baut, die gut kommunizieren und zeigen, was aus Anfragen wird.',
 			],
 			'wordpress-agentur-hannover' => [
-				'title'       => 'WordPress Agentur Hannover: Website, Tracking & Kampagnen',
+				'title'       => 'WordPress Agentur Hannover: Entwicklung, Relaunch & Wartung',
 				'description' => hu_get_agentur_meta_description(),
 			],
 			// Seiten sind noindex, sitemap-excluded oder geschuetzte 301-Einstiege,

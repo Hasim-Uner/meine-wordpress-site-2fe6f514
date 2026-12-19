@@ -184,7 +184,14 @@ function nexus_get_llms_txt_sections() {
 				[
 					'label'       => 'WordPress Agentur Hannover',
 					'url'         => $urls['agentur'] ?? home_url( '/wordpress-agentur-hannover/' ),
-					'description' => 'Lokale Seite für den Agentur-Intent: WordPress-Leistungen mit einem Ansprechpartner und öffentlich prüfbare Projekte, danach die Entscheidung klassische Agentur oder direkte Verantwortung; führt passend zu Website, Tracking und Conversion weiter.',
+					'description' => sprintf(
+						'Lokale Seite für den Agentur-Intent aus Pattensen bei Hannover (Einzelunternehmer, kein Agenturteam): drei Einstiege für Neubau/Relaunch (ab %1$s netto), Übernahme/Wartung (Übernahme-Check %2$s netto, Wartung %3$s/Monat) sowie Conversion-Analyse (%4$s netto) und Tracking (%5$s netto). Ehrlicher Vergleich Spezialist vs. größere Agentur; Code, Domain, Hosting und Zugänge bleiben beim Kunden. Shop-Neubau und Relaunch verweisen auf /woocommerce-agentur-hannover/.',
+						function_exists( 'hu_freelancer_website_price' ) ? hu_freelancer_website_price() : '',
+						function_exists( 'hu_freelancer_takeover_check_price' ) ? hu_freelancer_takeover_check_price() : '',
+						function_exists( 'hu_maintenance_price' ) ? hu_maintenance_price() : '',
+						function_exists( 'hu_analysis_price' ) ? hu_analysis_price() : '',
+						function_exists( 'hu_tracking_price' ) ? hu_tracking_price( 'measurement', 'setup' ) : ''
+					),
 				],
 				[
 					'label'       => 'White-Label für Agenturen',

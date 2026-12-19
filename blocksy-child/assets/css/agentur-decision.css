@@ -11,6 +11,18 @@
   letter-spacing: .06em;
 }
 
+.agentur-breadcrumb.hu-wayfinding-breadcrumb a {
+  color: var(--agentur-tinte);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .agentur-breadcrumb.hu-wayfinding-breadcrumb a:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+}
+
 .agentur-decision .agentur-breite {
   width: min(1200px, 100% - 2 * clamp(1.25rem, 4vw, 3rem));
   margin-inline: auto;
@@ -21,7 +33,7 @@
 }
 
 .agentur-decision h2 {
-  max-width: 20ch;
+  max-width: 21ch;
   font-size: var(--grad-h2);
   line-height: 1.04;
   letter-spacing: -.03em;
@@ -62,7 +74,7 @@
 
 .agentur-decision .agentur-dunkel {
   --agentur-trennlinie: color-mix(in srgb, var(--papier) 20%, var(--agentur-holz));
-  --agentur-heller-text: color-mix(in srgb, var(--papier) 83%, var(--agentur-holz));
+  --agentur-heller-text: color-mix(in srgb, var(--papier) 84%, var(--agentur-holz));
   background: var(--agentur-holz);
   color: var(--papier);
 }
@@ -79,27 +91,54 @@
   padding: var(--s2) var(--s3);
   border-radius: var(--r1);
   line-height: 1.35;
-  color: white;
-  transition: none;
+  color: var(--aktion-text);
+  transition:
+    background-color var(--t-mikro) var(--ease-weich),
+    color var(--t-mikro) var(--ease-weich),
+    border-color var(--t-mikro) var(--ease-weich);
 }
 
-.agentur-decision .tun:hover {
-  background: var(--tinte);
-  color: white;
-}
-
-.agentur-decision .agentur-dunkel .tun:hover {
-  background: var(--agentur-akzent-hell);
+.agentur-decision .tun.still {
   color: var(--tinte);
 }
 
-.agentur-decision .tun.still { color: var(--tinte); }
-.agentur-decision .tun.still:hover { color: var(--papier); }
+.agentur-decision .agentur-dunkel .tun.still {
+  border-color: var(--agentur-heller-text);
+  color: var(--papier);
+}
 
-.agentur-decision .tun .pf,
-.agentur-decision .tun:hover .pf {
-  transform: none;
-  transition: none;
+@media (hover: hover) and (pointer: fine) {
+  .agentur-decision .tun:hover {
+    background: var(--tinte);
+    color: var(--aktion-text);
+  }
+
+  .agentur-decision .agentur-dunkel .tun:hover {
+    background: var(--agentur-akzent-hell);
+    color: var(--tinte);
+  }
+
+  .agentur-decision .tun.still:hover {
+    background: var(--tinte);
+    border-color: var(--tinte);
+    color: var(--papier);
+  }
+
+  .agentur-decision .agentur-dunkel .tun.still:hover {
+    background: var(--papier);
+    border-color: var(--papier);
+    color: var(--tinte);
+  }
+}
+
+.agentur-decision .tun .pf {
+  transition: transform var(--t-norm) var(--ease-aus);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .agentur-decision .tun:hover .pf {
+    transform: translateX(3px);
+  }
 }
 
 .agentur-decision a:focus-visible,
@@ -127,8 +166,8 @@
 .agentur-decision .agentur-hero h1 {
   max-width: none;
   margin-top: var(--s3);
-  font-size: clamp(2.4rem, 1.3rem + 4.65vw, 4.85rem);
-  line-height: .98;
+  font-size: clamp(2.25rem, 1.25rem + 4.1vw, 4.4rem);
+  line-height: 1.01;
   letter-spacing: -.04em;
   color: var(--tinte);
   text-wrap: balance;
@@ -137,20 +176,34 @@
 .agentur-decision .agentur-hero h1 span {
   display: block;
   margin-bottom: var(--s1);
-  font-size: .42em;
+  font-size: .43em;
   letter-spacing: -.02em;
   line-height: 1.2;
   color: var(--grau);
 }
 
 .agentur-decision .agentur-hero .aufriss {
-  max-width: 52ch;
-  margin-top: var(--s4);
-  line-height: 1.6;
+  max-width: 54ch;
+  margin-top: var(--s3);
+  line-height: 1.58;
+}
+
+.agentur-decision .agentur-hero-text .ausgang {
+  margin-top: var(--s3);
 }
 
 .agentur-decision .agentur-hero-text .agentur-metazeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s0) var(--s1);
   margin-top: var(--s3);
+}
+
+@media (min-width: 460px) {
+  .agentur-decision .agentur-hero-text .agentur-metazeile > span {
+    white-space: nowrap;
+  }
 }
 
 .agentur-decision .agentur-portrait img,
@@ -162,7 +215,11 @@
   border-radius: var(--r1);
 }
 
-.agentur-decision .agentur-portrait img { aspect-ratio: 4 / 5; }
+.agentur-decision .agentur-portrait img {
+  aspect-ratio: 4 / 5;
+  object-position: 50% 18%;
+  border: 1px solid var(--haar);
+}
 
 .agentur-decision .agentur-portrait figcaption {
   display: flex;
@@ -193,12 +250,20 @@
 
 .agentur-decision .agentur-proofline strong {
   color: var(--stempel);
-  font: 500 clamp(2.2rem, 1.6rem + 2vw, 3.2rem)/1 var(--serif-display);
-  letter-spacing: -.04em;
+  font: 500 clamp(1.85rem, 1.4rem + 1.5vw, 2.7rem)/1 var(--serif-display);
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.agentur-decision .agentur-proofline:hover .agentur-label { text-decoration: underline; }
+.agentur-decision .agentur-proofline > span:nth-child(2) {
+  max-width: 72ch;
+  color: var(--grau);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .agentur-decision .agentur-proofline:hover .agentur-label { text-decoration: underline; text-underline-offset: .2em; }
+}
 
 /* Zwei Abläufe mit je denselben Stationen */
 .agentur-decision .agentur-strecke-reihe {
@@ -296,11 +361,22 @@
 
 .agentur-decision .agentur-strecke-direkt .agentur-stationen::before { height: 2px; }
 
-/* Projektphasen, Fall und Referenzen */
+/* Projektphasen, Fall, Referenzen und Prüfstand */
 .agentur-decision .agentur-projektphasen { margin-top: var(--s5); }
+.agentur-decision .agentur-subtitel { margin-top: var(--s5); }
+.agentur-decision .agentur-beleg-kopf { margin-top: var(--s5); }
+
+.agentur-decision .agentur-phasen-titel {
+  margin-bottom: var(--s2);
+  font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
 
 .agentur-decision .agentur-szenen,
-.agentur-decision .agentur-ort-fakten {
+.agentur-decision .agentur-ort-fakten,
+.agentur-decision .agentur-einstiege,
+.agentur-decision .agentur-pruefstand {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--s4);
@@ -325,7 +401,7 @@
 
 .agentur-decision .agentur-fall {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
   margin-top: var(--s6);
   border-radius: var(--r1);
 }
@@ -342,18 +418,89 @@
 
 .agentur-decision .agentur-fall-zahl strong {
   color: var(--papier);
-  font: 400 clamp(4.5rem, 3rem + 7vw, 9.5rem)/.95 var(--serif-display);
-  letter-spacing: -.06em;
+  font: 500 clamp(2.8rem, 2rem + 3.2vw, 4.75rem)/1 var(--serif-display);
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.agentur-decision .agentur-fall-zahl sup {
-  color: var(--agentur-akzent-hell);
-  font-size: .32em;
-  vertical-align: super;
+.agentur-decision .agentur-fall-balken {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s1);
 }
 
-.agentur-decision .agentur-fall-text p { max-width: 52ch; }
+.agentur-decision .agentur-fall-balken > div {
+  display: grid;
+  gap: var(--s0);
+}
+
+.agentur-decision .agentur-fall-balken span {
+  font: 500 var(--mono-m)/1.4 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--agentur-heller-text);
+}
+
+.agentur-decision .agentur-fall-balken i {
+  display: block;
+  width: 100%;
+  height: 10px;
+  border-radius: var(--r1);
+  background: color-mix(in srgb, var(--papier) 14%, var(--agentur-holz));
+  overflow: hidden;
+  position: relative;
+}
+
+.agentur-decision .agentur-fall-balken i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: calc(var(--agentur-anteil, 1) * 100%);
+  background: color-mix(in srgb, var(--papier) 55%, var(--agentur-holz));
+}
+
+.agentur-decision .agentur-fall-balken .is-nach i::after {
+  background: var(--agentur-akzent-hell);
+}
+
+.agentur-decision .agentur-fall-text h3 {
+  font-size: clamp(1.35rem, 1.1rem + .9vw, 1.8rem);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+}
+
+.agentur-decision .agentur-fall-text p { max-width: 56ch; }
+
+.agentur-decision .agentur-fall-werte {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s2) var(--s3);
+  padding-block: var(--s2);
+  border-block: 1px solid var(--agentur-trennlinie);
+}
+
+.agentur-decision .agentur-fall-werte dt {
+  font: 500 var(--mono-m)/1.4 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--agentur-heller-text);
+}
+
+.agentur-decision .agentur-fall-werte dd {
+  margin: var(--s0) 0;
+  font: 500 clamp(1.2rem, 1rem + .5vw, 1.45rem)/1.2 var(--serif-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--papier);
+}
+
+.agentur-decision .agentur-fall-werte small {
+  display: block;
+  font-size: var(--grad-klein);
+  line-height: 1.35;
+  color: var(--agentur-heller-text);
+}
 
 .agentur-decision .agentur-textlink {
   align-self: flex-start;
@@ -368,21 +515,58 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--s3);
-  margin-top: var(--s4);
+  margin-top: var(--s3);
 }
 
 .agentur-decision .beleg-link {
   display: grid;
   align-content: start;
   gap: var(--s1);
-  padding-top: var(--s2);
+  padding: var(--s2) 0 0;
   border-top: 1px solid var(--haar);
   color: var(--tinte);
   text-decoration: none;
   overflow-wrap: anywhere;
+  transition: border-color var(--t-mikro) var(--ease-weich);
 }
 
-.agentur-decision .beleg-link:hover { border-top-color: var(--strich); }
+@media (hover: hover) and (pointer: fine) {
+  .agentur-decision .beleg-link:hover { border-top-color: var(--stempel); }
+}
+
+.agentur-decision .agentur-pruefstand {
+  list-style: none;
+  margin: var(--s4) 0 0;
+  padding: 0;
+}
+
+.agentur-decision .agentur-pruefstand li {
+  display: grid;
+  align-content: start;
+  gap: var(--s1);
+  padding: var(--s3);
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--tinte);
+  border-radius: var(--r1);
+  background: var(--zone2);
+}
+
+.agentur-decision .agentur-pruefstand strong {
+  font: 500 1.15rem/1.25 var(--serif-display);
+  color: var(--tinte);
+}
+
+.agentur-decision .agentur-pruefstand p {
+  color: var(--grau);
+  font-size: var(--grad-klein);
+  line-height: 1.5;
+}
+
+.agentur-decision .agentur-pruefstand a {
+  justify-self: start;
+  margin-top: var(--s1);
+  font-weight: 500;
+}
 
 /* Vergleich */
 .agentur-decision .agentur-tabelle {
@@ -432,15 +616,30 @@
 
 .agentur-decision .agentur-vergleich-grenze {
   display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
   gap: var(--s3) var(--s5);
   margin-top: var(--s5);
-  padding-top: var(--s3);
+  padding-top: var(--s4);
   border-top: 1px solid var(--agentur-trennlinie);
+  align-items: start;
 }
 
-.agentur-decision .agentur-vergleich-grenze p:not(.agentur-label) {
+.agentur-decision .agentur-versprechen {
+  margin: 0;
+  padding: var(--s2) var(--s3);
+  border-left: 2px solid var(--agentur-akzent-hell);
+  background: color-mix(in srgb, var(--papier) 5%, var(--agentur-holz));
+}
+
+.agentur-decision .agentur-versprechen p:last-child {
+  margin-top: var(--s1);
+  font: 500 clamp(1.1rem, 1rem + .4vw, 1.35rem)/1.35 var(--serif-display);
+  color: var(--papier);
+}
+
+.agentur-decision .agentur-vergleich-grenze > div p:not(.agentur-label) {
   max-width: 58ch;
+  margin-top: var(--s1);
   color: var(--agentur-heller-text);
 }
 
@@ -449,8 +648,89 @@
   margin-top: var(--s2);
 }
 
-/* Leistungsindex und Shop-Prüfliste */
-.agentur-decision :is(.agentur-index, .agentur-pruefliste) {
+/* Drei Einstiege, Leistungsgrenze, Leistungsindex und Ablauf */
+.agentur-decision .agentur-einstieg {
+  display: grid;
+  grid-template-rows: auto auto auto auto 1fr auto;
+  gap: var(--s2);
+  padding: var(--s3);
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--tinte);
+  border-radius: var(--r1);
+  background: var(--zone2);
+}
+
+.agentur-decision .agentur-einstieg:first-child {
+  border-top-color: var(--stempel);
+}
+
+.agentur-decision .agentur-einstieg h3 {
+  font-size: clamp(1.2rem, 1.05rem + .45vw, 1.45rem);
+  line-height: 1.22;
+  letter-spacing: -.02em;
+}
+
+.agentur-decision .agentur-einstieg-preis {
+  font: 500 clamp(1.5rem, 1.25rem + .7vw, 1.9rem)/1.1 var(--serif-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--stempel);
+}
+
+.agentur-decision .agentur-einstieg-note {
+  font-size: var(--grad-klein);
+  line-height: 1.45;
+  color: var(--grau);
+}
+
+.agentur-decision .agentur-einstieg ul {
+  margin: 0;
+  padding: var(--s2) 0 0;
+  border-top: 1px solid var(--haar);
+  list-style: none;
+  display: grid;
+  gap: var(--s1);
+  align-content: start;
+}
+
+.agentur-decision .agentur-einstieg li {
+  display: grid;
+  grid-template-columns: var(--s2) minmax(0, 1fr);
+  gap: var(--s1);
+  align-items: baseline;
+  font-size: var(--grad-klein);
+  line-height: 1.45;
+  color: var(--tinte);
+}
+
+.agentur-decision .agentur-einstieg li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--stempel);
+  transform: rotate(45deg);
+}
+
+.agentur-decision .agentur-einstieg a {
+  justify-self: start;
+  margin-top: var(--s1);
+  padding-top: var(--s1);
+  font-weight: 600;
+  color: var(--tinte);
+}
+
+.agentur-decision .agentur-preisgrenze {
+  margin-top: var(--s3);
+  padding: var(--s2) var(--s3);
+  border-left: 2px solid var(--strich);
+  background: var(--zone2);
+  font-size: var(--grad-klein);
+  line-height: 1.5;
+  color: var(--grau);
+}
+
+.agentur-decision .agentur-preisgrenze strong { color: var(--tinte); }
+
+.agentur-decision :is(.agentur-index, .agentur-pruefliste, .agentur-ablauf) {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -461,30 +741,70 @@
 .agentur-decision .agentur-index a {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, .45fr) minmax(0, 1.6fr) auto;
+  grid-template-columns: minmax(0, .42fr) minmax(0, 1.4fr) minmax(0, .38fr) auto;
   align-items: baseline;
   gap: var(--s0) var(--s3);
   padding-block: var(--s3);
   border-bottom: 1px solid var(--haar);
   color: var(--grau);
   text-decoration: none;
+  transition: border-color var(--t-mikro) var(--ease-weich);
 }
 
 .agentur-decision .agentur-index .agentur-label { grid-row: span 2; }
 .agentur-decision .agentur-index strong + span { grid-area: 2 / 2; max-width: 56ch; }
-.agentur-decision .agentur-index-pfeil { grid-area: 1 / 3; }
-.agentur-decision .agentur-index a:is(:hover, :focus-visible) { border-color: var(--stempel); }
+.agentur-decision .agentur-index-preis {
+  grid-area: 1 / 3 / span 2 / 4;
+  justify-self: end;
+  font: 500 var(--mono-l)/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--tinte);
+  white-space: nowrap;
+}
+.agentur-decision .agentur-index-pfeil {
+  grid-area: 1 / 4 / span 2 / 5;
+  justify-self: end;
+  color: var(--stempel);
+}
+
+.agentur-decision .agentur-index a:focus-visible { border-color: var(--stempel); }
+
+@media (hover: hover) and (pointer: fine) {
+  .agentur-decision .agentur-index a:hover { border-color: var(--stempel); }
+}
 
 .agentur-decision .agentur-index strong {
   color: var(--tinte);
   font: 500 clamp(1.15rem, 1rem + .5vw, 1.45rem)/1.25 var(--serif-display);
 }
 
-.agentur-decision .agentur-index-pfeil {
-  justify-self: end;
-  color: var(--stempel);
+.agentur-decision .agentur-ablauf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s3);
+  margin-bottom: var(--s4);
 }
 
+.agentur-decision .agentur-ablauf li {
+  display: grid;
+  align-content: start;
+  gap: var(--s1);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--strich);
+}
+
+.agentur-decision .agentur-ablauf strong {
+  font: 500 1.15rem/1.25 var(--serif-display);
+  color: var(--tinte);
+}
+
+.agentur-decision .agentur-ablauf p {
+  font-size: var(--grad-klein);
+  line-height: 1.5;
+  color: var(--grau);
+}
+
+/* WooCommerce-Bestand */
 .agentur-decision :is(.agentur-shop, .agentur-faq, .agentur-abschluss) {
   display: grid;
   gap: var(--s5);
@@ -492,7 +812,6 @@
 }
 
 .agentur-decision .agentur-shop { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
-
 .agentur-decision .agentur-shop h2 { margin-bottom: var(--s3); }
 
 .agentur-decision .agentur-shop .agentur-shop-grenze {
@@ -502,9 +821,15 @@
   color: var(--grau);
 }
 
+.agentur-decision .agentur-shop .ausgang {
+  margin-top: var(--s3);
+}
+
 .agentur-decision .agentur-pruefliste {
   padding: var(--s4);
   background: var(--zone2);
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--tinte);
   border-radius: var(--r1);
 }
 
@@ -537,11 +862,10 @@
 .agentur-decision .agentur-ort { white-space: nowrap; }
 
 .agentur-decision .agentur-ort ~ .agentur-ort ~ .agentur-ort {
-  color: color-mix(in srgb, var(--grau) 70%, var(--papier));
+  color: var(--grau);
 }
 
 .agentur-decision .agentur-ort-trenner { color: var(--stempel); }
-
 .agentur-decision .agentur-ort-fakten { margin-top: var(--s5); }
 
 .agentur-decision .agentur-ort-fakten dd {
@@ -559,6 +883,9 @@
 .agentur-decision .agentur-faq-kopf p:not(.agentur-label) {
   max-width: 34ch;
   margin-top: var(--s3);
+  border-top: 1px solid var(--haar);
+  padding-top: var(--s2);
+  font-size: var(--grad-klein);
   color: var(--grau);
 }
 
@@ -573,9 +900,9 @@
 .agentur-decision .agentur-fragen summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
+  align-items: center;
   gap: var(--s2);
-  min-height: 44px;
+  min-height: 52px;
   padding-block: var(--s2);
   color: var(--tinte);
   font-weight: 500;
@@ -585,18 +912,28 @@
 
 .agentur-decision .agentur-fragen summary::-webkit-details-marker { display: none; }
 
-.agentur-decision .agentur-fragen summary span { display: none; }
-.agentur-decision .agentur-fragen summary { padding-right: var(--s3); }
-.agentur-decision .agentur-fragen details[open] summary { color: var(--stempel); }
-.agentur-decision .agentur-faq-kopf p:not(.agentur-label) {
-  border-top: 1px solid var(--haar);
-  padding-top: var(--s2);
-  font-size: var(--grad-klein);
+.agentur-decision .agentur-faq-plus {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  font: 400 1.25rem/1 var(--mono);
+  color: var(--stempel);
+  transition: transform var(--t-norm) var(--ease-aus);
 }
+
+.agentur-decision .agentur-fragen details[open] summary { color: var(--stempel); }
+.agentur-decision .agentur-fragen details[open] .agentur-faq-plus { transform: rotate(45deg); }
+
 .agentur-decision .agentur-fragen .antwort {
   max-width: 64ch;
   margin-bottom: var(--s3);
   color: var(--grau);
+}
+
+/* Abschluss mit Freiraum für den Chat-Button unten rechts */
+.agentur-decision section#anfrage {
+  padding-bottom: calc(var(--s6) + 2rem);
 }
 
 .agentur-decision .agentur-abschluss {
@@ -610,12 +947,32 @@
 }
 
 .agentur-decision .agentur-abschluss h2 {
-  max-width: 16ch;
+  max-width: 18ch;
   margin-block: var(--s2) var(--s3);
 }
 
 .agentur-decision .agentur-abschluss p { max-width: 54ch; }
-.agentur-decision .agentur-abschluss .agentur-metazeile { margin-top: var(--s3); }
+.agentur-decision .agentur-abschluss .ausgang { margin-top: var(--s3); }
+
+.agentur-decision .agentur-direktkontakt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s2);
+  margin-top: var(--s3);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--agentur-trennlinie);
+  font: 500 var(--mono-l)/1.5 var(--mono);
+  color: var(--agentur-heller-text);
+}
+
+.agentur-decision .agentur-direktkontakt a {
+  color: var(--papier);
+  text-decoration-color: var(--agentur-akzent-hell);
+  text-underline-offset: .25em;
+}
+
+.agentur-decision .agentur-abschluss .agentur-metazeile { margin-top: var(--s2); }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .agentur-decision[data-motion-ready] .agentur-index-pfeil { transition: transform var(--t-norm) var(--ease-aus); }
@@ -623,7 +980,7 @@
 }
 
 @media (max-width: 1000px) {
-  .agentur-decision :is(.agentur-hero > .agentur-breite, .agentur-kopfzeile, .agentur-szenen, .agentur-fall, .agentur-vergleich-grenze, .agentur-shop, .agentur-faq, .agentur-abschluss) {
+  .agentur-decision :is(.agentur-hero > .agentur-breite, .agentur-kopfzeile, .agentur-szenen, .agentur-fall, .agentur-vergleich-grenze, .agentur-shop, .agentur-faq, .agentur-abschluss, .agentur-einstiege, .agentur-pruefstand) {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -634,10 +991,9 @@
     border-bottom: 1px solid var(--agentur-trennlinie);
   }
 
+  .agentur-decision .agentur-ablauf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .agentur-decision .beleg-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
   .agentur-decision .agentur-faq-kopf { position: static; }
-
   .agentur-decision .agentur-abschluss img { max-width: 280px; }
 
   .agentur-decision .agentur-index a {
@@ -647,6 +1003,10 @@
 
   .agentur-decision .agentur-index .agentur-label { grid-area: 1 / 1 / auto / -1; }
   .agentur-decision .agentur-index strong + span { grid-area: 3 / 1 / auto / -1; }
+  .agentur-decision .agentur-index-preis {
+    grid-area: 4 / 1 / auto / -1;
+    justify-self: start;
+  }
   .agentur-decision .agentur-index-pfeil { grid-area: 2 / 2; }
 }
 
@@ -657,29 +1017,83 @@
   .agentur-decision .agentur-hero { padding-top: var(--s3); }
 
   .agentur-decision .agentur-hero h1 {
-    font-size: clamp(2.15rem, 8.5vw, 2.8rem);
+    font-size: clamp(1.95rem, 8.2vw, 2.75rem);
   }
 
   .agentur-decision .agentur-hero .aufriss {
-    margin-top: var(--s3);
+    margin-top: var(--s2);
     line-height: 1.55;
   }
-  .agentur-decision .agentur-hero .ausgang { margin-top: var(--s3); }
+  .agentur-decision .agentur-hero .ausgang {
+    margin-top: var(--s3);
+    width: 100%;
+  }
 
-  .agentur-decision :is(.agentur-strecke-reihe, .agentur-proofline, .beleg-links, .agentur-ort-fakten) {
+  .agentur-decision .agentur-hero .ausgang .tun {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .agentur-decision :is(.agentur-strecke-reihe, .agentur-proofline, .beleg-links, .agentur-ort-fakten, .agentur-fall-werte, .agentur-ablauf) {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s2);
   }
 
-  .agentur-decision .agentur-stationen li {
-    font: 500 .6rem/1.3 var(--mono);
-    text-transform: uppercase;
-    hyphens: none;
+  /* Vertikale Zeitlinie auf schmalen Smartphones statt gestauchter 5-Spalten */
+  .agentur-decision .agentur-stationen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 
-  .agentur-decision .agentur-klammer { font-size: .6rem; }
+  .agentur-decision .agentur-stationen::before {
+    inset: calc(var(--s0) + 0.65rem) auto calc(var(--s1) + 0.5rem) calc(var(--s2) / 2 - 0.5px);
+    width: 1px;
+    height: auto;
+  }
 
-  .agentur-decision :is(.agentur-fall-zahl, .agentur-fall-text, .agentur-pruefliste) { padding: var(--s3); }
+  .agentur-decision .agentur-strecke-direkt .agentur-stationen::before {
+    left: calc(var(--s2) / 2 - 1px);
+    width: 2px;
+    height: auto;
+  }
+
+  .agentur-decision .agentur-stationen li {
+    padding: var(--s0) 0 var(--s1) var(--s4);
+    font: 500 1rem/1.35 var(--serif-display);
+  }
+
+  .agentur-decision .agentur-stationen li::before {
+    inset: calc(var(--s0) + 0.175rem) auto auto 0;
+  }
+
+  .agentur-decision .agentur-klammern {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1);
+    margin-top: var(--s2);
+  }
+
+  .agentur-decision .agentur-klammer {
+    padding: var(--s0) var(--s1);
+    margin-right: 0;
+    border: 1px solid currentColor;
+    border-radius: var(--r1);
+    font-size: var(--mono-m);
+  }
+
+  .agentur-decision .agentur-klammer::before,
+  .agentur-decision .agentur-klammer:not(:last-child)::after {
+    content: none;
+  }
+
+  .agentur-decision .agentur-klammer-durchgehend {
+    border-width: 2px;
+  }
+
+  .agentur-decision :is(.agentur-fall-zahl, .agentur-fall-text, .agentur-pruefliste, .agentur-einstieg, .agentur-pruefstand li) {
+    padding: var(--s3);
+  }
 
   .agentur-decision .agentur-tabelle,
   .agentur-decision .agentur-tabelle tbody {
@@ -722,4 +1136,17 @@
 
   .agentur-decision .agentur-tabelle tbody td:last-child { padding-left: var(--s2); }
   .agentur-decision .agentur-abschluss img { max-width: 180px; }
+
+  .agentur-decision section#anfrage {
+    padding-bottom: calc(var(--s5) + 4.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agentur-decision *,
+  .agentur-decision *::before,
+  .agentur-decision *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
 }

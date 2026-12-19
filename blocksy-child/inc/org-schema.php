@@ -1458,8 +1458,8 @@ function hu_output_schema()
         'wordpress-agentur-hannover' => [
             'name'          => 'WordPress Agentur Hannover',
             'description'   => hu_get_agentur_meta_description(),
-            'serviceType'   => 'WordPress-Entwicklung und Optimierung bestehender WooCommerce-Shops',
-            'serviceOutput' => 'WordPress-Website mit technischem SEO, Messung und geprüfter Anfragestrecke; bei bestehenden WooCommerce-Shops: Tracking, Checkout-Conversion und Wartung; Hosting, Tag Manager und Zugänge laufen auf den Namen des Kunden',
+            'serviceType'   => 'WordPress-Entwicklung, Relaunch, Übernahme, technisches SEO und Conversion-Tracking',
+            'serviceOutput' => 'WordPress-Website mit technischem SEO, sauberer Messung und geprüfter Anfragestrecke; bei bestehendem Bestand schriftlicher Befund vor dem Umbau; Domain, Hosting, Code und Zugänge laufen auf den Namen des Kunden',
             'hasOfferCatalog' => [
                 '@type'           => 'OfferCatalog',
                 'name'            => 'Leistungen der WordPress Agentur Hannover',
@@ -1474,6 +1474,7 @@ function hu_output_schema()
                     },
                     [
                         [ 'website', 'WordPress-Website erstellen lassen', 'wordpress-website-erstellen-lassen' ],
+                        [ 'landingpage', 'Landingpage für ein Angebot', 'landingpage-erstellen-lassen' ],
                         [ 'takeover', 'Bestehende Website übernehmen', 'wordpress-website-uebernehmen' ],
                         [ 'technical_seo', 'Technisches SEO für WordPress', 'technisches-seo-wordpress' ],
                         [ 'tracking_setup', 'Conversion-Tracking einrichten lassen', 'ga4-tracking-setup' ],
