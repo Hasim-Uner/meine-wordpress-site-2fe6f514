@@ -2,12 +2,10 @@
 # Counted outside :root and .tafel. Files not listed count as 0 in every category.
 # path	color	radius	font
 blocksy-child/assets/css/accessibility-navigation.css	0	1	2
-blocksy-child/assets/css/agentur-decision.css	0	0	0
 blocksy-child/assets/css/anfragestrecke-marketcheck.css	7	0	0
 blocksy-child/assets/css/archive.css	10	2	0
 blocksy-child/assets/css/article-agency-outsourcing.css	120	13	4
-blocksy-child/assets/css/article-b2b-inquiry-system.css	5	0	0
-blocksy-child/assets/css/article-design-aesthetics.css	20	1	0
+blocksy-child/assets/css/article-design-aesthetics.css	0	1	0
 blocksy-child/assets/css/audit-results.css	215	35	0
 blocksy-child/assets/css/blog-notify.css	11	5	0
 blocksy-child/assets/css/client-portal.css	44	17	0
