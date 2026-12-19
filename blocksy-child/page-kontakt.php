@@ -109,13 +109,13 @@ if ( 'project' === $selected_type ) {
 }
 
 $hero_titles = [
-	'audit'          => 'Was soll zuerst fachlich geprüft werden?',
-	'analysis'       => 'Was soll auf Ihrer Website klarer werden?',
+	'audit'          => 'Was prüfen wir zuerst?',
+	'analysis'       => 'Was soll klarer werden?',
 	'project'        => 'Ihre Anfrage landet bei mir.',
-	'implementation' => 'Was soll technisch sauber umgesetzt werden?',
-	'ongoing'        => 'Was soll planbar besser werden?',
+	'implementation' => 'Was setzen wir um?',
+	'ongoing'        => 'Was soll besser werden?',
 	'general'        => 'Ihre Frage an mich.',
-	'client'         => 'Was ist der nächste sinnvolle Schritt?',
+	'client'         => 'Ihr nächster Schritt.',
 ];
 $submit_labels = [
 	'audit'          => 'Marktcheck anfragen',
@@ -152,41 +152,41 @@ $energy_scope = nexus_get_energy_request_scope( [
 ] + wp_unslash( $_GET ) );
 if ( is_wp_error( $energy_scope ) ) { $energy_scope = []; }
 if ( 'energy' === $selected_focus ) {
-	$hero_title = 'Ihr Anfragesystem für Solar und Wärmepumpe.';
+	$hero_title = 'Ihr eigenes Anfragesystem.';
 	$message_step_title = 'Welche Anfragen möchten Sie gewinnen?';
 	$submit_label = 'Anfragesystem anfragen';
 } elseif ( 'sofortkontakt' === $selected_focus ) {
-	$hero_title = 'Vorhandene Anfragen schneller bearbeiten.';
+	$hero_title = 'Sofortkontakt einrichten.';
 	$message_step_title = 'Wo kommen Ihre Anfragen heute an?';
 	$submit_label = 'Sofortkontakt anfragen';
 }
 if ( 'website' === $selected_focus ) {
 	$hero_title = 'Ihre neue Website.';
-	$message_step_title = 'Was bieten Sie an, und bis wann soll die Website stehen?';
+	$message_step_title = 'Worum geht es bei Ihrer Website?';
 	$submit_label = 'Website-Projekt anfragen';
 } elseif ( 'landingpage' === $selected_focus ) {
-	$hero_title = 'Eine Landingpage für Ihr Angebot.';
+	$hero_title = 'Landingpage für Ihr Angebot.';
 	$message_step_title = 'Welches Angebot soll die Landingpage verkaufen?';
 } elseif ( 'anfragestrecke' === $selected_focus ) {
-	$hero_title = 'Ihre Anfragestrecke: von der Seite bis zum Vertrieb.';
+	$hero_title = 'Ihre Anfragestrecke.';
 	$message_step_title = 'Für welches Angebot sollen Anfragen kommen?';
 } elseif ( 'takeover' === $selected_focus ) {
-	$hero_title = 'Ihre bestehende WordPress-Website übernehmen.';
+	$hero_title = 'Ihre Website übernehmen.';
 	$message_step_title = 'Welche Website soll übernommen werden?';
 } elseif ( 'wartung' === $selected_focus ) {
-	$hero_title = 'WordPress-Wartung mit Anfrage-Test.';
+	$hero_title = 'Wartung mit Anfrage-Test.';
 	$message_step_title = 'Welche Website soll gewartet werden?';
 } elseif ( 'meta_ads_betreuung' === $selected_focus ) {
 	// Laufende Kampagnen statt Projektbudget: das Werbebudget ersetzt den
 	// Budgetrahmen, der Marktcheck-Einstieg entfaellt (CONVERSION_ROUTING.md).
-	$hero_title = 'Ihre laufenden Meta-Kampagnen besprechen.';
+	$hero_title = 'Ihre Meta-Kampagnen besprechen.';
 	$message_step_title = 'Was läuft heute in Ihrem Werbekonto?';
 	$show_budget_field  = false;
 } elseif ( 'tracking' === $selected_focus && 'project' === $selected_type ) {
 	$hero_title = 'Ihr Tracking-Projekt.';
 	$message_step_title = 'Was soll gemessen oder bereinigt werden?';
 } elseif ( 'seo' === $selected_focus && 'project' === $selected_type ) {
-	$hero_title = 'Technisches SEO für Ihre WordPress-Website.';
+	$hero_title = 'Technisches SEO für WordPress.';
 	$message_step_title = 'Welche Seiten machen Probleme?';
 }
 
