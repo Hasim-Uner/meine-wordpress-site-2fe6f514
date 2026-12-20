@@ -266,7 +266,7 @@ $sender_right[] = [
 					data-track-action="chat_open"
 					data-track-category="engagement"
 					data-track-section="footer"
-				><span class="punkt" aria-hidden="true"></span>KI-Assistent fragen</a>
+				><span class="punkt" aria-hidden="true"></span>Argos fragen</a>
 			<?php endif; ?>
 		</p>
 

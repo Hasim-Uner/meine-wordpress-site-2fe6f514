@@ -22,7 +22,7 @@ Alle übrigen Konstanten und Prüfungen gelten unverändert (Abschnitt
   (`--s1` statt `--s2` Abstand unten), weiterhin über Sticky-CTA und Safe Area.
   Ohne JavaScript bleibt es verborgen. Hover und Fokus können die Oberfläche
   vorladen, lösen aber keine KI-Anfrage aus.
-- **Auslöser:** Der runde Knopf und der Einstieg „KI-Assistent fragen“ in der
+- **Auslöser:** Der runde Knopf und der Einstieg „Argos fragen“ in der
   Kontaktzeile des Footers (`[data-hu-chat-open]`, ein echter Link aufs
   Kontaktformular, per Skript zum Chat erweitert) öffnen das Fenster. Es gibt
   kein automatisches Aufklappen mehr (seit 2026-10-31): Das Fenster verdeckte
@@ -30,13 +30,13 @@ Alle übrigen Konstanten und Prüfungen gelten unverändert (Abschnitt
   runde Knopf zurück (`.is-docked`, per IntersectionObserver); ohne Observer
   bleibt er sichtbar. Beim Schließen kehrt der Fokus zum auslösenden Element
   zurück.
-- **Gestaltung:** NEXUS, neutrales Schwarz ohne Braunanteil (`.tafel--chat`),
+- **Gestaltung:** ARGOS, neutrales Schwarz ohne Braunanteil (`.tafel--chat`),
   dezente graue Konturen und Orange für Aktionen. Hochformat rechts unten,
   maximal 380 px breit, in der Unterhaltung maximal 600 px hoch. Die verfügbare
   Fensterhöhe, mobile Tastatur (VisualViewport), Safe Areas und die Sticky-CTA
   begrenzen Größe und Position. Verlauf beziehungsweise Begrüßung scrollen bei
   kleinen Höhen; Kopf, kompakte Eingabe und Metazeile bleiben zugänglich.
-- **Identität:** Im Kopf steht NEXUS. Die auffällige KI-Unterzeile entfällt
+- **Identität:** Im Kopf steht ARGOS. Im Systemprompt heißt der Assistent Argos. Die auffällige KI-Unterzeile entfällt
   auf ausdrücklichen Wunsch; die dezente Kennzeichnung KI-Assistent bleibt
   unten in der Metazeile bei Datenschutz. Keine fingierten Online-/Nachrichten-
   Signale. Begrüßung und Eingabeplatzhalter bleiben ruhig und sofort lesbar.

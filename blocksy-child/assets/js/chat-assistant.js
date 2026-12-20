@@ -268,7 +268,7 @@ class Chat {
 			rows: 1,
 			maxlength: MAX_CHARS,
 			placeholder: 'Was möchten Sie wissen?',
-			'aria-label': 'Ihre Frage an den KI-Assistenten',
+			'aria-label': 'Ihre Frage an Argos',
 			oninput: () => this.autosize(),
 			onkeydown: (event) => {
 				if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
@@ -285,7 +285,7 @@ class Chat {
 		this.bar = el('section', {
 			id: 'hu-chat-bar',
 			class: 'hu-chat__bar tafel tafel--chat',
-			'aria-label': 'NEXUS · KI-Projektassistent',
+			'aria-label': 'ARGOS · KI-Projektassistent',
 			hidden: true,
 			onkeydown: (event) => {
 				if (event.key === 'Escape') {
@@ -296,9 +296,9 @@ class Chat {
 		}, [
 			el('div', { class: 'hu-chat__top' }, [
 				el('div', { class: 'hu-chat__identity' }, [
-					el('p', { class: 'hu-chat__name' }, ['NEXUS', el('span', { 'aria-hidden': 'true', text: '·' })]),
+					el('p', { class: 'hu-chat__name' }, ['ARGOS', el('span', { 'aria-hidden': 'true', text: '·' })]),
 				]),
-				el('button', { type: 'button', class: 'hu-chat__close', 'aria-label': 'KI-Assistent einklappen', onclick: () => this.close() }, el('span', { 'aria-hidden': 'true', text: '−' })),
+				el('button', { type: 'button', class: 'hu-chat__close', 'aria-label': 'Argos einklappen', onclick: () => this.close() }, el('span', { 'aria-hidden': 'true', text: '−' })),
 			]),
 			el('div', { class: 'hu-chat__welcome' }, [this.intro, this.chips]),
 			this.log,
