@@ -55,7 +55,11 @@ get_header();
 
 					<div class="about-hero-actions">
 						<a class="tun about-start" href="#arbeitsweise" data-track-action="about_read_method" data-track-category="navigation" data-track-section="about_hero">Wie ich arbeite <span class="pf" aria-hidden="true">↓</span></a>
-						<span class="about-hero-meta">WordPress · Tracking · Conversion</span>
+						<ul class="about-hero-chips" aria-label="Schwerpunkte">
+							<li data-chip-tone="bau">WordPress</li>
+							<li data-chip-tone="messung">Tracking</li>
+							<li data-chip-tone="vertrieb">Conversion</li>
+						</ul>
 					</div>
 				</div>
 
@@ -215,7 +219,7 @@ get_header();
 						<article class="about-decision">
 							<div class="about-decision-head">
 								<span class="about-decision-index">01</span>
-								<span class="about-decision-state">feststellen</span>
+								<span class="about-decision-state" data-chip-tone="bau">feststellen</span>
 							</div>
 							<div class="about-decision-copy">
 								<h3>Ein Fehler.</h3>
@@ -227,7 +231,7 @@ get_header();
 						<article class="about-decision">
 							<div class="about-decision-head">
 								<span class="about-decision-index">02</span>
-								<span class="about-decision-state">abwägen</span>
+								<span class="about-decision-state" data-chip-tone="qualitaet">abwägen</span>
 							</div>
 							<div class="about-decision-copy">
 								<h3>Eine Entscheidung.</h3>
@@ -239,7 +243,7 @@ get_header();
 						<article class="about-decision">
 							<div class="about-decision-head">
 								<span class="about-decision-index">03</span>
-								<span class="about-decision-state">messen</span>
+								<span class="about-decision-state" data-chip-tone="messung">messen</span>
 							</div>
 							<div class="about-decision-copy">
 								<h3>Eine Annahme.</h3>

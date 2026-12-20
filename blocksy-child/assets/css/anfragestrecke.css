@@ -3059,3 +3059,299 @@
   .strecke-doc .solar-vertiefung:first-child,
   .strecke-doc .solar-detail-plus { transition: none; }
 }
+
+/* ══ Hero-Buehne & Praxisfall-Tafel (PR 2 Welle 1) ════════════
+   Zweispaltiger Dokumentkopf auf --zone mit dunkler .tafel rechts.
+   Alle Farben, Radien und Schriften kommen aus system.css. */
+
+.strecke-doc .solar-hero-stage {
+  background: var(--zone);
+  border-bottom: 1px solid var(--haar);
+}
+
+.strecke-doc .solar-hero-stage .kopfteil {
+  padding-block: clamp(1.75rem, 3.5vw, 3rem) var(--s4);
+}
+
+.strecke-doc .solar-hero-stage .pfad {
+  padding-block: 0 var(--s3);
+}
+
+.strecke-doc .solar-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(20rem, 0.82fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.strecke-doc .solar-hero-main {
+  min-width: 0;
+}
+
+.strecke-doc .solar-hero-main h1 {
+  font-size: clamp(2.15rem, 1.25rem + 3vw, 3.75rem);
+  max-width: 17ch;
+  line-height: 1.04;
+}
+
+.strecke-doc .solar-hero-main .aufriss {
+  margin-top: var(--s3);
+  max-width: 56ch;
+}
+
+.strecke-doc .solar-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  max-width: 28.5rem;
+  list-style: none;
+  margin: var(--s3) 0 0;
+  padding: 0;
+}
+
+.strecke-doc .solar-hero-main .ausgang {
+  margin-top: var(--s3);
+}
+
+.strecke-doc .solar-hero-panel {
+  min-width: 0;
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s3);
+  border: 1px solid color-mix(in srgb, var(--stempel) 32%, var(--haar));
+  border-top: 3px solid var(--stempel);
+  border-radius: var(--r1);
+  background-image: radial-gradient(65% 75% at 92% 0%, color-mix(in srgb, var(--stempel) 16%, transparent), transparent 70%);
+  box-shadow: 0 20px 44px -26px color-mix(in srgb, var(--papier) 45%, transparent);
+}
+
+.strecke-doc .solar-hero-panel__kicker {
+  color: var(--stempel);
+  letter-spacing: 0.12em;
+}
+
+.strecke-doc .solar-hero-panel__cpl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1);
+  margin-top: var(--s0);
+}
+
+.strecke-doc .solar-hero-panel__before {
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.5rem);
+  color: var(--matt);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.strecke-doc .solar-hero-panel__arrow {
+  font-family: var(--mono);
+  color: var(--grau);
+  font-size: 1.15rem;
+}
+
+.strecke-doc .solar-hero-panel__after {
+  font-size: clamp(2.2rem, 1.7rem + 1.5vw, 3rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--stempel);
+}
+
+.strecke-doc .solar-hero-panel__cpl-note {
+  font-size: var(--grad-klein);
+  line-height: 1.45;
+  color: var(--grau);
+}
+
+.strecke-doc .solar-hero-panel__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s1);
+  margin: var(--s0) 0 0;
+  padding-top: var(--s2);
+  border-top: 1px solid var(--haar);
+}
+
+.strecke-doc .solar-hero-panel__stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  gap: var(--s0);
+  padding: var(--s1) var(--s2);
+  background: color-mix(in srgb, var(--tinte) 4%, transparent);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+}
+
+.strecke-doc .solar-hero-panel__stats dt {
+  font-size: var(--grad-klein);
+  line-height: 1.35;
+  color: var(--grau);
+}
+
+.strecke-doc .solar-hero-panel__stats dd {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.1rem + 0.7vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--tinte);
+}
+
+.strecke-doc .solar-hero-panel__flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s0);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.strecke-doc .solar-hero-panel__person {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--haar);
+}
+
+.strecke-doc .solar-hero-panel__person img {
+  width: 56px;
+  height: 70px;
+  flex: 0 0 56px;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+}
+
+.strecke-doc .solar-hero-panel__person strong {
+  display: block;
+  font-family: var(--serif-display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--tinte);
+}
+
+.strecke-doc .solar-hero-panel__person span {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--grad-klein);
+  line-height: 1.4;
+  color: var(--grau);
+}
+
+.strecke-doc .solar-hero-panel__note {
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  color: var(--matt);
+}
+
+.strecke-doc .solar-hero-panel__link {
+  color: var(--tinte);
+  text-decoration: underline;
+  text-decoration-color: var(--stempel);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color var(--t-mikro) var(--ease-weich);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .strecke-doc .solar-hero-panel__link:hover {
+    color: var(--stempel);
+  }
+}
+
+.strecke-doc .hero-person img {
+  filter: none;
+  object-position: center 20%;
+}
+
+.strecke-doc .solar-hero-stage .meta {
+  margin-top: var(--s4);
+  background: var(--papier);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+}
+
+.strecke-doc .solar-hero-stage .meta dl > div {
+  padding: var(--s2) var(--s3);
+}
+
+/* ── Solar Feinschliff: Fallbeleg, Konfigurator & Marktcheck ── */
+
+.strecke-doc .solar-fallbeleg {
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--stempel);
+  border-radius: var(--r1);
+}
+
+.strecke-doc .solar-fallbeleg > div {
+  padding: var(--s3);
+}
+
+.strecke-doc .system-konfigurator {
+  border: 1px solid color-mix(in srgb, var(--stempel) 30%, var(--haar));
+  border-top: 2px solid var(--stempel);
+  background-image: radial-gradient(60% 70% at 92% 0%, color-mix(in srgb, var(--stempel) 14%, transparent), transparent 70%);
+}
+
+.strecke-doc .system-produkt.is-active {
+  background: color-mix(in srgb, var(--stempel) 10%, var(--zone));
+  box-shadow: inset 3px 0 0 var(--stempel);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .strecke-doc .system-produkt:not(.is-active):hover {
+    background: color-mix(in srgb, var(--tinte) 5%, transparent);
+  }
+}
+
+.strecke-doc .gate .schein.tafel {
+  border: 1px solid color-mix(in srgb, var(--stempel) 28%, var(--haar));
+  border-top: 2px solid var(--stempel);
+}
+
+.strecke-doc .solar-passung-grenze {
+  border-radius: var(--r1);
+  border-left-color: var(--ton-qualitaet);
+}
+
+@media (max-width: 1023px) {
+  .strecke-doc .solar-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s4);
+  }
+}
+
+@media (max-width: 760px) {
+  .strecke-doc .solar-hero-stage .meta dl > div {
+    padding: var(--s2);
+  }
+
+  .strecke-doc .solar-fallbeleg > div,
+  .strecke-doc .solar-fallbeleg > div + div {
+    padding: var(--s2) var(--s3);
+  }
+}
+
+@media (max-width: 420px) {
+  .strecke-doc .solar-hero-panel {
+    padding: var(--s2);
+  }
+
+  .strecke-doc .solar-hero-panel__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strecke-doc .solar-hero-panel__link {
+    transition: none;
+  }
+}
+
