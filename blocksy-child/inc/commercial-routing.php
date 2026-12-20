@@ -642,14 +642,12 @@ function hu_get_wayfinding_context() {
 		];
 	}
 
+	// /hasim-uener/ nutzt wie White-Label und /referenzen/ seinen eigenen
+	// redaktionellen Einstieg mit 4-Spalten-Index auf system.css. Der alte
+	// dunkle Breadcrumb-Balken und navigation-ecosystem.css/.js entfallen;
+	// BreadcrumbList JSON-LD in inc/org-schema.php bleibt unberührt.
 	if ( is_page( 'hasim-uener' ) || is_page( 'uber-mich' ) || is_page_template( 'page-hasim-uener.php' ) ) {
-		return [
-			'key'        => 'about',
-			'label'      => 'Über mich',
-			'breadcrumb' => true,
-			'toc_mode'   => 'existing',
-			'next'       => [], // Der bestehende About-Abschluss führt bereits zu Projekt und White-Label.
-		];
+		return [];
 	}
 
 	return [];
