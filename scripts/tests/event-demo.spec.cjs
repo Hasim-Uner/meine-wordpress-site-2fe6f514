@@ -289,3 +289,78 @@ for (const [width, first] of [
     expect(requests).toEqual([]);
   });
 }
+
+for (const [width, partial] of [
+  [320, true],
+  [1120, false],
+]) {
+  test('Finanzen ' + width + ' · Rechnung, Kurs und Gutschein im selben Beispieltag', async ({ page }) => {
+    const requests = [];
+    page.on('request', (request) => requests.push(request.url()));
+    await openDemo(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const press = (name) => field(name).press('Enter');
+    const totals = async (income, due) => {
+      for (const prefix of ['', 'total-']) {
+        await expect(field(prefix + 'in')).toHaveText(income);
+        await expect(field(prefix + 'due')).toHaveText(due);
+      }
+      expect(
+        await page.evaluate(() => {
+          const demo = document.querySelector('#hu-event-demo');
+          return demo.scrollWidth <= demo.clientWidth && document.documentElement.scrollWidth <= innerWidth;
+        }),
+      ).toBe(true);
+    };
+    await page.locator('[data-step="4"]').press('Enter');
+    await expect(field('payments')).toBeHidden();
+    await totals('100 €', '120 €');
+    await page.locator('[data-step="2"]').press('Enter');
+    await press('forward');
+    await press('forward');
+    await press('decide');
+    await press('decide');
+    await press('online');
+    await press('forward');
+    await expect(field('order-value')).toHaveText('1.200 €');
+    await expect(field('berlin-due')).toHaveText('–');
+    await totals('100 €', '120 €');
+    await press('bill');
+    await expect(field('question')).toBeFocused();
+    await totals('100 €', '1.320 €');
+    if (partial) {
+      await press('deposit');
+      await expect(field('deposit')).toBeHidden();
+      await expect(field('portion')).toHaveText('Ein Drittel');
+      await expect(field('berlin-due')).toHaveText('800 €');
+      await totals('500 €', '920 €');
+    }
+    await press('course');
+    await totals(partial ? '620 €' : '220 €', partial ? '800 €' : '1.200 €');
+    await press('voucher');
+    await expect(field('gift-state')).toContainText('eingelöst');
+    await expect(field('impact')).toContainText('schon beim Verkauf');
+    await totals(partial ? '620 €' : '220 €', partial ? '800 €' : '1.200 €');
+    await field('cashbook').locator('summary').press('Enter');
+    await expect(field('addition')).toContainText(partial ? '620 €' : '220 €');
+    await press('forward');
+    await page.locator('[data-a="1"]').press('Enter');
+    await press('return');
+    await totals(partial ? '500 €' : '100 €', partial ? '920 €' : '1.320 €');
+    await expect(field('addition')).toBeVisible();
+    await press('settle');
+    await expect(field('payments')).toBeHidden();
+    await expect(field('message')).toHaveText('1.200 € eingegangen');
+    await expect(field('portion')).toHaveText('100 %');
+    await totals('1.300 €', '120 €');
+    await press('course');
+    await press('voucher');
+    await totals('1.420 €', '0 €');
+    await expect(field('deals')).toHaveText('1');
+    await press('again');
+    await page.locator('[data-step="4"]').press('Enter');
+    await totals('100 €', '120 €');
+    await expect(field('balance')).toBeHidden();
+    expect(requests).toEqual([]);
+  });
+}
