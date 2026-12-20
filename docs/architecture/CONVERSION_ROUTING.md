@@ -370,21 +370,28 @@ Kein Marktcheck: Der Beitrag steht im Dossier `wordpress-performance`.
 
 ## Über Haşim: persönliche Methodik und Belege
 
-`/hasim-uener/` erklärt zuerst die Person, dann Perspektive, Arbeitsweise und
-Zusammenarbeit (vier Abschnitte, Stand 2026-10-23); Leistungen und Preisrahmen
+`/hasim-uener/` erklärt zuerst die Person und ihren Werdegang, dann Perspektive,
+Arbeitsweise und Zusammenarbeit (vier Kapitel: Mein Weg, Mein Blick,
+Arbeitsweise, Zusammenarbeit; Stand 2026-12-20); Leistungen und Preisrahmen
 bleiben auf der Homepage. Der Solar-Fall steht dort als eigener Beitrag ohne
-Zahl; die Zahlen stehen eingeordnet in der Fallstudie.
+Zahl; die Zahlen stehen eingeordnet in der Fallstudie. Der alte dunkle
+Breadcrumb-Balken und `navigation-ecosystem.css/.js` entfallen (wie bei
+White-Label und `/referenzen/`); `BreadcrumbList` JSON-LD bleibt in
+`inc/org-schema.php`.
 
-- Hero: `about_read_method` springt zu `#arbeitsweise` (Navigation).
+- Hero: `about_read_method` springt zu `#arbeitsweise` (Navigation);
+  4-Spalten-Index ohne Legacy-Wayfinding.
 - Beleg in `about_method`: `about_station_solar_case` → Fallstudie,
-  `about_reference_open` → `/referenzen/`. Übergabe: `about_code_history`.
-- Abschluss: `cta_about_project` → kanonische Projektanfrage (einziger
-  Haupt-CTA); `link_about_whitelabel` als Textzeile → White-Label-Seite.
+  `about_reference_open` → `/referenzen/`. Herkunft: `about_domdar` →
+  `/referenzen/#eigener-shop`. Übergabe: `about_code_history`.
+- Abschluss (zweispaltige `.tafel`): links `cta_about_project` → kanonische
+  Projektanfrage (einziger Haupt-CTA); rechts Standort, `link_about_mail`,
+  `link_about_linkedin`, `link_about_github` sowie `link_about_whitelabel` als
+  Textzeile → White-Label-Seite.
 - Entfallen 2026-10-23: `link_about_freelancer`, `about_view_results`
   (Menü und Footer tragen beide Wege). Profil-/Mail-Actions bleiben erhalten.
-- Native `<details>` erläutern Besucherbedürfnisse ohne zusätzliche
-  JavaScript-Laufzeit. Profil, Kontaktformular, Consent und CRM bleiben in ihren
-  bisherigen Zuständigkeiten. Kein Solar-Marktcheck als allgemeiner Seiten-CTA.
+- Profil, Kontaktformular, Consent und CRM bleiben in ihren bisherigen
+  Zuständigkeiten. Kein Solar-Marktcheck als allgemeiner Seiten-CTA.
 
 ## Referenzübersicht: eigener Beitrag und öffentliche Arbeiten
 

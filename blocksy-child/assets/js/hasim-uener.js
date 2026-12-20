@@ -7,34 +7,24 @@
   }
 
   const steps = Array.from(root.querySelectorAll('[data-about-step]'));
-  const progress = root.querySelector('[data-about-progress]');
   const indexLinks = Array.from(document.querySelectorAll('.about-index a[href^="#"]'));
 
   if (!steps.length) {
     return;
   }
 
-  document.documentElement.classList.add('has-about-motion');
-
   const setActive = (step) => {
-    const activeIndex = steps.indexOf(step);
-    if (activeIndex < 0) {
+    if (!step) {
       return;
     }
 
-    steps.forEach((item, index) => {
-      item.classList.toggle('is-active', index === activeIndex);
+    steps.forEach((item) => {
+      item.classList.toggle('aktiv', item === step);
     });
 
-    if (progress) {
-      const scale = Math.max(0, Math.min(1, (activeIndex + 1) / steps.length));
-      progress.style.transform = `scaleY(${scale})`;
-    }
-
-    const stepId = step.id;
-
+    const targetHref = `#${step.id}`;
     indexLinks.forEach((link) => {
-      const isCurrent = link.getAttribute('href') === `#${stepId}`;
+      const isCurrent = link.getAttribute('href') === targetHref;
       link.classList.toggle('is-current', isCurrent);
 
       if (isCurrent) {
@@ -67,8 +57,8 @@
       setActive(active);
     },
     {
-      rootMargin: '-24% 0px -46% 0px',
-      threshold: [0.08, 0.2, 0.35, 0.5, 0.7],
+      rootMargin: '-22% 0px -48% 0px',
+      threshold: [0.08, 0.25, 0.5],
     }
   );
 

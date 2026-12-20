@@ -827,9 +827,12 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   `inc/canon/reference-canon.php`.
 - **`/hasim-uener/`** (`page-hasim-uener.php`): Personenseite mit
   Person-/ProfilePage-Bezug; `/uber-mich/` leitet per 301 hierher. Seit
-  2026-10-23 vier Abschnitte (Person, Perspektive, Arbeitsweise,
-  Zusammenarbeit), Title „Über mich: Haşim Üner | WordPress-Entwickler“,
-  sichtbarer Breadcrumb „Über mich“.
+  2026-12-20 vier überarbeitete Kapitel (Mein Weg, Mein Blick, Arbeitsweise,
+  Zusammenarbeit) mit redaktionellem Hero auf `--zone`, sauberem Portraitrahmen,
+  4-Spalten-Index und zweispaltiger Abschluss-`.tafel`; Title „Über mich:
+  Haşim Üner | WordPress-Entwickler“. Sichtbarer Legacy-Breadcrumb-Balken
+  entfällt; `BreadcrumbList` und `ProfilePage` JSON-LD bleiben in
+  `inc/org-schema.php`.
 - **Blog:** `/blog/` (`home.php`) und vier Dossiers unter `/category/`:
   Der Blog-Einstieg beginnt mit „WordPress, Tracking und Conversion aus der
   Praxis.“, Einleitung und direkter Themenwahl; die Zusammenarbeit folgt
