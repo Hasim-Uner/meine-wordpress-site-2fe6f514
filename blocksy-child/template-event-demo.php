@@ -114,6 +114,11 @@ get_header();
                 <button type="button" data-channel="ad">Anzeige gesehen</button>
               </div>
               <p id="hu-ed-effect"></p>
+              <div class="payment-actions" id="hu-ed-payments" role="group" aria-labelledby="hu-ed-question" hidden>
+                <button type="button" id="hu-ed-bill">Rechnung zuordnen</button>
+                <button type="button" id="hu-ed-deposit"></button>
+                <button type="button" id="hu-ed-settle"></button>
+              </div>
               <div id="hu-ed-routes" hidden>
                 <div class="reply-paths" role="group" aria-labelledby="hu-ed-question">
                   <button type="button" id="hu-ed-online">
@@ -169,6 +174,20 @@ get_header();
               <div class="eyebrow" id="hu-ed-context"></div>
               <strong id="hu-ed-message"></strong>
               <p id="hu-ed-example"></p>
+              <div id="hu-ed-balance" hidden>
+                <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <pattern id="hu-ed-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+                      <path d="M-1 1l2-2M0 6l6-6M5 7l2-2" stroke="currentColor"/>
+                    </pattern>
+                  </defs>
+                  <rect width="300" height="18" fill="url(#hu-ed-hatch)"/>
+                  <rect id="hu-ed-fill" width="300" height="18"/>
+                  <path d="M100 0v18M200 0v18"/>
+                </svg>
+                <div class="row split"><span>Auftragswert</span><b id="hu-ed-order-value"></b></div>
+                <div class="row split"><span>Davon bezahlt</span><b id="hu-ed-portion"></b></div>
+              </div>
               <div id="hu-ed-plan" hidden>
                 <div class="seating">
                   <?php for ( $side = 0; $side < 2; $side++ ) : ?>
@@ -206,6 +225,33 @@ get_header();
               </ol>
             </div>
           </div>
+          <section class="scene cashbook" id="hu-ed-cashbook" aria-labelledby="hu-ed-book-title" hidden>
+            <div>
+              <h2 id="hu-ed-book-title">Wie viel ist insgesamt eingegangen?</h2>
+              <p id="hu-ed-impact" role="status"></p>
+              <div class="payment-actions">
+                <button type="button" id="hu-ed-course"></button>
+                <button type="button" id="hu-ed-voucher"></button>
+              </div>
+            </div>
+            <div>
+              <table>
+                <caption>Beispieltag · Alle Beträge</caption>
+                <thead><tr><th scope="col">Vorgang</th><th scope="col">Eingang</th><th scope="col">Offen</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Berlin <span>Firmenabend</span></th><td id="hu-ed-berlin-in"></td><td id="hu-ed-berlin-due"></td></tr>
+                  <tr><th scope="row">Hamburg <span>Kochkurs</span></th><td id="hu-ed-course-in"></td><td id="hu-ed-course-due"></td></tr>
+                  <tr><th scope="row">Hannover <span id="hu-ed-gift-state"></span></th><td id="hu-ed-gift-in"></td><td>0 €</td></tr>
+                </tbody>
+                <tfoot><tr><th scope="row">Summe</th><td id="hu-ed-total-in"></td><td id="hu-ed-total-due"></td></tr></tfoot>
+              </table>
+              <details>
+                <summary>Wie entsteht die Summe?</summary>
+                <p id="hu-ed-addition"></p>
+                <p>Der Gutschein zählt beim Verkauf. Bei der Einlösung wird das Guthaben für einen Kurs verwendet.</p>
+              </details>
+            </div>
+          </section>
           <div class="scene-actions row split">
             <button type="button" id="hu-ed-back">← Zurück</button>
             <button type="button" id="hu-ed-fail" hidden>Speicherfehler simulieren</button>
