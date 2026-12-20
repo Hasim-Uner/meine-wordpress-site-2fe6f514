@@ -102,47 +102,45 @@ get_header();
 							<p>Genau das bewegt mich heute. Ich verbinde moderne Webentwicklung in WordPress mit dem Blick aus Betrieb, Vertrieb und eigenem Handel – bei einer Unternehmenswebsite genauso wie bei einem <a class="satzlink" href="<?php echo esc_url( home_url( '/woocommerce-agentur-hannover/' ) ); ?>">WooCommerce-Shop in der Region Hannover</a>. Wenn ich etwas anfasse, dann nicht halbherzig, sondern so, dass es sauber steht und trägt.</p>
 						</div>
 
-						<aside class="about-origin-aside" aria-label="Stationen im Überblick">
-							<div class="about-stations">
-								<p class="about-panel-label">Fünf Stationen · ein roter Faden</p>
-								<ol class="about-station-list" role="list">
-									<li>
-										<span class="about-station-nr">01</span>
-										<div>
-											<strong>Bauunternehmen des Vaters</strong>
-											<small>Aufmaß, Kalkulation, Kundengespräche vor Ort – erst genau messen, dann bauen.</small>
-										</div>
-									</li>
-									<li>
-										<span class="about-station-nr">02</span>
-										<div>
-											<strong>Medienwissenschaft &amp; Informatik</strong>
-											<small>Erster Code und der Unterschied zwischen stören und überzeugen.</small>
-										</div>
-									</li>
-									<li>
-										<span class="about-station-nr">03</span>
-										<div>
-											<strong>B2B-Vertrieb</strong>
-											<small>Welche Fragen vor dem ersten Rückruf geklärt sein müssen.</small>
-										</div>
-									</li>
-									<li>
-										<span class="about-station-nr">04</span>
-										<div>
-											<strong>Eigener Shop (Domdar)</strong>
-											<small>Produktseiten, Kampagnen und echte Marge in einer Hand.</small>
-										</div>
-									</li>
-									<li>
-										<span class="about-station-nr">05</span>
-										<div>
-											<strong>WordPress &amp; Messung</strong>
-											<small>Technik und Zahlen verbinden, damit ein Betrieb ohne Konzernbudget gewinnt.</small>
-										</div>
-									</li>
-								</ol>
-							</div>
+						<aside class="about-panel about-stations" aria-label="Stationen im Überblick">
+							<p class="about-panel-label">Fünf Stationen · ein roter Faden</p>
+							<ol class="about-station-list" role="list">
+								<li>
+									<span class="about-station-nr">01</span>
+									<div>
+										<strong>Bauunternehmen des Vaters</strong>
+										<small>Aufmaß, Kalkulation, Kundengespräche vor Ort – erst genau messen, dann bauen.</small>
+									</div>
+								</li>
+								<li>
+									<span class="about-station-nr">02</span>
+									<div>
+										<strong>Medienwissenschaft &amp; Informatik</strong>
+										<small>Erster Code und der Unterschied zwischen stören und überzeugen.</small>
+									</div>
+								</li>
+								<li>
+									<span class="about-station-nr">03</span>
+									<div>
+										<strong>B2B-Vertrieb</strong>
+										<small>Welche Fragen vor dem ersten Rückruf geklärt sein müssen.</small>
+									</div>
+								</li>
+								<li>
+									<span class="about-station-nr">04</span>
+									<div>
+										<strong>Eigener Shop (Domdar)</strong>
+										<small>Produktseiten, Kampagnen und echte Marge in einer Hand.</small>
+									</div>
+								</li>
+								<li>
+									<span class="about-station-nr">05</span>
+									<div>
+										<strong>WordPress &amp; Messung</strong>
+										<small>Technik und Zahlen verbinden, damit ein Betrieb ohne Konzernbudget gewinnt.</small>
+									</div>
+								</li>
+							</ol>
 
 							<div class="tafel about-conviction">
 								<p class="mono">Was geblieben ist</p>
@@ -247,7 +245,7 @@ get_header();
 								<h3>Eine Annahme.</h3>
 								<p>Ob eine andere Überschrift mehr passende Anfragen bringt, weiß vorher niemand. Bei wenig Besuchern zählen Gespräche und die Qualität der Anfragen mehr als jeder A/B-Test.</p>
 							</div>
-							<p class="about-decision-action"><span aria-hidden="true">→</span> Messgröße festlegen, prüfen, nachschärfen.</p>
+							<p class="about-decision-action"><span aria-hidden="true">→</span> Messgröße setzen, prüfen, nachschärfen.</p>
 						</article>
 					</div>
 

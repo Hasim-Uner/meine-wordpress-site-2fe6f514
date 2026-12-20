@@ -206,20 +206,16 @@
 
 /* ══ Seitenkästen (Stationen, Signale, Ownership) ══════════════ */
 
-.hu-about .about-origin-aside {
-  display: grid;
-  gap: var(--s3);
-}
-
-.hu-about .about-stations,
 .hu-about .about-panel {
+  display: grid;
+  gap: var(--s2);
   padding: var(--s3);
   border: 1px solid var(--haar);
   background: var(--zone);
 }
 
 .hu-about .about-panel-label {
-  margin: 0 0 var(--s2);
+  margin: 0;
   font-family: var(--mono);
   font-size: var(--mono-m);
   letter-spacing: 0.12em;
@@ -271,6 +267,7 @@
 .hu-about .about-signal-return {
   display: grid;
   gap: var(--s1);
+  margin-top: var(--s1);
   padding: var(--s3);
 }
 
@@ -284,12 +281,6 @@
   font-size: var(--grad-klein);
   line-height: 1.5;
   color: var(--tinte);
-}
-
-.hu-about .about-signals,
-.hu-about .about-ownership {
-  display: grid;
-  gap: var(--s3);
 }
 
 .hu-about .about-signal-list,
@@ -349,6 +340,7 @@
   gap: var(--s1);
   flex-wrap: nowrap;
   white-space: nowrap;
+  margin-top: var(--s1);
   padding: var(--s2);
   font-family: var(--mono);
   font-size: var(--mono-m);
@@ -433,10 +425,10 @@
 }
 
 .hu-about .about-thesis {
-  max-width: 64ch;
   margin-top: var(--s4);
   padding: var(--s2) var(--s3);
-  border-left: 2px solid var(--stempel);
+  border: 1px solid var(--haar);
+  border-left: 3px solid var(--stempel);
   background: var(--papier);
   font-weight: 500;
   line-height: 1.5;
@@ -448,7 +440,6 @@
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--s1) var(--s4);
   align-items: baseline;
-  max-width: 68ch;
   margin-top: var(--s5);
   padding-top: var(--s3);
   border-top: 1px solid var(--strich);
@@ -459,6 +450,7 @@
 }
 
 .hu-about .about-proof-copy p {
+  max-width: 62ch;
   color: var(--grau);
 }
 
@@ -554,15 +546,35 @@
 
 /* ══ Responsive ════════════════════════════════════════════════ */
 
+@media (min-width: 1081px) and (min-height: 760px) {
+  .hu-about .about-origin > .about-panel,
+  .hu-about .about-story-grid > .about-panel {
+    position: sticky;
+    top: calc(var(--leiste-h) + var(--s3));
+  }
+}
+
+@media (min-width: 901px) {
+  @supports (grid-template-rows: subgrid) {
+    .hu-about .about-decisions {
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .hu-about .about-decision {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: var(--s3);
+    }
+  }
+}
+
 @media (max-width: 1080px) {
   .hu-about .about-origin,
   .hu-about .about-story-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hu-about .about-origin-aside,
-  .hu-about .about-signals,
-  .hu-about .about-ownership {
+  .hu-about .about-panel {
     max-width: 42rem;
   }
 }
@@ -618,6 +630,10 @@
 }
 
 @media (max-width: 640px) {
+  .hu-about .about-intro .gegenstand::before {
+    flex: 0 0 var(--s2);
+  }
+
   .hu-about .about-proof {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s2);

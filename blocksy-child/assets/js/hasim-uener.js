@@ -2,7 +2,7 @@
   'use strict';
 
   const root = document.querySelector('[data-about-story]');
-  if (!root || !('IntersectionObserver' in window)) {
+  if (!root) {
     return;
   }
 
@@ -13,10 +13,15 @@
     return;
   }
 
-  const setActive = (step) => {
-    if (!step) {
+  let currentId = '';
+  let ticking = false;
+
+  const applyActive = (step) => {
+    if (!step || step.id === currentId) {
       return;
     }
+
+    currentId = step.id;
 
     steps.forEach((item) => {
       item.classList.toggle('aktiv', item === step);
@@ -35,33 +40,39 @@
     });
   };
 
-  const visible = new Map();
+  const updateActiveStep = () => {
+    ticking = false;
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          visible.set(entry.target, entry.intersectionRatio);
-        } else {
-          visible.delete(entry.target);
+    const triggerY = window.innerHeight * 0.35;
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+
+    let active = steps[0];
+
+    if (atBottom) {
+      active = steps[steps.length - 1];
+    } else {
+      for (const step of steps) {
+        if (step.getBoundingClientRect().top <= triggerY) {
+          active = step;
         }
-      });
-
-      if (!visible.size) {
-        return;
       }
-
-      const active = Array.from(visible.entries())
-        .sort((a, b) => b[1] - a[1])[0][0];
-
-      setActive(active);
-    },
-    {
-      rootMargin: '-22% 0px -48% 0px',
-      threshold: [0.08, 0.25, 0.5],
     }
-  );
 
-  steps.forEach((step) => observer.observe(step));
-  setActive(steps[0]);
+    applyActive(active);
+  };
+
+  const scheduleUpdate = () => {
+    if (ticking) {
+      return;
+    }
+
+    ticking = true;
+    window.requestAnimationFrame(updateActiveStep);
+  };
+
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
+  window.addEventListener('hashchange', scheduleUpdate);
+  updateActiveStep();
 })();
