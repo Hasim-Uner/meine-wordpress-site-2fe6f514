@@ -1317,6 +1317,7 @@
 .leiste.st-messkopf.tafel { padding: 0; border-radius: var(--r0); background: var(--papier); color: var(--tinte); border-color: var(--haar); }
 .leiste.st-messkopf .sig, .leiste.st-messkopf nav a:not([aria-current]) { color: var(--tinte); }
 .leiste.st-messkopf :focus-visible { outline-color: var(--tinte); }
+.leiste.st-messkopf .blatt { max-width: 80rem; }
 .st .st-messflaeche {
   isolation: isolate;
   border-radius: var(--r0);
@@ -1747,12 +1748,28 @@
   border-top: 1px solid var(--haar);
   padding-block: var(--s3);
 }
-.st[data-st-home] .st-angebot__kopf { border-left: 2px solid var(--stempel); padding-left: var(--s2); }
+.st[data-st-home] .st-angebot__kopf {
+  align-self: start;
+  border-left: 2px solid var(--stempel);
+  padding-left: var(--s2);
+}
 .st[data-st-home] .st-angebot__preis {
   font-variant-numeric: tabular-nums;
-  text-align: right;
+  text-align: left;
 }
-.st[data-st-home] .st-angebot__wege { align-items: flex-end; }
+.st[data-st-home] .st-angebot__wege { align-items: flex-start; }
+
+@media (min-width: 640px) {
+  .st[data-st-home] .st-angebot__preis small {
+    text-wrap: balance;
+  }
+
+  .st[data-st-home] .st-angebot__notiz-teil--fest {
+    display: inline-block;
+    white-space: nowrap;
+  }
+}
+
 .st[data-st-home] .st-angebotsliste__preis { text-align: right; color: var(--tinte); }
 .st[data-st-home] .st-preisnotiz {
   margin: 0;
@@ -1776,13 +1793,13 @@
 .st[data-st-home] .st-angebot__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   list-style: none;
   margin: var(--s2) 0 0;
   padding: 0;
 }
 
-.st[data-st-home] .st-angebot__chips li {
+.st[data-st-home] .st-angebot__chips li:not([data-chip-tone]) {
   max-width: 100%;
   overflow-wrap: anywhere;
   padding: 3px 8px;
@@ -1803,12 +1820,11 @@
 }
 
 .st[data-st-home] .st-angebot__wege .st-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline-block;
   min-height: 44px;
-  padding-block: var(--s0);
+  padding-block: var(--s1);
   max-width: 100%;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
@@ -1821,11 +1837,33 @@
     padding-left: var(--s3);
     border-left: 1px solid var(--haar);
   }
+
+  .st[data-st-home] .st-angebot__preis {
+    text-align: right;
+  }
+
+  .st[data-st-home] .st-angebot__wege {
+    align-items: flex-end;
+  }
+
+  .st[data-st-home] .st-angebot__wege .st-link {
+    text-align: right;
+  }
+}
+
+@media (min-width: 1200px) {
+  .st[data-st-home] .st-angebot {
+    grid-template-columns: 2rem minmax(0, 0.95fr) minmax(0, 1.4fr) 20.5rem;
+  }
+
+  .st[data-st-home] .st-angebot__wege .tun {
+    white-space: nowrap;
+  }
 }
 
 @media (min-width: 1024px) and (max-width: 1199px) {
   .st[data-st-home] .st-angebot {
-    grid-template-columns: 2rem minmax(0, 1fr) 17.5rem;
+    grid-template-columns: 2rem minmax(0, 1fr) 18.5rem;
   }
 }
 
@@ -1879,6 +1917,16 @@
   }
 }
 
+@media (min-width: 900px) {
+  .st[data-st-home] .st-angebotsliste li {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .st[data-st-home] .st-angebotsliste__preis {
+    white-space: nowrap;
+  }
+}
+
 .st[data-st-home] .st-erstcheck {
   border-color: color-mix(in srgb, var(--tinte) 24%, var(--haar));
   border-top: 2px solid var(--tinte);
@@ -1918,7 +1966,7 @@
   gap: var(--s1);
   min-height: 44px;
   padding: var(--s1) var(--s2);
-  border: 1px solid var(--tinte);
+  border: 1px solid color-mix(in srgb, var(--tinte) 35%, var(--haar));
   border-radius: var(--r1);
   background: var(--papier);
   text-decoration: none;
@@ -2014,10 +2062,10 @@
 }
 
 .st[data-st-home] .st-fall__route .st-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline-block;
   min-height: 44px;
+  padding-block: var(--s1);
+  line-height: 1.45;
 }
 
 .st[data-st-home] .st-messtafel {
@@ -2045,7 +2093,7 @@
 
 .st[data-st-home] .st-messtafel .st-kennzahlen > div {
   align-self: stretch;
-  justify-content: flex-end;
+  justify-content: space-between;
   padding: var(--s2);
   background: color-mix(in srgb, var(--tinte) 4%, transparent);
   border: 1px solid var(--haar);
@@ -2251,6 +2299,10 @@
   margin-bottom: var(--s1);
 }
 
+.st[data-st-home] .st-pruefungen__text {
+  margin-bottom: var(--s2);
+}
+
 .st[data-st-home] .st-pruefungen__messung {
   margin-top: var(--s2);
   padding: var(--s1) var(--s2);
@@ -2258,6 +2310,14 @@
   border: 1px solid var(--haar);
   border-radius: var(--r1);
   width: 100%;
+}
+
+.st[data-st-home] .st-pruefungen__messung:not([hidden]) {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em;
 }
 
 .st[data-st-home] .st-pruefungen .st-link {
@@ -2268,6 +2328,37 @@
   padding-top: var(--s2);
   max-width: 100%;
   overflow-wrap: anywhere;
+}
+
+.st[data-st-home] .st-pruefungen__messung:not([hidden]) + .st-link {
+  margin-top: var(--s1);
+}
+
+@media (min-width: 1024px) {
+  .st[data-st-home] .st-pruefstand .st-pruefungen {
+    grid-template-rows: auto 1fr auto auto;
+    row-gap: 0;
+  }
+
+  .st[data-st-home] .st-pruefstand .st-pruefungen li {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    align-content: start;
+  }
+
+  .st[data-st-home] .st-pruefstand .st-pruefungen__label { grid-row: 1; }
+  .st[data-st-home] .st-pruefstand .st-pruefungen__text { grid-row: 2; }
+  .st[data-st-home] .st-pruefstand .st-pruefungen__messung {
+    grid-row: 3;
+    align-self: stretch;
+    margin-top: 0;
+  }
+  .st[data-st-home] .st-pruefstand .st-pruefungen .st-link {
+    grid-row: 4;
+    margin-top: var(--s1);
+    align-self: start;
+  }
 }
 
 .st[data-st-home] .st-pruefstand .st-referenzen {
@@ -2350,9 +2441,9 @@
 /* 09 Anfrage */
 .st[data-st-home] .st-einstieg--haupt {
   background: var(--papier);
-  border-color: var(--tinte);
+  border-color: color-mix(in srgb, var(--tinte) 24%, var(--haar));
   border-top: 3px solid var(--stempel);
-  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--tinte) 24%, transparent);
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--tinte) 20%, transparent);
 }
 
 .st[data-st-home] .st-einstieg:not(.st-einstieg--haupt) {

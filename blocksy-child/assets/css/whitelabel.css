@@ -228,13 +228,13 @@
 .st .wl-feld__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   list-style: none;
   grid-column: 1 / -1;
   margin: 0;
   padding: 0;
 }
-.st .wl-feld__chips li {
+.st .wl-feld__chips li:not([data-chip-tone]) {
   max-width: 100%;
   overflow-wrap: anywhere;
   padding: 3px 8px;
@@ -465,11 +465,11 @@
 .st .wl-ref__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin: 0;
   padding: 0;
 }
-.st .wl-ref__chips span {
+.st .wl-ref__chips span:not([data-chip-tone]) {
   display: inline-flex;
   align-items: center;
   max-width: 100%;
@@ -507,11 +507,14 @@
 }
 .st.wl-page .st-pruefungen li {
   background: var(--papier);
-  border-top: 2px solid var(--tinte);
+  border-top: 2px solid color-mix(in srgb, var(--tinte) 28%, var(--haar));
   border-radius: var(--r1);
 }
 .st.wl-page .st-pruefungen li.wl-pruefung--live {
   border-top-color: var(--stempel);
+}
+.st.wl-page .st-pruefungen__text {
+  margin-bottom: var(--s2);
 }
 .st .wl-pruefung__meta {
   margin-top: var(--s2);
@@ -525,14 +528,47 @@
   line-height: 1.4;
   color: var(--grau);
 }
-.st.wl-page .st-pruefungen .st-link {
-  display: inline-flex;
+.st.wl-page .wl-pruefung__meta:not([hidden]) {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: var(--s0);
+}
+.st.wl-page .st-pruefungen .st-link {
+  display: block;
   width: 100%;
   min-height: 44px;
   padding-top: var(--s2);
   border-top: 1px solid var(--haar);
+  line-height: 1.45;
+}
+.st.wl-page .wl-pruefung__meta:not([hidden]) + .st-link {
+  margin-top: var(--s2);
+}
+@media (min-width: 1024px) {
+  .st.wl-page .wl-belege .st-pruefungen {
+    grid-template-rows: auto 1fr auto auto;
+    row-gap: 0;
+  }
+  .st.wl-page .wl-belege .st-pruefungen li {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    align-content: start;
+  }
+  .st.wl-page .wl-belege .st-pruefungen__label { grid-row: 1; }
+  .st.wl-page .wl-belege .st-pruefungen__text { grid-row: 2; }
+  .st.wl-page .wl-belege .wl-pruefung__meta {
+    grid-row: 3;
+    align-self: stretch;
+    margin-top: 0;
+  }
+  .st.wl-page .wl-belege .st-pruefungen .st-link {
+    grid-row: 4;
+    margin-top: var(--s2);
+    align-self: start;
+  }
 }
 .st .wl-lcp { font-family: var(--mono); font-size: var(--mono-m); color: var(--stempel); }
 .st.wl-page .st-livegang .st-link {
@@ -593,16 +629,19 @@
   padding-top: var(--s2);
   border-top: 1px solid var(--haar);
   display: grid;
-  gap: var(--s1);
+  gap: var(--s2);
   color: var(--grau);
+  line-height: 1.55;
 }
-@media (min-width: 768px) {
-  .st .wl-absicherung__links {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s2);
-  }
+.st .wl-absicherung__links .st-link {
+  display: inline;
+  padding-block: var(--s0);
+  color: var(--tinte);
 }
-.st .wl-absicherung__links .st-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--tinte); }
+.st .wl-absicherung__links > p:first-child .st-link {
+  display: inline-block;
+  padding-block: var(--s0);
+}
 
 /* 05: Preise, Marge und interaktiver Margen-Rechner */
 .st.wl-page .wl-preise .st-angebote { display: grid; gap: var(--s2); margin-top: var(--s4); }
@@ -682,7 +721,7 @@
   padding: var(--s3);
   background: var(--papier);
   border: 1px solid var(--haar);
-  border-left: 3px solid var(--tinte);
+  border-left: 3px solid var(--ton-qualitaet);
   border-radius: var(--r1);
 }
 .st.wl-page .wl-preise .st-weiter .st-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
@@ -716,7 +755,7 @@
 }
 
 /* 05 Rechner: die Agentur setzt ihren eigenen Kundenpreis ein. */
-.st .wl-rechner { margin-top: var(--s3); padding: var(--s3); border: 1px solid var(--tinte); border-top: 2px solid var(--stempel); border-radius: var(--r1); background: var(--papier); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+.st .wl-rechner { margin-top: var(--s3); padding: var(--s3); border: 1px solid color-mix(in srgb, var(--tinte) 24%, var(--haar)); border-top: 2px solid var(--stempel); border-radius: var(--r1); background: var(--papier); box-shadow: 0 14px 32px -22px color-mix(in srgb, var(--tinte) 20%, transparent); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
 .st .wl-rechner[hidden] { display: none; }
 .st .wl-rechner__kopf p { margin-top: var(--s1); max-inline-size: 52ch; color: var(--grau); }
 .st .wl-rechner__wahl { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: var(--s1); min-width: 0; }
@@ -857,20 +896,19 @@
 }
 
 .st .wl-wege .st-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
+  display: inline-block;
+  padding-block: var(--s1);
+  line-height: 1.45;
 }
 
 .st .wl-request {
   margin-top: var(--s5);
   padding: var(--s3);
   background: var(--papier);
-  border: 1px solid var(--tinte);
+  border: 1px solid color-mix(in srgb, var(--tinte) 24%, var(--haar));
   border-top: 3px solid var(--stempel);
   border-radius: var(--r1);
-  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--tinte) 24%, transparent);
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--tinte) 20%, transparent);
   scroll-margin-top: calc(var(--leiste-h, 54px) + var(--s3));
 }
 
@@ -989,6 +1027,28 @@
   border-color: var(--stempel);
   background: color-mix(in srgb, var(--stempel) 6%, var(--papier));
   box-shadow: inset 0 0 0 1px var(--stempel);
+}
+
+@media (min-width: 640px) {
+  .st [data-wl-intent] .wl-request__choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .st [data-wl-intent] .wl-request__choices label {
+    padding: var(--s0) var(--s1);
+  }
+}
+
+@media (min-width: 1280px) {
+  .st [data-wl-intent] .wl-request__choices {
+    grid-template-columns: repeat(3, auto);
+  }
+
+  .st [data-wl-intent] .wl-request__choices label {
+    justify-content: center;
+    white-space: nowrap;
+  }
 }
 
 .st .wl-request__choices input[type="radio"] {
@@ -1166,6 +1226,7 @@
 }
 
 .wl-page-footer__inner {
+  max-width: 80rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1215,7 +1276,7 @@
 
 @media (max-width: 767px) {
   .wl-page-footer {
-    padding-bottom: calc(var(--s5) + var(--s2));
+    padding-bottom: calc(var(--s6) + var(--s2));
   }
 }
 

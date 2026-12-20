@@ -180,10 +180,35 @@ $protocol = [
  * Freelancer suchen (Auftragsspitzen, Tracking, CRM-Anbindung,
  * Barrierefreiheit), und endet mit dem, was die Agentur konkret abnimmt.
  */
+$wl_chip_tones = [
+	'WordPress'               => 'bau',
+	'Templates'               => 'bau',
+	'Landingpages'            => 'bau',
+	'Content-System'          => 'bau',
+	'Ladezeit'                => 'messung',
+	'Technisches SEO'         => 'messung',
+	'Tracking'                => 'messung',
+	'GA4'                     => 'messung',
+	'Tag Manager'             => 'messung',
+	'Consent Mode'            => 'messung',
+	'Server-Side-Tracking'    => 'messung',
+	'Anfragestrecken'         => 'vertrieb',
+	'Formular'                => 'vertrieb',
+	'Mailversand'             => 'vertrieb',
+	'CRM'                     => 'vertrieb',
+	'CRM-Anbindung'           => 'vertrieb',
+	'Barrierefreiheit'        => 'qualitaet',
+	'WCAG 2.1 AA'             => 'qualitaet',
+	'BFSG'                    => 'qualitaet',
+	'Informationsarchitektur' => 'qualitaet',
+	'Git'                     => 'qualitaet',
+	'Workflow'                => 'qualitaet',
+];
+
 $services = [
 	[
 		'anlass'  => 'Design ist freigegeben, euer Team ist voll.',
-		'tags'    => 'WordPress · Templates · Landingpages · Ladezeit · technisches SEO',
+		'tags'    => 'WordPress · Templates · Landingpages · Ladezeit · Technisches SEO',
 		'text'    => 'Ich baue Landingpages, Templates und Komponenten sauber in eurem bestehenden WordPress oder übernehme ein angefangenes Projekt. Ladezeit und technisches SEO erledige ich direkt im Code statt über zusätzliche Plugins.',
 		'abnahme' => 'Auf Staging vergleicht ihr die Seite direkt mit eurem Entwurf, prüft mobil und gebt erst danach für Live frei.',
 	],
@@ -357,7 +382,7 @@ $marke = static function ( $nr, $name ) {
 								<div class="st-station__detail">
 									<ul class="wl-feld__chips" aria-hidden="true">
 										<?php foreach ( explode( ' · ', $service['tags'] ) as $tag ) : ?>
-											<li><?php echo esc_html( $tag ); ?></li>
+											<li data-chip-tone="<?php echo esc_attr( $wl_chip_tones[ $tag ] ?? 'qualitaet' ); ?>"><?php echo esc_html( $tag ); ?></li>
 										<?php endforeach; ?>
 									</ul>
 									<div><p><?php echo nexus_glossary_explain_text( $service['text'], 'consent-mode' ); ?></p></div>
@@ -400,7 +425,7 @@ $marke = static function ( $nr, $name ) {
 									<div class="wl-ref-card__fuss">
 										<div class="wl-ref__chips" aria-hidden="true">
 											<?php foreach ( $reference['stack'] as $stack_item ) : ?>
-												<span><?php echo esc_html( (string) $stack_item ); ?></span>
+												<span data-chip-tone="<?php echo esc_attr( $wl_chip_tones[ (string) $stack_item ] ?? 'qualitaet' ); ?>"><?php echo esc_html( (string) $stack_item ); ?></span>
 											<?php endforeach; ?>
 										</div>
 									</div>
