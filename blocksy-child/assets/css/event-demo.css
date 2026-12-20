@@ -1211,3 +1211,93 @@
     transition: stroke var(--t-norm) var(--ease-weich);
   }
 }
+
+/* Berlin und der Beispieltag verwenden dieselben Zahlungen. */
+#hu-event-demo .payment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin-top: var(--s2);
+}
+#hu-event-demo .payment-actions button {
+  min-height: 44px;
+  padding: var(--s1) var(--s2);
+  font-weight: 600;
+  border-radius: var(--r1);
+  border: 1px solid var(--matt);
+}
+#hu-event-demo .payment-actions :is(#hu-ed-bill, #hu-ed-deposit) {
+  background: var(--ink);
+  color: var(--papier);
+  border-color: var(--ink);
+}
+#hu-event-demo #hu-ed-balance svg {
+  display: block;
+  width: 100%;
+  height: var(--s2);
+  margin-block: var(--s2);
+  color: var(--matt);
+}
+#hu-event-demo #hu-ed-balance svg > path {
+  stroke: var(--papier);
+  stroke-width: 2;
+}
+#hu-event-demo #hu-ed-fill {
+  fill: var(--stempel);
+  transform-origin: left center;
+}
+#hu-event-demo #hu-ed-balance .row {
+  padding-block: var(--s0);
+}
+#hu-event-demo #hu-ed-balance b,
+#hu-event-demo .cashbook td {
+  font: 600 var(--mono-l) / 1.5 var(--mono);
+  white-space: nowrap;
+}
+#hu-event-demo .cashbook {
+  margin-top: var(--s3);
+  padding-top: var(--s2);
+}
+#hu-event-demo .cashbook table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+#hu-event-demo .cashbook caption {
+  text-align: left;
+  color: var(--stempel);
+  font: 600 var(--mono-m) / 1.5 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--s1);
+}
+#hu-event-demo .cashbook :is(td, th) {
+  text-align: right;
+  border: 0;
+  padding: var(--s1) 0;
+}
+#hu-event-demo .cashbook th:first-child {
+  text-align: left;
+}
+#hu-event-demo .cashbook th span {
+  display: block;
+  font-weight: 400;
+  color: var(--grau);
+}
+#hu-event-demo .cashbook tbody tr {
+  border-top: 1px solid var(--agentur-linie);
+}
+#hu-event-demo .cashbook tfoot {
+  border-block: 1px solid var(--ink);
+}
+@container (max-width: 790px) {
+  #hu-event-demo .payment-actions button {
+    flex: 1 1 auto;
+    padding-inline: var(--s1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hu-event-demo #hu-ed-fill {
+    transition: transform var(--t-norm) var(--ease-weich);
+  }
+}

@@ -122,6 +122,12 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   ];
   // The example keeps each transition on one enquiry. Booking and cash are separate.
   const amount = 1200;
+  const deposit = 400;
+  const coursePrice = 120;
+  const voucherPrice = 100;
+  const bill = { stage: 'billed', last: 4 };
+  const advance = { paid: deposit, last: 4 };
+  const settle = { stage: 'settled', paid: amount, last: 4 };
   const euro = (value) => value.toLocaleString('de-DE') + ' €';
   const emptyCase = { stage: 'new', owner: '', sent: false, acceptedVia: '', duplicate: false, paid: 0 };
   // The table and dashboard act on the same enquiry, including when switching mid-offer.
@@ -393,8 +399,130 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     ];
   }
 
+  // One ledger for the Berlin story and the dashboard. A gift redemption consumes credit, never cash.
+  function renderMoney(has) {
+    const { paid, stage, acceptedVia, step, last } = state;
+    const coursePaid = has(1);
+    const redeemed = has(2);
+    const invoiced = stage === 'billed' || stage === 'settled';
+    const berlinDue = invoiced ? amount - paid : 0;
+    const courseIn = coursePaid ? coursePrice : 0;
+    const courseDue = coursePrice - courseIn;
+    const totalIn = paid + courseIn + voucherPrice;
+    const totalDue = berlinDue + courseDue;
+    storyText('in', euro(totalIn));
+    storyText('due', euro(totalDue));
+    id('cashbook').hidden = step !== 4;
+    id('balance').hidden = step !== 4 || !acceptedVia;
+    id('payments').hidden = step !== 4 || !acceptedVia || stage === 'settled';
+    if (step !== 4) return;
+
+    id('bill').hidden = stage !== 'won';
+    id('deposit').hidden = stage !== 'billed' || paid > 0;
+    id('settle').hidden = stage !== 'billed';
+    storyText('deposit', euro(deposit) + ' Anzahlung');
+    storyText('settle', euro(berlinDue) + (paid ? ' Rest bestätigen' : ' auf einmal'));
+    id('fill').style.transform = 'scaleX(' + paid / amount + ')';
+    storyText('order-value', euro(acceptedVia ? amount : 0));
+    storyText('portion', paid === deposit ? 'Ein Drittel' : paid === amount ? '100 %' : '0 %');
+
+    storyText('berlin-in', euro(paid));
+    storyText('berlin-due', invoiced ? euro(berlinDue) : '–');
+    storyText('course-in', euro(courseIn));
+    storyText('course-due', euro(courseDue));
+    storyText('gift-in', euro(voucherPrice));
+    storyText('gift-state', redeemed ? 'Gutschein eingelöst' : 'Gutschein');
+    storyText('total-in', euro(totalIn));
+    storyText('total-due', euro(totalDue));
+    storyText('course', coursePaid ? 'Kurszahlung zurücknehmen' : 'Kurs bezahlen');
+    storyText('voucher', redeemed ? 'Einlösung zurücknehmen' : 'Gutschein einlösen');
+    storyText(
+      'addition',
+      euro(paid) +
+        ' aus Berlin + ' +
+        euro(courseIn) +
+        ' aus Hamburg + ' +
+        euro(voucherPrice) +
+        ' aus Hannover = ' +
+        euro(totalIn) +
+        '.',
+    );
+    const total = euro(totalIn);
+    let impact =
+      'Insgesamt sind ' +
+      total +
+      ' eingegangen. Darin sind ' +
+      euro(voucherPrice) +
+      ' aus dem Gutscheinverkauf enthalten.';
+    if (last === 1) {
+      impact = coursePaid
+        ? 'Der Hamburger Kurs ist bezahlt. Der Geldeingang steigt um ' +
+          euro(coursePrice) +
+          ' auf ' +
+          total +
+          '.'
+        : 'Die Kurszahlung ist zurückgenommen. Damit sind insgesamt ' + total + ' eingegangen.';
+    }
+    if (last === 2) {
+      impact = redeemed
+        ? 'Der Gutschein ist eingelöst. Es bleibt bei ' +
+          total +
+          ', weil die ' +
+          euro(voucherPrice) +
+          ' schon beim Verkauf eingegangen sind.'
+        : 'Der Gutschein ist wieder verfügbar. Der Geldeingang bleibt bei ' + total + '.';
+    }
+    storyText('impact', impact);
+  }
+
+  function paymentScene() {
+    const { stage, acceptedVia, paid } = state;
+    const ready = stage === 'won';
+    const settled = stage === 'settled';
+    const question = !acceptedVia
+      ? 'Gibt es schon eine Buchung?'
+      : ready
+        ? 'Wann ist das Geld da?'
+        : settled
+          ? 'Ist die Rechnung bezahlt?'
+          : 'Was hat die Firma bezahlt?';
+    let effect = 'Erst nach der verbindlichen Zusage kann die Buchhaltung eine Rechnung zuordnen.';
+    if (ready)
+      effect =
+        'Der Auftrag zählt schon. In der Tagesübersicht erscheint der offene Betrag, sobald du die Rechnung zuordnest.';
+    if (stage === 'billed')
+      effect = paid
+        ? 'Die Anzahlung deckt ein Drittel der Rechnung. Bestätige den Rest, sobald er eingegangen ist.'
+        : 'Die Rechnung ist zugeordnet. Spiele eine Anzahlung oder die vollständige Zahlung durch.';
+    if (settled) effect = 'Die Rechnung ist ausgeglichen. Der Firmenabend bleibt ein einziger Auftrag.';
+    if (stage === 'lost') effect = 'Die Firma hat abgesagt. Für diesen Abend gibt es keine Rechnung.';
+    return [
+      question,
+      effect,
+      acceptedVia && !ready ? 'Berlin · B-042 · Rechnung R-042' : 'Berlin · Firmenabend',
+      euro(paid) + ' eingegangen',
+      !acceptedVia
+        ? 'Kein offener Betrag für Berlin.'
+        : ready
+          ? 'Auftrag B-042 · Noch ohne Rechnung'
+          : settled
+            ? 'Vollständig bezahlt'
+            : euro(amount - paid) + ' stehen noch aus.',
+      acceptedVia || stage === 'lost' ? 'Zum Dashboard →' : 'Zum Auftrag →',
+    ];
+  }
+  id('bill').onclick = () => {
+    if (state.stage === 'won') applyDecision(bill);
+  };
+  id('deposit').onclick = () => {
+    if (state.stage === 'billed' && !state.paid) applyDecision(advance);
+  };
+  id('settle').onclick = (event) => {
+    if (state.stage === 'billed' && event.detail <= 1) applyDecision(settle);
+  };
+
   function renderJourney() {
-    const { step, origin, stage, paid, acceptedVia } = state;
+    const { step, origin, stage, acceptedVia } = state;
     const source = channels[state.channel];
     const booked = Boolean(acceptedVia);
     const direct = origin === 'Beispiel ab Eingang';
@@ -451,16 +579,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       ],
       requestScene(),
       salesScene(),
-      [
-        'Was ist schon bezahlt?',
-        'Ein Auftrag und eine Zahlung sind zwei verschiedene Ereignisse. Eine Anzahlung verringert den Restbetrag.',
-        'Buchhaltung · Berlin',
-        euro(paid) + ' eingegangen',
-        booked
-          ? euro(amount - paid) + ' vom Auftrag über ' + euro(amount) + ' stehen noch aus.'
-          : 'Ohne Auftrag gibt es keine Rechnung.',
-        booked || lost ? 'Zum Dashboard →' : 'Zum Auftrag →',
-      ],
+      paymentScene(),
     ];
     if (direct) {
       scenes[0] = [
@@ -480,7 +599,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   function visit(step, patch = {}) {
     set({ v: 3, step, ...patch });
     id('question').focus({ preventScroll: true });
-    get(step === 2 || step === 3 ? '.journey-steps' : '.supper').scrollIntoView({ block: 'nearest' });
+    get(step >= 2 ? '.journey-steps' : '.supper').scrollIntoView({ block: 'nearest' });
   }
   all('[data-step]').forEach((button) => {
     button.onclick = () => set({ step: Number(button.dataset.step) });
@@ -493,7 +612,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   id('fail').onclick = () => sendExample(true);
   id('back').onclick = () => visit(state.step - 1);
   id('again').onclick = () => {
-    set({ ...startVisit, ...emptyCase });
+    set({ ...startVisit, ...emptyCase, actions: 0, last: 4 });
     get('[data-channel="search"]').focus();
   };
   id('forward').onclick = (event) => {
@@ -557,15 +676,15 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         2,
         route + ' · Auftragswert ' + euro(amount),
         'Der Auftrag zählt jetzt einmal. Es ist noch kein Geld eingegangen. Sobald die Rechnung vorliegt, verbindet ihre Nummer sie mit diesem Vorgang.',
-        ['Rechnung zuordnen', { stage: 'billed' }],
+        ['Rechnung zuordnen', bill],
       ],
       billed: [
         3,
         'Rechnung R-042 · ' + euro(remaining) + ' offen',
         (paid ? euro(paid) + ' sind bereits eingegangen. ' : '') +
           'Die Buchhaltung bestätigt nur einen geprüften Eingang. Ein eindeutiger Abgleich mit dem Rechnungssystem kann diesen Schritt später übernehmen.',
-        ['Eingang von ' + euro(remaining) + ' bestätigen', { stage: 'settled', paid: amount }],
-        !paid && ['400 € Anzahlung simulieren', { paid: 400 }],
+        ['Eingang von ' + euro(remaining) + ' bestätigen', settle],
+        !paid && [euro(deposit) + ' Anzahlung simulieren', advance],
       ],
       settled: [
         4,
@@ -651,11 +770,11 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     const records = [
       null,
       [
-        ['Platz reserviert', '120 € noch offen', 'Zahlung einspielen'],
+        ['Platz reserviert', euro(coursePrice) + ' noch offen', 'Zahlung einspielen'],
         ['Bezahlt', 'Bestätigung ausgelöst', 'Zahlung zurücknehmen'],
       ],
       [
-        ['Gutschein bezahlt', '100 € Guthaben', 'Gutschein einlösen'],
+        ['Gutschein bezahlt', euro(voucherPrice) + ' Guthaben', 'Gutschein einlösen'],
         ['Guthaben verbraucht', 'Kursplatz zugeordnet', 'Einlösung zurücknehmen'],
       ],
       [
@@ -670,9 +789,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       btn.textContent = act;
       btn.setAttribute('aria-pressed', has(i));
     });
-    id('in').textContent = euro(100 + 120 * has(1) + state.paid);
-    const openInvoice = state.stage === 'billed' ? amount - state.paid : 0;
-    id('due').textContent = euro(openInvoice + (has(1) ? 0 : 120));
+    renderMoney(has);
     id('deals').textContent = state.acceptedVia ? '1' : '0';
     id('journal').textContent =
       state.last === 4
@@ -783,10 +900,14 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     set({ ...emptyCase, ...startVisit });
     id('case-next').focus();
   };
+  function toggleExample(i) {
+    set({ actions: state.actions ^ (1 << i), last: i });
+  }
   all('[data-a]').forEach((btn) => {
-    const i = Number(btn.dataset.a);
-    btn.onclick = () => set({ actions: state.actions ^ (1 << i), last: i });
+    btn.onclick = () => toggleExample(Number(btn.dataset.a));
   });
+  id('course').onclick = () => toggleExample(1);
+  id('voucher').onclick = () => toggleExample(2);
   for (const k of ['consent', 'proof', 'slots']) id(k).onchange = (e) => set({ [k]: e.target.checked });
   id('budget').oninput = (e) => set({ budget: e.target.valueAsNumber });
   id('count').oninput = (e) => set({ count: e.target.valueAsNumber });
