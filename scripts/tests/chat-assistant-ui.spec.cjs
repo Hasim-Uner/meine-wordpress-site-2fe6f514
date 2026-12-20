@@ -33,7 +33,7 @@ async function setup(page, { fail = false, delayed = false, home = false } = {})
       <style>body{margin:0}main{min-height:2600px;padding:24px}#contact{margin-top:1800px}footer.fuss{min-height:400px;padding:24px}</style>
       </head><body><main>${home ? '<div data-st-home><section data-st-hero style="height:1200px">Projektbelege</section></div>' : '<h1>WordPress-Projekte</h1>'}<section id="contact"><h2>Projekt anfragen</h2>
       <label>E-Mail<input id="contact-email" type="email"></label></section></main>
-      <footer class="fuss" role="contentinfo">Kontakt <a href="/kontakt/" data-hu-chat-open>KI-Assistent fragen</a></footer>${facade}</body></html>` });
+      <footer class="fuss" role="contentinfo">Kontakt <a href="/kontakt/" data-hu-chat-open>Argos fragen</a></footer>${facade}</body></html>` });
   });
   await page.goto('https://hasimuener.de/');
   return { requests, release: () => release?.() };
@@ -41,7 +41,7 @@ async function setup(page, { fail = false, delayed = false, home = false } = {})
 
 test('footer never auto-opens the chat; the launcher steps aside and the footer entry opens it', async ({ page }) => {
   const { requests } = await setup(page);
-  const launcher = page.getByRole('button', { name: 'KI-Assistent öffnen', exact: true });
+  const launcher = page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true });
   await expect(launcher).toHaveCSS('border-radius', '50%');
   await expect(launcher).toHaveText('');
   const circle = await launcher.boundingBox();
@@ -51,7 +51,7 @@ test('footer never auto-opens the chat; the launcher steps aside and the footer 
   await expect(launcher).toBeHidden();
   await expect(page.locator('#hu-chat-bar')).toHaveCount(0);
   expect(requests).toEqual([]);
-  const entry = page.getByRole('link', { name: 'KI-Assistent fragen' });
+  const entry = page.getByRole('link', { name: 'Argos fragen' });
   await entry.click();
   await expect(page.locator('#hu-chat-bar')).toBeVisible();
   await expect(page).toHaveURL('https://hasimuener.de/');
@@ -69,16 +69,17 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   test(`black chat fits ${viewport.width}×${viewport.height}, preserves KI identity and keyboard access`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await setup(page);
-    const launcher = page.getByRole('button', { name: 'KI-Assistent öffnen', exact: true });
+    const launcher = page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true });
     await launcher.click();
     const panel = page.locator('#hu-chat-bar');
     await expect(panel).toBeVisible();
-    await expect(page.locator('.hu-chat__name')).toHaveText('NEXUS·');
+    await expect(panel).toHaveAccessibleName('ARGOS · KI-Projektassistent');
+    await expect(page.locator('.hu-chat__name')).toHaveText('ARGOS·');
     await expect(page.locator('.hu-chat__top')).not.toContainText('KI-');
     await expect(page.locator('.hu-chat__meta')).toContainText('KI-Assistent');
     await expect(panel).toHaveCSS('background-color', 'rgb(8, 8, 8)');
     await expect(page.getByRole('heading', { name: 'Was haben Sie vor?' })).toBeVisible();
-    await expect(page.locator('.hu-chat__input')).toBeFocused();
+    await expect(page.getByRole('textbox', { name: 'Ihre Frage an Argos' })).toBeFocused();
     const fits = async () => {
       const box = await panel.boundingBox();
       expect(box.width).toBeLessThanOrEqual(380);
@@ -109,7 +110,7 @@ test('failed response remains visible and keeps the message for retry', async ({
   await page.evaluate(() => sessionStorage.setItem('hu-chat-v1', JSON.stringify({ messages: [
     { role: 'user', text: 'Eine frühere Frage' }, { role: 'assistant', text: 'Eine frühere Antwort' },
   ] })));
-  await page.getByRole('button', { name: 'KI-Assistent öffnen', exact: true }).click();
+  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).click();
   const input = page.locator('.hu-chat__input');
   await input.fill('Meine Frage');
   await input.press('Enter');
@@ -123,11 +124,11 @@ test('failed response remains visible and keeps the message for retry', async ({
 
 test('late answer preserves collapse and focus in another form', async ({ page }) => {
   const { requests, release } = await setup(page, { delayed: true });
-  await page.getByRole('button', { name: 'KI-Assistent öffnen', exact: true }).click();
+  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).click();
   await page.locator('.hu-chat__input').fill('Meine Frage');
   await page.locator('.hu-chat__input').press('Enter');
   await expect.poll(() => requests.some(url => url.includes('/wp-json/'))).toBe(true);
-  await page.getByRole('button', { name: 'KI-Assistent einklappen' }).click();
+  await page.getByRole('button', { name: 'Argos einklappen' }).click();
   await page.locator('#contact-email').focus();
   release();
   await expect(page.locator('.hu-chat__send')).toBeEnabled();
@@ -138,7 +139,7 @@ test('late answer preserves collapse and focus in another form', async ({ page }
 test('reduced motion leaves the chat readable without animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await setup(page);
-  await page.getByRole('button', { name: 'KI-Assistent öffnen', exact: true }).click();
+  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).click();
   await expect(page.locator('#hu-chat-bar')).toHaveCSS('animation-name', 'none');
   await expect(page.getByRole('heading', { name: 'Was haben Sie vor?' })).toBeVisible();
 });
