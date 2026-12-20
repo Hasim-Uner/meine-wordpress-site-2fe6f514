@@ -185,6 +185,22 @@ $stations = [
  * 'detail' ist die Produktseite zur Vertiefung (Sub-CTA neben der Anfrage). Sie
  * traegt den Umfang; die Zeile bleibt kurz.
  */
+$chip_tones = [
+	'Website'           => 'bau',
+	'Relaunch'          => 'qualitaet',
+	'Weiterleitungen'   => 'qualitaet',
+	'WooCommerce'       => 'bau',
+	'Kasse'             => 'bau',
+	'Testkauf'          => 'qualitaet',
+	'Kaufmessung'       => 'messung',
+	'Landingpage'       => 'bau',
+	'Anfrageformular'   => 'vertrieb',
+	'Abnahme'           => 'qualitaet',
+	'Vorqualifizierung' => 'vertrieb',
+	'Messung'           => 'messung',
+	'CRM'               => 'vertrieb',
+];
+
 $offers = [
 	[
 		'id' => 'angebot-website',
@@ -472,12 +488,28 @@ get_header();
 							<p><?php echo esc_html( $offer['text'] ); ?></p>
 							<ul class="st-angebot__chips" aria-hidden="true">
 								<?php foreach ( explode( ' · ', $offer['tags'] ) as $tag ) : ?>
-									<li><?php echo esc_html( $tag ); ?></li>
+									<li data-chip-tone="<?php echo esc_attr( $chip_tones[ $tag ] ?? 'qualitaet' ); ?>"><?php echo esc_html( $tag ); ?></li>
 								<?php endforeach; ?>
 							</ul>
 						</div>
 						<div class="st-angebot__preise">
-							<p class="st-angebot__preis"><?php echo esc_html( $offer['price'] ); ?><small><?php echo esc_html( $offer['price_note'] ); ?></small></p>
+							<?php
+							$price_note_parts = explode( ' · ', (string) $offer['price_note'] );
+							$price_note_html  = implode(
+								' · ',
+								array_map(
+									static function ( $part ) {
+										$class = 'st-angebot__notiz-teil';
+										if ( mb_strlen( $part ) <= 34 ) {
+											$class .= ' st-angebot__notiz-teil--fest';
+										}
+										return '<span class="' . esc_attr( $class ) . '">' . esc_html( $part ) . '</span>';
+									},
+									$price_note_parts
+								)
+							);
+							?>
+							<p class="st-angebot__preis"><?php echo esc_html( $offer['price'] ); ?><small><?php echo $price_note_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped per segment above. ?></small></p>
 							<p class="st-angebot__wege"><a class="tun still" href="<?php echo esc_url( $offer['request'] ); ?>" data-track-action="<?php echo esc_attr( $offer['hook'] ); ?>" data-track-category="lead_gen" data-track-section="angebote"><?php echo esc_html( $offer['cta'] ); ?> <span aria-hidden="true">→</span></a>
 							<?php if ( ! empty( $offer['detail']['label'] ) ) : ?><a class="st-link" href="<?php echo esc_url( $offer['detail']['url'] ); ?>" data-track-action="<?php echo esc_attr( $offer['detail']['hook'] ); ?>" data-track-category="proof" data-track-section="angebote"><?php echo esc_html( $offer['detail']['label'] ); ?> <span aria-hidden="true">→</span></a><?php else : ?><a class="st-link" href="<?php echo esc_url( $offer['detail']['url'] ); ?>" data-track-action="<?php echo esc_attr( $offer['detail']['hook'] ); ?>" data-track-category="navigation" data-track-section="angebote">Umfang im Detail <span aria-hidden="true">→</span><span class="nur-vorlesen"> zu <?php echo esc_html( $offer['title'] ); ?></span></a><?php endif; ?>
 							<?php if ( ! empty( $offer['proof'] ) ) : ?><a class="st-link" href="<?php echo esc_url( $offer['proof']['url'] ); ?>" data-track-action="<?php echo esc_attr( $offer['proof']['hook'] ); ?>" data-track-category="proof" data-track-section="angebote"><?php echo esc_html( $offer['proof']['label'] ); ?> <span aria-hidden="true">→</span></a><?php endif; ?></p>

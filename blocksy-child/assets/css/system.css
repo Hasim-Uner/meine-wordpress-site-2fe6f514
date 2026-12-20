@@ -57,6 +57,15 @@
   --haar: #dedad3;
   --strich: #171412;
 
+  /* ── Gewerk-Mineraltoene (leise Kategorien fuer Chips & Marken) ─
+     Vier gedaempfte mineralische Pigmente innerhalb der Gutachten-Ruhe:
+     Bau (Stempel-Kupfer), Messung (Schieferblau), Vertrieb (Salbei),
+     Qualitaet (warmes Graphit). Nie grossflaechig, nur Punkt + Hauch. */
+  --ton-bau: var(--stempel);
+  --ton-messung: #2e5968;
+  --ton-vertrieb: #35604a;
+  --ton-qualitaet: #47413b;
+
   /* Warmes Papier und Holz für die lokale Agenturseite. */
   --agentur-papier: #f6f1ea;
   --agentur-papier-2: #ede5da;
@@ -179,6 +188,10 @@ body.nx-custom-header-active {
   --stempel: #ef8b4d;
   --haar: #332e28;
   --strich: #f4f1ec;
+  --ton-bau: var(--stempel);
+  --ton-messung: #7fb4c4;
+  --ton-vertrieb: #7bb596;
+  --ton-qualitaet: #b3aba1;
 
   background: var(--papier);
   color: var(--tinte);
@@ -370,6 +383,43 @@ body.nx-custom-header-active {
 }
 
 .doku .stempelfarbe { color: var(--stempel); }
+
+/* ── Gewerk-Chips (mineralische Kategorie-Markierung) ──────────
+   Punkt + Hauch statt lauter Pillen: Hintergrund und Rand mischen den
+   jeweiligen Mineralton dezent in Papier und Haarlinie; Schrift bleibt
+   immer --tinte fuer klaren Kontrast. */
+.doku [data-chip-tone] {
+  --chip-ton: var(--ton-qualitaet);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s0);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 4px 8px;
+  border: 1px solid color-mix(in srgb, var(--chip-ton) 28%, var(--haar));
+  border-radius: var(--r1);
+  background: color-mix(in srgb, var(--chip-ton) 7%, var(--papier));
+  font-family: var(--mono);
+  font-size: var(--mono-m);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  color: var(--tinte);
+}
+
+.doku [data-chip-tone]::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--chip-ton);
+}
+
+.doku [data-chip-tone="bau"] { --chip-ton: var(--ton-bau); }
+.doku [data-chip-tone="messung"] { --chip-ton: var(--ton-messung); }
+.doku [data-chip-tone="vertrieb"] { --chip-ton: var(--ton-vertrieb); }
+.doku [data-chip-tone="qualitaet"] { --chip-ton: var(--ton-qualitaet); }
 
 /* Nur fuer Screenreader — Beschriftungen, die im Bild schon stehen. */
 .doku .nur-vorlesen,
@@ -1046,6 +1096,9 @@ body.nx-custom-header-active {
   background: var(--papier);
   border-bottom: 1px solid var(--haar);
   font-family: var(--serif);
+  /* .blatt rechnet max-width mit 62ch; ohne dieselbe Basisgroesse wie .doku
+     waere die Kopfleiste auf breiten Schirmen schmaler als der Inhalt. */
+  font-size: var(--grad-text);
 }
 
 .admin-bar .leiste { top: 32px; }
