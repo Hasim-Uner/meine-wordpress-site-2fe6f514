@@ -528,74 +528,117 @@ get_header();
 		</nav>
 
 		<!-- ════════ Dokumentkopf ════════ -->
-		<div class="blatt kopfteil">
+		<div class="solar-hero-stage">
+			<div class="blatt kopfteil">
 
-			<nav class="pfad" aria-label="Brotkrumennavigation">
-				<ol>
-					<?php
-					$crumb_total = count( $breadcrumb_trail );
-					foreach ( $breadcrumb_trail as $crumb_index => $crumb ) :
-						$is_last = ( $crumb_index === $crumb_total - 1 );
-						?>
-						<?php if ( $is_last ) : ?>
-							<li aria-current="page"><?php echo esc_html( $crumb['name'] ); ?></li>
-						<?php else : ?>
-							<li><a href="<?php echo esc_url( $crumb['url'] ); ?>"><?php echo esc_html( $crumb['name'] ); ?></a></li>
-							<li class="tr" aria-hidden="true">/</li>
-						<?php endif; ?>
-					<?php endforeach; ?>
-				</ol>
-			</nav>
+				<nav class="pfad" aria-label="Brotkrumennavigation">
+					<ol>
+						<?php
+						$crumb_total = count( $breadcrumb_trail );
+						foreach ( $breadcrumb_trail as $crumb_index => $crumb ) :
+							$is_last = ( $crumb_index === $crumb_total - 1 );
+							?>
+							<?php if ( $is_last ) : ?>
+								<li aria-current="page"><?php echo esc_html( $crumb['name'] ); ?></li>
+							<?php else : ?>
+								<li><a href="<?php echo esc_url( $crumb['url'] ); ?>"><?php echo esc_html( $crumb['name'] ); ?></a></li>
+								<li class="tr" aria-hidden="true">/</li>
+							<?php endif; ?>
+						<?php endforeach; ?>
+					</ol>
+				</nav>
 
-			<div class="reihe">
-				<div class="haupt breit">
-					<p class="gegenstand">Eigenes Anfragesystem · Photovoltaik · Wärmepumpe · Speicher</p>
+				<div class="solar-hero-grid">
+					<div class="solar-hero-main">
+						<p class="gegenstand">Eigenes Anfragesystem · Photovoltaik · Wärmepumpe · Speicher</p>
 
-					<h1>Eigene Anfragen für Photovoltaik und Wärmepumpe. <em>Direkt in Ihren Vertrieb.</em></h1>
+						<h1>Eigene Anfragen für Photovoltaik und Wärmepumpe. <em>Direkt in Ihren Vertrieb.</em></h1>
 
-					<p class="aufriss">
-						<span class="erst">Für ausführende Solar- und SHK-Betriebe mit eigenem Vertrieb: eine eigene Landingpage gewinnt Anfragen, das Formular erfasst Projektangaben und die Übergabe verbindet sie mit Ihrem CRM.</span>
-						Ihr Team sieht Produkt, Region und Projekt vor dem Rückruf. Code, Konten und Daten bleiben bei Ihnen.
-					</p>
+						<p class="aufriss">
+							<span class="erst">Für ausführende Solar- und SHK-Betriebe mit eigenem Vertrieb: eine eigene Landingpage gewinnt Anfragen, das Formular erfasst Projektangaben und die Übergabe verbindet sie mit Ihrem CRM.</span>
+							Ihr Team sieht Produkt, Region und Projekt vor dem Rückruf. Code, Konten und Daten bleiben bei Ihnen.
+						</p>
 
-					<div class="ausgang">
-						<a class="tun" href="#marktcheck"
-							data-track-action="cta_strecke_kopf_to_marktcheck"
-							data-track-category="lead_gen"
-							data-track-section="dokumentkopf"
-						>Marktcheck anfragen · <?php echo esc_html( $marketcheck_price ); ?> <span class="pf" aria-hidden="true">→</span></a>
-						<a class="hero-nebenweg" href="<?php echo esc_url( $sofortkontakt_url ); ?>"
-							data-track-action="cta_strecke_kopf_to_sofortkontakt"
-							data-track-category="lead_gen"
-							data-track-section="dokumentkopf"
-						>Bestehende Leads schneller bearbeiten? Sofortkontakt →</a>
+						<ul class="solar-hero-chips" aria-hidden="true">
+							<li data-chip-tone="bau">Photovoltaik</li>
+							<li data-chip-tone="bau">Wärmepumpe</li>
+							<li data-chip-tone="bau">Speicher</li>
+							<li data-chip-tone="vertrieb">Vorqualifizierung</li>
+							<li data-chip-tone="vertrieb">CRM-Übergabe</li>
+							<li data-chip-tone="messung">Server-Side-Tracking</li>
+						</ul>
+
+						<div class="ausgang">
+							<a class="tun" href="#marktcheck"
+								data-track-action="cta_strecke_kopf_to_marktcheck"
+								data-track-category="lead_gen"
+								data-track-section="dokumentkopf"
+							>Marktcheck anfragen · <?php echo esc_html( $marketcheck_price ); ?> <span class="pf" aria-hidden="true">→</span></a>
+							<a class="hero-nebenweg" href="<?php echo esc_url( $sofortkontakt_url ); ?>"
+								data-track-action="cta_strecke_kopf_to_sofortkontakt"
+								data-track-category="lead_gen"
+								data-track-section="dokumentkopf"
+							>Bestehende Leads schneller bearbeiten? Sofortkontakt →</a>
+						</div>
+						<p class="cta-sicherheit"><?php echo esc_html( sprintf( 'Formular: etwa %d Minuten · Absenden ist noch keine Buchung · Befund %s', $marketcheck_mins, $marketcheck_reply ) ); ?></p>
 					</div>
-					<p class="cta-sicherheit"><?php echo esc_html( sprintf( 'Formular: etwa %d Minuten · Absenden ist noch keine Buchung · Befund %s', $marketcheck_mins, $marketcheck_reply ) ); ?></p>
 
-
-					<div class="meta">
-						<dl>
+					<aside class="tafel solar-hero-panel" aria-label="Dokumentierter Praxisfall und persönlicher Ansprechpartner">
+						<p class="mono solar-hero-panel__kicker">Dokumentierter Praxisfall · PV-Betrieb (DACH)</p>
+						<div class="solar-hero-panel__cpl">
+							<span class="solar-hero-panel__before zahl"><?php echo esc_html( $e3_cpl_before ); ?></span>
+							<span class="solar-hero-panel__arrow" aria-hidden="true">→</span>
+							<strong class="solar-hero-panel__after zahl"><?php echo esc_html( $e3_cpl_after ); ?></strong>
+						</div>
+						<p class="solar-hero-panel__cpl-note">Reine Werbekosten je eigener Anfrage statt Portal-Einkaufspreis · <?php echo esc_html( $e3_timeline['result_label'] ); ?>.</p>
+						<dl class="solar-hero-panel__stats">
 							<div>
-								<dt>Aufbau</dt>
-								<dd><span class="zahl"><?php echo esc_html( $foundation_price ); ?></span> netto für eine Produktstrecke · zzgl. rund <span class="zahl"><?php echo esc_html( $hosting_price ); ?></span>/Mon. Hosting und Werbebudget</dd>
+								<dt>Anfragen · <?php echo esc_html( $e3_timeframe ); ?></dt>
+								<dd class="zahl"><?php echo esc_html( $e3_lead_count ); ?></dd>
 							</div>
 							<div>
-								<dt>Eigentum</dt>
-								<dd>Domain, Code, Werbekonten und Daten bleiben bei Ihrem Betrieb.</dd>
-							</div>
-							<div>
-								<dt>Verantwortlich</dt>
-								<dd class="hero-person">
-									<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/hasim-freelancer-portrait-112.webp' ); ?>" alt="" width="44" height="44" decoding="async">
-									<span>Haşim Üner · Strategie, Umsetzung und Befund persönlich</span>
-								</dd>
+								<dt>Abschlussquote vorqualifiziert</dt>
+								<dd class="zahl"><?php echo esc_html( $e3_sales_conv ); ?></dd>
 							</div>
 						</dl>
-					</div>
-
+						<ul class="solar-hero-panel__flow" aria-hidden="true">
+							<li data-chip-tone="bau">Landingpage</li>
+							<li data-chip-tone="vertrieb">Formular</li>
+							<li data-chip-tone="messung">Tracking</li>
+							<li data-chip-tone="vertrieb">CRM</li>
+						</ul>
+						<div class="solar-hero-panel__person">
+							<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/hasim-portrait-office-440x550.webp' ); ?>" alt="Haşim Üner, Entwickler für Solar- und Wärmepumpen-Anfragesysteme" width="440" height="550" fetchpriority="high" decoding="async">
+							<div>
+								<strong>Haşim Üner</strong>
+								<span>Strategie, Umsetzung und Marktcheck-Befund persönlich</span>
+							</div>
+						</div>
+						<p class="solar-hero-panel__note">Einzelfall, keine Prognose · Aufbau &amp; Betreuung separat. <a class="solar-hero-panel__link" href="<?php echo esc_url( $e3_url ); ?>" data-track-action="cta_strecke_hero_to_case" data-track-category="proof" data-track-section="dokumentkopf">Zur Fallstudie →</a></p>
+					</aside>
 				</div>
-			</div>
 
+				<div class="meta">
+					<dl>
+						<div>
+							<dt>Aufbau</dt>
+							<dd><span class="zahl"><?php echo esc_html( $foundation_price ); ?></span> netto für eine Produktstrecke · zzgl. rund <span class="zahl"><?php echo esc_html( $hosting_price ); ?></span>/Mon. Hosting und Werbebudget</dd>
+						</div>
+						<div>
+							<dt>Eigentum</dt>
+							<dd>Domain, Code, Werbekonten und Daten bleiben bei Ihrem Betrieb.</dd>
+						</div>
+						<div>
+							<dt>Verantwortlich</dt>
+							<dd class="hero-person">
+								<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/hasim-freelancer-portrait-112.webp' ); ?>" alt="" width="44" height="44" decoding="async">
+								<span>Haşim Üner · Strategie, Umsetzung und Befund persönlich</span>
+							</dd>
+						</div>
+					</dl>
+				</div>
+
+			</div>
 		</div>
 
 		<!-- ════════ 01 Ein kompakter Fallbeleg ════════ -->

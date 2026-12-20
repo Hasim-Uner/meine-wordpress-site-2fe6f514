@@ -87,9 +87,32 @@
 /* Kopf "Was passiert danach?": steht direkt unter der H1, auf jeder Variante. */
 .contact-page .contact-after {
     margin: var(--s2) 0 0;
-    max-width: 40ch;
+    max-width: 44ch;
     border-left: 2px solid var(--stempel);
     padding-left: var(--s2);
+}
+
+.contact-page .contact-after__person {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: var(--s2);
+    align-items: start;
+    margin-top: var(--s1);
+}
+
+.contact-page .contact-after__person .contact-after__text {
+    margin: 0;
+}
+
+.contact-page .contact-after__avatar {
+    display: block;
+    width: 3.5rem;
+    height: 4.35rem;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 1px solid var(--haar);
+    border-radius: var(--r1);
+    background: var(--papier);
 }
 
 .contact-page .contact-after__label {
@@ -201,10 +224,11 @@
     min-width: 0;
     padding-block: 0;
     overflow: hidden;
-    border: 1px solid var(--haar);
+    border: 1px solid color-mix(in srgb, var(--tinte) 20%, var(--haar));
     border-top: 3px solid var(--stempel);
     border-radius: var(--r1);
     background: var(--papier);
+    box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--tinte) 18%, transparent);
 }
 
 .contact-page .contact-form {
@@ -333,6 +357,41 @@
     text-decoration: none;
     overflow-wrap: anywhere;
     cursor: pointer;
+    transition:
+        border-color var(--t-mikro) var(--ease-weich),
+        background-color var(--t-mikro) var(--ease-weich),
+        transform var(--t-norm) var(--ease-aus);
+}
+
+.contact-page .contact-choice[data-choice-tone] {
+    --choice-tone: var(--ton-qualitaet);
+    border-left: 2px solid color-mix(in srgb, var(--choice-tone) 68%, var(--haar));
+}
+
+.contact-page .contact-choice[data-choice-tone="bau"] { --choice-tone: var(--ton-bau); }
+.contact-page .contact-choice[data-choice-tone="messung"] { --choice-tone: var(--ton-messung); }
+.contact-page .contact-choice[data-choice-tone="vertrieb"] { --choice-tone: var(--ton-vertrieb); }
+.contact-page .contact-choice[data-choice-tone="qualitaet"] { --choice-tone: var(--ton-qualitaet); }
+
+.contact-page .contact-choice__copy {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.contact-page .contact-choice__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.contact-page .contact-choice[data-choice-tone] .contact-choice__title::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--choice-tone);
 }
 
 .contact-page .contact-choice small {
@@ -371,6 +430,13 @@
   .contact-page .contact-choice:hover {
       border-color: var(--stempel);
       background: color-mix(in srgb, var(--stempel) 6%, var(--papier));
+      transform: translateY(-1px);
+  }
+
+  .contact-page .contact-choice[data-choice-tone]:hover {
+      border-color: color-mix(in srgb, var(--choice-tone) 62%, var(--haar));
+      border-left-color: var(--choice-tone);
+      background: color-mix(in srgb, var(--choice-tone) 5%, var(--papier));
   }
 }
 
@@ -427,14 +493,17 @@
     min-height: 3.5rem;
     margin: 0;
     padding: 0.9rem 0.95rem;
-    border: 1px solid var(--haar);
-    border-radius: 0;
+    border: 1px solid color-mix(in srgb, var(--tinte) 24%, var(--haar));
+    border-radius: var(--r1);
     background: var(--papier);
     color: var(--tinte);
     font: inherit;
     font-size: 1rem;
     line-height: 1.45;
     box-shadow: none;
+    transition:
+        border-color var(--t-mikro) var(--ease-weich),
+        box-shadow var(--t-mikro) var(--ease-weich);
 }
 
 .contact-page .contact-field textarea {
@@ -468,7 +537,7 @@
     outline: none;
     border-color: var(--stempel);
     background: var(--papier);
-    box-shadow: 0 0 0 3px var(--zone2);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--stempel) 18%, transparent);
 }
 
 .contact-page .contact-form__row,
@@ -491,6 +560,8 @@
 .contact-page .contact-optional {
     margin-top: 0.1rem;
     border: 1px solid var(--haar);
+    border-radius: var(--r1);
+    overflow: hidden;
     background: var(--papier);
 }
 
@@ -544,6 +615,7 @@
     padding: 0.95rem 1rem;
     border: 1px solid var(--haar);
     border-left: 3px solid var(--stempel);
+    border-radius: var(--r1);
     background: var(--zone);
     color: var(--grau);
     font-size: 0.8rem;
@@ -829,12 +901,8 @@
     }
 
     .contact-page .contact-choice {
-        padding: var(--s1);
+        padding: var(--s2);
         font-size: 0.94rem;
-    }
-
-    .contact-page .contact-choice::after {
-        display: none;
     }
 
     .contact-page .contact-choice[aria-pressed="true"] {
@@ -857,13 +925,14 @@
     }
 }
 
-@media (max-width: 370px) {
+@media (max-width: 560px) {
     .contact-page .contact-choices {
         grid-template-columns: 1fr;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .contact-page .contact-choice,
     .contact-page .contact-route-list a,
     .contact-page .contact-flow-progress__bar span,
     .contact-page .contact-field input,
@@ -873,6 +942,7 @@
     .contact-page .contact-submit,
     .contact-page .contact-optional__toggle > span:last-child {
         transition: none;
+        transform: none;
     }
 }
 

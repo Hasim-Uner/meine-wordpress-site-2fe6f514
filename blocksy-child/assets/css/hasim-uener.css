@@ -63,11 +63,13 @@
   margin: 0;
 }
 
-.hu-about .about-hero-meta {
-  font-family: var(--mono);
-  font-size: var(--mono-m);
-  letter-spacing: 0.08em;
-  color: var(--matt);
+.hu-about .about-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* Sauberer Bildabzug ohne Overlay oder Raster */
@@ -211,6 +213,7 @@
   gap: var(--s2);
   padding: var(--s3);
   border: 1px solid var(--haar);
+  border-radius: var(--r1);
   background: var(--zone);
 }
 
@@ -363,8 +366,10 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: var(--s5);
-  border-top: 1px solid var(--strich);
-  border-bottom: 1px solid var(--strich);
+  border: 1px solid var(--haar);
+  border-top: 2px solid color-mix(in srgb, var(--tinte) 28%, var(--haar));
+  border-radius: var(--r1);
+  overflow: hidden;
   background: var(--papier);
 }
 
@@ -393,8 +398,15 @@
   color: var(--stempel);
 }
 
-.hu-about .about-decision-state {
+.hu-about .about-decision-state:not([data-chip-tone]) {
   color: var(--matt);
+  text-transform: uppercase;
+}
+
+.hu-about .about-decision-state[data-chip-tone] {
+  font-family: var(--mono);
+  font-size: var(--mono-m);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -651,8 +663,20 @@
 
 /* ══ Motion ════════════════════════════════════════════════════ */
 
+.hu-about .kapitel .nr {
+  transition: color var(--t-norm) var(--ease-weich);
+}
+
+.hu-about .kapitel .strich {
+  transition:
+    background-color var(--t-norm) var(--ease-weich),
+    transform var(--t-norm) var(--ease-aus);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hu-about .about-index a {
+  .hu-about .about-index a,
+  .hu-about .kapitel .nr,
+  .hu-about .kapitel .strich {
     transition-duration: 0.01ms;
   }
 }

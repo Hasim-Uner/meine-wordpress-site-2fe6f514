@@ -23,6 +23,7 @@ $agency_url           = home_url( '/whitelabel-retainer/' ) . '#aufgabe';
 $energy_url           = function_exists( 'hu_get_request_analysis_url' ) ? hu_get_request_analysis_url() : home_url( '/solar-waermepumpen-leadgenerierung/#marktcheck' );
 $contact_email        = function_exists( 'hu_get_contact_email' ) ? hu_get_contact_email() : 'kontakt@hasimuener.de';
 $response_window      = function_exists( 'hu_response_promise' ) ? hu_response_promise( 'window' ) : 'zeitnah';
+$theme_uri            = function_exists( 'get_stylesheet_directory_uri' ) ? get_stylesheet_directory_uri() : '/wp-content/themes/blocksy-child';
 $requested_focus      = isset( $_GET['focus'] ) ? sanitize_key( wp_unslash( $_GET['focus'] ) ) : '';
 $requested_type       = isset( $_GET['type'] ) ? sanitize_key( wp_unslash( $_GET['type'] ) ) : '';
 
@@ -258,6 +259,14 @@ $topic_cards = [
 	'energy'                     => [ 'Solar & Wärmepumpe', 'Eigene Anfragen gewinnen' ],
 	'analyse_sonstiges'          => [ 'Noch nicht sicher', 'Ihr Anliegen in eigenen Worten' ],
 ];
+$topic_tones = [
+	'website'                    => 'bau',
+	'landingpage_anfragestrecke' => 'vertrieb',
+	'tracking'                   => 'messung',
+	'implementation_scope'       => 'qualitaet',
+	'energy'                     => 'bau',
+	'analyse_sonstiges'          => 'qualitaet',
+];
 ?>
 
 <div class="<?php echo esc_attr( $page_classes ); ?>" data-track-section="contact_page" data-motion-page>
@@ -269,7 +278,10 @@ $topic_cards = [
 				<h1 id="contact-title" class="contact-title"><?php echo esc_html( $hero_title ); ?></h1>
 				<div class="contact-after">
 					<p class="contact-after__label">Was passiert danach?</p>
-					<p class="contact-after__text"><?php echo esc_html( $after_text ); ?></p>
+					<div class="contact-after__person">
+						<img class="contact-after__avatar" src="<?php echo esc_url( $theme_uri . '/assets/img/hasim-portrait-office-440x550.webp' ); ?>" width="440" height="550" alt="" fetchpriority="high" decoding="async">
+						<p class="contact-after__text"><?php echo esc_html( $after_text ); ?></p>
+					</div>
 				</div>
 				<p class="contact-alternatives">
 					<a href="<?php echo esc_url( $calendar_url ); ?>" data-track-action="cta_click_contact_call_superflow" data-track-category="contact" data-track-section="contact_intro">Termin wählen</a>
@@ -402,15 +414,16 @@ $topic_cards = [
 						<div class="contact-choices" data-contact-topics hidden>
 							<?php foreach ( $public_focus_options as $key => $option ) :
 								$card = 'project' === $selected_type ? ( $topic_cards[ $key ] ?? [] ) : [];
+								$tone = $topic_tones[ $key ] ?? 'qualitaet';
 								?>
-								<button type="button" class="contact-choice" data-contact-topic="<?php echo esc_attr( $key ); ?>">
-									<span><?php echo esc_html( $card[0] ?? $option['label'] ); ?>
+								<button type="button" class="contact-choice" data-contact-topic="<?php echo esc_attr( $key ); ?>" data-choice-tone="<?php echo esc_attr( $tone ); ?>">
+									<span class="contact-choice__copy"><span class="contact-choice__title"><?php echo esc_html( $card[0] ?? $option['label'] ); ?></span>
 									<?php if ( isset( $card[1] ) ) : ?><small><?php echo esc_html( $card[1] ); ?></small><?php endif; ?></span>
 								</button>
 							<?php endforeach; ?>
 							<?php if ( 'project' === $selected_type ) : ?>
-							<a class="contact-choice" href="<?php echo esc_url( home_url( '/kontakt/?type=project&focus=seo' ) ); ?>" data-contact-link><span>Technisches SEO<small>Google, Indexierung oder Ladezeit</small></span></a>
-							<a class="contact-choice" href="<?php echo esc_url( $agency_url ); ?>" data-contact-link data-track-action="contact_route_agency" data-track-category="contact" data-track-section="contact_routes"><span>Für Agenturen<small>White-Label für Kundenprojekte</small></span></a>
+							<a class="contact-choice" href="<?php echo esc_url( home_url( '/kontakt/?type=project&focus=seo' ) ); ?>" data-contact-link data-choice-tone="messung"><span class="contact-choice__copy"><span class="contact-choice__title">Technisches SEO</span><small>Google, Indexierung oder Ladezeit</small></span></a>
+							<a class="contact-choice" href="<?php echo esc_url( $agency_url ); ?>" data-contact-link data-choice-tone="vertrieb" data-track-action="contact_route_agency" data-track-category="contact" data-track-section="contact_routes"><span class="contact-choice__copy"><span class="contact-choice__title">Für Agenturen</span><small>White-Label für Kundenprojekte</small></span></a>
 							<?php endif; ?>
 						</div>
 						<?php if ( 'project' === $selected_type ) : ?>

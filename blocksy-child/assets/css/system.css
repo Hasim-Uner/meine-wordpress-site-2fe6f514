@@ -388,7 +388,7 @@ body.nx-custom-header-active {
    Punkt + Hauch statt lauter Pillen: Hintergrund und Rand mischen den
    jeweiligen Mineralton dezent in Papier und Haarlinie; Schrift bleibt
    immer --tinte fuer klaren Kontrast. */
-.doku [data-chip-tone] {
+:is(.doku, .strecke-doc) [data-chip-tone] {
   --chip-ton: var(--ton-qualitaet);
   display: inline-flex;
   align-items: center;
@@ -407,7 +407,7 @@ body.nx-custom-header-active {
   color: var(--tinte);
 }
 
-.doku [data-chip-tone]::before {
+:is(.doku, .strecke-doc) [data-chip-tone]::before {
   content: "";
   flex: none;
   width: 5px;
@@ -416,10 +416,15 @@ body.nx-custom-header-active {
   background: var(--chip-ton);
 }
 
-.doku [data-chip-tone="bau"] { --chip-ton: var(--ton-bau); }
-.doku [data-chip-tone="messung"] { --chip-ton: var(--ton-messung); }
-.doku [data-chip-tone="vertrieb"] { --chip-ton: var(--ton-vertrieb); }
-.doku [data-chip-tone="qualitaet"] { --chip-ton: var(--ton-qualitaet); }
+:is(.doku, .strecke-doc) [data-chip-tone="bau"] { --chip-ton: var(--ton-bau); }
+:is(.doku, .strecke-doc) [data-chip-tone="messung"] { --chip-ton: var(--ton-messung); }
+:is(.doku, .strecke-doc) [data-chip-tone="vertrieb"] { --chip-ton: var(--ton-vertrieb); }
+:is(.doku, .strecke-doc) [data-chip-tone="qualitaet"] { --chip-ton: var(--ton-qualitaet); }
+
+:is(.doku, .strecke-doc) .tafel [data-chip-tone] {
+  border-color: color-mix(in srgb, var(--chip-ton) 38%, var(--haar));
+  background: color-mix(in srgb, var(--chip-ton) 12%, var(--papier));
+}
 
 /* Nur fuer Screenreader — Beschriftungen, die im Bild schon stehen. */
 .doku .nur-vorlesen,
