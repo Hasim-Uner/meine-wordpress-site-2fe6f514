@@ -98,30 +98,40 @@ $faq_items  = nexus_get_landingpage_faq_items();
 // Fünf Liefergruppen: Überblick sichtbar, technische Einzelheiten auf Wunsch.
 $scope = [
 	[
+		'tone' => 'qualitaet',
+		'tag' => 'Text',
 		'title' => 'Text für Ihr Angebot',
 		'summary' => 'Konzept und Text für eine klare Entscheidung: Angebot, Nutzen, Belege und der nächste Schritt.',
 		'label' => 'Wie der Text entsteht',
 		'detail' => 'Im Auftaktgespräch und kurzen Fragebogen klären wir Zielgruppe, Angebot, Preise und Einwände. Sie liefern die Fakten; ich entwickle Aufbau und Text. Sie geben den Text frei, bevor gebaut wird.',
 	],
 	[
+		'tone' => 'bau',
+		'tag' => 'WordPress',
 		'title' => 'Eine Seite in WordPress',
 		'summary' => 'Die Angebotsseite wird für Handy und Desktop umgesetzt, mit technischer SEO-Basis und auf einer Testumgebung.',
 		'label' => 'Technik und Suchindex',
 		'detail' => 'Titel, Beschreibung und strukturierte Daten gehören dazu. Ob die Seite in den Suchindex soll oder ausschließlich für Kampagnen genutzt wird, entscheiden wir vor dem Start. Die Einbindung in Ihre Website klären wir im Auftakt.',
 	],
 	[
+		'tone' => 'vertrieb',
+		'tag' => 'Formular',
 		'title' => 'Formular & Bestätigung',
 		'summary' => 'Ein Formular mit den nötigen Angaben, eine Bestätigung für den Interessenten und die Anfrage in Ihrem Postfach.',
 		'label' => 'So läuft die Anfrage',
 		'detail' => 'Die Pflichtangaben richten sich nach der ersten Einordnung, nicht nach einem vollständigen Verkaufsgespräch. Vor dem Livegang verfolgen wir eine Testanfrage bis in Ihr Postfach. Eine CRM-, Shop- oder Checkout-Anbindung ist separat.',
 	],
 	[
+		'tone' => 'messung',
+		'tag' => 'Messung',
 		'title' => 'Herkunft & Conversion',
 		'summary' => 'Einstiegsseite und verfügbare Kampagnenparameter kommen mit der Anfrage an. Die vereinbarte Conversion dieser Seite wird in Ihren vorhandenen GA4- oder Google-Ads-Konten eingerichtet.',
 		'label' => 'Umfang und Messgrenzen',
 		'detail' => 'Welche Herkunft erfassbar ist und wie eine Conversion zählt, klären wir anhand von Linkparametern, Einwilligungszuständen und dem bestehenden Setup. Ein neues vollständiges GA4-/GTM-/Consent-Setup gehört zum separaten Tracking-Produkt.',
 	],
 	[
+		'tone' => 'qualitaet',
+		'tag' => 'Übergabe',
 		'title' => 'Prüfung & Übergabe',
 		'summary' => 'Testanfrage, Ladezeitprüfung und Übergabeprotokoll. Zwei Korrekturschleifen sind enthalten; live geht die Seite nach Ihrer Freigabe.',
 		'label' => 'Was Sie danach behalten',
@@ -163,27 +173,70 @@ get_header();
 ?>
 
 <div id="landingpage-content" class="doku lp-offer-page" data-track-page="landingpage_offer">
-	<header class="kopfteil" data-track-section="lp_hero">
+	<header class="kopfteil lp-hero-stage" data-track-section="lp_hero">
 		<div class="blatt">
-			<p class="gegenstand">Landingpage · WordPress · Festpreis</p>
-			<h1>Landingpage erstellen lassen: eine Seite für Ihr Angebot.</h1>
-			<p class="aufriss">
-				<span class="erst">Konzept, Text und WordPress zum Festpreis.</span>
-				Ich baue die Seite für Ihr einzelnes Angebot: mit einem klaren Weg zum Formular, Bestätigung und seitenbezogener Messung. Für Unternehmen, die eine Kampagne starten oder ein konkretes Angebot präsentieren möchten.
-			</p>
+			<div class="lp-hero-grid">
+				<div class="lp-hero-main">
+					<p class="gegenstand">Landingpage · WordPress · Festpreis</p>
+					<h1>Landingpage erstellen lassen: eine Seite für Ihr Angebot.</h1>
+					<p class="aufriss">
+						<span class="erst">Konzept, Text und WordPress zum Festpreis.</span>
+						Ich baue die Seite für Ihr einzelnes Angebot: mit einem klaren Weg zum Formular, Bestätigung und seitenbezogener Messung. Für Unternehmen, die eine Kampagne starten oder ein konkretes Angebot präsentieren möchten.
+					</p>
 
-			<div class="ausgang">
-				<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cta_lp_offer_hero_project" data-track-category="lead_gen" data-track-section="lp_hero">Landingpage anfragen <span class="pf" aria-hidden="true">→</span></a>
-				<a class="tun still" href="#umfang" data-track-action="lp_offer_hero_to_scope" data-track-category="navigation" data-track-section="lp_hero">Was im Preis steckt</a>
+					<ul class="lp-hero-chips" aria-hidden="true">
+						<li data-chip-tone="qualitaet">Konzept &amp; Text</li>
+						<li data-chip-tone="bau">WordPress</li>
+						<li data-chip-tone="vertrieb">Anfrageformular</li>
+						<li data-chip-tone="messung">Conversion-Messung</li>
+					</ul>
+
+					<div class="ausgang">
+						<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cta_lp_offer_hero_project" data-track-category="lead_gen" data-track-section="lp_hero">Landingpage anfragen <span class="pf" aria-hidden="true">→</span></a>
+						<a class="tun still" href="#umfang" data-track-action="lp_offer_hero_to_scope" data-track-category="navigation" data-track-section="lp_hero">Was im Preis steckt</a>
+					</div>
+					<p class="mono lp-hero-meta"><?php echo esc_html( $price ); ?> netto Festpreis · Text inklusive · <?php echo esc_html( $response ); ?></p>
+				</div>
+
+				<aside class="tafel lp-hero-panel" aria-label="Festpreis-Produkt auf einen Blick">
+					<div class="lp-hero-panel__head">
+						<p class="mono lp-hero-panel__kicker">Festpreis-Produkt · Eine Seite</p>
+						<span data-chip-tone="bau">Einmalpreis</span>
+					</div>
+					<div class="lp-hero-panel__price">
+						<p class="lp-hero-panel__amount zahl"><strong><?php echo esc_html( $price_amount ); ?></strong><?php if ( '' !== $price_unit ) : ?><span><?php echo esc_html( $price_unit ); ?></span><?php endif; ?></p>
+						<p class="lp-hero-panel__sub">netto, fest vereinbart vor dem Start</p>
+					</div>
+					<ul class="lp-hero-panel__facts" role="list">
+						<?php foreach ( $price_facts as $fact ) : ?>
+							<li><?php echo esc_html( $fact ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+					<ul class="lp-hero-panel__flow" aria-hidden="true">
+						<li data-chip-tone="qualitaet">01 Auftakt</li>
+						<li data-chip-tone="bau">02 Text</li>
+						<li data-chip-tone="bau">03 Umsetzung</li>
+						<li data-chip-tone="vertrieb">04 Abnahme</li>
+					</ul>
+					<div class="lp-hero-panel__person">
+						<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/hasim-portrait-office-440x550.webp' ); ?>" alt="Haşim Üner, WordPress-Entwickler für Landingpages" width="440" height="550" fetchpriority="high" decoding="async">
+						<div>
+							<strong>Haşim Üner</strong>
+							<span>Konzept, Text, Umsetzung und Abnahme persönlich</span>
+						</div>
+					</div>
+					<p class="lp-hero-panel__note">Anfrage ist noch keine Buchung · Antwort <?php echo esc_html( $response_window ); ?>.</p>
+				</aside>
 			</div>
-			<p class="mono"><?php echo esc_html( $price ); ?> netto Festpreis · Text inklusive · <?php echo esc_html( $response ); ?></p>
 
 			<div class="lp-produktvergleich" aria-label="Website und Landingpage einordnen">
-				<p><b>Website ab <?php echo esc_html( $website_price ); ?> netto</b><br>Grundsystem und erste Hauptseite; Texterstellung optional.</p>
-				<p><b>Landingpage für <?php echo esc_html( $price ); ?> netto</b><br>Eine Angebotsseite; Konzept und Text sind enthalten.</p>
+				<p class="lp-produktvergleich__item"><b>Website ab <?php echo esc_html( $website_price ); ?> netto</b><br>Grundsystem und erste Hauptseite; Texterstellung optional.</p>
+				<p class="lp-produktvergleich__item lp-produktvergleich__item--aktiv"><b>Landingpage für <?php echo esc_html( $price ); ?> netto</b><br>Eine Angebotsseite; Konzept und Text sind enthalten.</p>
 			</div>
-			<p class="lp-kurzinfo">Sie liefern Fakten, Bilder und Freigaben. Anzeigenbetreuung, CRM-Anbindung und ein neues vollständiges Tracking-Setup sind separat.</p>
-			<p class="lp-nebenweg">Für Agenturen: <a class="satzlink" href="<?php echo esc_url( $whitelabel_url ); ?>" data-track-action="lp_offer_hero_whitelabel" data-track-category="navigation" data-track-section="lp_hero">Umsetzung unter Ihrem Namen</a></p>
+			<div class="lp-hero-foot">
+				<p class="lp-kurzinfo">Sie liefern Fakten, Bilder und Freigaben. Anzeigenbetreuung, CRM-Anbindung und ein neues vollständiges Tracking-Setup sind separat.</p>
+				<p class="lp-nebenweg">Für Agenturen: <a class="satzlink" href="<?php echo esc_url( $whitelabel_url ); ?>" data-track-action="lp_offer_hero_whitelabel" data-track-category="navigation" data-track-section="lp_hero">Umsetzung unter Ihrem Namen</a></p>
+			</div>
 		</div>
 	</header>
 
@@ -240,7 +293,10 @@ get_header();
 						<?php foreach ( $scope as $i => $item ) : ?>
 							<li>
 								<span class="nr" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
-								<h3><?php echo esc_html( $item['title'] ); ?></h3>
+								<div class="angebot-posten__head">
+									<h3><?php echo esc_html( $item['title'] ); ?></h3>
+									<span class="angebot-posten__tag" data-chip-tone="<?php echo esc_attr( $item['tone'] ); ?>"><?php echo esc_html( $item['tag'] ); ?></span>
+								</div>
 								<p><?php echo esc_html( $item['summary'] ); ?></p>
 								<details class="lp-details lp-lieferdetail"><summary><?php echo esc_html( $item['label'] ); ?></summary><p><?php echo esc_html( $item['detail'] ); ?></p></details>
 							</li>

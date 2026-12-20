@@ -1,28 +1,243 @@
 /* Landingpage-Angebot: Delta auf system.css.
-   Preisvergleich und fünf Liefergruppen bleiben sichtbar. Native Details
-   enthalten Leistungsgrenzen, Ablauf und technische Vertiefungen.
-   Farben, Schriften und Abstände kommen aus dem Gutachten-System. */
+   Zweispaltige Hero-Bühne mit Festpreis-Tafel, Produktvergleich und fünf
+   Liefergruppen bleiben sichtbar. Native Details enthalten Leistungsgrenzen,
+   Ablauf und technische Vertiefungen. Farben, Schriften und Abstände kommen
+   ausschließlich aus dem Gutachten-System. */
+
+/* ══ Hero-Bühne ═══════════════════════════════════════════════ */
+
+.lp-offer-page .lp-hero-grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .lp-offer-page .lp-hero-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(21rem, 0.88fr);
+  }
+}
+
+.lp-offer-page .lp-hero-main {
+  min-width: 0;
+}
+
+.lp-offer-page .lp-hero-main h1 {
+  max-width: 16ch;
+}
+
+.lp-offer-page .lp-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  max-width: 23rem;
+  list-style: none;
+  margin: var(--s3) 0 0;
+  padding: 0;
+}
+
+.lp-offer-page .lp-hero-main .ausgang {
+  margin-top: var(--s3);
+}
+
+.lp-offer-page .lp-hero-meta {
+  margin-top: var(--s2);
+}
+
+/* ══ Hero-Tafel rechts ════════════════════════════════════════ */
+
+.lp-offer-page .lp-hero-panel {
+  min-width: 0;
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s3);
+  border: 1px solid color-mix(in srgb, var(--stempel) 32%, var(--haar));
+  border-top: 3px solid var(--stempel);
+  border-radius: var(--r1);
+  background-image: radial-gradient(65% 75% at 92% 0%, color-mix(in srgb, var(--stempel) 16%, transparent), transparent 70%);
+  box-shadow: 0 20px 44px -26px color-mix(in srgb, var(--papier) 45%, transparent);
+}
+
+.lp-offer-page .lp-hero-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.lp-offer-page .lp-hero-panel__kicker {
+  color: var(--stempel);
+  letter-spacing: 0.12em;
+}
+
+.lp-offer-page .lp-hero-panel__price {
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--haar);
+}
+
+.lp-offer-page .lp-hero-panel__amount {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s0);
+  margin: 0;
+  font-family: var(--serif-display);
+  font-size: clamp(2.8rem, 2.2rem + 1.8vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--tinte);
+}
+
+.lp-offer-page .lp-hero-panel__amount strong {
+  font-weight: 500;
+}
+
+.lp-offer-page .lp-hero-panel__amount span {
+  font-size: 0.5em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--stempel);
+}
+
+.lp-offer-page .lp-hero-panel__sub {
+  margin-top: var(--s0);
+  font-size: var(--grad-klein);
+  line-height: 1.45;
+  color: var(--grau);
+}
+
+.lp-offer-page .lp-hero-panel__facts {
+  display: grid;
+  gap: var(--s1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-offer-page .lp-hero-panel__facts li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 var(--s3);
+  font-size: var(--grad-klein);
+  line-height: 1.45;
+  color: var(--tinte);
+}
+
+.lp-offer-page .lp-hero-panel__facts li::before {
+  content: "";
+  position: absolute;
+  top: 0.28em;
+  left: 0.15rem;
+  width: 0.4rem;
+  height: 0.72rem;
+  border-right: 1.5px solid var(--stempel);
+  border-bottom: 1.5px solid var(--stempel);
+  transform: rotate(45deg);
+}
+
+.lp-offer-page .lp-hero-panel__flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s0);
+  list-style: none;
+  margin: 0;
+  padding: var(--s2) 0 0;
+  border-top: 1px solid var(--haar);
+}
+
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .lp-offer-page .lp-hero-panel__flow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    gap: var(--s0) var(--s1);
+  }
+}
+
+.lp-offer-page .lp-hero-panel__person {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: var(--s2);
+  align-items: center;
+  padding-top: var(--s2);
+  border-top: 1px solid var(--haar);
+}
+
+.lp-offer-page .lp-hero-panel__person img {
+  display: block;
+  width: 3.25rem;
+  height: 4rem;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+}
+
+.lp-offer-page .lp-hero-panel__person strong {
+  display: block;
+  font-size: var(--grad-klein);
+  font-weight: 600;
+  color: var(--tinte);
+}
+
+.lp-offer-page .lp-hero-panel__person span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--grad-klein);
+  line-height: 1.4;
+  color: var(--grau);
+}
+
+.lp-offer-page .lp-hero-panel__note {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--mono-m);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--matt);
+}
+
+/* ══ Produktvergleich & Fußzeile im Hero ══════════════════════ */
 
 .lp-offer-page .lp-produktvergleich {
   display: grid;
   gap: var(--s2);
-  max-inline-size: calc(var(--satz) + var(--marg));
-  margin-block-start: var(--s3);
-  padding-block: var(--s2);
-  border-block: 1px solid var(--haar);
+  max-inline-size: none;
+  margin-block-start: var(--s4);
+  padding: 0;
+  border: 0;
 }
 
+.lp-offer-page .lp-produktvergleich__item,
 .lp-offer-page .lp-produktvergleich p {
   margin: 0;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  background: var(--zone);
   font-size: var(--grad-text);
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--grau);
+}
+
+.lp-offer-page .lp-produktvergleich__item--aktiv {
+  border-top: 2px solid var(--stempel);
+  background: var(--papier);
 }
 
 .lp-offer-page .lp-produktvergleich b { color: var(--tinte); }
 
 @media (min-width: 640px) {
   .lp-offer-page .lp-produktvergleich { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.lp-offer-page .lp-hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s1) var(--s3);
+  margin-block-start: var(--s2);
 }
 
 .lp-offer-page .lp-kurzinfo {
@@ -39,13 +254,27 @@
   color: var(--grau);
 }
 
+.lp-offer-page .lp-hero-foot .lp-kurzinfo,
+.lp-offer-page .lp-hero-foot .lp-nebenweg {
+  margin-block-start: 0;
+}
+
+/* ══ Tafel: Umfang & Preis ════════════════════════════════════ */
+
 .lp-offer-page .angebot {
   container: angebot / inline-size;
   padding: var(--s3);
+  border: 1px solid color-mix(in srgb, var(--stempel) 26%, var(--haar));
+  border-top: 3px solid var(--stempel);
+  background-image: radial-gradient(55% 45% at 95% 0%, color-mix(in srgb, var(--stempel) 12%, transparent), transparent 72%);
 }
 
 @media (min-width: 640px) {
   .lp-offer-page .angebot { padding: var(--s5); }
+}
+
+.lp-offer-page .abschluss .tafel {
+  border-top: 3px solid var(--stempel);
 }
 
 /* ══ Kopf: Titel links, Preiskarte rechts ═════════════════════ */
@@ -72,11 +301,7 @@
   .lp-offer-page .angebot-preis { max-width: none; }
 }
 
-/* ══ Preiskarte ═══════════════════════════════════════════════
-   Eine Fläche eine Stufe heller als die Tafel, Haarlinie statt
-   Schatten, eine Kante in Orange als einziges Signal. Schmal bleibt
-   sie auf Kartenbreite, statt als Balken über die ganze Tafel zu
-   laufen. */
+/* ══ Preiskarte ═══════════════════════════════════════════════ */
 
 .lp-offer-page .angebot-preis {
   display: flex;
@@ -132,7 +357,6 @@
   line-height: 1.4;
 }
 
-/* Der Haken sitzt auf der Mitte der ersten Zeile, nicht der Zeilenbox. */
 .lp-offer-page .angebot-preis .haken li::before {
   content: "";
   position: absolute;
@@ -160,12 +384,7 @@
   color: var(--matt);
 }
 
-/* ══ Raster: fünf Liefergruppen ══════════════════════════════
-   Die obere Linie ist die kräftige des Systems (--strich), die Zeilen
-   darunter tragen Haarlinien. Spalten trennt ein Zwischenraum, keine
-   Linie; dadurch bleibt das Raster auch bei ungerader Zahl ruhig.
-   Eng (Handy) steht der Text unter Nummer und Titel auf voller Breite,
-   erst ab 30rem rückt er unter den Titel ein. */
+/* ══ Raster: fünf Liefergruppen ══════════════════════════════ */
 
 .lp-offer-page .angebot-posten {
   display: grid;
@@ -188,7 +407,7 @@
 .lp-offer-page .angebot-posten .nr {
   grid-column: 1;
   grid-row: 1;
-  padding-top: 0.3em;
+  padding-top: 0.25em;
   font-family: var(--mono);
   font-size: var(--mono-l);
   letter-spacing: 0.04em;
@@ -196,8 +415,16 @@
   font-variant-numeric: tabular-nums;
 }
 
-.lp-offer-page .angebot-posten h3 {
+.lp-offer-page .angebot-posten__head {
   grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s0) var(--s1);
+}
+
+.lp-offer-page .angebot-posten h3 {
   letter-spacing: -0.015em;
   line-height: 1.2;
 }
@@ -242,6 +469,7 @@
   font-weight: 600;
   line-height: 1.5;
   color: var(--tinte);
+  transition: color var(--t-mikro) var(--ease-weich);
 }
 
 .lp-offer-page .lp-details > summary:focus-visible {
@@ -270,8 +498,21 @@
   .lp-offer-page .lp-lieferdetail { grid-column: 2; }
 }
 
-.lp-offer-page .lp-weitere-belege,
-.lp-offer-page .lp-vertiefungen { margin-block-start: var(--s3); }
+.lp-offer-page .lp-weitere-belege {
+  margin-block-start: var(--s3);
+}
+
+.lp-offer-page .lp-vertiefungen {
+  margin-block-start: var(--s3);
+  padding-inline: var(--s3);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  background: var(--papier);
+}
+
+.lp-offer-page .lp-vertiefungen > .lp-details:first-child {
+  border-block-start: 0;
+}
 
 .lp-offer-page .lp-weitere-belege > .protokoll,
 .lp-offer-page .lp-details > .protokoll { margin-block-end: var(--s3); }
@@ -285,3 +526,9 @@
 }
 
 .lp-offer-page .lp-grenzen li { margin-block: var(--s0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-offer-page .lp-details > summary {
+    transition: none;
+  }
+}

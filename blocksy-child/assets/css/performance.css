@@ -1,10 +1,331 @@
 /* =========================================
    PERFORMANCE MARKETING — /performance-marketing/
    Seitendelta auf dem Gutachten-System (system.css).
-   Seit 2026-09-22 ersetzt diese Datei das alte .pm-page-Layout (NX-Tokens);
-   alle Bausteine kommen aus system.css, hier stehen nur Abstände im Kopf.
+   Zweispaltige Hero-Bühne mit Reihenfolge-Tafel, lesbare Posten-Listen
+   und kompakter Beleg-Streifen — ausschließlich mit System-Tokens.
    ========================================= */
 
-.perf-page .kopfteil .mono { margin-top: var(--s2); }
-.perf-page .kopfteil .meta { margin-top: var(--s4); }
-.perf-page .tafel .ausgang { flex-wrap: wrap; gap: var(--s1) var(--s3); }
+/* ══ Hero-Bühne ═══════════════════════════════════════════════ */
+
+.perf-page .perf-hero-grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .perf-page .perf-hero-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(21rem, 0.88fr);
+  }
+}
+
+.perf-page .perf-hero-main {
+  min-width: 0;
+}
+
+.perf-page .perf-hero-main h1 {
+  max-width: 17ch;
+}
+
+.perf-page .perf-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  max-width: 28rem;
+  list-style: none;
+  margin: var(--s3) 0 0;
+  padding: 0;
+}
+
+.perf-page .perf-hero-main .ausgang {
+  margin-top: var(--s3);
+}
+
+.perf-page .kopfteil .mono,
+.perf-page .perf-hero-meta {
+  margin-top: var(--s2);
+}
+
+/* ══ Reihenfolge-Tafel im Hero ════════════════════════════════ */
+
+.perf-page .perf-hero-panel {
+  min-width: 0;
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s3);
+  border: 1px solid color-mix(in srgb, var(--stempel) 32%, var(--haar));
+  border-top: 3px solid var(--stempel);
+  border-radius: var(--r1);
+  background-image: radial-gradient(65% 75% at 92% 0%, color-mix(in srgb, var(--stempel) 16%, transparent), transparent 70%);
+  box-shadow: 0 20px 44px -26px color-mix(in srgb, var(--papier) 45%, transparent);
+}
+
+.perf-page .perf-hero-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.perf-page .kopfteil .perf-hero-panel__kicker {
+  margin-top: 0;
+  color: var(--stempel);
+  letter-spacing: 0.12em;
+}
+
+.perf-page .perf-hero-steps {
+  display: grid;
+  gap: var(--s1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.perf-page .perf-hero-steps li {
+  display: grid;
+  gap: 0.3rem;
+  padding: var(--s2);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  background: var(--zone);
+}
+
+.perf-page .perf-hero-step__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.perf-page .perf-hero-step__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.perf-page .perf-hero-step__nr {
+  font-family: var(--mono);
+  font-size: var(--mono-m);
+  font-variant-numeric: tabular-nums;
+  color: var(--matt);
+}
+
+.perf-page .perf-hero-step__price {
+  font-family: var(--mono);
+  font-size: var(--mono-m);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--stempel);
+}
+
+.perf-page .perf-hero-steps strong {
+  font-family: var(--serif-display);
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--tinte);
+}
+
+.perf-page .perf-hero-step__sub {
+  font-size: var(--grad-klein);
+  line-height: 1.45;
+  color: var(--grau);
+}
+
+.perf-page .perf-hero-panel__person {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: var(--s2);
+  align-items: center;
+  padding-top: var(--s2);
+  border-top: 1px solid var(--haar);
+}
+
+.perf-page .perf-hero-panel__person img {
+  display: block;
+  width: 3.25rem;
+  height: 4rem;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+}
+
+.perf-page .perf-hero-panel__person strong {
+  display: block;
+  font-size: var(--grad-klein);
+  font-weight: 600;
+  color: var(--tinte);
+}
+
+.perf-page .perf-hero-panel__person span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--grad-klein);
+  line-height: 1.4;
+  color: var(--grau);
+}
+
+.perf-page .perf-hero-panel__note {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--mono-m);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--matt);
+}
+
+.perf-page .perf-hero-panel__link {
+  color: var(--stempel);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--stempel) 55%, transparent);
+  text-underline-offset: 0.2em;
+  transition: color var(--t-mikro) var(--ease-weich), text-decoration-color var(--t-mikro) var(--ease-weich);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .perf-page .perf-hero-panel__link:hover {
+    color: var(--tinte);
+    text-decoration-color: var(--tinte);
+  }
+}
+
+/* ══ Gerahmte Meta-Zeile unter dem Hero ═══════════════════════ */
+
+.perf-page .kopfteil .meta {
+  margin-top: var(--s4);
+  border: 1px solid var(--haar);
+  border-top: 2px solid color-mix(in srgb, var(--tinte) 24%, var(--haar));
+  border-radius: var(--r1);
+  background: var(--papier);
+  overflow: hidden;
+}
+
+.perf-page .kopfteil .meta dl > div {
+  padding: var(--s2);
+}
+
+@media (max-width: 480px) {
+  .perf-page .kopfteil .meta dl {
+    grid-template-columns: 1fr;
+  }
+
+  .perf-page .kopfteil .meta dl > div {
+    border-right: 0;
+  }
+
+  .perf-page .kopfteil .meta dl > div:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* ══ Lesbare Posten-Listen (Diagnose, Vorgehen, Umfang) ═══════ */
+
+.perf-page .perf-list,
+.perf-page .perf-order-list,
+.perf-page .perf-scope-list {
+  margin-top: var(--s3);
+  border-top: 1px solid var(--strich);
+}
+
+.perf-page .protokoll.posten .z {
+  grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr);
+  align-items: start;
+  padding-block: var(--s2);
+}
+
+.perf-page .protokoll.posten .z span[data-chip-tone] {
+  justify-self: start;
+  align-self: start;
+  width: fit-content;
+  padding: 4px 8px;
+  color: var(--tinte);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .perf-page .protokoll.posten .z {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s1);
+  }
+}
+
+/* ══ Tafeln & Beleg-Streifen ══════════════════════════════════ */
+
+.perf-page #reihenfolge .tafel,
+.perf-page .abschluss .tafel {
+  border: 1px solid color-mix(in srgb, var(--stempel) 26%, var(--haar));
+  border-top: 3px solid var(--stempel);
+}
+
+.perf-page #reihenfolge .tafel {
+  background-image: radial-gradient(55% 45% at 95% 0%, color-mix(in srgb, var(--stempel) 12%, transparent), transparent 72%);
+}
+
+.perf-page .tafel .ausgang {
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+}
+
+.perf-page .perf-proof-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: var(--s3) 0 0;
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--stempel);
+  border-radius: var(--r1);
+  overflow: hidden;
+  background: var(--zone);
+}
+
+.perf-page .perf-proof-metrics > div {
+  display: grid;
+  gap: var(--s0);
+  align-content: start;
+  padding: var(--s2);
+}
+
+.perf-page .perf-proof-metrics > div + div {
+  border-left: 1px solid var(--haar);
+}
+
+.perf-page .perf-proof-metrics dt {
+  font-family: var(--mono);
+  font-size: var(--mono-m);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--matt);
+}
+
+.perf-page .perf-proof-metrics dd {
+  margin: 0;
+  font-size: var(--grad-text);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--tinte);
+}
+
+.perf-page .perf-proof-metrics dd.zahl {
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  font-weight: 500;
+  color: var(--stempel);
+}
+
+@media (max-width: 640px) {
+  .perf-page .perf-proof-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .perf-page .perf-proof-metrics > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--haar);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perf-page .perf-hero-panel__link {
+    transition: none;
+  }
+}

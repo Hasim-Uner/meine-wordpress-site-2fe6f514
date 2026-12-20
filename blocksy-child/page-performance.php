@@ -81,25 +81,78 @@ $cpl_before      = hu_e3_metric( 'cpl_before' );
 $cpl_after       = hu_e3_metric( 'cpl_after' );
 $lead_count      = hu_e3_metric( 'lead_count' );
 $timeframe       = hu_e3_metric( 'timeframe', 'display_dative' );
+$timeframe_nom   = hu_e3_metric( 'timeframe' );
 
 get_header();
 ?>
 
 <div id="performance-content" class="doku perf-page" data-track-page="performance_marketing">
-	<header class="kopfteil" data-track-section="perf_hero">
+	<header class="kopfteil perf-hero-stage" data-track-section="perf_hero">
 		<div class="blatt">
-			<p class="gegenstand">Performance Marketing · B2B · Google Ads &amp; Meta</p>
-			<h1>Performance Marketing für B2B: erst die Messung, dann das Budget.</h1>
-			<p class="aufriss">
-				<span class="erst">Klicks sind selten das Problem.</span>
-				Wenn Google Ads oder Meta Anfragen liefern, mit denen der Vertrieb nichts anfangen kann, liegt es meist an dem, was als Conversion zählt, und an der Seite hinter dem Klick. Beides baue ich so, dass die Kampagne auf echte Anfragen optimiert.
-			</p>
+			<div class="perf-hero-grid">
+				<div class="perf-hero-main">
+					<p class="gegenstand">Performance Marketing · B2B · Google Ads &amp; Meta</p>
+					<h1>Performance Marketing für B2B: erst die Messung, dann das Budget.</h1>
+					<p class="aufriss">
+						<span class="erst">Klicks sind selten das Problem.</span>
+						Wenn Google Ads oder Meta Anfragen liefern, mit denen der Vertrieb nichts anfangen kann, liegt es meist an dem, was als Conversion zählt, und an der Seite hinter dem Klick. Beides baue ich so, dass die Kampagne auf echte Anfragen optimiert.
+					</p>
 
-			<div class="ausgang">
-				<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cta_perf_hero_project" data-track-category="lead_gen" data-track-section="perf_hero">Ausgangslage prüfen lassen <span class="pf" aria-hidden="true">→</span></a>
-				<a class="tun still" href="#reihenfolge" data-track-action="perf_hero_to_order" data-track-category="navigation" data-track-section="perf_hero">Vorgehen ansehen</a>
+					<ul class="perf-hero-chips" aria-hidden="true">
+						<li data-chip-tone="messung">GA4 &amp; Server-Side</li>
+						<li data-chip-tone="bau">Landingpage &amp; Formular</li>
+						<li data-chip-tone="vertrieb">Google Ads &amp; Meta</li>
+						<li data-chip-tone="qualitaet">CRM-Rücksignale</li>
+					</ul>
+
+					<div class="ausgang">
+						<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cta_perf_hero_project" data-track-category="lead_gen" data-track-section="perf_hero">Ausgangslage prüfen lassen <span class="pf" aria-hidden="true">→</span></a>
+						<a class="tun still" href="#reihenfolge" data-track-action="perf_hero_to_order" data-track-category="navigation" data-track-section="perf_hero">Vorgehen ansehen</a>
+					</div>
+					<p class="mono perf-hero-meta"><?php echo esc_html( $response ); ?> · Messung ab <?php echo esc_html( $tracking_price ); ?> netto · jeder Schritt einzeln beauftragbar</p>
+				</div>
+
+				<aside class="tafel perf-hero-panel" aria-label="Vorgehen und Einstiegspreise im Überblick">
+					<div class="perf-hero-panel__head">
+						<p class="mono perf-hero-panel__kicker">Reihenfolge · Einzeln beauftragbar</p>
+						<span data-chip-tone="messung">Erst Signal</span>
+					</div>
+					<ol class="perf-hero-steps">
+						<li>
+							<div class="perf-hero-step__top">
+								<span class="perf-hero-step__meta"><span class="perf-hero-step__nr">01</span><span data-chip-tone="messung">Messung</span></span>
+								<span class="perf-hero-step__price zahl">ab <?php echo esc_html( $tracking_price ); ?></span>
+							</div>
+							<strong>Saubere Conversion-Signale</strong>
+							<span class="perf-hero-step__sub">GA4, Tag Manager, Consent Mode &amp; Ads-Import</span>
+						</li>
+						<li>
+							<div class="perf-hero-step__top">
+								<span class="perf-hero-step__meta"><span class="perf-hero-step__nr">02</span><span data-chip-tone="bau">Zielseite</span></span>
+								<span class="perf-hero-step__price zahl"><?php echo esc_html( $landing_price ); ?></span>
+							</div>
+							<strong>Landingpage &amp; Formular</strong>
+							<span class="perf-hero-step__sub">Löst das Anzeigenversprechen ohne Bruch ein</span>
+						</li>
+						<li>
+							<div class="perf-hero-step__top">
+								<span class="perf-hero-step__meta"><span class="perf-hero-step__nr">03</span><span data-chip-tone="vertrieb">Budget</span></span>
+								<span class="perf-hero-step__price">nach Umfang</span>
+							</div>
+							<strong>Google Ads &amp; Meta steuern</strong>
+							<span class="perf-hero-step__sub">Skalieren erst, wenn echte Anfragen zählen</span>
+						</li>
+					</ol>
+					<div class="perf-hero-panel__person">
+						<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/hasim-portrait-office-440x550.webp' ); ?>" alt="Haşim Üner, Freelancer für Tracking, Landingpages und B2B-Performance" width="440" height="550" fetchpriority="high" decoding="async">
+						<div>
+							<strong>Haşim Üner</strong>
+							<span>Messung, Zielseite und Einschätzung persönlich</span>
+						</div>
+					</div>
+					<p class="perf-hero-panel__note">Konten, Tag Manager &amp; Daten bleiben bei Ihnen · <a class="perf-hero-panel__link" href="#beleg" data-track-action="perf_hero_to_proof" data-track-category="navigation" data-track-section="perf_hero">Zum dokumentierten Fall →</a></p>
+				</aside>
 			</div>
-			<p class="mono"><?php echo esc_html( $response ); ?> · Messung ab <?php echo esc_html( $tracking_price ); ?> netto · jeder Schritt einzeln beauftragbar</p>
 
 			<div class="meta" aria-label="Vorgehen im Überblick">
 				<dl>
@@ -119,7 +172,7 @@ get_header();
 				<p class="mono stempelfarbe">Wenn Kampagnen laufen, aber der Vertrieb nichts davon hat</p>
 				<h2 class="kopf">Die Kampagne wird besser. Nur in die falsche Richtung.</h2>
 				<p class="vorspann">Google Ads und Meta optimieren auf das, was als <?php echo nexus_glossary_link( 'conversion', 'Conversion' ); ?> gemeldet wird. Zählt jedes abgeschickte Formular gleich viel, lernt der Algorithmus, günstige Kontakte einzukaufen statt passender Projektanfragen. Mehr Budget verstärkt diesen Fehler, es korrigiert ihn nicht.</p>
-				<div class="protokoll" aria-label="Typische Ursachen">
+				<div class="protokoll posten perf-list" aria-label="Typische Ursachen">
 					<div class="z"><span>01</span><b>Das Konto meldet Conversions, der Vertrieb sieht keine passenden Anfragen.</b></div>
 					<div class="z"><span>02</span><b>Newsletter, Kontaktformular und Projektanfrage lösen dasselbe Signal aus.</b></div>
 					<div class="z"><span>03</span><b>Nach dem Consent-Banner fehlen Conversions oder werden doppelt gezählt.</b></div>
@@ -138,10 +191,10 @@ get_header();
 					<p class="mono stempelfarbe">Messung → Zielseite → Budget</p>
 					<h2 class="kopf">Drei Schritte, in dieser Reihenfolge.</h2>
 					<p class="vorspann">Jeder Schritt ist einzeln beauftragbar. Wenn nur die Signale klemmen, braucht es keine neue Landingpage – und wenn die Messung stimmt, keinen neuen Tracking-Umbau.</p>
-					<div class="protokoll" aria-label="Vorgehen in drei Schritten">
-						<div class="z"><span>01 · Messung</span><b>Messplan, GA4 und Google Tag Manager, <?php echo nexus_glossary_link( 'consent-mode', 'Consent Mode' ); ?>, Conversion-Import in Google Ads und Meta. Bei Bedarf Server-Side und Rücksignale aus dem CRM.</b></div>
-						<div class="z"><span>02 · Zielseite</span><b>Landingpage und Formular in WordPress, die das Versprechen der Anzeige ohne Bruch in eine Anfrage überführen – mit Qualifizierung statt Masse.</b></div>
-						<div class="z"><span>03 · Budget</span><b>Kampagnen in Google Ads und Meta dort, wo sie an WordPress, Tracking und Conversion hängen. Skaliert wird, wenn die Signale belastbar sind.</b></div>
+					<div class="protokoll posten perf-order-list" aria-label="Vorgehen in drei Schritten">
+						<div class="z"><span data-chip-tone="messung">01 · Messung</span><b>Messplan, GA4 und Google Tag Manager, <?php echo nexus_glossary_link( 'consent-mode', 'Consent Mode' ); ?>, Conversion-Import in Google Ads und Meta. Bei Bedarf Server-Side und Rücksignale aus dem CRM.</b></div>
+						<div class="z"><span data-chip-tone="bau">02 · Zielseite</span><b>Landingpage und Formular in WordPress, die das Versprechen der Anzeige ohne Bruch in eine Anfrage überführen – mit Qualifizierung statt Masse.</b></div>
+						<div class="z"><span data-chip-tone="vertrieb">03 · Budget</span><b>Kampagnen in Google Ads und Meta dort, wo sie an WordPress, Tracking und Conversion hängen. Skaliert wird, wenn die Signale belastbar sind.</b></div>
 					</div>
 					<div class="ausgang">
 						<a class="textlink" href="<?php echo esc_url( $tracking_url ); ?>" data-track-action="perf_to_tracking_setup" data-track-category="navigation" data-track-section="perf_order">Tracking-Setup im Detail</a>
@@ -160,12 +213,12 @@ get_header();
 				<p class="mono stempelfarbe">Was dazugehört – und was nicht</p>
 				<h2 class="kopf">Kampagnen dort, wo sie an Ihrer Website hängen.</h2>
 				<p class="vorspann">Ich arbeite an der Stelle, an der Anzeige, Website und Vertrieb zusammenkommen. Kampagnenbetreuung gehört dazu, soweit sie an WordPress, Tracking und Conversion hängt – nicht als Mediaplanung für jedes Budget.</p>
-				<div class="protokoll" aria-label="Umfang">
-					<div class="z"><span>Dazu</span><b>Conversion-Messung, Consent und Conversion-Import in Google Ads und Meta</b></div>
-					<div class="z"><span>Dazu</span><b>Landingpages und Formulare in WordPress, inklusive Qualifizierung</b></div>
-					<div class="z"><span>Dazu</span><b>Google Ads und Meta Ads im B2B-Kontext, abgestimmt auf Messung und Zielseite</b></div>
-					<div class="z"><span>Dazu</span><b>Rücksignale aus dem CRM, wenn Leadqualität statt Formularanzahl zählen soll</b></div>
-					<div class="z"><span>Nicht dazu</span><b>Mediaplanung für große Multi-Markt-Budgets, Kreativproduktion für Bewegtbild, Marktplatz-Werbung</b></div>
+				<div class="protokoll posten perf-scope-list" aria-label="Umfang">
+					<div class="z"><span data-chip-tone="vertrieb">Dazu</span><b>Conversion-Messung, Consent und Conversion-Import in Google Ads und Meta</b></div>
+					<div class="z"><span data-chip-tone="vertrieb">Dazu</span><b>Landingpages und Formulare in WordPress, inklusive Qualifizierung</b></div>
+					<div class="z"><span data-chip-tone="vertrieb">Dazu</span><b>Google Ads und Meta Ads im B2B-Kontext, abgestimmt auf Messung und Zielseite</b></div>
+					<div class="z"><span data-chip-tone="vertrieb">Dazu</span><b>Rücksignale aus dem CRM, wenn Leadqualität statt Formularanzahl zählen soll</b></div>
+					<div class="z"><span data-chip-tone="qualitaet">Nicht dazu</span><b>Mediaplanung für große Multi-Markt-Budgets, Kreativproduktion für Bewegtbild, Marktplatz-Werbung</b></div>
 				</div>
 				<?php
 				get_template_part(
@@ -205,6 +258,20 @@ get_header();
 					);
 					?>
 				</p>
+				<dl class="perf-proof-metrics" aria-label="Kennzahlen des dokumentierten Falls">
+					<div>
+						<dt>Anfragekosten</dt>
+						<dd class="zahl"><?php echo esc_html( $cpl_before ); ?> → <?php echo esc_html( $cpl_after ); ?></dd>
+					</div>
+					<div>
+						<dt>Anfragen · <?php echo esc_html( $timeframe_nom ); ?></dt>
+						<dd class="zahl"><?php echo esc_html( $lead_count ); ?></dd>
+					</div>
+					<div>
+						<dt>Zusammenspiel</dt>
+						<dd>Messung, Landingpage, Kampagne &amp; CRM</dd>
+					</div>
+				</dl>
 				<div class="ausgang">
 					<a class="textlink" href="<?php echo esc_url( $case_url ); ?>" data-track-action="perf_proof_case" data-track-category="proof" data-track-section="perf_proof">Fallstudie und Herleitung ansehen</a>
 					<a class="textlink" href="<?php echo esc_url( $references_url ); ?>" data-track-action="perf_proof_references" data-track-category="proof" data-track-section="perf_proof">Weitere Projekte und Referenzen</a>
