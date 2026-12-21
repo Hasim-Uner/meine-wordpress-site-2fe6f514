@@ -322,6 +322,15 @@ footer a{text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){.auf{opacity:1;transform:none;transition:none}#assistent,.as-knopf{transition:none}html{scroll-behavior:auto}}
 
 @media(max-width:40rem){.label .tr{display:none}.label .z2{display:block}}
+.fuss-wertung{display:flex;align-items:center;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:clamp(1.2rem,3vw,2.5rem);text-decoration:none;color:var(--papier);padding-bottom:var(--s4);margin-bottom:var(--s4);border-bottom:1px solid var(--linie)}
+.fw-note{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(4.5rem,11vw,8rem);line-height:.8;letter-spacing:-.03em}
+.fw-text{display:grid;gap:.45rem}
+footer{padding-bottom:6rem}
+@media(max-width:40rem){.fuss-wertung{flex-direction:column;align-items:flex-start}}
+.fw-text i{font-style:normal;color:#e8b64c;letter-spacing:.2em;font-size:1rem}
+.fw-text b{font-weight:600;font-size:clamp(1.15rem,2.4vw,1.9rem);letter-spacing:-.02em;line-height:1.15;color:var(--papier)}
+.fw-text small{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--nebel)}
+.fuss-wertung:hover b{text-decoration:underline;text-decoration-color:var(--rot);text-underline-offset:6px}
 /* Datenebene (nur Entwurf) */
 .daten-knopf{position:fixed;right:1rem;top:5.4rem;z-index:30;background:var(--papier);color:var(--tinte);border:1px solid var(--tinte);font:600 .62rem Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:.65rem .85rem;cursor:pointer}
 @media(max-width:61.99rem){.daten-knopf{position:absolute}}
@@ -600,6 +609,10 @@ footer a{text-underline-offset:4px}
 </main>
 
 <footer>
+  <a class="wrap fuss-wertung" href="#stimmen" data-cta="fuss-wertung">
+    <span class="fw-note">5,0</span>
+    <span class="fw-text"><i aria-hidden="true">★★★★★</i><b>Über 16.000 Google-Bewertungen</b><small>Hamburg · Hannover · Bremen · ab Februar auch Berlin</small></span>
+  </a>
   <div class="wrap">
     <span>La Cocina GmbH · Koppenstraße 8 · 10243 Berlin</span>
     <span><a href="https://lacocina.de/impressum/">Impressum</a> · <a href="https://lacocina.de/datenschutz/">Datenschutz</a> · <a href="#" data-luecken>Offene Punkte ein/aus</a></span>
