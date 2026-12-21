@@ -8,6 +8,18 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Virtuelle Vorschau-Adressen und ihre Templates.
+ *
+ * @return array<string, string>
+ */
+function hu_event_demo_routes() {
+	return [
+		'la-cocina'        => 'template-event-demo.php',
+		'la-cocina/berlin' => 'template-event-berlin.php',
+	];
+}
+
+/**
  * Nur die freie Adresse übernehmen. Auch Entwürfe behalten ihren Platz.
  *
  * @param bool     $preempt Bisheriges Ergebnis.
@@ -16,9 +28,17 @@ defined( 'ABSPATH' ) || exit;
  */
 function hu_prepare_event_demo( $preempt, $query ) {
 	if ( false !== $preempt || is_admin() || wp_doing_ajax() || ! empty( $query->posts )
-		|| ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', [ 'GET', 'HEAD', 'POST' ], true )
-		|| nexus_get_current_request_path() !== wp_parse_url( home_url( '/la-cocina/' ), PHP_URL_PATH )
-		|| get_page_by_path( 'la-cocina' ) ) {
+		|| ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', [ 'GET', 'HEAD', 'POST' ], true ) ) {
+		return $preempt;
+	}
+
+	$slug = '';
+	foreach ( array_keys( hu_event_demo_routes() ) as $candidate ) {
+		if ( nexus_get_current_request_path() === wp_parse_url( home_url( '/' . $candidate . '/' ), PHP_URL_PATH ) ) {
+			$slug = $candidate;
+		}
+	}
+	if ( '' === $slug || get_page_by_path( $slug ) ) {
 		return $preempt;
 	}
 
@@ -26,7 +46,7 @@ function hu_prepare_event_demo( $preempt, $query ) {
 	$query->is_home     = false;
 	$query->is_page     = true;
 	$query->is_singular = true;
-	$query->set( 'pagename', 'la-cocina' );
+	$query->set( 'pagename', $slug );
 	$query->set( 'hu_event_preview', true );
 	unset( $query->query['error'], $query->query_vars['error'] );
 
@@ -37,7 +57,7 @@ function hu_prepare_event_demo( $preempt, $query ) {
 	nocache_headers();
 	header( 'X-Robots-Tag: noindex, nofollow', true );
 	add_filter( 'redirect_canonical', '__return_false' );
-	add_filter( 'template_include', 'hu_event_demo_template', 99 );
+	add_filter( 'template_include', 'la-cocina' === $slug ? 'hu_event_demo_template' : 'hu_event_berlin_template', 99 );
 	return true;
 }
 add_filter( 'pre_handle_404', 'hu_prepare_event_demo', 10, 2 );
@@ -45,6 +65,11 @@ add_filter( 'pre_handle_404', 'hu_prepare_event_demo', 10, 2 );
 /** @return string */
 function hu_event_demo_template() {
 	return get_stylesheet_directory() . '/template-event-demo.php';
+}
+
+/** @return string */
+function hu_event_berlin_template() {
+	return get_stylesheet_directory() . '/template-event-berlin.php';
 }
 
 /**

@@ -986,6 +986,10 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   anzeigen“. Gäste geben das Passwort pro Aufruf ein. Die Simulation nutzt
   Beispieldaten. Nach dem Deployment ausgeloggt mit und ohne Passwort prüfen,
   insbesondere bei vorgeschaltetem Cache.
+  `/la-cocina/berlin/` zeigt hinter demselben Gästepasswort den Entwurf der
+  Berliner Event-Landingpage als eigenständiges Dokument ohne Theme-Rahmen
+  (`template-event-berlin.php`, Schrift und Bilder lokal, keine Messung,
+  das Formular sendet nichts).
 
 - **Seitenanlage:** Theme-eigene Seiten stehen in `nexus_get_provisioned_pages()`
   (`inc/helpers.php`); Kontakt, Glossar und Service-Seiten haben eigene
