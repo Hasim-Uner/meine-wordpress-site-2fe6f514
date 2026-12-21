@@ -364,3 +364,60 @@ for (const [width, partial] of [
     expect(requests).toEqual([]);
   });
 }
+
+for (const [width, date, day, week] of [
+  [320, 'Donnerstag im März', 2, '16. bis 19. März'],
+  [1120, 'Freitag im April', 3, '6. bis 9. April'],
+]) {
+  test('Standorte · ' + date + ' von der Anfrage bis zur Anzahlung', async ({ page }) => {
+    const requests = [];
+    page.on('request', (request) => requests.push(request.url()));
+    await openDemo(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const press = (name) => field(name).press('Enter');
+    const row = (i) => page.locator('.week-row').nth(i);
+    const slot = (i, j) => row(i).locator('button').nth(j);
+    const berlin = row(0).locator('.load b');
+    await page.locator('[data-step="2"]').press('Enter');
+    await field('date').selectOption(date);
+    for (const action of ['forward', 'forward', 'decide', 'decide', 'compare']) await press(action);
+    await expect(field('venue-title')).toBeFocused();
+    await expect(field('week')).toContainText(week);
+    await expect(berlin).toHaveText('50 %');
+    await expect(slot(0, day)).toBeDisabled();
+    await expect(slot(0, day)).toHaveAttribute('aria-pressed', 'false');
+    await expect(field('consequence')).toContainText('8 von 16');
+    await slot(1, 1).press('Space');
+    await expect(row(1).locator('.load b')).toHaveText('100 %');
+    await expect(field('consequence')).toContainText('Hamburg ist ausgebucht');
+    await slot(1, 1).press('Space');
+    for (const action of ['back-to-story', 'online', 'team', 'compare']) await press(action);
+    await expect(berlin).toHaveText('75 %');
+    await expect(slot(0, day)).toHaveAttribute('aria-pressed', 'true');
+    await expect(field('deals')).toHaveText('1');
+    await expect(field('consequence')).toContainText('7 von 16');
+    await press('plan-ads');
+    await field('proof').check();
+    await field('slots').check();
+    await press('check-week');
+    await slot(0, day === 2 ? 3 : 2).press('Space');
+    await expect(berlin).toHaveText('100 %');
+    await expect(field('consequence')).toContainText('6 von 16');
+    await expect(field('free')).toHaveText(
+      day === 2 ? 'Frei am Freitag · Hannover' : 'Frei am Donnerstag · Hannover, Bremen',
+    );
+    await expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await press('plan-ads');
+    await expect(field('slots')).toBeDisabled();
+    await expect(field('slots')).not.toBeChecked();
+    await expect(field('status')).toHaveText('Keine freien Abende');
+    await press('check-week');
+    await press('reset-week');
+    await expect(berlin).toHaveText('75 %');
+    for (const action of ['back-to-story', 'forward', 'bill', 'deposit', 'compare']) await press(action);
+    await expect(berlin).toHaveText('75 %');
+    await press('back-to-story');
+    await expect(field('berlin-due')).toHaveText('800 €');
+    expect(requests).toEqual([]);
+  });
+}
