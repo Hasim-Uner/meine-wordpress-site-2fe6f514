@@ -946,7 +946,8 @@ footer .wrap:last-child{align-items:center}
   /* Zustand: bleibt bei Neuladen erhalten */
   const KEY = 'lc_tischkarte_v4';
   const st = Object.assign({ schritt:0, a:{} }, JSON.parse(sessionStorage.getItem(KEY) || '{}'));
-  if (motiv === 'agentur' && !st.a.wer) st.a.wer = 'agentur';
+  /* Vorbelegt, aber erst nach der Frage bestätigt: Das Motiv spricht auch Veranstalter an */
+  if (motiv === 'agentur' && !st.a.wer) { st.a.wer = 'agentur'; st.vorbelegt = true; }
   const save = () => sessionStorage.setItem(KEY, JSON.stringify(st));
   const SCHRITTE = ['gaeste','anlass','wann','wer','kontakt'];
   const startZeit = Date.now();
@@ -1059,7 +1060,7 @@ footer .wrap:last-child{align-items:center}
   };
   const zumPlaner = () => { $('#planer').scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth' }); setTimeout(() => $('.schritt.aktiv h3', flow)?.focus({preventScroll:true}), 500); };
   /* Springt zur ersten Frage, die noch offen ist */
-  const ersteOffene = () => { const a = st.a; return !a.gaeste ? 0 : !a.anlass ? 1 : !a.monat ? 2 : !a.wer ? 3 : 4; };
+  const ersteOffene = () => { const a = st.a; return !a.gaeste ? 0 : !a.anlass ? 1 : !a.monat ? 2 : !a.wer || st.vorbelegt ? 3 : 4; };
 
   let perZeiger = false;
   flow.addEventListener('pointerdown', () => { perZeiger = true; });
@@ -1086,6 +1087,7 @@ footer .wrap:last-child{align-items:center}
   const weiter = () => {
     const s = SCHRITTE[st.schritt];
     if (!gueltig()) { log('event_form_error', { step_name:s, error_class: s === 'kontakt' ? 'pflichtfeld' : 'keine_auswahl' }); if (FEHLT[s]) wahlFehler(FEHLT[s]); const erste = $('.schritt.aktiv [data-fehler] input', flow) || $('.schritt.aktiv input', flow); erste?.focus(); return; }
+    if (s === 'wer') st.vorbelegt = false;
     log('event_form_step_complete', { step_name:s, step_index: st.schritt + 1, ...(s==='gaeste'?{gruppe:st.a.gaeste}:{}) });
     if (st.schritt === SCHRITTE.length - 1) return senden();
     zeige(st.schritt + 1);
