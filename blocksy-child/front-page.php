@@ -62,6 +62,7 @@ $care_price     = $fest( hu_maintenance_price() );
 $extra_page     = $fest( hu_freelancer_website_extra_page_price() );
 // Eigener Shop (Shopify, Betreiberangaben mit Fussnote auf /referenzen/).
 $own_shop       = hu_own_shop_results();
+$own_shop_drop  = $fest( hu_own_shop_cpo_reduction_display() );
 
 $e3          = hu_e3_canon();
 $e3_case_url = $e3['url'];
@@ -407,7 +408,7 @@ get_header();
 				<h1 class="st-hero__h1" id="st-h1"><span class="st-messzeile"><span class="st-messwort">WordPress vom</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">ersten Klick bis</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">zum Auftrag.</span></span></h1>
 			</div>
 			<div class="st-hero__unten">
-				<p class="st-hero__satz">Ich entwickle und übernehme WordPress-Websites und WooCommerce-Shops. Bei der Abnahme verfolgen wir eine Anfrage von der Anzeige bis in Ihren Vertrieb.</p>
+				<p class="st-hero__satz">Ich entwickle und übernehme WordPress-Websites und WooCommerce-Shops. Bei der Abnahme prüfen wir eine echte Anfrage bis in Ihren Vertrieb oder einen Testkauf bis ins Werbekonto.</p>
 				<div class="st-hero__aktionen">
 					<div class="st-hero__ctas">
 						<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="home_head_contact" data-track-category="lead_gen" data-track-section="hero">Projekt anfragen <span class="pf" aria-hidden="true">→</span></a>
@@ -419,13 +420,13 @@ get_header();
 
 			<?php // Die Kennzahl selbst fuehrt zur Fallstudie (frueher ein eigener Link unter den Aktionen, Hook home_hero_case_proof). ?>
 			<ul class="st-belege" aria-label="Belege">
-				<li><a href="<?php echo esc_url( $e3_case_url ); ?>" data-track-action="home_hero_case_proof" data-track-category="proof" data-track-section="hero"><span class="st-belege__zahl st-belege__zahl--messwert"><?php echo $zahl( hu_e3_metric( 'cpl_after' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?></span> <span class="st-belege__text"><strong>PV-Projekt</strong> Werbekosten je eigener Anfrage <?php echo esc_html( $e3['cpl_reached_label'] ); ?>, statt <?php echo esc_html( $fest( hu_e3_metric( 'cpl_before' ) ) ); ?> je gekaufter Portal-Anfrage.</span></a></li>
+				<li><a href="<?php echo esc_url( $e3_case_url ); ?>" data-track-action="home_hero_case_proof" data-track-category="proof" data-track-section="hero"><span class="st-belege__zahl st-belege__zahl--messwert"><?php echo $zahl( $cpl_drop ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?></span> <span class="st-belege__text"><strong>PV-Projekt</strong> Werbekosten je eigener Anfrage <?php echo esc_html( $e3['cpl_reached_label'] ); ?>: <?php echo esc_html( $fest( hu_e3_metric( 'cpl_after' ) ) ); ?> statt <?php echo esc_html( $fest( hu_e3_metric( 'cpl_before' ) ) ); ?> je gekaufter Portal-Anfrage.</span><span class="st-belege__pfeil" aria-hidden="true">→</span></a></li>
 				<?php // Zweiter Beleg fuer Bestellungen: der eigene Shop, Werte mit Fussnote auf /referenzen/. ?>
-				<li><a href="<?php echo esc_url( $own_shop_url ); ?>" data-track-action="home_hero_shop_proof" data-track-category="proof" data-track-section="hero"><span class="st-belege__zahl st-belege__zahl--messwert"><?php echo $zahl( $fest( $own_shop['Kosten pro Bestellung'][1] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?></span> <span class="st-belege__text"><strong>Eigener Shop</strong> Kosten pro Bestellung, vorher <?php echo esc_html( $fest( $own_shop['Kosten pro Bestellung'][0] ) ); ?>.</span></a></li>
+				<li><a href="<?php echo esc_url( $own_shop_url ); ?>" data-track-action="home_hero_shop_proof" data-track-category="proof" data-track-section="hero"><span class="st-belege__zahl st-belege__zahl--messwert"><?php echo $zahl( $own_shop_drop ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?></span> <span class="st-belege__text"><strong>Eigener Shop</strong> Kosten pro Bestellung von <?php echo esc_html( $fest( $own_shop['Kosten pro Bestellung'][0] ) ); ?> auf <?php echo esc_html( $fest( $own_shop['Kosten pro Bestellung'][1] ) ); ?> gesenkt, bei <?php echo esc_html( $fest( $own_shop['Durchschnittlicher Bestellwert'][1] ) ); ?> Bestellwert (vorher <?php echo esc_html( $fest( $own_shop['Durchschnittlicher Bestellwert'][0] ) ); ?>).</span><span class="st-belege__pfeil" aria-hidden="true">→</span></a></li>
 			</ul>
 			<div class="st-hero__meta">
 				<img class="st-hero__portrait" src="<?php echo esc_url( $img_uri . 'hasim-portrait-office-440x550.webp' ); ?>" width="440" height="550" alt="Haşim Üner, WordPress-Entwickler aus Pattensen bei Hannover" decoding="async" fetchpriority="high">
-				<p class="st-hero__person"><strong>Haşim Üner</strong> · WordPress-Entwickler mit Vertriebserfahrung <br><a href="<?php echo esc_url( $about_url ); ?>" data-track-action="home_about" data-track-category="trust" data-track-section="hero">Wer hier für Sie arbeitet</a></p>
+				<p class="st-hero__person"><strong class="st-hero__name">Haşim Üner</strong><span class="st-hero__rolle">WordPress-Entwickler mit Vertriebserfahrung</span><a class="st-link st-hero__ueber" href="<?php echo esc_url( $about_url ); ?>" data-track-action="home_about" data-track-category="trust" data-track-section="hero">Wer hier für Sie arbeitet <span aria-hidden="true">→</span></a></p>
 			</div>
 			<p class="st-hero__wege"><?php foreach ( $special_ways as $way ) : ?><a class="st-link" href="<?php echo esc_url( $way['url'] ); ?>" data-track-action="<?php echo esc_attr( $way['hook'] ); ?>" data-track-category="navigation" data-track-section="hero"><?php echo esc_html( $way['label'] ); ?> <span aria-hidden="true">→</span></a><?php endforeach; ?></p>
 		</div>

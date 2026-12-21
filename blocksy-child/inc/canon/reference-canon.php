@@ -164,6 +164,24 @@ function hu_own_shop_results() {
 	];
 }
 
+/**
+ * Relative Senkung der Kosten pro Bestellung im eigenen Shop, abgeleitet aus
+ * hu_own_shop_results() mit echtem Minuszeichen (U+2212).
+ */
+function hu_own_shop_cpo_reduction_display() {
+	$pair   = hu_own_shop_results()['Kosten pro Bestellung'] ?? [ '84 €', '26 €' ];
+	$parse  = static function ( $value ) {
+		return (float) str_replace( ',', '.', preg_replace( '/[^\d,]/', '', (string) $value ) );
+	};
+	$before = $parse( $pair[0] );
+	$after  = $parse( $pair[1] );
+	if ( $before <= 0 ) {
+		return '';
+	}
+	$pct = (int) round( ( $before - $after ) / $before * 100 );
+	return sprintf( '−%d %%', $pct );
+}
+
 /** Betreiberangaben zum früheren Shop, keine isolierten Maßnahmeneffekte. */
 function hu_domdar_profile() {
 	return [

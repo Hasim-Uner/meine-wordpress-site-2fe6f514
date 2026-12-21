@@ -1579,6 +1579,33 @@
   border-radius: var(--r1);
 }
 
+.st[data-st-home] .st-hero--messflaeche .st-hero__person {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.st[data-st-home] .st-hero--messflaeche .st-hero__name {
+  display: block;
+  color: var(--tinte);
+  font-weight: 600;
+}
+
+.st[data-st-home] .st-hero--messflaeche .st-hero__rolle {
+  display: block;
+  color: var(--grau);
+}
+
+.st[data-st-home] .st-hero--messflaeche .st-hero__ueber {
+  justify-self: start;
+  margin-top: var(--s0);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  color: var(--tinte);
+}
+
 .st[data-st-home] .st-hero--messflaeche .st-hero__ctas .st-link {
   display: inline-flex;
   align-items: center;
@@ -1613,6 +1640,23 @@
   width: 100%;
   padding: var(--s2);
   border-bottom: 0;
+  grid-template-columns: minmax(4.75rem, auto) minmax(0, 1fr) auto;
+  gap: var(--s1) var(--s2);
+  align-items: center;
+}
+
+.st[data-st-home] .st-hero--messflaeche .st-belege__zahl {
+  font-size: 1.65rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.st[data-st-home] .st-hero--messflaeche .st-belege__pfeil {
+  font-family: var(--mono);
+  color: var(--stempel);
+  font-size: 0.95rem;
+  line-height: 1;
+  transition: transform var(--t-mikro) var(--ease-aus);
 }
 
 .st[data-st-home] .st-belege__text strong {
@@ -1633,6 +1677,51 @@
     border-color: color-mix(in srgb, var(--stempel) 55%, var(--haar));
     background: color-mix(in srgb, var(--tinte) 7%, transparent);
     transform: translateY(-1px);
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-belege a:hover .st-belege__pfeil {
+    transform: translateX(3px);
+  }
+}
+
+@media (min-width: 768px) {
+  .st[data-st-home] .st-hero--messflaeche .st-belege a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--s0) var(--s2);
+    align-items: start;
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-belege__text {
+    grid-column: 1 / -1;
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-belege__pfeil {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-belege__zahl {
+    font-size: clamp(1.85rem, 2.2vw, 2.15rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (min-width: 1280px) {
+  .st[data-st-home] .st-hero--messflaeche .st-belege a {
+    grid-template-columns: minmax(5.25rem, auto) minmax(0, 1fr) auto;
+    gap: var(--s2);
+    align-items: center;
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-belege__text {
+    grid-column: auto;
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-belege__pfeil {
+    grid-column: auto;
+    grid-row: auto;
   }
 }
 
@@ -2512,6 +2601,7 @@
   .st[data-st-home] .st-marke__name,
   .st[data-st-home] .st-rail__punkt,
   .st[data-st-home] .st-hero--messflaeche .st-belege li,
+  .st[data-st-home] .st-hero--messflaeche .st-belege__pfeil,
   .st[data-st-home] .st-angebot,
   .st[data-st-home] .st-angebotsliste li,
   .st[data-st-home] .st-fall__aktionen .st-fall__cta,
@@ -2543,6 +2633,7 @@
 
   @media (hover: hover) and (pointer: fine) {
     .st[data-st-home] .st-hero--messflaeche .st-belege li:has(a):hover,
+    .st[data-st-home] .st-hero--messflaeche .st-belege a:hover .st-belege__pfeil,
     .st[data-st-home] .st-angebot:hover {
       transform: none !important;
     }
