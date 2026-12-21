@@ -362,8 +362,8 @@ footer{padding-bottom:6rem}
 
 /* Hero: Gesichter bleiben frei */
 .kopf.dunkel{background:none}
-.hero h1{font-size:clamp(3.4rem,7.9vw,7.6rem)}
-.hero-bild img{object-position:15% 30%}
+.hero h1{font-size:clamp(3.4rem,6.5vw,6.9rem)}
+.hero-bild img{object-position:0 30%}
 .sterne{border-bottom:0;padding-bottom:0}
 .sterne:hover b{text-decoration:underline;text-underline-offset:4px}
 .hero-inhalt{padding-block:8rem var(--s4)}
@@ -380,7 +380,7 @@ button.chip[aria-pressed=true]>span{background:var(--papier);border-color:var(--
 @media(min-width:48rem) and (max-width:61.99rem){.hero-bild{bottom:34%}.hero::before{background:linear-gradient(180deg,rgba(14,13,12,.6) 0,rgba(14,13,12,.05) 22%,rgba(14,13,12,.35) 42%,var(--nacht) 66%)}}
 @media(max-width:47.99rem){
   .hero-bild{bottom:auto;height:25rem}
-  .hero-bild img{object-position:26% 50%}
+  .hero-bild img{object-position:50% 0}
   .hero::before{background:linear-gradient(180deg,rgba(14,13,12,.66) 0,rgba(14,13,12,.05) 7rem,rgba(14,13,12,.1) 12rem,rgba(14,13,12,.82) 19rem,var(--nacht) 25rem)}
   .hero-inhalt{padding-block:16rem var(--s3)}
   .hero h1{font-size:clamp(3.1rem,15.2vw,4.6rem);margin:var(--s2) 0}
@@ -574,7 +574,7 @@ footer .wrap:last-child{align-items:center}
 
 <main>
 <section class="hero dunkel" aria-labelledby="h1">
-  <div class="hero-bild"><img src="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/team.jpg' ); ?>" alt="Ein Team kocht gemeinsam an einer Kochinsel" width="939" height="453" fetchpriority="high"></div>
+  <div class="hero-bild"><picture><source media="(max-width:47.99rem)" srcset="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/hero-mobil.webp' ); ?>" width="1170" height="1199"><img src="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/hero.webp' ); ?>" alt="Ein Team kocht gemeinsam an der Kochinsel und lacht dabei" width="2116" height="1800" fetchpriority="high"></picture></div>
   <div class="wrap hero-inhalt">
     <p class="label"><span>Eventküche in Friedrichshain<span class="tr"> · </span><span class="z2">ab 11. Februar 2027</span></span></p>
     <h1 id="h1" data-motiv-h1>Berlin <em>kocht<span class="punkt">.</span></em></h1>
@@ -661,10 +661,10 @@ footer .wrap:last-child{align-items:center}
           <div class="zahl"><b>150</b><span>Gäste an der langen Tafel</span></div>
           <div class="zahl"><b>300</b><span>Gäste beim Empfang ohne Bestuhlung</span></div>
         </div>
-        <figure class="auf"><img src="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/buffet.jpg' ); ?>" alt="Ein Gast nimmt sich von den selbst gekochten Gerichten" width="939" height="500"></figure>
+        <figure class="auf"><img src="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/teller.webp' ); ?>" alt="Ein Teller wird frisch angerichtet" width="1600" height="901" loading="lazy"></figure>
       </div>
     </div>
-    <p class="klein" style="color:var(--nebel)"><button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: 6 bis 8 echte Fotos der Berliner Räume (Flächen, Kochinseln, Tafel). Die Bilder hier stammen aus der Broschüre.</span></button></p>
+    <p class="klein" style="color:var(--nebel)"><button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: 6 bis 8 echte Fotos der Berliner Räume (Flächen, Kochinseln, Tafel). Die Eventfotos auf dieser Seite stammen aus anderen Häusern von La Cocina, das Gebäude aus der Broschüre.</span></button></p>
   </div>
 </section>
 
@@ -821,7 +821,7 @@ footer .wrap:last-child{align-items:center}
 </section>
 
 <section class="schluss dunkel" aria-labelledby="h-schluss">
-  <img class="schluss-bild" src="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/schrift.jpg' ); ?>" alt="" width="939" height="425">
+  <img class="schluss-bild" src="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/tafel.webp' ); ?>" alt="" width="1920" height="1080" loading="lazy">
   <div class="wrap auf">
     <h2 id="h-schluss">Euer Tisch <em>wartet.</em></h2>
     <p data-schluss-text>Fünf Fragen, keine Verpflichtung. Die Karte schreiben wir für euch.</p>
@@ -918,7 +918,7 @@ footer .wrap:last-child{align-items:center}
   const MOTIVE = {
     teams:   ['Berlin <em>kocht' + P + '</em>', null],
     agentur: ['Eure Gäste<br><em>kochen' + P + '</em>', 'Für Agenturen und Veranstalter: neue Eventlocation in Friedrichshain mit drei Flächen, Kochinseln für 100 und Empfang für 300 Gäste. Eröffnung am 11. Februar 2027.'],
-    feier:   ['Erst kochen, <em>dann feiern' + P + '</em>', 'Jubiläum, Jahresabschluss oder Dank ans Team: Ihr kocht zusammen und feiert an der langen Tafel. Im neuen Haus in Friedrichshain, ab Februar 2027.']
+    feier:   ['Erst kochen,<br><em>dann feiern' + P + '</em>', 'Jubiläum, Jahresabschluss oder Dank ans Team: Ihr kocht zusammen und feiert an der langen Tafel. Im neuen Haus in Friedrichshain, ab Februar 2027.']
   };
   if (MOTIVE[motiv]) { $('[data-motiv-h1]').innerHTML = MOTIVE[motiv][0]; if (MOTIVE[motiv][1]) $('[data-motiv-text]').textContent = MOTIVE[motiv][1]; }
   $('[data-quelle]').textContent = (params.get('utm_source') || 'meta') + ' · motiv=' + motiv;

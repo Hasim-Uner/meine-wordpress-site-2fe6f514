@@ -70,7 +70,7 @@ foreach ( [ null, 'wrong' ] as $invalid ) {
 	check_demo( str_contains( $html, 'type="password"' ) && ! str_contains( $html, 'id="planer"' ) && ! str_contains( $html, $key ), 'Berlin protected' );
 }
 $berlin = render_demo( false, $key, 'hu_event_berlin_template' );
-check_demo( str_contains( $berlin, 'id="planer"' ) && str_contains( $berlin, 'https://example.test/theme/assets/img/la-cocina-berlin/team.jpg' )
+check_demo( str_contains( $berlin, 'id="planer"' ) && str_contains( $berlin, 'https://example.test/theme/assets/img/la-cocina-berlin/hero.webp' )
 	&& ! str_contains( $berlin, 'fonts.googleapis' ) && ! str_contains( $berlin, $key ), 'Berlin guest access' );
 if ( ( $argv[1] ?? '' ) === '--berlin' ) {
 	echo $berlin;
