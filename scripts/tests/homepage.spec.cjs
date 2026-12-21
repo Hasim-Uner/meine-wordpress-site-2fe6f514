@@ -97,9 +97,20 @@ for (const width of [360, 768, 1024, 1440]) {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('#st-h1')).toHaveText(heroTitle);
     await expect(page.locator('#klick .st-belege li')).toHaveCount(2);
+    const caseProof = page.locator('#klick .st-belege li').first().locator('a');
+    await expect(caseProof).toContainText('−85%');
+    await expect(caseProof).toContainText('22\u00a0€');
+    await expect(caseProof).toContainText('150\u00a0€');
+    await expect(caseProof.locator('.st-belege__pfeil')).toHaveCount(1);
     const shopProof = page.locator('#klick .st-belege li').nth(1).locator('a');
     await expect(shopProof).toHaveAttribute('data-track-action', 'home_hero_shop_proof');
     await expect(shopProof).toHaveAttribute('href', 'https://hasimuener.de/referenzen/#eigener-shop');
+    await expect(shopProof).toContainText('−69%');
+    await expect(shopProof).toContainText('84\u00a0€');
+    await expect(shopProof).toContainText('26\u00a0€');
+    await expect(shopProof).toContainText('120\u00a0€');
+    await expect(shopProof.locator('.st-belege__pfeil')).toHaveCount(1);
+    await expect(page.locator('#klick .st-hero__person a')).toHaveAttribute('data-track-action', 'home_about');
     await expect(page.locator('#klick .st-hero__besitz')).toHaveText('Code, Zugänge und Hosting bleiben in Ihrer Hand.');
     // The own shop backs the order side of the case, with its source note.
     await expect(page.locator('#arbeiten .st-shopbeleg dl > div')).toHaveCount(3);
