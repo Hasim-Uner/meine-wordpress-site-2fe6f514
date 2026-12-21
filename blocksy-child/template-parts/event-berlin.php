@@ -714,7 +714,7 @@ footer a{text-underline-offset:3px}
     stufe('lead');
     const deal = {
       postfach: '[BERLINER ADRESSE FEHLT]', crm_stufe: 'Neu', bewertung: fit, vorgang_id: 'v-' + event_id.slice(3),
-      gaeste: st.a.gaeste, fuer: st.a.wer, anlass: st.a.anlass, aufbau: st.a.aufbau,
+      gaeste: st.a.gaeste, rolle: st.a.wer, anlass: st.a.anlass, aufbau: st.a.aufbau,
       monat: st.a.monat, tageszeit: st.a.zeit || null, rueckruf: !!st.a.rueckruf,
       eroeffnungsquartal: ['frueh','2027-02','2027-03','2027-04'].includes(st.a.monat),
       motiv, utm_source: params.get('utm_source') || 'meta',
