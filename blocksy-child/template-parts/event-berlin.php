@@ -11,13 +11,14 @@ defined( 'ABSPATH' ) || exit;
 $hu_base = get_stylesheet_directory_uri();
 ?>
 <!doctype html>
-<html lang="de">
+<html lang="de" class="ohne-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Firmenevents in Berlin: neues Haus ab 11.02.2027 | La Cocina Berlin</title>
 <meta name="description" content="La Cocina eröffnet am 11. Februar 2027 in Berlin-Friedrichshain. Firmenevents, bei denen das ganze Team kocht. Jetzt Termin in der ersten Saison anfragen.">
+<script>document.documentElement.className="js"</script>
 <style>@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(<?php echo esc_url( $hu_base . '/fonts/Montserrat-var-latin.woff2' ); ?>) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400 600;font-display:swap;src:url(<?php echo esc_url( $hu_base . '/fonts/CormorantGaramond-Italic-latin.woff2' ); ?>) format('woff2')}</style>
 <style>
 :root{
@@ -291,13 +292,39 @@ footer a{text-underline-offset:4px}
 @media(min-width:62rem){.leiste{display:none}}
 
 /* Einblenden beim Scrollen */
-.auf{opacity:0;transform:translateY(18px);transition:opacity .8s var(--aus),transform .8s var(--aus)}
-.auf.da{opacity:1;transform:none}
+.js .auf{opacity:0;transform:translateY(18px);transition:opacity .8s var(--aus),transform .8s var(--aus)}
+.js .auf.da{opacity:1;transform:none}
 
+@media(max-width:40rem){.label .tr{display:none}.label .z2{display:block}}
+.fuss-wertung{display:flex;align-items:center;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:clamp(1.2rem,3vw,2.5rem);text-decoration:none;color:var(--papier);padding-bottom:var(--s4);margin-bottom:var(--s4);border-bottom:1px solid var(--linie)}
+.fw-note{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(4.5rem,11vw,8rem);line-height:.8;letter-spacing:-.03em}
+.fw-text{display:grid;gap:.45rem}
+footer{padding-bottom:6rem}
+@media(max-width:40rem){.fuss-wertung{flex-direction:column;align-items:flex-start}}
+.fw-text i{font-style:normal;color:#e8b64c;letter-spacing:.2em;font-size:1rem}
+.fw-text b{font-weight:600;font-size:clamp(1.15rem,2.4vw,1.9rem);letter-spacing:-.02em;line-height:1.15;color:var(--papier)}
+.fw-text small{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--nebel)}
+.fuss-wertung:hover b{text-decoration:underline;text-decoration-color:var(--rot);text-underline-offset:6px}
+/* Datenebene (nur Entwurf) */
+#roentgen{position:fixed;inset:0 0 0 auto;width:min(27rem,100%);z-index:40;background:#0a0908;color:#e9e4da;border-left:1px solid var(--rot);transform:translateX(102%);transition:transform .4s var(--aus);overflow:auto;padding:1.6rem;font-size:.85rem}
+#roentgen.offen{transform:none}
+#roentgen h4{font-weight:600;text-transform:uppercase;letter-spacing:.2em;font-size:.66rem;margin:1.6rem 0 .6rem;color:#fff}
+#roentgen .zu{float:right;background:none;border:1px solid #fff;color:#fff;font:600 .62rem Montserrat;letter-spacing:.16em;text-transform:uppercase;padding:.45rem .7rem;cursor:pointer}
+.stufen{display:grid;gap:3px}
+.stufe{padding:.6rem .8rem;background:#161412;border-left:2px solid #3a352f;display:flex;justify-content:space-between;gap:1rem}
+.stufe.erreicht{border-left-color:var(--rot);background:#1f1512;color:#fff}
+.stufe small{color:#9a938a}
+#roentgen pre{background:#000;border:1px solid #2c2823;padding:.8rem;overflow:auto;font:.72rem/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;color:#cfe3cf}
+#roentgen [data-log] div{padding:.3rem 0;border-bottom:1px solid #1e1b18;font:.72rem/1.4 ui-monospace,Menlo,monospace;word-break:break-word}
+#roentgen [data-log] b{color:#ff8b87}
+.note{font-family:var(--serif);font-style:italic;font-size:3rem;color:#fff;line-height:1}
+#roentgen ul{list-style:none;padding:0;margin:.5rem 0 0}
+#roentgen li.ja{color:#9fd49f}#roentgen li.nein{color:#8b857c}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.auf{opacity:1;transform:none}}
 
 /* Assistent (Attrappe im Entwurf) */
 .as-knopf{position:fixed;right:1.25rem;bottom:1.25rem;z-index:25;display:flex;align-items:center;gap:.7rem;min-height:3.25rem;padding:0 1.15rem 0 .95rem;background:var(--papier);color:var(--tinte);border:1px solid var(--tinte);font:600 .68rem Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.2),0 12px 30px -12px rgba(0,0,0,.55);transition:transform .2s var(--aus)}
-.as-knopf .kurz{display:none}
 .as-knopf:hover{transform:translateY(-2px)}
 .as-knopf i{width:.55rem;height:.55rem;border-radius:50%;background:var(--rot);display:block}
 #assistent{position:fixed;right:1.25rem;bottom:5.25rem;z-index:26;width:min(24rem,calc(100% - 2.5rem));max-height:min(34rem,calc(100dvh - 7rem));display:flex;flex-direction:column;background:var(--karton);color:var(--tinte);border:1px solid var(--tinte);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s var(--aus),transform .25s var(--aus),visibility 0s .25s}
@@ -318,45 +345,229 @@ footer a{text-underline-offset:4px}
 .as-form input{flex:1;min-width:0;border:0;background:#fff;padding:0 1rem;min-height:3.25rem;font:inherit;font-size:1rem;border-radius:0}
 .as-form button{border:0;background:var(--tinte);color:var(--papier);font:600 .66rem Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:0 1.1rem;cursor:pointer}
 .as-form button:hover{background:var(--rot)}
-@media(max-width:61.99rem){.as-knopf{bottom:4.9rem;right:1rem;min-height:2.75rem;padding:0 .85rem;font-size:.62rem}.as-knopf .lang{display:none}.as-knopf .kurz{display:inline}#assistent{right:1rem;bottom:8.9rem;width:calc(100% - 2rem);max-height:calc(100dvh - 10rem)}}
-@media(prefers-reduced-motion:reduce){.auf{opacity:1;transform:none;transition:none}#assistent,.as-knopf{transition:none}html{scroll-behavior:auto}}
 
-@media(max-width:40rem){.label .tr{display:none}.label .z2{display:block}}
-.fuss-wertung{display:flex;align-items:center;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:clamp(1.2rem,3vw,2.5rem);text-decoration:none;color:var(--papier);padding-bottom:var(--s4);margin-bottom:var(--s4);border-bottom:1px solid var(--linie)}
-.fw-note{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(4.5rem,11vw,8rem);line-height:.8;letter-spacing:-.03em}
-.fw-text{display:grid;gap:.45rem}
-footer{padding-bottom:6rem}
-@media(max-width:40rem){.fuss-wertung{flex-direction:column;align-items:flex-start}}
-.fw-text i{font-style:normal;color:#e8b64c;letter-spacing:.2em;font-size:1rem}
-.fw-text b{font-weight:600;font-size:clamp(1.15rem,2.4vw,1.9rem);letter-spacing:-.02em;line-height:1.15;color:var(--papier)}
-.fw-text small{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--nebel)}
-.fuss-wertung:hover b{text-decoration:underline;text-decoration-color:var(--rot);text-underline-offset:6px}
-/* Datenebene (nur Entwurf) */
-.daten-knopf{position:fixed;right:1rem;top:5.4rem;z-index:30;background:var(--papier);color:var(--tinte);border:1px solid var(--tinte);font:600 .62rem Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:.65rem .85rem;cursor:pointer}
-@media(max-width:61.99rem){.daten-knopf{position:absolute}}
-#roentgen{position:fixed;inset:0 0 0 auto;width:min(27rem,100%);z-index:40;background:#0a0908;color:#e9e4da;border-left:1px solid var(--rot);transform:translateX(102%);transition:transform .4s var(--aus);overflow:auto;padding:1.6rem;font-size:.85rem}
-#roentgen.offen{transform:none}
-#roentgen h4{font-weight:600;text-transform:uppercase;letter-spacing:.2em;font-size:.66rem;margin:1.6rem 0 .6rem;color:#fff}
-#roentgen .zu{float:right;background:none;border:1px solid #fff;color:#fff;font:600 .62rem Montserrat;letter-spacing:.16em;text-transform:uppercase;padding:.45rem .7rem;cursor:pointer}
-.stufen{display:grid;gap:3px}
-.stufe{padding:.6rem .8rem;background:#161412;border-left:2px solid #3a352f;display:flex;justify-content:space-between;gap:1rem}
-.stufe.erreicht{border-left-color:var(--rot);background:#1f1512;color:#fff}
-.stufe small{color:#9a938a}
-#roentgen pre{background:#000;border:1px solid #2c2823;padding:.8rem;overflow:auto;font:.72rem/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;color:#cfe3cf}
-#roentgen [data-log] div{padding:.3rem 0;border-bottom:1px solid #1e1b18;font:.72rem/1.4 ui-monospace,Menlo,monospace;word-break:break-word}
-#roentgen [data-log] b{color:#ff8b87}
-.note{font-family:var(--serif);font-style:italic;font-size:3rem;color:#fff;line-height:1}
-#roentgen ul{list-style:none;padding:0;margin:.5rem 0 0}
-#roentgen li.ja{color:#9fd49f}#roentgen li.nein{color:#8b857c}
+/* ===== Feinschliff 21.12. ===== */
+:root{--rot-hell:#ef5b52}
+.unsichtbar{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:47.99rem){.nur-breit{display:none}}
+[id]{scroll-margin-top:5rem}
+#oben,#planer{scroll-margin-top:0}
+.kopfzeile h2{margin-top:var(--s3)}
 
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.auf{opacity:1;transform:none}}
+/* Offene Angaben: kleine Marke, Text auf Klick */
+.luecke{border:0;cursor:pointer;display:inline;font-size:.72rem;line-height:1.7;padding:.1em .55em;text-align:left;vertical-align:.08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.luecke+.luecke{margin-left:.35rem}
+.luecke .lt{display:none}
+.luecke[aria-expanded=true] .lt,.alle-luecken .luecke .lt{display:inline}
+
+/* Hero: Gesichter bleiben frei */
+.kopf.dunkel{background:none}
+.hero h1{font-size:clamp(3.4rem,7.9vw,7.6rem)}
+.hero-bild img{object-position:15% 30%}
+.sterne{border-bottom:0;padding-bottom:0}
+.sterne:hover b{text-decoration:underline;text-underline-offset:4px}
+.hero-inhalt{padding-block:8rem var(--s4)}
+.einstieg .chips{gap:.5rem}
+button.chip{appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:center}
+button.chip[aria-pressed=true]>span{background:var(--papier);border-color:var(--papier);color:var(--tinte)}
+.dunkel .einstieg .chip:hover>span,.einstieg button.chip:hover>span{background:var(--papier);border-color:var(--papier);color:var(--tinte)}
+@media(min-width:62rem){
+  .hero-bild{left:36%}
+  .hero::before{background:linear-gradient(90deg,var(--nacht) 36%,rgba(14,13,12,.72) 48%,rgba(14,13,12,.12) 66%,rgba(14,13,12,0) 80%),linear-gradient(180deg,rgba(14,13,12,.7) 0,transparent 22%,transparent 72%,var(--nacht) 100%)}
+  .einstieg{max-width:50rem}
+  .einstieg .chip>span{padding-inline:1rem}
+}
+@media(min-width:48rem) and (max-width:61.99rem){.hero-bild{bottom:34%}.hero::before{background:linear-gradient(180deg,rgba(14,13,12,.6) 0,rgba(14,13,12,.05) 22%,rgba(14,13,12,.35) 42%,var(--nacht) 66%)}}
+@media(max-width:47.99rem){
+  .hero-bild{bottom:auto;height:25rem}
+  .hero-bild img{object-position:26% 50%}
+  .hero::before{background:linear-gradient(180deg,rgba(14,13,12,.66) 0,rgba(14,13,12,.05) 7rem,rgba(14,13,12,.1) 12rem,rgba(14,13,12,.82) 19rem,var(--nacht) 25rem)}
+  .hero-inhalt{padding-block:16rem var(--s3)}
+  .hero h1{font-size:clamp(3.1rem,15.2vw,4.6rem);margin:var(--s2) 0}
+  .hero .label{font-size:.66rem;letter-spacing:.2em}
+  .hero .sub{font-size:1.06rem}
+  .sterne{margin-top:var(--s2);font-size:.8rem;letter-spacing:0;gap:.5rem;min-height:2.4rem;padding:0}
+  .sterne i{letter-spacing:.04em}
+  .einstieg{margin-top:var(--s3);padding-top:1.2rem}
+  .einstieg .chips{display:grid;grid-template-columns:repeat(6,1fr)}
+  .einstieg .chip{grid-column:span 2}
+  .einstieg .chip:nth-child(n+4){grid-column:span 3}
+  .einstieg .chip>span{padding-inline:.2rem;min-height:2.9rem}
+  .einstieg small{font-size:.72rem;margin-top:.8rem}
+}
+
+/* Zeile zur Eröffnung */
+.band .tage,.note-gross,.fw-note,.zahl b{font-variant-numeric:lining-nums}
+.band .wrap{align-items:center}
+.band .tage{color:var(--papier);vertical-align:-.12em}
+@media(max-width:47.99rem){.band .wrap{font-size:.62rem;letter-spacing:.1em;white-space:nowrap;flex-wrap:nowrap;gap:1rem}.band a{text-align:right;line-height:1.7}}
+
+/* Warum */
+.drei h3{font-size:clamp(1.25rem,1.9vw,1.55rem)}
+.drei>div{padding-top:1.35rem}
+@media(max-width:53.99rem){.drei{gap:var(--s3)}}
+
+/* Anlässe */
+.dunkel .formate{border-color:var(--linie)}
+.format{grid-template-columns:1fr auto;grid-template-areas:"h m" "p p";gap:.6rem 1rem;padding:1.7rem 0}
+.format h3{grid-area:h;transition:color .2s ease}
+.format p{grid-area:p;margin:0}
+.format .mehr{grid-area:m;opacity:1;color:var(--nebel);display:inline-flex;align-items:center;gap:.6rem}
+.format .pfeil{font-size:1.1rem;transition:transform .3s var(--aus)}
+.format:hover{padding-left:0}
+.format:hover h3{color:#fff}
+.format:hover .mehr{transform:none;color:var(--papier)}
+.format:hover .pfeil{transform:translateX(6px)}
+.format[aria-pressed=true]{border-bottom-color:var(--rot)}
+.format[aria-pressed=true] .mehr{color:var(--rot-hell)}
+@media(min-width:62rem){.format{grid-template-columns:1.1fr 1fr 9.5rem;grid-template-areas:"h p m";gap:var(--s4);align-items:center;padding:1.9rem 0}.format .mehr{justify-content:flex-end}}
+@media(max-width:39.99rem){.format .mehr{display:inline-flex}.format .mehr [data-wort]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* Ablauf als Menükarte */
+.menue-gitter{display:grid;gap:var(--s5)}
+.menue-gitter>*,.haus-gitter>*,.zwei>*,.wertung>*,.planer-gitter>*{min-width:0}
+@media(max-width:47.99rem){.tk-stempel{right:.6rem}}
+@media(max-width:22rem){.band .wrap{white-space:normal}.menue-kopf h2,.zwei h2{font-size:1.85rem}.schluss h2{font-size:2.3rem}.menue{padding-inline:1.5rem}}
+.menue-kopf h2{margin:var(--s3) 0}
+.menue{background:var(--karton);text-align:center;padding:3.4rem 1.8rem 2.8rem;position:relative;box-shadow:0 30px 60px -40px rgba(60,45,20,.55),0 1px 3px rgba(60,45,20,.16)}
+.menue::before{content:"";position:absolute;inset:.8rem;border:1px solid #d9cfbd;pointer-events:none}
+.menue ol{list-style:none;padding:0;margin:var(--s4) auto 0;max-width:27rem}
+.menue li+li{margin-top:1.8rem;padding-top:1.8rem;position:relative}
+.menue li+li::before{content:"";position:absolute;top:0;left:50%;width:2.2rem;height:1px;margin-left:-1.1rem;background:var(--rot)}
+.gang{display:block;font-size:.66rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--stein)}
+.menue h3{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2.2rem,3.6vw,3rem);letter-spacing:-.01em;margin:.35rem 0 .5rem}
+.menue li p{font-size:.98rem;color:var(--stein)}
+.menue .tk-fuss{margin-top:var(--s4)}
+@media(min-width:62rem){.menue-gitter{grid-template-columns:1fr 1fr;gap:var(--s6);align-items:start}.menue-kopf{position:sticky;top:8rem}.menue{padding:4rem 3rem 3.2rem}}
+
+/* Haus */
+.haus-gitter{display:grid;gap:var(--s4)}
+.haus-gitter figure{margin:0;overflow:hidden}
+.haus-gitter img{width:100%;object-fit:cover}
+.haus-bild{display:flex;flex-direction:column}
+.haus-bild .rahmen{position:relative;overflow:hidden;aspect-ratio:16/11}
+.haus-bild img{position:absolute;inset:0;width:100%;height:100%;object-position:50% 74%;filter:saturate(.62) contrast(1.05) brightness(.86)}
+.haus-bild figcaption{margin-top:.8rem;font-size:.82rem;color:var(--nebel)}
+.haus-rechts{display:grid;gap:var(--s4);align-content:space-between}
+.haus-rechts img{aspect-ratio:16/9;height:auto}
+.zahl b sup{font-size:.42em;vertical-align:.9em;line-height:0;margin-left:.06em}
+.zahl span{max-width:none}
+.zahl b{font-size:clamp(3.6rem,7vw,6rem)}
+@media(min-width:62rem){.haus-gitter{grid-template-columns:.8fr 1.2fr;gap:var(--s5)}.zahlen{grid-template-columns:repeat(2,1fr)}.haus-bild .rahmen{flex:1;aspect-ratio:auto;min-height:30rem}.haus-bild img{transform:scale(1.28);transform-origin:52% 78%}.haus-rechts img{aspect-ratio:2/1}}
+@media(max-width:47.99rem){.haus-bild .rahmen{aspect-ratio:1/1}}
+
+/* Bewertungen */
+.note-gross{margin-top:var(--s3);line-height:1;margin-left:-.03em}
+.gold{margin:.9rem 0 var(--s2);line-height:1}
+.h2-klein{font-size:clamp(1.6rem,2.5vw,2.1rem);line-height:1.12}
+.stimme{margin:0;padding:var(--s4) clamp(1.5rem,3vw,2.5rem) var(--s3);display:flex;flex-direction:column;justify-content:space-between}
+.stimme blockquote{margin:0}
+.stimme figcaption{margin-top:var(--s3);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;font-size:.84rem;color:var(--stein)}
+.stimme figcaption b{color:var(--tinte);font-weight:600}
+.stimme figcaption i{font-style:normal;color:#8a6508;letter-spacing:.16em;font-size:.95rem}
+@media(min-width:48rem){.stimmen{grid-template-columns:1fr 1fr}.stimme:first-child{grid-column:1/-1}.stimme:first-child blockquote{font-size:clamp(1.8rem,2.7vw,2.35rem);line-height:1.25}}
+
+/* Saison */
+.monat{position:relative;min-height:9rem;padding:1.25rem 1.1rem}
+.monat b{font-size:clamp(1.9rem,2.4vw,2.3rem)}
+.monat small{letter-spacing:.14em}
+.monat.erster small{color:var(--rot-hell)}
+.monat .status{opacity:1;color:var(--nebel);font-size:.8rem}
+.monat:hover .status,.monat[aria-pressed=true] .status{color:var(--stein)}
+.monat:hover small,.monat.erster:hover small,.monat[aria-pressed=true] small{color:var(--rot);opacity:1}
+.monat[aria-pressed=true]{background:var(--papier);color:var(--tinte)}
+@media(max-width:47.99rem){.monat{min-height:7.4rem}.monat.erster small{letter-spacing:.06em}}
+
+/* Planer */
+.planer{background:var(--kohle);border-top:0}
+.planer h2.label{letter-spacing:.26em;line-height:1.4}
+.planer .chip>span{border-color:rgba(246,242,235,.4)}
+.planer .chip:hover>span{border-color:var(--papier);background:rgba(246,242,235,.07)}
+.planer .chip input:checked+span,.planer .chip:hover input:checked+span{background:var(--papier);border-color:var(--papier);color:var(--tinte)}
+.planer .fortschritt i{background:#3b3631}
+.planer [data-gruppe=gaeste] .chip>span{padding-inline:1rem}
+@media(max-width:47.99rem){.planer [data-gruppe=gaeste]{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem}.planer [data-gruppe=gaeste] .chip{grid-column:span 2;text-align:center}.planer [data-gruppe=gaeste] .chip:nth-child(n+4){grid-column:span 3}.planer [data-gruppe=gaeste] .chip>span{padding-inline:.2rem}}
+.hinweis-box{background:var(--nacht)}
+.wahl-fehler,.sanft-fehler{margin-top:var(--s2);font-weight:500;font-size:.9rem;color:#ff8f8a}
+.sanft-fehler{color:var(--rot);flex-basis:100%;margin:0}
+.navi .knopf{min-width:11rem;justify-content:space-between}
+.feld .check input{appearance:none;width:1.4rem;height:1.4rem;margin-top:.1rem;border:1px solid rgba(246,242,235,.55);background:none;display:grid;place-content:center;cursor:pointer}
+.feld .check input::before{content:"";width:.8rem;height:.8rem;background:var(--tinte);clip-path:polygon(14% 44%,0 62%,42% 100%,100% 18%,84% 4%,40% 68%);transform:scale(0);transition:transform .15s var(--aus)}
+.feld .check input:checked{background:var(--papier);border-color:var(--papier)}
+.feld .check input:checked::before{transform:none}
+.zaehler{color:var(--nebel)}
+.tk-firma.leer{color:#8d8373}
+.tk-stempel{position:absolute;right:-.6rem;top:-.9rem;background:var(--karton);border:2px solid var(--rot);color:var(--rot);font-weight:700;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;padding:.4rem .7rem;transform:rotate(-9deg) scale(1.5);opacity:0;transition:opacity .2s ease .35s,transform .3s var(--aus) .35s}
+.gesendet .tk-stempel{opacity:1;transform:rotate(-9deg)}
+.gesendet .tischkarte{transform:rotate(-1.2deg)}
+.gesendet .satz button{cursor:default}
+.gesendet .fortschritt{display:none}
+@media(max-width:65.99rem){.gesendet .satz,.gesendet h2.label{display:none}}
+.danke ol{padding-left:1.5rem;color:var(--papier)}
+.danke ol li::marker{color:var(--rot-hell)}
+@media(max-width:65.99rem){.gesendet .tisch{order:-1}.tisch{max-width:30rem;width:100%;margin-inline:auto}}
+@media(max-width:39.99rem){.navi .knopf{min-width:0;letter-spacing:.12em;padding-inline:1.2rem;line-height:1.3}.zurueck{white-space:nowrap}.planer-gitter{gap:var(--s4)}}
+
+/* Preis und Fragen */
+.zwei h2{margin:var(--s3) 0}
+.fragen .label{margin-bottom:var(--s3);line-height:1.4}
+.sanft{padding:clamp(1.5rem,3vw,2rem)}
+.sanft form{gap:.6rem}
+.sanft input{flex:1 1 11rem;min-width:0}
+.sanft .knopf{flex:none}
+@media(max-width:39.99rem){.sanft .knopf{flex:1 1 100%;justify-content:center}}
+summary{transition:color .2s ease;padding-block:1.45rem}
+summary:hover{color:var(--rot)}
+summary::after{content:"";width:.95rem;height:.95rem;top:50%;right:.2rem;margin-top:-.48rem;background:linear-gradient(currentColor,currentColor) 50%/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.5px 100% no-repeat;color:var(--rot)}
+details p{color:#4d473f;padding-right:3rem}
+@media(max-width:47.99rem){details p{padding-right:0}}
+@supports(interpolate-size:allow-keywords){
+  :root{interpolate-size:allow-keywords}
+  details::details-content{height:0;opacity:0;overflow:clip;transition:height .3s var(--aus),opacity .25s ease,content-visibility .3s allow-discrete}
+  details[open]::details-content{height:auto;opacity:1}
+}
+
+/* Abschluss */
+.schluss{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(6.5rem,14vw,11rem)}
+.schluss-bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2;opacity:.62}
+.schluss::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(14,13,12,.84) 0,rgba(14,13,12,.7) 45%,rgba(14,13,12,.5) 75%),linear-gradient(180deg,var(--nacht) 0,transparent 25%,transparent 75%,var(--nacht) 100%)}
+.schluss p{color:var(--papier);font-size:1.1rem;max-width:32rem;text-wrap:balance}
+footer button{appearance:none;background:none;border:0;padding:.3rem 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+footer a:hover,footer button:hover{color:var(--papier)}
+footer .wrap:last-child{align-items:center}
+@media(max-width:47.99rem){footer .wrap:last-child{line-height:2.1}.fw-text small{letter-spacing:.1em;line-height:1.7}}
+
+/* Leiste: am Handy unten, am Rechner oben */
+.leiste{padding:0;display:block;transform:translateY(110%);visibility:hidden;transition:transform .35s var(--aus),visibility 0s .35s}
+.leiste.zeigen{visibility:visible;transition:transform .35s var(--aus)}
+.leiste .wrap{display:flex;align-items:center;gap:.7rem;padding-block:.65rem;letter-spacing:0}
+.leiste .knopf,.leiste-frage{flex:none}
+.leiste .marke{display:none}
+.leiste-text{flex:1;min-width:0;font-size:.8rem;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.35}
+.leiste .knopf{padding:0 1rem;font-size:.7rem;letter-spacing:.1em;white-space:nowrap}
+.leiste-frage{appearance:none;background:none;border:1px solid rgba(246,242,235,.45);color:var(--papier);min-height:2.75rem;padding:0 .8rem;font:600 .7rem Montserrat,sans-serif;letter-spacing:.08em;cursor:pointer;text-transform:uppercase}
+@media(min-width:62rem){
+  .leiste{display:block;inset:0 0 auto 0;border-top:0;border-bottom:1px solid var(--linie);transform:translateY(-110%)}
+  .leiste .marke{display:grid}
+  .leiste-text{text-align:right;font-size:.88rem;color:var(--nebel)}
+  .leiste-frage{display:none}
+  .leiste .knopf{letter-spacing:.16em;padding:0 1.3rem}
+}
+@media(max-width:61.99rem){.as-knopf{display:none}#assistent{left:0;right:0;bottom:0;width:100%;max-height:82dvh;border-inline:0;border-bottom:0;z-index:35}}
+#assistent .luecke{font-size:.72rem}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .auf{opacity:1;transform:none}
+}
 </style>
 </head>
-<body>
+<body id="oben">
 
 <header class="kopf dunkel">
   <div class="wrap">
-    <a class="marke" href="https://lacocina.de/" aria-label="La Cocina Berlin"><b>La Cocina</b><span>Berlin</span></a>
+    <a class="marke" href="#oben" aria-label="La Cocina Berlin"><b>La Cocina</b><span>Berlin</span></a>
     <nav aria-label="Kurz"><span>Firmenevents</span><a class="knopf linie" href="#planer" data-cta="kopf">Anfragen</a></nav>
   </div>
 </header>
@@ -368,10 +579,10 @@ footer{padding-bottom:6rem}
     <p class="label"><span>Eventküche in Friedrichshain<span class="tr"> · </span><span class="z2">ab 11. Februar 2027</span></span></p>
     <h1 id="h1" data-motiv-h1>Berlin <em>kocht<span class="punkt">.</span></em></h1>
     <p class="sub" data-motiv-text>Der Abend, von dem euer Team noch im Sommer erzählt. Ihr kocht zusammen, wir kümmern uns um alles andere.</p>
-    <a class="sterne" href="#stimmen" data-cta="sterne"><i aria-hidden="true">★★★★★</i><span><b>5,0</b> bei über 16.000 Google-Bewertungen in Hannover, Hamburg und Bremen</span></a>
+    <a class="sterne" href="#stimmen" data-cta="sterne"><i aria-hidden="true">★★★★★</i><span><b>5,0</b> bei über 16.000 Google-Bewertungen<span class="nur-breit"> in Hamburg, Hannover und Bremen</span></span></a>
     <div class="einstieg" id="einstieg">
       <h2 id="einstieg-h">Wie viele seid ihr?</h2>
-      <div class="chips" data-gruppe="gaeste" role="radiogroup" aria-labelledby="einstieg-h"></div>
+      <div class="chips" data-einstieg role="group" aria-labelledby="einstieg-h"></div>
       <small>Die erste von fünf kurzen Fragen. Unverbindlich, bis ihr zusagt.</small>
     </div>
   </div>
@@ -380,8 +591,8 @@ footer{padding-bottom:6rem}
 <div class="band" role="note">
   <div class="wrap">
     <span><span class="tage" data-tage>52</span><span data-tage-text>Tage bis zur Eröffnung</span></span>
-    <span>Koppenstraße 8 · Berlin-Friedrichshain</span>
-    <a href="#saison">Die erste Saison ansehen</a>
+    <span class="nur-breit">Koppenstraße 8 · Berlin-Friedrichshain</span>
+    <a href="#saison">Die erste Saison<span class="nur-breit"> ansehen</span></a>
   </div>
 </div>
 
@@ -392,9 +603,9 @@ footer{padding-bottom:6rem}
       <p class="lauf gross">Die Geschäftsführung schneidet Zwiebeln, der Azubi führt die Pfanne. Nach zehn Minuten redet niemand mehr über die Arbeit, und alle reden miteinander.</p>
     </div>
     <div class="drei auf">
-      <div><span class="nr">i.</span><h3>Alle machen mit</h3><p>Kein Vortrag, keine Zuschauer. Jede und jeder hat eine Aufgabe, auch wer sonst nie kocht.</p></div>
-      <div><span class="nr">ii.</span><h3>Ein Ergebnis zum Anfassen</h3><p>Am Ende steht ein Menü auf dem Tisch, das ihr zusammen gekocht habt. Darauf stößt man anders an.</p></div>
-      <div><span class="nr">iii.</span><h3>Ihr müsst nichts organisieren</h3><p>Zutaten, Getränke, Köche, Ablauf und Abwasch liegen bei uns. Ihr kommt und geht als Gäste.</p></div>
+      <div><h3>Alle machen mit</h3><p>Kein Vortrag, keine Zuschauer. Jede und jeder hat eine Aufgabe, auch wer sonst nie kocht.</p></div>
+      <div><h3>Ein Ergebnis zum Anfassen</h3><p>Am Ende steht ein Menü auf dem Tisch, das ihr zusammen gekocht habt. Darauf stößt man anders an.</p></div>
+      <div><h3>Ihr müsst nichts organisieren</h3><p>Zutaten, Getränke, Köche, Ablauf und Abwasch liegen bei uns. Ihr kommt und geht als Gäste.</p></div>
     </div>
   </div>
 </section>
@@ -403,30 +614,35 @@ footer{padding-bottom:6rem}
   <div class="wrap">
     <div class="kopfzeile auf">
       <div><p class="label">Vier Anlässe</p><h2 id="h-formate">Was habt ihr <em>vor?</em></h2></div>
-      <p class="lauf leise">Wählt, was eurem Anlass am nächsten kommt. Wir übernehmen die Auswahl in eure Anfrage.</p>
+      <p class="lauf leise">Tippt an, was eurem Anlass am nächsten kommt. Eure Tischkarte füllt sich damit von selbst.</p>
     </div>
     <div class="formate auf">
-      <button class="format" type="button" data-anlass="teamevent"><span class="nr">i.</span><h3>Teamevent</h3><p>In kleinen Gruppen an den Kochinseln, danach zusammen an einem Tisch. Für Kick-off, Sommerfest oder einfach so.</p><span class="mehr">Auswählen →</span></button>
-      <button class="format" type="button" data-anlass="feier"><span class="nr">ii.</span><h3>Firmenfeier</h3><p>Jubiläum, Jahresabschluss oder Dank ans Team. Erst an den Herd, dann an die lange Tafel.</p><span class="mehr">Auswählen →</span></button>
-      <button class="format" type="button" data-anlass="empfang"><span class="nr">iii.</span><h3>Kundenabend</h3><p>Empfang mit offenen Kochstationen. Eure Gäste schauen zu, probieren und kommen dabei ins Gespräch.</p><span class="mehr">Auswählen →</span></button>
-      <button class="format" type="button" data-anlass="konferenz"><span class="nr">iv.</span><h3>Abend zur Konferenz</h3><p>Das Abendprogramm nach Messe, Tagung oder Kongress. Auch als Baustein für Agenturen.</p><span class="mehr">Auswählen →</span></button>
+      <button class="format" type="button" data-anlass="teamevent"><h3>Teamevent</h3><p>In kleinen Gruppen an den Kochinseln, danach zusammen an einem Tisch. Für Kick-off, Sommerfest oder einfach so.</p><span class="mehr"><span data-wort>Auswählen</span> <span class="pfeil" aria-hidden="true">→</span></span></button>
+      <button class="format" type="button" data-anlass="feier"><h3>Firmenfeier</h3><p>Jubiläum, Jahresabschluss oder Dank ans Team. Erst an den Herd, dann an die lange Tafel.</p><span class="mehr"><span data-wort>Auswählen</span> <span class="pfeil" aria-hidden="true">→</span></span></button>
+      <button class="format" type="button" data-anlass="empfang"><h3>Kundenabend</h3><p>Empfang mit offenen Kochstationen. Eure Gäste schauen zu, probieren und kommen dabei ins Gespräch.</p><span class="mehr"><span data-wort>Auswählen</span> <span class="pfeil" aria-hidden="true">→</span></span></button>
+      <button class="format" type="button" data-anlass="konferenz"><h3>Abend zur Konferenz</h3><p>Das Abendprogramm nach Messe, Tagung oder Kongress. Auch als Baustein für Agenturen.</p><span class="mehr"><span data-wort>Auswählen</span> <span class="pfeil" aria-hidden="true">→</span></span></button>
     </div>
   </div>
 </section>
 
 <section class="abschnitt creme" aria-labelledby="h-ablauf">
-  <div class="wrap">
-    <div class="kopfzeile auf">
-      <div><p class="label">Ein Abend bei uns</p><h2 id="h-ablauf">Vom Brett <em>an die Tafel.</em></h2></div>
-      <p class="lauf">Ihr müsst nichts vorbereiten und nichts können. Unsere Köche führen durch den Abend.</p>
+  <div class="wrap menue-gitter">
+    <div class="menue-kopf auf">
+      <p class="label">Ein Abend bei uns</p>
+      <h2 id="h-ablauf">Vom Brett <em>an die Tafel.</em></h2>
+      <p class="lauf gross">Ihr müsst nichts vorbereiten und nichts können. Unsere Köche führen euch durch vier Gänge.</p>
+      <p class="klein"><button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Dauer, Getränke und Programmpunkte bestätigt das Berliner Büro</span></button></p>
     </div>
-    <ol class="ablauf auf">
-      <li><h3>Ankommen</h3><p>Empfang mit Getränk. Die Köche stellen das Menü vor und teilen die Gruppen ein.</p></li>
-      <li><h3>Kochen</h3><p>Jede Gruppe übernimmt einen Gang. Wer nicht an den Herd mag, deckt, probiert oder mixt.</p></li>
-      <li><h3>Essen</h3><p>Alle sitzen an einer Tafel und essen, was sie zusammen gekocht haben.</p></li>
-      <li><h3>Bleiben</h3><p>Zeit für Gespräche, eine Rede oder ein Programm. Aufgeräumt wird von uns.</p></li>
-    </ol>
-    <p class="klein"><span class="luecke">Offen: Dauer, Getränke und Programmpunkte bestätigt das Berliner Büro</span></p>
+    <div class="menue auf">
+      <p class="tk-marke">Das Menü des Abends</p>
+      <ol>
+        <li><span class="gang">Erster Gang</span><h3>Ankommen</h3><p>Empfang mit Getränk. Die Köche stellen das Menü vor und teilen die Gruppen ein.</p></li>
+        <li><span class="gang">Zweiter Gang</span><h3>Kochen</h3><p>Jede Gruppe übernimmt einen Teil des Menüs. Wer nicht an den Herd mag, deckt, probiert oder mixt.</p></li>
+        <li><span class="gang">Dritter Gang</span><h3>Essen</h3><p>Alle sitzen an einer Tafel und essen, was sie zusammen gekocht haben.</p></li>
+        <li><span class="gang">Vierter Gang</span><h3>Bleiben</h3><p>Zeit für Gespräche, eine Rede oder ein Programm.</p></li>
+      </ol>
+      <p class="tk-fuss">Aufgeräumt wird von uns</p>
+    </div>
   </div>
 </section>
 
@@ -434,19 +650,21 @@ footer{padding-bottom:6rem}
   <div class="wrap">
     <div class="kopfzeile auf">
       <div><p class="label">Das Haus</p><h2 id="h-groesse">Drei Flächen. <em>Ein Abend.</em></h2></div>
-      <p class="lauf leise">Über 800 Quadratmeter in Friedrichshain. Einzeln für ein Team, zusammen für einen großen Abend. <span class="luecke">Offen: „bis 1.000 Gäste“ nur mit Raumplan als Beleg, die Broschüre nennt 300</span></p>
+      <p class="lauf leise">Über 800 Quadratmeter in Friedrichshain. Einzeln für ein Team, zusammen für einen großen Abend. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: „bis 1.000 Gäste“ nur mit Raumplan als Beleg, die Broschüre nennt 300</span></button></p>
     </div>
-    <div class="zahlen auf">
-      <div class="zahl"><b>800</b><span>Quadratmeter auf drei Flächen</span></div>
-      <div class="zahl"><b>100</b><span>Gäste kochen gleichzeitig an den Kochinseln</span></div>
-      <div class="zahl"><b>150</b><span>Gäste an der langen Tafel</span></div>
-      <div class="zahl"><b>300</b><span>Gäste beim Empfang ohne Bestuhlung</span></div>
+    <div class="haus-gitter">
+      <figure class="haus-bild auf"><div class="rahmen"><img src="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/haus.jpg' ); ?>" alt="Das Gebäude an der Koppenstraße 8 mit gestufter Glasfassade" width="826" height="1168"></div><figcaption>Koppenstraße 8, Friedrichshain</figcaption></figure>
+      <div class="haus-rechts">
+        <div class="zahlen auf">
+          <div class="zahl"><b>800<sup>+</sup></b><span>Quadratmeter auf drei Flächen</span></div>
+          <div class="zahl"><b>100</b><span>Gäste kochen gleichzeitig an den Kochinseln</span></div>
+          <div class="zahl"><b>150</b><span>Gäste an der langen Tafel</span></div>
+          <div class="zahl"><b>300</b><span>Gäste beim Empfang ohne Bestuhlung</span></div>
+        </div>
+        <figure class="auf"><img src="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/buffet.jpg' ); ?>" alt="Ein Gast nimmt sich von den selbst gekochten Gerichten" width="939" height="500"></figure>
+      </div>
     </div>
-    <div class="bildband auf">
-      <img src="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/buffet.jpg' ); ?>" alt="Gäste nehmen sich von den selbst gekochten Gerichten" width="939" height="500">
-      <img src="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/schrift.jpg' ); ?>" alt="Leuchtschrift La Cocina an der Fassade" width="939" height="425">
-    </div>
-    <p class="klein" style="color:var(--nebel)"><span class="luecke">Offen: 6 bis 8 echte Berliner Fotos (Flächen, Kochinseln, Tafel, Fassade). Die Bilder hier stammen aus der Broschüre.</span></p>
+    <p class="klein" style="color:var(--nebel)"><button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: 6 bis 8 echte Fotos der Berliner Räume (Flächen, Kochinseln, Tafel). Die Bilder hier stammen aus der Broschüre.</span></button></p>
   </div>
 </section>
 
@@ -454,20 +672,20 @@ footer{padding-bottom:6rem}
   <div class="wrap wertung">
     <div class="auf">
       <p class="label">Google-Bewertungen</p>
-      <p class="note-gross" style="margin-top:var(--s3)">5,0</p>
+      <p class="note-gross" >5,0</p>
       <p class="gold" aria-hidden="true">★★★★★</p>
-      <h2 id="h-stimmen" style="font-size:clamp(1.5rem,2.4vw,2rem);margin-top:var(--s2)">Über 16.000 Gäste haben uns <em>bewertet.</em></h2>
+      <h2 id="h-stimmen" class="h2-klein">Über 16.000 Gäste haben uns <em>bewertet.</em></h2>
       <div class="haeuser">
         <div><b>Hamburg</b><span>8.701 Bewertungen · 5,0</span></div>
         <div><b>Hannover</b><span>4.608 Bewertungen · 5,0</span></div>
         <div><b>Bremen</b><span>3.285 Bewertungen · 5,0</span></div>
       </div>
-      <p class="klein">Stand 21.12.2026, Google-Profile der Häuser. Berlin eröffnet im Februar: Die Stimmen stammen aus unseren Häusern in Hannover, Hamburg und Bremen. Dasselbe Team richtet euren Abend in Berlin aus.</p>
+      <p class="klein">Stand 21.12.2026, Google-Profile unserer Häuser. Berlin eröffnet im Februar, die Stimmen stammen aus Hamburg, Hannover und Bremen.</p>
     </div>
     <div class="stimmen auf">
-      <figure class="stimme"><blockquote>„Wir waren mit 30 Kollegen da und waren vom ersten Moment an begeistert. Toller Empfang, viel Spaß beim Kochen, gute Gespräche, vor allem aber leckeres Essen in einer tollen Atmosphäre.“</blockquote><footer><span aria-label="5 von 5 Sternen">★★★★★</span><span>Jürgen Brandt · Bremen, Dezember 2026</span></footer></figure>
-      <figure class="stimme"><blockquote>„Teambuilding und Feinkost vom Feinsten. Ist zwar Chefs Entscheidung aber wenn’s nach mir geht gerne jedes Jahr wieder“</blockquote><footer><span aria-label="5 von 5 Sternen">★★★★★</span><span>Kevin Wachsmann · Hannover, Dezember 2026</span></footer></figure>
-      <figure class="stimme"><blockquote>„Ich war echt skeptisch und fand es hervorragend. Hat echt Spaß gemacht!“</blockquote><footer><span aria-label="5 von 5 Sternen">★★★★★</span><span>I. K. · Hamburg, November 2026</span></footer></figure>
+      <figure class="stimme"><blockquote>„Wir waren mit 30 Kollegen da und waren vom ersten Moment an begeistert. Toller Empfang, viel Spaß beim Kochen, gute Gespräche, vor allem aber leckeres Essen in einer tollen Atmosphäre.“</blockquote><figcaption><span><b>Jürgen Brandt</b><br>Bremen, Dezember 2026</span><i role="img" aria-label="5 von 5 Sternen bei Google">★★★★★</i></figcaption></figure>
+      <figure class="stimme"><blockquote>„Teambuilding und Feinkost vom Feinsten. Ist zwar Chefs Entscheidung aber wenn’s nach mir geht gerne jedes Jahr wieder“</blockquote><figcaption><span><b>Kevin Wachsmann</b><br>Hannover, Dezember 2026</span><i role="img" aria-label="5 von 5 Sternen bei Google">★★★★★</i></figcaption></figure>
+      <figure class="stimme"><blockquote>„Ich war echt skeptisch und fand es hervorragend. Hat echt Spaß gemacht!“</blockquote><figcaption><span><b>I. K.</b><br>Hamburg, November 2026</span><i role="img" aria-label="5 von 5 Sternen bei Google">★★★★★</i></figcaption></figure>
     </div>
   </div>
 </section>
@@ -475,18 +693,18 @@ footer{padding-bottom:6rem}
 <section class="abschnitt dunkel" id="saison" aria-labelledby="h-saison">
   <div class="wrap">
     <div class="kopfzeile auf">
-      <div><p class="label">Die erste Saison</p><h2 id="h-saison">Neues Haus. <em>Leerer Kalender.</em></h2></div>
-      <p class="lauf leise">Am 11. Februar 2027 eröffnen wir. Danach beginnt der Kalender bei null, und jede Fläche gibt es pro Abend genau einmal. Wer jetzt anfragt, wählt Tag und Fläche frei. Tippt auf euren Monat.</p>
+      <div><p class="label">Die erste Saison</p><h2 id="h-saison">Neues Haus. <em>Neuer Kalender.</em></h2></div>
+      <p class="lauf leise">Am 11. Februar 2027 eröffnen wir. Jede Fläche gibt es pro Abend genau einmal, und wer früh anfragt, hat die größte Auswahl. Tippt auf euren Monat.</p>
     </div>
     <div class="monate auf" data-monate></div>
-    <p class="klein" style="color:var(--nebel)"><span class="luecke">Offen: Status je Monat (frei, wenige Termine, ausgebucht) nur aus dem echten Berliner Kalender. Erster buchbarer Tag, hier angenommen: 12.02.</span> <span class="luecke">Entscheidung Wolfgang: Bekommen Firmen der ersten Saison etwas Besonderes, etwa die Begrüßung durch den Küchenchef?</span></p>
+    <p class="klein" style="color:var(--nebel)"><button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Sind schon Termine vergeben? Status je Monat (frei, wenige Termine, ausgebucht) nur aus dem echten Berliner Kalender. Erster buchbarer Tag, hier angenommen: 12.02.</span></button> <button type="button" class="luecke" aria-expanded="false">Entscheidung Wolfgang<span class="lt">: Bekommen Firmen der ersten Saison etwas Besonderes, etwa die Begrüßung durch den Küchenchef?</span></button></p>
   </div>
 </section>
 
-<section class="planer" id="planer" aria-labelledby="h-planer">
+<section class="planer dunkel" id="planer" aria-labelledby="h-planer">
   <div class="wrap planer-gitter">
     <form id="flow" novalidate>
-      <p class="label" id="h-planer">Euer Abend in einem Satz</p>
+      <h2 class="label" id="h-planer">Euer Abend in einem Satz</h2>
       <p class="satz" aria-live="polite">Wir planen <button type="button" data-luecke="anlass" data-zu="2">einen Abend</button> für <button type="button" data-luecke="gaeste" data-zu="0">… Gäste</button> <span class="zus"><button type="button" data-luecke="monat" data-zu="3">im Eröffnungsjahr</button>.</span> Wir fragen <button type="button" data-luecke="wer" data-zu="1">für …</button> an.</p>
       <div class="fortschritt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <p class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
@@ -538,8 +756,8 @@ footer{padding-bottom:6rem}
         <h3>Eure Karte liegt <em>in Berlin.</em></h3>
         <p class="unter">Das passiert jetzt:</p>
         <ol>
-          <li><span class="luecke">Offen: Name</span> prüft euren Wunschmonat im Kalender.</li>
-          <li>Ihr bekommt <span class="luecke">Offen: Frist, etwa innerhalb eines Werktags</span> eine persönliche Antwort mit Ablauf und Preis<span data-danke-anruf hidden>, vorher rufen wir kurz an</span>.</li>
+          <li>Unser Berliner Team prüft euren Wunschmonat im Kalender. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Name der Ansprechperson</span></button></li>
+          <li>Ihr bekommt eine persönliche Antwort mit Ablauf und Preis<span data-danke-anruf hidden>, vorher rufen wir kurz an</span>. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Frist, etwa innerhalb eines Werktags</span></button></li>
           <li>Ihr entscheidet in Ruhe.</li>
         </ol>
         <div class="reihe">
@@ -549,6 +767,7 @@ footer{padding-bottom:6rem}
         <p class="klein">Öffnet eine fertige Mail in eurem Programm. Wir versenden nichts in eurem Namen.</p>
       </div>
 
+      <p class="wahl-fehler" role="alert" data-wahlfehler hidden></p>
       <div class="navi" data-navi>
         <button type="button" class="zurueck" data-zurueck>← Zurück</button>
         <button type="button" class="knopf" data-weiter>Weiter <span class="pfeil">→</span></button>
@@ -556,7 +775,7 @@ footer{padding-bottom:6rem}
     </form>
 
     <aside class="tisch" aria-label="Eure Tischkarte">
-      <div class="tischkarte" data-tischkarte aria-live="polite">
+      <div class="tischkarte" data-tischkarte>
         <p class="tk-marke">La Cocina · Berlin</p>
         <p class="tk-res">Reserviert für</p>
         <p class="tk-firma leer" data-tk="firma">eure Firma</p>
@@ -564,6 +783,7 @@ footer{padding-bottom:6rem}
         <p class="tk-zeile" data-tk="zeile">Mit jeder Antwort füllt sich eure Karte.</p>
         <p class="tk-name" data-tk="name"></p>
         <p class="tk-fuss">Erste Saison 2027 · unverbindlich</p>
+        <p class="tk-stempel" aria-hidden="true">Angefragt</p>
       </div>
       <p class="tisch-hinweis">So steht sie am Abend auf eurem Tisch.</p>
     </aside>
@@ -574,36 +794,38 @@ footer{padding-bottom:6rem}
   <div class="wrap zwei">
     <div class="auf">
       <p class="label">Preis und Fragen</p>
-      <h2 id="h-faq" style="margin:var(--s3) 0 var(--s3)">Was kostet <em>der Abend?</em></h2>
-      <p class="lauf"><span class="luecke">Offen: Preisrahmen „ab … € pro Person“ und was enthalten ist. Ein Rahmen spart beiden Seiten unpassende Anfragen.</span></p>
-      <p class="lauf leise" style="margin-top:var(--s2)">Den genauen Preis nennen wir im Angebot, sobald Gästezahl, Menü und Fläche feststehen.</p>
+      <h2 id="h-faq" >Was kostet <em>der Abend?</em></h2>
+      <p class="lauf gross">Das hängt an Gästezahl, Menü und Fläche. Den genauen Preis nennen wir im Angebot. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Preisrahmen „ab … € pro Person“ und was enthalten ist. Ein Rahmen spart beiden Seiten unpassende Anfragen.</span></button></p>
       <div class="sanft">
         <h3>Noch nicht so weit?</h3>
-        <p>Wir schicken euch Beispielmenü und Raumplan, zum Weiterleiten an euer Team. <span class="luecke">Offen: Unterlagen als PDF</span></p>
+        <p>Wir schicken euch Beispielmenü und Raumplan, zum Weiterleiten an euer Team. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Unterlagen als PDF</span></button></p>
         <form data-sanft novalidate>
-          <label class="hp" for="sanft-mail">E-Mail</label>
+          <label class="unsichtbar" for="sanft-mail">E-Mail</label>
           <input id="sanft-mail" type="email" placeholder="E-Mail-Adresse" autocomplete="email" required>
-          <button class="knopf" type="submit">Unterlagen anfordern</button>
+          <button class="knopf" type="submit">Anfordern</button>
+          <p class="sanft-fehler" role="alert" data-sanft-fehler hidden>Bitte eine gültige E-Mail angeben.</p>
         </form>
         <p class="klein" data-sanft-ok hidden>Danke. Die Unterlagen sind unterwegs.</p>
       </div>
     </div>
-    <div class="auf">
-      <details><summary>Müssen alle kochen können?</summary><p>Nein. Die Köche zeigen jeden Handgriff. Wer nicht an den Herd möchte, findet eine andere Aufgabe.</p></details>
-      <details><summary>Könnt ihr schon vor der Eröffnung zusagen?</summary><p>Ja. Wir nehmen Anfragen ab sofort an und bestätigen Termine für die Zeit nach dem 11.02.2027. <span class="luecke">Offen: ab wann verbindliche Zusagen möglich sind</span></p></details>
-      <details><summary>Was ist mit Vegetariern und Allergien?</summary><p>Sagt uns vorher Bescheid, dann planen wir das im Menü mit ein.</p></details>
-      <details><summary>Wie kommen wir hin?</summary><p>Koppenstraße 8 in Friedrichshain. <span class="luecke">Offen: Fußweg vom Ostbahnhof, Parken, Anlieferung</span></p></details>
-      <details><summary>Wir sind eine Agentur. Was bekommen wir?</summary><p>Raumpläne, technische Angaben und einen festen Ansprechpartner. Wählt im Formular „Für einen Kunden unserer Agentur“.</p></details>
-      <details><summary>Was, wenn sich die Gästezahl ändert?</summary><p><span class="luecke">Offen: bis wann die Zahl angepasst werden kann und was eine Absage kostet</span></p></details>
+    <div class="fragen auf">
+      <h3 class="label">Häufige Fragen</h3>
+      <details name="fragen" open><summary>Müssen alle kochen können?</summary><p>Nein. Die Köche zeigen jeden Handgriff. Wer nicht an den Herd möchte, findet eine andere Aufgabe.</p></details>
+      <details name="fragen"><summary>Könnt ihr schon vor der Eröffnung zusagen?</summary><p>Ja. Wir nehmen Anfragen ab sofort an und bestätigen Termine für die Zeit nach dem 11.02.2027. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: ab wann verbindliche Zusagen möglich sind</span></button></p></details>
+      <details name="fragen"><summary>Was ist mit Vegetariern und Allergien?</summary><p>Sagt uns vorher Bescheid, dann planen wir das im Menü mit ein.</p></details>
+      <details name="fragen"><summary>Wie kommen wir hin?</summary><p>Koppenstraße 8 in Friedrichshain. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Fußweg vom Ostbahnhof, Parken, Anlieferung</span></button></p></details>
+      <details name="fragen"><summary>Wir sind eine Agentur. Was bekommen wir?</summary><p>Raumpläne und technische Angaben. Wählt im Formular „Für einen Kunden unserer Agentur“. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: feste Ansprechperson, Unterlagen</span></button></p></details>
+      <details name="fragen"><summary>Was, wenn sich die Gästezahl ändert?</summary><p>Gebt uns Bescheid, sobald ihr es wisst. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: bis wann die Zahl angepasst werden kann und was eine Absage kostet</span></button></p></details>
     </div>
   </div>
 </section>
 
 <section class="schluss dunkel" aria-labelledby="h-schluss">
+  <img class="schluss-bild" src="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/schrift.jpg' ); ?>" alt="" width="939" height="425">
   <div class="wrap auf">
     <h2 id="h-schluss">Euer Tisch <em>wartet.</em></h2>
-    <p>Fünf Fragen, keine Verpflichtung. Die Karte schreiben wir für euch.</p>
-    <a class="knopf" href="#planer" data-cta="schluss">Termin anfragen <span class="pfeil">→</span></a>
+    <p data-schluss-text>Fünf Fragen, keine Verpflichtung. Die Karte schreiben wir für euch.</p>
+    <a class="knopf" href="#planer" data-cta="schluss"><span data-cta-wort>Termin anfragen</span> <span class="pfeil">→</span></a>
   </div>
 </section>
 </main>
@@ -615,15 +837,22 @@ footer{padding-bottom:6rem}
   </a>
   <div class="wrap">
     <span>La Cocina GmbH · Koppenstraße 8 · 10243 Berlin</span>
-    <span><a href="https://lacocina.de/impressum/">Impressum</a> · <a href="https://lacocina.de/datenschutz/">Datenschutz</a> · <a href="#" data-luecken>Offene Punkte ein/aus</a></span>
+    <span><a href="https://lacocina.de/impressum/">Impressum</a> · <a href="https://lacocina.de/datenschutz/">Datenschutz</a> · <button type="button" data-luecken aria-pressed="false">Offene Punkte zeigen</button> · <button type="button" data-roentgen-auf>Datenebene</button></span>
   </div>
 </footer>
 
-<div class="leiste" data-leiste><span>Ab 11.02.2027</span><a class="knopf" href="#planer" data-cta="leiste">Termin anfragen</a></div>
+<div class="leiste dunkel" data-leiste>
+  <div class="wrap">
+    <a class="marke" href="#oben" aria-label="La Cocina Berlin, nach oben"><b>La Cocina</b><span>Berlin</span></a>
+    <span class="leiste-text" data-leiste-text>Ab 11.02.2027</span>
+    <button type="button" class="leiste-frage" data-as-auf aria-controls="assistent">Fragen?</button>
+    <a class="knopf" href="#planer" data-cta="leiste"><span data-cta-wort>Termin anfragen</span></a>
+  </div>
+</div>
 
 
 <!-- Assistent: im Entwurf eine Attrappe, antwortet aus den Seiteninhalten -->
-<button class="as-knopf" type="button" data-as-auf aria-controls="assistent"><i aria-hidden="true"></i><span class="lang">Frag die Küche</span><span class="kurz">Fragen?</span></button>
+<button class="as-knopf" type="button" data-as-auf aria-controls="assistent"><i aria-hidden="true"></i>Frag die Küche</button>
 <div id="assistent" role="dialog" aria-label="Fragen an die Küche">
   <div class="as-kopf">
     <div><strong>Frag die Küche.</strong><small>Assistent · im Entwurf eine Attrappe</small></div>
@@ -645,7 +874,6 @@ footer{padding-bottom:6rem}
 </div>
 
 <!-- Nur im Entwurf: zeigt, was im Hintergrund gemessen und übergeben wird -->
-<button class="daten-knopf" type="button" data-roentgen-auf>Datenebene</button>
 <aside id="roentgen" aria-label="Datenebene (nur Entwurf)">
   <button class="zu" type="button" data-roentgen-zu>Schließen</button>
   <p class="label" style="color:#fff">Nur im Entwurf</p>
@@ -689,7 +917,7 @@ footer{padding-bottom:6rem}
   const P = '<span class="punkt">.</span>';
   const MOTIVE = {
     teams:   ['Berlin <em>kocht' + P + '</em>', null],
-    agentur: ['Eure Gäste <em>kochen' + P + '</em>', 'Für Agenturen und Veranstalter: neue Eventlocation in Friedrichshain mit drei Flächen, Kochinseln für 100 und Empfang für 300 Gäste. Der Kalender der ersten Saison ist noch frei.'],
+    agentur: ['Eure Gäste<br><em>kochen' + P + '</em>', 'Für Agenturen und Veranstalter: neue Eventlocation in Friedrichshain mit drei Flächen, Kochinseln für 100 und Empfang für 300 Gäste. Eröffnung am 11. Februar 2027.'],
     feier:   ['Erst kochen, <em>dann feiern' + P + '</em>', 'Jubiläum, Jahresabschluss oder Dank ans Team: Ihr kocht zusammen und feiert an der langen Tafel. Im neuen Haus in Friedrichshain, ab Februar 2027.']
   };
   if (MOTIVE[motiv]) { $('[data-motiv-h1]').innerHTML = MOTIVE[motiv][0]; if (MOTIVE[motiv][1]) $('[data-motiv-text]').textContent = MOTIVE[motiv][1]; }
@@ -708,7 +936,8 @@ footer{padding-bottom:6rem}
   const OBERGRENZE = { '10-19':19,'20-30':30,'31-80':80,'81-200':200,'201-500':500,'501-1000':1000,'offen':150 };
 
   const chips = (box, name, list) => { box.innerHTML = list.map(([v,l,d]) => `<label class="chip"><input type="radio" name="${name}" value="${v}"><span><b>${l}</b>${d ? `<small>${d}</small>` : ''}</span></label>`).join(''); };
-  $$('[data-gruppe]').forEach(box => { const g = box.dataset.gruppe; if (OPT[g]) chips(box, box.closest('#einstieg') ? 'gaeste_hero' : g, OPT[g]); });
+  $$('[data-gruppe]').forEach(box => { const g = box.dataset.gruppe; if (OPT[g]) chips(box, g, OPT[g]); });
+  $('[data-einstieg]').innerHTML = OPT.gaeste.map(([v,l]) => `<button type="button" class="chip" data-gaeste="${v}"><span><b>${l}</b></span></button>`).join('');
   $('[data-monate]').innerHTML = MON.map((m,i) => `<button type="button" class="monat${i===0?' erster':''}" data-monat="${m[0]}"><small>${i===0?'Eröffnungsmonat':'2027'}</small><b>${m[1]}</b><span class="status">${m[2] || '&nbsp;'}</span></button>`).join('');
 
   /* Zustand: bleibt bei Neuladen erhalten */
@@ -746,6 +975,15 @@ footer{padding-bottom:6rem}
     $('[data-tk="zeile"]').textContent = teile.length ? teile.join(' · ') : 'Mit jeder Antwort füllt sich eure Karte.';
     $('[data-tk="name"]').textContent = (a.name || '').trim() ? 'Gastgeber: ' + a.name.trim() : '';
     $('[data-tischkarte]').classList.toggle('fertig', !!(a.firma || '').trim() && teile.length >= 2);
+    [['gaeste','gaeste'],['anlass','anlass'],['monat','monat']].forEach(([d,k]) => $$(`button[data-${d}]`).forEach(b => {
+      const an = b.dataset[d] === a[k]; b.setAttribute('aria-pressed', an);
+      const w = $('[data-wort]', b); if (w) w.textContent = an ? 'Ausgewählt' : 'Auswählen';
+    }));
+    /* Leiste und Abschluss greifen auf, was schon beantwortet ist */
+    const kurz = teile.slice(0, 2).join(' · ');
+    $('[data-leiste-text]').textContent = kurz || (tage > 0 ? tage + (tage === 1 ? ' Tag' : ' Tage') + ' bis zur Eröffnung' : 'Neu in Berlin');
+    $('[data-schluss-text]').textContent = kurz ? 'Eure Karte ist angefangen: ' + teile.join(', ') + '. Es fehlt nicht mehr viel.' : 'Fünf Fragen, keine Verpflichtung. Die Karte schreiben wir für euch.';
+    $$('[data-cta-wort]').forEach(w => { w.textContent = !kurz ? 'Termin anfragen' : w.closest('[data-leiste]') ? 'Weiter' : 'Weiter ausfüllen'; });
     score();
   };
 
@@ -787,10 +1025,11 @@ footer{padding-bottom:6rem}
     $('[data-weiter]').innerHTML = i === SCHRITTE.length - 1 ? 'Karte nach Berlin schicken <span class="pfeil">→</span>' : 'Weiter <span class="pfeil">→</span>';
     if (SCHRITTE[i] === 'anlass') aufbauOptionen();
     $$('[data-luecke]').forEach(b => b.classList.toggle('dran', +b.dataset.zu === i));
-    restore();
+    restore(); wahlFehler('');
     $('[data-schrittzahl]').textContent = Math.min(i, 5) + ' / 5'; if (i > 0) stufe('schritte');
-    if (fokus) { const ziel = $('.schritt.aktiv h3', flow) || $('.schritt.aktiv', flow); ziel?.setAttribute('tabindex','-1'); ziel?.focus({preventScroll:true}); }
+    if (fokus) { const ziel = $('.schritt.aktiv h3', flow) || $('.schritt.aktiv', flow); ziel?.setAttribute('tabindex','-1'); ziel?.focus({preventScroll:true}); imBlick(ziel); }
   };
+  const imBlick = el => { if (!el) return; const o = el.getBoundingClientRect().top; if (o < 90 || o > innerHeight * .72) scrollTo({ top: scrollY + o - Math.min(260, innerHeight * .3), behavior: ruhig ? 'auto' : 'smooth' }); };
   const restore = () => {
     Object.entries(st.a).forEach(([k,v]) => {
       $$(`input[name="${k}"], textarea[name="${k}"]`, flow).forEach(inp => { if (inp.type === 'radio') inp.checked = inp.value === v; else if (inp.type === 'checkbox') inp.checked = !!v; else inp.value = v ?? ''; });
@@ -818,26 +1057,31 @@ footer{padding-bottom:6rem}
   /* Springt zur ersten Frage, die noch offen ist */
   const ersteOffene = () => { const a = st.a; return !a.gaeste ? 0 : !a.wer ? 1 : !a.anlass ? 2 : !a.monat ? 3 : 4; };
 
+  let perZeiger = false;
+  flow.addEventListener('pointerdown', () => { perZeiger = true; });
+  flow.addEventListener('keydown', () => { perZeiger = false; });
   flow.addEventListener('change', e => {
     const t = e.target; if (!t.name || t.name === 'website') return;
     start();
-    st.a[t.name] = t.type === 'checkbox' ? t.checked : t.value; save();
+    st.a[t.name] = t.type === 'checkbox' ? t.checked : t.value; save(); wahlFehler('');
     if (t.type === 'radio' && ['gaeste','wer','anlass','monat'].includes(t.name)) {
       if (t.name === 'anlass') { st.a.aufbau = null; aufbauOptionen(); }
       restore(); karte();
       /* Fragen mit einer Antwort gehen von selbst weiter */
-      if (['gaeste','wer'].includes(t.name) && !(t.name==='gaeste' && ['201-500','501-1000'].includes(t.value))) setTimeout(() => weiter(), 260);
+      if (perZeiger && ['gaeste','wer'].includes(t.name) && !(t.name==='gaeste' && ['201-500','501-1000'].includes(t.value))) setTimeout(() => weiter(), 260);
       return;
     }
     restore(); karte();
   });
   flow.addEventListener('input', e => {
-    const t = e.target; if (['name','firma','email','tel','notiz'].includes(t.name)) { st.a[t.name] = t.value; save(); karte(); }
+    const t = e.target; if (['name','firma','email','tel','notiz'].includes(t.name)) { st.a[t.name] = t.value; delete t.closest('.feld').dataset.fehler; save(); karte(); }
   });
 
+  const wahlFehler = txt => { const f = $('[data-wahlfehler]'); f.textContent = txt; f.hidden = !txt; };
+  const FEHLT = { gaeste:'Bitte wählt eine Gruppengröße, „Noch offen“ geht auch.', wer:'Bitte wählt, für wen ihr anfragt.', anlass:'Bitte wählt einen Anlass, „Wissen wir noch nicht“ geht auch.', wann:'Bitte wählt einen Zeitraum, „Noch offen“ geht auch.' };
   const weiter = () => {
     const s = SCHRITTE[st.schritt];
-    if (!gueltig()) { log('event_form_error', { step_name:s, error_class: s === 'kontakt' ? 'pflichtfeld' : 'keine_auswahl' }); const erste = $('.schritt.aktiv [data-fehler] input', flow) || $('.schritt.aktiv input', flow); erste?.focus(); return; }
+    if (!gueltig()) { log('event_form_error', { step_name:s, error_class: s === 'kontakt' ? 'pflichtfeld' : 'keine_auswahl' }); if (FEHLT[s]) wahlFehler(FEHLT[s]); const erste = $('.schritt.aktiv [data-fehler] input', flow) || $('.schritt.aktiv input', flow); erste?.focus(); return; }
     log('event_form_step_complete', { step_name:s, step_index: st.schritt + 1, ...(s==='gaeste'?{gruppe:st.a.gaeste}:{}) });
     if (st.schritt === SCHRITTE.length - 1) return senden();
     zeige(st.schritt + 1);
@@ -866,19 +1110,22 @@ footer{padding-bottom:6rem}
     $('[data-capi]').textContent = JSON.stringify({ event_name:'Lead', event_id, action_source:'website', user_data:{ em:'sha256(…)', ph: st.a.tel ? 'sha256(…)' : null, fbc: deal.fbc }, custom_data:{ gaeste: st.a.gaeste, bewertung: fit }, spaeter:['Qualifiziert (pflegt das Büro)','Gebucht mit Wert (pflegt das Büro)'] }, null, 2);
     $('[data-danke-anruf]').hidden = !st.a.rueckruf;
     $('[data-danke-agentur]').hidden = st.a.wer !== 'agentur';
-    const text = 'Hallo zusammen,\n\nich habe gerade bei La Cocina in Berlin angefragt: ' + $('.satz').textContent.replace(/\s+/g, ' ').replace('Wir fragen', 'Angefragt').trim() + '\n\nDie eröffnen am 11.02.2027 in Friedrichshain. Wir kochen zusammen und essen danach an einer Tafel. Sobald der Termin steht, melde ich mich.\n\nWer hat Allergien oder isst vegetarisch?';
+    const text = 'Hallo zusammen,\n\nich habe gerade bei La Cocina in Berlin angefragt: ' + $('.satz').textContent.replace(/\s+/g, ' ').split('. Wir fragen')[0].trim() + '.\n\nDie eröffnen am 11.02.2027 in Friedrichshain. Wir kochen zusammen und essen danach an einer Tafel. Sobald der Termin steht, melde ich mich.\n\nWer hat Allergien oder isst vegetarisch?';
     $('[data-team]').href = 'mailto:?subject=' + encodeURIComponent('Wir gehen kochen') + '&body=' + encodeURIComponent(text);
-    zeige(SCHRITTE.length);
+    $('#planer').classList.add('gesendet'); gesendet = true; leisteZeigen();
+    $$('.satz button').forEach(b => { b.disabled = true; });
+    zeige(SCHRITTE.length, false); zumPlaner();
     sessionStorage.removeItem(KEY);
   };
 
   /* Einstiege: Gästezahl im Hero, Monat im Eröffnungskalender, Anlass in den Formaten */
-  $('#einstieg').addEventListener('change', e => {
-    start(); st.a.gaeste = e.target.value; save(); karte();
-    log('event_cta_click', { position:'hero', gruppe: e.target.value });
-    log('event_form_step_complete', { step_name:'gaeste', step_index:1, gruppe: e.target.value });
+  $$('[data-gaeste]').forEach(b => b.addEventListener('click', () => {
+    const v = b.dataset.gaeste;
+    start(); st.a.gaeste = v; save(); karte();
+    log('event_cta_click', { position:'hero', gruppe: v });
+    log('event_form_step_complete', { step_name:'gaeste', step_index:1, gruppe: v });
     zeige(ersteOffene(), false); zumPlaner();
-  });
+  }));
   $$('[data-monat]').forEach(b => b.addEventListener('click', () => {
     start(); st.a.monat = b.dataset.monat; save(); karte();
     log('event_cta_click', { position:'eroeffnung', monat: b.dataset.monat });
@@ -891,16 +1138,23 @@ footer{padding-bottom:6rem}
   }));
   $$('[data-cta]').forEach(a => a.addEventListener('click', () => log('event_cta_click', { position:a.dataset.cta })));
 
-  /* Mobile Leiste */
+  /* Leiste: nach dem Hero sichtbar, im Formular und nach dem Absenden weg */
   const leiste = $('[data-leiste]');
-  new IntersectionObserver(([e]) => leiste.classList.toggle('zeigen', !e.isIntersecting && e.boundingClientRect.top < 0), {}).observe($('#einstieg'));
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) leiste.classList.remove('zeigen'); }, {}).observe($('#planer'));
+  let nachHero = false, imPlaner = false, gesendet = false;
+  const leisteZeigen = () => leiste.classList.toggle('zeigen', nachHero && !imPlaner && !gesendet);
+  new IntersectionObserver(([e]) => { nachHero = !e.isIntersecting && e.boundingClientRect.top < 0; leisteZeigen(); }).observe($('#einstieg'));
+  new IntersectionObserver(([e]) => { imPlaner = e.isIntersecting; leisteZeigen(); }, { rootMargin:'-20% 0px -20% 0px' }).observe($('#planer'));
 
   /* Datenebene */
   const rp = $('#roentgen');
   $('[data-roentgen-auf]').addEventListener('click', () => rp.classList.add('offen'));
   $('[data-roentgen-zu]').addEventListener('click', () => rp.classList.remove('offen'));
-  $('[data-luecken]').addEventListener('click', e => { e.preventDefault(); document.body.classList.toggle('ohne-luecken'); });
+  $('[data-luecken]').addEventListener('click', e => { const an = document.body.classList.toggle('alle-luecken'); e.target.setAttribute('aria-pressed', an); e.target.textContent = an ? 'Offene Punkte einklappen' : 'Offene Punkte zeigen'; });
+  document.addEventListener('click', e => { const l = e.target.closest('.luecke'); if (l) l.setAttribute('aria-expanded', l.getAttribute('aria-expanded') !== 'true'); });
+
+  /* Fragen: immer nur eine offen, auch in älteren Browsern */
+  const fragen = $$('.fragen details');
+  fragen.forEach(d => d.addEventListener('toggle', () => { if (d.open) fragen.forEach(x => { if (x !== d) x.open = false; }); }));
 
   /* Lücken im Satz führen zur passenden Frage */
   $$('[data-luecke]').forEach(b => b.addEventListener('click', () => { if (st.schritt >= SCHRITTE.length) return; start(); zeige(+b.dataset.zu); }));
@@ -909,7 +1163,7 @@ footer{padding-bottom:6rem}
   /* Zweiter, leiser Weg: nur Unterlagen */
   $('[data-sanft]').addEventListener('submit', e => {
     e.preventDefault(); const m = $('#sanft-mail');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value)) { m.focus(); return; }
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value); $('[data-sanft-fehler]').hidden = ok; if (!ok) { m.focus(); return; }
     log('event_unterlagen', { weg:'sanft' }); stufe('sanft'); e.target.hidden = true; $('[data-sanft-ok]').hidden = false;
   });
 
@@ -921,13 +1175,13 @@ footer{padding-bottom:6rem}
   const as = $('#assistent'), verlauf = $('[data-as-verlauf]');
   const sag = (wer, html) => { const d = document.createElement('div'); d.className = 'as-' + wer; d.innerHTML = html; verlauf.append(d); verlauf.scrollTop = verlauf.scrollHeight; };
   const WISSEN = [
-    [/kost|preis|teuer|budget|€|euro/i, 'Den Preis nennen wir im Angebot, sobald Gästezahl, Menü und Fläche feststehen. <span class="luecke">Offen: Preisrahmen</span>'],
+    [/kost|preis|teuer|budget|€|euro/i, 'Den Preis nennen wir im Angebot, sobald Gästezahl, Menü und Fläche feststehen. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Preisrahmen</span></button>'],
     [/eröffn|eroeffn|ab wann|vorher|schon buchen/i, 'Wir eröffnen am 11. Februar 2027. Anfragen nehmen wir ab sofort an und bestätigen Termine für die Zeit danach.'],
     [/können|erfahrung|talent|nicht kochen/i, 'Niemand muss kochen können. Die Köche zeigen jeden Handgriff, und wer nicht an den Herd mag, bekommt eine andere Aufgabe.'],
     [/vegan|vegetar|allerg|halal|glutenfrei/i, 'Sagt uns das vorher, dann planen wir es im Menü mit ein.'],
     [/wie viele|platz|kapazit|groß|gross|fläche|flaeche/i, 'Drei Flächen auf über 800 Quadratmetern: 100 Gäste an den Kochinseln, 150 an der langen Tafel, 300 beim Empfang.'],
     [/ablauf|wie läuft|wie laeuft|dauer|abend/i, 'Ankommen mit Getränk, in Gruppen kochen, zusammen an der Tafel essen, bleiben. Aufgeräumt wird von uns.'],
-    [/wo |adresse|anfahrt|parken|bahnhof/i, 'Koppenstraße 8 in Berlin-Friedrichshain. <span class="luecke">Offen: Anfahrt und Parken</span>'],
+    [/wo |adresse|anfahrt|parken|bahnhof/i, 'Koppenstraße 8 in Berlin-Friedrichshain. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Anfahrt und Parken</span></button>'],
     [/bewert|google|erfahrungen/i, '5,0 Sterne bei über 16.000 Google-Bewertungen in Hannover, Hamburg und Bremen. Berlin eröffnet im Februar.']
   ];
   const MONATE = { feb:'2027-02', 'märz':'2027-03', maerz:'2027-03', mrz:'2027-03', apr:'2027-04', mai:'2027-05', jun:'2027-06', jul:'2027-07', herbst:'2027-h2', winter:'2027-h2', sept:'2027-h2', okt:'2027-h2', nov:'2027-h2', dez:'2027-h2' };
@@ -946,8 +1200,14 @@ footer{padding-bottom:6rem}
     if (!html) html = 'Das kläre ich lieber nicht aus dem Kopf. Schreibt es in die Anfrage, dann antwortet euch das Berliner Team persönlich. <a href="#planer" data-as-weiter>Zur Anfrage →</a>';
     setTimeout(() => sag('er', html), ruhig ? 0 : 450);
   };
-  $('[data-as-auf]').addEventListener('click', () => { as.classList.toggle('offen'); if (as.classList.contains('offen')) { log('event_assistent_open'); $('#as-eingabe').focus(); } });
-  $('[data-as-zu]').addEventListener('click', () => as.classList.remove('offen'));
+  let asKnopf = null;
+  const asZu = () => { as.classList.remove('offen'); asKnopf?.focus({ preventScroll:true }); };
+  $$('[data-as-auf]').forEach(k => k.addEventListener('click', () => {
+    if (as.classList.contains('offen')) return asZu();
+    asKnopf = k; as.classList.add('offen'); log('event_assistent_open'); setTimeout(() => $('#as-eingabe').focus({ preventScroll:true }), 60);
+  }));
+  $('[data-as-zu]').addEventListener('click', asZu);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (as.classList.contains('offen')) asZu(); rp.classList.remove('offen'); } });
   $('[data-as-form]').addEventListener('submit', e => { e.preventDefault(); const i = $('#as-eingabe'); if (i.value.trim()) { antworte(i.value.trim()); i.value = ''; } });
   $$('[data-as-frage]').forEach(b => b.addEventListener('click', () => antworte(b.textContent)));
   verlauf.addEventListener('click', e => { if (e.target.matches('[data-as-weiter]')) as.classList.remove('offen'); });
