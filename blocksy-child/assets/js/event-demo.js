@@ -612,7 +612,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   id('fail').onclick = () => sendExample(true);
   id('back').onclick = () => visit(state.step - 1);
   id('again').onclick = () => {
-    set({ ...startVisit, ...emptyCase, actions: 0, last: 4 });
+    set({ ...startVisit, ...emptyCase, actions: 0, last: 4, calendars: weeks.map(freshWeek), slots: false });
     get('[data-channel="search"]').focus();
   };
   id('forward').onclick = (event) => {
@@ -728,8 +728,133 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       (options[0] ? controls[0] : id('case-restart')).focus();
     }
   }
+  // The highlighted evening belongs to B-042. Only the sales decision can book it.
+  const weekdays = ['Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'];
+  const weeks = [
+    { month: 'März', start: 16, target: 2 },
+    { month: 'April', start: 6, target: 3 },
+  ];
+  const venueRows = all('.week-row').map((row) => ({
+    name: row.getAttribute('aria-label'),
+    buttons: [...row.querySelectorAll('.evening')],
+    rate: row.querySelector('b'),
+    free: row.querySelector('.load span'),
+  }));
+  const freshWeek = () => [
+    [true, true, false, false],
+    [true, false, true, true],
+    [false, true, false, false],
+    [true, false, false, true],
+  ];
+  function schedule() {
+    const index = state.date === id('date').options[1].value ? 1 : 0;
+    const week = weeks[index];
+    const rows = state.calendars[index].map((days) => days.slice());
+    rows[0][week.target] = Boolean(state.acceptedVia);
+    return { ...week, index, rows, berlinFull: rows[0].every(Boolean) };
+  }
+
+  function showWeek() {
+    set({ v: 4 });
+    id('venue-title').focus({ preventScroll: true });
+    get('.venues').scrollIntoView({ block: 'start' });
+  }
+  id('compare').onclick = showWeek;
+  id('check-week').onclick = showWeek;
+  id('back-to-story').onclick = () => visit(state.step);
+  id('plan-ads').onclick = () => {
+    set({ v: 2 });
+    id('budget').focus();
+  };
+  id('reset-week').onclick = () => {
+    const calendars = state.calendars.slice();
+    calendars[schedule().index] = freshWeek();
+    set({ calendars, changed: null, slots: false });
+  };
+  venueRows.forEach(({ buttons }, city) =>
+    buttons.forEach((button, day) => {
+      button.onclick = () => {
+        const { index, target, rows } = schedule();
+        if (!city && day === target) return;
+        const calendars = state.calendars.slice();
+        const updated = calendars[index].slice();
+        updated[city] = updated[city].slice();
+        updated[city][day] = !rows[city][day];
+        calendars[index] = updated;
+        set({ calendars, changed: { city, day }, slots: city === 0 ? false : state.slots });
+      };
+    }),
+  );
+
+  function renderSchedule(week) {
+    const { rows, start, target, month, berlinFull } = week;
+    const date = (day) => weekdays[day] + ', ' + (start + day) + '. ' + month;
+    const berlinFree = rows[0].filter((taken) => !taken).length;
+    const occupied = rows[0].length - berlinFree;
+    id('compare').hidden = state.step < 3;
+    id('slots').disabled = berlinFull;
+    storyText('check-week', 'Berlin · ' + berlinFree + ' von 4 Abenden frei · Termine ansehen →');
+    if (state.v !== 4) return;
+    storyText('week', 'Beispielwoche · ' + start + '. bis ' + (start + 3) + '. ' + month + ' 2027');
+    const note = !state.date
+      ? 'Ohne Terminwunsch zeigen wir die Märzwoche als Beispiel. Der Donnerstag ist noch frei.'
+      : state.acceptedVia
+        ? 'Am ' +
+          weekdays[target] +
+          ' kommen 24 Gäste. Berlins Auslastung steigt von ' +
+          (occupied - 1) * 25 +
+          '\u00a0% auf ' +
+          occupied * 25 +
+          '\u00a0%.'
+        : state.stage === 'lost'
+          ? 'Die Firma hat abgesagt. Der ' + weekdays[target] + ' bleibt in Berlin frei.'
+          : 'Der ' +
+            weekdays[target] +
+            ' ist in Berlin noch frei. Erst die Zusage für 24 Gäste belegt den Abend.';
+    storyText('booking-note', note);
+    all('.week-head b').forEach((el, i) => (el.textContent = start + i + '.'));
+    let totalFree = 0;
+    venueRows.forEach(({ name, buttons, rate, free }, city) => {
+      const count = rows[city].filter(Boolean).length;
+      totalFree += 4 - count;
+      rate.textContent = count * 25 + ' %';
+      free.textContent = 4 - count + ' frei';
+      buttons.forEach((button, day) => {
+        const reserved = rows[city][day];
+        const special = city === 0 && day === target;
+        button.disabled = special;
+        button.setAttribute('aria-pressed', reserved);
+        button.setAttribute(
+          'aria-label',
+          name +
+            ', ' +
+            date(day) +
+            (special ? ', Firmenabend für 24 Gäste' : '') +
+            (reserved ? ', belegt' : ', frei'),
+        );
+        button.querySelector('span').textContent = reserved ? 'Belegt' : 'Frei';
+        button.querySelector('path').setAttribute('d', reserved ? 'M4 12l5 5L20 6' : 'M5 12h14M12 5v14');
+      });
+    });
+    const { city, day } = state.changed || { city: 0, day: target };
+    const selected = venueRows[city].name;
+    const available = venueRows.filter((_, i) => !rows[i][day]).map((row) => row.name);
+    const result = available.length
+      ? 'Frei am ' + weekdays[day] + ' · ' + available.join(', ')
+      : 'Am ' + weekdays[day] + ' sind alle vier Standorte belegt.';
+    const remaining = 4 - rows[city].filter(Boolean).length;
+    const advice =
+      remaining === 0
+        ? selected + ' ist ausgebucht – biete eine andere Woche an.'
+        : selected + ' hat ' + (remaining === 1 ? 'noch einen freien Abend.' : remaining + ' freie Abende.');
+    storyText('free', result);
+    storyText('consequence', advice + ' Insgesamt sind ' + totalFree + ' von 16 Abenden frei.');
+  }
+
   const initial = {
     v: 3,
+    calendars: weeks.map(freshWeek),
+    changed: null,
     ...startVisit,
     consent: false,
     c: 0,
@@ -790,6 +915,8 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       btn.setAttribute('aria-pressed', has(i));
     });
     renderMoney(has);
+    const week = schedule();
+    renderSchedule(week);
     id('deals').textContent = state.acceptedVia ? '1' : '0';
     id('journal').textContent =
       state.last === 4
@@ -860,25 +987,36 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
           'Start gesperrt',
           'Zuerst den Eingang im Berliner Postfach und die Erfolgsmessung mit und ohne Zustimmung belegen.',
         ]
-      : !state.slots
+      : week.berlinFull
         ? [
-            'Kapazität klären',
-            'Vor dem Start Termine und eine Person für Rückrufe und Auswertung bestätigen.',
+            'Keine freien Abende',
+            'Für diese Beispielwoche keine weiteren Firmenabende in Berlin bewerben. Prüfe einen anderen Zeitraum.',
           ]
-        : n < minCount
+        : !state.slots
           ? [
-              'Werbung pausieren',
-              'Keine weiteren Mittel einsetzen. Prüfen, ob Angebot, Termine und Anfrageweg zur Zielgruppe passen.',
+              'Kapazität klären',
+              'Vor dem Start Termine und eine Person für Rückrufe und Auswertung bestätigen.',
             ]
-          : [
-              'Fortsetzung prüfen',
-              'Die Kosten passen zum Beispielziel. Vor einer Freigabe die Anfragen mit Angeboten und Buchungen abgleichen.',
-            ];
+          : n < minCount
+            ? [
+                'Werbung pausieren',
+                'Keine weiteren Mittel einsetzen. Prüfen, ob Angebot, Termine und Anfrageweg zur Zielgruppe passen.',
+              ]
+            : [
+                'Fortsetzung prüfen',
+                'Die Kosten passen zum Beispielziel. Vor einer Freigabe die Anfragen mit Angeboten und Buchungen abgleichen.',
+              ];
     id('status').textContent = h;
     id('action').textContent = d;
   }
   function set(patch) {
+    if ('date' in patch && patch.date !== state.date) {
+      state.changed = null;
+      state.slots = false;
+    }
+    if ('acceptedVia' in patch) state.changed = null;
     Object.assign(state, patch);
+    if (state.slots && schedule().berlinFull) state.slots = false;
     if (state.step === 2 && !state.origin) state.drafting = true;
     render();
   }

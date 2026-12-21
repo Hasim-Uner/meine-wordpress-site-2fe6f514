@@ -83,6 +83,7 @@ get_header();
             <button type="button" data-v="3" aria-pressed="true">Firmenabend</button>
             <button type="button" data-v="0" aria-pressed="false">Abläufe</button
             ><button type="button" data-v="1" aria-pressed="false">Dashboard</button
+            ><button type="button" data-v="4" aria-pressed="false">Standorte</button
             ><button type="button" data-v="2" aria-pressed="false">Berlin-Test</button>
           </nav>
         </div>
@@ -254,6 +255,7 @@ get_header();
           </section>
           <div class="scene-actions row split">
             <button type="button" id="hu-ed-back">← Zurück</button>
+            <button type="button" id="hu-ed-compare" hidden>Standorte vergleichen</button>
             <button type="button" id="hu-ed-fail" hidden>Speicherfehler simulieren</button>
             <button type="button" class="next" id="hu-ed-forward"></button>
           </div>
@@ -392,6 +394,61 @@ get_header();
             </div>
           </div>
         </section>
+        <section class="demo-content venues" data-page="4" aria-labelledby="hu-ed-venue-title" hidden>
+          <div class="row split">
+            <div class="eyebrow" id="hu-ed-week"></div>
+            <button type="button" id="hu-ed-reset-week">Woche zurücksetzen ↺</button>
+          </div>
+          <h1 id="hu-ed-venue-title" tabindex="-1">Wo ist noch <em>ein Abend frei?</em></h1>
+          <p id="hu-ed-booking-note"></p>
+          <p class="week-guide">Klicke auf einen anderen Abend, um ihn zu belegen oder wieder freizugeben.</p>
+          <div class="week-grid">
+            <div class="week-head" aria-hidden="true">
+              <span>Standort</span>
+              <span>Di <b></b></span><span>Mi <b></b></span><span>Do <b></b></span><span>Fr <b></b></span>
+              <span>Auslastung</span>
+            </div>
+            <?php
+            $venue_sketches = [
+                'Berlin'   => 'M1 39h62M3 38V25h7v-5h6v18m2 0V26h12v12M34 38l2-20m2 0 2 20M37 1v10m-4 4a4 4 0 1 0 8 0 4 4 0 1 0-8 0m0 0h8m-8 5h8M46 38V25h14v13M44 25h18l-9-5zM50 29v8m6-8v8',
+                'Hamburg'  => 'M2 36q5-3 10 0t10 0 10 0 10 0 10 0 10 0M7 32V11q14 15 24 4t16-4 10-8v29ZM7 22h50M13 25v4m6-4v4m6-4v4m6-4v4m6-4v4m6-4v4m6-4v4M2 40h60',
+                'Hannover' => 'M2 39h60M6 38V23l5-9 5 9v15m-10-15h10m32 15V23l5-9 5 9v15m-10-15h10M16 27h32M21 38V22h22v16M23 22Q23 12 32 8q9 4 9 14M32 2v6M28 38v-5a4 4 0 0 1 8 0v5M11 28v4m42-4v4',
+                'Bremen'   => 'M1 39h62M4 38V18h54v20M4 18l6-10h14l7-6 7 6h14l6 10M23 18l8-11 8 11M2 25h58M8 38v-6a4 4 0 0 1 8 0v6m5 0v-6a4 4 0 0 1 8 0v6m5 0v-6a4 4 0 0 1 8 0v6m5 0v-6a4 4 0 0 1 8 0v6M10 21h9m7 0h10m7 0h9',
+            ];
+            foreach ( $venue_sketches as $venue_name => $sketch ) :
+                ?>
+              <div class="week-row" role="group" aria-label="<?php echo esc_attr( $venue_name ); ?>">
+                <h2>
+                  <svg aria-hidden="true" viewBox="0 0 64 42"><path d="<?php echo esc_attr( $sketch ); ?>"/></svg>
+                  <?php echo esc_html( $venue_name ); ?>
+                </h2>
+                <?php for ( $evening = 0; $evening < 4; $evening++ ) : ?>
+                  <button type="button" class="evening">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+                    <span></span>
+                  </button>
+                <?php endfor; ?>
+                <div class="load"><b></b><span></span></div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+          <div class="week-key">
+            <span>＋ Frei</span><span>✓ Belegt</span><span>Orange · Berliner Firmenabend</span>
+          </div>
+          <div class="week-feedback" role="status" aria-atomic="true">
+            <strong id="hu-ed-free"></strong>
+            <p id="hu-ed-consequence"></p>
+          </div>
+          <details>
+            <summary>Wie wird die Auslastung berechnet?</summary>
+            <p>Je Stadt zählen vier mögliche Firmenabende für je eine Gruppe. Drei belegte Abende von vier ergeben 75 % Auslastung. Die Gästezahl und die Zahlung ändern daran nichts.</p>
+            <p>Die übrigen Termine sind frei veränderbare Beispiele. Sie haben keinen Einfluss auf die Aufträge und Zahlungen im Dashboard.</p>
+          </details>
+          <div class="row split">
+            <button type="button" id="hu-ed-back-to-story">← Zurück zur Tafel</button>
+            <button type="button" class="next" id="hu-ed-plan-ads">Zum Berlin-Test →</button>
+          </div>
+        </section>
         <section class="demo-content" data-page="2" hidden>
           <div class="eyebrow">Berlin · Beispiel für zwei Wochen</div>
           <h1>Reicht es für <em>die nächste Runde?</em></h1>
@@ -414,6 +471,7 @@ get_header();
               <label class="check"
                 ><input type="checkbox" id="hu-ed-slots" />Freie Termine und Zuständigkeit sind bestätigt.</label
               >
+              <button type="button" id="hu-ed-check-week"></button>
             </div>
             <div class="side" aria-live="polite">
               <div class="eyebrow">Kosten je passender Anfrage</div>
