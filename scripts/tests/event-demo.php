@@ -8,6 +8,7 @@ class EventDemoQuery {
 	public function set( $name, $value ) { $this->query_vars[ $name ] = $value; }
 }
 function get_stylesheet_directory() { return __DIR__ . '/../../blocksy-child'; }
+function get_stylesheet_directory_uri() { return 'https://example.test/theme'; }
 function is_admin() { return false; }
 function wp_doing_ajax() { return false; }
 function nexus_get_current_request_path() { return $GLOBALS['path']; }
@@ -28,12 +29,12 @@ function check_demo( $condition, $message ) {
 		throw new RuntimeException( $message );
 	}
 }
-function render_demo( $as_owner, $password = null ) {
+function render_demo( $as_owner, $password = null, $template = 'hu_event_demo_template' ) {
 	$GLOBALS['owner'] = $as_owner;
 	$_SERVER['REQUEST_METHOD'] = null === $password ? 'GET' : 'POST';
 	$_POST = [ 'event_password' => $password ];
 	ob_start();
-	require hu_event_demo_template();
+	require $template();
 	return ob_get_clean();
 }
 
@@ -60,7 +61,20 @@ check_demo( str_contains( $guest, 'hu-event-demo' ) && str_contains( $guest, 'de
 	&& ! str_contains( $guest, $key ), 'Guest access' );
 $admin = render_demo( true );
 check_demo( str_contains( $admin, $key ) && str_contains( $admin, 'hu-event-demo' ), 'Admin access' );
-if ( ( $argv[1] ?? '' ) === '--guest' ) {
+
+$path = '/la-cocina/berlin/';
+$berlin_query = new EventDemoQuery();
+check_demo( hu_prepare_event_demo( false, $berlin_query ) && 'la-cocina/berlin' === $berlin_query->query_vars['pagename'], 'Berlin route' );
+foreach ( [ null, 'wrong' ] as $invalid ) {
+	$html = render_demo( false, $invalid, 'hu_event_berlin_template' );
+	check_demo( str_contains( $html, 'type="password"' ) && ! str_contains( $html, 'id="planer"' ) && ! str_contains( $html, $key ), 'Berlin protected' );
+}
+$berlin = render_demo( false, $key, 'hu_event_berlin_template' );
+check_demo( str_contains( $berlin, 'id="planer"' ) && str_contains( $berlin, 'https://example.test/theme/assets/img/la-cocina-berlin/team.jpg' )
+	&& ! str_contains( $berlin, 'fonts.googleapis' ) && ! str_contains( $berlin, $key ), 'Berlin guest access' );
+if ( ( $argv[1] ?? '' ) === '--berlin' ) {
+	echo $berlin;
+} elseif ( ( $argv[1] ?? '' ) === '--guest' ) {
 	echo $guest;
 } else {
 	echo "PASS event preview\n";
