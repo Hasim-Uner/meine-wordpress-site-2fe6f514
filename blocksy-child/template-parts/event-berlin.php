@@ -243,6 +243,7 @@ fieldset{border:0;padding:0;min-width:0}
 .danke h3{font-size:clamp(1.8rem,3.4vw,2.8rem)}
 .danke ol{margin:var(--s2) 0 var(--s3);padding-left:1.3rem;display:grid;gap:.6rem;color:var(--nebel)}
 .danke ol li::marker{font-family:var(--serif);font-style:italic;color:var(--rot)}
+.danke-plan{margin:0 0 var(--s2);color:var(--papier)}
 .danke .reihe{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
 
 /* Tischkarte: das eigene Element */
@@ -568,7 +569,7 @@ footer .wrap:last-child{align-items:center}
 <header class="kopf dunkel">
   <div class="wrap">
     <a class="marke" href="#oben" aria-label="La Cocina Berlin"><b>La Cocina</b><span>Berlin</span></a>
-    <nav aria-label="Kurz"><span>Firmenevents</span><a class="knopf linie" href="#planer" data-cta="kopf">Anfragen</a></nav>
+    <nav aria-label="Kurz"><span data-motiv-nav>Firmenevents</span><a class="knopf linie" href="#planer" data-cta="kopf">Anfragen</a></nav>
   </div>
 </header>
 
@@ -576,9 +577,9 @@ footer .wrap:last-child{align-items:center}
 <section class="hero dunkel" aria-labelledby="h1">
   <div class="hero-bild"><picture><source media="(max-width:47.99rem)" srcset="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/hero-mobil.webp' ); ?>" width="1170" height="1199"><img src="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/hero.webp' ); ?>" alt="Ein Team kocht gemeinsam an der Kochinsel und lacht dabei" width="2116" height="1800" fetchpriority="high"></picture></div>
   <div class="wrap hero-inhalt">
-    <p class="label"><span>Eventküche in Friedrichshain<span class="tr"> · </span><span class="z2">ab 11. Februar 2027</span></span></p>
+    <p class="label"><span><span data-motiv-label>Firmenevents in Friedrichshain</span><span class="tr"> · </span><span class="z2">ab 11. Februar 2027</span></span></p>
     <h1 id="h1" data-motiv-h1>Berlin <em>kocht<span class="punkt">.</span></em></h1>
-    <p class="sub" data-motiv-text>Der Abend, von dem euer Team noch im Sommer erzählt. Ihr kocht zusammen, wir kümmern uns um alles andere.</p>
+    <p class="sub" data-motiv-text>Der Abend, von dem am Montag alle erzählen. Ihr kocht zusammen, wir kümmern uns um alles andere.</p>
     <a class="sterne" href="#stimmen" data-cta="sterne"><i aria-hidden="true">★★★★★</i><span><b>5,0</b> bei über 16.000 Google-Bewertungen<span class="nur-breit"> in Hamburg, Hannover und Bremen</span></span></a>
     <div class="einstieg" id="einstieg">
       <h2 id="einstieg-h">Wie viele seid ihr?</h2>
@@ -614,7 +615,7 @@ footer .wrap:last-child{align-items:center}
   <div class="wrap">
     <div class="kopfzeile auf">
       <div><p class="label">Vier Anlässe</p><h2 id="h-formate">Was habt ihr <em>vor?</em></h2></div>
-      <p class="lauf leise">Tippt an, was eurem Anlass am nächsten kommt. Eure Tischkarte füllt sich damit von selbst.</p>
+      <p class="lauf leise">Tippt an, was am besten passt. Wir übernehmen es direkt in eure Anfrage.</p>
     </div>
     <div class="formate auf">
       <button class="format" type="button" data-anlass="teamevent"><h3>Teamevent</h3><p>In kleinen Gruppen an den Kochinseln, danach zusammen an einem Tisch. Für Kick-off, Sommerfest oder einfach so.</p><span class="mehr"><span data-wort>Auswählen</span> <span class="pfeil" aria-hidden="true">→</span></span></button>
@@ -630,8 +631,8 @@ footer .wrap:last-child{align-items:center}
     <div class="menue-kopf auf">
       <p class="label">Ein Abend bei uns</p>
       <h2 id="h-ablauf">Vom Brett <em>an die Tafel.</em></h2>
-      <p class="lauf gross">Ihr müsst nichts vorbereiten und nichts können. Unsere Köche führen euch durch vier Gänge.</p>
-      <p class="klein"><button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Dauer, Getränke und Programmpunkte bestätigt das Berliner Büro</span></button></p>
+      <p class="lauf gross">Ihr müsst nichts vorbereiten und nichts können. Unsere Köche führen euch durch den Abend.</p>
+      <p class="klein"><button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Dauer, Getränke, Programmpunkte und ob ein Abend auch auf Englisch geht</span></button></p>
     </div>
     <div class="menue auf">
       <p class="tk-marke">Das Menü des Abends</p>
@@ -641,7 +642,7 @@ footer .wrap:last-child{align-items:center}
         <li><span class="gang">Dritter Gang</span><h3>Essen</h3><p>Alle sitzen an einer Tafel und essen, was sie zusammen gekocht haben.</p></li>
         <li><span class="gang">Vierter Gang</span><h3>Bleiben</h3><p>Zeit für Gespräche, eine Rede oder ein Programm.</p></li>
       </ol>
-      <p class="tk-fuss">Aufgeräumt wird von uns</p>
+      <p class="tk-fuss">Den Abwasch machen wir</p>
     </div>
   </div>
 </section>
@@ -694,7 +695,7 @@ footer .wrap:last-child{align-items:center}
   <div class="wrap">
     <div class="kopfzeile auf">
       <div><p class="label">Die erste Saison</p><h2 id="h-saison">Neues Haus. <em>Neuer Kalender.</em></h2></div>
-      <p class="lauf leise">Am 11. Februar 2027 eröffnen wir. Jede Fläche gibt es pro Abend genau einmal, und wer früh anfragt, hat die größte Auswahl. Tippt auf euren Monat.</p>
+      <p class="lauf leise">Am 11. Februar 2027 geht es los. Jede Fläche gibt es pro Abend nur einmal. Je früher ihr anfragt, desto größer ist eure Auswahl. Tippt auf euren Monat.</p>
     </div>
     <div class="monate auf" data-monate></div>
     <p class="klein" style="color:var(--nebel)"><button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Sind schon Termine vergeben? Status je Monat (frei, wenige Termine, ausgebucht) nur aus dem echten Berliner Kalender. Erster buchbarer Tag, hier angenommen: 12.02.</span></button> <button type="button" class="luecke" aria-expanded="false">Entscheidung Wolfgang<span class="lt">: Bekommen Firmen der ersten Saison etwas Besonderes, etwa die Begrüßung durch den Küchenchef?</span></button></p>
@@ -704,45 +705,45 @@ footer .wrap:last-child{align-items:center}
 <section class="planer dunkel" id="planer" aria-labelledby="h-planer">
   <div class="wrap planer-gitter">
     <form id="flow" novalidate>
-      <h2 class="label" id="h-planer">Euer Abend in einem Satz</h2>
-      <p class="satz" aria-live="polite">Wir planen <button type="button" data-luecke="anlass" data-zu="2">einen Abend</button> für <button type="button" data-luecke="gaeste" data-zu="0">… Gäste</button> <span class="zus"><button type="button" data-luecke="monat" data-zu="3">im Eröffnungsjahr</button>.</span> Wir fragen <button type="button" data-luecke="wer" data-zu="1">für …</button> an.</p>
+      <h2 class="label" id="h-planer">Eure Anfrage in einem Satz</h2>
+      <p class="satz" aria-live="polite">Für <button type="button" data-luecke="gaeste" data-zu="gaeste">… Gäste</button> planen wir <button type="button" data-luecke="anlass" data-zu="anlass">einen Abend</button> <span class="zus"><button type="button" data-luecke="monat" data-zu="wann">im Eröffnungsjahr</button>.</span> Wir fragen <button type="button" data-luecke="wer" data-zu="wer">für …</button> an.</p>
       <div class="fortschritt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <p class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
 
       <fieldset class="schritt" data-schritt="gaeste">
         <legend><span class="zaehler">Frage 1 von 5</span><h3>Wie viele seid ihr?</h3></legend>
-        <p class="unter">Eine grobe Zahl reicht. Danach richten wir Fläche und Aufbau aus.</p>
+        <p class="unter">Eine grobe Zahl reicht. Danach richten wir Fläche und Aufbau aus. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: ab wie vielen Gästen lohnt sich ein Abend in Berlin?</span></button></p>
         <div class="chips" data-gruppe="gaeste"></div>
-        <div class="hinweis-box" data-hinweis="gross" hidden>Ab 200 Gästen planen wir über alle Flächen und rufen euch dazu kurz an. Fragt einfach weiter an.</div>
-      </fieldset>
-
-      <fieldset class="schritt" data-schritt="wer">
-        <legend><span class="zaehler">Frage 2 von 5</span><h3>Für wen fragt ihr an?</h3></legend>
-        <p class="unter">Damit wir euch die richtigen Unterlagen schicken.</p>
-        <div class="chips karten" data-gruppe="wer"></div>
+        <div class="hinweis-box" data-hinweis="gross" hidden>Ab 200 Gästen planen wir über alle Flächen und rufen kurz an. Klickt einfach weiter.</div>
       </fieldset>
 
       <fieldset class="schritt" data-schritt="anlass">
-        <legend><span class="zaehler">Frage 3 von 5</span><h3>Was soll es werden?</h3></legend>
+        <legend><span class="zaehler">Frage 2 von 5</span><h3>Was soll es werden?</h3></legend>
         <p class="unter">Wir schlagen den Aufbau vor, der zu eurer Gästezahl passt. Ihr könnt ihn ändern.</p>
         <div class="chips karten" data-gruppe="anlass"></div>
         <div class="unterfrage"><p>Unser Vorschlag für den Aufbau</p><div class="chips" data-gruppe="aufbau"></div></div>
       </fieldset>
 
       <fieldset class="schritt" data-schritt="wann">
-        <legend><span class="zaehler">Frage 4 von 5</span><h3>Wann ungefähr?</h3></legend>
+        <legend><span class="zaehler">Frage 3 von 5</span><h3>Wann ungefähr?</h3></legend>
         <p class="unter">Wir eröffnen am 11.02.2027. Ein Monat genügt, den Tag klären wir zusammen.</p>
         <div class="chips" data-gruppe="monat"></div>
         <div class="unterfrage"><p>Tageszeit</p><div class="chips" data-gruppe="zeit"></div></div>
       </fieldset>
 
+      <fieldset class="schritt" data-schritt="wer">
+        <legend><span class="zaehler">Frage 4 von 5</span><h3>Für wen fragt ihr an?</h3></legend>
+        <p class="unter">Damit wir euch die richtigen Unterlagen schicken.</p>
+        <div class="chips karten" data-gruppe="wer"></div>
+      </fieldset>
+
       <fieldset class="schritt" data-schritt="kontakt">
-        <legend><span class="zaehler">Frage 5 von 5</span><h3>Auf welchen Namen reservieren wir?</h3></legend>
+        <legend><span class="zaehler">Frage 5 von 5</span><h3>Wohin schicken wir euer Angebot?</h3></legend>
         <p class="unter">Wir prüfen den Termin und melden uns persönlich. Bis zu eurer Zusage ist nichts verbindlich.</p>
         <div class="felder">
           <div class="feld"><label for="firma">Firma oder Agentur</label><input id="firma" name="firma" autocomplete="organization" required></div>
-          <div class="feld"><label for="name">Euer Name</label><input id="name" name="name" autocomplete="name" required></div>
-          <div class="feld"><label for="email">Geschäftliche E-Mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+          <div class="feld"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+          <div class="feld"><label for="email">E-Mail-Adresse</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
           <div class="feld"><label for="tel">Telefon <span data-tel-optional>(optional)</span></label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
           <div class="feld breit"><label class="check"><input type="checkbox" id="rueckruf" name="rueckruf"> Lieber ein kurzer Anruf statt Mail</label></div>
           <div class="feld breit"><label for="notiz">Etwas, das wir wissen sollten? (optional)</label><textarea id="notiz" name="notiz" rows="3" maxlength="800"></textarea></div>
@@ -753,18 +754,19 @@ footer .wrap:last-child{align-items:center}
 
       <div class="schritt danke" data-schritt="danke" tabindex="-1">
         <span class="zaehler">Angekommen</span>
-        <h3>Eure Karte liegt <em>in Berlin.</em></h3>
+        <h3>Eure Anfrage ist <em>in Berlin.</em></h3>
         <p class="unter">Das passiert jetzt:</p>
         <ol>
           <li>Unser Berliner Team prüft euren Wunschmonat im Kalender. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Name der Ansprechperson</span></button></li>
           <li>Ihr bekommt eine persönliche Antwort mit Ablauf und Preis<span data-danke-anruf hidden>, vorher rufen wir kurz an</span>. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Frist, etwa innerhalb eines Werktags</span></button></li>
           <li>Ihr entscheidet in Ruhe.</li>
         </ol>
+        <p class="danke-plan" data-danke-agentur hidden>Raumpläne und technische Angaben kommen mit der Antwort. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Raumpläne als PDF, dann hier direkt zum Herunterladen</span></button></p>
         <div class="reihe">
-          <a class="knopf" href="#" data-team>Vorfreude ans Team schicken <span class="pfeil">→</span></a>
-          <a class="knopf linie" href="#" data-danke-agentur hidden>Raumpläne als PDF <span class="pfeil">↓</span></a>
+          <a class="knopf" href="#" data-team>Kurzinfo ans Team senden <span class="pfeil">→</span></a>
+          <button type="button" class="knopf linie" data-kopie>Für den Chat kopieren</button>
         </div>
-        <p class="klein">Öffnet eine fertige Mail in eurem Programm. Wir versenden nichts in eurem Namen.</p>
+        <p class="klein" data-kopie-ok role="status">Öffnet eine fertige Mail in eurem Programm. Wir versenden nichts in eurem Namen.</p>
       </div>
 
       <p class="wahl-fehler" role="alert" data-wahlfehler hidden></p>
@@ -777,7 +779,7 @@ footer .wrap:last-child{align-items:center}
     <aside class="tisch" aria-label="Eure Tischkarte">
       <div class="tischkarte" data-tischkarte>
         <p class="tk-marke">La Cocina · Berlin</p>
-        <p class="tk-res">Reserviert für</p>
+        <p class="tk-res">Ein Tisch für</p>
         <p class="tk-firma leer" data-tk="firma">eure Firma</p>
         <div class="tk-linie" aria-hidden="true"></div>
         <p class="tk-zeile" data-tk="zeile">Mit jeder Antwort füllt sich eure Karte.</p>
@@ -785,7 +787,7 @@ footer .wrap:last-child{align-items:center}
         <p class="tk-fuss">Erste Saison 2027 · unverbindlich</p>
         <p class="tk-stempel" aria-hidden="true">Angefragt</p>
       </div>
-      <p class="tisch-hinweis">So steht sie am Abend auf eurem Tisch.</p>
+      <p class="tisch-hinweis">So könnte sie auf eurem Tisch stehen.</p>
     </aside>
   </div>
 </section>
@@ -795,10 +797,10 @@ footer .wrap:last-child{align-items:center}
     <div class="auf">
       <p class="label">Preis und Fragen</p>
       <h2 id="h-faq" >Was kostet <em>der Abend?</em></h2>
-      <p class="lauf gross">Das hängt an Gästezahl, Menü und Fläche. Den genauen Preis nennen wir im Angebot. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Preisrahmen „ab … € pro Person“ und was enthalten ist. Ein Rahmen spart beiden Seiten unpassende Anfragen.</span></button></p>
+      <p class="lauf gross">Das kommt auf Gästezahl, Menü und Fläche an. Den genauen Preis bekommt ihr mit dem Angebot. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Preisrahmen „ab … € pro Person“ und was enthalten ist. Ein Rahmen spart beiden Seiten unpassende Anfragen.</span></button></p>
       <div class="sanft">
-        <h3>Noch nicht so weit?</h3>
-        <p>Wir schicken euch Beispielmenü und Raumplan, zum Weiterleiten an euer Team. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Unterlagen als PDF</span></button></p>
+        <h3>Erst intern klären?</h3>
+        <p>Beispielmenü und Raumplan per Mail, direkt zum Weiterleiten. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Unterlagen als PDF</span></button></p>
         <form data-sanft novalidate>
           <label class="unsichtbar" for="sanft-mail">E-Mail</label>
           <input id="sanft-mail" type="email" placeholder="E-Mail-Adresse" autocomplete="email" required>
@@ -811,8 +813,8 @@ footer .wrap:last-child{align-items:center}
     <div class="fragen auf">
       <h3 class="label">Häufige Fragen</h3>
       <details name="fragen" open><summary>Müssen alle kochen können?</summary><p>Nein. Die Köche zeigen jeden Handgriff. Wer nicht an den Herd möchte, findet eine andere Aufgabe.</p></details>
-      <details name="fragen"><summary>Könnt ihr schon vor der Eröffnung zusagen?</summary><p>Ja. Wir nehmen Anfragen ab sofort an und bestätigen Termine für die Zeit nach dem 11.02.2027. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: ab wann verbindliche Zusagen möglich sind</span></button></p></details>
-      <details name="fragen"><summary>Was ist mit Vegetariern und Allergien?</summary><p>Sagt uns vorher Bescheid, dann planen wir das im Menü mit ein.</p></details>
+      <details name="fragen"><summary>Können wir schon vor der Eröffnung anfragen?</summary><p>Ja, ab sofort, für alle Termine nach dem 11.02.2027. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: ab wann verbindliche Zusagen möglich sind</span></button></p></details>
+      <details name="fragen"><summary>Vegetarisch, vegan oder Allergien?</summary><p>Gebt uns vorab Bescheid, wir planen das direkt im Menü ein.</p></details>
       <details name="fragen"><summary>Wie kommen wir hin?</summary><p>Koppenstraße 8 in Friedrichshain. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Fußweg vom Ostbahnhof, Parken, Anlieferung</span></button></p></details>
       <details name="fragen"><summary>Wir sind eine Agentur. Was bekommen wir?</summary><p>Raumpläne und technische Angaben. Wählt im Formular „Für einen Kunden unserer Agentur“. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: feste Ansprechperson, Unterlagen</span></button></p></details>
       <details name="fragen"><summary>Was, wenn sich die Gästezahl ändert?</summary><p>Gebt uns Bescheid, sobald ihr es wisst. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: bis wann die Zahl angepasst werden kann und was eine Absage kostet</span></button></p></details>
@@ -824,7 +826,7 @@ footer .wrap:last-child{align-items:center}
   <img class="schluss-bild" src="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/tafel.webp' ); ?>" alt="" width="1920" height="1080" loading="lazy">
   <div class="wrap auf">
     <h2 id="h-schluss">Euer Tisch <em>wartet.</em></h2>
-    <p data-schluss-text>Fünf Fragen, keine Verpflichtung. Die Karte schreiben wir für euch.</p>
+    <p data-schluss-text>Fünf Fragen, keine Verpflichtung. Danach meldet sich Berlin.</p>
     <a class="knopf" href="#planer" data-cta="schluss"><span data-cta-wort>Termin anfragen</span> <span class="pfeil">→</span></a>
   </div>
 </section>
@@ -911,16 +913,17 @@ footer .wrap:last-child{align-items:center}
   const EROEFFNUNG = new Date(2027, 1, 11);
   const tage = Math.ceil((EROEFFNUNG - new Date()) / 864e5);
   if (tage > 0) { $('[data-tage]').textContent = tage; $('[data-tage-text]').textContent = tage === 1 ? 'Tag bis zur Eröffnung' : 'Tage bis zur Eröffnung'; }
-  else { $('[data-tage]').textContent = 'Neu'; $('[data-tage-text]').textContent = 'in Berlin, eröffnet am'; }
+  else { $('[data-tage]').textContent = 'Neu'; $('[data-tage-text]').textContent = 'in Berlin seit dem 11. Februar'; }
 
   /* Botschaft = Anzeige */
   const P = '<span class="punkt">.</span>';
   const MOTIVE = {
     teams:   ['Berlin <em>kocht' + P + '</em>', null],
-    agentur: ['Eure Gäste<br><em>kochen' + P + '</em>', 'Für Agenturen und Veranstalter: neue Eventlocation in Friedrichshain mit drei Flächen, Kochinseln für 100 und Empfang für 300 Gäste. Eröffnung am 11. Februar 2027.'],
-    feier:   ['Erst kochen,<br><em>dann feiern' + P + '</em>', 'Jubiläum, Jahresabschluss oder Dank ans Team: Ihr kocht zusammen und feiert an der langen Tafel. Im neuen Haus in Friedrichshain, ab Februar 2027.']
+    agentur: ['Eure Gäste<br><em>kochen' + P + '</em>', 'Für Agenturen und Veranstalter: drei Flächen in einem Haus, bis 100 Gäste am Herd, bis 300 beim Empfang.'],
+    feier:   ['Erst kochen,<br><em>dann feiern' + P + '</em>', 'Jubiläum, Jahresabschluss oder Dank ans Team: Ihr kocht zusammen und feiert an der langen Tafel. Wir übernehmen den Rest.']
   };
   if (MOTIVE[motiv]) { $('[data-motiv-h1]').innerHTML = MOTIVE[motiv][0]; if (MOTIVE[motiv][1]) $('[data-motiv-text]').textContent = MOTIVE[motiv][1]; }
+  if (motiv === 'agentur') { $('[data-motiv-label]').textContent = 'Eventlocation in Friedrichshain'; $('[data-motiv-nav]').textContent = 'Eventlocation'; }
   $('[data-quelle]').textContent = (params.get('utm_source') || 'meta') + ' · motiv=' + motiv;
 
   /* Optionen (Gästegruppen und Rollen nach Kerns Prüfung vom 19.12.) */
@@ -941,10 +944,11 @@ footer .wrap:last-child{align-items:center}
   $('[data-monate]').innerHTML = MON.map((m,i) => `<button type="button" class="monat${i===0?' erster':''}" data-monat="${m[0]}"><small>${i===0?'Eröffnungsmonat':'2027'}</small><b>${m[1]}</b><span class="status">${m[2] || '&nbsp;'}</span></button>`).join('');
 
   /* Zustand: bleibt bei Neuladen erhalten */
-  const KEY = 'lc_tischkarte_v3';
+  const KEY = 'lc_tischkarte_v4';
   const st = Object.assign({ schritt:0, a:{} }, JSON.parse(sessionStorage.getItem(KEY) || '{}'));
+  if (motiv === 'agentur' && !st.a.wer) st.a.wer = 'agentur';
   const save = () => sessionStorage.setItem(KEY, JSON.stringify(st));
-  const SCHRITTE = ['gaeste','wer','anlass','wann','kontakt'];
+  const SCHRITTE = ['gaeste','anlass','wann','wer','kontakt'];
   const startZeit = Date.now();
   let gestartet = false;
 
@@ -982,7 +986,7 @@ footer .wrap:last-child{align-items:center}
     /* Leiste und Abschluss greifen auf, was schon beantwortet ist */
     const kurz = teile.slice(0, 2).join(' · ');
     $('[data-leiste-text]').textContent = kurz || (tage > 0 ? tage + (tage === 1 ? ' Tag' : ' Tage') + ' bis zur Eröffnung' : 'Neu in Berlin');
-    $('[data-schluss-text]').textContent = kurz ? 'Eure Karte ist angefangen: ' + teile.join(', ') + '. Es fehlt nicht mehr viel.' : 'Fünf Fragen, keine Verpflichtung. Die Karte schreiben wir für euch.';
+    $('[data-schluss-text]').textContent = kurz ? 'Eure Anfrage ist angefangen: ' + teile.join(', ') + '. Es fehlt nicht mehr viel.' : 'Fünf Fragen, keine Verpflichtung. Danach meldet sich Berlin.';
     $$('[data-cta-wort]').forEach(w => { w.textContent = !kurz ? 'Termin anfragen' : w.closest('[data-leiste]') ? 'Weiter' : 'Weiter ausfüllen'; });
     score();
   };
@@ -1022,9 +1026,9 @@ footer .wrap:last-child{align-items:center}
     $$('.fortschritt i').forEach((el, j) => el.classList.toggle('an', j <= i));
     $('[data-navi]').hidden = i >= SCHRITTE.length;
     $('[data-zurueck]').style.visibility = i === 0 ? 'hidden' : 'visible';
-    $('[data-weiter]').innerHTML = i === SCHRITTE.length - 1 ? 'Karte nach Berlin schicken <span class="pfeil">→</span>' : 'Weiter <span class="pfeil">→</span>';
+    $('[data-weiter]').innerHTML = i === SCHRITTE.length - 1 ? 'Termin anfragen <span class="pfeil">→</span>' : 'Weiter <span class="pfeil">→</span>';
     if (SCHRITTE[i] === 'anlass') aufbauOptionen();
-    $$('[data-luecke]').forEach(b => b.classList.toggle('dran', +b.dataset.zu === i));
+    $$('[data-luecke]').forEach(b => b.classList.toggle('dran', b.dataset.zu === SCHRITTE[i]));
     restore(); wahlFehler('');
     $('[data-schrittzahl]').textContent = Math.min(i, 5) + ' / 5'; if (i > 0) stufe('schritte');
     if (fokus) { const ziel = $('.schritt.aktiv h3', flow) || $('.schritt.aktiv', flow); ziel?.setAttribute('tabindex','-1'); ziel?.focus({preventScroll:true}); imBlick(ziel); }
@@ -1045,7 +1049,7 @@ footer .wrap:last-child{align-items:center}
     if (s === 'kontakt') {
       let ok = true;
       const pruef = (id, bed, msg) => { const f = $('#'+id).closest('.feld'); if (!bed) { f.dataset.fehler = msg; ok = false; } else delete f.dataset.fehler; };
-      pruef('name', (a.name||'').trim().length > 1 && !/https?:|www\./i.test(a.name), 'Bitte euren Namen angeben.');
+      pruef('name', (a.name||'').trim().length > 1 && !/https?:|www\./i.test(a.name), 'Bitte einen Namen angeben.');
       pruef('firma', (a.firma||'').trim().length > 1, 'Bitte Firma oder Agentur angeben.');
       pruef('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a.email||''), 'Bitte eine gültige E-Mail angeben.');
       pruef('tel', !a.rueckruf || (a.tel||'').replace(/\D/g,'').length >= 6, 'Für den Rückruf brauchen wir eine Nummer.');
@@ -1055,7 +1059,7 @@ footer .wrap:last-child{align-items:center}
   };
   const zumPlaner = () => { $('#planer').scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth' }); setTimeout(() => $('.schritt.aktiv h3', flow)?.focus({preventScroll:true}), 500); };
   /* Springt zur ersten Frage, die noch offen ist */
-  const ersteOffene = () => { const a = st.a; return !a.gaeste ? 0 : !a.wer ? 1 : !a.anlass ? 2 : !a.monat ? 3 : 4; };
+  const ersteOffene = () => { const a = st.a; return !a.gaeste ? 0 : !a.anlass ? 1 : !a.monat ? 2 : !a.wer ? 3 : 4; };
 
   let perZeiger = false;
   flow.addEventListener('pointerdown', () => { perZeiger = true; });
@@ -1089,6 +1093,15 @@ footer .wrap:last-child{align-items:center}
   $('[data-weiter]').addEventListener('click', weiter);
   $('[data-zurueck]').addEventListener('click', () => { log('event_form_back', { step_name: SCHRITTE[st.schritt] }); zeige(Math.max(0, st.schritt - 1)); });
 
+  /* Kurzinfo für den Chat: Zwischenablage, sonst Text zum Markieren */
+  let kurzinfo = '';
+  $('[data-kopie]').addEventListener('click', async () => {
+    const ok = $('[data-kopie-ok]');
+    try { await navigator.clipboard.writeText(kurzinfo); ok.textContent = 'Kopiert. Jetzt in euren Chat einfügen.'; }
+    catch { ok.textContent = kurzinfo; ok.style.whiteSpace = 'pre-line'; getSelection().selectAllChildren(ok); }
+    log('event_team_share', { weg:'chat' }); stufe('team');
+  });
+
   /* Absenden: im Prototyp simuliert */
   const senden = () => {
     if (flow.website.value || Date.now() - startZeit < 4000) { log('spam_blocked'); }
@@ -1109,9 +1122,11 @@ footer .wrap:last-child{align-items:center}
     $('[data-deal]').textContent = JSON.stringify(deal, null, 2);
     $('[data-capi]').textContent = JSON.stringify({ event_name:'Lead', event_id, action_source:'website', user_data:{ em:'sha256(…)', ph: st.a.tel ? 'sha256(…)' : null, fbc: deal.fbc }, custom_data:{ gaeste: st.a.gaeste, bewertung: fit }, spaeter:['Qualifiziert (pflegt das Büro)','Gebucht mit Wert (pflegt das Büro)'] }, null, 2);
     $('[data-danke-anruf]').hidden = !st.a.rueckruf;
-    $('[data-danke-agentur]').hidden = st.a.wer !== 'agentur';
+    $('[data-danke-agentur]').hidden = st.a.wer === 'firma';
+    if (st.a.wer !== 'firma') $('[data-team]').firstChild.textContent = 'Kurzinfo weiterleiten ';
     const text = 'Hallo zusammen,\n\nich habe gerade bei La Cocina in Berlin angefragt: ' + $('.satz').textContent.replace(/\s+/g, ' ').split('. Wir fragen')[0].trim() + '.\n\nDie eröffnen am 11.02.2027 in Friedrichshain. Wir kochen zusammen und essen danach an einer Tafel. Sobald der Termin steht, melde ich mich.\n\nWer hat Allergien oder isst vegetarisch?';
     $('[data-team]').href = 'mailto:?subject=' + encodeURIComponent('Wir gehen kochen') + '&body=' + encodeURIComponent(text);
+    kurzinfo = text;
     $('#planer').classList.add('gesendet'); gesendet = true; leisteZeigen();
     $$('.satz button').forEach(b => { b.disabled = true; });
     zeige(SCHRITTE.length, false); zumPlaner();
@@ -1157,8 +1172,8 @@ footer .wrap:last-child{align-items:center}
   fragen.forEach(d => d.addEventListener('toggle', () => { if (d.open) fragen.forEach(x => { if (x !== d) x.open = false; }); }));
 
   /* Lücken im Satz führen zur passenden Frage */
-  $$('[data-luecke]').forEach(b => b.addEventListener('click', () => { if (st.schritt >= SCHRITTE.length) return; start(); zeige(+b.dataset.zu); }));
-  $('[data-team]').addEventListener('click', () => { log('event_team_share'); stufe('team'); });
+  $$('[data-luecke]').forEach(b => b.addEventListener('click', () => { if (st.schritt >= SCHRITTE.length) return; start(); zeige(SCHRITTE.indexOf(b.dataset.zu)); }));
+  $('[data-team]').addEventListener('click', () => { log('event_team_share', { weg:'mail' }); stufe('team'); });
 
   /* Zweiter, leiser Weg: nur Unterlagen */
   $('[data-sanft]').addEventListener('submit', e => {
@@ -1176,11 +1191,11 @@ footer .wrap:last-child{align-items:center}
   const sag = (wer, html) => { const d = document.createElement('div'); d.className = 'as-' + wer; d.innerHTML = html; verlauf.append(d); verlauf.scrollTop = verlauf.scrollHeight; };
   const WISSEN = [
     [/kost|preis|teuer|budget|€|euro/i, 'Den Preis nennen wir im Angebot, sobald Gästezahl, Menü und Fläche feststehen. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Preisrahmen</span></button>'],
-    [/eröffn|eroeffn|ab wann|vorher|schon buchen/i, 'Wir eröffnen am 11. Februar 2027. Anfragen nehmen wir ab sofort an und bestätigen Termine für die Zeit danach.'],
+    [/eröffn|eroeffn|ab wann|vorher|schon buchen/i, 'Wir eröffnen am 11. Februar 2027. Anfragen könnt ihr ab sofort, für alle Termine danach.'],
     [/können|erfahrung|talent|nicht kochen/i, 'Niemand muss kochen können. Die Köche zeigen jeden Handgriff, und wer nicht an den Herd mag, bekommt eine andere Aufgabe.'],
     [/vegan|vegetar|allerg|halal|glutenfrei/i, 'Sagt uns das vorher, dann planen wir es im Menü mit ein.'],
     [/wie viele|platz|kapazit|groß|gross|fläche|flaeche/i, 'Drei Flächen auf über 800 Quadratmetern: 100 Gäste an den Kochinseln, 150 an der langen Tafel, 300 beim Empfang.'],
-    [/ablauf|wie läuft|wie laeuft|dauer|abend/i, 'Ankommen mit Getränk, in Gruppen kochen, zusammen an der Tafel essen, bleiben. Aufgeräumt wird von uns.'],
+    [/ablauf|wie läuft|wie laeuft|dauer|abend/i, 'Ankommen mit Getränk, in Gruppen kochen, zusammen an der Tafel essen, bleiben. Den Abwasch machen wir.'],
     [/wo |adresse|anfahrt|parken|bahnhof/i, 'Koppenstraße 8 in Berlin-Friedrichshain. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Anfahrt und Parken</span></button>'],
     [/bewert|google|erfahrungen/i, '5,0 Sterne bei über 16.000 Google-Bewertungen in Hannover, Hamburg und Bremen. Berlin eröffnet im Februar.']
   ];
