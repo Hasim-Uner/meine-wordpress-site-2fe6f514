@@ -16,7 +16,7 @@ $hu_base = get_stylesheet_directory_uri();
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Firmenevents in Berlin: neues Haus ab 11.02.2027 | La Cocina Kochschule</title>
+<title>Firmenevents in Berlin: neues Haus ab 11.02.2027 | La Cocina Berlin</title>
 <meta name="description" content="La Cocina eröffnet am 11. Februar 2027 in Berlin-Friedrichshain. Firmenevents, bei denen das ganze Team kocht. Jetzt Termin in der ersten Saison anfragen.">
 <style>@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(<?php echo esc_url( $hu_base . '/fonts/Montserrat-var-latin.woff2' ); ?>) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400 600;font-display:swap;src:url(<?php echo esc_url( $hu_base . '/fonts/CormorantGaramond-Italic-latin.woff2' ); ?>) format('woff2')}</style>
 <style>
@@ -321,6 +321,7 @@ footer a{text-underline-offset:4px}
 @media(max-width:61.99rem){.as-knopf{bottom:4.9rem;right:1rem;min-height:2.75rem;padding:0 .85rem;font-size:.62rem}.as-knopf .lang{display:none}.as-knopf .kurz{display:inline}#assistent{right:1rem;bottom:8.9rem;width:calc(100% - 2rem);max-height:calc(100dvh - 10rem)}}
 @media(prefers-reduced-motion:reduce){.auf{opacity:1;transform:none;transition:none}#assistent,.as-knopf{transition:none}html{scroll-behavior:auto}}
 
+@media(max-width:40rem){.label .tr{display:none}.label .z2{display:block}}
 /* Datenebene (nur Entwurf) */
 .daten-knopf{position:fixed;right:1rem;top:5.4rem;z-index:30;background:var(--papier);color:var(--tinte);border:1px solid var(--tinte);font:600 .62rem Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:.65rem .85rem;cursor:pointer}
 @media(max-width:61.99rem){.daten-knopf{position:absolute}}
@@ -346,8 +347,8 @@ footer a{text-underline-offset:4px}
 
 <header class="kopf dunkel">
   <div class="wrap">
-    <a class="marke" href="https://lacocina.de/" aria-label="La Cocina Kochschule"><b>La Cocina</b><span>Kochschule</span></a>
-    <nav aria-label="Kurz"><span>Berlin · Firmenevents</span><a class="knopf linie" href="#planer" data-cta="kopf">Anfragen</a></nav>
+    <a class="marke" href="https://lacocina.de/" aria-label="La Cocina Berlin"><b>La Cocina</b><span>Berlin</span></a>
+    <nav aria-label="Kurz"><span>Firmenevents</span><a class="knopf linie" href="#planer" data-cta="kopf">Anfragen</a></nav>
   </div>
 </header>
 
@@ -355,7 +356,7 @@ footer a{text-underline-offset:4px}
 <section class="hero dunkel" aria-labelledby="h1">
   <div class="hero-bild"><img src="<?php echo esc_url( $hu_base . '/assets/img/la-cocina-berlin/team.jpg' ); ?>" alt="Ein Team kocht gemeinsam an einer Kochinsel" width="939" height="453" fetchpriority="high"></div>
   <div class="wrap hero-inhalt">
-    <p class="label">Firmenevents im neuen Haus · ab 11. Februar 2027</p>
+    <p class="label"><span>Eventküche in Friedrichshain<span class="tr"> · </span><span class="z2">ab 11. Februar 2027</span></span></p>
     <h1 id="h1" data-motiv-h1>Berlin <em>kocht<span class="punkt">.</span></em></h1>
     <p class="sub" data-motiv-text>Der Abend, von dem euer Team noch im Sommer erzählt. Ihr kocht zusammen, wir kümmern uns um alles andere.</p>
     <a class="sterne" href="#stimmen" data-cta="sterne"><i aria-hidden="true">★★★★★</i><span><b>5,0</b> bei über 16.000 Google-Bewertungen in Hannover, Hamburg und Bremen</span></a>
