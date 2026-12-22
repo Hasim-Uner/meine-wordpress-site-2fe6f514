@@ -215,7 +215,7 @@ function hu_entry_setup_price( $with_net = false ) {
 // ── Anfragesystem-Analyse: zweite Stufe der Angebotsleiter ───────
 // Schriftlicher Befund zu Anfragequellen, Tracking, Funnel und
 // Vertriebsanschluss. Steht vor dem Sofortkontakt-Setup (790 EUR) und
-// Foundation-Aufbau und wird bei Umsetzung auf den Aufbau angerechnet.
+// Foundation-Aufbau; Anrechnung nach hu_credit_sentence() weiter unten.
 //
 // Die Anrechenbarkeit gehoert zum Preis und wird deshalb hier mitgefuehrt:
 // ohne sie liest sich der Betrag als zusaetzliche Huerde vor dem Aufbau,
@@ -766,14 +766,14 @@ define( 'HU_ANFRAGESTRECKE_CRM_PRICE', 5490 );
 
 // Technischer SEO-Befund (Entscheidung 22.10.2026): fester Einstieg der
 // SEO-Route, gleiche Logik wie Conversion-Analyse und Übernahme-Check.
-// Schriftlicher Befund, wird bei Beauftragung der Korrekturen angerechnet.
+// Schriftlicher Befund; Anrechnung nach hu_credit_sentence().
 // Die Korrekturen selbst bleiben ein Festpreis nach Befund.
 define( 'HU_SEO_FINDING_PRICE', 690 );
 
 // Übernahme-Check: bezahlte Diagnose, bevor eine fremde WordPress-Installation
 // in Weiterentwicklung oder Relaunch übernommen wird. Ohne Check keine offene
 // "nach Absprache"-Zusage für Fremdbestand (Entscheidung 02.09.2026).
-// Wird bei Beauftragung mit dem Folgeprojekt verrechnet. Der Befund gehört dem
+// Anrechnung nach hu_credit_sentence(), bei Wartung voll. Der Befund gehört dem
 // Kunden, auch wenn er mit jemand anderem weiterarbeitet.
 define( 'HU_FREELANCER_TAKEOVER_CHECK_PRICE', 390 );
 
@@ -887,6 +887,46 @@ function hu_freelancer_takeover_check_price( $with_net = false ) {
 	$price = hu_format_eur( HU_FREELANCER_TAKEOVER_CHECK_PRICE );
 
 	return $with_net ? $price . ' netto' : $price;
+}
+
+// ── Anrechnung bezahlter Befunde (Entscheidung Haşim 22.12.2026) ──
+// Conversion-Analyse, technischer SEO-Befund und Übernahme-Check werden voll
+// angerechnet, wenn innerhalb von 60 Tagen ein Festpreisauftrag über
+// mindestens den doppelten Befundpreis folgt. Ein Rest verfällt. Sonst würde
+// die Anrechnung kleine Folgeaufträge aufzehren (690 € auf ein 490-€-Kontingent).
+// Ausnahme bleibt die bestehende Zusage: Übernahme-Check bei Buchung der
+// Wartung voll angerechnet (inc/wordpress-wartung.php).
+define( 'HU_CREDIT_WINDOW_DAYS', 60 );
+define( 'HU_CREDIT_MIN_FACTOR', 2 );
+
+/**
+ * Minimum follow-up order that unlocks the credit for a paid finding.
+ *
+ * @param int $finding_price Price of the finding in EUR.
+ * @return string
+ */
+function hu_credit_threshold( $finding_price ) {
+	return hu_format_eur( (int) $finding_price * HU_CREDIT_MIN_FACTOR );
+}
+
+/**
+ * Short credit note for meta lines and lists.
+ *
+ * @param int $finding_price Price of the finding in EUR.
+ * @return string
+ */
+function hu_credit_short( $finding_price ) {
+	return sprintf( 'angerechnet bei Umsetzung ab %1$s in %2$d Tagen', hu_credit_threshold( $finding_price ), HU_CREDIT_WINDOW_DAYS );
+}
+
+/**
+ * Full credit sentence for body copy and FAQ answers.
+ *
+ * @param int $finding_price Price of the finding in EUR.
+ * @return string
+ */
+function hu_credit_sentence( $finding_price ) {
+	return sprintf( 'Der Betrag wird angerechnet, wenn Sie innerhalb von %1$d Tagen eine Umsetzung ab %2$s netto beauftragen.', HU_CREDIT_WINDOW_DAYS, hu_credit_threshold( $finding_price ) );
 }
 
 /**

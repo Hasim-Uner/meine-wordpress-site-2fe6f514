@@ -687,7 +687,7 @@ function nexus_get_agentur_faq_items() {
 		],
 		[
 			'question' => 'Übernehmen Sie auch eine bestehende WordPress-Website von einer anderen Agentur?',
-			'answer'   => sprintf( 'Ja, auch fremde Installationen. Vorab mache ich den Übernahme-Check für %s mit schriftlichem Befund zu Technik, Plugins, Zugängen und Risiken. Bei Beauftragung des Folgeprojekts wird er angerechnet. Der Befund gehört Ihnen, und ein Relaunch wird nur empfohlen, wenn der Bestand den nächsten Schritt blockiert.', hu_freelancer_takeover_check_price( true ) ),
+			'answer'   => sprintf( 'Ja, auch fremde Installationen. Vorab mache ich den Übernahme-Check für %1$s mit schriftlichem Befund zu Technik, Plugins, Zugängen und Risiken. Bei Buchung der Wartung wird er voll angerechnet, beim Folgeprojekt ab %2$s netto innerhalb von %3$d Tagen. Der Befund gehört Ihnen, und ein Relaunch wird nur empfohlen, wenn der Bestand den nächsten Schritt blockiert.', hu_freelancer_takeover_check_price( true ), hu_credit_threshold( HU_FREELANCER_TAKEOVER_CHECK_PRICE ), HU_CREDIT_WINDOW_DAYS ),
 		],
 		[
 			'question' => 'Wie stellen Sie Qualität, Datenschutz und Barrierefreiheit vor dem Livegang sicher?',
@@ -695,7 +695,7 @@ function nexus_get_agentur_faq_items() {
 		],
 		[
 			'question' => 'Bieten Sie WordPress-SEO und Ladezeit-Optimierung in Hannover an?',
-			'answer'   => sprintf( 'Ja, technisch: Seitenrollen, interne Verlinkung, Title, Canonical, strukturierte Daten, Core Web Vitals und Weiterleitungen beim Relaunch. Für bestehende Seiten startet die Prüfung beim technischen SEO-Befund für %s, bei Beauftragung der Korrekturen angerechnet. Pauschale Text- oder Linkpakete biete ich nicht an.', hu_seo_finding_price( true ) ),
+			'answer'   => sprintf( 'Ja, technisch: Seitenrollen, interne Verlinkung, Title, Canonical, strukturierte Daten, Core Web Vitals und Weiterleitungen beim Relaunch. Für bestehende Seiten startet die Prüfung beim technischen SEO-Befund für %1$s, %2$s. Pauschale Text- oder Linkpakete biete ich nicht an.', hu_seo_finding_price( true ), hu_credit_short( HU_SEO_FINDING_PRICE ) ),
 		],
 		[
 			'question' => 'Bieten Sie WordPress-Wartung in Hannover an?',
@@ -805,11 +805,12 @@ function nexus_get_conversion_faq_items() {
 			'key'      => 'kosten',
 			'question' => 'Was kostet Conversion-Optimierung?',
 			'answer'   => sprintf(
-				'Der Einstieg ist die Anfragesystem-Analyse zum Festpreis von %1$s netto, fertig in %2$d Werktagen. Sie wird angerechnet, wenn Sie danach umsetzen lassen. Die Umsetzung hat feste Preise: eine Landingpage %3$s, Conversion-Tracking %4$s, beides netto. Umgesetzt wird nur, was im Befund steht.',
+				'Der Einstieg ist die Anfragesystem-Analyse zum Festpreis von %1$s netto, fertig in %2$d Werktagen. %5$s Die Umsetzung hat feste Preise: eine Landingpage %3$s, Conversion-Tracking %4$s, beides netto. Umgesetzt wird nur, was im Befund steht.',
 				hu_analysis_price(),
 				$analysis_days,
 				hu_landingpage_price(),
-				hu_tracking_price( 'measurement', 'setup' )
+				hu_tracking_price( 'measurement', 'setup' ),
+				hu_credit_sentence( HU_ANALYSIS_PRICE )
 			),
 		],
 		[

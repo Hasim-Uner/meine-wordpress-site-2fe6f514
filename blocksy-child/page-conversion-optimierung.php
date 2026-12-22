@@ -205,7 +205,7 @@ get_header();
 								<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cro_offer_cta_hero_analysis" data-track-category="lead_gen" data-track-section="cro_offer_hero">Analyse anfragen <span class="pf" aria-hidden="true">→</span></a>
 								<a class="textlink" href="#strecke" data-track-action="cro_offer_hero_to_strecke" data-track-category="navigation" data-track-section="cro_offer_hero">Wo Anfragen verloren gehen</a>
 							</div>
-							<p class="cro-meta"><span><b><?php echo esc_html( $analysis_price ); ?></b> netto</span><span><b><?php echo esc_html( (string) $analysis_days ); ?></b> Werktage</span><span>bei Umsetzung angerechnet</span></p>
+							<p class="cro-meta"><span><b><?php echo esc_html( $analysis_price ); ?></b> netto</span><span><b><?php echo esc_html( (string) $analysis_days ); ?></b> Werktage</span><span><?php echo esc_html( hu_credit_short( HU_ANALYSIS_PRICE ) ); ?></span></p>
 						</div>
 
 						<aside class="tafel cro-hero-proof" aria-label="Dokumentierter Einzelfall">
@@ -336,7 +336,7 @@ get_header();
 						?></td></tr>
 					</tbody>
 				</table>
-				<p>Alle Preise netto. Die <?php echo esc_html( $analysis_price ); ?> der Analyse werden angerechnet.</p>
+				<p>Alle Preise netto. <?php echo esc_html( hu_credit_sentence( HU_ANALYSIS_PRICE ) ); ?></p>
 			</div>
 			<aside class="marg"><div class="note"><span class="label">Selbst umsetzen</span>Der Befund ist so geschrieben, dass Ihr Team oder Ihre Agentur damit arbeiten kann. Sie sind nicht an mich gebunden.</div></aside>
 		</div>
@@ -371,7 +371,7 @@ get_header();
 				<p class="fall-grenze"><?php echo esc_html( $e3_canon['timeline']['compact'] ); ?> Vergleich zweier Anfragequellen, kein Durchschnitt über den gesamten Zeitraum und kein isolierter Effekt der Conversion-Optimierung.</p>
 				<div class="cro-beleg-aktionen">
 					<p><a class="textlink" href="<?php echo esc_url( $case_url ); ?>" data-track-action="cro_offer_proof_case" data-track-category="proof" data-track-section="cro_offer_proof">Fallstudie mit Herleitung</a></p>
-					<p><a class="textlink" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cro_offer_proof_analysis" data-track-category="lead_gen" data-track-section="cro_offer_proof">Analyse Ihres Anfragewegs anfragen</a> · <?php echo esc_html( $analysis_price ); ?> netto, bei Umsetzung angerechnet.</p>
+					<p><a class="textlink" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cro_offer_proof_analysis" data-track-category="lead_gen" data-track-section="cro_offer_proof">Analyse Ihres Anfragewegs anfragen</a> · <?php echo esc_html( $analysis_price ); ?> netto, <?php echo esc_html( hu_credit_short( HU_ANALYSIS_PRICE ) ); ?>.</p>
 				</div>
 			</div>
 			<aside class="marg"><div class="note"><span class="label">Selbst nachmessen</span>Die Technik dieser Seite können Sie prüfen, bevor Sie anfragen: <a class="satzlink" href="<?php echo esc_url( $psi_url ); ?>" target="_blank" rel="noopener" data-track-action="cro_offer_proof_pagespeed" data-track-category="proof" data-track-section="cro_offer_proof">Ladezeit messen<span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a>.</div></aside>
