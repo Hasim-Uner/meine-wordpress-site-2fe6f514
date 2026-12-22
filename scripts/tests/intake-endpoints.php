@@ -440,6 +440,8 @@ run_case( 'six project Vorhaben cover every focus key and validate', static func
 		check( ! is_wp_error( $v ) && $options[ $group ]['label'] === $v['focus_label'], 'Vorhaben ' . $group . ' validates as project with its visible label' );
 	}
 	check( 'landingpage_anfragestrecke' === nexus_get_contact_project_focus_group( 'anfragestrecke' ) && 'analyse_sonstiges' === nexus_get_contact_project_focus_group( 'seo' ), 'Earlier focus keys map to their Vorhaben' );
+	$shop = nexus_validate_contact_request_payload( array_merge( $contact, [ 'focus' => 'woocommerce' ] ) );
+	check( 'website' === nexus_get_contact_project_focus_group( 'woocommerce' ) && ! is_wp_error( $shop ) && 'WooCommerce-Shop' === $shop['focus_label'], 'Shop link focus woocommerce preselects Website and keeps its label' );
 } );
 
 run_case( 'meta ads betreuung focus reaches endpoint, mails and CRM without Marktcheck', static function () use ( $contact ) {

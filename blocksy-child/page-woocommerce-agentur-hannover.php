@@ -215,7 +215,7 @@ get_header();
 						<input type="text" inputmode="url" autocomplete="url" id="shop-url" name="url">
 						<button class="tun" type="submit" data-track-action="shop_request_anfrage" data-track-category="lead_gen" data-track-section="anfrage">Shop-Projekt anfragen <span aria-hidden="true">→</span></button>
 					</div>
-					<small>Weiter zum Formular · Wählen Sie dort Ihr Vorhaben.</small>
+					<small>Weiter zum Formular · Ihr Shop-Vorhaben ist dort vorausgewählt.</small>
 				</form>
 			</div>
 		</div>

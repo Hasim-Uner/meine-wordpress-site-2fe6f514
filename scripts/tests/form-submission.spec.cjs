@@ -757,7 +757,7 @@ test('meta ads betreuung entry: visible offer, own budget field, server error, t
   expect(events.filter(name => name === 'form_submitted')).toHaveLength(1);
 });
 
-test('WooCommerce shop URL reaches the general project request and submits', async ({ page }) => {
+test('WooCommerce shop URL preselects the shop focus and submits', async ({ page }) => {
   const shop = execFileSync('php', [path.join(__dirname, 'render-page.php'), 'woocommerce', 'page-woocommerce-agentur-hannover.php'], { encoding: 'utf8' });
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
@@ -781,9 +781,10 @@ test('WooCommerce shop URL reaches the general project request and submits', asy
   });
   await page.evaluate(() => { window.NexusContactConfig = { restEndpoint: '/wp-json/nexus/v1/contact-request' }; });
   for (const file of ['nexus-core.js', 'contact.js']) await page.addScriptTag({ path: js(file) });
-  await page.click('[data-contact-topic="implementation_scope"]');
+  await expect(page.locator('[name="focus"]')).toHaveValue('woocommerce');
+  await expect(page.locator('#contact-title')).toHaveText('Ihr WooCommerce-Shop.');
   await expect(page.locator('[name="website_url"]')).toHaveValue('https://shop.example.test');
-  await page.fill('[name="message"]', 'Bitte den WooCommerce-Shop übernehmen und die Kasse prüfen.');
+  await page.fill('[name="message"]', 'Bestehender Shop, etwa 200 Produkte, die Kasse soll schneller werden.');
   await page.click('[data-contact-next]');
   await page.fill('[name="name"]', 'Fixture Person');
   await page.fill('[name="email"]', 'fixture@example.test');
