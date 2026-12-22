@@ -34,7 +34,7 @@ if ( $show_demo ) {
 
 get_header();
 ?>
-<main class="site-main">
+<div class="site-main">
 <?php if ( $is_preview && ! $show_demo ) : ?>
     <section class="ct-container-narrow" data-vertical-spacing="top:bottom">
         <h1>Interaktive Event-Vorschau</h1>
@@ -410,5 +410,5 @@ get_header();
         </div>
     </div>
 <?php endif; ?>
-</main>
+</div>
 <?php get_footer(); ?>

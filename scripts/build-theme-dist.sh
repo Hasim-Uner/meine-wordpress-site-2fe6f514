@@ -150,7 +150,14 @@ done
   --bundle --format=esm --minify --target=es2020 \
   --outfile="$output_dir/assets/shop-3d/viewer.js"
 
-grep -q '^Theme Name: Blocksy Child$' "$style_file"
+grep -q '^Theme Name: NEXUS$' "$style_file"
+if grep -Eiq '^[[:space:]/*#@]*Template:' "$style_file"; then
+  echo "NEXUS must not declare a parent theme." >&2
+  exit 1
+fi
+for template in index.php header.php footer.php page.php search.php template-parts/fallback-list.php; do
+  test -s "$output_dir/$template" || { echo "Missing theme file: $template" >&2; exit 1; }
+done
 grep -q '^Version: .\+-[0-9a-f]\{7,12\}$' "$style_file"
 
 # Deployment contract: SST ships as one CSS file without runtime @imports.

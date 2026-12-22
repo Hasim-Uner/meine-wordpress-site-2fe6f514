@@ -11,6 +11,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+add_action( 'after_setup_theme', 'hu_nexus_theme_support' );
+function hu_nexus_theme_support(): void {
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'custom-logo' );
+	add_theme_support( 'automatic-feed-links' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'html5', [
+		'search-form', 'comment-form', 'comment-list', 'gallery',
+		'caption', 'style', 'script', 'navigation-widgets',
+	] );
+}
+
 // Public HTML only. Keep WordPress embeds and the Customizer frameable.
 add_action( 'template_redirect', 'hu_public_document_headers', 20 );
 function hu_public_document_headers() {

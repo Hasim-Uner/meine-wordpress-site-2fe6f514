@@ -6,6 +6,9 @@
 |---|---|---|---|
 | 20.12.2026 | 1 | Branch `codex/nexus-standalone` ab `b8ab38fa27c6a3c014bb85c18f029d1e2593bbe0` angelegt. GitHub-Vergleich ohne Differenz. | Abhängigkeiten erfassen |
 | 21.12.2026 | 2 | Statische Inventur des Branches. 184 PHP-, 77 CSS- und 48 JS-Dateien geprüft. 41 Dateien rufen get_header() auf, 40 get_footer(). Der Sonderfall White-Label schließt das Dokument selbst. Fundstellen und Testfälle unten. Keine Laufzeitänderung. | Schritt 3, Theme-Grundgerüst und Fallbacks im bestehenden Verzeichnis |
+| 22.12.2026 | 3 | NEXUS als klassisches Theme mit eigenem Dokumentrahmen, Theme-Support und Fallbacks für Seiten, Listen und Suche implementiert. Build prüft Theme-Namen, fehlende Parent-Deklaration und Pflichtdateien. WordPress Playground ohne Blocksy (WP 6.9.12, PHP 8.3) hat NEXUS aktiviert. Standardseite und Suche mit und ohne Treffer lieferten HTTP 200 und je ein title, main und h1. | Schritt 4, übrige Parent-Annahmen in Templates, Styles und Skripten auflösen. Hook-Kompatibilität prüfen. |
+
+**Prüfstand 22.12.2026** — 27 von 28 Repo-Prüfungen bestanden, einschließlich PHPStan und Theme-Build. Formular-Suite 215/215, Navigation 248/249. Bei 1440 px und 200 % Schriftgröße blieb scrollLeft nach Pfeil rechts in .agency-risk-matrix bei 0 (scripts/tests/article-reader.spec.cjs, Zeile 266). Auch auf dem unveränderten d28ca33 reproduziert. Bei Schritt 4 Tabellenbreite und Tastaturfokus prüfen und vor Freigabe beheben.
 
 Bei der Inventur lag der Branch 13 Commits hinter main. Vor der Freigabe die zwischenzeitlichen Änderungen einzeln auf Konflikte mit dem Umbau prüfen. Keine automatische Zusammenführung. Alle Zeilen beziehen sich auf den Ausgangscommit, Pfade ohne Präfix auf `blocksy-child/`. Die folgenden Tests sind Abnahmekriterien. Staging, Datenbank, aktive Plugins, Customizer und tatsächlich geladene Parent-Assets wurden in Schritt 2 nicht untersucht.
 
