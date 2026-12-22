@@ -21,6 +21,10 @@ function get_footer() {}
 function get_queried_object() { return null; }
 function current_user_can( $cap ) { return 'manage_options' === $cap && $GLOBALS['owner']; }
 function wp_salt( $scheme ) { return 'fixture-salt'; }
+function is_ssl() { return true; }
+class DemoRedirect extends Exception {}
+function wp_safe_redirect( $url, $status = 302 ) { throw new DemoRedirect( $status . ' ' . $url ); }
+define( 'HU_EVENT_BERLIN_HASH', password_hash( 'fixturetafel12', PASSWORD_BCRYPT, [ 'cost' => 4 ] ) );
 function hu_enqueue_css( ...$args ) { echo 'demo-css'; }
 function hu_enqueue_js( ...$args ) { echo 'demo-js'; }
 
@@ -65,11 +69,39 @@ check_demo( str_contains( $admin, $key ) && str_contains( $admin, 'hu-event-demo
 $path = '/la-cocina/berlin/';
 $berlin_query = new EventDemoQuery();
 check_demo( hu_prepare_event_demo( false, $berlin_query ) && 'la-cocina/berlin' === $berlin_query->query_vars['pagename'], 'Berlin route' );
-foreach ( [ null, 'wrong' ] as $invalid ) {
+foreach ( [ null, 'wrong', '', [ $key ] ] as $invalid ) {
 	$html = render_demo( false, $invalid, 'hu_event_berlin_template' );
-	check_demo( str_contains( $html, 'type="password"' ) && ! str_contains( $html, 'id="planer"' ) && ! str_contains( $html, $key ), 'Berlin protected' );
+	check_demo( str_contains( $html, 'name="event_password"' ) && ! str_contains( $html, 'id="planer"' ) && ! str_contains( $html, $key )
+		&& ( null === $invalid ) !== str_contains( $html, 'role="alert"' ), 'Berlin protected' );
 }
-$berlin = render_demo( false, $key, 'hu_event_berlin_template' );
+if ( ( $argv[1] ?? '' ) === '--berlin-gate' ) {
+	echo render_demo( false, null, 'hu_event_berlin_template' );
+	exit;
+}
+foreach ( [ 'Fixture-Tafel-12', ' fixture tafel 12 ', $key ] as $valid ) {
+	$_GET  = [ 'motiv' => 'agentur' ];
+	$level = ob_get_level();
+	$to    = '';
+	try {
+		render_demo( false, $valid, 'hu_event_berlin_template' );
+	} catch ( DemoRedirect $redirect ) {
+		$to = $redirect->getMessage();
+	}
+	while ( ob_get_level() > $level ) {
+		ob_end_clean();
+	}
+	check_demo( '303 https://example.test/la-cocina/berlin/?motiv=agentur' === $to, 'Berlin password accepted' );
+}
+$_GET = [];
+foreach ( [ hu_event_berlin_token( time() - 1 ), ( time() + 99 ) . '.x', (string) ( time() + 99 ), [ 'x' ] ] as $bad ) {
+	$_COOKIE['hu_event_berlin'] = $bad;
+	check_demo( ! hu_event_berlin_has_access(), 'Berlin invalid access' );
+}
+for ( $offset = 99; $offset < 599; $offset++ ) { // Signaturen wie „12e5…“ dürfen den Ablauf nicht verfälschen.
+	$_COOKIE['hu_event_berlin'] = hu_event_berlin_token( time() + $offset );
+	check_demo( hu_event_berlin_has_access(), 'Berlin valid access' );
+}
+$berlin = render_demo( false, null, 'hu_event_berlin_template' );
 check_demo( str_contains( $berlin, 'id="planer"' ) && str_contains( $berlin, 'https://example.test/theme/assets/img/la-cocina-berlin/hero.webp' )
 	&& ! str_contains( $berlin, 'fonts.googleapis' ) && ! str_contains( $berlin, $key ), 'Berlin guest access' );
 if ( ( $argv[1] ?? '' ) === '--berlin' ) {

@@ -80,3 +80,47 @@ function hu_event_berlin_template() {
 function hu_event_guest_password() {
 	return substr( hash_hmac( 'sha256', 'event-demo:v1:' . home_url( '/la-cocina/' ), wp_salt( 'auth' ) ), 0, 20 );
 }
+
+/**
+ * Eigenes Passwort der Berliner Seite, nur als Prüfwert. Das Repo ist öffentlich:
+ * Klartext nie eintragen. Wechsel ohne Deployment: HU_EVENT_BERLIN_HASH in wp-config.php,
+ * erzeugt aus dem Passwort in Kleinbuchstaben ohne Leer- und Sonderzeichen.
+ *
+ * @return string
+ */
+function hu_event_berlin_hash() {
+	return defined( 'HU_EVENT_BERLIN_HASH' ) ? (string) HU_EVENT_BERLIN_HASH : '$2y$12$kN3v/UbVY9YvbFKBoieo7uqMp/7LeU4g9xJNKvYR9D00k7kW7/xPO';
+}
+
+/**
+ * Groß- und Kleinschreibung, Leerzeichen und Bindestriche zählen nicht.
+ * Das bisherige Gästepasswort öffnet die Seite weiterhin.
+ *
+ * @param string $given Eingabe.
+ * @return bool
+ */
+function hu_event_berlin_password_ok( $given ) {
+	if ( '' === $given || strlen( $given ) > 100 ) {
+		return false;
+	}
+	$plain = (string) preg_replace( '/[^a-z0-9]/', '', strtolower( $given ) );
+	return hash_equals( hu_event_guest_password(), $given ) || password_verify( $plain, hu_event_berlin_hash() );
+}
+
+/**
+ * Signierter Zugang. Ein neues Passwort macht alte Zugänge ungültig.
+ *
+ * @param int $expires Ablaufzeitpunkt.
+ * @return string
+ */
+function hu_event_berlin_token( $expires ) {
+	return $expires . '.' . hash_hmac( 'sha256', 'event-berlin:' . $expires . ':' . hu_event_berlin_hash(), wp_salt( 'auth' ) );
+}
+
+/** @return bool */
+function hu_event_berlin_has_access() {
+	$token   = is_string( $_COOKIE['hu_event_berlin'] ?? null ) ? wp_unslash( $_COOKIE['hu_event_berlin'] ) : '';
+	$stamp   = strstr( $token, '.', true );
+	$expires = is_string( $stamp ) && ctype_digit( $stamp ) ? (int) $stamp : 0; // Kein (int) auf das ganze Token: „1.2e3…“ wäre eine Zahl mit Exponent.
+	return $expires > time() && hash_equals( hu_event_berlin_token( $expires ), $token );
+}

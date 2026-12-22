@@ -9,27 +9,35 @@ defined( 'ABSPATH' ) || exit;
 
 nocache_headers();
 $submitted = 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' );
-$given     = $submitted && is_string( $_POST['event_password'] ?? null ) ? wp_unslash( $_POST['event_password'] ) : '';
+$given     = $submitted && is_string( $_POST['event_password'] ?? null ) ? trim( wp_unslash( $_POST['event_password'] ) ) : '';
 
-if ( current_user_can( 'manage_options' ) || hash_equals( hu_event_guest_password(), $given ) ) {
+/* Das Anzeigenmotiv bleibt über die Passwortabfrage hinweg erhalten. */
+$hu_target = home_url( '/la-cocina/berlin/' );
+$hu_motiv  = is_string( $_GET['motiv'] ?? null ) ? sanitize_key( wp_unslash( $_GET['motiv'] ) ) : '';
+if ( in_array( $hu_motiv, [ 'teams', 'agentur', 'feier' ], true ) ) {
+	$hu_target = add_query_arg( [ 'motiv' => $hu_motiv ], $hu_target );
+}
+
+if ( $submitted && hu_event_berlin_password_ok( $given ) ) {
+	$hu_expires = time() + 14 * DAY_IN_SECONDS;
+	setcookie(
+		'hu_event_berlin',
+		hu_event_berlin_token( $hu_expires ),
+		[
+			'expires'  => $hu_expires,
+			'path'     => (string) wp_parse_url( home_url( '/la-cocina/berlin/' ), PHP_URL_PATH ),
+			'secure'   => is_ssl(),
+			'httponly' => true,
+			'samesite' => 'Lax',
+		]
+	);
+	wp_safe_redirect( $hu_target, 303 );
+	exit;
+}
+
+if ( current_user_can( 'manage_options' ) || hu_event_berlin_has_access() ) {
 	require __DIR__ . '/template-parts/event-berlin.php';
 	return;
 }
 
-get_header();
-?>
-<main class="site-main">
-	<section class="ct-container-narrow" data-vertical-spacing="top:bottom">
-		<h1>La Cocina Berlin · Entwurf der Eventseite</h1>
-		<form method="post" action="<?php echo esc_url( home_url( '/la-cocina/berlin/' ) ); ?>" class="post-password-form">
-			<?php if ( $submitted ) : ?>
-				<p role="alert">Das Passwort stimmt nicht. Bitte versuche es erneut.</p>
-			<?php endif; ?>
-			<p><label for="event-password">Gästepasswort</label>
-				<input id="event-password" name="event_password" type="password" autocomplete="current-password" required></p>
-			<button type="submit" class="ct-button">Entwurf öffnen</button>
-		</form>
-	</section>
-</main>
-<?php
-get_footer();
+require __DIR__ . '/template-parts/event-berlin-gate.php';
