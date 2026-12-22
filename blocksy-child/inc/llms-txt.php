@@ -159,7 +159,7 @@ function nexus_get_llms_txt_sections() {
 				[
 					'label'       => 'Conversion-Optimierung für B2B',
 					'url'         => $urls['conversion'] ?? home_url( '/conversion-optimierung/' ),
-					'description' => sprintf( 'Conversion-Optimierung für B2B-Websites mit wenig Traffic: schriftlicher Befund der Strecke vom Besuch bis zur Rückmeldung im Vertrieb, danach Umsetzung zu festen Preisen. Einstieg ist die Anfragesystem-Analyse für %1$s netto in %2$d Werktagen, bei Umsetzung angerechnet, ohne A/B-Tests.', function_exists( 'hu_analysis_price' ) ? hu_analysis_price() : '', function_exists( 'hu_diagnose_canon' ) ? (int) hu_diagnose_canon()['primary_days'] : 0 ),
+					'description' => sprintf( 'Conversion-Optimierung für B2B-Websites mit wenig Traffic: schriftlicher Befund der Strecke vom Besuch bis zur Rückmeldung im Vertrieb, danach Umsetzung zu festen Preisen. Einstieg ist die Anfragesystem-Analyse für %1$s netto in %2$d Werktagen, %3$s, ohne A/B-Tests.', function_exists( 'hu_analysis_price' ) ? hu_analysis_price() : '', function_exists( 'hu_diagnose_canon' ) ? (int) hu_diagnose_canon()['primary_days'] : 0, function_exists( 'hu_credit_short' ) ? hu_credit_short( HU_ANALYSIS_PRICE ) : 'bei Umsetzung angerechnet' ),
 				],
 				[
 					'label'       => 'Conversion Tracking einrichten lassen',

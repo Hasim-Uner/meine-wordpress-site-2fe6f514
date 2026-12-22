@@ -136,7 +136,7 @@ $entries = [
 		'note'   => sprintf( 'Wartung %s/Monat · SEO-Befund %s netto.', $care_price, $seo_price ),
 		'points' => [
 			'Schriftlicher Befund vor jeder größeren Änderung',
-			'Bei Folgeprojekt vollständig angerechnet',
+			'Bei Wartung voll, bei Folgeprojekt ab ' . hu_credit_threshold( HU_FREELANCER_TAKEOVER_CHECK_PRICE ) . ' angerechnet',
 			'Monatliche Wartung mit echter Testanfrage',
 		],
 		'cta'    => 'Übernahme-Check ansehen',

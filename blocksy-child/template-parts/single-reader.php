@@ -201,8 +201,9 @@ get_template_part( 'template-parts/blog-header' );
 				'title'           => __( 'Wo verliert Ihre Website passende Anfragen?', 'blocksy-child' ),
 				'text'            => sprintf(
 					/* translators: %s: Canonical analysis price including currency. */
-					__( 'Die Anfragesystem-Analyse prüft Angebot, Seitenführung, Formular und die Übergabe an den Vertrieb. Für %s netto erhalten Sie einen schriftlichen Befund mit priorisierten nächsten Schritten. Bei Umsetzung wird der Betrag angerechnet.', 'blocksy-child' ),
-					hu_analysis_price()
+					__( 'Die Anfragesystem-Analyse prüft Angebot, Seitenführung, Formular und die Übergabe an den Vertrieb. Für %1$s netto erhalten Sie einen schriftlichen Befund mit priorisierten nächsten Schritten. %2$s', 'blocksy-child' ),
+					hu_analysis_price(),
+					hu_credit_sentence( HU_ANALYSIS_PRICE )
 				),
 				'primary_label'   => __( 'Umfang und Preis der Analyse ansehen', 'blocksy-child' ),
 				'primary_url'     => hu_get_commercial_route( 'conversion' ),
