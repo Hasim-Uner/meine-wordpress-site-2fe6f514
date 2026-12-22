@@ -118,7 +118,7 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
 <section class="inn"><div class="gang" style="padding-top:36px;align-items:start"><div><h3>Kochen</h3><p>Jede Gruppe übernimmt einen Teil des Menüs. Wer nicht an den Herd mag, deckt, probiert oder mixt.</p></div><div><b class="zahl" style="margin:0">100</b><small>kochen gleichzeitig an den Inseln</small></div></div>
  <div class="gang um"><img class="b" src="<?php echo esc_url( $hu_img . 'tafelraum.webp' ); ?>" alt="Heller Raum mit langen gedeckten Tischen, grauen Sesseln und hohen Fenstern" width="1800" height="1237" loading="lazy"><div><h3>Essen</h3><p>Alle sitzen zusammen und essen, was sie selbst gekocht haben. Den Abwasch machen wir.</p></div></div>
  <div class="gang"><img class="b" src="<?php echo esc_url( $hu_img . 'kueche-gaeste.webp' ); ?>" alt="Zwei Gäste und ein Koch unterhalten sich an der Kochinsel" width="1800" height="1013" loading="lazy"><div><h3>Bleiben</h3><p>Zeit für eine Rede, für Gespräche oder euer eigenes Programm.</p></div></div>
- <p class="klein" style="padding-top:32px"><span class="offen">Offen</span> Die Bilder stammen aus Hannover und Bremen. Hier kommen die Berliner Räume hin, sobald es Fotos gibt.</p></section>
+ <p class="klein" style="padding-top:32px">Die Fotos zeigen unsere Häuser in Hannover und Bremen. Berlin öffnet im Februar 2027.</p></section>
 
 <section class="inn abs"><h2>Am Herd gibt es keine Hierarchie.</h2><p class="vor">Nach zehn Minuten redet niemand mehr über die Arbeit, und alle reden miteinander.</p>
  <ul class="rollen" data-rollen aria-live="polite"><li><b>Geschäftsführung</b><span></span></li><li><b>Azubi</b><span></span></li><li><b>Vertrieb</b><span></span></li><li><b>Buchhaltung</b><span></span></li></ul>
