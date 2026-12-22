@@ -395,6 +395,13 @@ function nexus_get_contact_focus_options( $include_inactive = false ) {
 			'label' => 'Website oder Relaunch',
 			'types' => [ 'project' ],
 		],
+		// Shop-Links (/woocommerce-agentur-hannover/, Startseite) waehlen das
+		// Vorhaben Website vor und senden diesen Schluessel weiter, damit Mail
+		// und CRM den Shop-Kontext tragen.
+		'woocommerce' => [
+			'label' => 'WooCommerce-Shop',
+			'types' => [ 'project' ],
+		],
 		'landingpage_anfragestrecke' => [
 			'label' => 'Landingpage oder Anfragestrecke',
 			'types' => [ 'project' ],
@@ -463,7 +470,7 @@ function nexus_get_contact_focus_options( $include_inactive = false ) {
  */
 function nexus_get_contact_project_focus_groups() {
 	return [
-		'website'                    => [ 'website', 'relaunch' ],
+		'website'                    => [ 'website', 'relaunch', 'woocommerce' ],
 		'landingpage_anfragestrecke' => [ 'landingpage_anfragestrecke', 'landingpage', 'anfragestrecke' ],
 		'tracking'                   => [ 'tracking' ],
 		'implementation_scope'       => [ 'implementation_scope', 'takeover', 'wartung', 'ongoing_scope', 'support', 'existing_client' ],
@@ -579,6 +586,12 @@ function nexus_get_contact_project_focus_copy() {
 			'messageHelp'        => 'Welche Kampagnen laufen auf Facebook und Instagram, wer betreut sie heute, wo montieren Sie und wo landen die Anfragen? Stichworte reichen. Bitte keine Zugangsdaten eintragen.',
 			'messagePlaceholder' => 'Kampagnen: … · Betreut bisher: … · Einsatzgebiet: … · Anfragen landen in …',
 			'submitLabel'        => 'Betreuung besprechen',
+		],
+		'woocommerce' => [
+			'messageLabel'       => 'Shop, Sortiment und Ziel',
+			'messageHelp'        => 'Neuer Shop oder bestehender? Wie viele Produkte etwa, und was soll der Shop besser können? Stichworte reichen. Bitte keine Zugangsdaten eintragen.',
+			'messagePlaceholder' => 'Shop: neu / bestehend unter … · Etwa … Produkte · Ziel: …',
+			'submitLabel'        => 'Shop-Projekt anfragen',
 		],
 		'tracking' => [
 			'messageLabel'       => 'Website, Messziel und aktuelles Setup',

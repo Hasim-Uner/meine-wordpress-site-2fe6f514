@@ -165,6 +165,9 @@ if ( 'website' === $selected_focus ) {
 	$hero_title = 'Ihre neue Website.';
 	$message_step_title = 'Worum geht es bei Ihrer Website?';
 	$submit_label = 'Website-Projekt anfragen';
+} elseif ( 'woocommerce' === $selected_focus ) {
+	$hero_title = 'Ihr WooCommerce-Shop.';
+	$message_step_title = 'Was soll Ihr Shop besser können?';
 } elseif ( 'landingpage' === $selected_focus ) {
 	$hero_title = 'Landingpage für Ihr Angebot.';
 	$message_step_title = 'Welches Angebot soll die Landingpage verkaufen?';
