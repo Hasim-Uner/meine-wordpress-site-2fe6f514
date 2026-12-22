@@ -2,7 +2,7 @@
 /**
  * Berliner Event-Entwurf: die ausziehbare Tafel als gezeichnete Szene in Perspektive (JavaScript, von beiden Fassungen eingebunden).
  *
- * Erwartet: $hu_licht (Stärke des Kerzenscheins, 0 bis 1). Im Skript vorhanden sein müssen c, x, r und n.
+ * Erwartet: $hu_licht (Stärke des Kerzenscheins, 0 bis 1), $hu_hell (wahr: heller Raum bei Tag). Im Skript vorhanden sein müssen c, x, r und n.
  *
  * @package Blocksy_Child
  */
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 /* Tafel ausziehen: eine gezeichnete Szene in echter Perspektive. Je weiter gezogen wird, desto länger wird die Tafel, desto mehr Stühle und Gedecke rücken nach. */
 const KA=(()=>{const a=.60,p=.335,P=[-1.75,-2.75,2.62],f=[Math.cos(p)*Math.cos(a),Math.cos(p)*Math.sin(a),-Math.sin(p)],re=[Math.sin(a),-Math.cos(a),0],u=[re[1]*f[2]-re[2]*f[1],re[2]*f[0]-re[0]*f[2],re[0]*f[1]-re[1]*f[0]];return{P,f,re,u,F:.74,mx:.445}})();
-const LICHT=<?php echo (float) ( $hu_licht ?? 0.5 ); ?>,PL=.6,TB=.52,TH=.75,LMAX=75*PL,dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const FEIN=<?php echo empty( $hu_hell ) ? "'217,207,193'" : "'60,46,34'"; ?>,LICHT=<?php echo (float) ( $hu_licht ?? 0.5 ); ?>,PL=.6,TB=.52,TH=.75,LMAX=75*PL,dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 /* Reglerweg und Tischlänge gehören zusammen: der Griff liegt immer am Tischende. */
 const anteil=L=>{const q=[L-KA.P[0],-KA.P[1],TH-KA.P[2]];return KA.mx+KA.F*dot(q,KA.re)/dot(q,KA.f)};
 const laenge=t=>{const k=(t-KA.mx)/KA.F,q=[-KA.P[0],-KA.P[1],TH-KA.P[2]];return(k*dot(q,KA.f)-dot(q,KA.re))/(KA.re[0]-k*KA.f[0])};
@@ -29,9 +29,9 @@ function male(v){
  const ring=(X,Y,Z,R,m)=>{const P=[];for(let i=0;i<m;i++){const w=i/m*6.2832;P.push([X+R*Math.cos(w),Y+R*Math.sin(w),Z])}zug(P,true)};
  const HOLZ='#1b1512',RAND='#d9cfc1',ROHR='#c0955a',TUCH='#faf8f5',TINTE='#2a2521';
  /* Dielen */
- x.lineWidth=1;for(let y=-3;y<9;y+=.42){x.strokeStyle='rgba(217,207,193,.075)';zug([[-1,y,0],[70,y,0]]);x.stroke()}
+ x.lineWidth=1;for(let y=-3;y<9;y+=.42){x.strokeStyle='rgba('+FEIN+',.09)';zug([[-1,y,0],[70,y,0]]);x.stroke()}
  /* Fensterfront */
- x.strokeStyle='rgba(217,207,193,.2)';for(let X=-.6;X<62;X+=2.5){const k=px(X,3.6,1)[2];x.lineWidth=Math.min(1.1,k*.012+.15);const b=[];for(let i=0;i<=10;i++){const w=Math.PI*i/10;b.push([X+.8-.8*Math.cos(w),3.6,2.35+.8*Math.sin(w)])}zug([[X,3.6,.5],...b,[X+1.6,3.6,.5]],true);x.stroke();if(k>16){for(const q of[.53,1.07]){zug([[X+q,3.6,.5],[X+q,3.6,3.09]]);x.stroke()}for(const h of[1.1,1.72,2.35]){zug([[X,3.6,h],[X+1.6,3.6,h]]);x.stroke()}}}
+ x.strokeStyle='rgba('+FEIN+',.24)';for(let X=-.6;X<62;X+=2.5){const k=px(X,3.6,1)[2];x.lineWidth=Math.min(1.1,k*.012+.15);const b=[];for(let i=0;i<=10;i++){const w=Math.PI*i/10;b.push([X+.8-.8*Math.cos(w),3.6,2.35+.8*Math.sin(w)])}zug([[X,3.6,.5],...b,[X+1.6,3.6,.5]],true);x.stroke();if(k>16){for(const q of[.53,1.07]){zug([[X+q,3.6,.5],[X+q,3.6,3.09]]);x.stroke()}for(const h of[1.1,1.72,2.35]){zug([[X,3.6,h],[X+1.6,3.6,h]]);x.stroke()}}}
  /* Bugholzstuhl: zwei Bögen, runder Sitz mit Wiener Geflecht */
  const kurve=(P,m)=>{const Q=[P[0],...P,P[P.length-1]],o=[];for(let i=1;i<Q.length-2;i++)for(let q=0;q<m;q++){const t=q/m;o.push([0,1,2].map(j=>.5*(2*Q[i][j]+(Q[i+1][j]-Q[i-1][j])*t+(2*Q[i-1][j]-5*Q[i][j]+4*Q[i+1][j]-Q[i+2][j])*t*t+(3*Q[i][j]-Q[i-1][j]-3*Q[i+1][j]+Q[i+2][j])*t**3)))}o.push(P[P.length-1]);return o};
  const sp=a=>[...a,...a.slice(0,-1).reverse().map(([X,Y,Z])=>[-X,Y,Z])];
