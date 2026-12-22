@@ -17,7 +17,7 @@ $analysis_url = function_exists( 'hu_get_request_analysis_url' ) ? hu_get_reques
 $energy_url   = function_exists( 'nexus_get_energy_systems_url' ) ? nexus_get_energy_systems_url() : home_url( '/solar-waermepumpen-leadgenerierung/' );
 $tco_url      = home_url( '/solar-leads-kaufen-alternative/#vergleich' );
 $solar_url    = home_url( '/solar-leads-kaufen-alternative/' );
-$heatpump_url = home_url( '/waermepumpen-leads/' );
+$heatpump_url = home_url( '/solar-leads-kaufen-alternative/#waermepumpe' );
 
 $contract_items = [
 	'exklusivitaet'    => 'Exklusivität schriftlich geregelt',

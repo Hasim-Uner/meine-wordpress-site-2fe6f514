@@ -471,24 +471,17 @@ Use the Marktcheck as primary next action when the page is clearly about:
 - Solar lead costs, CPO/CPL and own lead generation versus portals
 - Solar-specific funnel architecture and qualification
 
-On the four provider decision articles for Aroundhome, Checkfox, Wattfox and DAA, the primary context CTA goes to `/solar-waermepumpen-leadgenerierung/#sofortkontakt` for businesses already buying leads. The secondary CTA remains the Marktcheck. Other Energy-cluster routes retain the Marktcheck as their primary destination.
+On the two provider decision articles for Aroundhome and Checkfox, the primary context CTA goes to `/solar-waermepumpen-leadgenerierung/#sofortkontakt` for businesses already buying leads. The secondary CTA remains the Marktcheck. Other Energy-cluster routes retain the Marktcheck as their primary destination.
 On the Solar money page itself, the primary hero CTA stays on `#marktcheck`; the secondary hero CTA addresses existing lead buyers and goes to `/kontakt/?type=project&focus=sofortkontakt`. The `#sofortkontakt` bridge remains on the page. Editorial links from the ten related guides open the page without a form anchor; explicit „Marktcheck starten“ CTAs keep `#marktcheck`.
 
 Examples:
 
-- `/solar-leads-kaufen-alternative/`
-- `/solar-leads-kosten-studie/`
-- `/cost-per-lead-photovoltaik/`
-- `/eigene-leadgenerierung-vs-portale/`
-- `/waermepumpen-leads/`
-- `/lead-funnel-solar/`
-- `/qualifizierte-pv-anfragen/`
-- `/kunden-gewinnen-solarteure/`
-- `/b2b-solar-leads/`
+- `/solar-leads-kaufen-alternative/` (Kosten, Wärmepumpe, Anbieter, Qualität)
 - `/aroundhome-solar-einordnung/`
 - `/checkfox-solar-waermepumpe-einordnung/`
-- `/wattfox-solar-leads-einordnung/`
-- `/daa-photovoltaik-leads-einordnung/`
+
+Consolidated routes redirect permanently (see `docs/architecture/LIVE_STATUS.md`,
+Solar-Konsolidierung 2026-10-14 and 2026-12-22).
 
 ### 2. Direct WordPress / tracking / CRO -> project request
 
@@ -1023,10 +1016,11 @@ Kontaktanfrage. Beide Wege sind Anfragen, keine kostenpflichtige Beauftragung.
 
 ### Solar-Inhaltsrouten nach Konsolidierung (2026-10-14)
 
-Die drei zentralen Rollen sind Angebot (`/solar-waermepumpen-leadgenerierung/`),
-Beschaffungsentscheidung (`/solar-leads-kaufen-alternative/`) und Kostenrechnung
-(`/solar-leads-kosten-studie/`). Wärmepumpe und Gewerbe-PV behalten ihre
-produktspezifischen Fragen. Anbieterartikel führen kontextuell zum Vergleich,
+Seit der zweiten Konsolidierung (2026-12-22) gibt es zwei zentrale Rollen:
+Angebot (`/solar-waermepumpen-leadgenerierung/`, mit Abschnitt `#gewerbe` für
+Gewerbe-PV) und Beschaffungsentscheidung (`/solar-leads-kaufen-alternative/`,
+mit `#kosten`, `#waermepumpe` und `#anbieter`). Wärmepumpe und Gewerbe-PV
+behalten ihre produktspezifischen Fragen als eigene Abschnitte. Anbieterartikel führen kontextuell zum Vergleich,
 zu Kosten oder zum Marktcheck, ohne zusätzliche Angebote einzuführen.
 
 Marktcheck-Preis und Antwortzeit kommen aus dem Kanon; die Anfrage ist noch

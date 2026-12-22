@@ -58,7 +58,7 @@ get_template_part( 'template-parts/blog-header' );
 		$seo_url      = $primary_urls['seo'] ?? home_url( '/technisches-seo-wordpress/' );
 		$tracking_url = home_url( '/server-side-tracking-b2b/' );
 		$portal_url   = home_url( '/solar-leads-kaufen-alternative/#vergleich' );
-		$cpl_url      = home_url( '/solar-leads-kosten-studie/#cpo' );
+		$cpl_url      = home_url( '/solar-leads-kaufen-alternative/#kosten' );
 
 		$is_agency_outsourcing = function_exists( 'hu_is_agency_outsourcing_article' ) && hu_is_agency_outsourcing_article();
 		$is_website_relaunch   = function_exists( 'hu_is_website_relaunch_article' ) && hu_is_website_relaunch_article();
@@ -74,12 +74,9 @@ get_template_part( 'template-parts/blog-header' );
 		$provider_post_slugs = [
 			'aroundhome-solar-einordnung',
 			'checkfox-solar-waermepumpe-einordnung',
-			'wattfox-solar-leads-einordnung',
-			'daa-photovoltaik-leads-einordnung',
-			'leadfluss-pv-leads-einordnung',
 		];
 		$is_provider_post = in_array( $post_slug, $provider_post_slugs, true );
-		$is_solar_portal_cta = in_array( $post_slug, [ 'aroundhome-solar-einordnung', 'checkfox-solar-waermepumpe-einordnung', 'wattfox-solar-leads-einordnung', 'daa-photovoltaik-leads-einordnung' ], true );
+		$is_solar_portal_cta = in_array( $post_slug, [ 'aroundhome-solar-einordnung', 'checkfox-solar-waermepumpe-einordnung' ], true );
 
 		// Neutraler Standard: Der Marktcheck gehört laut CONVERSION_ROUTING.md
 		// nur in den Energie-Pfad. Beiträge ohne passende Kategorie führen

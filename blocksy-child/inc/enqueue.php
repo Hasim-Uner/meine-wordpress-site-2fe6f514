@@ -459,10 +459,7 @@ function hu_enqueue_assets() {
 	// ── F1a-int) SEO-Sub-Pages mit gemeinsamem .hu-intercept-System ──
 	$intercept_routes = [
 		'solar-leads-kaufen-alternative'    => 'page-solar-leads-kaufen-alternative.php',
-		'waermepumpen-leads'                => 'page-waermepumpen-leads.php',
 		'server-side-tracking-b2b'          => 'page-server-side-tracking-b2b.php',
-		'b2b-solar-leads'                   => 'page-b2b-solar-leads.php',
-		'solar-leads-kosten-studie'         => 'page-solar-leads-kosten-studie.php',
 	];
 
 	foreach ( $intercept_routes as $slug => $template ) {
@@ -478,32 +475,14 @@ function hu_enqueue_assets() {
 		}
 	}
 
-	// Konsolidierte Kostenroute: gleiche Leselogik, bestehender lokaler Rechner.
-	if ( is_page( 'solar-leads-kosten-studie' ) || is_page_template( 'page-solar-leads-kosten-studie.php' ) ) {
-		hu_enqueue_css( 'nexus-solar-costs-page-css', 'solar-leads-kaufen-alternative-page.css', [ 'nexus-intercept-solar-leads-css' ] );
-		hu_enqueue_css( 'nexus-cpo-calculator-css', 'cpo-calculator.css', [ 'nexus-system-css' ] );
-		hu_enqueue_js( 'nexus-cpo-calculator-js', 'cpo-calculator.js', [ 'nexus-core-js' ] );
-	}
-
 	// ── F1a-int-buy) Kauf-Intent-Redesign NUR auf /solar-leads-kaufen-alternative/ ──
 	// Das alternierende Editorial-Layout bleibt als Page-Delta isoliert, damit
 	// die übrigen Intercept-Routen das umfangreiche Design-CSS nicht laden.
 	if ( is_page( 'solar-leads-kaufen-alternative' ) || is_page_template( 'page-solar-leads-kaufen-alternative.php' ) ) {
 		hu_enqueue_css( 'nexus-solar-leads-buy-css', 'solar-leads-kaufen-alternative-page.css', [ 'nexus-intercept-solar-leads-css' ] );
-	}
-
-	// ── F1a-int-b2b) Gewerbe-PV Qualification-Gate NUR auf /b2b-solar-leads/ ──
-	// Das Premium-Layout bleibt als Page-Delta isoliert. Andere Intercept-Routen
-	// laden weder die alternierenden Hell-/Dunkel-Sektionen noch die B2B-Komponenten.
-	if ( is_page( 'b2b-solar-leads' ) || is_page_template( 'page-b2b-solar-leads.php' ) ) {
-		hu_enqueue_css( 'nexus-b2b-solar-leads-css', 'b2b-solar-leads-page.css', [ 'nexus-intercept-solar-leads-css' ] );
-	}
-
-	// ── F1a-int-pilot) Light-Body-Design-Pilot NUR auf /waermepumpen-leads/ ──
-	// Lädt nach dem gemeinsamen Intercept-CSS und überschreibt scoped
-	// (data-track-page). Isoliert – berührt keine andere Intercept-Seite.
-	if ( is_page( 'waermepumpen-leads' ) || is_page_template( 'page-waermepumpen-leads.php' ) ) {
-		hu_enqueue_css( 'nexus-waermepumpen-leads-css', 'waermepumpen-leads.css', [ 'nexus-intercept-solar-leads-css' ] );
+		// Seit 2026-12-22 traegt der Ratgeber auch den Kostenabschnitt mit dem lokalen CPO-Rechner.
+		hu_enqueue_css( 'nexus-cpo-calculator-css', 'cpo-calculator.css', [ 'nexus-system-css' ] );
+		hu_enqueue_js( 'nexus-cpo-calculator-js', 'cpo-calculator.js', [ 'nexus-core-js' ] );
 	}
 
 	// ── F1a-int-sst) Money-Page-Layout NUR auf /server-side-tracking-b2b/ ──
@@ -692,11 +671,8 @@ function hu_disable_core_block_styles_on_custom_templates() {
 	$hardcoded_templates = [
 		'page-solar-waermepumpen-leadgenerierung.php',
 		'page-solar-leads-kaufen-alternative.php',
-		'page-waermepumpen-leads.php',
 		'page-server-side-tracking-b2b.php',
 		'page-ga4.php',
-		'page-b2b-solar-leads.php',
-		'page-solar-leads-kosten-studie.php',
 		'page-case-study-solar.php',
 		'page-wordpress-agentur.php',
 		'page-wordpress-agentur-hannover.php',
@@ -706,11 +682,8 @@ function hu_disable_core_block_styles_on_custom_templates() {
 	$hardcoded_slugs = [
 		'solar-waermepumpen-leadgenerierung',
 		'solar-leads-kaufen-alternative',
-		'waermepumpen-leads',
 		'server-side-tracking-b2b',
 		'ga4-tracking-setup',
-		'b2b-solar-leads',
-		'solar-leads-kosten-studie',
 		'case-study-solar-leadgenerierung',
 		'e3-new-energy',
 		'case-e3',

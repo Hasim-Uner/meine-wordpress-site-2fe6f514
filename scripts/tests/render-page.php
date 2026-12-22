@@ -25,7 +25,7 @@ $sheets   = array_filter( explode( ',', $argv[3] ?? '' ) );
 
 // The cost route shares real schema and calculator modules with WordPress.
 // Load them rather than replacing its evidence or calculations with fixtures.
-if ( 'page-solar-leads-kosten-studie.php' === $template ) {
+if ( 'page-solar-leads-kaufen-alternative.php' === $template ) {
 	require_once get_stylesheet_directory() . '/inc/org-schema.php';
 	require_once get_stylesheet_directory() . '/inc/seo-meta.php';
 	require_once get_stylesheet_directory() . '/inc/cpo-calculator.php';

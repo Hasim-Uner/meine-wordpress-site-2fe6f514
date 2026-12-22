@@ -26,11 +26,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array<string, array{label: string, path: string}>
  */
 function hu_get_solar_cluster_link_map() {
+	// Seit der zweiten Solar-Konsolidierung (2026-12-22) ist der Ratgeber die
+	// einzige Cluster-Unterseite. Die beiden Anbieter-Einordnungen mit Klicks und
+	// Fremdlinks sind Beitraege: Sie dienen nur als Linkziel, der Block selbst
+	// rendert ausschliesslich auf Seiten (siehe hu_get_current_solar_cluster_slug()).
 	return [
-		'solar-leads-kaufen-alternative' => [ 'label' => 'Solar-Leads kaufen oder eigene Anfragen gewinnen?', 'path' => '/solar-leads-kaufen-alternative/' ],
-		'waermepumpen-leads' => [ 'label' => 'Wärmepumpen-Leads: Beschaffung und Vorqualifizierung', 'path' => '/waermepumpen-leads/' ],
-		'b2b-solar-leads' => [ 'label' => 'PV-Termine B2B für Gewerbe-PV', 'path' => '/b2b-solar-leads/' ],
-		'solar-leads-kosten-studie' => [ 'label' => 'Solar-Leads-Kosten: CPL, Vertrieb und Auftrag', 'path' => '/solar-leads-kosten-studie/' ],
+		'solar-leads-kaufen-alternative' => [ 'label' => 'Solar- und Wärmepumpen-Leads kaufen oder eigene Anfragen gewinnen?', 'path' => '/solar-leads-kaufen-alternative/' ],
+		'checkfox-solar-waermepumpe-einordnung' => [ 'label' => 'Checkfox für Solar- und Wärmepumpen-Betriebe einordnen', 'path' => '/checkfox-solar-waermepumpe-einordnung/' ],
+		'aroundhome-solar-einordnung' => [ 'label' => 'Aroundhome: Kosten und Vertrag für Handwerksbetriebe', 'path' => '/aroundhome-solar-einordnung/' ],
 	];
 }
 
@@ -42,10 +45,7 @@ function hu_get_solar_cluster_link_map() {
  */
 function hu_get_solar_cluster_related_slugs( $slug ) {
 	$relations = [
-		'solar-leads-kaufen-alternative' => [ 'solar-leads-kosten-studie', 'waermepumpen-leads', 'b2b-solar-leads' ],
-		'waermepumpen-leads' => [ 'solar-leads-kosten-studie', 'solar-leads-kaufen-alternative' ],
-		'b2b-solar-leads' => [ 'solar-leads-kaufen-alternative', 'solar-leads-kosten-studie' ],
-		'solar-leads-kosten-studie' => [ 'solar-leads-kaufen-alternative', 'waermepumpen-leads', 'b2b-solar-leads' ],
+		'solar-leads-kaufen-alternative' => [ 'checkfox-solar-waermepumpe-einordnung', 'aroundhome-solar-einordnung' ],
 	];
 	return isset( $relations[ $slug ] ) ? $relations[ $slug ] : [];
 }

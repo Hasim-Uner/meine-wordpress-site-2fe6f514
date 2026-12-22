@@ -10,13 +10,25 @@ function solar_check( $condition, $message ) {
 
 nav_test_use_context( 'solar' );
 $map = nexus_get_consolidated_solar_redirect_map();
-solar_check( 5 === count( $map ), 'Five standalone routes are consolidated' );
+solar_check( 11 === count( $map ), 'Eleven standalone routes are consolidated' );
+solar_check( home_url( '/solar-waermepumpen-leadgenerierung/#gewerbe' ) === $map['/b2b-solar-leads/'], 'Commercial PV lands in the hub section' );
+solar_check( home_url( '/solar-leads-kaufen-alternative/#kosten' ) === $map['/cost-per-lead-photovoltaik/'], 'October redirect points straight at the final cost section' );
+foreach ( $map as $target ) {
+	solar_check( ! isset( $map[ (string) parse_url( $target, PHP_URL_PATH ) ] ), 'No redirect chain to ' . $target );
+}
+foreach ( [ '/aroundhome-solar-einordnung/', '/checkfox-solar-waermepumpe-einordnung/', '/meta-ads-solar-betreuung/', '/case-study-solar-leadgenerierung/' ] as $kept ) {
+	solar_check( ! isset( $map[ $kept ] ), $kept . ' stays untouched' );
+}
+$seeded = array_column( hu_get_lead_provider_posts_seed_data(), 'slug' );
+foreach ( hu_get_retired_solar_provider_post_slugs() as $slug ) {
+	solar_check( ! in_array( $slug, $seeded, true ) && isset( $map[ '/' . $slug . '/' ] ), $slug . ' is not reseeded and redirects' );
+}
 $provisioned = array_column( nexus_get_provisioned_pages(), 'slug' );
 foreach ( array_keys( $map ) as $path ) {
 	solar_check( ! in_array( trim( $path, '/' ), $provisioned, true ), $path . ' is not recreated on deploy' );
 }
 $related = hu_get_solar_cluster_related_links( 'solar-leads-kaufen-alternative' );
-solar_check( 3 === count( $related ), 'Buy comparison has three useful retained siblings' );
+solar_check( 2 === count( $related ), 'Buy comparison links the two retained provider assessments' );
 foreach ( $related as $link ) {
 	solar_check( ! isset( $map[ parse_url( $link['url'], PHP_URL_PATH ) ] ), 'Related link lands on a retained route' );
 }
@@ -35,8 +47,8 @@ solar_check( str_contains( $after, home_url( '/solar-leads-kaufen-alternative/#v
 solar_check( $after === hu_normalize_solar_provider_editor_content( $after ), 'Provider repair is idempotent' );
 $custom = '<p>Eigene Erfahrung: 12 % im eigenen Betrieb.</p>';
 solar_check( $custom === hu_normalize_solar_provider_editor_content( $custom ), 'Unrelated author figures are not replaced' );
-$future_seed = hu_lead_provider_format_inline_markdown( '[Kosten](/solar-leads-kosten-studie/)' );
-solar_check( str_contains( $future_seed, '<a href="' . home_url( '/solar-leads-kosten-studie/' ) . '">' ), 'Future seeds support root-relative internal links' );
+$future_seed = hu_lead_provider_format_inline_markdown( '[Kosten](/solar-leads-kaufen-alternative/)' );
+solar_check( str_contains( $future_seed, '<a href="' . home_url( '/solar-leads-kaufen-alternative/' ) . '">' ), 'Future seeds support root-relative internal links' );
 $label = '<p>[TCO-Vergleich Portal-Leads vs. eigenes Anfragesystem über 24 Monate](/eigene-leadgenerierung-vs-portale/)</p>';
 solar_check( ! str_contains( hu_normalize_solar_provider_editor_content( $label ), 'über 24 Monate' ), 'Known provider anchor describes the retained comparison' );
 

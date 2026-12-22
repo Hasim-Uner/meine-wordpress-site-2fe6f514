@@ -1,9 +1,12 @@
 <?php
 /**
  * Template Name: Solar Leads kaufen – Alternative (Intercept)
- * Description: Intercept-Landingpage für Suchintent "Solar Leads kaufen",
- *              "Photovoltaik Leads kaufen", "Wärmepumpen Leads kaufen".
+ * Description: Ratgeber für Suchintent "Solar Leads kaufen", "Photovoltaik Leads
+ *              kaufen", "Wärmepumpen Leads kaufen" und Lead-Kosten.
  *              Argumentation: Portal-Leads vs. eigenes Anfragesystem (CPL-Senkung).
+ *              Seit 2026-12-22 bündelt die Seite die frühere Kostenroute (#kosten),
+ *              die Wärmepumpen-Seite (#waermepumpe) und die Einordnungen zu
+ *              Wattfox, DAA und Leadfluss (#anbieter).
  *              Primärer Pfad: Marktcheck auf /solar-waermepumpen-leadgenerierung/#marktcheck.
  *
  * @package Blocksy_Child
@@ -20,17 +23,56 @@ $solar_money_url = function_exists( 'nexus_get_energy_systems_url' )
 	: home_url( '/solar-waermepumpen-leadgenerierung/' );
 $marktcheck_url  = trailingslashit( $solar_money_url ) . '#marktcheck';
 $e3_url          = home_url( '/case-study-solar-leadgenerierung/' );
-$cost_study_url  = home_url( '/solar-leads-kosten-studie/' );
 $marketcheck_price = hu_marketcheck_price();
 $foundation_price = hu_foundation_price_display();
 $extra_product_price = hu_foundation_extra_product_price_display();
 $hosting_price = hu_foundation_hosting_display();
-$waermepumpen_url = home_url( '/waermepumpen-leads/' );
+$checkfox_url    = home_url( '/checkfox-solar-waermepumpe-einordnung/' );
+$aroundhome_url  = home_url( '/aroundhome-solar-einordnung/' );
 
 $linked_assets = [
-	[ 't' => 'Anfrage- und Auftragskosten berechnen', 's' => 'CPL, Vertriebszeit und Abschlussquote mit Ihren Zahlen einordnen.', 'url' => $cost_study_url ],
-	[ 't' => 'Wärmepumpen-Anfragen prüfen', 's' => 'Bestandsheizung, Gebäude und Zeithorizont vor dem Rückruf erfassen.', 'url' => $waermepumpen_url ],
-	[ 't' => 'PV-Termine für Gewerbeprojekte', 's' => 'Technische Substanz und Entscheidungsrollen vor der Terminvergabe.', 'url' => home_url( '/b2b-solar-leads/' ) ],
+	[ 't' => 'Checkfox einordnen', 's' => 'Portal-Mechanik, Vertragsprüfung und Kosten pro Auftrag mit eigenen Werten.', 'url' => $checkfox_url ],
+	[ 't' => 'Aroundhome einordnen', 's' => 'Kosten, Vertragsfragen und Portal-Fit für Handwerksbetriebe.', 'url' => $aroundhome_url ],
+	[ 't' => 'Gewerbe-PV und PV-Termine', 's' => 'Projektwert, Technik und Entscheidungsrollen vor der Terminvergabe.', 'url' => trailingslashit( $solar_money_url ) . '#gewerbe' ],
+];
+
+// ── Kosten (seit 2026-12-22 aus /solar-leads-kosten-studie/) ─────
+$cost_factors = [
+	[ 't' => 'Was wird abgerechnet?', 's' => 'Kontakt, qualifizierte Anfrage oder vereinbarter Termin: Preis und Leistung sind erst vergleichbar, wenn das abrechenbare Ereignis feststeht.' ],
+	[ 't' => 'Welche Arbeit bleibt im Vertrieb?', 's' => 'Rückrufversuche, fehlende Projektangaben, Angebote und Nachfassen gehören in dieselbe Kostenrechnung wie der Einkauf.' ],
+	[ 't' => 'Welche Aufträge sind daraus entstanden?', 's' => 'Ordnen Sie abgeschlossene Projekte der ursprünglichen Anfragequelle zu. Offene Angebote sind noch keine gewonnenen Aufträge.' ],
+	[ 't' => 'Welcher Zeitraum ist vergleichbar?', 's' => 'Verwenden Sie eine ausreichend nachverfolgte Anfragegruppe. Neue Kontakte und Abschlüsse aus älteren Anfragen dürfen nicht in einer Quote vermischt werden.' ],
+];
+
+// ── Wärmepumpe (seit 2026-12-22 aus /waermepumpen-leads/) ──────
+// Kein veröffentlichter Wärmepumpen-Ergebnisfall: Der PV-Referenzfall belegt
+// nur die Architektur, keine Wärmepumpen-Kennzahl.
+$wp_prequal_criteria = [
+	[ 'k' => 'Bestandsheizung & Energieträger', 'l' => 'Öl, Gas, Nachtspeicher oder bereits Hybrid? Der Ausgangspunkt bestimmt Aufwand, technische Vorprüfung und Projektumfang.' ],
+	[ 'k' => 'Gebäude & Sanierungsstand', 'l' => 'Baujahr, Dämmung, Heizkörper oder Flächenheizung: Ohne diese Angaben ist keine seriöse Ersteinschätzung möglich.' ],
+	[ 'k' => 'Fördersituation', 'l' => 'Ob und wie ein Endkunde von Förderung profitiert, beeinflusst Budget und Zeitpunkt. Eine eigene Strecke kann das vor dem Vertrieb erfassen.' ],
+	[ 'k' => 'Zeithorizont & Budget', 'l' => 'Defekte Heizung mit Handlungsdruck oder frühe Orientierung? Die Dringlichkeit gehört in die Qualifizierung, bevor Vertriebszeit gebunden wird.' ],
+];
+
+// ── Anbieter (seit 2026-12-22 aus den Einzel-Einordnungen) ─────
+// Nur Aussagen, die in den bisherigen Einordnungen auf öffentlich
+// zugänglichen Informationen beruhten. Keine Preise, keine Bewertung.
+$provider_profiles = [
+	[
+		'name'  => 'Wattfox',
+		'model' => 'Lead-Anbieter im Photovoltaik-Segment',
+		'text'  => 'Prüfen Sie drei Punkte: wie Anfragen verteilt werden, welche Konditionen und Reklamationsregeln im Vertrag stehen und wie schnell Ihr Vertrieb nach dem Eingang reagieren muss.',
+	],
+	[
+		'name'  => 'DAA',
+		'model' => 'Spezialisiertes Portal für Erneuerbare Energien',
+		'text'  => 'Die thematische Nähe kann technisch tiefer vorqualifizierte Anfragen bringen, etwa zu Dachfläche oder Heizart. Wird derselbe Datensatz an mehrere Betriebe verteilt, entsteht trotzdem wieder Reaktions- und Preiswettbewerb.',
+	],
+	[
+		'name'  => 'Leadfluss',
+		'model' => 'Regionale Werbevideos im Namen des Betriebs',
+		'text'  => 'Die Anfrage entsteht stärker unter Ihrer Marke und landet nicht parallel bei Wettbewerbern. Klären Sie vorab, wem Werbekonto, Landingpage, Tracking und Kundendaten gehören und was bei Kündigung übergeben wird.',
+	],
 ];
 
 // ── E3-Proof-Canon ─────────────────────────────────────────────
@@ -145,7 +187,7 @@ $own_system_layers = [
 $objections = [
 	[
 		'question' => 'Was kosten Photovoltaik-Leads im Einkauf?',
-		'answer'   => 'Der Preis hängt unter anderem von Exklusivität, Region, Produkt, Vorqualifizierung und Rückerstattungsregeln ab. Ein einzelner CPL ist deshalb keine belastbare Einkaufsentscheidung. Der verlinkte Kostenleitfaden berechnet Anfrage- und Vertriebskosten mit Ihren Zahlen und erklärt die Grenzen des dokumentierten Referenzfalls.',
+		'answer'   => 'Der Preis hängt unter anderem von Exklusivität, Region, Produkt, Vorqualifizierung und Rückerstattungsregeln ab. Ein einzelner CPL ist deshalb keine belastbare Einkaufsentscheidung. Der Kostenrechner auf dieser Seite verbindet Anfrage- und Vertriebskosten mit Ihren Zahlen; die Grenzen des dokumentierten Referenzfalls stehen im Abschnitt zum Nachweis.',
 	],
 	[
 		'question' => 'Wo kann man PV-Leads kaufen – und worauf ist zu achten?',
@@ -169,10 +211,22 @@ $objections = [
 	],
 	[
 		'question' => 'Funktioniert das auch für Wärmepumpen und Speicher?',
-		'answer'   => 'Die Grundarchitektur kann für Photovoltaik, Wärmepumpe und Speicher eingesetzt werden. Suchintention, Fragen und Fit-Kriterien müssen jedoch pro Produkt angepasst werden. Für den generischen Wärmepumpen-Lead-Intent gibt es deshalb eine eigene Seite.',
+		'answer'   => 'Die Grundarchitektur kann für Photovoltaik, Wärmepumpe und Speicher eingesetzt werden. Suchintention, Fragen und Fit-Kriterien müssen jedoch pro Produkt angepasst werden. Für Wärmepumpen zählen vor allem Bestandsheizung, Gebäude, Fördersituation und Zeithorizont. Der dokumentierte PV-Fall belegt die Architektur, aber kein Wärmepumpen-Ergebnis.',
 	],
 	[
-		'question' => 'Wir nutzen schon DAA/Aroundhome/Check24. Was ist anders?',
+		'question' => 'Wie berechnet man die Kosten pro Auftrag?',
+		'answer'   => 'Die reinen Anfragekosten pro Auftrag ergeben sich aus CPL geteilt durch Abschlussquote. Anfragekosten und Quote müssen sich auf dieselbe Anfragegruppe beziehen. Für eine vollständigere Rechnung addieren Sie Vertriebszeit, Betreuung und gegebenenfalls den anteiligen Aufbau, bevor Sie durch die gewonnenen Aufträge teilen.',
+	],
+	[
+		'question' => 'Sind exklusive Leads automatisch wirtschaftlicher?',
+		'answer'   => 'Exklusivität verringert die direkte Parallelverteilung, belegt aber weder Projektpassung noch Erreichbarkeit oder einen Abschluss. Ein höherer Preis kann sich tragen, wenn Ihre tatsächlich gemessene Abschlussquote und Ihr Vertriebseinsatz dazu passen.',
+	],
+	[
+		'question' => 'Was kosten Wärmepumpen-Leads im Einkauf?',
+		'answer'   => 'Je nach Anbieter, Region, Exklusivität und Qualifizierung unterscheiden sich die Preise deutlich. Entscheidend ist der Preis pro gewonnenem Auftrag: Einkauf, Vertriebszeit und tatsächlich gewonnene Aufträge müssen für dieselbe Anfragegruppe zusammen betrachtet werden.',
+	],
+	[
+		'question' => 'Wir nutzen schon DAA, Aroundhome oder Checkfox. Was ist anders?',
 		'answer'   => 'Der Unterschied liegt nicht im Namen des Anbieters, sondern im Eigentum am Anfrageweg. Prüfen Sie, wem Landingpage, Tracking, Kampagnendaten und Vertriebsfeedback gehören. Ein eigenes System soll diese Ebenen unter Ihrer Kontrolle verbinden; bestehender Zukauf kann während des Übergangs weiterlaufen.',
 	],
 ];
@@ -248,7 +302,7 @@ get_header();
 							<span aria-hidden="true">→</span>
 						</a>
 						<a class="hu-buy__button hu-buy__button--secondary"
-						   href="<?php echo esc_url( $cost_study_url ); ?>"
+						   href="#kosten"
 						   data-track-action="cta_cost_study"
 						   data-track-category="internal_link_hierarchy"
 						   data-track-section="hero">
@@ -289,9 +343,10 @@ get_header();
 			</div>
 
 			<nav class="hu-buy__jump" aria-label="Entscheidungspfade auf dieser Seite">
-				<a href="#markt-modelle"><span>01</span> Beschaffungsmodelle</a>
-				<a href="#qualitaet"><span>02</span> Leadqualität prüfen</a>
-				<a href="#system"><span>03</span> Eigenen Kanal verstehen</a>
+				<a href="#kosten"><span>01</span> Kosten pro Auftrag</a>
+				<a href="#waermepumpe"><span>02</span> Wärmepumpe</a>
+				<a href="#anbieter"><span>03</span> Anbieter einordnen</a>
+				<a href="#qualitaet"><span>04</span> Leadqualität prüfen</a>
 			</nav>
 		</div>
 	</section>
@@ -331,7 +386,7 @@ get_header();
 			<p class="hu-buy__compare-note">Für den Gesamtkostenvergleich zählen auf beiden Seiten Anfragegewinnung, Bearbeitung und Betreuung im selben Zeitraum. Beim eigenen Weg kommen Aufbau und Betrieb hinzu. Eine pauschale Amortisation lässt sich daraus nicht zusagen.</p>
 			<div class="hu-buy__source-bar">
 				<span>Sauber getrennte Quellen:</span>
-				<a href="<?php echo esc_url( $cost_study_url ); ?>" data-track-action="source_cost_study" data-track-category="proof" data-track-section="vergleich">Kostenrechnung und Methodik</a>
+				<a href="#kosten" data-track-action="source_cost_study" data-track-category="proof" data-track-section="vergleich">Kostenrechnung und Methodik</a>
 				<a href="<?php echo esc_url( $e3_url ); ?>" data-track-action="source_case_study" data-track-category="proof" data-track-section="vergleich">eigene Case-Zahlen</a>
 			</div>
 			<?php
@@ -354,6 +409,58 @@ get_header();
 	</section>
 
 
+	<section class="hu-buy__band hu-buy__band--light hu-buy__band--white hu-cost" id="kosten" data-nx-theme="light" data-track-section="kosten" aria-labelledby="hu-buy-costs-title">
+		<div class="hu-buy__container">
+			<header class="hu-buy__section-head">
+				<p class="hu-buy__eyebrow">Solar-Leads-Kosten</p>
+				<h2 class="hu-buy__h2" id="hu-buy-costs-title">Was kostet Ihr Anfragekanal pro gewonnenem Auftrag?</h2>
+				<p class="hu-buy__section-lead">Der Preis pro Anfrage ist nur der Einstieg. Für die Kanalentscheidung zählen Vertriebszeit, Abschlussquote und die Kosten des gesamten Anfragewegs. Legen Sie für jeden Anbieter und Ihren eigenen Kanal dieselben Maßstäbe an.</p>
+			</header>
+			<div class="hu-buy__model-grid">
+				<?php foreach ( $cost_factors as $item ) : ?>
+					<article class="hu-buy__model-card"><h3><?php echo esc_html( $item['t'] ); ?></h3><p><?php echo esc_html( $item['s'] ); ?></p></article>
+				<?php endforeach; ?>
+			</div>
+			<span id="cpo" aria-hidden="true"></span>
+			<aside class="hu-buy__equation" aria-label="Formel für die Anfragekosten pro Auftrag"><span>CPL</span><b aria-hidden="true">÷</b><span>Abschlussquote</span><b aria-hidden="true">=</b><strong>reine Anfragekosten je Auftrag</strong></aside>
+			<?php
+			echo hu_render_portal_cpo_calculator( [ // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared renderer escapes every value.
+				'provider_label'   => 'Ihren Anfragekanal',
+				'tracking_prefix'  => 'solar_costs',
+				'tracking_section' => 'kosten',
+				'defaults'         => [ 'cpl' => '', 'leads' => '', 'close_rate' => '', 'sales_minutes' => '', 'hourly_rate' => '' ],
+				'require_complete' => true,
+				'heading'          => 'Anfrage- und Vertriebskosten zusammen rechnen',
+				'description'      => 'Tragen Sie Preis und Menge aus Ihrem Vertrag oder Ihrer Auswertung ein. Abschlussquote, Bearbeitungszeit und interner Stundensatz ergänzen die Rechnung.',
+				'example_text'     => 'Keine Anbieterpreise oder Branchenquoten voreingestellt. Es werden keine Eingaben gespeichert oder übertragen.',
+				'cta_label'        => 'Ausgangslage im Marktcheck einordnen',
+				'cta_note'         => sprintf( 'Marktcheck: %s, Befund per E-Mail %s. Aufbau, Betreuung und weitere Kanal-Kosten sind in dieser Rechnung nicht enthalten.', $marketcheck_price, hu_marketcheck_reply_label() ),
+			] );
+			?>
+			<noscript><p class="hu-buy__section-lead">Der Rechner benötigt JavaScript. Sie können mit der Formel rechnen: Anfragegebühren plus interne Vertriebskosten, geteilt durch gewonnene Aufträge.</p></noscript>
+			<p class="hu-buy__compare-note">Ein eigener Anfrageweg beginnt bei <?php echo esc_html( $foundation_price ); ?> netto für eine Produktstrecke. Hinzu kommen rund <?php echo esc_html( $hosting_price ); ?> monatlich für Hosting sowie Werbebudget, vereinbarte Betreuung und interner Vertrieb. Verteilen Sie den Aufbau auf denselben Zeitraum, den Sie beim Zukauf betrachten.</p>
+		</div>
+	</section>
+
+	<section class="hu-buy__band hu-buy__band--dark hu-buy__band--deep" id="waermepumpe" data-nx-theme="dark" data-track-section="waermepumpe" aria-labelledby="hu-buy-heatpump-title">
+		<div class="hu-buy__container">
+			<header class="hu-buy__section-head">
+				<p class="hu-buy__eyebrow">Wärmepumpen-Leads</p>
+				<h2 class="hu-buy__h2" id="hu-buy-heatpump-title">Wärmepumpen-Anfragen brauchen andere Angaben als PV-Anfragen.</h2>
+				<p class="hu-buy__section-lead">Ein Heizungstausch ist beratungsintensiv. Portale verkaufen den Erstkontakt, die fachliche Prüfung danach bleibt beim Betrieb. Ob gekauft oder selbst gewonnen: Diese vier Angaben gehören vor den ersten Rückruf.</p>
+			</header>
+			<ol class="hu-buy__quality-grid">
+				<?php foreach ( $wp_prequal_criteria as $i => $crit ) : ?>
+					<li>
+						<span class="hu-buy__quality-number"><?php echo esc_html( str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></span>
+						<div><h3><?php echo esc_html( $crit['k'] ); ?></h3><p><?php echo esc_html( $crit['l'] ); ?></p></div>
+					</li>
+				<?php endforeach; ?>
+			</ol>
+			<p class="hu-buy__section-lead">Photovoltaik und Wärmepumpe können dieselbe technische Basis nutzen: Website, Messung, CRM und Vertriebsanschluss. Vorqualifizierung, Botschaften und Erfolgsbewertung bleiben pro Produkt getrennt. Es gibt bisher keinen veröffentlichten Wärmepumpen-Fall mit eigenen Ergebniszahlen.</p>
+		</div>
+	</section>
+
 	<section class="hu-buy__band hu-buy__band--light hu-buy__band--white" id="markt-modelle" data-nx-theme="light" data-track-section="markt-modelle" aria-labelledby="hu-buy-market-title">
 		<div class="hu-buy__container">
 			<header class="hu-buy__section-head">
@@ -370,16 +477,29 @@ get_header();
 					</article>
 				<?php endforeach; ?>
 			</div>
-			<nav class="hu-buy__provider-nav" aria-label="Einordnungen einzelner Lead-Anbieter">
-				<p>Anbieter einzeln einordnen:</p>
-				<ul role="list">
-					<li><a href="<?php echo esc_url( home_url( '/aroundhome-solar-einordnung/' ) ); ?>" data-track-action="provider_aroundhome" data-track-category="internal_link_hierarchy" data-track-section="markt-modelle">Aroundhome</a></li>
-					<li><a href="<?php echo esc_url( home_url( '/wattfox-solar-leads-einordnung/' ) ); ?>" data-track-action="provider_wattfox" data-track-category="internal_link_hierarchy" data-track-section="markt-modelle">Wattfox</a></li>
-					<li><a href="<?php echo esc_url( home_url( '/daa-photovoltaik-leads-einordnung/' ) ); ?>" data-track-action="provider_daa" data-track-category="internal_link_hierarchy" data-track-section="markt-modelle">DAA</a></li>
-					<li><a href="<?php echo esc_url( home_url( '/checkfox-solar-waermepumpe-einordnung/' ) ); ?>" data-track-action="provider_checkfox" data-track-category="internal_link_hierarchy" data-track-section="markt-modelle">Checkfox</a></li>
-					<li><a href="<?php echo esc_url( home_url( '/leadfluss-pv-leads-einordnung/' ) ); ?>" data-track-action="provider_leadfluss" data-track-category="internal_link_hierarchy" data-track-section="markt-modelle">Leadfluss</a></li>
-				</ul>
-			</nav>
+			<div id="anbieter" class="hu-buy__providers" data-track-section="anbieter">
+				<header class="hu-buy__section-head">
+					<p class="hu-buy__eyebrow">Anbieter einordnen</p>
+					<h3 class="hu-buy__h2" id="hu-buy-providers-title">Wattfox, DAA, Leadfluss, Checkfox und Aroundhome</h3>
+					<p class="hu-buy__section-lead">Eine Einordnung auf Basis öffentlich zugänglicher Informationen, kein Erfahrungsbericht und keine Rechtsberatung. Markenrechte verbleiben bei den jeweiligen Inhabern. Was ein Anbieter Ihren Betrieb kostet, zeigt erst Ihre Rechnung pro gewonnenem Auftrag.</p>
+				</header>
+				<div class="hu-buy__model-grid">
+					<?php foreach ( $provider_profiles as $provider ) : ?>
+						<article class="hu-buy__model-card">
+							<h4><?php echo esc_html( $provider['name'] ); ?></h4>
+							<p class="hu-buy__provider-model"><?php echo esc_html( $provider['model'] ); ?></p>
+							<p><?php echo esc_html( $provider['text'] ); ?></p>
+						</article>
+					<?php endforeach; ?>
+				</div>
+				<nav class="hu-buy__provider-nav" aria-label="Ausführliche Anbieter-Einordnungen">
+					<p>Ausführlich mit Vertragsfragen und Rechner:</p>
+					<ul role="list">
+						<li><a href="<?php echo esc_url( $checkfox_url ); ?>" data-track-action="provider_checkfox" data-track-category="internal_link_hierarchy" data-track-section="anbieter">Checkfox</a></li>
+						<li><a href="<?php echo esc_url( $aroundhome_url ); ?>" data-track-action="provider_aroundhome" data-track-category="internal_link_hierarchy" data-track-section="anbieter">Aroundhome</a></li>
+					</ul>
+				</nav>
+			</div>
 		</div>
 	</section>
 
@@ -427,7 +547,7 @@ get_header();
 				<?php endforeach; ?>
 			</ol>
 			<div class="hu-buy__inline-action">
-				<p>Für Wärmepumpen braucht die Vorqualifizierung andere Projektangaben. Die <a href="<?php echo esc_url( $waermepumpen_url ); ?>" data-track-action="related_waermepumpen_leads" data-track-category="internal_link_hierarchy" data-track-section="system">Wärmepumpen-Leads-Seite</a> erklärt Bestandsheizung, Gebäude und Zeithorizont.</p>
+				<p>Für Gewerbe-PV mit längeren Entscheidungswegen beschreibt die <a href="<?php echo esc_url( trailingslashit( $solar_money_url ) . '#gewerbe' ); ?>" data-track-action="related_gewerbe" data-track-category="internal_link_hierarchy" data-track-section="system">Hauptseite</a>, welche Angaben vor einem Termin vorliegen sollten.</p>
 				<a class="hu-buy__button hu-buy__button--primary" href="<?php echo esc_url( $marktcheck_url ); ?>" data-track-action="cta_marktcheck" data-track-category="intercept_solar_leads" data-track-section="system">Marktcheck anfragen <span aria-hidden="true">→</span></a>
 			</div>
 		</div>
@@ -462,7 +582,7 @@ get_header();
 			<header class="hu-buy__section-head">
 				<p class="hu-buy__eyebrow">Für die eigene Prüfung</p>
 				<h2 class="hu-buy__h2" id="hu-buy-linked-title">Die nächste Frage gezielt vertiefen.</h2>
-				<p class="hu-buy__section-lead">Rechnen Sie Ihre Kosten durch oder prüfen Sie die Anforderungen an Wärmepumpen- und Gewerbe-PV-Projekte.</p>
+				<p class="hu-buy__section-lead">Zwei Anbieter ausführlich mit Vertragsfragen und Rechner, dazu die Anforderungen an Gewerbe-PV-Projekte.</p>
 			</header>
 			<div class="hu-buy__resource-grid">
 				<?php foreach ( $linked_assets as $i => $item ) : ?>

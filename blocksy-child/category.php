@@ -26,7 +26,7 @@ $seo_url            = $primary_urls['seo'] ?? trailingslashit( $agentur_url ) . 
 $cro_url            = $primary_urls['conversion'] ?? home_url( '/conversion-optimierung/' );
 $tracking_url       = home_url( '/server-side-tracking-b2b/' );
 $portal_url         = home_url( '/solar-leads-kaufen-alternative/#vergleich' );
-$cpl_url            = home_url( '/solar-leads-kosten-studie/#cpo' );
+$cpl_url            = home_url( '/solar-leads-kaufen-alternative/#kosten' );
 $project_url        = function_exists( 'hu_get_navigation_project_request_url' )
 	? hu_get_navigation_project_request_url()
 	: add_query_arg( [ 'type' => 'project', 'focus' => 'followup_scope' ], home_url( '/kontakt/' ) );

@@ -6,9 +6,9 @@ const theme = path.resolve(__dirname, '../../blocksy-child');
 const prefix = '/wp-content/themes/blocksy-child/';
 const output = path.resolve(__dirname, '../../.build/form-test-results');
 const sheets = 'style.css,assets/css/design-system.css,assets/css/system.css,assets/css/solar-leads-kaufen-alternative.css,assets/css/solar-leads-kaufen-alternative-page.css,assets/css/cpo-calculator.css';
-const retired = /\/(?:eigene-leadgenerierung-vs-portale|lead-funnel-solar|kunden-gewinnen-solarteure|cost-per-lead-photovoltaik|qualifizierte-pv-anfragen)\//;
+const retired = /\/(?:eigene-leadgenerierung-vs-portale|lead-funnel-solar|kunden-gewinnen-solarteure|cost-per-lead-photovoltaik|qualifizierte-pv-anfragen|b2b-solar-leads|solar-leads-kosten-studie|waermepumpen-leads|wattfox-solar-leads-einordnung|daa-photovoltaik-leads-einordnung|leadfluss-pv-leads-einordnung)\//;
 
-function render(template = 'page-solar-leads-kosten-studie.php', css = sheets, context = 'solar_cluster') {
+function render(template = 'page-solar-leads-kaufen-alternative.php', css = sheets, context = 'solar_cluster') {
   return execFileSync('php', [path.join(__dirname, 'render-page.php'), context,
     template, css], { encoding: 'utf8' })
     .replace('</body>', `<script src="${prefix}assets/js/leiste.js"></script><script src="${prefix}assets/js/cpo-calculator.js"></script></body>`);
@@ -27,7 +27,7 @@ async function open(page, width = 1440, route = {}) {
     }
     return route.fulfill({ contentType: 'text/html', body: html });
   });
-  await page.goto('https://fixture.test/' + (route.slug || 'solar-leads-kosten-studie') + '/');
+  await page.goto('https://fixture.test/' + (route.slug || 'solar-leads-kaufen-alternative') + '/');
   await page.evaluate(() => document.fonts.ready);
 }
 
@@ -36,10 +36,6 @@ const retainedRoutes = [
   { slug: 'solar-waermepumpen-leadgenerierung', context: 'solar',
     template: 'page-solar-waermepumpen-leadgenerierung.php', css: baseSheets + 'assets/css/anfragestrecke.css' },
   { slug: 'solar-leads-kaufen-alternative', template: 'page-solar-leads-kaufen-alternative.php', css: sheets },
-  { slug: 'waermepumpen-leads', template: 'page-waermepumpen-leads.php',
-    css: baseSheets + 'assets/css/solar-leads-kaufen-alternative.css,assets/css/waermepumpen-leads.css' },
-  { slug: 'b2b-solar-leads', template: 'page-b2b-solar-leads.php',
-    css: baseSheets + 'assets/css/solar-leads-kaufen-alternative.css,assets/css/b2b-solar-leads-page.css' },
 ];
 for (const route of retainedRoutes) {
   for (const width of [360, 1440]) {
@@ -49,7 +45,13 @@ for (const route of retainedRoutes) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       const links = await page.locator('main a[href]').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')));
       expect(links.filter(href => retired.test(href))).toEqual([]);
+      if (route.slug === 'solar-waermepumpen-leadgenerierung') {
+        await expect(page.locator('details#gewerbe')).toHaveCount(1);
+      }
       if (route.slug === 'solar-leads-kaufen-alternative') {
+        for (const id of ['kosten', 'cpo', 'waermepumpe', 'anbieter', 'vergleich', 'qualitaet']) {
+          await expect(page.locator('#' + id)).toHaveCount(1);
+        }
         const cover = page.locator('#vergleich .hu-buy__cover img');
         await expect(cover).toHaveAttribute('loading', 'lazy');
         await expect(cover).toHaveAttribute('alt', /Vom Lead zum Auftrag/);
@@ -69,7 +71,7 @@ for (const width of [360, 1440]) {
   test(`Consolidated costs: readable layout and retained links at ${width}px`, async ({ page }) => {
     await open(page, width);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('#hu-study-title')).toBeVisible();
+    await expect(page.locator('#hu-buy-costs-title')).toBeVisible();
     const geometry = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       scroll: document.documentElement.scrollWidth,

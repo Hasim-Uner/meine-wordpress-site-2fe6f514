@@ -255,7 +255,7 @@ Regeln:
 
 - Nicht `Solar` schreiben, wenn konkret die PV-Anlage gemeint ist; Solarthermie ist ein anderes Gewerk und kein Angebotsschwerpunkt.
 - `Wärmepumpe` bleibt gleichrangig neben `Photovoltaik`.
-- `/waermepumpen-leads/` besitzt weiterhin die Query `wärmepumpen leads` und wird nicht durch PV-lastige Copy verwässert.
+- Seit 2026-12-22 besitzt `/solar-leads-kaufen-alternative/` die Query `wärmepumpen leads`; der Abschnitt `#waermepumpe` bleibt produktspezifisch und wird nicht durch PV-lastige Copy verwässert.
 - Bestehende Query-Ownership aus `docs/seo/query-ownership.csv` bleibt bestehen, solange neue GSC-Daten keine andere Entscheidung belegen.
 
 ## Anti-Patterns (Hard Bans)
