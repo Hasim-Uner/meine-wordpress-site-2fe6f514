@@ -17,6 +17,7 @@ $hu_fassung = $hu_fassung ?? '';
 .wechsel a:hover{text-decoration:underline;text-underline-offset:5px}
 .wechsel a[aria-current]{box-shadow:inset 0 -3px #faf8f5}
 .wechsel a:focus-visible{outline:2px solid #faf8f5;outline-offset:-4px}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 @media(max-width:480px){.wechsel{gap:0;justify-content:space-around}.wechsel a{padding:0 8px}}
 </style>
 <nav class="wechsel" aria-label="Fassungen der Vorschau">

@@ -114,29 +114,40 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
 @media(max-width:860px){.held .heldt{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:40px}}@media(max-width:560px){.held{padding-top:30px}.held h1{margin-bottom:22px}.held .voll img{height:min(228px,30svh)}.held .karte{padding:26px 28px}}
 @media(min-width:861px){.held h1{font-size:clamp(76px,7.9vw,118px);line-height:.98}.held{padding-top:52px}}
 [data-h1n]{display:inline-block;white-space:nowrap}
+/* Tageslicht: Fenster und Zweige werfen Licht auf Tuch und Boden. Beim Scrollen wandert die Sonne von morgens bis abends. */
+.tafel{background:#eeebe5}.sonne{position:absolute;inset:0;pointer-events:none;border-radius:inherit}.sonne>div{position:sticky;top:0;height:100vh;overflow:hidden}.sonne b,.sonne i{position:absolute;display:block}.sonne b{--x:8;--y:-6;--s:0;left:calc(50% - 50vw);top:0;width:max(118vw,1180px);aspect-ratio:15/13;transform:translate3d(calc(var(--x)*1vw),calc(var(--y)*1vh),0) skewX(calc(var(--s)*1deg));will-change:transform;transform-origin:50% 0}.sonne i{inset:0;background:url(<?php echo esc_url( $hu_img . 'licht/fenster.webp' ); ?>) 0 0/100% 100%}.sonne i+i{background-image:url(<?php echo esc_url( $hu_img . 'licht/blatt.webp' ); ?>);transform-origin:100% 20%;opacity:.38}
+.sonne.boden i{opacity:.085}.sonne.boden i+i{display:none}.sonne u{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,176,92,.30),rgba(255,206,150,.10) 60%,rgba(120,120,160,.10));opacity:var(--abend,0)}
+.plaetze{z-index:0}.seite,#danke{position:relative;z-index:1}
+.sonne canvas{display:block;width:100%;height:100%}.fliesst:not(.sonnefest) .sonne b{visibility:hidden}
+.held .buehne .voll:after{content:"";position:absolute;inset:0;background:#14110f;opacity:0;pointer-events:none}.fliesst .held .buehne .voll:after{animation:hell 2.4s ease-out}@keyframes hell{from{opacity:.62}}
+/* Pfanne bei Tag */
+.herdb{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:0;align-items:center}.herdb>div:first-child{position:relative;z-index:1}.herdb h2{font-size:var(--g5);line-height:1}.pf{position:relative;aspect-ratio:1;margin:-80px calc(var(--in)*-.62) -70px -62px}.pf :is(img,canvas){position:absolute;inset:0;width:100%;height:100%}.pf canvas{opacity:0}.pf canvas.da{opacity:1}.wirft .pf img{opacity:0}
+<?php require __DIR__ . '/event-tafel-fluss-stil.php'; ?>
+.fliesst .voll:not(.wurf){background:none}
+@media(max-width:860px){.sonne b{width:230vw;left:-30vw}.herdb{grid-template-columns:minmax(0,1fr);gap:0}.herdb h2{font-size:clamp(40px,11.4vw,64px)}.pf{margin:-44px -14px -6px}}
 </style></head><body>
 <?php require __DIR__ . '/event-tafel-wechsel.php'; ?>
-<header class="kopf"><a href="#oben"><b>La Cocina</b></a><nav><a href="#platz" data-cta="kopf">Anfragen</a></nav></header>
-<div class="raumboden" id="oben">
+<header class="kopf"><a href="#oben"><?php $hu_logo = 'heute'; require __DIR__ . '/event-tafel-logo.php'; ?></a><nav><a href="#platz" data-cta="kopf">Anfragen</a></nav></header>
+<div class="raumboden" id="oben"><div class="sonne boden" aria-hidden="true"><div><b><i></i><i></i></b></div></div>
 <div class="kopfstuhl"></div><div class="kopfstuhl u"></div>
-<main class="tafel"><div class="plaetze st" aria-hidden="true"></div><div class="plaetze" aria-hidden="true"></div>
+<main class="tafel"><div class="sonne" aria-hidden="true"><div><b><i></i><i></i></b><u></u></div></div><div class="plaetze st" aria-hidden="true"></div><div class="plaetze" aria-hidden="true"></div>
 
 <div class="seite">
 <section class="held" data-tisch="dunkel"><h1 class="inn" data-h1>Heute kocht <span data-h1n>eure Firma.</span></h1>
  <div class="buehne"><figure class="voll"><img src="<?php echo esc_url( $hu_img . 'tafel.webp' ); ?>" alt="Lange schwarze Tafel mit gefalteten Servietten, Gläsern und Blumen vor hohen Fenstern" width="2200" height="1156" fetchpriority="high"></figure>
  <form class="karte" data-kf><label for="fa">Wer kocht?</label><input id="fa" autocomplete="organization" placeholder="Eure Firma" maxlength="40"><button class="knopf" data-cta="einstieg">Tafel decken</button></form></div>
- <div class="inn heldt"><p data-sub>Die Geschäftsführung schneidet die Zwiebeln, der Azubi führt die Pfanne. Danach essen beide, was sie gekocht haben. Kochevents für Firmen in <span class="nb">Berlin-Friedrichshain</span>, ab 11.&nbsp;Februar&nbsp;2027.</p><p class="unterbild"><b class="zahl">150</b><span>Gäste sitzen an einer Tafel, alle in einem Raum.</span></p></div>
+ <div class="inn heldt"><p data-sub>Erst schneidet ihr Zwiebeln, dann steht ihr an der Pfanne, und am Ende esst ihr, was ihr gekocht habt. Kochevents für Firmen in <span class="nb">Berlin-Friedrichshain</span>, ab 11.&nbsp;Februar&nbsp;2027.</p><p class="unterbild"><b class="zahl">150</b><span>Gäste sitzen an einer Tafel, alle in einem Raum.</span></p></div>
 </section>
 
 <section class="inn abs" data-tisch="dunkel"><h2>Ein Abend in vier Gängen.</h2><p class="vor">Über 800 Quadratmeter auf drei Flächen. Ihr wandert durchs Haus, von der ersten Begrüßung bis zum letzten Glas.</p>
  <div class="gang"><img class="b" src="<?php echo esc_url( $hu_img . 'empfang.webp' ); ?>" alt="Gäste stehen mit Getränken beim Empfang zusammen" width="1800" height="1013" loading="lazy"><div><h3>Ankommen</h3><p>Getränk in die Hand, Schürze um. Die Köche stellen das Menü vor und teilen die Gruppen ein.</p><b class="zahl">300</b><small>Gäste passen zum Empfang ins Haus</small></div></div></section>
 <figure class="voll dazw"><img src="<?php echo esc_url( $hu_img . 'viele.webp' ); ?>" alt="Eine große Gruppe kocht gemeinsam an einer langen Kochinsel" width="1800" height="1012" loading="lazy"></figure>
 <section class="inn"><div class="gang" data-tisch="wein" style="align-items:start"><div><h3>Kochen</h3><p>Jede Gruppe übernimmt einen Teil des Menüs. Wer nicht an den Herd mag, deckt, probiert oder mixt.</p></div><div><b class="zahl" style="margin:0">100</b><small>kochen gleichzeitig an den Inseln</small></div></div>
- <div class="gang um" data-tisch="suppe"><img class="b" src="<?php echo esc_url( $hu_img . 'tafelraum.webp' ); ?>" alt="Heller Raum mit langen gedeckten Tischen, grauen Sesseln und hohen Fenstern" width="1800" height="1237" loading="lazy"><div><h3>Essen</h3><p>Alle nehmen Platz, die Teller kommen. Den Abwasch machen wir.</p></div></div>
- <div class="gang"><img class="b" src="<?php echo esc_url( $hu_img . 'kueche-gaeste.webp' ); ?>" alt="Zwei Gäste und ein Koch unterhalten sich an der Kochinsel" width="1800" height="1013" loading="lazy"><div><h3>Bleiben</h3><p>Rede halten, sitzen bleiben, weiterreden. Oder ihr bringt euer eigenes Programm mit.</p></div></div>
- <p class="klein" style="padding-top:32px">Die Fotos zeigen unsere Häuser in Hannover und Bremen. Berlin öffnet im Februar 2027.</p></section>
+ <div class="gang um" data-tisch="suppe"><img class="b" src="<?php echo esc_url( $hu_img . 'tafelraum.webp' ); ?>" alt="Heller Raum mit langen gedeckten Tischen, grauen Sesseln und hohen Fenstern" width="1800" height="1237" loading="lazy"><div><h3>Essen</h3><p>Alle nehmen Platz. Was eben noch in der Pfanne lag, liegt jetzt auf dem Teller. Den Abwasch machen wir.</p></div></div>
+ <div class="gang"><img class="b" src="<?php echo esc_url( $hu_img . 'kueche-gaeste.webp' ); ?>" alt="Zwei Gäste und ein Koch unterhalten sich an der Kochinsel" width="1800" height="1013" loading="lazy"><div><h3>Bleiben</h3><p>Der letzte Teller ist leer, der Abend noch nicht vorbei. Haltet eine Rede, trinkt noch ein Glas oder bringt euer eigenes Programm mit.</p></div></div>
+ <p class="klein" style="padding-top:32px">Die Fotos zeigen unsere Häuser in Hannover und Bremen. Berlin öffnet im Februar 2027. Die Pfanne weiter unten ist am Computer entstanden.</p></section>
 
-<section class="inn abs" data-tisch="suppe"><h2>Am Herd gibt es keine Hierarchie.</h2><p class="vor">Wer sonst die Meetings leitet, fragt hier nach dem Salz.</p>
+<section class="inn abs" data-tisch="suppe"><div class="herdb" data-wurf="tagwurf 40 880"><div><h2>Am Herd gibt es keine Hierarchie.</h2><p class="vor">Wer sonst die Meetings leitet, fragt hier nach dem Salz.</p></div><div class="pf"><img src="<?php echo esc_url( $hu_img . 'fahrt/tagwurf.webp' ); ?>" alt="Rote Zwiebelringe fliegen aus einer Pfanne" width="880" height="880" loading="lazy"><canvas aria-hidden="true"></canvas></div></div>
  <ul class="rollen" data-rollen aria-live="polite"><li><b>Geschäftsführung</b><span></span></li><li><b>Azubi</b><span></span></li><li><b>Vertrieb</b><span></span></li><li><b>Buchhaltung</b><span></span></li></ul>
  <button class="knopf leer" type="button" data-misch>Aufgaben neu verteilen</button></section>
 <figure class="voll dazw"><img src="<?php echo esc_url( $hu_img . 'schuerzen.webp' ); ?>" alt="Gäste in La-Cocina-Schürzen mit Namensschildern stehen gemeinsam am Tisch" width="1800" height="1283" loading="lazy" style="object-position:50% 30%"></figure>
@@ -198,6 +209,28 @@ const decken=()=>{const o=TA.getBoundingClientRect(),H=o.height,eng=innerWidth<8
  const soll=[];teile.forEach(([a,b,g],i)=>{if(!i)a+=16;if(i==teile.length-1)b-=24;const h=b-a,m=Math.max(1,Math.floor(h/eng));for(let k=0;k<m;k++)for(const s of['l','r']){const m1=a+h/m*(k+.5);soll.push(['st'+s,m1,PS]);if(g)soll.push(['ge'+s+' '+zu(m1,s),m1,PG])}});
  const alt={};[...PS.children,...PG.children].forEach(e=>(alt[e.dataset.a]||=[]).push(e));soll.forEach(([a,m,P],i)=>{let e=(alt[a]||[]).shift();if(!e){e=document.createElement('i');e.className=a;e.dataset.a=a;P.append(e);da?da.observe(e):e.classList.add('da')}e.style.top=Math.round(m)+'px';e.style.rotate=(a[0]==='s'?[-4,3,-1.5,5,-3,1.5,4][i%7]:[-.8,.5,1,-.4,.7][i%5])+'deg'});Object.values(alt).flat().forEach(e=>e.remove())};
 new ResizeObserver(decken).observe(TA);
+
+<?php
+require __DIR__ . '/event-tafel-film.php';
+require __DIR__ . '/event-tafel-fluss.php';
+?>
+/* Die Sonne wandert mit dem Lesen: morgens steht das Licht steil links, abends liegt es flach und warm auf dem Tuch */
+/* Die Sonne: Fenster und Zweige werden klein auf eine Leinwand gemalt und weich vergrößert. Eine Ebene statt vier, das läuft auch auf alten Rechnern ruhig. */
+if(!RUHIG){const LI='<?php echo esc_url( $hu_img . 'licht/' ); ?>',L=[...$$('.sonne')].map(e=>{const c=document.createElement('canvas');return{e,c,z:c.getContext('2d'),box:e.firstElementChild,boden:e.classList.contains('boden'),an:false}});let s=-1,rf=0,vor=0,t0=0,bild=null,gemalt=0;
+ const los=()=>{if(!rf&&bild)rf=requestAnimationFrame(gang)},hol=async(n,b)=>{const q=new Image;q.src=LI+n;await q.decode();const k=document.createElement('canvas');k.width=b;k.height=Math.round(b*13/15);const z=k.getContext('2d');z.imageSmoothingQuality='high';z.drawImage(q,0,0,k.width,k.height);return k};
+ const wehen=t=>[Math.sin(t*.29)*1.1+Math.sin(t*.67+1)*.35,Math.sin(t*.41+2)*.004];
+ function gang(t){rf=0;const dt=Math.min(64,t-vor||16),z=klemm(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)),y=scrollY/innerHeight,alt=s;vor=t;s=s<0?z:s+(z-s)*(1-Math.exp(-dt/160));if(Math.abs(z-s)<.0002)s=z;
+  const auf=1-(1-klemm((t-t0)/2600))**4,ruht=s===alt&&auf>=1;
+  /* Beim Scrollen jedes Bild, sonst genügt für die Zweige jedes zweite */
+  if(!ruht||t-gemalt>30){gemalt=t;const vw=innerWidth/100,vh=innerHeight/100,eng=innerWidth<861,b=eng?230*vw:Math.max(118*vw,1180),h=b*13/15,x=(6-s*34+Math.sin(y*1.15)*7-14*(1-auf))*vw,o=(-7+Math.cos(y*.9)*5-5*(1-auf))*vh,n=Math.tan((-9+s*26)*Math.PI/180),[dreh,ruck]=wehen(t/1000),abend=weich(.25,1,s);
+   for(const q of L){if(!q.an)continue;const w=q.box.clientWidth,H=q.box.clientHeight,k=Math.min(.6,560/w),B=Math.round(w*k),D=Math.round(H*k),c=q.z;if(q.c.width!==B||q.c.height!==D){q.c.width=B;q.c.height=D}
+    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,B,D);c.setTransform(k,0,n*k,k,((eng?-30:0)*vw+(eng?0:w/2-50*vw)+x)*k,o*k);c.globalAlpha=auf*(q.boden?.085:1);c.drawImage(bild[0],0,0,b,h);
+    if(!q.boden){c.globalAlpha=auf*.38;c.translate(b,h*.2);c.rotate(dreh*Math.PI/180);c.translate(-b+ruck*b,-h*.2);c.drawImage(bild[1],0,0,b,h);
+     if(abend){c.setTransform(1,0,0,1,0,0);c.globalAlpha=abend;const g=c.createLinearGradient(0,0,B,D*.75);g.addColorStop(0,'rgba(255,176,92,.30)');g.addColorStop(.6,'rgba(255,206,150,.10)');g.addColorStop(1,'rgba(120,120,160,.10)');c.fillStyle=g;c.fillRect(0,0,B,D)}}}}
+  if(L.some(q=>q.an))los()}
+ const O=new IntersectionObserver(E=>{for(const e of E)L.find(q=>q.box===e.target).an=e.isIntersecting;los()});
+ Promise.all([hol('fenster.webp',900),hol('blatt.webp',900)]).then(b=>{bild=b;L.forEach(q=>{q.box.replaceChildren(q.c);O.observe(q.box)});t0=performance.now();los()}).catch(()=>document.body.classList.add('sonnefest'));
+ addEventListener('scroll',los,{passive:true})}
 
 /* Botschaft passend zur Anzeige */
 const MOTIV=new URLSearchParams(location.search).get('motiv'),MO={agentur:['Heute kochen eure Gäste.','Erst stehen sie zusammen am Herd, dann sitzen sie an einer Tafel. Drei Flächen in Berlin-Friedrichshain für Agenturen und Veranstalter, ab 11. Februar 2027.'],feier:['Erst kochen, dann feiern.','Jubiläum, Jahresabschluss oder Dank ans Team. Kochevents für Firmen in Berlin-Friedrichshain, ab 11. Februar 2027.']}[MOTIV];

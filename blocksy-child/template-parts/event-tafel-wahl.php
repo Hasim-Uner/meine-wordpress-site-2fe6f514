@@ -11,8 +11,8 @@ defined( 'ABSPATH' ) || exit;
 $hu_args      = $hu_args ?? [];
 $hu_base      = get_stylesheet_directory_uri();
 $hu_fassungen = [
-	'1' => [ 'Bei Tageslicht', 'Ein Foto im Einstieg, Stühle und Gedecke fein gezeichnet.' ],
-	'2' => [ 'Bei Kerzenlicht', 'Eine lange Tafel am Abend, Stühle und Gedecke räumlich.' ],
+	'1' => [ 'Bei Tageslicht', 'Die Sonne wandert über das Tischtuch. Mit dem heutigen Logo.' ],
+	'2' => [ 'Bei Kerzenlicht', 'Eine Fahrt über die lange Tafel. Mit einem neuen Schriftzug.' ],
 ];
 ?>
 <!doctype html>
@@ -42,14 +42,14 @@ a span:last-child{display:block;margin-top:6px;color:#cfc8c0}
 @media(hover:hover){a:hover img{transform:scale(1.015)}a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}}
 a:focus-visible{outline:3px solid #faf8f5;outline-offset:8px}
 @media(max-width:760px){header,ul{grid-template-columns:minmax(0,1fr)}ul{gap:36px}}
-@media(prefers-reduced-motion:reduce){img{transition:none}}
+@media(prefers-reduced-motion:reduce){img{transition:none}}@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 </style>
 </head>
 <body>
 <main>
 	<header>
 		<h1>Eine Seite, zweimal gedeckt.</h1>
-		<p>Texte, Fotos und Fragen sind gleich. Anders ist nur, wie der Tisch aussieht. Oben auf jeder Seite könnt ihr wechseln.</p>
+		<p>Einmal mittags am Fenster, einmal abends bei Kerzen. Texte, Fotos und Fragen sind gleich. Oben auf jeder Seite könnt ihr wechseln.</p>
 	</header>
 	<ul>
 		<?php foreach ( $hu_fassungen as $hu_nr => $hu_text ) : ?>

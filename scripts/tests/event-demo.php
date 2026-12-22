@@ -138,7 +138,7 @@ foreach ( [ null, '3', [ '1' ] ] as $fassung ) {
 }
 $_GET   = [ 'fassung' => '1' ];
 $linien = render_demo( false, null, 'hu_event_berlin_template' );
-check_demo( str_contains( $linien, 'id="platz"' ) && str_contains( $linien, 'stuhl-l.svg' ) && str_contains( $linien, 'fassung=1" aria-current="page"' )
+check_demo( str_contains( $linien, 'id="platz"' ) && str_contains( $linien, 'stuhl-l.svg' ) && str_contains( $linien, 'data-wurf="tagwurf' ) && str_contains( $linien, 'viewBox="214 484 436 56"' ) && str_contains( $linien, 'fassung=1" aria-current="page"' )
 	&& ! str_contains( $linien, 'fonts.googleapis' ) && ! str_contains( $linien, $key ), 'Tafel version 1' );
 $_COOKIE = [];
 check_demo( str_contains( render_demo( false, null, 'hu_event_berlin_template' ), 'action="https://example.test/la-cocina/tafel/?fassung=1"' ), 'Version kept at gate' );
@@ -146,7 +146,7 @@ $_COOKIE['hu_event_berlin'] = hu_event_berlin_token( time() + 99 );
 $_GET['fassung']            = '2';
 $tafel                      = render_demo( false, null, 'hu_event_berlin_template' );
 check_demo( str_contains( $tafel, 'id="platz"' ) && str_contains( $tafel, 'https://example.test/theme/assets/img/la-cocina-tafel/tafel.webp' )
-	&& ! str_contains( $tafel, 'id="planer"' ) && ! str_contains( $tafel, 'fonts.googleapis' ) && ! str_contains( $tafel, $key ), 'Tafel guest access' );
+	&& str_contains( $tafel, 'data-reise' ) && str_contains( $tafel, 'viewBox="0 0 3715 782"' ) && ! str_contains( $tafel, 'id="planer"' ) && ! str_contains( $tafel, 'fonts.googleapis' ) && ! str_contains( $tafel, $key ), 'Tafel guest access' );
 if ( ( $argv[1] ?? '' ) === '--tafel' ) {
 	echo $tafel;
 } elseif ( ( $argv[1] ?? '' ) === '--tafel-linien' ) {

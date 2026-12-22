@@ -996,8 +996,11 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   den überarbeiteten Entwurf in zwei Fassungen. Ohne Parameter erscheint die
   Übersicht (`template-parts/event-tafel-wahl.php`), `?fassung=1` lädt
   `event-tafel-linien.php`, `?fassung=2` lädt `event-tafel.php`,
-  beide binden die gezeichnete Tafel aus `event-tafel-ziehen.php` ein
-  (Passwortfenster `event-tafel-gate.php`). Beide Adressen bleiben unabhängig voneinander.
+  beide binden die gezeichnete Tafel aus `event-tafel-ziehen.php` und die
+  Bewegung aus `event-tafel-film.php` und `event-tafel-fluss.php` ein
+  (Passwortfenster `event-tafel-gate.php`). Den Schriftzug je Fassung wählt
+  `$hu_logo` (`event-tafel-logo.php`). Bei reduzierter Bewegung oder
+  Datensparmodus stehen fertige Bilder statt der Bildfolgen. Beide Adressen bleiben unabhängig voneinander.
 
 - **Seitenanlage:** Theme-eigene Seiten stehen in `nexus_get_provisioned_pages()`
   (`inc/helpers.php`); Kontakt, Glossar und Service-Seiten haben eigene

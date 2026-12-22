@@ -105,36 +105,61 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
 @media(max-width:860px){.fragen summary{font-size:24px;text-wrap:balance}.navi [role=status]{min-height:0}}@media(min-width:561px) and (max-width:860px){.held .voll img,.voll img,.dazw img{height:440px}}@media(max-width:560px){.rollen li{display:block;padding:15px 0 16px}.rollen li:before{display:none}.rollen span{display:block;font-size:var(--g3);margin-top:2px}}
 .voll{background:none}.inn{padding-inline:calc(var(--in) + 34px)}@media(max-width:1100px) and (min-width:861px){.inn{padding-inline:48px}}@media(max-width:860px){.inn{padding-inline:20px}}
 @media(max-width:700px){.nb{white-space:normal}}
-.kopf{position:absolute;z-index:3;left:0;right:0;top:44px}
-.start{position:relative;height:min(calc(100svh - 102px),64vw);min-height:600px;color:var(--tuch);z-index:2}.start picture{position:absolute;inset:0;overflow:hidden}.start picture:after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(transparent,var(--aub))}.start img{object-position:50% 100%}
-.start h1{position:absolute;z-index:2;left:0;right:0;top:clamp(78px,11.5svh,112px);text-align:center;font-size:clamp(48px,min(6.6vw,11.2svh),100px);max-width:13.2em;margin:auto;padding:0 24px;line-height:1}
-.start .karte{position:absolute;left:50%;bottom:-46px;width:min(700px,calc(100% - 52px));margin-left:max(-350px,calc(-50% + 26px));padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:26px;align-items:end;outline-offset:-9px;box-shadow:0 24px 60px rgba(0,0,0,.45)}.start .karte .knopf{margin:0;width:auto;padding-inline:34px}.start .karte input{padding:4px 0}
-.aufkarte{position:absolute;left:0;top:0;width:296px;height:133px;transform-origin:0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1613;opacity:0;transition:opacity .4s;overflow:hidden;pointer-events:none}.aufkarte.an{opacity:.92}.aufkarte span{font:400 60px/1.1 Caslon,serif;white-space:nowrap}
+.kopf{position:absolute;z-index:6;left:0;right:0;top:44px}.kopf.fest{position:fixed;top:0;mix-blend-mode:difference;color:#fff}.kopf.fest nav a{text-decoration-color:currentColor}
+.reise{position:relative;z-index:2;background:var(--aub)}
+.start{--hub:1;--q:0;position:relative;height:calc(100svh - 44px);min-height:600px;color:var(--tuch);overflow:hidden;background:var(--aub)}
+.welt,.welt picture,.welt canvas,.tuch{position:absolute;inset:0;width:100%;height:100%}.welt{transform:translateY(-11.5%);will-change:transform}.welt img{object-position:50% 100%}
+.start:before,.start:after{content:"";position:absolute;z-index:1;left:0;right:0;pointer-events:none;opacity:var(--hub)}.start:before{top:0;height:calc(clamp(82px,12svh,122px) + 1.9*clamp(48px,min(6.6vw,11.2svh),100px));background:linear-gradient(var(--aub) 58%,transparent)}.start:after{bottom:0;height:36%;opacity:1;transform:scaleY(var(--hub));transform-origin:50% 100%;background:linear-gradient(transparent,var(--aub) 66%)}
+.start h1{position:absolute;z-index:2;left:0;right:0;top:clamp(82px,12svh,122px);text-align:center;font-size:clamp(48px,min(6.6vw,11.2svh),100px);max-width:13.2em;margin:auto;padding:0 24px;line-height:1;will-change:transform,opacity}
+.start .karte{position:absolute;z-index:2;left:50%;bottom:calc(100% - 100svh + 78px);width:min(700px,calc(100% - 52px));margin-left:max(-350px,calc(-50% + 26px));padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:26px;align-items:end;outline-offset:-9px;box-shadow:0 24px 60px rgba(0,0,0,.45);will-change:transform,opacity}.start .karte .knopf{margin:0;width:auto;padding-inline:34px}.start .karte input{padding:4px 0}
+body:not(.fahrt) .start .karte{bottom:34px}body:not(.fahrt) :is(.zaehler,.tuch,.rand,.welt canvas){display:none}
+.aufkarte{position:absolute;left:0;top:0;width:296px;height:133px;transform-origin:0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1613;opacity:0;overflow:hidden;pointer-events:none}.aufkarte span{font:400 60px/1.1 Caslon,serif;white-space:nowrap}
+/* Fahrt über die Tafel: Bühne bleibt stehen, bis das Tischtuch der Seite übernommen hat */
+.fahrt .reise{height:calc(100lvh*4.5)}.fahrt .start{position:sticky;top:0;height:100lvh}.fahrt .welt picture{visibility:hidden}.fahrt .welt.steht picture{visibility:visible}.fahrt .welt canvas{opacity:0}.fahrt .welt.an [data-licht]{opacity:1;transition:opacity .3s}
+.zaehler{position:absolute;z-index:2;inset:0 var(--gr);display:grid;grid-template-columns:1fr 1fr;gap:min(44vw,680px);align-items:center;visibility:hidden}.zaehler b{font:400 clamp(110px,13.5vw,220px)/.8 Caslon,serif;letter-spacing:-.03em;justify-self:start}.zaehler span{font:400 clamp(28px,2.7vw,42px)/1.15 Caslon,serif;justify-self:end;max-width:7.5em}.zaehler i{display:block;font-style:normal;opacity:0;transform:translateY(12px);transition:opacity .35s ease-out,transform .5s cubic-bezier(.22,1,.36,1)}.zaehler.voll150 i{opacity:1;transform:none}
+.tuch{z-index:3;background:var(--tuch);visibility:hidden;clip-path:inset(0 calc(var(--gr)*var(--q)))}
+.rand{position:absolute;top:0;bottom:0;left:var(--gr);right:var(--gr);opacity:min(1,var(--q)*3)}.rand[data-rand=stuhl]{z-index:2}.rand[data-rand=gedeck]{z-index:4}.rand i{top:calc((var(--i) + .5)*178px);transition:none!important}.start .rand .stl{transform:translateX(calc((1 - var(--q))*-240px))!important}.start .rand .str{transform:translateX(calc((1 - var(--q))*240px))!important}.start .rand .gel{transform:translateX(calc((1 - var(--q))*-90px))!important}.start .rand .ger{transform:translateX(calc((1 - var(--q))*90px))!important}
+.start .heldt{position:absolute;z-index:5;left:var(--gr);right:var(--gr);top:50%;translate:0 -50%;color:var(--aub);visibility:hidden;padding-block:0!important;grid-template-columns:minmax(0,1fr)}.start .heldt .unterbild{display:none}.start .heldt p[data-sub]{font:400 clamp(32px,3.7vw,58px)/1.16 Caslon,serif;letter-spacing:-.012em;max-width:18.5em;text-wrap:balance}
+.fahrt .raumboden{padding-top:0}.fahrt .raumboden .kopfstuhl:first-child{display:none}.fahrt .tafel{border-radius:0 0 8px 8px}
 .raumboden{isolation:isolate;padding-top:150px;padding-bottom:128px}.tafel{box-shadow:0 0 0 1px rgba(255,255,255,.04),0 30px 90px 10px rgba(0,0,0,.75),inset 0 0 46px rgba(92,66,38,.13)}
 .raumboden .kopfstuhl:first-child{top:34px}
 .held{padding:0}.held .heldt{display:grid;grid-template-columns:1.35fr 1fr;gap:44px;align-items:end;padding-top:84px;padding-bottom:64px}.held .heldt p[data-sub]{font:400 var(--g3)/1.32 Caslon,serif;text-wrap:pretty}.held .heldt .unterbild{grid-column:auto;padding:0}
 .zug{background:#14110f;border-radius:4px;height:clamp(290px,42svh,400px);overflow:hidden}
 .runde .o{background:url(<?php echo esc_url( $hu_img . 'teller-weiss.webp' ); ?>) 50%/112% no-repeat!important;border:0;box-shadow:none!important;transition:transform .35s cubic-bezier(.22,1,.36,1)}.runde .o:hover{transform:translateY(-4px)}.runde .o:before{content:"";position:absolute;inset:0;background:url(<?php echo esc_url( $hu_img . 'teller-schwarz.webp' ); ?>) 50%/112% no-repeat;opacity:0;transition:opacity .28s;border-radius:50%;margin:-6%}.runde .o:has(:checked):before{opacity:1}.runde .o b{position:relative;font-size:27px}
 .teller i{border:0!important;box-shadow:none!important;background:url(<?php echo esc_url( $hu_img . 'teller-k.webp' ); ?>) 50%/100% no-repeat;width:58px;height:58px;margin:-5px auto 3px}.teller .da i{background-image:url(<?php echo esc_url( $hu_img . 'teller-sk.webp' ); ?>)}.teller .jetzt i{background-image:url(<?php echo esc_url( $hu_img . 'teller-rot.webp' ); ?>)}.teller i{position:relative}
-@media(min-width:701px) and (max-width:860px){.raumboden .kopfstuhl:first-child{top:82px}}@media(min-width:701px){.start img{position:absolute;left:50%;bottom:0;translate:-50%;width:auto;height:100%;aspect-ratio:1.72;max-width:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}.start picture:before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:calc(clamp(78px,11.5svh,112px) + 2.35*clamp(48px,min(6.6vw,11.2svh),100px));background:linear-gradient(var(--aub) 72%,transparent)}}@media(max-width:700px){.start{height:min(calc(100svh - 96px),156vw);min-height:520px}.start h1{top:68px;font-size:clamp(34px,11.6vw,52px);padding:0 18px}.start .karte{grid-template-columns:1fr;gap:16px;bottom:-104px;padding:24px 26px}.start .karte .knopf{width:100%}.start picture:after{height:16%}.start picture:before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:270px;background:linear-gradient(var(--aub) 66%,transparent)}.raumboden{padding-top:178px}.raumboden .kopfstuhl:first-child{top:118px}}
+@media(max-width:700px),(max-aspect-ratio:1/1){.zaehler{inset:auto 0 0;padding:130px 24px 104px;grid-template-columns:3.1ch 1fr;font-size:96px;gap:0;align-items:end;background:linear-gradient(transparent,var(--aub) 46%)}.zaehler b{font-size:96px}.zaehler span{font-size:25px;justify-self:start;max-width:none}}
+@media(max-width:700px){.welt{transform:translateY(-15%)}.start:after{height:48%}.start{min-height:540px}.start h1{top:92px;font-size:clamp(34px,11.6vw,52px);padding:0 18px}.start:before{height:290px;background:linear-gradient(var(--aub) 62%,transparent)}.start .karte{grid-template-columns:1fr;gap:16px;padding:22px 24px;bottom:calc(100% - 100svh + 60px)}.start .karte .knopf{width:100%}.rand i{top:calc((var(--i) + .5)*128px)}.start .rand .stl{transform:translateX(calc((1 - var(--q))*-90px))!important}.start .rand .str{transform:translateX(calc((1 - var(--q))*90px))!important}.start .heldt p[data-sub]{font-size:clamp(28px,8.4vw,36px)}}
 @media(max-width:860px){.held .heldt{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:52px;padding-bottom:40px}.zug{height:250px}.teller i{width:48px;height:48px;margin:-4px auto 2px}.runde .o b{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.plaetze i{opacity:1;transform:none!important}}
 [data-h1n]{display:inline-block;white-space:nowrap}
+/* Pfanne: dunkle Bühne im Tisch */
+.wurf{background:var(--aub)!important;color:var(--tuch)}.wurfb{position:relative;overflow:hidden;height:min(100svh,900px);display:flex;align-items:center}.wurf .wurfb :is(img,canvas){position:absolute;height:min(96%,860px);width:auto;aspect-ratio:1;right:-15%;top:50%;translate:0 -53%;object-fit:contain}.wurf .wurfb canvas,.wirft .wurf .wurfb img{display:none}.wirft .wurf .wurfb canvas{display:block}.wurfb>div{position:relative;width:min(46%,560px);margin-left:calc(var(--in) + 34px)}.wurf h2{font-size:var(--g5);line-height:1}.wurf p{margin-top:22px;max-width:24em}
+.wurf .wurfb :is(img,canvas){mask-image:linear-gradient(90deg,transparent,#000 6%),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}.wirft .wurf{height:230svh}.wirft .wurfb{position:sticky;top:0;height:100svh}
+@media(min-width:861px){.wurf+.inn{padding-top:72px}}
+<?php require __DIR__ . '/event-tafel-fluss-stil.php'; ?>
+@media(max-width:1200px) and (min-width:861px){.wurfb>div{margin-left:48px}.wurf .wurfb :is(img,canvas){height:min(92%,68vw);right:-24%}}@media(max-width:860px){.wurfb{align-items:flex-start;padding-top:74px}.wurfb>div{width:auto;margin:0 20px}.wurf h2{font-size:clamp(40px,11.4vw,64px)}.wurf p{margin-top:14px}.wurf .wurfb :is(img,canvas){height:auto!important;width:min(124%,60svh);left:56%;right:auto;top:auto;bottom:62px;translate:-50% 0}.wurf+.inn{padding-top:44px}.wirft .wurf{height:200svh}}
 </style></head><body>
 <?php require __DIR__ . '/event-tafel-wechsel.php'; ?>
-<header class="kopf"><a href="#oben"><b>La Cocina</b></a><nav><a href="#platz" data-cta="kopf">Anfragen</a></nav></header>
-<section class="start seite" id="oben">
- <picture><source media="(max-width:700px)" srcset="<?php echo esc_url( $hu_img . 'held-hoch.webp' ); ?>" width="1080" height="1816"><img src="<?php echo esc_url( $hu_img . 'held-breit.webp' ); ?>" alt="Lange weiß gedeckte Tafel bei Kerzenlicht. Vorn stehen Tischkarten mit den Aufgaben Zwiebeln und Pfanne, gegenüber ist ein Platz mit roter Serviette frei." width="2400" height="1440" fetchpriority="high"></picture>
+<header class="kopf"><a href="#oben"><?php $hu_logo = 'edel'; require __DIR__ . '/event-tafel-logo.php'; ?></a><nav><a href="#platz" data-cta="kopf">Anfragen</a></nav></header>
+<section class="reise seite" id="oben" data-reise>
+<div class="start">
+ <div class="welt">
+  <picture><source media="(max-width:700px)" srcset="<?php echo esc_url( $hu_img . 'fahrt/hoch.webp' ); ?>" width="900" height="1520"><img src="<?php echo esc_url( $hu_img . 'fahrt/breit.webp' ); ?>" alt="Lange weiß gedeckte Tafel bei Kerzenlicht. Vorn stehen Tischkarten mit den Aufgaben Zwiebeln und Pfanne, gegenüber ist ein Platz mit roter Serviette frei." width="2000" height="1200" fetchpriority="high"></picture>
+  <canvas data-licht aria-hidden="true"></canvas><canvas data-flug aria-hidden="true"></canvas>
+  <div class="aufkarte" data-auf aria-hidden="true"><span>Eure Firma</span></div>
+ </div>
  <h1 data-h1>Heute kocht <span data-h1n>eure Firma.</span></h1>
- <div class="aufkarte" data-auf aria-hidden="true"><span>Eure Firma</span></div>
  <form class="karte" data-kf><div><label for="fa">Wer kocht?</label><input id="fa" autocomplete="organization" placeholder="Eure Firma" maxlength="40"></div><button class="knopf" data-cta="einstieg">Tafel decken</button></form>
+ <p class="zaehler" data-zaehler aria-hidden="true"><b>2</b><span>Gäste an einer Tafel,<i>alle in einem Raum.</i></span></p>
+ <div class="rand plaetze" data-rand="stuhl" aria-hidden="true"></div><div class="tuch" data-tuch aria-hidden="true"></div><div class="rand plaetze" data-rand="gedeck" aria-hidden="true"></div>
+</div>
 </section>
 <div class="raumboden">
 <div class="kopfstuhl"></div><div class="kopfstuhl u"></div>
 <main class="tafel"><div class="plaetze st" aria-hidden="true"></div><div class="plaetze" aria-hidden="true"></div>
 
 <div class="seite">
-<section class="held" data-tisch="dunkel"><div class="inn heldt"><p data-sub>Die Geschäftsführung schneidet die Zwiebeln, der Azubi führt die Pfanne. Danach essen beide, was sie gekocht haben. Kochevents für Firmen in <span class="nb">Berlin-Friedrichshain</span>, ab 11.&nbsp;Februar&nbsp;2027.</p><p class="unterbild"><b class="zahl">150</b><span>Gäste sitzen an einer Tafel, alle in einem Raum.</span></p></div>
+<section class="held" data-tisch="dunkel"><div class="inn heldt"><p data-sub>Erst schneidet ihr Zwiebeln, dann steht ihr an der Pfanne, und am Ende esst ihr, was ihr gekocht habt. Kochevents für Firmen in <span class="nb">Berlin-Friedrichshain</span>, ab 11.&nbsp;Februar&nbsp;2027.</p><p class="unterbild"><b class="zahl">150</b><span>Gäste sitzen an einer Tafel, alle in einem Raum.</span></p></div>
 <figure class="voll"><img src="<?php echo esc_url( $hu_img . 'tafel.webp' ); ?>" alt="Lange schwarze Tafel mit gefalteten Servietten, Gläsern und Blumen vor hohen Fenstern" width="2200" height="1156" loading="lazy"></figure>
 </section>
 
@@ -142,11 +167,12 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
  <div class="gang"><img class="b" src="<?php echo esc_url( $hu_img . 'empfang.webp' ); ?>" alt="Gäste stehen mit Getränken beim Empfang zusammen" width="1800" height="1013" loading="lazy"><div><h3>Ankommen</h3><p>Getränk in die Hand, Schürze um. Die Köche stellen das Menü vor und teilen die Gruppen ein.</p><b class="zahl">300</b><small>Gäste passen zum Empfang ins Haus</small></div></div></section>
 <figure class="voll dazw"><img src="<?php echo esc_url( $hu_img . 'viele.webp' ); ?>" alt="Eine große Gruppe kocht gemeinsam an einer langen Kochinsel" width="1800" height="1012" loading="lazy"></figure>
 <section class="inn"><div class="gang" data-tisch="wein" style="align-items:start"><div><h3>Kochen</h3><p>Jede Gruppe übernimmt einen Teil des Menüs. Wer nicht an den Herd mag, deckt, probiert oder mixt.</p></div><div><b class="zahl" style="margin:0">100</b><small>kochen gleichzeitig an den Inseln</small></div></div>
- <div class="gang um" data-tisch="suppe"><img class="b" src="<?php echo esc_url( $hu_img . 'tafelraum.webp' ); ?>" alt="Heller Raum mit langen gedeckten Tischen, grauen Sesseln und hohen Fenstern" width="1800" height="1237" loading="lazy"><div><h3>Essen</h3><p>Alle nehmen Platz, die Teller kommen. Den Abwasch machen wir.</p></div></div>
- <div class="gang"><img class="b" src="<?php echo esc_url( $hu_img . 'kueche-gaeste.webp' ); ?>" alt="Zwei Gäste und ein Koch unterhalten sich an der Kochinsel" width="1800" height="1013" loading="lazy"><div><h3>Bleiben</h3><p>Rede halten, sitzen bleiben, weiterreden. Oder ihr bringt euer eigenes Programm mit.</p></div></div>
- <p class="klein" style="padding-top:32px">Die Fotos zeigen unsere Häuser in Hannover und Bremen. Berlin öffnet im Februar 2027. Die Tafel ganz oben haben wir am Computer gedeckt.</p></section>
+ <div class="gang um" data-tisch="suppe"><img class="b" src="<?php echo esc_url( $hu_img . 'tafelraum.webp' ); ?>" alt="Heller Raum mit langen gedeckten Tischen, grauen Sesseln und hohen Fenstern" width="1800" height="1237" loading="lazy"><div><h3>Essen</h3><p>Alle nehmen Platz. Was eben noch in der Pfanne lag, liegt jetzt auf dem Teller. Den Abwasch machen wir.</p></div></div>
+ <div class="gang"><img class="b" src="<?php echo esc_url( $hu_img . 'kueche-gaeste.webp' ); ?>" alt="Zwei Gäste und ein Koch unterhalten sich an der Kochinsel" width="1800" height="1013" loading="lazy"><div><h3>Bleiben</h3><p>Der letzte Teller ist leer, der Abend noch nicht vorbei. Haltet eine Rede, trinkt noch ein Glas oder bringt euer eigenes Programm mit.</p></div></div>
+ <p class="klein" style="padding-top:32px">Die Fotos zeigen unsere Häuser in Hannover und Bremen. Berlin öffnet im Februar 2027. Die Tafel ganz oben und die Pfanne weiter unten sind am Computer entstanden.</p></section>
 
-<section class="inn abs" data-tisch="suppe"><h2>Am Herd gibt es keine Hierarchie.</h2><p class="vor">Wer sonst die Meetings leitet, fragt hier nach dem Salz.</p>
+<section class="voll wurf" data-wurf="wurf 48 960" aria-labelledby="herd"><div class="wurfb"><img src="<?php echo esc_url( $hu_img . 'fahrt/wurf.webp' ); ?>" alt="Rote Zwiebelringe fliegen aus einer gusseisernen Pfanne" width="960" height="960" loading="lazy"><canvas aria-hidden="true"></canvas><div><h2 id="herd">Am Herd gibt es keine Hierarchie.</h2><p>Wer sonst die Meetings leitet, fragt hier nach dem Salz.</p></div></div></section>
+<section class="inn abs" data-tisch="suppe">
  <ul class="rollen" data-rollen aria-live="polite"><li><b>Geschäftsführung</b><span></span></li><li><b>Azubi</b><span></span></li><li><b>Vertrieb</b><span></span></li><li><b>Buchhaltung</b><span></span></li></ul>
  <button class="knopf leer" type="button" data-misch>Aufgaben neu verteilen</button></section>
 <figure class="voll dazw"><img src="<?php echo esc_url( $hu_img . 'schuerzen.webp' ); ?>" alt="Gäste in La-Cocina-Schürzen mit Namensschildern stehen gemeinsam am Tisch" width="1800" height="1283" loading="lazy" style="object-position:50% 30%"></figure>
@@ -201,7 +227,7 @@ const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),RUHIG=ma
 const uri=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
 
 /* Der Tisch am Rand. Jeder Platz ist Stuhl und Gedeck zusammen; das Gedeck erzählt den Abend: frisch gedeckt, Wein, Suppe, leer gegessen. Neben der Anfrage liegt die eine rote Serviette. */
-const PS=$('.plaetze.st'),PG=$('.plaetze:not(.st)'),TA=$('.tafel'),da=RUHIG?null:new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('da');da.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
+const PS=$('.tafel>.plaetze.st'),PG=$('.tafel>.plaetze:not(.st)'),TA=$('.tafel'),da=RUHIG?null:new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('da');da.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
 const decken=()=>{const o=TA.getBoundingClientRect(),H=o.height,eng=innerWidth<861?128:178,teile=[];let y=0;$$('.tafel .voll').forEach(v=>{const b=v.getBoundingClientRect();if(!b.height)return;teile.push([y,b.top-o.top,1],[b.top-o.top,b.bottom-o.top,0]);y=b.bottom-o.top});teile.push([y,H,1]);
  const Z=[...$$('[data-tisch]')].filter(e=>e.offsetParent).map(e=>[e.getBoundingClientRect().top-o.top,e.dataset.tisch]);let rot=0;
  const zu=(m,s)=>{let z='dunkel',k=0;Z.forEach(([t,n],i)=>{if(m>=t-30){z=n;k=i}});const ende=(Z.find((q,i)=>i>k&&q[1]!==z)||[H])[0];if(z==='suppe'&&ende-m<620&&(Math.round(m)+(s==='l'?0:1))%3)z='satt';if(z==='rot')return s==='l'&&!rot++?'rot':'dunkel';return z};
@@ -209,14 +235,11 @@ const decken=()=>{const o=TA.getBoundingClientRect(),H=o.height,eng=innerWidth<8
  const alt={};[...PS.children,...PG.children].forEach(e=>(alt[e.dataset.a]||=[]).push(e));soll.forEach(([a,m,P],i)=>{let e=(alt[a]||[]).shift();if(!e){e=document.createElement('i');e.className=a;e.dataset.a=a;P.append(e);da?da.observe(e):e.classList.add('da')}e.style.top=Math.round(m)+'px';e.style.rotate=(a[0]==='s'?[-4,3,-1.5,5,-3,1.5,4][i%7]:[-.8,.5,1,-.4,.7][i%5])+'deg'});Object.values(alt).flat().forEach(e=>e.remove())};
 new ResizeObserver(decken).observe(TA);
 
-/* Der Name aus dem Feld steht sofort auf der Tischkarte im Bild */
-const AK=$('[data-auf]'),ECK={"breit": [[0.50719, 0.80683], [0.58915, 0.80235], [0.59132, 0.86568], [0.50861, 0.87075]], "hoch": [[0.51438, 0.69719], [0.67819, 0.69287], [0.68193, 0.73791], [0.51718, 0.74271]]};
-function legen(){const h=innerWidth<701,[iw,ih]=h?[1080,1816]:[2400,1440],S=$('.start'),W=S.clientWidth,H=S.clientHeight,w=h?W:Math.min(W,H*1.72),k=Math.max(w/iw,H/ih),ox=(W-iw*k)/2,oy=H-ih*k,q=ECK[h?'hoch':'breit'].map(([x,y])=>[x*iw*k+ox,y*ih*k+oy]),B=296,T=133;
- const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,a=x1-x2,b=x3-x2,c=x0-x1+x2-x3,d=y1-y2,e=y3-y2,f=y0-y1+y2-y3,n=a*e-b*d,g=(c*e-b*f)/n,i=(a*f-c*d)/n;
- AK.style.transform=`matrix3d(${(x1-x0+g*x1)/B},${(y1-y0+g*y1)/B},0,${g/B},${(x3-x0+i*x3)/T},${(y3-y0+i*y3)/T},0,${i/T},0,0,1,0,${x0},${y0},0,1)`;AK.classList.add('an')}
-const schreibe=()=>{const v=$('#fa').value.trim()||'Eure Firma',e=AK.lastChild;e.textContent=v;e.style.fontSize=Math.min(60,60*10.5/Math.max(1,v.length))+'px'};
-new ResizeObserver(legen).observe($('.start'));
-
+<?php
+require __DIR__ . '/event-tafel-film.php';
+require __DIR__ . '/event-tafel-fahrt.php';
+require __DIR__ . '/event-tafel-fluss.php';
+?>
 /* Botschaft passend zur Anzeige */
 const MOTIV=new URLSearchParams(location.search).get('motiv'),MO={agentur:['Heute kochen eure Gäste.','Erst stehen sie zusammen am Herd, dann sitzen sie an einer Tafel. Drei Flächen in Berlin-Friedrichshain für Agenturen und Veranstalter, ab 11. Februar 2027.'],feier:['Erst kochen, dann feiern.','Jubiläum, Jahresabschluss oder Dank ans Team. Kochevents für Firmen in Berlin-Friedrichshain, ab 11. Februar 2027.']}[MOTIV];
 if(MO){$('[data-h1]').textContent=MO[0];$('[data-sub]').textContent=MO[1]}
@@ -294,7 +317,7 @@ for(const[k,v]of Object.entries(st.a)){F.querySelectorAll(`[name="${k}"]`).forEa
 setze(st.g||50);zeige(Math.min(st.s,4),false);if(location.hash==='#danke'){if(!['firma','name','email','tel'].some(pruef))danke();else history.replaceState(null,'',location.pathname+location.search)}
 let br=innerWidth;addEventListener('resize',()=>{if(br!==innerWidth){br=innerWidth;male(l)}});
 /* Leiste auf dem Handy: nach dem Einstieg, nicht während der Fragen */
-const L=$('[data-leiste]'),sicht={};new IntersectionObserver(e=>{e.forEach(x=>sicht['held']=x.isIntersecting);L.classList.toggle('an',!sicht.held&&!sicht.platz)}).observe($('.start'));
-const io=new IntersectionObserver(e=>{sicht.platz=e[0].isIntersecting;L.classList.toggle('an',!sicht.held&&!sicht.platz)});io.observe($('#platz'));
+const L=$('[data-leiste]'),sicht={};sicht.held=true;const leiste=()=>L.classList.toggle('an',!sicht.held&&!sicht.platz);reiseLeiste=s=>{const h=s<.3;if(h!==sicht.held){sicht.held=h;leiste()}};if(!FAHRT)new IntersectionObserver(e=>{sicht.held=e[0].isIntersecting;leiste()}).observe($('.start'));
+const io=new IntersectionObserver(e=>{sicht.platz=e[0].isIntersecting;leiste()});io.observe($('#platz'));
 
 </script></body></html>
