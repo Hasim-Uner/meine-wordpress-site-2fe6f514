@@ -580,7 +580,7 @@ footer .wrap:last-child{align-items:center}
     <p class="label"><span><span data-motiv-label>Firmenevents in Friedrichshain</span><span class="tr"> · </span><span class="z2">ab 11. Februar 2027</span></span></p>
     <h1 id="h1" data-motiv-h1>Berlin <em>kocht<span class="punkt">.</span></em></h1>
     <p class="sub" data-motiv-text>Der Abend, von dem am Montag alle erzählen. Ihr kocht zusammen, wir kümmern uns um alles andere.</p>
-    <a class="sterne" href="#stimmen" data-cta="sterne"><i aria-hidden="true">★★★★★</i><span><b>5,0</b> bei über 16.000 Google-Bewertungen<span class="nur-breit"> in Hamburg, Hannover und Bremen</span></span></a>
+    <a class="sterne" href="#stimmen" data-cta="sterne"><i aria-hidden="true">★★★★★</i><span><b>5,0</b> bei über 18.000 Google-Bewertungen<span class="nur-breit"> in Hamburg, Hannover, Bremen und Wien</span></span></a>
     <div class="einstieg" id="einstieg">
       <h2 id="einstieg-h">Wie viele seid ihr?</h2>
       <div class="chips" data-einstieg role="group" aria-labelledby="einstieg-h"></div>
@@ -675,13 +675,14 @@ footer .wrap:last-child{align-items:center}
       <p class="label">Google-Bewertungen</p>
       <p class="note-gross" >5,0</p>
       <p class="gold" aria-hidden="true">★★★★★</p>
-      <h2 id="h-stimmen" class="h2-klein">Über 16.000 Gäste haben uns <em>bewertet.</em></h2>
+      <h2 id="h-stimmen" class="h2-klein">Über 18.000 Gäste haben uns <em>bewertet.</em></h2>
       <div class="haeuser">
         <div><b>Hamburg</b><span>8.701 Bewertungen · 5,0</span></div>
-        <div><b>Hannover</b><span>4.608 Bewertungen · 5,0</span></div>
+        <div><b>Hannover</b><span>5.639 Bewertungen · 5,0</span></div>
         <div><b>Bremen</b><span>3.285 Bewertungen · 5,0</span></div>
+        <div><b>Wien</b><span>464 Bewertungen · 5,0</span></div>
       </div>
-      <p class="klein">Stand 21.12.2026, Google-Profile unserer Häuser. Berlin eröffnet im Februar, die Stimmen stammen aus Hamburg, Hannover und Bremen.</p>
+      <p class="klein">Stand 21. und 22.12.2026, Google-Profile unserer Häuser, in Hannover sind es zwei. Berlin eröffnet im Februar, die Stimmen stammen aus Hamburg, Hannover und Bremen.</p>
     </div>
     <div class="stimmen auf">
       <figure class="stimme"><blockquote>„Wir waren mit 30 Kollegen da und waren vom ersten Moment an begeistert. Toller Empfang, viel Spaß beim Kochen, gute Gespräche, vor allem aber leckeres Essen in einer tollen Atmosphäre.“</blockquote><figcaption><span><b>Jürgen Brandt</b><br>Bremen, Dezember 2026</span><i role="img" aria-label="5 von 5 Sternen bei Google">★★★★★</i></figcaption></figure>
@@ -835,7 +836,7 @@ footer .wrap:last-child{align-items:center}
 <footer>
   <a class="wrap fuss-wertung" href="#stimmen" data-cta="fuss-wertung">
     <span class="fw-note">5,0</span>
-    <span class="fw-text"><i aria-hidden="true">★★★★★</i><b>Über 16.000 Google-Bewertungen</b><small>Hamburg · Hannover · Bremen · ab Februar auch Berlin</small></span>
+    <span class="fw-text"><i aria-hidden="true">★★★★★</i><b>Über 18.000 Google-Bewertungen</b><small>Hamburg · Hannover · Bremen · Wien · ab Februar auch Berlin</small></span>
   </a>
   <div class="wrap">
     <span>La Cocina GmbH · Koppenstraße 8 · 10243 Berlin</span>
@@ -1199,7 +1200,7 @@ footer .wrap:last-child{align-items:center}
     [/wie viele|platz|kapazit|groß|gross|fläche|flaeche/i, 'Drei Flächen auf über 800 Quadratmetern: 100 Gäste an den Kochinseln, 150 an der langen Tafel, 300 beim Empfang.'],
     [/ablauf|wie läuft|wie laeuft|dauer|abend/i, 'Ankommen mit Getränk, in Gruppen kochen, zusammen an der Tafel essen, bleiben. Den Abwasch machen wir.'],
     [/wo |adresse|anfahrt|parken|bahnhof/i, 'Koppenstraße 8 in Berlin-Friedrichshain. <button type="button" class="luecke" aria-expanded="false">Offen<span class="lt">: Anfahrt und Parken</span></button>'],
-    [/bewert|google|erfahrungen/i, '5,0 Sterne bei über 16.000 Google-Bewertungen in Hannover, Hamburg und Bremen. Berlin eröffnet im Februar.']
+    [/bewert|google|erfahrungen/i, '5,0 Sterne bei über 18.000 Google-Bewertungen in Hamburg, Hannover, Bremen und Wien. Berlin eröffnet im Februar.']
   ];
   const MONATE = { feb:'2027-02', 'märz':'2027-03', maerz:'2027-03', mrz:'2027-03', apr:'2027-04', mai:'2027-05', jun:'2027-06', jul:'2027-07', herbst:'2027-h2', winter:'2027-h2', sept:'2027-h2', okt:'2027-h2', nov:'2027-h2', dez:'2027-h2' };
   const antworte = (frage) => {
