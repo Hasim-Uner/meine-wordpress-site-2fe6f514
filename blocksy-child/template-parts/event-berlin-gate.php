@@ -61,7 +61,7 @@ input[aria-invalid=true]{border-color:#C91B17}
 	<p class="text">Drinnen wartet der erste Entwurf der neuen Eventseite.</p>
 	<form method="post" action="<?php echo esc_url( $hu_target ); ?>">
 		<label for="event-password">Passwort</label>
-		<input id="event-password" name="event_password" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="100" required<?php echo $submitted ? ' aria-invalid="true" aria-describedby="event-fehler" autofocus' : ''; ?>>
+		<input id="event-password" name="event_password" type="password" autocomplete="current-password" maxlength="100" required<?php echo $submitted ? ' aria-invalid="true" aria-describedby="event-fehler" autofocus' : ''; ?>>
 		<?php if ( $submitted ) : ?>
 			<p class="fehler" id="event-fehler" role="alert">Das passt noch nicht. Bitte prüf das Passwort und versuch es noch einmal.</p>
 		<?php endif; ?>

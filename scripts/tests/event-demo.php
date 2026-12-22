@@ -71,7 +71,7 @@ $berlin_query = new EventDemoQuery();
 check_demo( hu_prepare_event_demo( false, $berlin_query ) && 'la-cocina/berlin' === $berlin_query->query_vars['pagename'], 'Berlin route' );
 foreach ( [ null, 'wrong', '', [ $key ] ] as $invalid ) {
 	$html = render_demo( false, $invalid, 'hu_event_berlin_template' );
-	check_demo( str_contains( $html, 'name="event_password"' ) && ! str_contains( $html, 'id="planer"' ) && ! str_contains( $html, $key )
+	check_demo( str_contains( $html, 'name="event_password" type="password"' ) && ! str_contains( $html, 'id="planer"' ) && ! str_contains( $html, $key )
 		&& ( null === $invalid ) !== str_contains( $html, 'role="alert"' ), 'Berlin protected' );
 }
 if ( ( $argv[1] ?? '' ) === '--berlin-gate' ) {
