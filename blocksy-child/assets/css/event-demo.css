@@ -1494,3 +1494,126 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Berlin: Rückblick, freie Termine und die nächste Werberunde. */
+#hu-event-demo .planning .panel .eyebrow {
+  margin-bottom: var(--s1);
+}
+#hu-event-demo .planning .side {
+  min-width: 0;
+}
+#hu-event-demo .planning .side .big {
+  font-size: clamp(2rem, 4cqw, 2.75rem);
+}
+#hu-event-demo .planning .side hr {
+  margin: var(--s1) 0;
+}
+#hu-event-demo .planning :is(button, summary),
+#hu-event-demo #hu-ed-review {
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: var(--s0);
+}
+#hu-event-demo .planning :is(button, input, summary):focus-visible,
+#hu-event-demo #hu-ed-review:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+#hu-event-demo .allocation {
+  margin-top: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--ink);
+}
+#hu-event-demo .allocation [aria-pressed] {
+  border: 1px solid var(--ink);
+  border-radius: var(--r1);
+  padding: var(--s1) var(--s2);
+  text-decoration: none;
+}
+#hu-event-demo .allocation [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--cardbg);
+}
+#hu-event-demo .allocation button:disabled {
+  border-color: var(--line);
+  color: var(--mut);
+  cursor: not-allowed;
+}
+#hu-event-demo .budget-line {
+  display: block;
+  width: 100%;
+  height: var(--s2);
+  margin: var(--s2) 0 var(--s1);
+  stroke: var(--line);
+  stroke-width: 10;
+  stroke-dasharray: 9 1;
+  fill: none;
+}
+#hu-event-demo #hu-ed-spent {
+  stroke: var(--ink);
+}
+#hu-event-demo #hu-ed-committed {
+  stroke: var(--red);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hu-event-demo .budget-line path {
+    transition: d var(--t-norm) var(--ease-weich);
+  }
+}
+#hu-event-demo .allocation-key {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font: var(--mono-m) / 1.5 var(--mono);
+}
+#hu-event-demo .allocation-key span:nth-child(2) {
+  text-align: center;
+  color: var(--red);
+}
+#hu-event-demo .allocation-key span:last-child {
+  text-align: right;
+}
+#hu-event-demo .allocation-key b {
+  display: block;
+  font: 600 1rem/1.4 var(--serif);
+}
+#hu-event-demo .brief {
+  background: var(--cardbg);
+  padding: var(--s2);
+  border-left: 3px solid var(--red);
+  margin: var(--s2) 0 var(--s1);
+}
+#hu-event-demo .brief h3 {
+  font: normal 1.35rem/1.2 var(--essay-display-font);
+  margin-bottom: var(--s0);
+}
+#hu-event-demo #hu-ed-variants {
+  padding-top: var(--s1);
+  margin-top: var(--s1);
+  border-top: 1px solid var(--line);
+}
+#hu-event-demo .planning p {
+  max-width: none;
+}
+#hu-event-demo .planning details {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s1);
+}
+#hu-event-demo .planning details p {
+  margin-bottom: var(--s1);
+  max-width: 74ch;
+}
+#hu-event-demo .planning summary {
+  padding-block: var(--s1);
+}
+@container (max-width: 470px) {
+  #hu-event-demo .planning .rowlabel {
+    font-size: 0.875rem;
+  }
+  #hu-event-demo .planning output {
+    font-size: 1.125rem;
+  }
+  #hu-event-demo .allocation [aria-pressed] {
+    padding-inline: var(--s1);
+  }
+}

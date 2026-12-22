@@ -309,7 +309,10 @@ get_header();
               <div><span id="hu-ed-deals"></span>Bestätigte Aufträge</div>
             </div>
             <section class="ledger" aria-labelledby="hu-ed-case-heading">
-              <button type="button" id="hu-ed-return">← Zur Tafel</button>
+              <div class="row split">
+                <button type="button" id="hu-ed-return">← Zur Tafel</button>
+                <button type="button" id="hu-ed-review">Werbung planen →</button>
+              </div>
               <div class="row split">
                 <h2 id="hu-ed-case-heading">Firmenabend in Berlin</h2>
                 <span class="sub" id="hu-ed-origin">Anfrage B-042 · 24 Gäste · Beispiel</span>
@@ -449,21 +452,22 @@ get_header();
             <button type="button" class="next" id="hu-ed-plan-ads">Zum Berlin-Test →</button>
           </div>
         </section>
-        <section class="demo-content" data-page="2" hidden>
-          <div class="eyebrow">Berlin · Beispiel für zwei Wochen</div>
-          <h1>Reicht es für <em>die nächste Runde?</em></h1>
+        <section class="demo-content planning" data-page="2" aria-labelledby="hu-ed-review-title" hidden>
+          <div class="eyebrow">Berlin · Geschäftsführung · Beispieldaten</div>
+          <h1 id="hu-ed-review-title" tabindex="-1">Reicht es für <em>die nächste Runde?</em></h1>
+          <p id="hu-ed-capacity"></p>
           <div class="boards">
             <div class="panel">
+              <div class="eyebrow">Werbung · Zwei Wochen Rückblick</div>
               <label class="rowlabel" for="hu-ed-budget">Werbeausgaben <output id="hu-ed-spend"></output></label>
               <input id="hu-ed-budget" type="range" min="100" max="1500" step="50" value="600" />
               <label class="rowlabel" for="hu-ed-count">Passende Anfragen <output id="hu-ed-val"></output></label>
               <input id="hu-ed-count" type="range" min="0" max="50" value="12" />
+              <label class="rowlabel" for="hu-ed-orders">Davon gebucht <output id="hu-ed-won"></output></label>
+              <input id="hu-ed-orders" type="range" min="0" max="12" value="2" />
               <div class="sub" id="hu-ed-threshold"></div>
               <div class="mark" id="hu-ed-mark" aria-hidden="true"></div>
               <div class="row split sub"><span>0</span><span>50 Anfragen</span></div>
-              <p class="footnote">
-                Eine Anfrage passt, wenn die Firma erreichbar ist, der Zeitraum feststeht und die Gruppe Platz hat.
-              </p>
               <label class="check"
                 ><input type="checkbox" id="hu-ed-proof" />Anfrage kommt an, Einwilligung und Erfolgsmessung sind
                 geprüft.</label
@@ -478,15 +482,55 @@ get_header();
               <div class="big" id="hu-ed-price"></div>
               <p id="hu-ed-band"></p>
               <hr />
+              <div class="eyebrow">Werbekosten je Auftrag</div>
+              <div class="big" id="hu-ed-order-price"></div>
+              <p id="hu-ed-yield"></p>
+              <hr />
               <h2 id="hu-ed-status"></h2>
               <p id="hu-ed-action"></p>
             </div>
           </div>
-          <div class="callout">
-            <b>Vorschlag für die erste Runde</b> · Zwei Anzeigen erhalten das gleiche Budget. Nur die Unterzeile
-            wechselt. Vor einer Fortsetzung prüfen wir, welche Anfragen zu Angeboten und Buchungen geführt haben.
-            Weitere Ausgaben brauchen eine Freigabe.
-          </div>
+          <section class="allocation" aria-labelledby="hu-ed-choice-title">
+            <div class="row split">
+              <div>
+                <div class="eyebrow" id="hu-ed-envelope"></div>
+                <h2 id="hu-ed-choice-title">Was planen wir für Berlin?</h2>
+              </div>
+              <div class="row" role="group" aria-labelledby="hu-ed-choice-title">
+                <button type="button" id="hu-ed-hold" aria-pressed="false">Pausieren</button>
+                <button type="button" id="hu-ed-invest" aria-pressed="false" aria-describedby="hu-ed-action"></button>
+              </div>
+            </div>
+            <svg class="budget-line" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 5H300"/>
+              <path id="hu-ed-committed"/>
+              <path id="hu-ed-spent"/>
+            </svg>
+            <div class="allocation-key">
+              <span>Ausgegeben <b id="hu-ed-used"></b></span>
+              <span>Geplant <b id="hu-ed-planned"></b></span>
+              <span>Übrig <b id="hu-ed-left"></b></span>
+            </div>
+            <div class="brief" role="status" aria-atomic="true">
+              <h3 id="hu-ed-brief-title"></h3>
+              <p id="hu-ed-brief-note"></p>
+              <div id="hu-ed-variants" hidden>
+                <b>„Heute kocht das ganze Büro.“</b>
+                <p id="hu-ed-copy-a"></p>
+                <p id="hu-ed-copy-b"></p>
+              </div>
+            </div>
+            <details>
+              <summary>Wie kommt die Empfehlung zustande?</summary>
+              <p>Der Rückblick endet vor der Anfrage B-042. Diese verändert nur die Belegung bei Zusage. Eine Anfrage passt, wenn die Firma erreichbar ist, der Zeitraum feststeht und die Gruppe Platz hat. Erst die Zusage zählt als Auftrag. Wir teilen die Werbeausgaben durch die Zahl der passenden Anfragen oder der Aufträge.</p>
+              <p>Im Beispiel prüfen wir bei 30 bis 50 € je Anfrage und mindestens einem Auftrag eine weitere Runde. Ob sie sich lohnt, hängt auch von den Kosten des Abends ab.</p>
+              <p>Wir planen höchstens 300 € vom Rest des Testbudgets ein. Beide Anzeigen bekommen gleich viel Geld. Nur die zweite Zeile ändert sich. Die Planung löst keine Werbung aus.</p>
+            </details>
+            <div class="row split">
+              <button type="button" id="hu-ed-resume">← Zum Firmenabend</button>
+              <button type="button" id="hu-ed-revisit">Standorte vergleichen →</button>
+            </div>
+          </section>
         </section>
         <div class="foot">
           <div class="row split">
@@ -506,7 +550,7 @@ get_header();
                 geladen.
               </li>
               <li>
-                <b>Berlin-Test</b> · Beide Regler verändern nur das Rechenbeispiel. Die
+                <b>Berlin-Test</b> · Die Regler verändern nur das Rechenbeispiel. Die
                 Häkchen simulieren eine Prüfung und geben kein Geld frei.
               </li>
             </ul>

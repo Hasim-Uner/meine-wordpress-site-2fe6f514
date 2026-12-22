@@ -762,10 +762,21 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   id('compare').onclick = showWeek;
   id('check-week').onclick = showWeek;
   id('back-to-story').onclick = () => visit(state.step);
-  id('plan-ads').onclick = () => {
+  function showPlanning() {
     set({ v: 2 });
-    id('budget').focus();
-  };
+    id('review-title').focus({ preventScroll: true });
+    get('.planning').scrollIntoView({ block: 'start' });
+  }
+  id('review').onclick = showPlanning;
+  id('plan-ads').onclick = showPlanning;
+  id('revisit').onclick = showWeek;
+  id('resume').onclick = () => visit(state.step);
+  for (const decision of ['hold', 'invest']) {
+    id(decision).onclick = () => {
+      set({ decision });
+      get('.brief').scrollIntoView({ block: 'nearest' });
+    };
+  }
   id('reset-week').onclick = () => {
     const calendars = state.calendars.slice();
     calendars[schedule().index] = freshWeek();
@@ -793,7 +804,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     const occupied = rows[0].length - berlinFree;
     id('compare').hidden = state.step < 3;
     id('slots').disabled = berlinFull;
-    storyText('check-week', 'Berlin · ' + berlinFree + ' von 4 Abenden frei · Termine ansehen →');
+    storyText('check-week', berlinFree + ' von 4 Abenden frei · Termine ansehen →');
     if (state.v !== 4) return;
     storyText('week', 'Beispielwoche · ' + start + '. bis ' + (start + 3) + '. ' + month + ' 2027');
     const note = !state.date
@@ -851,6 +862,137 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     storyText('consequence', advice + ' Insgesamt sind ' + totalFree + ' von 16 Abenden frei.');
   }
 
+  // Earlier ad results and today's booking are separate. B-042 only changes availability.
+  function recommendation(week, day, cost) {
+    const { proof, slots, budget, count, orders } = state;
+    if (!proof)
+      return ['Start gesperrt', 'Prüfe zuerst den Eingang, die Einwilligung und die Erfolgsmessung.'];
+    if (week.berlinFull)
+      return [
+        'Keine freien Abende',
+        'Berlin ist ausgebucht. Prüfe eine andere Woche, bevor du wieder wirbst.',
+      ];
+    if (day < 0)
+      return [
+        'Termin klären',
+        'Nur der angefragte Abend ist noch frei. Kläre zuerst die offene Anfrage B-042.',
+      ];
+    if (!slots) return ['Kapazität klären', 'Bestätige die freien Termine und wer die Anfragen beantwortet.'];
+    if (budget === testBudget)
+      return ['Budget ausgeschöpft', 'Für diese Runde bleibt kein Geld übrig. Werte die Aufträge aus.'];
+    if (!count || budget > count * 50)
+      return ['Werbung pausieren', 'Prüfe, ob Anzeige und Angebot zusammenpassen, bevor du mehr ausgibst.'];
+    if (!orders)
+      return [
+        'Anfragen nachfassen',
+        'Bisher hat keine Firma gebucht. Kläre mit dem Team, welche Angebote noch offen sind.',
+      ];
+    if (budget < count * 30)
+      return [
+        'Qualität prüfen',
+        'Unter 30 € je Anfrage prüfen wir zuerst, ob alle Anfragen wirklich passen.',
+      ];
+    return [
+      'Fortsetzung prüfen',
+      'Um die Werbung zu decken, müssen nach den Kosten für den Abend im Schnitt noch ' +
+        cost +
+        ' je Auftrag übrig bleiben.',
+      Math.min(300, testBudget - budget),
+    ];
+  }
+
+  function renderPlanning(week) {
+    const { count, orders, budget, decision, acceptedVia, stage, origin } = state;
+    const free = week.rows[0].filter((occupied) => !occupied).length;
+    const pending = origin && !acceptedVia && stage !== 'lost';
+    const day = week.rows[0].findIndex((taken, index) => !taken && !(pending && index === week.target));
+    const cost = orders
+      ? (budget / orders).toLocaleString('de-DE', { maximumFractionDigits: 2 }) + ' €'
+      : '–';
+    const [title, action, limit = 0] = recommendation(week, day, cost);
+    const planned = decision === 'invest' ? limit : 0;
+    const date = day < 0 ? '' : weekdays[day] + ', ' + (week.start + day) + '. ' + week.month;
+    const booking = acceptedVia
+      ? 'Der Firmenabend für 24 Gäste ist gebucht.'
+      : stage === 'lost'
+        ? 'Die Firma hat abgesagt.'
+        : pending
+          ? 'Die Zusage für 24 Gäste steht aus.'
+          : 'Der Firmenabend für 24 Gäste ist noch in Planung.';
+    storyText(
+      'capacity',
+      booking +
+        ' In der ' +
+        week.month +
+        'woche ' +
+        (free === 3 ? 'ist ' : 'sind ') +
+        (4 - free) +
+        ' von 4 Abenden belegt (' +
+        (4 - free) * 25 +
+        '\u00a0%).',
+    );
+    id('orders').max = count;
+    id('orders').value = orders;
+    id('orders').disabled = !count;
+    storyText('won', String(orders));
+    storyText('order-price', cost);
+    storyText('envelope', 'Testbudget · ' + euro(testBudget) + ' · je Feld 50 €');
+    storyText(
+      'yield',
+      count
+        ? orders +
+            ' von ' +
+            count +
+            ' gebucht · ' +
+            ((100 * orders) / count).toLocaleString('de-DE', { maximumFractionDigits: 1 }) +
+            ' %'
+        : 'Ohne Anfragen gibt es keine Abschlussquote.',
+    );
+    storyText('status', title);
+    storyText('action', action);
+    id('invest').disabled = !limit;
+    storyText('invest', limit ? euro(limit) + ' einplanen' : 'Weiterplanen');
+    id('invest').setAttribute('aria-pressed', planned > 0);
+    id('hold').setAttribute('aria-pressed', decision === 'hold');
+    for (const [key, value] of [
+      ['spent', budget],
+      ['committed', budget + planned],
+    ]) {
+      id(key).setAttribute('d', 'M0 5H' + (300 * value) / testBudget);
+    }
+    storyText('used', euro(budget));
+    storyText('planned', euro(planned));
+    storyText('left', euro(testBudget - budget - planned));
+    id('variants').hidden = !planned;
+    if (planned) {
+      storyText('brief-title', 'Berlin · ' + date);
+      storyText(
+        'brief-note',
+        'Zwei Anzeigen mit je ' +
+          euro(planned / 2) +
+          ' für den freien ' +
+          weekdays[day] +
+          '. So lässt sich vergleichen, welcher Text zu Buchungen führt.',
+      );
+      storyText('copy-a', 'A · Gemeinsam Pasta machen und an einer langen Tafel genießen.');
+      storyText(
+        'copy-b',
+        'B · Euer Teamabend in Berlin am ' + (week.start + day) + '. ' + week.month + ' – jetzt anfragen.',
+      );
+    } else {
+      const hold = decision === 'hold';
+      storyText('brief-title', hold ? 'Werbung pausiert' : 'Noch nichts eingeplant');
+      storyText(
+        'brief-note',
+        hold
+          ? 'Für neue Anzeigen sind 0 € eingeplant. Das Team kann jetzt die bisherigen Anfragen auswerten.'
+          : limit
+            ? 'Nächster freier Termin für die Werbung ist ' + date + '.'
+            : 'Du kannst die Werbung pausieren oder die Annahmen oben ändern.',
+      );
+    }
+  }
+
   const initial = {
     v: 3,
     calendars: weeks.map(freshWeek),
@@ -862,6 +1004,8 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     proof: false,
     slots: false,
     count: 12,
+    orders: 2,
+    decision: '',
     budget: 600,
     real: false,
     ...emptyCase,
@@ -982,32 +1126,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
           : state.budget / n < 30
             ? 'Unter 30 €. Qualität der Anfragen nochmals prüfen.'
             : 'Im Zielbereich von 30 bis 50 €.';
-    const [h, d] = !state.proof
-      ? [
-          'Start gesperrt',
-          'Zuerst den Eingang im Berliner Postfach und die Erfolgsmessung mit und ohne Zustimmung belegen.',
-        ]
-      : week.berlinFull
-        ? [
-            'Keine freien Abende',
-            'Für diese Beispielwoche keine weiteren Firmenabende in Berlin bewerben. Prüfe einen anderen Zeitraum.',
-          ]
-        : !state.slots
-          ? [
-              'Kapazität klären',
-              'Vor dem Start Termine und eine Person für Rückrufe und Auswertung bestätigen.',
-            ]
-          : n < minCount
-            ? [
-                'Werbung pausieren',
-                'Keine weiteren Mittel einsetzen. Prüfen, ob Angebot, Termine und Anfrageweg zur Zielgruppe passen.',
-              ]
-            : [
-                'Fortsetzung prüfen',
-                'Die Kosten passen zum Beispielziel. Vor einer Freigabe die Anfragen mit Angeboten und Buchungen abgleichen.',
-              ];
-    id('status').textContent = h;
-    id('action').textContent = d;
+    renderPlanning(week);
   }
   function set(patch) {
     if ('date' in patch && patch.date !== state.date) {
@@ -1015,7 +1134,17 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       state.slots = false;
     }
     if ('acceptedVia' in patch) state.changed = null;
+    // Never carry an earlier budget choice over to a different result or availability.
+    if (
+      ['budget', 'count', 'orders', 'proof', 'slots', 'date', 'origin', 'acceptedVia'].some(
+        (key) => key in patch && patch[key] !== state[key],
+      ) ||
+      (patch.calendars && patch.calendars[schedule().index][0] !== state.calendars[schedule().index][0]) ||
+      ('stage' in patch && (patch.stage === 'lost') !== (state.stage === 'lost'))
+    )
+      state.decision = '';
     Object.assign(state, patch);
+    state.orders = Math.min(state.orders, state.count);
     if (state.slots && schedule().berlinFull) state.slots = false;
     if (state.step === 2 && !state.origin) state.drafting = true;
     render();
@@ -1048,6 +1177,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   id('voucher').onclick = () => toggleExample(2);
   for (const k of ['consent', 'proof', 'slots']) id(k).onchange = (e) => set({ [k]: e.target.checked });
   id('budget').oninput = (e) => set({ budget: e.target.valueAsNumber });
+  id('orders').oninput = (e) => set({ orders: e.target.valueAsNumber });
   id('count').oninput = (e) => set({ count: e.target.valueAsNumber });
   id('source').onclick = () => {
     let el = id('notes');
