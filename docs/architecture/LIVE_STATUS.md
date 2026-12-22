@@ -993,8 +993,10 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   (`template-event-berlin.php`, Schrift und Bilder lokal, keine Messung,
   das Formular sendet nichts).
   `/la-cocina/tafel/` zeigt nach demselben Muster und mit demselben Passwort
-  den überarbeiteten Entwurf (`template-parts/event-tafel.php`,
-  `event-tafel-gate.php`). Beide Adressen bleiben unabhängig voneinander.
+  den überarbeiteten Entwurf in zwei Fassungen. Ohne Parameter erscheint die
+  Übersicht (`template-parts/event-tafel-wahl.php`), `?fassung=1` lädt
+  `event-tafel-linien.php`, `?fassung=2` lädt `event-tafel.php`
+  (Passwortfenster `event-tafel-gate.php`). Beide Adressen bleiben unabhängig voneinander.
 
 - **Seitenanlage:** Theme-eigene Seiten stehen in `nexus_get_provisioned_pages()`
   (`inc/helpers.php`); Kontakt, Glossar und Service-Seiten haben eigene

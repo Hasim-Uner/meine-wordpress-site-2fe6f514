@@ -63,6 +63,17 @@ function hu_prepare_event_demo( $preempt, $query ) {
 }
 add_filter( 'pre_handle_404', 'hu_prepare_event_demo', 10, 2 );
 
+/**
+ * Adresse des Entwurfs „Die Tafel“, wahlweise mit Anzeigenmotiv und Fassung.
+ *
+ * @param array<string, string> $args Bereits geprüfte Parameter.
+ * @return string
+ */
+function hu_event_tafel_url( $args = [] ) {
+	$url = home_url( '/la-cocina/tafel/' );
+	return $args ? add_query_arg( $args, $url ) : $url;
+}
+
 /** @return string */
 function hu_event_demo_template() {
 	return get_stylesheet_directory() . '/template-event-demo.php';

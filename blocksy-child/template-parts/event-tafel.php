@@ -1,6 +1,6 @@
 <?php
 /**
- * Entwurf „Die Tafel“: Event-Landingpage La Cocina Berlin als eigenständiges Dokument.
+ * Entwurf „Die Tafel“, Fassung 2 bei Kerzenlicht: Event-Landingpage La Cocina Berlin als eigenständiges Dokument.
  * Wird nur von template-event-berlin.php nach der Passwortprüfung geladen. Sendet nichts.
  *
  * @package Blocksy_Child
@@ -105,8 +105,8 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
 @media(max-width:860px){.fragen summary{font-size:24px;text-wrap:balance}.navi [role=status]{min-height:0}}@media(min-width:561px) and (max-width:860px){.held .voll img,.voll img,.dazw img{height:440px}}@media(max-width:560px){.rollen li{display:block;padding:15px 0 16px}.rollen li:before{display:none}.rollen span{display:block;font-size:var(--g3);margin-top:2px}}
 .voll{background:none}.inn{padding-inline:calc(var(--in) + 34px)}@media(max-width:1100px) and (min-width:861px){.inn{padding-inline:48px}}@media(max-width:860px){.inn{padding-inline:20px}}
 @media(max-width:700px){.nb{white-space:normal}}
-.kopf{position:absolute;z-index:3;left:0;right:0;top:0}
-.start{position:relative;height:min(calc(100svh - 58px),64vw);min-height:600px;color:var(--tuch);z-index:2}.start picture{position:absolute;inset:0;overflow:hidden}.start picture:after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(transparent,var(--aub))}.start img{object-position:50% 100%}
+.kopf{position:absolute;z-index:3;left:0;right:0;top:44px}
+.start{position:relative;height:min(calc(100svh - 102px),64vw);min-height:600px;color:var(--tuch);z-index:2}.start picture{position:absolute;inset:0;overflow:hidden}.start picture:after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(transparent,var(--aub))}.start img{object-position:50% 100%}
 .start h1{position:absolute;z-index:2;left:0;right:0;top:clamp(78px,11.5svh,112px);text-align:center;font-size:clamp(48px,min(6.6vw,11.2svh),100px);max-width:13.2em;margin:auto;padding:0 24px;line-height:1}
 .start .karte{position:absolute;left:50%;bottom:-46px;width:min(700px,calc(100% - 52px));margin-left:max(-350px,calc(-50% + 26px));padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:26px;align-items:end;outline-offset:-9px;box-shadow:0 24px 60px rgba(0,0,0,.45)}.start .karte .knopf{margin:0;width:auto;padding-inline:34px}.start .karte input{padding:4px 0}
 .aufkarte{position:absolute;left:0;top:0;width:296px;height:133px;transform-origin:0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1613;opacity:0;transition:opacity .4s;overflow:hidden;pointer-events:none}.aufkarte.an{opacity:.92}.aufkarte span{font:400 60px/1.1 Caslon,serif;white-space:nowrap}
@@ -120,6 +120,7 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
 @media(max-width:860px){.held .heldt{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:52px;padding-bottom:40px}.zug{height:230px}.teller i{width:48px;height:48px;margin:-4px auto 2px}.runde .o b{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.plaetze i{opacity:1;transform:none!important}}
 </style></head><body>
+<?php require __DIR__ . '/event-tafel-wechsel.php'; ?>
 <header class="kopf"><a href="#oben"><b>La Cocina</b></a><nav><a href="#platz" data-cta="kopf">Anfragen</a></nav></header>
 <section class="start seite" id="oben">
  <picture><source media="(max-width:700px)" srcset="<?php echo esc_url( $hu_img . 'held-hoch.webp' ); ?>" width="1080" height="1816"><img src="<?php echo esc_url( $hu_img . 'held-breit.webp' ); ?>" alt="Lange weiß gedeckte Tafel bei Kerzenlicht. Vorn stehen Tischkarten für Chef und Azubi nebeneinander, gegenüber ist ein Platz mit roter Serviette frei." width="2400" height="1440" fetchpriority="high"></picture>
