@@ -16,6 +16,7 @@ function hu_event_demo_routes() {
 	return [
 		'la-cocina'        => 'template-event-demo.php',
 		'la-cocina/berlin' => 'template-event-berlin.php',
+		'la-cocina/tafel'  => 'template-event-berlin.php',
 	];
 }
 

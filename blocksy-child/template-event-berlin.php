@@ -1,6 +1,7 @@
 <?php
 /**
- * Geschützter Entwurf: Event-Landingpage La Cocina Berlin.
+ * Geschützte Entwürfe der Event-Landingpage La Cocina Berlin.
+ * Beide Adressen teilen sich das Passwort. Der Zugang gilt je Adresse.
  *
  * @package Blocksy_Child
  */
@@ -12,7 +13,10 @@ $submitted = 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' );
 $given     = $submitted && is_string( $_POST['event_password'] ?? null ) ? trim( wp_unslash( $_POST['event_password'] ) ) : '';
 
 /* Das Anzeigenmotiv bleibt über die Passwortabfrage hinweg erhalten. */
-$hu_target = home_url( '/la-cocina/berlin/' );
+$hu_tafel  = 'la-cocina/tafel' === get_query_var( 'pagename' );
+$hu_part   = $hu_tafel ? 'event-tafel' : 'event-berlin';
+$hu_url    = home_url( $hu_tafel ? '/la-cocina/tafel/' : '/la-cocina/berlin/' );
+$hu_target = $hu_url;
 $hu_motiv  = is_string( $_GET['motiv'] ?? null ) ? sanitize_key( wp_unslash( $_GET['motiv'] ) ) : '';
 if ( in_array( $hu_motiv, [ 'teams', 'agentur', 'feier' ], true ) ) {
 	$hu_target = add_query_arg( [ 'motiv' => $hu_motiv ], $hu_target );
@@ -25,7 +29,7 @@ if ( $submitted && hu_event_berlin_password_ok( $given ) ) {
 		hu_event_berlin_token( $hu_expires ),
 		[
 			'expires'  => $hu_expires,
-			'path'     => (string) wp_parse_url( home_url( '/la-cocina/berlin/' ), PHP_URL_PATH ),
+			'path'     => (string) wp_parse_url( $hu_url, PHP_URL_PATH ),
 			'secure'   => is_ssl(),
 			'httponly' => true,
 			'samesite' => 'Lax',
@@ -36,8 +40,8 @@ if ( $submitted && hu_event_berlin_password_ok( $given ) ) {
 }
 
 if ( current_user_can( 'manage_options' ) || hu_event_berlin_has_access() ) {
-	require __DIR__ . '/template-parts/event-berlin.php';
+	require __DIR__ . '/template-parts/' . $hu_part . '.php';
 	return;
 }
 
-require __DIR__ . '/template-parts/event-berlin-gate.php';
+require __DIR__ . '/template-parts/' . $hu_part . '-gate.php';
