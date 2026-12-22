@@ -8,8 +8,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$hu_base = get_stylesheet_directory_uri();
-$hu_img  = $hu_base . '/assets/img/la-cocina-berlin/';
+$submitted = $submitted ?? false;
+$hu_target = $hu_target ?? home_url( '/la-cocina/berlin/' );
+$hu_base   = get_stylesheet_directory_uri();
+$hu_img    = $hu_base . '/assets/img/la-cocina-berlin/';
 ?>
 <!doctype html>
 <html lang="de">
