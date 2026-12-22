@@ -89,7 +89,7 @@ function hu_event_guest_password() {
  * @return string
  */
 function hu_event_berlin_hash() {
-	return defined( 'HU_EVENT_BERLIN_HASH' ) ? (string) HU_EVENT_BERLIN_HASH : '$2y$12$kN3v/UbVY9YvbFKBoieo7uqMp/7LeU4g9xJNKvYR9D00k7kW7/xPO';
+	return defined( 'HU_EVENT_BERLIN_HASH' ) ? (string) HU_EVENT_BERLIN_HASH : '$2y$12$tJumXma7DDn.IV46U9znJ.vH3u9IY92GcxRTrg6EeQgmOzHTNKJ4u';
 }
 
 /**
