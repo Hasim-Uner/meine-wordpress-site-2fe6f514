@@ -1,12 +1,14 @@
 <?php
 /**
  * Bildfolgen aus Blender, an das Scrollen gebunden, für beide Fassungen: Laden, Mischen und der Wurf aus der Pfanne.
- * Wird mitten im Skript geladen. Erwartet dort $, $$ und RUHIG sowie $hu_img in PHP.
+ * Wird mitten im Skript geladen. Erwartet dort $, $$ und RUHIG.
  *
  * @package Blocksy_Child
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$hu_img = get_stylesheet_directory_uri() . '/assets/img/la-cocina-tafel/';
 ?>
 const FAHRT=!RUHIG&&'createImageBitmap'in window&&!(navigator.connection&&navigator.connection.saveData),WEG='<?php echo esc_url( $hu_img . 'fahrt/' ); ?>';
 const klemm=(v,a=0,b=1)=>v<a?a:v>b?b:v,weich=(a,b,v)=>{v=klemm((v-a)/(b-a));return v*v*(3-2*v)};
