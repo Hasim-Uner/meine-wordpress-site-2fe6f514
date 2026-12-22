@@ -34,7 +34,7 @@ get_header();
 			<p class="gegenstand" id="technical-seo-start-title">Vor dem Auftrag</p>
 			<h2 class="kopf leise">Erst der Befund, dann der Festpreis.</h2>
 			<p>Sie schicken die Website-Adresse und beschreiben das Problem. Wir grenzen die betroffenen Seiten, Prüffragen und nötigen Zugänge ein.</p>
-			<p><strong>SEO-Befund für <?php echo esc_html( hu_seo_finding_price( true ) ); ?>.</strong> Schriftlich, mit betroffenen URLs, Nachweis und Priorität. <?php echo esc_html( hu_credit_sentence( HU_SEO_FINDING_PRICE ) ); ?> Die Korrekturen bekommen einen Festpreis nach Befund.</p>
+			<p><strong>SEO-Befund für <?php echo esc_html( hu_seo_finding_price( true ) ); ?>.</strong> Schriftlich, mit betroffenen URLs, Nachweis und Priorität. Beauftragen Sie innerhalb von <?php echo esc_html( (string) HU_CREDIT_WINDOW_DAYS ); ?> Tagen Korrekturen ab dem doppelten Befundpreis, wird der Befund angerechnet. Die Korrekturen bekommen einen Festpreis nach Befund.</p>
 			<a class="tun" href="<?php echo esc_url( $request_url ); ?>" data-track-action="technical_seo_request_hero" data-track-category="lead_gen" data-track-section="technical_seo_intro">SEO-Projekt anfragen <span aria-hidden="true">→</span></a>
 			<p class="seo-angebot-hinweis">Mit dem Absenden fragen Sie eine Zusammenarbeit an. Eine Prüfung beginnt erst nach Beauftragung.</p>
 		</aside>
