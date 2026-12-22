@@ -421,3 +421,98 @@ for (const [width, date, day, week] of [
     expect(requests).toEqual([]);
   });
 }
+
+for (const width of [320, 1120]) {
+  test('Geschäftsführung · vom Firmenabend zur nächsten Anzeige bei ' + width, async ({ page }) => {
+    const requests = [];
+    page.on('request', (request) => requests.push(request.url()));
+    await openDemo(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const press = (name) => field(name).press('Enter');
+    await page.locator('[data-channel="ad"]').press('Space');
+    for (const step of [
+      'forward',
+      'forward',
+      'forward',
+      'forward',
+      'decide',
+      'decide',
+      'online',
+      'team',
+      'forward',
+      'bill',
+      'deposit',
+      'forward',
+      'review',
+    ])
+      await press(step);
+    await expect(field('review-title')).toBeFocused();
+    await expect(field('capacity')).toContainText('75 %');
+    await expect(field('invest')).toBeDisabled();
+    await field('proof').press('Space');
+    await expect(field('invest')).toBeDisabled();
+    await field('slots').press('Space');
+    await expect(field('order-price')).toHaveText('300 €');
+    await expect(field('yield')).toHaveText('2 von 12 gebucht · 16,7 %');
+    await press('invest');
+    await expect(field('brief-title')).toContainText('Freitag, 19. März');
+    await expect(field('brief-note')).toContainText('je 150 €');
+    await expect(field('used')).toHaveText('600 €');
+    await expect(field('planned')).toHaveText('300 €');
+    await expect(field('left')).toHaveText('600 €');
+    await page.locator('.allocation summary').press('Enter');
+    await expect(field('invest')).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await press('hold');
+    await expect(field('left')).toHaveText('900 €');
+    await expect(field('variants')).toBeHidden();
+    await press('invest');
+    await press('resume');
+    await expect(field('berlin-due')).toHaveText('800 €');
+    await press('compare');
+    await page.locator('.evening').nth(3).press('Space');
+    await press('plan-ads');
+    await expect(field('status')).toHaveText('Keine freien Abende');
+    await expect(field('planned')).toHaveText('0 €');
+    await expect(field('invest')).toBeDisabled();
+    await expect(field('variants')).toBeHidden();
+    expect(requests).toEqual([]);
+  });
+}
+
+test('Berlin-Test · keine Aufträge, zu teure Anfragen und Budgetgrenzen', async ({ page }) => {
+  await openDemo(page, 390);
+  const field = (name) => page.locator('#hu-ed-' + name);
+  await page.locator('[data-v="2"]').press('Enter');
+  await field('proof').check();
+  await field('slots').check();
+  await field('orders').press('Home');
+  await expect(field('order-price')).toHaveText('–');
+  await expect(field('status')).toHaveText('Anfragen nachfassen');
+  await expect(field('invest')).toBeDisabled();
+  await field('orders').press('End');
+  await field('count').press('ArrowLeft');
+  await expect(field('won')).toHaveText('11');
+  await expect(field('status')).toHaveText('Werbung pausieren');
+  await field('count').press('Home');
+  await expect(field('orders')).toBeDisabled();
+  await expect(field('won')).toHaveText('0');
+  await expect(field('invest')).toBeDisabled();
+  await field('count').press('End');
+  await field('orders').press('ArrowRight');
+  await expect(field('status')).toHaveText('Qualität prüfen');
+  await field('budget').press('End');
+  await expect(field('status')).toHaveText('Budget ausgeschöpft');
+  await expect(field('left')).toHaveText('0 €');
+  await expect(field('invest')).toBeDisabled();
+  await field('budget').press('ArrowLeft');
+  await field('count').press('ArrowLeft');
+  await field('count').press('ArrowLeft');
+  await field('invest').press('Enter');
+  await expect(field('planned')).toHaveText('50 €');
+  await expect(field('brief-note')).toContainText('je 25 €');
+  await expect(field('left')).toHaveText('0 €');
+  await field('proof').uncheck();
+  await expect(field('planned')).toHaveText('0 €');
+  await expect(field('invest')).toBeDisabled();
+});
