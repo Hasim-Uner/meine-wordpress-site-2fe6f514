@@ -105,7 +105,7 @@ $offer_rows = [
 
 $deeper_links = [
 	[ 'title' => 'Server-Side-Tracking B2B', 'url' => home_url( '/server-side-tracking-b2b/' ) ],
-	[ 'title' => 'Anfrage- und Auftragskosten berechnen', 'url' => home_url( '/solar-leads-kosten-studie/#cpo' ) ],
+	[ 'title' => 'Anfrage- und Auftragskosten berechnen', 'url' => home_url( '/solar-leads-kaufen-alternative/#kosten' ) ],
 	[ 'title' => 'Der eigene Anfrageweg im Betrieb', 'url' => home_url( '/solar-waermepumpen-leadgenerierung/#strecke' ) ],
 	[ 'title' => 'Portal-Leads vs. eigenes System', 'url' => home_url( '/solar-leads-kaufen-alternative/#vergleich' ) ],
 ];

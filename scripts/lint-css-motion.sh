@@ -70,7 +70,6 @@ BASELINE_REDUCED_MOTION=(
   "deep-dive.css"
   "footer-cta.css"
   "single.css"
-  "waermepumpen-leads.css"
 )
 
 failures=0

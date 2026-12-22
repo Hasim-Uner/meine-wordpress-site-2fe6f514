@@ -80,10 +80,10 @@ reset_site( [ 7 => 'uber-mich' ] );
 $log = request();
 check( in_array( 'rename:hasim-uener', $log, true ) && ! in_array( 'insert:hasim-uener', $log, true ), 'legacy slug renamed instead of inserted' );
 
-reset_site( [ 9 => 'waermepumpen-leads' ] );
-$GLOBALS['site']['meta'][9]['_wp_page_template'] = 'page-waermepumpen-leads.php';
+reset_site( [ 9 => 'solar-leads-kaufen-alternative' ] );
+$GLOBALS['site']['meta'][9]['_wp_page_template'] = 'page-solar-leads-kaufen-alternative.php';
 $log = request();
-check( ! in_array( 'insert:waermepumpen-leads', $log, true ) && count_prefix( $log, 'template:' ) === $pages - 1, 'existing page with correct template left untouched' );
+check( ! in_array( 'insert:solar-leads-kaufen-alternative', $log, true ) && count_prefix( $log, 'template:' ) === $pages - 1, 'existing page with correct template left untouched' );
 
 reset_site( [ 12 => 'case-study-solar-leadgenerierung' ] );
 $GLOBALS['site']['meta'][12]['_wp_page_template'] = 'page-e3-new-energy.php';

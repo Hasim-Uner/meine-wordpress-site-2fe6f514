@@ -683,7 +683,8 @@
 	color: var(--stempel);
 }
 
-.hu-buy .hu-buy__model-card h3 {
+.hu-buy .hu-buy__model-card h3,
+.hu-buy .hu-buy__model-card h4 {
 	margin: 0 0 0.7rem;
 	font-size: clamp(1.2rem, 2vw, 1.55rem);
 	color: var(--tinte);
@@ -694,6 +695,26 @@
 	font-size: 0.96rem;
 	line-height: 1.65;
 	color: var(--grau);
+}
+
+.hu-buy .hu-buy__providers {
+	margin-top: clamp(3rem, 7vw, 5rem);
+	scroll-margin-top: 6rem;
+}
+
+.hu-buy .hu-buy__providers .hu-buy__model-card {
+	min-height: 0;
+}
+
+.hu-buy .hu-buy__model-card .hu-buy__provider-model {
+	margin: -0.35rem 0 0.8rem;
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: var(--stempel);
+}
+
+.hu-buy .hu-buy__quality-grid + .hu-buy__section-lead {
+	margin-top: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 .hu-buy .hu-buy__provider-nav {

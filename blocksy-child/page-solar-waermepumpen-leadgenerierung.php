@@ -317,10 +317,21 @@ $implementation_steps = [
 // Nach der Frage sortiert, die dahintersteckt — nicht nach Kategorie.
 // Wer sucht, sucht eine Antwort, keine Rubrik.
 $references = [
-	[ 'f' => 'Was kostet eine Anfrage und ein gewonnener Auftrag?', 'z' => 'CPL, Vertriebszeit und Kosten mit Ihren Zahlen rechnen', 'url' => home_url( '/solar-leads-kosten-studie/' ) ],
+	[ 'f' => 'Was kostet eine Anfrage und ein gewonnener Auftrag?', 'z' => 'CPL, Vertriebszeit und Kosten mit Ihren Zahlen rechnen', 'url' => home_url( '/solar-leads-kaufen-alternative/#kosten' ) ],
 	[ 'f' => 'Zukaufen oder einen eigenen Anfrageweg aufbauen?', 'z' => 'Beschaffung, Eigentum und Qualitätskriterien vergleichen', 'url' => home_url( '/solar-leads-kaufen-alternative/' ) ],
-	[ 'f' => 'Was braucht der Wärmepumpen-Vertrieb vor dem Rückruf?', 'z' => 'Bestandsheizung, Gebäude und Projekthorizont', 'url' => home_url( '/waermepumpen-leads/' ) ],
-	[ 'f' => 'Wie werden Gewerbe-PV-Projekte vor einem Termin geprüft?', 'z' => 'Technische Substanz und Entscheidungsrollen im B2B', 'url' => home_url( '/b2b-solar-leads/' ) ],
+	[ 'f' => 'Was braucht der Wärmepumpen-Vertrieb vor dem Rückruf?', 'z' => 'Bestandsheizung, Gebäude und Projekthorizont', 'url' => home_url( '/solar-leads-kaufen-alternative/#waermepumpe' ) ],
+	[ 'f' => 'Was ist von Checkfox oder Aroundhome zu halten?', 'z' => 'Portal-Mechanik, Vertragsfragen und Kosten pro Auftrag', 'url' => home_url( '/solar-leads-kaufen-alternative/#anbieter' ) ],
+];
+
+// ── Gewerbe-PV (seit 2026-12-22 aus /b2b-solar-leads/) ─────────
+// Die 50.000 € sind die eigene Fit-Schwelle, keine Marktstudie. Der PV-
+// Referenzfall ist kein Gewerbe-Pilot; hier stehen deshalb keine Fallzahlen.
+$gewerbe_criteria = [
+	[ 't' => 'Projektwert ab etwa 50.000 €', 's' => 'Eigene Fit-Schwelle: Darunter ist ein vollständiges Gewerbe-Anfragesystem meist nicht der erste wirtschaftliche Hebel.' ],
+	[ 't' => 'Technische Substanz', 's' => 'Dachfläche, Anschlussleistung, Trafostation und Nutzungsprofil müssen vor dem Vertriebsgespräch belastbar einzuordnen sein.' ],
+	[ 't' => 'Entscheidungsrollen', 's' => 'Die Anfrage zeigt, wer fachlich prüft, wer Budget freigibt und wer den Vertrag verantwortet. Eine Kontaktperson ist noch kein Buying-Center.' ],
+	[ 't' => 'Investitionspfad', 's' => 'Budgetrahmen, Zeithorizont und nächster interner Beschluss gehören in die Vorqualifizierung, nicht in ein spätes Nachfassgespräch.' ],
+	[ 't' => 'Gekaufte PV-Termine prüfen', 's' => 'Ein voller Kalender ist noch keine Pipeline. Prüfen Sie bei Terminierungs-Dienstleistern, welche dieser Angaben vor dem Termin vorliegen und wer die Kriterien festlegt.' ],
 ];
 
 // ── Abschluss: Protokollzeile ──────────────────────────────────
@@ -1070,6 +1081,14 @@ get_header();
 		</section>
 
 							</div>
+						</details>
+						<details class="solar-vertiefung" data-solar-disclosure id="gewerbe">
+							<summary><span>Gewerbe-PV: Projekte vor dem Termin prüfen<small>Hallendach, Speicher und PPA mit längeren Entscheidungswegen</small></span><span class="solar-detail-plus" aria-hidden="true">+</span></summary>
+							<div class="solar-vertiefung-inhalt"><div class="solar-detail-block solar-fragen-liste">
+								<?php foreach ( $gewerbe_criteria as $item ) : ?>
+								<article><h3><?php echo esc_html( $item['t'] ); ?></h3><p><?php echo esc_html( $item['s'] ); ?></p></article>
+								<?php endforeach; ?>
+							</div></div>
 						</details>
 						<details class="solar-vertiefung" data-solar-disclosure id="aufbau">
 							<summary><span>Wie wird Ihr Anfrageweg aufgebaut?<small>Vom Marktcheck bis zur geprüften Übergabe</small></span><span class="solar-detail-plus" aria-hidden="true">+</span></summary>

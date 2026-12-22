@@ -340,12 +340,8 @@ function hu_get_forced_singular_seo_map() {
 				'description' => sprintf( 'Leadgenerierung für Photovoltaik und Wärmepumpe: eigene qualifizierte Anfragen statt geteilter Portal-Leads. Marktcheck plus Case Study: %s weniger CPL.', $e3_cpl_reduction ),
 			],
 			'solar-leads-kaufen-alternative' => [
-				'title'       => 'Photovoltaik & Solar Leads kaufen? Alternative ohne Portale',
-				'description' => 'Vergleichen Sie gekaufte Solar-Leads und eigene Anfragen von der Vorqualifizierung bis zum Auftrag. Prüfen Sie Übergabe, Vertriebsaufwand und Kosten.',
-			],
-			'waermepumpen-leads' => [
-				'title'       => 'Wärmepumpen Leads kaufen? Alternative ohne Portale',
-				'description' => sprintf( 'Wärmepumpen-Leads kaufen oder eigene Anfragen aufbauen? Portal-Leads gehen an mehrere Betriebe und schließen selten ab. Case Study: %s weniger CPL.', $e3_cpl_reduction ),
+				'title'       => 'Solar- & Wärmepumpen-Leads kaufen: Kosten & Alternative',
+				'description' => 'PV- und Wärmepumpen-Leads kaufen oder eigene Anfragen gewinnen? Anbieter einordnen, Kosten pro Auftrag mit eigenen Zahlen rechnen, Qualität prüfen.',
 			],
 			// Query-Owner "landingpage erstellen lassen" (docs/seo/query-ownership.csv).
 			// Preis aus dem Kanon, damit Snippet und Seite denselben Betrag nennen.
@@ -403,20 +399,6 @@ function hu_get_forced_singular_seo_map() {
 				'title'       => 'Core Web Vitals in WordPress: LCP, INP & CLS optimieren',
 				'description' => 'So messen Sie Ladezeit, Reaktionsfähigkeit und Layoutstabilität in WordPress mit Feld- und Labordaten und prüfen, welche Optimierung wirkt.',
 			],
-			// GSC, 90 Tage (02.09.–02.12.2026): 873 Impressionen, 0 Klicks insgesamt.
-			// "pv termine b2b": 91 Impressionen auf Ø-Position 3,3, 0 Klicks.
-			// 90 Tage bis 05.08.2026: 148 Impressionen auf Pos. 7,95, ebenfalls ohne Klick.
-			// Das Snippet greift den Kauf-Intent auf und verspricht eine Qualitätsprüfung
-			// wie bei den Einordnungen zu Checkfox und Aroundhome.
-			// Zuständig nur für Gewerbe-PV. "Photovoltaik Leads" gehört der Solar-Money-Page.
-			'b2b-solar-leads' => [
-				'title'       => 'PV-Termine B2B kaufen: Qualität prüfen, Alternative kennen',
-				'description' => 'Gekaufte Gewerbe-PV-Termine prüfen: welche Angaben vorab vorliegen müssen, woran schwache Termine erkennbar sind und wann ein eigener Anfrageweg trägt.',
-			],
-			'solar-leads-kosten-studie' => [
-				'title'       => 'Solar-Leads Kosten: CPL & Kosten pro Auftrag',
-				'description' => 'Solar-Leads-Kosten mit eigenen Zahlen berechnen: CPL, Abschlussquote, Vertriebszeit und Gesamtkosten für Photovoltaik- und Wärmepumpen-Anfragen.',
-			],
 			// Groesste ungenutzte Chance der Domain: 315 Impressionen auf Pos. 8,4
 			// (GSC 28d 2026-07-30) bei 1 Klick. Der alte Titel stellte die Query nur
 			// als Frage zurueck und setzte "fuer Betriebe" als Filter davor — beides
@@ -438,18 +420,6 @@ function hu_get_forced_singular_seo_map() {
 			'aroundhome-solar-einordnung' => [
 				'title'       => 'Aroundhome Kosten & Erfahrungen für Handwerker im Check',
 				'description' => 'Was kostet Aroundhome für Solar- und SHK-Betriebe wirklich? Erfahrungen einordnen, 4 Vertragsfragen prüfen und Kosten pro Auftrag selbst berechnen.',
-			],
-			'wattfox-solar-leads-einordnung' => [
-				'title'       => 'Wattfox Erfahrungen für Solarteure: Lead-Kosten & Verteilung',
-				'description' => 'Wattfox für Solarteure eingeordnet: Prüfen Sie, wie Anfragen verteilt werden, welche Konditionen im Vertrag stehen und was ein gewonnener Auftrag kostet.',
-			],
-			'daa-photovoltaik-leads-einordnung' => [
-				'title'       => 'DAA Photovoltaik-Leads: Kosten, Qualität & Verteilung',
-				'description' => 'DAA-Leads für Solarteure eingeordnet: Was die PV-Spezialisierung bringt und wie Sie Vorqualifizierung, Verteilung und Kosten pro Auftrag prüfen.',
-			],
-			'leadfluss-pv-leads-einordnung' => [
-				'title'       => 'Leadfluss für Solarteure: Video, Anfragen & Datenzugriff',
-				'description' => 'Wie Leadfluss mit regionalen Videos Anfragen gewinnt und was Solarteure zu Werbekonto, Landingpage und Kundendaten vorab klären sollten.',
 			],
 			'design-ist-mehr-als-aesthetik' => [
 				'description' => 'Wie Form den Blick lenkt, Orientierung schafft und Entscheidungen prägt. Ein Essay über Ästhetik und Funktion im Design von Websites und Interfaces.',
@@ -857,9 +827,6 @@ function hu_get_solar_seo_subpage_paths() {
 	if ( null === $cache ) {
 		$cache = [
 			trailingslashit( '/solar-leads-kaufen-alternative' ),
-			trailingslashit( '/waermepumpen-leads' ),
-			trailingslashit( '/b2b-solar-leads' ),
-			trailingslashit( '/solar-leads-kosten-studie' ),
 		];
 	}
 
@@ -925,6 +892,13 @@ function hu_get_noindex_follow_slugs() {
 		'kunden-gewinnen-solarteure',
 		'cost-per-lead-photovoltaik',
 		'qualifizierte-pv-anfragen',
+		// Second solar consolidation on 2026-12-22 (pages and provider posts).
+		'b2b-solar-leads',
+		'solar-leads-kosten-studie',
+		'waermepumpen-leads',
+		'wattfox-solar-leads-einordnung',
+		'daa-photovoltaik-leads-einordnung',
+		'leadfluss-pv-leads-einordnung',
 		'alle-loesungen',
 		'alle-loesungen-im-detail',
 		'anfrage',

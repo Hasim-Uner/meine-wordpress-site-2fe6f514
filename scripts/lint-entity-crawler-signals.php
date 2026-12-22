@@ -383,12 +383,15 @@ $scenarios = [
 	[ '/kunden-gewinnen-solarteure/', '', '', '', false, home_url( '/solar-waermepumpen-leadgenerierung/' ) ],
 	[ '/lead-funnel-solar', 'utm_source=linkedin', '', '', false, home_url( '/solar-waermepumpen-leadgenerierung/?utm_source=linkedin#strecke' ) ],
 	[ '/eigene-leadgenerierung-vs-portale/', '', '', '', false, home_url( '/solar-leads-kaufen-alternative/#vergleich' ) ],
-	[ '/cost-per-lead-photovoltaik/', '', '', '', false, home_url( '/solar-leads-kosten-studie/#cpo' ) ],
+	[ '/cost-per-lead-photovoltaik/', '', '', '', false, home_url( '/solar-leads-kaufen-alternative/#kosten' ) ],
 	[ '/qualifizierte-pv-anfragen/', '', '', '', false, home_url( '/solar-leads-kaufen-alternative/#qualitaet' ) ],
 	[ '/', 'page_id=42&utm_source=mail', 'lead-funnel-solar', '', false, home_url( '/solar-waermepumpen-leadgenerierung/?utm_source=mail#strecke' ) ],
-	[ '/old-solar-template/', 'pagename=old&gclid=abc', '', 'page-cost-per-lead-photovoltaik.php', false, home_url( '/solar-leads-kosten-studie/?gclid=abc#cpo' ) ],
+	[ '/old-solar-template/', 'pagename=old&gclid=abc', '', 'page-cost-per-lead-photovoltaik.php', false, home_url( '/solar-leads-kaufen-alternative/?gclid=abc#kosten' ) ],
 	[ '/solar-leads-kaufen-alternative/', '', 'solar-leads-kaufen-alternative', 'page-eigene-leadgenerierung-vs-portale.php', false, null ],
-	[ '/solar-leads-kosten-studie/', '', 'solar-leads-kosten-studie', '', false, null ],
+	[ '/solar-leads-kosten-studie/', '', '', '', false, home_url( '/solar-leads-kaufen-alternative/#kosten' ) ],
+	[ '/b2b-solar-leads/', 'utm_source=mail', '', '', false, home_url( '/solar-waermepumpen-leadgenerierung/?utm_source=mail#gewerbe' ) ],
+	[ '/wattfox-solar-leads-einordnung/', '', '', '', false, home_url( '/solar-leads-kaufen-alternative/#anbieter' ) ],
+	[ '/aroundhome-solar-einordnung/', '', '', '', false, null ],
 ];
 foreach ( $scenarios as $i => [ $path, $query, $slug, $template, $front, $expected ] ) {
 	$_SERVER['REQUEST_URI'] = $path . ( $query ? '?' . $query : '' );

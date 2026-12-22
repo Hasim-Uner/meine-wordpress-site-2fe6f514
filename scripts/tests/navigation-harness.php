@@ -27,7 +27,7 @@ function nav_test_contexts() {
 		'tracking'      => [ 'path' => '/ga4-tracking-setup/', 'front' => false, 'page' => 'ga4-tracking-setup', 'template' => '' ],
 		'server_side'   => [ 'path' => '/server-side-tracking-b2b/', 'front' => false, 'page' => 'server-side-tracking-b2b', 'template' => 'page-server-side-tracking-b2b.php' ],
 		'case_study'    => [ 'path' => '/case-study-solar-leadgenerierung/', 'front' => false, 'page' => 'case-study-solar-leadgenerierung', 'template' => '' ],
-		'solar_cluster' => [ 'path' => '/b2b-solar-leads/', 'front' => false, 'page' => 'b2b-solar-leads', 'template' => 'page-b2b-solar-leads.php' ],
+		'solar_cluster' => [ 'path' => '/solar-leads-kaufen-alternative/', 'front' => false, 'page' => 'solar-leads-kaufen-alternative', 'template' => 'page-solar-leads-kaufen-alternative.php' ],
 		'references'    => [ 'path' => '/referenzen/', 'front' => false, 'page' => 'referenzen', 'template' => 'page-referenzen.php' ],
 		'webdesign'     => [ 'path' => '/webdesign-hannover/', 'front' => false, 'page' => 'webdesign-hannover', 'template' => 'page-webdesign-hannover.php' ],
 		'woocommerce'   => [ 'path' => '/woocommerce-agentur-hannover/', 'front' => false, 'page' => 'woocommerce-agentur-hannover', 'template' => 'page-woocommerce-agentur-hannover.php' ],

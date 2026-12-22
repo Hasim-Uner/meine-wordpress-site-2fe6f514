@@ -215,11 +215,6 @@ function nexus_get_llms_txt_sections() {
 					'description' => 'Für einen mittelständischen PV-Installationsbetrieb wurden Landingpages, Formular, Browser- und Server-Tracking sowie das CRM verbunden. Qualifizierte Anfragen und Abschlüsse gingen als Signale aus dem CRM zurück an die Werbekonten. Die Fallstudie beschreibt den Verlauf und die Grenzen der Auswertung.',
 				],
 				[
-					'label'       => 'Solar-Leads-Kosten: CPL und Kosten pro Auftrag',
-					'url'         => $urls['solar_leads_cost_study'] ?? home_url( '/solar-leads-kosten-studie/' ),
-					'description' => 'Kostenleitfaden für Photovoltaik- und Wärmepumpen-Anfragen: CPL, Vertriebszeit, Abschlussquote und Berechnung mit eigenen Zahlen. Keine pauschalen Anbieterpreise oder Amortisationszusage.',
-				],
-				[
 					'label'       => 'Haşim Üner',
 					'url'         => $urls['about'] ?? home_url( '/hasim-uener/' ),
 					'description' => 'Personenprofil des Betreibers: Arbeitsweise und fachliche Kompetenz.',
@@ -230,18 +225,16 @@ function nexus_get_llms_txt_sections() {
 			'heading' => 'Solar- und Wärmepumpen-Cluster',
 			'links'   => [
 				[
-					'label'       => 'Photovoltaik & Solar Leads kaufen – Alternative',
+					'label'       => 'Solar- und Wärmepumpen-Leads kaufen – Kosten und Alternative',
 					'url'         => $urls['solar_leads_alternative'] ?? home_url( '/solar-leads-kaufen-alternative/' ),
-					'description' => 'Intercept-Page für Kauf-Suchintent: Lead-Anbieter einordnen und eigene Anfragesysteme als Alternative bewerten.',
+					'description' => 'Ratgeber für Kauf-Suchintent bei Photovoltaik und Wärmepumpe: Kosten pro Auftrag mit eigenen Zahlen rechnen, Wattfox, DAA, Leadfluss, Checkfox und Aroundhome einordnen, Leadqualität prüfen und eigene Anfragesysteme als Alternative bewerten.',
 				],
 				// Aufnahmekriterium fuer die Provider-Markteinordnungen: nur die
 				// Beitraege mit eigenem Entscheidungs- und Rechenlayer stehen hier.
 				// Aroundhome und Checkfox tragen den CPO-Rechner auf Basis eigener
 				// Betriebswerte und gelten auch in scripts/smoke-live.sh als
-				// Money-Routen. Die uebrigen drei (Wattfox, DAA, Leadfluss) sind
-				// Markteinordnungen ohne eigene Rechengrundlage und bleiben ueber
-				// /blog/ und die Sitemap auffindbar — llms.txt ist ein Routen-Index,
-				// kein Abzug des gesamten Bestands.
+				// Money-Routen. Wattfox, DAA und Leadfluss sind seit 2026-12-22 als
+				// Abschnitt #anbieter im Ratgeber gebuendelt.
 				[
 					'label'       => 'Aroundhome Kosten für Handwerker',
 					'url'         => home_url( '/aroundhome-solar-einordnung/' ),
@@ -251,16 +244,6 @@ function nexus_get_llms_txt_sections() {
 					'label'       => 'Checkfox für Solar- und Wärmepumpen-Betriebe',
 					'url'         => home_url( '/checkfox-solar-waermepumpe-einordnung/' ),
 					'description' => 'Portal-Mechanik, Vertragsprüfung und Kosten-Logik für Solar- und Wärmepumpen-Betriebe, mit CPO-Rechner auf Basis eigener Betriebswerte.',
-				],
-				[
-					'label'       => 'Wärmepumpen Leads kaufen – Alternative',
-					'url'         => home_url( '/waermepumpen-leads/' ),
-					'description' => 'Intercept-Page für Wärmepumpen-Lead-Kauf und eigenes Anfragesystem als Alternative.',
-				],
-				[
-					'label'       => 'B2B Solar Leads für Gewerbe',
-					'url'         => home_url( '/b2b-solar-leads/' ),
-					'description' => 'Anfragesysteme für gewerbliche Photovoltaik-Projekte mit Buying-Center-Funnel und langen Sales-Zyklen.',
 				],
 			],
 		],

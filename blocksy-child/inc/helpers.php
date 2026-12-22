@@ -605,17 +605,17 @@ function nexus_get_primary_public_url_map() {
 			home_url( '/solar-leads-kaufen-alternative/' )
 		),
 		'solar_leads_cost_study' => nexus_get_page_url(
-			[ 'solar-leads-kosten-studie' ],
-			home_url( '/solar-leads-kosten-studie/' )
-		),
+			[ 'solar-leads-kaufen-alternative' ],
+			home_url( '/solar-leads-kaufen-alternative/' )
+		) . '#kosten',
 		'solar_leads_tco'      => nexus_get_page_url(
 			[ 'solar-leads-kaufen-alternative' ],
 			home_url( '/solar-leads-kaufen-alternative/' )
 		) . '#vergleich',
 		'solar_cpl'            => nexus_get_page_url(
-			[ 'solar-leads-kosten-studie' ],
-			home_url( '/solar-leads-kosten-studie/' )
-		) . '#cpo',
+			[ 'solar-leads-kaufen-alternative' ],
+			home_url( '/solar-leads-kaufen-alternative/' )
+		) . '#kosten',
 		'solar_funnel'         => nexus_get_page_url(
 			[ 'solar-waermepumpen-leadgenerierung' ],
 			home_url( '/solar-waermepumpen-leadgenerierung/' )
@@ -1530,28 +1530,10 @@ function nexus_get_provisioned_pages() {
 			'template' => 'page-solar-leads-kaufen-alternative.php',
 		],
 		[
-			'slug'     => 'waermepumpen-leads',
-			'title'    => 'Wärmepumpen Leads – Alternative: eigenes Anfragesystem',
-			'excerpt'  => 'Intercept-Landingpage für Suchintent „Wärmepumpen Leads kaufen": Argumentation für eigene Anfragesysteme statt Portal-Leads.',
-			'template' => 'page-waermepumpen-leads.php',
-		],
-		[
-			'slug'     => 'solar-leads-kosten-studie',
-			'title'    => 'Solar-Leads-Kosten: CPL und Kosten pro Auftrag',
-			'excerpt'  => 'Kosten pro Solar-Anfrage und Auftrag: CPL, Abschlussquote, Vertriebszeit und Berechnung mit eigenen Zahlen.',
-			'template' => 'page-solar-leads-kosten-studie.php',
-		],
-		[
 			'slug'     => 'server-side-tracking-b2b',
 			'title'    => 'Server-Side Tracking für B2B-Leadgenerierung',
 			'excerpt'  => 'Server-Side Tracking auf eigenem Server: GA4, Meta CAPI, Consent Mode v2 für B2B-Anfragesysteme.',
 			'template' => 'page-server-side-tracking-b2b.php',
-		],
-		[
-			'slug'     => 'b2b-solar-leads',
-			'title'    => 'B2B Solar Leads – gewerbliche Photovoltaik-Anfragesysteme',
-			'excerpt'  => 'Anfragesysteme für gewerbliche Photovoltaik, Speicher und PPA. Buying-Center-tauglicher Funnel statt B2C-Mengen-Leads.',
-			'template' => 'page-b2b-solar-leads.php',
 		],
 		[
 			'slug'     => 'landingpage-erstellen-lassen',
@@ -1732,14 +1714,23 @@ add_action( 'init', 'nexus_maybe_ensure_case_study_page', 27 );
 function nexus_get_consolidated_solar_redirect_map() {
 	$energy_url  = nexus_get_energy_systems_url();
 	$compare_url = home_url( '/solar-leads-kaufen-alternative/' );
-	$cost_url    = home_url( '/solar-leads-kosten-studie/' );
 
 	return [
+		// Erste Konsolidierung 2026-10-14.
 		'/kunden-gewinnen-solarteure/'        => $energy_url,
 		'/lead-funnel-solar/'                => $energy_url . '#strecke',
 		'/eigene-leadgenerierung-vs-portale/' => $compare_url . '#vergleich',
-		'/cost-per-lead-photovoltaik/'        => $cost_url . '#cpo',
+		'/cost-per-lead-photovoltaik/'        => $compare_url . '#kosten',
 		'/qualifizierte-pv-anfragen/'         => $compare_url . '#qualitaet',
+		// Zweite Konsolidierung 2026-12-22 (GSC 19.09.-19.12.2026: zusammen
+		// 4 Klicks). Gewerbe-PV geht in die Hauptseite, Kosten, Waermepumpe und
+		// die kleinen Anbieter-Einordnungen in den Ratgeber.
+		'/b2b-solar-leads/'                   => $energy_url . '#gewerbe',
+		'/solar-leads-kosten-studie/'         => $compare_url . '#kosten',
+		'/waermepumpen-leads/'                => $compare_url . '#waermepumpe',
+		'/wattfox-solar-leads-einordnung/'    => $compare_url . '#anbieter',
+		'/daa-photovoltaik-leads-einordnung/' => $compare_url . '#anbieter',
+		'/leadfluss-pv-leads-einordnung/'     => $compare_url . '#anbieter',
 	];
 }
 
@@ -2092,7 +2083,6 @@ function nexus_should_hide_footer_primary_cta() {
 		'page-solar-waermepumpen-leadgenerierung.php',
 		'page-solar-leads-kaufen-alternative.php',
 		'page-server-side-tracking-b2b.php',
-		'page-b2b-solar-leads.php',
 		'page-whitelabel-retainer.php',
 	];
 
@@ -2119,7 +2109,6 @@ function nexus_should_hide_footer_primary_cta() {
 			'website-fuer-solar-und-waermepumpen-anbieter',
 			'solar-leads-kaufen-alternative',
 			'server-side-tracking-b2b',
-			'b2b-solar-leads',
 			'loesungen',
 		]
 	);
@@ -2244,7 +2233,6 @@ function nexus_force_energy_systems_route_template( $template ) {
 		'solar-waermepumpen-leadgenerierung'             => get_stylesheet_directory() . '/page-solar-waermepumpen-leadgenerierung.php',
 		'solar-leads-kaufen-alternative'                 => get_stylesheet_directory() . '/page-solar-leads-kaufen-alternative.php',
 		'server-side-tracking-b2b'                       => get_stylesheet_directory() . '/page-server-side-tracking-b2b.php',
-		'b2b-solar-leads'                                => get_stylesheet_directory() . '/page-b2b-solar-leads.php',
 	];
 
 	foreach ( $route_templates as $slug => $forced_template ) {

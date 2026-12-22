@@ -209,7 +209,7 @@ function hu_funnel_door_link( array $door, array $args = [] ) {
 }
 
 /**
- * Return the slugs of the portal assessments (Checkfox, Aroundhome, Wattfox, DAA).
+ * Return the slugs of the portal assessments (Checkfox, Aroundhome).
  *
  * Wer eine dieser Einordnungen liest, kauft heute Portal-Anfragen: der Kopf
  * zeigt dort den Sofortkontakt statt des Marktchecks.
@@ -220,8 +220,6 @@ function hu_funnel_portal_post_slugs() {
 	return [
 		'checkfox-solar-waermepumpe-einordnung',
 		'aroundhome-solar-einordnung',
-		'wattfox-solar-leads-einordnung',
-		'daa-photovoltaik-leads-einordnung',
 	];
 }
 
@@ -267,7 +265,6 @@ function hu_funnel_reader_dossier( $post_slug = '' ) {
 	$overrides = [
 		'aroundhome-solar-einordnung'           => 'leadgenerierung',
 		'checkfox-solar-waermepumpe-einordnung' => 'leadgenerierung',
-		'wattfox-solar-leads-einordnung'        => 'leadgenerierung',
 		'wordpress-ttfb-google-ads-ladezeit'    => 'wordpress-performance',
 		'server-side-tracking-gtm'              => 'tracking',
 		'server-side-tracking-kosten'           => 'tracking',

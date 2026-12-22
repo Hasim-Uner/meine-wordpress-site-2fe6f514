@@ -157,189 +157,6 @@ Wenn Sie prüfen möchten, ob sich ein eigenes Anfragesystem für Ihren Solar-, 
 MD,
 		],
 		[
-			'title'            => 'Wattfox Erfahrungen für Solarteure: Leads, Kosten und Markteinordnung',
-			'slug'             => 'wattfox-solar-leads-einordnung',
-			'seo_title'        => 'Wattfox Erfahrungen & Kosten: Einordnung für Solarteure',
-			'seo_description'  => 'Wattfox aus Anbietersicht: was Erfahrungs-Suchen beantworten müssen, wie die Lead-Kosten-Logik funktioniert und wann eigene Anfragesysteme stärker sind.',
-			'excerpt'          => 'Wattfox aus Solarteur-Sicht eingeordnet: Erfahrungs-Recherche, Verteilungslogik, Kosten pro Auftrag, Reaktionszeit und die Ownership-Frage.',
-			'tags'             => [ 'Solar Leads', 'Wattfox', 'Photovoltaik', 'Lead-Anbieter', 'Markteinordnung' ],
-			'markdown_content' => <<<'MD'
-> Dieser Beitrag ist eine eigene, anbieterunabhängige Markteinordnung für Solar- und SHK-Betriebe. Er ist kein Erfahrungsbericht, keine Rechtsberatung und keine abschließende Bewertung einzelner Vertragsbedingungen. Alle Angaben beruhen auf öffentlich zugänglichen Informationen. Markenrechte verbleiben bei den jeweiligen Inhabern.
-
-# Wattfox Erfahrungen für Solarteure: Leads, Kosten und Markteinordnung
-
-## Kernthese
-
-Wattfox gehört zu den marktbekannten Lead-Anbietern im deutschen Photovoltaik-Segment. Wer den Anbieter wirtschaftlich einordnen will, sollte drei Dimensionen prüfen: **Verteilungsmodell**, **Preisstruktur** und **Reaktionszeit-Anforderung**.
-
-Die eigentliche strategische Frage lautet nicht nur: “Wie teuer ist ein Datensatz?” Sondern: Entsteht daraus eine eigene Kundenbeziehung oder bleibt der Betrieb dauerhaft abhängig von gemieteten Anfragen?
-
-## Wer sucht das?
-
-- Solarteure, die vor einem Vertragsabschluss **Wattfox-Erfahrungen, Lead-Kosten und Seriosität** recherchieren
-- Geschäftsführer von Solarteur-Betrieben, die akut Anfrage-Volumen suchen
-- Vertriebsleiter, die ihre aktuellen Lead-Quellen evaluieren
-- Marketing-Verantwortliche im SHK-/PV-Mittelstand, die Portal-Leads mit eigenen Anfragesystemen vergleichen
-- Inhaber, die Lead-Miete gegen eigene Anfrage-Infrastruktur abwägen
-
-## Wattfox-Erfahrungen: die richtige Frage aus Anbietersicht
-
-Öffentliche Bewertungsplattformen zeigen zu Wattfox – wie zu allen großen Lead-Anbietern – ein gemischtes Bild aus Endkunden-, Mitarbeiter- und Betriebs-Perspektiven. Diese Bewertungen beantworten aber selten die Frage, die für einen Fachbetrieb wirtschaftlich zählt: **Was kostet mich ein gewonnener Auftrag über diesen Kanal – und was bleibt davon im eigenen Betrieb?**
-
-Statt Einzelrezensionen zu gewichten, sollten Solarteure drei Dinge prüfen, bevor sie Leads kaufen: die Verteilungslogik des konkreten Vertrags, die eigene Reaktionsfähigkeit innerhalb von Minuten und die Rechnung Cost per Auftrag statt Cost per Lead. Die folgenden Abschnitte liefern genau dafür das Raster.
-
-## Was kosten Wattfox-Leads?
-
-Konkrete Preise ergeben sich aus dem individuellen Vertrag und lassen sich seriös nur dort klären. Wirtschaftlich relevant ist der Preis pro Auftrag: Anfragepreis geteilt durch Ihre Abschlussquote, dazu die Vertriebszeit je Anfrage. Diese Rechnung gehört vor jede Registrierung, mit Ihren eigenen Zahlen.
-
-## Wie das Modell funktioniert (Markteinordnung)
-
-Lead-Portale wie Wattfox sammeln Endkunden-Interessenten über eigene Marketing-Kanäle (typischerweise SEO, Google Ads, Vergleichsformulare) und verkaufen die Datensätze an angeschlossene Fachbetriebe. Es gibt grundsätzlich zwei Varianten:
-
-- **Geteilte Datensätze**: Eine Anfrage wird an mehrere Fachbetriebe parallel verkauft. Niedrigerer Stückpreis, höherer Wettbewerb pro Endkunde.
-- **Exklusive Datensätze**: Eine Anfrage wird nur an einen Fachbetrieb weitergegeben. Höherer Stückpreis, weniger Wettbewerb pro Endkunde.
-
-Welches Modell ein konkreter Anbieter fährt, lässt sich nur durch den Vertrag im Einzelfall klären. Entscheidend ist aber nicht der Stückpreis, sondern der Cost per Auftrag nach Reaktionszeit, Abschlussquote und Marge.
-
-## Drei Bewertungs-Dimensionen
-
-### 1. Verteilungslogik
-
-Die zentrale Frage lautet: An wie viele Fachbetriebe wird derselbe Datensatz parallel verkauft? Je stärker ein Lead geteilt wird, desto mehr verschiebt sich die Anfrage in Richtung Reaktions- und Angebotswettbewerb. Das kann Abschlussquoten belasten, auch wenn die ursprüngliche Anfrage grundsätzlich interessant ist.
-
-### 2. Preisstruktur
-
-Der reine Stückpreis ist nur die halbe Wahrheit. Wirtschaftlich relevant ist der Preis pro Auftrag: Anfragepreis geteilt durch Ihre Abschlussquote, dazu die Vertriebszeit je Anfrage. Diese Rechnung gehört vor jede Registrierung, mit Ihren eigenen Zahlen.
-
-### 3. Reaktionszeit
-
-Bei geteilten Datensätzen entscheidet die Reaktionszeit häufig über den ersten Vertrauensvorsprung. Das setzt einen Vertrieb voraus, der innerhalb von Minuten reagieren kann und nicht erst nach Stunden nachfasst.
-
-### 4. Ownership der Anfrage-Strecke
-
-Wenn Reichweite, Formular, Datenbasis und Optimierung beim Anbieter liegen, bleibt der Betrieb abhängig. Das ist nicht automatisch falsch, aber es ist ein anderes Modell als ein eigener Anfragekanal. Wer langfristig Margen stabilisieren will, sollte prüfen, welche Daten, Landingpages und Learnings im eigenen Betrieb bleiben.
-
-## Warnsignale, auf die Solarteure achten sollten
-
-- **Datensätze ohne Region oder Heizart**: schwer sauber zu qualifizieren
-- **Leads mit deutlicher Verzögerung** zwischen Anfrage und Übergabe
-- **Generische Interessens-Anfragen** ohne erkennbaren Kaufintent
-- **Unklare Trennung zwischen exklusiven und geteilten Anfragen**
-- **Kein Zugriff auf Kampagnen- und Abschlussdaten**, die zur Verbesserung nötig wären
-
-## Alternative: Eigene Anfrage-Infrastruktur
-
-Die [Solar-Fallstudie](/case-study-solar-leadgenerierung/) zeigt den Aufbau eigener Landingpages, Vorqualifizierung, Tracking und CRM-Anbindung. Dort sind Gesamtleadzahl, Besucher-zu-Lead-Conversion und Abschlussquote der vorqualifizierten CRM-Leads mit ihren jeweiligen Bezugsgrößen dokumentiert.
-
-Das ist kein allgemeines Versprechen. Es zeigt aber den Unterschied zwischen Lead-Miete und Ownership: Bei einer eigenen Infrastruktur verbessert jeder Lernzyklus das eigene Betriebs-Asset.
-
-## Wann das Portal-Modell trotzdem Sinn ergibt
-
-In drei Situationen können Portal-Leads übergangsweise sinnvoll sein:
-
-1. **Kurzfristiger Engpass**: Auslastungslücke im Vertrieb, die in zwei Wochen geschlossen sein soll
-2. **Markteintritt ohne Marke**: neue Region, in der noch keine eigene Sichtbarkeit aufgebaut ist
-3. **Validierung**: Erprobung einer neuen Zielgruppe oder eines neuen Produkts vor dem Aufbau eigener Strecken
-
-Als alleinige Dauerstrategie ist Portal-Lead-Einkauf im 2026er Markt für PV/Wärmepumpe riskant. Eine ausführliche Gegenüberstellung finden Sie im [CAPEX-vs-OPEX-Vergleich: Portal-Leads gegen eigenes Anfragesystem](/solar-leads-kaufen-alternative/#vergleich).
-
-## Nächster Schritt: Solar-Marktcheck
-
-Wenn Sie prüfen möchten, ob Ihr Betrieb wirtschaftlich besser mit Portal-Leads, einer Mischstrategie oder einem eigenen Anfragesystem fährt, starten Sie den Marktcheck mit Fit-Entscheid.
-
-→ [Solar-Marktcheck starten](/solar-waermepumpen-leadgenerierung/#marktcheck)
-MD,
-		],
-		[
-			'title'            => 'DAA Photovoltaik Leads: Markteinordnung des Branchen-Portal-Modells',
-			'slug'             => 'daa-photovoltaik-leads-einordnung',
-			'seo_title'        => 'DAA Leads: Erfahrungen, Kosten & Einordnung für Solarteure',
-			'seo_description'  => 'DAA Leads aus Solarteur-Sicht: Spezialisierung, Verteilungslogik, Kosten pro Auftrag und die Alternative durch eigene Anfragesysteme.',
-			'excerpt'          => 'Sachliche Markteinordnung zu DAA im PV-Segment: Spezialisierung, Vorqualifizierung, Verteilungsmodell und Ownership-Frage.',
-			'tags'             => [ 'Solar Leads', 'DAA', 'Photovoltaik', 'Lead-Anbieter', 'Erneuerbare Energien' ],
-			'markdown_content' => <<<'MD'
-> Dieser Beitrag ist eine eigene, anbieterunabhängige Markteinordnung für Solar- und SHK-Betriebe. Er ist kein Erfahrungsbericht, keine Rechtsberatung und keine abschließende Bewertung einzelner Vertragsbedingungen. Alle Angaben beruhen auf öffentlich zugänglichen Informationen. Markenrechte verbleiben bei den jeweiligen Inhabern.
-
-# DAA Photovoltaik Leads: Markteinordnung des Branchen-Portal-Modells
-
-## Kernthese
-
-DAA gilt als spezialisierter Lead-Anbieter für **Erneuerbare Energien** im deutschen Markt mit Schwerpunkt auf Photovoltaik und Wärmepumpe. Wer das Modell wirtschaftlich einordnen will, sollte vier Dimensionen prüfen: **Spezialisierung**, **Verteilungslogik**, **Cost per Auftrag** und **Ownership der Datenbasis**.
-
-Der Vorteil eines spezialisierten Branchen-Portals liegt in der thematischen Nähe. Die zentrale Frage bleibt aber: Baut der Betrieb damit eigene Nachfrage-Kompetenz auf oder bleibt er von fremder Reichweite und fremder Datenbasis abhängig?
-
-## Wer sucht das?
-
-- Geschäftsführer von Solarteur-Betrieben, die einen branchenspezifischen Lead-Anbieter evaluieren
-- Vertriebsleiter, die ihre aktuellen Lead-Quellen gegenüberstellen
-- Marketing-Verantwortliche im PV-/SHK-Mittelstand, die Branchen-Portale mit Vergleichsportalen vergleichen
-- Inhaber, die branchenspezifische Lead-Quellen mit eigener Anfrage-Infrastruktur vergleichen
-
-## Wie das Branchen-Portal-Modell funktioniert
-
-Branchenspezialisierte Lead-Anbieter sammeln Endkunden-Interessenten gezielt über themenbezogene Inhalte wie Förderrechner, Kostenrechner oder Anlagen-Konfiguratoren und leiten die Datensätze an angeschlossene Fachbetriebe weiter. Mögliche Vorteile gegenüber generischen Vergleichsportalen:
-
-- Endkunden kommen mit höherem Themen-Verständnis
-- Vorqualifizierung oft technisch tiefer (Dachfläche, Heizart, EEG-Status)
-- Inhaltliche Reichweite ist im jeweiligen Segment hoch
-
-Mögliche Nachteile gegenüber eigenen, exklusiven Strecken:
-
-- Datensätze können je nach Modell an mehrere Fachbetriebe verteilt werden
-- Preisspanne pro Stück liegt im marktüblichen Bereich und muss gegen Abschlussquote gerechnet werden
-- Markenwirkung und Datenbasis verbleiben überwiegend beim Portal
-
-## Drei Bewertungs-Dimensionen
-
-### 1. Spezialisierung als Vorteil
-
-Ein Branchen-Portal kann besser qualifizierte Anfragen liefern als ein generisches Vergleichsportal, weil der Endkunde bereits durch einen themenspezifischen Trichter gegangen ist. Ob sich das positiv auf die Abschlussquote auswirkt, hängt aber von Übergabegeschwindigkeit, technischer Tiefe und Vertriebsprozess ab.
-
-### 2. Mehrfachverkauf relativiert den Vorteil
-
-Sobald derselbe Datensatz an mehrere Fachbetriebe verteilt wird, entsteht wieder Angebots- und Reaktionswettbewerb. Die höhere thematische Qualifizierung kann dann durch Wettbewerbsdruck relativiert werden.
-
-### 3. Cost per Auftrag (CPO) prüfen
-
-Wirtschaftlich relevant ist der Preis pro Auftrag: Anfragepreis geteilt durch Ihre Abschlussquote, dazu die Vertriebszeit je Anfrage. Diese Rechnung gehört vor jede Registrierung, mit Ihren eigenen Zahlen.
-
-Bei geteilten Datensätzen kann ein fachlich guter Lead trotzdem teuer werden, wenn Reaktionsdruck, parallele Angebote und Vertriebsaufwand die Abschlussquote senken. Deshalb sollte jeder Lead-Kanal nicht nur nach CPL, sondern nach CPO, Marge und Vertriebszeit bewertet werden.
-
-### 4. Ownership und Asset Drift
-
-Ein spezialisierter Anbieter kann ein guter Kanal sein. Strategisch bleibt aber entscheidend, ob Website, Tracking, Zielgruppen-Learnings und CRM-Daten im Betrieb bleiben. Ohne eigene Datenbasis verbessert jeder Optimierungszyklus vor allem den externen Kanal, nicht das eigene Anfrage-Asset. Genau hier entsteht Asset Drift: Budget fließt in Nachfrage, aber der langfristige Wertaufbau findet nicht im eigenen Unternehmen statt.
-
-## Warnsignale, auf die Solarteure achten sollten
-
-- **Lange Lieferzeit** zwischen Endkundenklick und Anfrage-Eingang
-- **Fehlende technische Vorqualifizierung** (Dachfläche, Heizart)
-- **Mengen-Verträge** ohne Qualitätsgarantie
-- **Generische Endkunden-Anfragen** ohne erkennbaren Kaufintent
-- **Unklare Exklusivität** des Datensatzes
-- **Kein Zugriff auf Performance- und Abschlussdaten**
-
-## Die strategische Alternative: Ownership statt Lead-Miete
-
-Die [Solar-Fallstudie](/case-study-solar-leadgenerierung/) zeigt den Aufbau eigener Landingpages, Vorqualifizierung, Tracking und CRM-Anbindung. Dort sind Gesamtleadzahl, Besucher-zu-Lead-Conversion und Abschlussquote der vorqualifizierten CRM-Leads mit ihren jeweiligen Bezugsgrößen dokumentiert.
-
-Das ist kein allgemeines Versprechen, sondern ein Beleg für den Unterschied zwischen gemieteter Nachfrage und eigener Anfrage-Infrastruktur: Die Marke, die Daten und die Optimierung bleiben beim Betrieb.
-
-## Wann das Branchen-Portal trotzdem Sinn ergibt
-
-- **Ergänzung** zu einer funktionierenden eigenen Strecke (Volumen-Boost)
-- **Kurzfristige Auslastungslücke** beim Vertrieb
-- **Validierung** einer neuen Region oder eines neuen Produkts
-
-Als alleinige Lead-Quelle ist auch das Branchen-Portal-Modell riskant, wenn keine eigene Strecke parallel aufgebaut wird. Die ausführliche System-Gegenüberstellung finden Sie in der [Qualität und Eigentum: Portal-Leads vs. eigener Anfrageweg](/solar-leads-kaufen-alternative/#vergleich).
-
-## Nächster Schritt: Solar-Marktcheck
-
-Wenn Sie prüfen möchten, ob branchenspezialisierte Portale, eine Mischstrategie oder ein eigenes Anfragesystem für Ihren Betrieb wirtschaftlich sinnvoller sind, starten Sie den Marktcheck mit Fit-Entscheid.
-
-→ [Solar-Marktcheck starten](/solar-waermepumpen-leadgenerierung/#marktcheck)
-MD,
-		],
-		[
 			'title'            => 'Checkfox für Solar- und Wärmepumpen-Betriebe: Seriosität, Mechanik und Markteinordnung',
 			'slug'             => 'checkfox-solar-waermepumpe-einordnung',
 			'seo_title'        => 'Checkfox Erfahrungen: Ist das Portal seriös für Betriebe?',
@@ -385,7 +202,7 @@ Breite Vergleichsportale bündeln Endkunden-Nachfrage über viele Produktkategor
 
 Wirtschaftlich relevant ist der Preis pro Auftrag: Anfragepreis geteilt durch Ihre Abschlussquote, dazu die Vertriebszeit je Anfrage. Diese Rechnung gehört vor jede Registrierung, mit Ihren eigenen Zahlen. Gerade beim beratungsintensiven Heizungstausch kommt die Qualifizierungsarbeit (Bestandsheizung, Gebäude, Fördersituation) oft nachgelagert auf den Betrieb zu.
 
-Wie diese Rechnung für Wärmepumpen-Anfragen im Detail aussieht, zeigt die Seite [Wärmepumpen-Leads kaufen – die Alternative](/waermepumpen-leads/); für Photovoltaik-Anfragen die Seite [Photovoltaik & Solar Leads kaufen – die Alternative](/solar-leads-kaufen-alternative/).
+Wie diese Rechnung für Photovoltaik- und Wärmepumpen-Anfragen im Detail aussieht, zeigt der Ratgeber [Solar- und Wärmepumpen-Leads kaufen – die Alternative](/solar-leads-kaufen-alternative/#kosten).
 
 ## Warnsignale, auf die Betriebe achten sollten
 
@@ -412,88 +229,6 @@ Als alleinige Dauerstrategie bleibt das Modell riskant: fremde Reichweite, fremd
 ## Nächster Schritt: Solar-Marktcheck
 
 Wenn Sie prüfen möchten, ob Portal-Leads, eine Mischstrategie oder ein eigenes Anfragesystem für Ihren Solar-, Wärmepumpen- oder Speicherbetrieb wirtschaftlicher ist, starten Sie den Marktcheck mit Fit-Entscheid.
-
-→ [Solar-Marktcheck starten](/solar-waermepumpen-leadgenerierung/#marktcheck)
-MD,
-		],
-		[
-			'title'            => 'Leadfluss für Solarteure: Markteinordnung des regionalen Videomarketing-Modells',
-			'slug'             => 'leadfluss-pv-leads-einordnung',
-			'seo_title'        => 'Leadfluss PV-Leads: Markteinordnung',
-			'seo_description'  => 'Leadfluss PV-Leads: regionales Videomarketing, Eigenmarken-Effekt, Ownership-Frage und wirtschaftliche Einordnung.',
-			'excerpt'          => 'Sachliche Einordnung des regionalen Videomarketing-Modells am Beispiel Leadfluss: Markenwirkung, Exklusivität, Datenbesitz und eigene Infrastruktur.',
-			'tags'             => [ 'Solar Leads', 'Leadfluss', 'Photovoltaik', 'Regionalmarketing', 'Videomarketing' ],
-			'markdown_content' => <<<'MD'
-> Dieser Beitrag ist eine eigene, anbieterunabhängige Markteinordnung für Solar- und SHK-Betriebe. Er ist kein Erfahrungsbericht, keine Rechtsberatung und keine abschließende Bewertung einzelner Vertragsbedingungen. Alle Angaben beruhen auf öffentlich zugänglichen Informationen. Markenrechte verbleiben bei den jeweiligen Inhabern.
-
-# Leadfluss für Solarteure: Markteinordnung des regionalen Videomarketing-Modells
-
-## Kernthese
-
-Leadfluss positioniert sich abseits der klassischen Lead-Portal-Logik: statt Datensätze aus zentralen Vergleichsformularen zu verteilen, werden Anfragen über **regional produzierte Werbevideos im Namen des Fachbetriebs** erzeugt. Damit liegt das Modell strukturell näher an der Eigenmarken-Logik als am klassischen Lead-Brokerage.
-
-Für Solarteure ist das strategisch interessanter als reine Lead-Miete, weil die Anfrage stärker unter der eigenen Marke entsteht. Die wichtigste Prüf-Frage bleibt trotzdem: Gehört die Anfrage-Strecke dauerhaft dem Betrieb oder bleibt sie operativ beim Dienstleister?
-
-## Wer sucht das?
-
-- Solarteure, die regional Sichtbarkeit aufbauen wollen, ohne komplettes eigenes Marketing-Team
-- Vertriebsleiter, die zwischen Portal-Leads und einer Eigenmarken-Strategie abwägen
-- Marketing-Verantwortliche, die regionale Videoproduktion als Lead-Quelle prüfen
-- Inhaber, die Agenturleistung und eigene Anfrage-Infrastruktur sauber trennen wollen
-
-## Wie das regionale Videomarketing-Modell funktioniert
-
-Im Unterschied zu zentralen Vergleichsportalen arbeitet das regionale Videomarketing-Modell vereinfacht mit:
-
-- Werbevideos im Namen und Branding des einzelnen Fachbetriebs
-- Schaltung dieser Videos in einer regional definierten Zielgruppe
-- Anfragen, die stärker unter dem Markennamen des Fachbetriebs entstehen
-
-Das kann strukturelle Vorteile gegenüber klassischen Portalen haben:
-
-- **Markenwirkung beim Fachbetrieb** – der Endkunde assoziiert die Anfrage mit dem Solarteur, nicht mit einem Portal
-- **Faktische Exklusivität** – die Anfrage landet nicht parallel bei drei Wettbewerbern
-- **Regionale Steuerbarkeit** – Region und Zielgruppe sind definiert
-
-## Drei Bewertungs-Dimensionen
-
-### 1. Markeneffekt
-
-Da die Anfragen stärker unter dem eigenen Branding kommen, kann sich Wiedererkennung aufbauen. Das ist der wichtigste Vorteil gegenüber klassischen Lead-Portalen, bei denen der Endkunde seine erste Beziehung meist zur Plattform aufbaut.
-
-### 2. Ownership der Strecke
-
-Wem gehören Landingpage, Werbe-Account, Tracking, Zielgruppen-Learnings und CRM-Anbindung? Wenn zentrale Bestandteile beim Dienstleister liegen, entsteht ein Kündigungsrisiko: Der Anfrage-Strom kann wegbrechen, obwohl die Marke im Markt gelernt hat.
-
-### 3. Skalierbarkeit
-
-Regionale Videokampagnen sind im Volumen durch Region, Angebot und Zielgruppe begrenzt. Für überregional skalierende Betriebe muss das Modell entsprechend multipliziert und sauber gemessen werden.
-
-## Warnsignale, auf die Solarteure achten sollten
-
-- **Kein Zugriff auf den Werbe-Account** – Ownership-Frage offen
-- **Kein Zugriff auf Tracking-/CRM-Daten** – Datenbasis bleibt außerhalb des Betriebs
-- **Pauschal-Verträge ohne Volumen-Klausel** – wirtschaftliches Risiko liegt beim Fachbetrieb
-- **Generische Video-Templates** – Markenwirkung reduziert
-- **Keine dokumentierte Übergabe** von Kampagnenstruktur, Learnings und Anfrageprozess
-
-## Alternative: Eigene Anfrage-Infrastruktur in vollständigem Eigentum
-
-Der nächstgrößere Schritt vom regionalen Videomarketing-Modell ist der Aufbau eines vollständig eigenen Anfragesystems: eigene Money Page, eigener Werbe-Account, eigene Tracking-Strecke, eigenes CRM und eigene Vorqualifizierung. Vorteil: Code, Daten und Strecke bleiben dauerhaft im Betrieb.
-
-Die [Solar-Fallstudie](/case-study-solar-leadgenerierung/) zeigt den Aufbau eigener Landingpages, Vorqualifizierung, Tracking und CRM-Anbindung. Dort sind Gesamtleadzahl, Besucher-zu-Lead-Conversion und Abschlussquote der vorqualifizierten CRM-Leads mit ihren jeweiligen Bezugsgrößen dokumentiert.
-
-## Wann das Videomarketing-Modell trotzdem Sinn ergibt
-
-- **Erstaufbau einer regionalen Sichtbarkeit** ohne eigenes Marketing-Team
-- **Übergangsphase** während des Aufbaus eigener Anfrage-Strecken
-- **Volumen-Booster** in definierten Regionen
-
-Strategisch lohnt es sich, parallel zum Videomarketing-Vertrag die eigene Infrastruktur aufzubauen, damit die Strecke langfristig im Eigentum des Betriebs liegt. Den Systemvergleich finden Sie in der [Asset-Eigentum-Analyse: Portal-Leads vs. eigene Anfrage-Strecke](/solar-leads-kaufen-alternative/#vergleich).
-
-## Nächster Schritt: Solar-Marktcheck
-
-Wenn Sie prüfen möchten, welches Modell für Ihren Betrieb regional und wirtschaftlich am besten passt – Videomarketing-Dienstleister, eigene Infrastruktur oder eine Mischform –, starten Sie den Marktcheck mit Fit-Entscheid.
 
 → [Solar-Marktcheck starten](/solar-waermepumpen-leadgenerierung/#marktcheck)
 MD,
@@ -953,7 +688,7 @@ function hu_maybe_migrate_provider_editor_claims() {
 
 	try {
 		$failed = false;
-		foreach ( [ 'wattfox-solar-leads-einordnung', 'daa-photovoltaik-leads-einordnung', 'leadfluss-pv-leads-einordnung' ] as $slug ) {
+		foreach ( hu_get_retired_solar_provider_post_slugs() as $slug ) {
 			$id = hu_lead_provider_find_post_id_by_slug( $slug );
 			if ( ! $id ) {
 				continue;
@@ -986,3 +721,47 @@ function hu_maybe_migrate_provider_editor_claims() {
 	}
 }
 add_action( 'init', 'hu_maybe_migrate_provider_editor_claims', 45 );
+
+/**
+ * Provider posts merged into the buying guide on 2026-12-22.
+ *
+ * Their paths redirect via nexus_get_consolidated_solar_redirect_map(); the
+ * posts themselves stay in the editor as drafts so nothing is deleted.
+ *
+ * @return array<int, string>
+ */
+function hu_get_retired_solar_provider_post_slugs() {
+	return [ 'wattfox-solar-leads-einordnung', 'daa-photovoltaik-leads-einordnung', 'leadfluss-pv-leads-einordnung' ];
+}
+
+/**
+ * Move the retired provider posts to draft once, so archives, feeds and
+ * related-post lists stop listing them. The 301 works on the path and does not
+ * depend on the post status.
+ *
+ * @return void
+ */
+function hu_maybe_retire_solar_provider_posts() {
+	$option = 'hu_solar_provider_posts_retired';
+	if ( wp_installing() || wp_doing_ajax() || wp_doing_cron() || '2026-12-22' === get_option( $option ) ) {
+		return;
+	}
+
+	$failed = false;
+	foreach ( hu_get_retired_solar_provider_post_slugs() as $slug ) {
+		$id = hu_lead_provider_find_post_id_by_slug( $slug );
+		if ( ! $id || 'publish' !== get_post_status( $id ) ) {
+			continue;
+		}
+		$result = wp_update_post( [ 'ID' => $id, 'post_status' => 'draft' ], true );
+		if ( is_wp_error( $result ) || ! $result ) {
+			$failed = true;
+			error_log( '[HU Solar Konsolidierung] ' . $slug . ' – Entwurf setzen fehlgeschlagen' );
+		}
+	}
+
+	if ( ! $failed ) {
+		update_option( $option, '2026-12-22', false );
+	}
+}
+add_action( 'init', 'hu_maybe_retire_solar_provider_posts', 46 );

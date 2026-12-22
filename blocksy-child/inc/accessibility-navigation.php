@@ -121,9 +121,6 @@ add_action( 'wp_head', 'hu_output_homepage_stable_font_faces', 99 );
  */
 function hu_get_skip_link_target_id() {
 	$primary_templates = [
-		'page-waermepumpen-leads.php',
-		'page-solar-leads-kosten-studie.php',
-		'page-b2b-solar-leads.php',
 		'page-solar-leads-kaufen-alternative.php',
 		'page-server-side-tracking-b2b.php',
 	];

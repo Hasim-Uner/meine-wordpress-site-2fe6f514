@@ -155,7 +155,7 @@ header "Energy Proof Scope"
 # Gewerbe-PV dürfen ihn verlinken, aber seine Ergebniskennzahlen nicht als
 # segmentspezifischen Proof laden oder ausgeben.
 proof_scope_hits=""
-for f in "$THEME/page-waermepumpen-leads.php" "$THEME/page-b2b-solar-leads.php"; do
+for f in "$THEME/page-solar-leads-kaufen-alternative.php" "$THEME/page-solar-waermepumpen-leadgenerierung.php"; do
   [[ -f "$f" ]] || continue
   found="$(grep -nE 'hu_e3_canon|\$e3_(canon|metrics|case_label|lead_count|sales_conversion|conv_uplift|conv_before|cpl_reduction|cpl_before|cpl_after|timeframe)' "$f" 2>/dev/null || true)"
   [[ -n "$found" ]] && proof_scope_hits+="${found/#/$f:}"$'\n'

@@ -799,10 +799,9 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
 
 
 - **Energie-Cluster** (`.hu-intercept`, Pfade in
-  `hu_get_solar_seo_subpage_paths()`): `/solar-leads-kaufen-alternative/`,
-  `/waermepumpen-leads/`, `/b2b-solar-leads/` und
-  `/solar-leads-kosten-studie/`. Fünf frühere Inhalte sind auf diese Owner
-  und die Hauptseite konzentriert (Entscheidung 2026-10-14). Primärziel ist
+  `hu_get_solar_seo_subpage_paths()`): `/solar-leads-kaufen-alternative/`.
+  Elf frühere Inhalte sind auf diesen Ratgeber und die Hauptseite
+  konzentriert (Entscheidungen 2026-10-14 und 2026-12-22). Primärziel ist
   der Marktcheck; Byline, Breadcrumb- und Service-Schema über Helper in
   `inc/seo-meta.php`.
 - **Nachweise:** `/case-study-solar-leadgenerierung/` ist die Fallstudie; sie
@@ -1249,7 +1248,7 @@ weiterführenden Links liegen auf drei bestehenden Zielseiten:
 | `/kunden-gewinnen-solarteure/` | `/solar-waermepumpen-leadgenerierung/` |
 | `/lead-funnel-solar/` | `/solar-waermepumpen-leadgenerierung/#strecke` |
 | `/eigene-leadgenerierung-vs-portale/` | `/solar-leads-kaufen-alternative/#vergleich` |
-| `/cost-per-lead-photovoltaik/` | `/solar-leads-kosten-studie/#cpo` |
+| `/cost-per-lead-photovoltaik/` | `/solar-leads-kosten-studie/#cpo` (seit 2026-12-22 direkt `/solar-leads-kaufen-alternative/#kosten`) |
 | `/qualifizierte-pv-anfragen/` | `/solar-leads-kaufen-alternative/#qualitaet` |
 
 `nexus_get_consolidated_solar_redirect_map()` ist die Routingquelle. Der
@@ -1275,6 +1274,37 @@ und Conversion vor das Energie-Dossier; die Chronik bleibt chronologisch.
 Live-Verifikation und CI gehören zur Abnahme dieses Änderungspakets; dieser
 Abschnitt beschreibt bis dahin den Repository-Stand.
 
+
+## Solar-Konsolidierung 2026-12-22 (Repository)
+
+Entscheidung Haşim vom 22.12.2026: von zwölf Solarseiten bleiben sechs.
+Grundlage: Search Console 19.09.–19.12.2026 und OpenSEO-Backlinks vom
+22.12.2026. Die sechs gebündelten Routen hatten zusammen 4 Klicks.
+
+| Alte Route | Permanente Zielroute |
+|---|---|
+| `/b2b-solar-leads/` | `/solar-waermepumpen-leadgenerierung/#gewerbe` |
+| `/solar-leads-kosten-studie/` | `/solar-leads-kaufen-alternative/#kosten` |
+| `/waermepumpen-leads/` | `/solar-leads-kaufen-alternative/#waermepumpe` |
+| `/wattfox-solar-leads-einordnung/` | `/solar-leads-kaufen-alternative/#anbieter` |
+| `/daa-photovoltaik-leads-einordnung/` | `/solar-leads-kaufen-alternative/#anbieter` |
+| `/leadfluss-pv-leads-einordnung/` | `/solar-leads-kaufen-alternative/#anbieter` |
+
+Bleiben: Hauptseite, Ratgeber `/solar-leads-kaufen-alternative/`,
+`/checkfox-solar-waermepumpe-einordnung/`, `/aroundhome-solar-einordnung/`
+(einzige redaktionelle Fremdlinks der Domain, URL unverändert),
+`/meta-ads-solar-betreuung/` und die Fallstudie.
+
+Die Routingquelle bleibt `nexus_get_consolidated_solar_redirect_map()`; die
+Oktober-Ziele zeigen direkt aufs Endziel. Die drei Seiten werden nicht mehr
+provisioniert, ihre Templates sind entfernt. Die drei Anbieterbeiträge werden
+nicht mehr geseedet und einmalig auf Entwurf gesetzt
+(`hu_maybe_retire_solar_provider_posts()`); nichts wird gelöscht. Alle sechs
+Slugs stehen in `hu_get_noindex_follow_slugs()` und damit außerhalb der Sitemap.
+
+Search-Console-Ausgangswert 11.01.2027: Gesamtwerte der Website verschieben
+sich kaum. Seitenvergleiche gelten nur für die sechs verbleibenden Seiten;
+Ausgangswert auf Website-Ebene sichern.
 
 ## Server-Side Tracking Kosten · 06.12.2026
 

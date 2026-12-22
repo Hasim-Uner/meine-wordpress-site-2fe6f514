@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $primary_urls       = function_exists( 'nexus_get_primary_public_url_map' ) ? nexus_get_primary_public_url_map() : [];
 $analysis_url       = function_exists( 'hu_get_request_analysis_url' ) ? hu_get_request_analysis_url() : home_url( '/' );
 $energy_url         = function_exists( 'nexus_get_energy_systems_url' ) ? nexus_get_energy_systems_url() : home_url( '/solar-waermepumpen-leadgenerierung/' );
-$heatpump_url       = home_url( '/waermepumpen-leads/' );
+$heatpump_url       = home_url( '/solar-leads-kaufen-alternative/#waermepumpe' );
 $tco_url            = $primary_urls['solar_leads_tco'] ?? home_url( '/solar-leads-kaufen-alternative/#vergleich' );
 $case_url           = $primary_urls['e3'] ?? home_url( '/case-study-solar-leadgenerierung/' );
 $aroundhome_partner = 'https://www.aroundhome.de/partner-werden/';
