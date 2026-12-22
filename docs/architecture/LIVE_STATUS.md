@@ -995,7 +995,8 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   `/la-cocina/tafel/` zeigt nach demselben Muster und mit demselben Passwort
   den überarbeiteten Entwurf in zwei Fassungen. Ohne Parameter erscheint die
   Übersicht (`template-parts/event-tafel-wahl.php`), `?fassung=1` lädt
-  `event-tafel-linien.php`, `?fassung=2` lädt `event-tafel.php`
+  `event-tafel-linien.php`, `?fassung=2` lädt `event-tafel.php`,
+  beide binden die gezeichnete Tafel aus `event-tafel-ziehen.php` ein
   (Passwortfenster `event-tafel-gate.php`). Beide Adressen bleiben unabhängig voneinander.
 
 - **Seitenanlage:** Theme-eigene Seiten stehen in `nexus_get_provisioned_pages()`
