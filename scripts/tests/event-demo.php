@@ -104,7 +104,38 @@ for ( $offset = 99; $offset < 599; $offset++ ) { // Signaturen wie „12e5…“
 $berlin = render_demo( false, null, 'hu_event_berlin_template' );
 check_demo( str_contains( $berlin, 'id="planer"' ) && str_contains( $berlin, 'https://example.test/theme/assets/img/la-cocina-berlin/hero.webp' )
 	&& ! str_contains( $berlin, 'fonts.googleapis' ) && ! str_contains( $berlin, $key ), 'Berlin guest access' );
-if ( ( $argv[1] ?? '' ) === '--berlin' ) {
+
+$path    = '/la-cocina/tafel/';
+$query   = new EventDemoQuery();
+$_COOKIE = [];
+check_demo( hu_prepare_event_demo( false, $query ) && 'la-cocina/tafel' === get_query_var( 'pagename' ), 'Tafel route' );
+foreach ( [ null, 'wrong' ] as $invalid ) {
+	$gate = render_demo( false, $invalid, 'hu_event_berlin_template' );
+	check_demo( str_contains( $gate, 'action="https://example.test/la-cocina/tafel/"' ) && ! str_contains( $gate, 'id="platz"' )
+		&& ( null === $invalid ) !== str_contains( $gate, 'role="alert"' ), 'Tafel protected' );
+}
+if ( ( $argv[1] ?? '' ) === '--tafel-gate' ) {
+	echo $gate;
+	exit;
+}
+$level = ob_get_level();
+$to    = '';
+try {
+	render_demo( false, 'fixturetafel12', 'hu_event_berlin_template' );
+} catch ( DemoRedirect $redirect ) {
+	$to = $redirect->getMessage();
+}
+while ( ob_get_level() > $level ) {
+	ob_end_clean();
+}
+check_demo( '303 https://example.test/la-cocina/tafel/' === $to, 'Tafel password accepted' );
+$_COOKIE['hu_event_berlin'] = hu_event_berlin_token( time() + 99 );
+$tafel = render_demo( false, null, 'hu_event_berlin_template' );
+check_demo( str_contains( $tafel, 'id="platz"' ) && str_contains( $tafel, 'https://example.test/theme/assets/img/la-cocina-tafel/tafel.webp' )
+	&& ! str_contains( $tafel, 'id="planer"' ) && ! str_contains( $tafel, 'fonts.googleapis' ) && ! str_contains( $tafel, $key ), 'Tafel guest access' );
+if ( ( $argv[1] ?? '' ) === '--tafel' ) {
+	echo $tafel;
+} elseif ( ( $argv[1] ?? '' ) === '--berlin' ) {
 	echo $berlin;
 } elseif ( ( $argv[1] ?? '' ) === '--guest' ) {
 	echo $guest;

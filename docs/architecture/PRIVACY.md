@@ -15,8 +15,8 @@ nachgezogen werden.
 - Speicher im Browser braucht nach § 25 TDDDG eine Einwilligung, sofern er
   nicht unbedingt erforderlich ist, egal ob Cookie oder Web-Speicher. Neue
   Funktionen mit Browser-Speicher deshalb nur mit Consent-Weg planen.
-- Ausnahme: Nach richtigem Passwort setzt `/la-cocina/berlin/` den Cookie
-  `hu_event_berlin` (14 Tage, nur dieser Pfad, `HttpOnly`, enthält nur Ablauf
+- Ausnahme: Nach richtigem Passwort setzen `/la-cocina/berlin/` und
+  `/la-cocina/tafel/` den Cookie `hu_event_berlin` (14 Tage, nur der jeweilige Pfad, `HttpOnly`, enthält nur Ablauf
   und Signatur). Er hält den angeforderten Zugang offen und ist dafür
   unbedingt erforderlich.
 - Formular-Herkunft wird ohne Einwilligung erst beim Absenden aus der
