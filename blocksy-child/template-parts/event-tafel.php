@@ -16,7 +16,7 @@ $hu_img  = $hu_base . '/assets/img/la-cocina-tafel/';
 <style>
 @font-face{font-family:Caslon;src:url(<?php echo esc_url( $hu_base . '/fonts/LibreCaslonCondensed-var-latin.woff2' ); ?>) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Ysabeau;src:url(<?php echo esc_url( $hu_base . '/fonts/Ysabeau-var-latin.woff2' ); ?>) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--aub:#14110f;--tuch:#fbfbfa;--kupfer:#a3161a;--fein:#dcd9d5;--gr:max(84px,calc((100vw - 1240px)/2));--in:132px;
+:root{color-scheme:light;--aub:#14110f;--tuch:#faf8f5;--kupfer:#a3161a;--fein:#dcd9d5;--gr:max(84px,calc((100vw - 1240px)/2));--in:150px;
  --g1:16px;--g2:20px;--g3:30px;--g4:clamp(42px,5vw,68px);--g5:clamp(52px,7vw,104px)}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:480 var(--g2)/1.5 Ysabeau,sans-serif;font-feature-settings:"lnum";color:var(--aub);background:var(--aub);overflow-x:clip}
@@ -25,7 +25,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}:focus-visible{outline
 .kopf{display:flex;justify-content:space-between;padding:22px var(--gr) 26px;color:var(--tuch);font-size:var(--g2);font-weight:700}
 .kopf b{font:400 var(--g3)/1 Caslon,serif;}
 .raumboden{position:relative;padding-top:48px;overflow-x:clip;padding-bottom:110px}
-.kopfstuhl{position:absolute;left:50%;width:84px;height:120px;top:-8px;margin-left:-42px}.kopfstuhl.u{top:auto;bottom:48px;transform:rotate(180deg)}
+.kopfstuhl{position:absolute;left:50%;width:196px;height:196px;margin-left:-98px;top:-66px;background:url(<?php echo esc_url( $hu_img . 'stuhl-o.webp' ); ?>) 0 0/100%}.kopfstuhl.u{top:auto;bottom:-2px;background-image:url(<?php echo esc_url( $hu_img . 'stuhl-u.webp' ); ?>)}
 .tafel{position:relative;margin:0 var(--gr);background:var(--tuch);border-radius:8px}
 .inn{position:relative;padding:0 calc(var(--in) + 24px)}
 .held{padding-top:76px;padding-bottom:52px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:48px;align-items:end}
@@ -37,9 +37,9 @@ img{display:block;width:100%;height:100%;object-fit:cover}:focus-visible{outline
 
 a{color:inherit}button,input,textarea{font:inherit;color:inherit}p{text-wrap:pretty}
 .kopf{align-items:center}.kopf a{text-decoration:none;min-height:48px;display:inline-flex;align-items:center}.kopf nav{display:flex;gap:28px}.kopf nav a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:#a3161a}
-.plaetze{position:absolute;inset:0;pointer-events:none}.plaetze i{position:absolute;opacity:0;transition:opacity .5s ease-out,transform .6s cubic-bezier(.22,1,.36,1)}.plaetze .da{opacity:1;transform:none!important}
-.plaetze .st{width:66px;height:80px;margin-top:-40px;background:var(--stuhl) 0 0/100% 100% no-repeat}.plaetze .st.l{right:100%;transform:translateX(-14px)}.plaetze .st.r{left:100%}.plaetze .st.r:before{content:"";position:absolute;inset:0;background:inherit;transform:scaleX(-1)}.plaetze .st.r{background-size:0 0;transform:translateX(14px)}.plaetze .st.r:before{background-size:100% 100%}
-.plaetze .ge{width:var(--in);height:120px;margin-top:-60px;transform:translateY(8px);transition-delay:.12s}.plaetze .ge:before{content:"";position:absolute;inset:0;background:var(--gedeck) 0 0/100% 100% no-repeat}.plaetze .ge.l{left:0}.plaetze .ge.r{right:0}.plaetze .ge.r:before{transform:scaleX(-1)}
+.plaetze{position:absolute;inset:0;pointer-events:none}.plaetze.st{z-index:-1}.plaetze i{position:absolute;opacity:0;background:0 0/100% no-repeat;transition:opacity .6s ease-out,transform .9s cubic-bezier(.22,1,.36,1)}.plaetze .da{opacity:1;transform:none!important}
+.plaetze .stl,.plaetze .str{width:180px;height:180px;margin-top:-90px}.plaetze .stl{left:-115px;transform:translateX(-34px)}.plaetze .str{right:-115px;transform:translateX(34px)}.plaetze .stl.da{background-image:url(<?php echo esc_url( $hu_img . 'stuhl-l.webp' ); ?>)}.plaetze .str.da{background-image:url(<?php echo esc_url( $hu_img . 'stuhl-r.webp' ); ?>)}
+.plaetze .gel,.plaetze .ger{width:166px;height:166px;margin-top:-83px;transform:translateY(-10px) scale(1.03);transition-delay:.14s}.plaetze .gel{left:-8px}.plaetze .ger{right:-8px}.gel.dunkel.da{background-image:url(<?php echo esc_url( $hu_img . 'dunkel-l.webp' ); ?>)}.ger.dunkel.da{background-image:url(<?php echo esc_url( $hu_img . 'dunkel-r.webp' ); ?>)}.gel.rot.da{background-image:url(<?php echo esc_url( $hu_img . 'rot-l.webp' ); ?>)}.ger.rot.da{background-image:url(<?php echo esc_url( $hu_img . 'rot-r.webp' ); ?>)}.gel.wein.da{background-image:url(<?php echo esc_url( $hu_img . 'wein-l.webp' ); ?>)}.ger.wein.da{background-image:url(<?php echo esc_url( $hu_img . 'wein-r.webp' ); ?>)}.gel.suppe.da{background-image:url(<?php echo esc_url( $hu_img . 'suppe-l.webp' ); ?>)}.ger.suppe.da{background-image:url(<?php echo esc_url( $hu_img . 'suppe-r.webp' ); ?>)}.gel.satt.da{background-image:url(<?php echo esc_url( $hu_img . 'satt-l.webp' ); ?>)}.ger.satt.da{background-image:url(<?php echo esc_url( $hu_img . 'satt-r.webp' ); ?>)}
 .held{display:block;position:relative;padding:60px 0 0}.held h1{margin-bottom:40px}.held p{max-width:none}.buehne{position:relative}.held .karte{position:absolute;z-index:2;top:64px;right:calc(var(--in) + 24px);width:330px;margin:0}.heldt{display:grid;grid-template-columns:1fr 330px;gap:20px 48px;padding-top:44px}.heldt .unterbild{grid-column:1;padding-top:8px}
 
 .voll{position:relative;margin:0;background:var(--tuch)}.voll img{height:min(78vh,760px)}.held .voll img{height:min(74vh,700px);object-position:50% 50%}
@@ -86,9 +86,9 @@ dl{display:grid;grid-template-columns:auto 1fr;margin:0}dt,dd{margin:0;padding:1
 .entwurf{border-top:1px solid var(--fein);padding:18px 0 0;font-size:var(--g1);margin-top:40px;max-width:70ch}
 body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #danke{display:none}
 .leiste{display:none}.hp{position:absolute;left:-999rem}
-@media(max-width:1100px) and (min-width:861px){:root{--in:0px;--gr:84px}.plaetze .ge{display:none}.inn{padding-left:48px;padding-right:48px}}
+@media(max-width:1100px) and (min-width:861px){:root{--in:0px;--gr:84px}.plaetze .gel,.plaetze .ger{display:none}.inn{padding-left:48px;padding-right:48px}}
 @media(max-width:860px){:root{--gr:26px;--in:0px;--g2:18px;--g3:27px}
- .kopf{padding:8px 26px 4px}.plaetze .ge{display:none}.plaetze .st{width:20px;height:46px;margin-top:-23px;background-image:var(--stuhlk)}.kopfstuhl{width:62px;height:90px;margin-left:-31px;top:4px}.kopfstuhl.u{bottom:66px}
+ .kopf{padding:8px 26px 4px}.plaetze .gel,.plaetze .ger{display:none}.plaetze .stl,.plaetze .str{width:86px;height:86px;margin-top:-43px}.plaetze .stl{left:-36px}.plaetze .str{right:-36px}.kopfstuhl{width:92px;height:92px;margin-left:-46px;top:-10px}.kopfstuhl.u{bottom:62px}
  .inn{padding-left:20px;padding-right:20px}.held{padding:40px 0 0}.held h1{margin-bottom:24px}.karte{margin-top:20px}.held .karte{position:relative;right:auto;top:auto;width:auto;margin:-64px 20px 0}.heldt{grid-template-columns:minmax(0,1fr);padding-top:28px}.voll img,.dazw img{height:270px}
  .abs{padding-top:84px}.gang,.gang.um{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:44px}.gang.um .b{order:0}.dazw{padding-top:44px}.rollen{margin-top:24px}.rollen li{gap:10px;padding:14px 0 12px}.rollen b{font-size:var(--g1)}.rollen span{font-size:24px}
  .stimmen{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:32px}.stimmen figure:first-child{padding-bottom:36px}.stimmen figure:first-child blockquote{font-size:var(--g3);line-height:1.3}.zug{height:200px;margin:20px -10px 12px}.anz p{flex-basis:100%;order:3}.anz{gap:16px}
@@ -103,39 +103,59 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
 .nb,.teller span{white-space:nowrap}.wahl legend{text-wrap:balance}.knopf{user-select:none;-webkit-user-select:none}.fragen summary:focus-visible{outline-offset:-2px}.fragen p{padding-top:4px}
 @keyframes rein{from{opacity:0;transform:translateX(14px)}}.wahl{animation:rein .32s cubic-bezier(.22,1,.36,1)}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media(max-width:860px){.fragen summary{font-size:24px;text-wrap:balance}.navi [role=status]{min-height:0}}@media(min-width:561px) and (max-width:860px){.held .voll img,.voll img,.dazw img{height:440px}}@media(max-width:560px){.rollen li{display:block;padding:15px 0 16px}.rollen li:before{display:none}.rollen span{display:block;font-size:var(--g3);margin-top:2px}}
+.voll{background:none}.inn{padding-inline:calc(var(--in) + 34px)}@media(max-width:1100px) and (min-width:861px){.inn{padding-inline:48px}}@media(max-width:860px){.inn{padding-inline:20px}}
+@media(max-width:700px){.nb{white-space:normal}}
+.kopf{position:absolute;z-index:3;left:0;right:0;top:0}
+.start{position:relative;height:min(calc(100svh - 58px),64vw);min-height:600px;color:var(--tuch);z-index:2}.start picture{position:absolute;inset:0;overflow:hidden}.start picture:after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(transparent,var(--aub))}.start img{object-position:50% 100%}
+.start h1{position:absolute;z-index:2;left:0;right:0;top:clamp(78px,11.5svh,112px);text-align:center;font-size:clamp(48px,min(6.6vw,11.2svh),100px);max-width:13.2em;margin:auto;padding:0 24px;line-height:1}
+.start .karte{position:absolute;left:50%;bottom:-46px;width:min(700px,calc(100% - 52px));margin-left:max(-350px,calc(-50% + 26px));padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:26px;align-items:end;outline-offset:-9px;box-shadow:0 24px 60px rgba(0,0,0,.45)}.start .karte .knopf{margin:0;width:auto;padding-inline:34px}.start .karte input{padding:4px 0}
+.aufkarte{position:absolute;left:0;top:0;width:296px;height:133px;transform-origin:0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1613;opacity:0;transition:opacity .4s;overflow:hidden;pointer-events:none}.aufkarte.an{opacity:.92}.aufkarte span{font:400 60px/1.1 Caslon,serif;white-space:nowrap}
+.raumboden{isolation:isolate;padding-top:150px;padding-bottom:128px}.tafel{box-shadow:0 0 0 1px rgba(255,255,255,.04),0 30px 90px 10px rgba(0,0,0,.75),inset 0 0 46px rgba(92,66,38,.13)}
+.raumboden .kopfstuhl:first-child{top:34px}
+.held{padding:0}.held .heldt{display:grid;grid-template-columns:1.35fr 1fr;gap:44px;align-items:end;padding-top:84px;padding-bottom:64px}.held .heldt p[data-sub]{font:400 var(--g3)/1.32 Caslon,serif;text-wrap:pretty}.held .heldt .unterbild{grid-column:auto;padding:0}
+.zug{background:#14110f;border-radius:4px;height:320px}
+.runde .o{background:url(<?php echo esc_url( $hu_img . 'teller-weiss.webp' ); ?>) 50%/112% no-repeat!important;border:0;box-shadow:none!important;transition:transform .35s cubic-bezier(.22,1,.36,1)}.runde .o:hover{transform:translateY(-4px)}.runde .o:before{content:"";position:absolute;inset:0;background:url(<?php echo esc_url( $hu_img . 'teller-schwarz.webp' ); ?>) 50%/112% no-repeat;opacity:0;transition:opacity .28s;border-radius:50%;margin:-6%}.runde .o:has(:checked):before{opacity:1}.runde .o b{position:relative;font-size:27px}
+.teller i{border:0!important;box-shadow:none!important;background:url(<?php echo esc_url( $hu_img . 'teller-k.webp' ); ?>) 50%/100% no-repeat;width:58px;height:58px;margin:-5px auto 3px}.teller .da i{background-image:url(<?php echo esc_url( $hu_img . 'teller-sk.webp' ); ?>)}.teller .jetzt i{background-image:url(<?php echo esc_url( $hu_img . 'teller-rot.webp' ); ?>)}.teller i{position:relative}
+@media(min-width:701px) and (max-width:860px){.raumboden .kopfstuhl:first-child{top:82px}}@media(min-width:701px){.start img{position:absolute;left:50%;bottom:0;translate:-50%;width:auto;height:100%;aspect-ratio:1.72;max-width:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}.start picture:before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:calc(clamp(78px,11.5svh,112px) + 2.35*clamp(48px,min(6.6vw,11.2svh),100px));background:linear-gradient(var(--aub) 72%,transparent)}}@media(max-width:700px){.start{height:min(calc(100svh - 96px),156vw);min-height:520px}.start h1{top:68px;font-size:clamp(34px,11.6vw,52px);padding:0 18px}.start .karte{grid-template-columns:1fr;gap:16px;bottom:-104px;padding:24px 26px}.start .karte .knopf{width:100%}.start picture:after{height:16%}.start picture:before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:270px;background:linear-gradient(var(--aub) 66%,transparent)}.raumboden{padding-top:178px}.raumboden .kopfstuhl:first-child{top:118px}}
+@media(max-width:860px){.held .heldt{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:52px;padding-bottom:40px}.zug{height:230px}.teller i{width:48px;height:48px;margin:-4px auto 2px}.runde .o b{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.plaetze i{opacity:1;transform:none!important}}
 </style></head><body>
 <header class="kopf"><a href="#oben"><b>La Cocina</b></a><nav><a href="#platz" data-cta="kopf">Anfragen</a></nav></header>
-<div class="raumboden" id="oben">
+<section class="start seite" id="oben">
+ <picture><source media="(max-width:700px)" srcset="<?php echo esc_url( $hu_img . 'held-hoch.webp' ); ?>" width="1080" height="1816"><img src="<?php echo esc_url( $hu_img . 'held-breit.webp' ); ?>" alt="Lange weiß gedeckte Tafel bei Kerzenlicht. Vorn stehen Tischkarten für Chef und Azubi nebeneinander, gegenüber ist ein Platz mit roter Serviette frei." width="2400" height="1440" fetchpriority="high"></picture>
+ <h1 data-h1>An dieser Tafel sitzt der Chef neben dem Azubi.</h1>
+ <div class="aufkarte" data-auf aria-hidden="true"><span>Eure Firma</span></div>
+ <form class="karte" data-kf><div><label for="fa">Für wen decken wir?</label><input id="fa" autocomplete="organization" placeholder="Eure Firma" maxlength="40"></div><button class="knopf" data-cta="einstieg">Tafel decken</button></form>
+</section>
+<div class="raumboden">
 <div class="kopfstuhl"></div><div class="kopfstuhl u"></div>
-<main class="tafel"><div class="plaetze" aria-hidden="true"></div>
+<main class="tafel"><div class="plaetze st" aria-hidden="true"></div><div class="plaetze" aria-hidden="true"></div>
 
 <div class="seite">
-<section class="held"><h1 class="inn" data-h1>An dieser Tafel sitzt der Chef neben dem Azubi.</h1>
- <div class="buehne"><figure class="voll"><img src="<?php echo esc_url( $hu_img . 'tafel.webp' ); ?>" alt="Lange schwarze Tafel mit gefalteten Servietten, Gläsern und Blumen vor hohen Fenstern" width="2200" height="1156" fetchpriority="high"></figure>
- <form class="karte" data-kf><label for="fa">Für wen decken wir?</label><input id="fa" autocomplete="organization" placeholder="Eure Firma" maxlength="40"><button class="knopf" data-cta="einstieg">Tafel decken</button></form></div>
- <div class="inn heldt"><p data-sub>Vorher haben beide gekocht: die Geschäftsführung die Zwiebeln, der Azubi die Pfanne. Kochevents für Firmen in <span class="nb">Berlin-Friedrichshain</span>, ab 11.&nbsp;Februar&nbsp;2027.</p><p class="unterbild"><b class="zahl">150</b><span>sitzen an der langen Tafel, alle in einem Raum.</span></p></div>
+<section class="held" data-tisch="dunkel"><div class="inn heldt"><p data-sub>Vorher haben beide gekocht: die Geschäftsführung die Zwiebeln, der Azubi die Pfanne. Kochevents für Firmen in <span class="nb">Berlin-Friedrichshain</span>, ab 11.&nbsp;Februar&nbsp;2027.</p><p class="unterbild"><b class="zahl">150</b><span>sitzen an der langen Tafel, alle in einem Raum.</span></p></div>
+<figure class="voll"><img src="<?php echo esc_url( $hu_img . 'tafel.webp' ); ?>" alt="Lange schwarze Tafel mit gefalteten Servietten, Gläsern und Blumen vor hohen Fenstern" width="2200" height="1156" loading="lazy"></figure>
 </section>
 
-<section class="inn abs"><h2>Ein Abend in vier Gängen.</h2><p class="vor">Über 800 Quadratmeter auf drei Flächen. Ihr wandert durchs Haus, von der ersten Begrüßung bis zum letzten Glas.</p>
+<section class="inn abs" data-tisch="dunkel"><h2>Ein Abend in vier Gängen.</h2><p class="vor">Über 800 Quadratmeter auf drei Flächen. Ihr wandert durchs Haus, von der ersten Begrüßung bis zum letzten Glas.</p>
  <div class="gang"><img class="b" src="<?php echo esc_url( $hu_img . 'empfang.webp' ); ?>" alt="Gäste stehen mit Getränken beim Empfang zusammen" width="1800" height="1013" loading="lazy"><div><h3>Ankommen</h3><p>Getränk in die Hand, Schürze um. Die Köche stellen das Menü vor und teilen die Gruppen ein.</p><b class="zahl">300</b><small>Gäste passen zum Empfang ins Haus</small></div></div></section>
 <figure class="voll dazw"><img src="<?php echo esc_url( $hu_img . 'viele.webp' ); ?>" alt="Eine große Gruppe kocht gemeinsam an einer langen Kochinsel" width="1800" height="1012" loading="lazy"></figure>
-<section class="inn"><div class="gang" style="align-items:start"><div><h3>Kochen</h3><p>Jede Gruppe übernimmt einen Teil des Menüs. Wer nicht an den Herd mag, deckt, probiert oder mixt.</p></div><div><b class="zahl" style="margin:0">100</b><small>kochen gleichzeitig an den Inseln</small></div></div>
- <div class="gang um"><img class="b" src="<?php echo esc_url( $hu_img . 'tafelraum.webp' ); ?>" alt="Heller Raum mit langen gedeckten Tischen, grauen Sesseln und hohen Fenstern" width="1800" height="1237" loading="lazy"><div><h3>Essen</h3><p>Alle sitzen zusammen und essen, was sie selbst gekocht haben. Den Abwasch machen wir.</p></div></div>
+<section class="inn"><div class="gang" data-tisch="wein" style="align-items:start"><div><h3>Kochen</h3><p>Jede Gruppe übernimmt einen Teil des Menüs. Wer nicht an den Herd mag, deckt, probiert oder mixt.</p></div><div><b class="zahl" style="margin:0">100</b><small>kochen gleichzeitig an den Inseln</small></div></div>
+ <div class="gang um" data-tisch="suppe"><img class="b" src="<?php echo esc_url( $hu_img . 'tafelraum.webp' ); ?>" alt="Heller Raum mit langen gedeckten Tischen, grauen Sesseln und hohen Fenstern" width="1800" height="1237" loading="lazy"><div><h3>Essen</h3><p>Alle sitzen zusammen und essen, was sie selbst gekocht haben. Den Abwasch machen wir.</p></div></div>
  <div class="gang"><img class="b" src="<?php echo esc_url( $hu_img . 'kueche-gaeste.webp' ); ?>" alt="Zwei Gäste und ein Koch unterhalten sich an der Kochinsel" width="1800" height="1013" loading="lazy"><div><h3>Bleiben</h3><p>Zeit für eine Rede, für Gespräche oder euer eigenes Programm.</p></div></div>
- <p class="klein" style="padding-top:32px">Die Fotos zeigen unsere Häuser in Hannover und Bremen. Berlin öffnet im Februar 2027.</p></section>
+ <p class="klein" style="padding-top:32px">Die Fotos zeigen unsere Häuser in Hannover und Bremen. Berlin öffnet im Februar 2027. Die Tafel ganz oben haben wir am Computer gedeckt.</p></section>
 
-<section class="inn abs"><h2>Am Herd gibt es keine Hierarchie.</h2><p class="vor">Nach zehn Minuten redet niemand mehr über die Arbeit, und alle reden miteinander.</p>
+<section class="inn abs" data-tisch="suppe"><h2>Am Herd gibt es keine Hierarchie.</h2><p class="vor">Nach zehn Minuten redet niemand mehr über die Arbeit, und alle reden miteinander.</p>
  <ul class="rollen" data-rollen aria-live="polite"><li><b>Geschäftsführung</b><span></span></li><li><b>Azubi</b><span></span></li><li><b>Vertrieb</b><span></span></li><li><b>Buchhaltung</b><span></span></li></ul>
  <button class="knopf leer" type="button" data-misch>Aufgaben neu verteilen</button></section>
 <figure class="voll dazw"><img src="<?php echo esc_url( $hu_img . 'schuerzen.webp' ); ?>" alt="Gäste in La-Cocina-Schürzen mit Namensschildern stehen gemeinsam am Tisch" width="1800" height="1283" loading="lazy" style="object-position:50% 30%"></figure>
 
-<section class="inn abs buch"><h2>Was andere ins Gästebuch schreiben.</h2>
+<section class="inn abs buch" data-tisch="satt"><h2>Was andere ins Gästebuch schreiben.</h2>
  <div class="stimmen"><figure><blockquote>„Wir waren mit 30 Kollegen da und waren vom ersten Moment an begeistert. Toller Empfang, viel Spaß beim Kochen, gute Gespräche, vor allem aber leckeres Essen in einer tollen Atmosphäre.“</blockquote><figcaption>Jürgen Brandt, Bremen, Dezember&nbsp;2026</figcaption></figure>
  <figure><blockquote>„Teambuilding und Feinkost vom Feinsten. Ist zwar Chefs Entscheidung aber wenn’s nach mir geht gerne jedes Jahr wieder“</blockquote><figcaption>Kevin Wachsmann, Hannover, Dezember&nbsp;2026</figcaption></figure>
  <figure><blockquote>„Ich war echt skeptisch und fand es hervorragend. Hat echt Spaß gemacht!“</blockquote><figcaption>I. K., Hamburg, November&nbsp;2026</figcaption></figure></div>
  <div class="note" style="margin-top:56px"><b class="zahl">5,0</b><p>Sterne bei Google, aus über 18.000 Bewertungen in Hamburg, Hannover, Bremen und Wien. Berlin kommt im Februar dazu.</p></div></section>
 
-<section class="inn plan" id="platz"><form id="flow" novalidate>
+<section class="inn plan" id="platz" data-tisch="rot"><form id="flow" novalidate>
  <h2 class="hp">Eure Anfrage</h2>
  <ol class="teller" data-teller></ol>
  <p class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
@@ -155,7 +175,7 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
  <div class="navi"><button class="knopf" type="button" data-w></button><button class="zu" type="button" data-z>Zurück</button><span role="status" data-h></span></div>
 </form></section>
 
-<section class="inn ende"><h2>Was ihr vorher wissen wollt.</h2><div class="fragen">
+<section class="inn ende" data-tisch="dunkel"><h2>Was ihr vorher wissen wollt.</h2><div class="fragen">
  <details name="fragen" open><summary>Was kostet ein Abend?</summary><p>Das hängt von Gästezahl, Menü und Fläche ab. Den genauen Preis bekommt ihr mit dem Angebot.</p></details>
  <details name="fragen"><summary>Müssen alle kochen können?</summary><p>Nein. Die Köche zeigen jeden Handgriff. Wer nicht an den Herd möchte, findet eine andere Aufgabe.</p></details>
  <details name="fragen"><summary>Vegetarisch, vegan oder Allergien?</summary><p>Gebt uns vorab Bescheid, wir planen das direkt im Menü ein.</p></details>
@@ -164,7 +184,7 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
  <details name="fragen"><summary>Wo sitzt ihr?</summary><p>Koppenstraße 8 in Berlin-Friedrichshain.</p></details></div></section>
 </div>
 
-<section class="inn" id="danke" aria-labelledby="dh"><h1 id="dh" tabindex="-1">Eure Anfrage liegt in Berlin auf dem Tisch.</h1>
+<section class="inn" id="danke" data-tisch="rot" aria-labelledby="dh"><h1 id="dh" tabindex="-1">Eure Anfrage liegt in Berlin auf dem Tisch.</h1>
  <div class="dzwei"><div class="karte"><span>Dieser Platz ist für</span><strong data-d="firma"></strong><span data-d="karte"></span></div>
  <dl><dt>Gäste</dt><dd data-d="gaeste"></dd><dt>Anlass</dt><dd data-d="anlass"></dd><dt>Aufbau</dt><dd data-d="aufbau"></dd><dt>Wann</dt><dd data-d="monat"></dd><dt>Kontakt</dt><dd data-d="kontakt"></dd></dl></div>
  <div class="wer-a"><h2 style="font-size:var(--g3)">Antwort bekommt ihr aus Berlin.</h2><p>Unser Team meldet sich <span data-d="weg"></span></p></div>
@@ -179,18 +199,23 @@ const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),RUHIG=ma
 const K=innerWidth<600?[[0,10],[620,50],[880,150],[940,300],[1000,1000]]:[[0,10],[500,50],[860,150],[940,300],[1000,1000]];
 const auf=(v,a,b)=>{let i=1;while(i<4&&v>K[i][a])i++;const p=K[i-1],q=K[i];return p[b]+(q[b]-p[b])*(v-p[a])/(q[a]-p[a])};
 const uri=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
-const STUHL='<path d="M84 50H33c-8 0-13 5-13 13v42c0 8 5 13 13 13h51"/><path d="M33 43c-15 0-21 8-22 20-1 14-1 28 0 42 1 12 7 20 22 20"/><path d="M30 48c-10 0-14 6-15 16-1 13-1 27 0 40 1 10 5 16 15 16"/>';
-const svg=(b,g,o='')=>uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b}" preserveAspectRatio="none" fill="none" stroke="#a69e95" stroke-width="1.1"${o}>${g}</svg>`),W0=document.documentElement.style;
-W0.setProperty('--stuhl',svg('10 41 66 80',STUHL));W0.setProperty('--stuhlk',svg('9 40 40 92',STUHL,' vector-effect="non-scaling-stroke"').replace('1.1','2'));
-$$('.kopfstuhl').forEach(e=>e.style.background=uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 120" fill="none" stroke="#a69e95" stroke-width="1.1"><g transform="translate(126 10) rotate(90)">${STUHL}</g></svg>`)+' 0 0/100% 100%');
 
-/* Gedecke als feine Planzeichnung. Jeder Platz ist Stuhl und Gedeck zusammen; zwischen den großen Fotos wird gleichmäßig verteilt, nie angeschnitten. */
-W0.setProperty('--gedeck',uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 24 132 120" fill="none" stroke="#8e877f" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="84" r="41"/><circle cx="60" cy="84" r="39.2"/><circle cx="60" cy="84" r="27"/><path d="M92 30.500H54c-4 0-5 1.200-8 2.600-3 1.400-5 1.900-9 1.900H22M36 26H22M36 29H22M36 32H22M36 26c5 0 7 1 10 2.200 3 1.400 4 2.300 8 2.300"/><path d="M92 136.500H56v3.500H28c-5 0-8-1.200-9-3.500h37M92 136.500c2.500 0 2.500 3.500 0 3.500H56"/><circle cx="117" cy="42" r="11"/><circle cx="117" cy="42" r="9.600"/><circle cx="117" cy="42" r="2.200"/></svg>'));
-const P=$('.plaetze'),TA=$('.tafel'),da=RUHIG?null:new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('da');da.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
-const decken=()=>{const o=TA.getBoundingClientRect(),H=o.height,eng=innerWidth<861?118:160,teile=[];let y=0;$$('.tafel .voll').forEach(v=>{const b=v.getBoundingClientRect();if(!b.height)return;teile.push([y,b.top-o.top,1],[b.top-o.top,b.bottom-o.top,0]);y=b.bottom-o.top});teile.push([y,H,1]);
- const soll=[];teile.forEach(([a,b,g],i)=>{if(!i)a+=24;if(i==teile.length-1)b-=24;const h=b-a,m=Math.max(1,Math.floor(h/eng));for(let k=0;k<m;k++)for(const s of['l','r']){const m1=a+h/m*(k+.5);soll.push(['st '+s,m1]);if(g)soll.push(['ge '+s,m1])}});
- const alt={};[...P.children].forEach(e=>(alt[e.dataset.a]||=[]).push(e));soll.forEach(([a,m])=>{let e=(alt[a]||[]).shift();if(!e){e=document.createElement('i');e.className=a;e.dataset.a=a;P.append(e);da?da.observe(e):e.classList.add('da')}e.style.top=Math.round(m)+'px'});Object.values(alt).flat().forEach(e=>e.remove())};
-new ResizeObserver(decken).observe($('.tafel'));
+/* Der Tisch am Rand. Jeder Platz ist Stuhl und Gedeck zusammen; das Gedeck erzählt den Abend: frisch gedeckt, Wein, Suppe, leer gegessen. Neben der Anfrage liegt die eine rote Serviette. */
+const PS=$('.plaetze.st'),PG=$('.plaetze:not(.st)'),TA=$('.tafel'),da=RUHIG?null:new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('da');da.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
+const decken=()=>{const o=TA.getBoundingClientRect(),H=o.height,eng=innerWidth<861?128:178,teile=[];let y=0;$$('.tafel .voll').forEach(v=>{const b=v.getBoundingClientRect();if(!b.height)return;teile.push([y,b.top-o.top,1],[b.top-o.top,b.bottom-o.top,0]);y=b.bottom-o.top});teile.push([y,H,1]);
+ const Z=[...$$('[data-tisch]')].filter(e=>e.offsetParent).map(e=>[e.getBoundingClientRect().top-o.top,e.dataset.tisch]);let rot=0;
+ const zu=(m,s)=>{let z='dunkel',k=0;Z.forEach(([t,n],i)=>{if(m>=t-30){z=n;k=i}});const ende=(Z.find((q,i)=>i>k&&q[1]!==z)||[H])[0];if(z==='suppe'&&ende-m<620&&(Math.round(m)+(s==='l'?0:1))%3)z='satt';if(z==='rot')return s==='l'&&!rot++?'rot':'dunkel';return z};
+ const soll=[];teile.forEach(([a,b,g],i)=>{if(!i)a+=16;if(i==teile.length-1)b-=24;const h=b-a,m=Math.max(1,Math.floor(h/eng));for(let k=0;k<m;k++)for(const s of['l','r']){const m1=a+h/m*(k+.5);soll.push(['st'+s,m1,PS]);if(g)soll.push(['ge'+s+' '+zu(m1,s),m1,PG])}});
+ const alt={};[...PS.children,...PG.children].forEach(e=>(alt[e.dataset.a]||=[]).push(e));soll.forEach(([a,m,P],i)=>{let e=(alt[a]||[]).shift();if(!e){e=document.createElement('i');e.className=a;e.dataset.a=a;P.append(e);da?da.observe(e):e.classList.add('da')}e.style.top=Math.round(m)+'px';e.style.rotate=(a[0]==='s'?[-4,3,-1.5,5,-3,1.5,4][i%7]:[-.8,.5,1,-.4,.7][i%5])+'deg'});Object.values(alt).flat().forEach(e=>e.remove())};
+new ResizeObserver(decken).observe(TA);
+
+/* Der Name aus dem Feld steht sofort auf der Tischkarte im Bild */
+const AK=$('[data-auf]'),ECK={"breit": [[0.50719, 0.80683], [0.58915, 0.80235], [0.59132, 0.86568], [0.50861, 0.87075]], "hoch": [[0.51438, 0.69719], [0.67819, 0.69287], [0.68193, 0.73791], [0.51718, 0.74271]]};
+function legen(){const h=innerWidth<701,[iw,ih]=h?[1080,1816]:[2400,1440],S=$('.start'),W=S.clientWidth,H=S.clientHeight,w=h?W:Math.min(W,H*1.72),k=Math.max(w/iw,H/ih),ox=(W-iw*k)/2,oy=H-ih*k,q=ECK[h?'hoch':'breit'].map(([x,y])=>[x*iw*k+ox,y*ih*k+oy]),B=296,T=133;
+ const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,a=x1-x2,b=x3-x2,c=x0-x1+x2-x3,d=y1-y2,e=y3-y2,f=y0-y1+y2-y3,n=a*e-b*d,g=(c*e-b*f)/n,i=(a*f-c*d)/n;
+ AK.style.transform=`matrix3d(${(x1-x0+g*x1)/B},${(y1-y0+g*y1)/B},0,${g/B},${(x3-x0+i*x3)/T},${(y3-y0+i*y3)/T},0,${i/T},0,0,1,0,${x0},${y0},0,1)`;AK.classList.add('an')}
+const schreibe=()=>{const v=$('#fa').value.trim()||'Eure Firma',e=AK.lastChild;e.textContent=v;e.style.fontSize=Math.min(60,60*10.5/Math.max(1,v.length))+'px'};
+new ResizeObserver(legen).observe($('.start'));
 
 /* Botschaft passend zur Anzeige */
 const MOTIV=new URLSearchParams(location.search).get('motiv'),MO={agentur:['An dieser Tafel sitzen eure Gäste.','Erst kochen sie zusammen, dann essen sie zusammen. Drei Flächen in Berlin-Friedrichshain für Agenturen und Veranstalter, ab 11. Februar 2027.'],feier:['Erst kochen, dann an die Tafel.','Jubiläum, Jahresabschluss oder Dank ans Team. Kochevents für Firmen in Berlin-Friedrichshain, ab 11. Februar 2027.']}[MOTIV];
@@ -253,26 +278,28 @@ $('[data-kopie]').onclick=async()=>{const o=$('[data-kok]');try{await navigator.
 
 /* Tafel ausziehen */
 const c=$('[data-c]'),x=c.getContext('2d'),r=$('[data-r]');let n=50,l=0,raf;
-function male(v){const d=Math.min(2,devicePixelRatio),W=c.clientWidth,H=c.clientHeight;c.width=W*d;c.height=H*d;x.scale(d,d);const g=16,x1=Math.max(g+70,g+(W-g-34)*v/1000);
- const h=Math.min(150,H*(W<500?.42:.5)),y=(H-h)/2;x.lineCap='round';
- if(n<=150){const s=Math.ceil((n-0)/2),st=(x1-g)/s,b=Math.min(st*.78,58);for(let i=0;i<n;i++){const o=i%2,cx=g+st*(Math.floor(i/2)+.5);x.fillStyle='#fff';const t=b*.9;x.beginPath();x.roundRect(cx-b/2,o?y+h-b*.35:y-t+b*.35,b,t,b*.22);x.fill();x.strokeStyle='#14110f';x.lineWidth=1;x.stroke();x.beginPath();const yy=o?y+h+t-b*.32:y-t+b*.32;x.moveTo(cx-b*.42,yy);x.quadraticCurveTo(cx,yy+(o?b*.16:-b*.16),cx+b*.42,yy);x.stroke()}
-  x.fillStyle='#fff';x.strokeStyle='#14110f';x.lineWidth=1.4;x.beginPath();x.roundRect(g-6,y,x1-g+12,h,3);x.fill();x.stroke();
-  for(let i=0;i<n;i++){const o=i%2,cx=g+st*(Math.floor(i/2)+.5),q=Math.min(b*.46,24),cy=o?y+h-q-7:y+q+7;x.fillStyle=i==0?'#a3161a':'#fff';x.strokeStyle=i==0?'#a3161a':'#14110f';x.lineWidth=.9;x.beginPath();x.arc(cx,cy,q,0,7);x.fill();x.stroke();if(q>7){x.beginPath();x.arc(cx,cy,q*.64,0,7);x.stroke()}}
- }else{const m=Math.ceil(n/8),R=x1-g,A=R*(H-30)/m,z=Math.sqrt(A);const sp=Math.max(1,Math.round(R/z)),ze=Math.ceil(m/sp),sx=R/sp,sy=(H-24)/ze,rr=Math.min(sx,sy)*.2;let k=n;for(let i=0;i<m;i++){const cx=g+sx*(i%sp+.5),cy=12+sy*(Math.floor(i/sp)+.5);x.fillStyle='#fff';x.strokeStyle='#14110f';x.lineWidth=1;x.beginPath();x.arc(cx,cy,rr,0,7);x.fill();x.stroke();for(let j=0;j<8&&k>0;j++,k--){const w=j*Math.PI/4;x.fillStyle=i+j==0?'#a3161a':'#14110f';x.beginPath();x.arc(cx+Math.cos(w)*rr*1.75,cy+Math.sin(w)*rr*1.75,Math.max(1.1,rr*.34),0,7);x.fill()}}}
- x.fillStyle='#14110f';x.beginPath();x.arc(Math.min(W-24,x1+12),H/2,24,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1.6;const hx=Math.min(W-24,x1+12);x.beginPath();x.moveTo(hx-5,H/2-8);x.lineTo(hx-12,H/2);x.lineTo(hx-5,H/2+8);x.moveTo(hx+5,H/2-8);x.lineTo(hx+12,H/2);x.lineTo(hx+5,H/2+8);x.stroke()}
+const BI={};['so','su','tw','tr'].forEach(k=>{const i=BI[k]=new Image();i.onload=()=>male(l);i.src={so:'<?php echo esc_url( $hu_img . 'stuhl-ok.webp' ); ?>',su:'<?php echo esc_url( $hu_img . 'stuhl-uk.webp' ); ?>',tw:'<?php echo esc_url( $hu_img . 'teller-k.webp' ); ?>',tr:'<?php echo esc_url( $hu_img . 'teller-rot.webp' ); ?>'}[k]});
+function male(v){const d=Math.min(2,devicePixelRatio),W=c.clientWidth,H=c.clientHeight;if(!W)return;c.width=W*d;c.height=H*d;x.scale(d,d);x.imageSmoothingQuality='high';const eng=W<500,g=eng?18:30,x1=Math.max(g+70,g+(W-g-(eng?40:58))*v/1000),bild=(k,cx,cy,s)=>{const i=BI[k];if(i.complete&&i.naturalWidth)x.drawImage(i,cx-s/2,cy-s/2,s,s)};
+ const tisch=f=>{x.save();x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=26;x.shadowOffsetY=10;x.fillStyle='#faf8f5';x.beginPath();f();x.fill();x.restore()};
+ if(n<=150){const h=eng?104:150,y=(H-h)/2,s=Math.ceil(n/2),sb=(x1-g)/s,b=Math.min(sb*1.22,92),q=Math.min(sb*.92,64);
+  for(let i=0;i<n;i++){const o=i%2,cx=g+sb*(Math.floor(i/2)+.5);bild(o?'su':'so',cx,o?y+h+b*.13:y-b*.13,b)}
+  tisch(()=>x.roundRect(g-6,y,x1-g+12,h,3));
+  for(let i=0;i<n;i++){const o=i%2,cx=g+sb*(Math.floor(i/2)+.5);bild(i?'tw':'tr',cx,o?y+h-q*.5-5:y+q*.5+5,q)}
+ }else{const m=Math.ceil(n/8),R=x1-g,z=Math.sqrt(R*(H-30)/m),sp=Math.max(1,Math.round(R/z)),ze=Math.ceil(m/sp),sx=R/sp,sy=(H-24)/ze,rr=Math.min(sx,sy)*.24;let k=n;for(let i=0;i<m;i++){const cx=g+sx*(i%sp+.5),cy=12+sy*(Math.floor(i/sp)+.5);for(let j=0;j<8&&k>0;j++,k--){const w=j*Math.PI/4;x.fillStyle=i+j==0?'#c8232c':'#8a817a';x.beginPath();x.arc(cx+Math.cos(w)*rr*1.5,cy+Math.sin(w)*rr*1.5,Math.max(1.2,rr*.3),0,7);x.fill()}x.fillStyle='#faf8f5';x.beginPath();x.arc(cx,cy,rr,0,7);x.fill()}}
+ const hx=Math.min(W-26,x1+14);x.fillStyle='#a3161a';x.beginPath();x.arc(hx,H/2,25,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1.8;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(hx-5,H/2-8);x.lineTo(hx-12,H/2);x.lineTo(hx-5,H/2+8);x.moveTo(hx+5,H/2-8);x.lineTo(hx+12,H/2);x.lineTo(hx+5,H/2+8);x.stroke()}
 
 function setze(v,q){n=Math.max(1,Math.min(1000,v));st.g=n;const i=q=='r'?+r.value:Math.max(0,auf(n,1,0));if(q!='r')r.value=i;$('[data-o]').textContent=zahl(n);r.setAttribute('aria-valuetext',n+' Gäste');
  $('[data-t]').innerHTML=n<=100?'<b>Ihr sitzt alle zusammen.</b>Vorher kocht ihr gleichzeitig an den Inseln.':n<=150?'<b>Ihr sitzt alle an einer Tafel.</b>150 Plätze hat sie. An den Inseln stehen bis zu 100 gleichzeitig.':n<=300?'<b>Jetzt steht ihr besser.</b>Als Empfang mit offenen Kochstationen passen bis zu 300 ins Haus.':'<b>Das planen wir mit euch persönlich.</b>Schickt uns die Zahl, wir melden uns mit einem Vorschlag.';
  knopf();teller();cancelAnimationFrame(raf);const von=l,t0=performance.now();if(RUHIG){l=i;return male(l)}(function f(t){const p=Math.min(1,Math.max(0,(t-t0)/220));l=von+(i-von)*(1-(1-p)**3);male(l);if(p<1)raf=requestAnimationFrame(f)})(t0)}
 r.oninput=()=>{const v=auf(+r.value,0,1);setze(v>300?Math.round(v/50)*50:v>50?Math.round(v/5)*5:Math.round(v),'r')};r.onchange=merke;
 $('[data-m]').onclick=()=>{setze(n-(n>100?10:n>20?5:1));merke()};$('[data-p]').onclick=()=>{setze(n+(n>=100?10:n>=20?5:1));merke()};
-$('#fa').oninput=e=>{st.a.firma=e.target.value;$('#firma').value=e.target.value;merke()};
+$('#fa').oninput=e=>{schreibe();st.a.firma=e.target.value;$('#firma').value=e.target.value;merke()};
 $('[data-kf]').onsubmit=e=>{e.preventDefault();zeige(st.s)};$$('a[href="#platz"]').forEach(a=>a.onclick=e=>{e.preventDefault();zeige(st.s)});
-for(const[k,v]of Object.entries(st.a)){F.querySelectorAll(`[name="${k}"]`).forEach(e=>e.type==='radio'?e.checked=e.value===v:e.type==='checkbox'?e.checked=v:e.value=v)}if(st.a.firma)$('#fa').value=st.a.firma;if(st.a.anruf)$('[data-lt]').textContent='Telefon';
+for(const[k,v]of Object.entries(st.a)){F.querySelectorAll(`[name="${k}"]`).forEach(e=>e.type==='radio'?e.checked=e.value===v:e.type==='checkbox'?e.checked=v:e.value=v)}if(st.a.firma)$('#fa').value=st.a.firma;schreibe();if(st.a.anruf)$('[data-lt]').textContent='Telefon';
 setze(st.g||50);zeige(Math.min(st.s,4),false);if(location.hash==='#danke'){if(!['firma','name','email','tel'].some(pruef))danke();else history.replaceState(null,'',location.pathname+location.search)}
 let br=innerWidth;addEventListener('resize',()=>{if(br!==innerWidth){br=innerWidth;male(l)}});
 /* Leiste auf dem Handy: nach dem Einstieg, nicht während der Fragen */
-const L=$('[data-leiste]'),sicht={};new IntersectionObserver(e=>{e.forEach(x=>sicht[x.target.id||'held']=x.isIntersecting);L.classList.toggle('an',!sicht.held&&!sicht.platz)}).observe($('.held'));
+const L=$('[data-leiste]'),sicht={};new IntersectionObserver(e=>{e.forEach(x=>sicht['held']=x.isIntersecting);L.classList.toggle('an',!sicht.held&&!sicht.platz)}).observe($('.start'));
 const io=new IntersectionObserver(e=>{sicht.platz=e[0].isIntersecting;L.classList.toggle('an',!sicht.held&&!sicht.platz)});io.observe($('#platz'));
 
 </script></body></html>
