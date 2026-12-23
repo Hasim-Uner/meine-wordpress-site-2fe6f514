@@ -260,6 +260,18 @@ function nexus_get_llms_txt_sections() {
 					'url'         => $urls['glossary'] ?? home_url( '/glossar/' ),
 					'description' => '60 kurze Erklärungen mit Beispielen: jeweils zwölf zu Anfragen, Ladezeit & Technik, Tracking, SEO und Conversion.',
 				],
+				// Kostenratgeber: informationeller "… kosten"-Intent (query-ownership.csv).
+				// Keine Leistungsbeschreibung — die liegt bei den Angebotsseiten.
+				[
+					'label'       => 'WordPress-Wartung Kosten: Was sie kostet und was ein stiller Ausfall kostet',
+					'url'         => home_url( '/wordpress-wartung-kosten/' ),
+					'description' => 'Ratgeber mit Marktpreisen für WordPress-Wartung, einem Vergleich der Leistungsstufen, Prüfpunkten für Wartungsverträge und einem Rechner für die Folgen eines unbemerkten Ausfalls.',
+				],
+				[
+					'label'       => 'Was kostet Server-Side Tracking? Einrichtung, Hosting und Pflege',
+					'url'         => home_url( '/server-side-tracking-kosten/' ),
+					'description' => 'Ratgeber zu den Kosten von Einrichtung, Hosting und Pflege, mit Marktpreisen und Quellen, Hosting-Anbietern im Vergleich und der Einordnung, wann clientseitiges Tracking reicht.',
+				],
 			],
 		],
 	];
