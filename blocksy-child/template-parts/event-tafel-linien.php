@@ -125,7 +125,7 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
 <?php require __DIR__ . '/event-tafel-fluss-stil.php'; ?>
 /* Der Weg zur Anfrage */
 .was{font-weight:600;text-wrap:balance}.was .nb{white-space:nowrap!important}.fuenf{font-size:var(--g1)}.anf+.vor{margin-bottom:56px}.schluss{margin-top:48px}@media(max-width:860px){.schluss{display:none}.anf+.vor{margin-bottom:40px}}
-.held .was{margin-bottom:min(16px,1.6svh)}.held .fuenf{margin-top:12px;text-align:center;text-wrap:balance}@media(max-width:350px){.held h1{font-size:46px}}
+.held .was{margin-bottom:min(16px,1.6svh)}.held .fuenf{margin-top:12px;text-align:center;text-wrap:balance}@media(max-width:350px){.held h1{font-size:46px}}@media(max-width:860px) and (max-height:700px){.held .karte{margin-top:-34px;padding:24px 24px 22px}.held .karte .knopf{margin-top:14px;min-height:50px}}@media(max-width:860px) and (max-height:600px){.held{padding-top:26px}.held h1{font-size:42px;margin-bottom:18px}.held .karte{margin-top:-44px}}
 @media(min-width:861px){.held .voll{height:min(74vh,700px);overflow:hidden}.held .voll img{position:absolute;left:0;bottom:0;height:128%;object-position:30% 100%}}
 .fliesst .voll:not(.wurf){background:none}
 /* Einstieg: Überschrift, Foto und Karte passen zusammen auf jeden Bildschirm */
@@ -175,7 +175,7 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
  <fieldset class="wahl" data-s="gaeste"><legend tabindex="-1">Zieht die Tafel aus, bis alle sitzen.</legend>
   <div class="zug"><canvas data-c aria-hidden="true"></canvas><input type="range" min="0" max="1000" value="500" aria-label="Anzahl Gäste" data-r></div>
   <div class="anz"><button class="k" type="button" data-m aria-label="Weniger Gäste">−</button><output data-o>50</output><button class="k" type="button" data-p aria-label="Mehr Gäste">+</button><p data-t aria-live="polite"></p></div></fieldset>
- <fieldset class="wahl" data-s="anlass" hidden><legend tabindex="-1">Was kommt auf den Teller?</legend><div class="runde" data-anlass></div><div class="zeil"><label class="o"><input type="radio" name="anlass" value="offen">Wissen wir noch nicht</label></div><p class="rat" data-rat aria-live="polite"></p></fieldset>
+ <fieldset class="wahl" data-s="anlass" hidden><legend tabindex="-1">Was ist euer Anlass?</legend><div class="runde" data-anlass></div><div class="zeil"><label class="o"><input type="radio" name="anlass" value="offen">Wissen wir noch nicht</label></div><p class="rat" data-rat aria-live="polite"></p></fieldset>
  <fieldset class="wahl" data-s="monat" hidden><legend tabindex="-1">Wann soll serviert werden?</legend><p class="vor">Der Monat genügt. Rechts steht, was dann in Deutschland Saison hat.</p><div class="saison" data-saison></div><div class="zeil"><label class="o"><input type="radio" name="monat" value="frueh">So früh wie möglich</label><label class="o"><input type="radio" name="monat" value="offen">Noch offen</label></div><label class="haken"><input type="checkbox" name="mittag">Lieber mittags als abends</label><p class="klein">Jede Fläche gibt es pro Abend nur einmal.</p></fieldset>
  <fieldset class="wahl" data-s="wer" hidden><legend tabindex="-1">Wessen Karte steht auf dem Tisch?</legend><div class="zelte" data-wer></div></fieldset>
  <fieldset class="wahl" data-s="kontakt" hidden><legend tabindex="-1">Schreibt eure Tischkarte.</legend><p class="vor" data-satz></p>
@@ -267,15 +267,15 @@ $('[data-wer]').innerHTML=WER.map(a=>`<label class="o"><input type="radio" name=
 const S=['gaeste','anlass','monat','wer','kontakt'],NAME=['Gäste','Anlass','Monat','Für wen','Karte'],F=$('#flow'),KEY='lc_tafel_1';
 let st={s:0,max:0,g:0,a:{}};try{st=Object.assign(st,JSON.parse(sessionStorage.getItem(KEY)||'{}'))}catch{}
 if(MOTIV==='agentur'&&!st.a.wer)st.a.wer='agentur';
-const merke=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(st))}catch{}},rein=t=>t.replace(/&shy;/g,''),zahl=n=>n.toLocaleString('de-DE');
+const merke=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(st))}catch{}},rein=t=>t.replace(/&shy;/g,''),zahl=n=>n.toLocaleString('de-DE'),menge=()=>`${zahl(n)} ${n==1?'Gast':'Gäste'}`;
 const anlass=()=>rein((ANL.find(a=>a[0]===st.a.anlass)||[,'Noch offen'])[1]),monat=()=>{const m=MON.find(m=>m[0]===st.a.monat);return m?m[1]+' 2027':st.a.monat==='frueh'?'So früh wie möglich':'Noch offen'};
 const aufbau=()=>n>300?'Persönliche Planung':n>150||st.a.anlass==='empfang'||st.a.anlass==='konferenz'?'Empfang mit offenen Kochstationen':n>100?'In Gruppen kochen, dann an die Tafel':'Zusammen kochen, dann an die Tafel';
 const antwort=i=>i==0?(st.max>0?zahl(n):''):i==1?(st.a.anlass?(st.a.anlass==='offen'?'offen':anlass()):''):i==2?(st.a.monat?(st.a.monat==='frueh'?'bald':monat().replace(' 2027','').replace('Noch ','')):''):i==3?({firma:'Firma',agentur:'Agentur',veranstalter:'Verband'}[st.a.wer]&&st.max>3?{firma:'Firma',agentur:'Agentur',veranstalter:'Verband'}[st.a.wer]:''):'';
 $('[data-teller]').innerHTML=NAME.map((t,i)=>`<li><button type="button" data-i="${i}"><i></i><span>${t}</span><em></em></button></li>`).join('');
 const teller=()=>$$('[data-teller] button').forEach((b,i)=>{const a=antwort(i);b.disabled=i>st.max;b.classList.toggle('da',!!a&&i!=st.s);b.classList.toggle('jetzt',i==st.s);i==st.s?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.querySelector('em').textContent=a});
 const hinweis=t=>$('[data-h]').textContent=t;
-function rat(){const a=st.a.anlass;$('[data-rat]').innerHTML=a?`Unser Vorschlag für ${zahl(n)} ${n==1?'Gast':'Gäste'}: <b>${aufbau()}.</b>`:''}
-function satz(){const m=MON.find(m=>m[0]===st.a.monat),art=(ANL.find(a=>a[0]===st.a.anlass)||[,,'einen Abend'])[2];$('[data-satz]').textContent=`Ihr plant ${art} für ${zahl(n)} ${n==1?'Gast':'Gäste'}${m?` im ${m[1]} 2027`:st.a.monat==='frueh'?', so früh wie möglich':''}. Wohin dürfen wir das Angebot schicken?`;$('[data-lf]').textContent={agentur:'Agentur',veranstalter:'Verband oder Veranstalter'}[st.a.wer]||'Firma'}
+function rat(){const a=st.a.anlass;$('[data-rat]').innerHTML=a?`Unser Vorschlag für ${menge()}: <b>${aufbau()}.</b>`:''}
+function satz(){const m=MON.find(m=>m[0]===st.a.monat),art=(ANL.find(a=>a[0]===st.a.anlass)||[,,'einen Abend'])[2];$('[data-satz]').textContent=`Ihr plant ${art} für ${menge()}${m?` im ${m[1]} 2027`:st.a.monat==='frueh'?', so früh wie möglich':''}. Wohin dürfen wir das Angebot schicken?`;$('[data-lf]').textContent={agentur:'Agentur',veranstalter:'Verband oder Veranstalter'}[st.a.wer]||'Firma'}
 let seit=0,ruhe; /* kurze Ruhe nach dem Wechsel, damit ein zweiter Klick nichts Neues trifft */
 function zeige(i,fokus=true){st.s=i;st.max=Math.max(st.max,i);merke();seit=performance.now();$$('.wahl').forEach(f=>f.hidden=f.dataset.s!==S[i]);const fh=$('.feldh');fh.style.pointerEvents='none';clearTimeout(ruhe);ruhe=setTimeout(()=>fh.style.pointerEvents='',450);$('[data-z]').style.visibility=i?'visible':'hidden';hinweis('');knopf();teller();if(i==0)requestAnimationFrame(()=>male(l));if(i==1)rat();if(i==4)satz();
  if(fokus){const t=$('[data-teller]').getBoundingClientRect().top;if(Math.abs(t-22)>40)scrollTo({top:scrollY+t-22,behavior:RUHIG?'auto':'smooth'});$(`[data-s=${S[i]}] legend`).focus({preventScroll:true})}}
@@ -283,7 +283,7 @@ const knopf=()=>$('[data-w]').textContent=st.s==0?`Weiter mit ${zahl(n)} ${n==1?
 $('[data-teller]').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)zeige(+b.dataset.i)};
 $('[data-z]').onclick=()=>zeige(st.s-1);
 $('[data-w]').onclick=()=>{if(performance.now()-seit<600)return; /* Doppelklick löst nie den nächsten Schritt aus */
- const s=S[st.s];if(s!=='gaeste'&&s!=='kontakt'&&!st.a[s])return hinweis({anlass:'Wählt noch einen Teller aus.',monat:'Wählt noch einen Monat aus.',wer:'Wählt noch eine Karte aus.'}[s]);
+ const s=S[st.s];if(s!=='gaeste'&&s!=='kontakt'&&!st.a[s])return hinweis({anlass:'Wählt noch einen Anlass aus.',monat:'Wählt noch einen Monat aus.',wer:'Wählt noch eine Karte aus.'}[s]);
  st.s<4?zeige(st.s+1):senden()};
 F.onsubmit=e=>{e.preventDefault();if(st.s==4)senden()};
 F.addEventListener('change',e=>{const t=e.target;if(!t.name||t.name==='website')return;st.a[t.name]=t.type==='checkbox'?t.checked:t.value;merke();hinweis('');if(t.name==='anlass')rat();if(t.name==='anruf'){$('[data-lt]').textContent=t.checked?'Telefon':'Telefon (freiwillig)';if(!t.checked)fehler('tel','')}teller()});
@@ -297,17 +297,19 @@ let text='';
 function senden(){if(F.website.value)return;const f=['firma','name','email','tel'].filter(k=>{const t=pruef(k);fehler(k,t);return t});if(f.length){$('#'+f[0]).focus();return hinweis(f.length==1?'Ein Feld fehlt noch.':`${f.length} Felder fehlen noch.`)}hinweis('');try{history.pushState({d:1},'','#danke')}catch{}danke()}
 function danke(){const a=st.a,d={firma:a.firma.trim(),karte:`La Cocina Berlin, ${monat().replace(' 2027','\u00a02027')}`,gaeste:zahl(n),anlass:anlass(),aufbau:aufbau(),monat:monat()+(a.mittag?', lieber mittags':''),kontakt:`${a.name.trim()}, ${a.email.trim()}`,weg:a.anruf?`telefonisch unter ${a.tel.trim()}.`:`per Mail an ${a.email.trim()}.`};if(!MON.some(m=>m[0]===a.monat))d.karte='La Cocina Berlin';
  for(const k in d)$(`[data-d=${k}]`).textContent=d[k];
- text=`Wir gehen kochen! Ich habe bei La Cocina in Berlin für ${zahl(n)} Gäste angefragt${MON.some(m=>m[0]===a.monat)?', für '+monat():''}. Erst kochen wir zusammen, dann sitzen wir an einer Tafel. Der Termin steht noch nicht fest. Wer isst vegetarisch oder hat Allergien?`;$('[data-team]').href='mailto:?subject='+encodeURIComponent('Wir gehen kochen')+'&body='+encodeURIComponent(text);
+ /* Der Text an die Kollegen nennt denselben Aufbau wie die Anfrage: über 150 Gäste passen nicht an eine Tafel */
+ const plan=n>300?'La Cocina macht uns einen Vorschlag für den Ablauf.':aufbau().startsWith('Empfang')?'Angefragt ist ein Empfang mit offenen Kochstationen.':'Erst kochen wir zusammen, dann sitzen wir an einer Tafel.';
+ text=`Wir gehen kochen! Ich habe bei La Cocina in Berlin für ${menge()} angefragt${MON.some(m=>m[0]===a.monat)?', für '+monat():''}. ${plan} Der Termin steht noch nicht fest. Wer isst vegetarisch oder hat Allergien?`;$('[data-team]').href='mailto:?subject='+encodeURIComponent('Wir gehen kochen')+'&body='+encodeURIComponent(text);
  document.body.classList.add('fertig');document.title='Anfrage angekommen · La Cocina Berlin';scrollTo({top:0,behavior:'instant'});$('#dh').focus({preventScroll:true})}
 const zur=()=>{document.body.classList.remove('fertig');document.title='Kochevents für Firmen in Berlin · La Cocina'};
-addEventListener('popstate',e=>{if(e.state&&e.state.d)danke();else if(document.body.classList.contains('fertig')){zur();zeige(4)}});
+addEventListener('popstate',e=>{if(e.state&&e.state.d&&!['firma','name','email','tel'].some(pruef))danke();else if(e.state&&e.state.d){try{history.replaceState(null,'',location.pathname+location.search)}catch{}zeige(4)}else if(document.body.classList.contains('fertig')){zur();zeige(4)}});
 $('[data-neu]').onclick=()=>{zur();try{history.replaceState(null,'',location.pathname+location.search)}catch{}zeige(0,false);scrollTo({top:0,behavior:'instant'})};
 $('[data-kopie]').onclick=async()=>{const o=$('[data-kok]');try{await navigator.clipboard.writeText(text);o.textContent='Kopiert. Jetzt im Chat einfügen.'}catch{o.textContent=text}};
 
 /* Tafel ausziehen */
 const c=$('[data-c]'),x=c.getContext('2d'),r=$('[data-r]');let n=50,l=0,raf;
 <?php $hu_licht = 0.38; $hu_hell = true; require __DIR__ . '/event-tafel-ziehen.php'; ?>
-function setze(v,q){n=Math.max(1,Math.min(1000,v));st.g=n;const i=q=='r'?+r.value:vAus(n);if(q!='r')r.value=i;$('[data-o]').textContent=zahl(n);r.setAttribute('aria-valuetext',n+' Gäste');
+function setze(v,q){n=Math.max(1,Math.min(1000,v));st.g=n;const i=q=='r'?+r.value:vAus(n);if(q!='r')r.value=i;$('[data-o]').textContent=zahl(n);r.setAttribute('aria-valuetext',menge());
  $('[data-t]').innerHTML=n<=100?'<b>Ihr sitzt alle zusammen.</b>Vorher kocht ihr gleichzeitig an den Inseln.':n<=150?'<b>Ihr sitzt alle an einer Tafel.</b>150 Plätze hat sie. An den Inseln stehen bis zu 100 gleichzeitig.':n<=300?'<b>Jetzt steht ihr besser.</b>Als Empfang mit offenen Kochstationen passen bis zu 300 ins Haus.':'<b>Das planen wir mit euch persönlich.</b>Schickt uns die Zahl, wir melden uns mit einem Vorschlag.';
  knopf();teller();cancelAnimationFrame(raf);const von=l,t0=performance.now();if(RUHIG){l=i;return male(l)}(function f(t){const p=Math.min(1,Math.max(0,(t-t0)/220));l=von+(i-von)*(1-(1-p)**3);male(l);if(p<1)raf=requestAnimationFrame(f)})(t0)}
 r.oninput=()=>{const v=nAus(+r.value);setze(v>300?Math.round(v/50)*50:v>50?Math.round(v/5)*5:Math.round(v),'r')};r.onchange=merke;
