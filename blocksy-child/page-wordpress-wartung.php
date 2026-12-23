@@ -45,7 +45,7 @@ get_header();
 	<header class="kopfteil" id="hero" data-track-section="maintenance_hero">
 		<div class="blatt wartung-einstieg">
 			<div class="wartung-einstieg__text">
-				<h1>WordPress-Wartung <span>Kommen Ihre Anfragen an?</span></h1>
+				<h1>WordPress-Wartung: <span>Kommen Ihre Anfragen an?</span></h1>
 				<p class="aufriss">Ich halte Ihre Website aktuell und schicke jeden Monat eine echte Testanfrage. So wissen Sie, ob Ihr Formular zustellt und Ihr Tracking die Anfrage erfasst.</p>
 				<p class="wartung-einstieg__preis"><strong><?php echo esc_html( $price ); ?> netto / Monat</strong><span>Zum Monatsende kündbar</span></p>
 				<div class="ausgang">

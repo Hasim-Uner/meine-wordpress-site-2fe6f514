@@ -219,6 +219,11 @@
 		var markToggle = panel.querySelector('[data-wl-mass-toggle]');
 		var details = panel.querySelector('[data-wl-details]');
 		var rows = Array.from(panel.querySelectorAll('[data-wl-pruefung]'));
+		var lcpRow = panel.querySelector('[data-wl-pruefung="lcp"]');
+		var headline = panel.querySelector('.wl-protokoll__messwert [data-wl-lcp-kopie]');
+		var caption = panel.querySelector('.wl-protokoll__kennzahl');
+		var captionNodes = Array.from(caption.childNodes);
+		var LCP_GOOD_MS = 2500; // Googles Grenze für eine gute LCP (web.dev/articles/lcp).
 		var marks = [], timers = [], running = false, complete = false, passed = 0;
 		var started = 0, elapsed = 0, lcp = null;
 		var format = function (value, digits) { return value.toFixed(digits).replace('.', ','); };
@@ -235,16 +240,27 @@
 			var entry = performance.getEntriesByType('navigation')[0];
 			return { ms: entry && (entry.domContentLoadedEventEnd || entry.loadEventEnd) || null, label: 'Ladezeit (Dokument)', short: 'Dokument geladen' };
 		}
+		/* Über der Grenze steht oben das Ergebnis des Laufs statt der Sekunden,
+		   während des Laufs nur der Strich. Die Sekunden bleiben in der Liste. */
+		function showHeadline() {
+			if (!(loadMeasurement().ms > LCP_GOOD_MS)) return;
+			headline.textContent = complete ? passed + ' von ' + rows.length : '–';
+			if (complete) caption.textContent = 'Prüfpunkte bestanden';
+			else caption.replaceChildren.apply(caption, captionNodes);
+		}
 		function measureLoad() {
 			var value = loadMeasurement();
+			var slow = value.short === 'LCP' && value.ms > LCP_GOOD_MS;
+			caption.replaceChildren.apply(caption, captionNodes);
 			var label = panel.querySelector('[data-wl-lcp-label]');
 			if (label) label.textContent = value.label;
 			root.querySelectorAll('[data-wl-lcp-kopie]').forEach(function (node) { node.textContent = value.ms === null ? 'nicht prüfbar' : seconds(value.ms); node.toggleAttribute('data-wl-unavailable', value.ms === null); });
 			root.querySelectorAll('[data-wl-lcp-proof-label]').forEach(function (node) { node.textContent = value.short; });
 			root.querySelectorAll('[data-wl-lcp-proof]').forEach(function (node) { node.hidden = false; });
 			var explanation = panel.querySelector('[data-wl-pruefung="lcp"] .wl-pl-satz');
-			if (explanation) explanation.textContent = value.short === 'LCP' ? 'Zeit bis zum größten sichtbaren Inhalt bei diesem Besuch.' : 'Zeit bis zum Laden des Dokuments. Der Browser meldet noch keinen LCP.';
-			return { text: value.ms === null ? 'nicht prüfbar' : seconds(value.ms), ok: value.ms !== null && value.ms > 0 };
+			if (explanation) explanation.textContent = slow ? 'Dieser Besuch lag über 2,5 s. Gerät und Netz zählen mit.' : value.short === 'LCP' ? 'Zeit bis zum größten sichtbaren Inhalt bei diesem Besuch.' : 'Zeit bis zum Laden des Dokuments. Der Browser meldet noch keinen LCP.';
+			showHeadline();
+			return { text: value.ms === null ? 'nicht prüfbar' : seconds(value.ms), ok: value.ms !== null && value.ms > 0 && !slow };
 		}
 
 		var checks = {
@@ -351,6 +367,13 @@
 			stamp.classList.add('is-set');
 			hero.classList.toggle('is-approved', all);
 		}
+		/* Ein LCP-Eintrag kann noch während oder nach dem Lauf eintreffen:
+		   Zeile, Zähler, Kopfwert und Stempel folgen dem neuesten Wert. */
+		function evaluate() {
+			showResult(lcpRow, measureLoad());
+			passed = rows.filter(function (r) { return r.querySelector('[data-ergebnis="ok"]'); }).length;
+			announce(); showHeadline(); stampResult();
+		}
 		async function run() {
 			if (running) return; running = true; complete = false; passed = 0; started = clock();
 			timers.forEach(window.clearTimeout); timers = [];
@@ -360,6 +383,7 @@
 			rows.forEach(function (row) { var output = row.querySelector('.wl-pl-wert'); output.textContent = '–'; delete output.dataset.ergebnis; });
 			progress.style.setProperty('--wl-progress', 0);
 			status.textContent = 'Prüfung läuft …';
+			showHeadline();
 			for (var i = 0; i < rows.length; i++) {
 				await wait(95);
 				var result = safeCheck(rows[i].dataset.wlPruefung);
@@ -368,19 +392,15 @@
 				progress.style.setProperty('--wl-progress', (i + 1) / rows.length);
 			}
 			elapsed = clock() - started;
-			announce(); stampResult(); panel.classList.add('is-complete');
-			rerun.hidden = false; rerun.disabled = false; complete = true; running = false;
+			complete = true; evaluate(); panel.classList.add('is-complete');
+			rerun.hidden = false; rerun.disabled = false; running = false;
 		}
 		try {
 			if (window.PerformanceObserver && PerformanceObserver.supportedEntryTypes.includes('largest-contentful-paint')) {
 				new PerformanceObserver(function (list) {
 					var entries = list.getEntries(), latest = entries[entries.length - 1];
 					if (!latest) return; lcp = latest.renderTime || latest.startTime;
-					if (complete) {
-						var row = panel.querySelector('[data-wl-pruefung="lcp"]'); showResult(row, measureLoad());
-						passed = rows.filter(function (r) { return r.querySelector('[data-ergebnis="ok"]'); }).length;
-						announce(); stampResult();
-					}
+					if (complete) evaluate();
 				}).observe({ type: 'largest-contentful-paint', buffered: true });
 			}
 		} catch (error) { /* Document timing remains the explicit fallback. */ }
