@@ -45,7 +45,7 @@ if ( $submitted && hu_event_berlin_password_ok( $given ) ) {
 	exit;
 }
 
-if ( current_user_can( 'manage_options' ) || hu_event_berlin_has_access() || ( $hu_tafel && hu_event_tafel_is_open() ) ) {
+if ( current_user_can( 'manage_options' ) || hu_event_berlin_has_access() ) {
 	if ( $hu_tafel ) {
 		$hu_part = [
 			''  => 'event-tafel-wahl',
