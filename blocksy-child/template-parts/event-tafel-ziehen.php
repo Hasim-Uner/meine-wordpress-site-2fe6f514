@@ -51,12 +51,13 @@ function male(v){
  if(SZ.tafel){const ziel=steh?1:0;if(SZ.zu!==ziel){const t=performance.now(),dt=Math.min(60,t-(SZ.blende||t-16));SZ.blende=t;SZ.zu=RUHIG||SZ.neu?ziel:Math.max(0,Math.min(1,SZ.zu+(steh?dt:-dt)/420));if(SZ.zu!==ziel){cancelAnimationFrame(SZ.rf);SZ.rf=requestAnimationFrame(()=>male(l))}else SZ.blende=0}SZ.neu=false;
   const lege=(k,a)=>{x.globalAlpha=a;x.drawImage(k,0,my-B*KA.h/2,B,B*KA.h);x.globalAlpha=1};
   if(SZ.zu<1)lege(SZ.tafel(Math.max(6,Math.round(reihen*6))),1);
-  const tische=Math.min(125,Math.ceil(Math.max(151,nAus(v))/8-.01));if(SZ.zu>0)lege(SZ.empfang(tische),SZ.zu);
+  const dank=document.body.classList.contains('fertig'),tische=Math.min(125,Math.ceil((dank?Math.max(8,n):Math.max(151,nAus(v)))/8-.01));if(SZ.zu>0)lege(SZ.empfang(tische),SZ.zu);
   /* Lichthof der Kerzen, auf der Tafel wie auf den Stehtischen */
   if(LICHT>.5){x.globalCompositeOperation='lighter';const hof=(X,Y,Z,gr,a,i)=>{const h=px(X,Y,Z),q=h[2]*gr,s=a*(RUHIG?1:.86+.09*Math.sin(SZ.uhr/310+i*2.1)+.05*Math.sin(SZ.uhr/117+i*5.3)),k=x.createRadialGradient(h[0],h[1],0,h[0],h[1],q);k.addColorStop(0,'rgba(255,176,92,'+.40*s+')');k.addColorStop(.18,'rgba(255,150,66,'+.15*s+')');k.addColorStop(1,'rgba(255,130,50,0)');x.fillStyle=k;x.fillRect(h[0]-q,h[1]-q,q*2,q*2)};
    if(SZ.zu<1)for(let i=0;i<reihen-.4&&i<40;i+=2)hof(PL*(i+.5)+.22,0,TH+.27,.62,1-SZ.zu,i);
    if(SZ.zu>0)for(let i=0;i<Math.min(48,tische);i++)hof(...STEH[i],1.2,.8,SZ.zu,i);
    x.globalCompositeOperation='source-over'}}
+ if(document.body.classList.contains('fertig'))return; /* Auf der Dankesseite wird nicht mehr gezogen */
  const griff=px(steh?LMAX:reihen*PL,0,TH);if(steh)griff[0]+=(W-42-griff[0])*(v-VT)/(1000-VT);
  /* Der unsichtbare Regler liegt genau unter dem Weg des Griffs */
  if(r.style){const a=A0*B+4;r.style.left=a+'px';r.style.width=W-22-a+'px'}

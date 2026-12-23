@@ -79,12 +79,7 @@ a{color:inherit}button,input,textarea{font:inherit;color:inherit}p{text-wrap:pre
 .fragen p{padding:0 0 22px;max-width:60ch}
 .ende{padding-top:112px;padding-bottom:150px}
 .fuss{color:var(--tuch);padding:0 var(--gr) 48px;font-size:var(--g1);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.fuss a{display:inline-flex;min-height:48px;align-items:center;margin-left:20px}.fuss span:first-child{align-self:center}
-#danke{padding-top:88px;padding-bottom:150px}#danke h1{font-size:var(--g5);max-width:15ch}#danke h1:focus{outline:0}.dzwei{display:grid;grid-template-columns:1fr 1.1fr;gap:52px;margin-top:64px;align-items:start}.dzwei .karte{padding:56px 44px 50px}.dzwei .karte strong{display:block;font:400 var(--g4)/1.1 Caslon,serif;margin:8px 0 20px;overflow-wrap:anywhere}
 dl{display:grid;grid-template-columns:auto 1fr;margin:0}dt,dd{margin:0;padding:12px 24px 12px 0;border-bottom:1px solid var(--fein)}dd{font-weight:750;overflow-wrap:anywhere}
-.wer-a{margin-top:72px}.wer-a p{margin-top:8px}
-.folge{padding-left:1.3em;margin:18px 0 32px;max-width:52ch}.folge li{padding:5px 0}.knr{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px}
-.entwurf{border-top:1px solid var(--fein);padding:18px 0 0;font-size:var(--g1);margin-top:40px;max-width:70ch}
-body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #danke{display:none}
 .leiste{display:none}.hp{position:absolute;left:-999rem}
 @media(max-width:1100px) and (min-width:861px){:root{--in:0px;--gr:84px}.plaetze .gel,.plaetze .ger{display:none}.inn{padding-left:48px;padding-right:48px}}
 @media(max-width:860px){:root{--gr:26px;--in:0px;--g2:18px;--g3:27px}
@@ -95,7 +90,7 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
  .plan{padding-top:84px}.teller{margin:24px -8px 28px}.teller i{width:40px;height:40px}.teller:before{top:19px}.teller button{min-height:74px}.teller em{display:none}.feldh{min-height:430px}
  .runde{grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}.runde .o{padding:10px}.saison{columns:1;margin-top:16px}.saison .o{min-height:50px}.zelte{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:22px}.zelte .o{min-height:0;padding:24px 26px 22px}.schreib{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:14px}
  .navi{gap:12px}.navi .knopf{flex:1 1 100%;order:-1}.navi [role=status]{order:-2}.navi [role=status]{flex:1 1 100%;min-height:27px}
- .ende{padding-top:84px;padding-bottom:120px}.fuss{padding-bottom:110px}.fuss a{margin:0 18px 0 0}#danke{padding-top:64px}.dzwei{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:36px}.wer-a{margin-top:52px}.knr .knopf{width:100%}
+ .ende{padding-top:84px;padding-bottom:120px}.fuss{padding-bottom:110px}.fuss a{margin:0 18px 0 0}
  .leiste{display:block;position:fixed;z-index:5;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--aub);transform:translateY(110%);visibility:hidden;transition:transform .2s cubic-bezier(.22,1,.36,1),visibility .2s}.leiste.an{transform:none;visibility:visible}.leiste .knopf{width:100%;min-height:52px}}
 @media(max-width:560px){.anz p{min-height:120px}}@media(max-width:340px){.anz p{min-height:147px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -124,6 +119,7 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
 /* Pfanne bei Tag */
 .herdb{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:0;align-items:center}.herdb>div:first-child{position:relative;z-index:1}.herdb h2{font-size:var(--g5);line-height:1.08}.pf{position:relative;aspect-ratio:1;margin:-80px calc(var(--in)*-.62) -70px -62px}.pf :is(img,canvas){position:absolute;inset:0;width:100%;height:100%}.pf canvas{opacity:0}.pf canvas.da{opacity:1}.wirft .pf img{opacity:0}
 <?php require __DIR__ . '/event-tafel-fluss-stil.php'; ?>
+<?php $hu_hell = true; require __DIR__ . '/event-tafel-danke-stil.php'; ?>
 /* Der Weg zur Anfrage */
 .was{font-weight:600;text-wrap:balance}.was .nb{white-space:nowrap!important}.fuenf{font-size:var(--g1)}.anf+.vor{margin-bottom:56px}.schluss{margin-top:48px}@media(max-width:860px){.schluss{display:none}.anf+.vor{margin-bottom:40px}}
 .held .was{margin-bottom:min(16px,1.6svh)}.held .fuenf{margin-top:12px;text-align:center;text-wrap:balance}@media(max-width:350px){.held h1{font-size:46px}}@media(max-width:860px) and (max-height:700px){.held .karte{margin-top:-34px;padding:24px 24px 22px}.held .karte .knopf{margin-top:14px;min-height:50px}}@media(max-width:860px) and (max-height:600px){.held{padding-top:26px}.held h1{font-size:42px;margin-bottom:18px}.held .karte{margin-top:-44px}}
@@ -197,13 +193,7 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
  <details name="fragen"><summary>Wo sitzt ihr?</summary><p>Koppenstraße 8 in Berlin-Friedrichshain.</p></details></div><a class="knopf schluss" href="#platz" data-cta="ende">Event anfragen</a></section>
 </div>
 
-<section class="inn" id="danke" data-tisch="rot" aria-labelledby="dh"><h1 id="dh" tabindex="-1">Eure Anfrage liegt in Berlin auf dem Tisch.</h1>
- <div class="dzwei"><div class="karte"><span>Dieser Platz ist für</span><strong data-d="firma"></strong><span data-d="karte"></span></div>
- <dl><dt>Gäste</dt><dd data-d="gaeste"></dd><dt>Anlass</dt><dd data-d="anlass"></dd><dt>Aufbau</dt><dd data-d="aufbau"></dd><dt>Wann</dt><dd data-d="monat"></dd><dt>Kontakt</dt><dd data-d="kontakt"></dd></dl></div>
- <div class="wer-a"><h2 style="font-size:var(--g3)">Antwort bekommt ihr aus Berlin.</h2><p>Unser Team meldet sich <span data-d="weg"></span></p></div>
- <h2 style="font-size:var(--g3);margin-top:56px">Das passiert jetzt</h2><ol class="folge"><li>Unser Berliner Team prüft euren Monat im Kalender.</li><li>Ihr bekommt ein Angebot mit Ablauf, Menü und Preis.</li><li>Ihr entscheidet in Ruhe.</li></ol>
- <h2 style="font-size:var(--g3)">Sagt es schon mal eurem Team</h2><div class="knr"><a class="knopf" data-team href="#">Mail ans Team öffnen</a><button class="knopf leer" type="button" data-kopie>Text für den Chat kopieren</button></div><p class="klein" role="status" data-kok style="margin-top:12px;white-space:pre-line"></p>
- <p class="entwurf">Nur im Entwurf: Es wurde nichts verschickt. Auf der fertigen Seite geht eine Kopie an eure E-Mail-Adresse. <button type="button" class="zu" data-neu style="background:none;border:0;padding:0;min-height:48px;font-weight:700;text-decoration:underline;cursor:pointer">Zurück zur Seite</button></p></section>
+<?php $hu_hell = true; require __DIR__ . '/event-tafel-danke.php'; ?>
 </main></div>
 <footer class="fuss"><span>La Cocina GmbH · Koppenstraße 8 · 10243 Berlin</span><span><a href="https://lacocina.de/impressum/">Impressum</a><a href="https://lacocina.de/datenschutz/">Datenschutz</a></span></footer>
 <div class="leiste" data-leiste><a class="knopf" href="#platz" data-cta="leiste">Event anfragen</a></div>
@@ -213,7 +203,7 @@ const uri=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
 
 /* Der Tisch am Rand. Jeder Platz ist Stuhl und Gedeck zusammen; das Gedeck erzählt den Abend: frisch gedeckt, Wein, Suppe, leer gegessen. Neben der Anfrage liegt die eine rote Serviette. */
 const PS=$('.plaetze.st'),PG=$('.plaetze:not(.st)'),TA=$('.tafel'),da=RUHIG?null:new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('da');da.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
-const decken=()=>{const o=TA.getBoundingClientRect(),H=o.height,eng=innerWidth<861?128:178,teile=[];let y=0;$$('.tafel .voll').forEach(v=>{const b=v.getBoundingClientRect();if(!b.height)return;teile.push([y,b.top-o.top,1],[b.top-o.top,b.bottom-o.top,0]);y=b.bottom-o.top});teile.push([y,H,1]);
+const decken=()=>{const o=TA.getBoundingClientRect(),H=o.height,eng=innerWidth<861?128:178,teile=[];let y=0;$$('.tafel :is(.voll,[data-voll])').forEach(v=>{const b=v.getBoundingClientRect();if(!b.height)return;teile.push([y,b.top-o.top,1],[b.top-o.top,b.bottom-o.top,0]);y=b.bottom-o.top});teile.push([y,H,1]);
  const Z=[...$$('[data-tisch]')].filter(e=>e.offsetParent).map(e=>[e.getBoundingClientRect().top-o.top,e.dataset.tisch]);let rot=0;
  const zu=(m,s)=>{let z='dunkel',k=0;Z.forEach(([t,n],i)=>{if(m>=t-30){z=n;k=i}});const ende=(Z.find((q,i)=>i>k&&q[1]!==z)||[H])[0];if(z==='suppe'&&ende-m<620&&(Math.round(m)+(s==='l'?0:1))%3)z='satt';if(z==='rot')return s==='l'&&!rot++?'rot':'dunkel';return z};
  const soll=[];teile.forEach(([a,b,g],i)=>{if(!i)a+=16;if(i==teile.length-1)b-=24;const h=b-a,m=Math.max(1,Math.floor(h/eng));for(let k=0;k<m;k++)for(const s of['l','r']){const m1=a+h/m*(k+.5);soll.push(['st'+s,m1,PS]);if(g)soll.push(['ge'+s+' '+zu(m1,s),m1,PG])}});
@@ -294,15 +284,8 @@ F.addEventListener('input',e=>{const t=e.target;if(['firma','name','email','tel'
 const pruef=k=>{const v=(st.a[k]||'').trim();return k==='firma'?(v?'':'Wie heißt ihr?'):k==='name'?(v?'':'Wer lädt ein?'):k==='email'?(!v?'Wohin soll das Angebot?':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'Da fehlt noch etwas, zum Beispiel name@firma.de'):st.a.anruf&&!v?'Unter welcher Nummer erreichen wir euch?':v&&v.replace(/\D/g,'').length<6?'Die Nummer ist noch zu kurz.':''};
 const fehler=(k,t)=>{$('#e-'+k).textContent=t;t?$('#'+k).setAttribute('aria-invalid','true'):$('#'+k).removeAttribute('aria-invalid')};
 ['email','tel'].forEach(k=>$('#'+k).addEventListener('blur',()=>{if($('#'+k).value.trim())fehler(k,pruef(k))}));
-let text='';
 function senden(){if(F.website.value)return;const f=['firma','name','email','tel'].filter(k=>{const t=pruef(k);fehler(k,t);return t});if(f.length){$('#'+f[0]).focus();return hinweis(f.length==1?'Ein Feld fehlt noch.':`${f.length} Felder fehlen noch.`)}hinweis('');try{history.pushState({d:1},'','#danke')}catch{}danke()}
-function danke(){const a=st.a,d={firma:a.firma.trim(),karte:`La Cocina Berlin, ${monat().replace(' 2027','\u00a02027')}`,gaeste:zahl(n),anlass:anlass(),aufbau:aufbau(),monat:monat()+(a.mittag?', lieber mittags':''),kontakt:`${a.name.trim()}, ${a.email.trim()}`,weg:a.anruf?`telefonisch unter ${a.tel.trim()}.`:`per Mail an ${a.email.trim()}.`};if(!MON.some(m=>m[0]===a.monat))d.karte='La Cocina Berlin';
- for(const k in d)$(`[data-d=${k}]`).textContent=d[k];
- /* Der Text an die Kollegen nennt denselben Aufbau wie die Anfrage: über 150 Gäste passen nicht an eine Tafel */
- const plan=n>300?'La Cocina macht uns einen Vorschlag für den Ablauf.':aufbau().startsWith('Empfang')?'Angefragt ist ein Empfang mit offenen Kochstationen.':'Erst kochen wir zusammen, dann sitzen wir an einer Tafel.';
- text=`Wir gehen kochen! Ich habe bei La Cocina in Berlin für ${menge()} angefragt${MON.some(m=>m[0]===a.monat)?', für '+monat():''}. ${plan} Der Termin steht noch nicht fest. Wer isst vegetarisch oder hat Allergien?`;$('[data-team]').href='mailto:?subject='+encodeURIComponent('Wir gehen kochen')+'&body='+encodeURIComponent(text);
- document.body.classList.add('fertig');document.title='Anfrage angekommen · La Cocina Berlin';scrollTo({top:0,behavior:'instant'});$('#dh').focus({preventScroll:true})}
-const zur=()=>{document.body.classList.remove('fertig');document.title='Kochevents für Firmen in Berlin · La Cocina'};
+<?php require __DIR__ . '/event-tafel-danke-skript.php'; ?>
 addEventListener('popstate',e=>{if(e.state&&e.state.d&&!['firma','name','email','tel'].some(pruef))danke();else if(e.state&&e.state.d){try{history.replaceState(null,'',location.pathname+location.search)}catch{}zeige(4)}else if(document.body.classList.contains('fertig')){zur();zeige(4)}});
 $('[data-neu]').onclick=()=>{zur();try{history.replaceState(null,'',location.pathname+location.search)}catch{}zeige(0,false);scrollTo({top:0,behavior:'instant'})};
 $('[data-kopie]').onclick=async()=>{const o=$('[data-kok]');try{await navigator.clipboard.writeText(text);o.textContent='Kopiert. Jetzt im Chat einfügen.'}catch{o.textContent=text}};
