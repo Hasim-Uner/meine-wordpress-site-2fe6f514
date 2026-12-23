@@ -211,6 +211,69 @@ test('whitelabel: reduced motion, document fallback and local privacy', async ({
   await expect(page.locator('#faq details').first()).toHaveAttribute('open', '');
 });
 
+// Ersetzt den LCP-Beobachter: Der Test bestimmt, wann welcher Messwert eintrifft.
+async function openWithLcp(page, first) {
+  await page.addInitScript(ms => {
+    const callbacks = [];
+    const entry = value => ({ getEntries: () => [{ startTime: value }] });
+    window.emitLcp = value => callbacks.forEach(callback => callback(entry(value)));
+    window.PerformanceObserver = class {
+      static supportedEntryTypes = ['largest-contentful-paint'];
+      constructor(callback) { this.callback = callback; }
+      observe() { callbacks.push(this.callback); queueMicrotask(() => this.callback(entry(ms))); }
+    };
+    document.addEventListener('DOMContentLoaded', () => {
+      const headline = document.querySelector('.wl-protokoll__messwert');
+      window.headlines = [];
+      new MutationObserver(() => window.headlines.push(headline.textContent)).observe(headline, { childList: true, subtree: true });
+    });
+  }, first);
+  await open(page);
+  await finished(page);
+}
+
+async function expectResult(page, headline, caption, count) {
+  await expect(page.locator('.wl-protokoll__messwert')).toHaveText(headline);
+  await expect(page.locator('.wl-protokoll__kennzahl')).toHaveText(caption);
+  await expect(page.locator('[data-wl-status]')).toContainText(`${count} von 7 bestanden`);
+  await expect(page.locator('[data-wl-stempel-wert]')).toHaveText(`${count}/7`);
+}
+
+test('whitelabel: a fast LCP stays the headline number', async ({ page }) => {
+  await openWithLcp(page, 2500);
+  await expectResult(page, '2,50 s', 'Ladezeit bei eurem Besuch · LCP', 7);
+});
+
+test('whitelabel: a slow LCP shows the run result and fails its row', async ({ page }) => {
+  await openWithLcp(page, 6400);
+  await expectResult(page, '6 von 7', 'Prüfpunkte bestanden', 6);
+  const row = page.locator('[data-wl-pruefung="lcp"]');
+  await expect(row.locator('.wl-pl-wert')).toHaveText('6,40 s');
+  await expect(row.locator('.wl-pl-wert')).toHaveAttribute('data-ergebnis', 'befund');
+  await expect(row.locator('.wl-pl-satz')).toHaveText('Dieser Besuch lag über 2,5 s. Gerät und Netz zählen mit.');
+  await expect(page.locator('#proof [data-wl-lcp-proof]')).toHaveText('Dieser Besuch: LCP 6,40 s.');
+  expect((await page.evaluate(() => window.headlines)).filter(text => text !== '–' && text !== '6 von 7')).toEqual([]);
+});
+
+test('whitelabel: a late slow LCP entry updates the result, also during and after a rerun', async ({ page }) => {
+  await openWithLcp(page, 1200);
+  await page.locator('[data-wl-details] summary').click();
+  // Trifft ein, nachdem der Lauf die LCP-Zeile schon bewertet hat.
+  await page.locator('[data-wl-nochmal]').click();
+  await expect(page.locator('[data-wl-pruefung="lcp"] .wl-pl-wert')).toHaveText('1,20 s');
+  await page.evaluate(() => window.emitLcp(3100));
+  await finished(page);
+  await expectResult(page, '6 von 7', 'Prüfpunkte bestanden', 6);
+  await expect(page.locator('[data-wl-pruefung="lcp"] .wl-pl-wert')).toHaveText('3,10 s');
+  await page.evaluate(() => window.emitLcp(1300));
+  await expectResult(page, '1,30 s', 'Ladezeit bei eurem Besuch · LCP', 7);
+  await page.evaluate(() => window.emitLcp(4000));
+  await expectResult(page, '6 von 7', 'Prüfpunkte bestanden', 6);
+  await page.locator('[data-wl-nochmal]').click();
+  await finished(page);
+  await expectResult(page, '6 von 7', 'Prüfpunkte bestanden', 6);
+});
+
 test('whitelabel: mobile sticky follows hero and actual form visibility', async ({ page }) => {
   await open(page, 360);
   await finished(page);
