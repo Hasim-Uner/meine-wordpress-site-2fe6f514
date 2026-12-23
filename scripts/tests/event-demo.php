@@ -117,6 +117,13 @@ foreach ( [ null, 'wrong' ] as $invalid ) {
 		&& ( null === $invalid ) !== str_contains( $gate, 'role="alert"' ), 'Tafel protected' );
 }
 check_demo( str_contains( $gate, 'Auspacken' ), 'Christmas gate' );
+$heute = '2026-12-23 22:39';
+check_demo( str_contains( render_demo( false, null, 'hu_event_berlin_template' ), 'fassung=2"' ), 'Tafel briefly open' );
+$query->set( 'pagename', 'la-cocina/berlin' );
+check_demo( str_contains( render_demo( false, null, 'hu_event_berlin_template' ), 'name="event_password"' ), 'Berlin stays protected' );
+$query->set( 'pagename', 'la-cocina/tafel' );
+$heute = '2026-12-23 22:40';
+check_demo( str_contains( render_demo( false, null, 'hu_event_berlin_template' ), 'Auspacken' ), 'Tafel closes by itself' );
 $heute = '2027-01-07';
 check_demo( str_contains( render_demo( false, null, 'hu_event_berlin_template' ), 'Platz nehmen' ), 'Regular gate after Epiphany' );
 $heute = '2026-12-24';
