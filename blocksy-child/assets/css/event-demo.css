@@ -1617,3 +1617,122 @@
     padding-inline: var(--s1);
   }
 }
+
+/* Die Tischkarte zeigt den Stand des Firmenabends, unabhängig von der geöffneten Szene. */
+#hu-event-demo #hu-ed-card-label {
+  margin-top: var(--s0);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+#hu-event-demo #hu-ed-card:hover {
+  text-decoration: none;
+}
+#hu-event-demo #hu-ed-card:focus-visible {
+  outline: 3px solid var(--papier);
+  box-shadow: 0 0 0 7px var(--ink);
+}
+#hu-event-demo #hu-ed-route:not([hidden]) ~ * {
+  display: none;
+}
+#hu-event-demo #hu-ed-route {
+  margin-top: var(--s2);
+  scroll-margin-top: var(--leiste-h);
+}
+#hu-event-demo #hu-ed-route h2 {
+  font-size: clamp(1.5rem, 3cqw, 2.25rem);
+  text-wrap: balance;
+}
+#hu-event-demo #hu-ed-route-title:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 3px 0 var(--red);
+  padding-left: var(--s1);
+}
+#hu-event-demo #hu-ed-route ol {
+  list-style: none;
+  padding: 0;
+  margin: var(--s2) 0 var(--s1);
+  position: relative;
+  isolation: isolate;
+}
+#hu-event-demo #hu-ed-route ol::before {
+  content: '';
+  position: absolute;
+  inset: var(--s2) auto var(--s2) 1.125rem;
+  border-left: 1px solid var(--matt);
+  z-index: -1;
+}
+#hu-event-demo #hu-ed-route li {
+  padding: 0;
+  margin: 0;
+}
+#hu-event-demo [data-stop] {
+  width: 100%;
+  min-height: 3.25rem;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2.25rem minmax(7rem, 22%) 1fr auto;
+  gap: var(--s2);
+  text-align: left;
+  font-size: 1rem;
+}
+#hu-event-demo [data-stop] svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: var(--s0);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  background: var(--agentur-papier);
+  border-radius: 50%;
+}
+#hu-event-demo [data-stop] span {
+  color: var(--mut);
+}
+#hu-event-demo [data-stop] i {
+  font: normal 1.25rem/1 var(--serif);
+  padding-right: var(--s1);
+}
+#hu-event-demo [data-stop][aria-current] {
+  color: var(--red);
+  background: var(--papier);
+  border-radius: var(--r1);
+}
+#hu-event-demo [data-stop][aria-current] svg {
+  background: var(--red);
+  color: var(--papier);
+}
+#hu-event-demo #hu-ed-close-route {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: var(--s0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hu-event-demo #hu-ed-card {
+    transition: transform var(--t-norm) var(--ease-weich);
+  }
+  #hu-event-demo #hu-ed-card[aria-expanded='true'] {
+    transform: rotate(0);
+  }
+}
+@container (max-width: 600px) {
+  #hu-event-demo [data-stop] {
+    grid-template-columns: 2.25rem 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 0 var(--s1);
+    padding-block: var(--s0);
+    font-size: 0.875rem;
+  }
+  #hu-event-demo [data-stop] svg {
+    grid-area: 1 / 1 / 3;
+  }
+  #hu-event-demo [data-stop] i {
+    grid-area: 1 / 3 / 3;
+  }
+  #hu-event-demo #hu-ed-card {
+    padding: var(--s1);
+  }
+}

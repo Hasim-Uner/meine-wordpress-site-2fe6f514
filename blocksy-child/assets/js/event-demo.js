@@ -521,6 +521,149 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     if (state.stage === 'billed' && event.detail <= 1) applyDecision(settle);
   };
 
+  // Opening the table card only reads the current case. A jump visits a scene without acting on it.
+  const route = id('route');
+  const card = id('card');
+  const stops = all('[data-stop]');
+  const destinations = {
+    start: () => visit(0),
+    site: () => visit(1),
+    inbox: () => visit(2),
+    order: () => visit(3),
+    money: () => visit(4),
+    week: showWeek,
+    ads: showPlanning,
+  };
+
+  function showRoute(open) {
+    route.hidden = !open;
+    card.setAttribute('aria-expanded', open);
+    storyText('card-label', open ? 'Überblick schließen' : 'Überblick öffnen');
+    if (!open) return;
+    const { stage, origin, attempts, owner, acceptedVia, paid, decision, date, channel, drafting } = state;
+    const direct = origin === 'Beispiel ab Eingang';
+    const booked = Boolean(acceptedVia);
+    const due = amount - paid;
+    const free = schedule().rows[0].filter((taken) => !taken).length;
+    const sales = {
+      new: 'Noch nicht übernommen',
+      assigned: owner + ' übernimmt',
+      offered: 'Angebot über ' + euro(amount),
+      lost: 'Abgesagt · kein Auftrag',
+    };
+    const summary = {
+      start: direct ? 'Herkunft unbekannt' : origin || channels[channel].name,
+      site: direct ? 'Weg unbekannt' : 'Pastakurs in Berlin',
+      inbox: origin ? 'B-042 · ' + date : attempts ? 'Speichern fehlgeschlagen' : 'Noch kein Eingang',
+      order: booked ? '1 Auftrag · ' + euro(amount) : origin ? sales[stage] : 'Noch kein Auftrag',
+      money:
+        stage === 'won'
+          ? 'Rechnung fehlt · 0 € bezahlt'
+          : booked
+            ? euro(paid) + ' bezahlt · ' + euro(due) + ' offen'
+            : 'Keine Rechnung',
+      week: 'Berlin · ' + free + ' von 4 Abenden frei',
+      ads:
+        decision === 'invest'
+          ? id('planned').textContent + ' eingeplant'
+          : decision === 'hold'
+            ? 'Pausiert'
+            : 'Budget prüfen',
+    };
+    const next = {
+      new: [
+        'order',
+        'Wer übernimmt die Anfrage?',
+        'Berlin hat die Anfrage erhalten. Jetzt braucht die Firma eine Antwort.',
+      ],
+      assigned: [
+        'order',
+        'Das Angebot fehlt noch.',
+        'Der Termin ist geprüft. Jetzt kann das Team das Angebot verschicken.',
+      ],
+      offered: [
+        'order',
+        'Die Antwort steht noch aus.',
+        'Erst die Zusage belegt den Abend und zählt als Auftrag.',
+      ],
+      lost: [
+        'week',
+        'Der Abend bleibt frei.',
+        'Die Anfrage bleibt gezählt. Prüfe, welche Termine das Team wieder anbieten kann.',
+      ],
+      won: [
+        'money',
+        'Der Abend ist gebucht.',
+        'Die 24 Plätze sind belegt. Ordne jetzt die Rechnung zu, damit das Team den offenen Betrag sieht.',
+      ],
+      billed: [
+        'money',
+        'Noch ' + euro(due) + ' offen.',
+        (paid ? euro(paid) + ' sind bereits eingegangen. ' : '') +
+          'Bestätige den Rest erst, wenn das Geld da ist.',
+      ],
+      settled: [
+        'ads',
+        'Der Abend ist bezahlt.',
+        decision === 'hold'
+          ? 'Die Werbung pausiert. Im Berlin-Test kannst du die Planung noch einmal prüfen.'
+          : decision === 'invest'
+            ? 'Für den nächsten freien Abend sind ' +
+              id('planned').textContent +
+              ' eingeplant. Unter „Werbung“ findest du beide Anzeigen.'
+            : 'Prüfe vor der nächsten Werberunde, wie viele Abende in Berlin noch frei sind.',
+      ],
+    };
+    const [target, title, note] = origin
+      ? next[stage]
+      : attempts
+        ? [
+            'inbox',
+            'Die Anfrage fehlt in Berlin.',
+            'Das Speichern ist fehlgeschlagen. Versuche es mit denselben Angaben noch einmal.',
+          ]
+        : drafting || state.step === 1
+          ? [
+              'inbox',
+              'Die Firma möchte einen Termin.',
+              'Erst wenn die Anfrage gespeichert ist, sieht das Team sie im Postfach.',
+            ]
+          : [
+              'start',
+              'Wie wird aus Interesse ein Auftrag?',
+              'Wähle einen Einstieg und begleite die Firma bis zur Zahlung. Jede Zeile führt zur passenden Entscheidung.',
+            ];
+    storyText('route-title', title);
+    storyText('route-note', note);
+    stops.forEach((button) => {
+      const key = button.dataset.stop;
+      button.querySelector('span').textContent = summary[key];
+      if (key === target) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    });
+  }
+  card.onclick = () => {
+    showRoute(route.hidden);
+    if (!route.hidden) {
+      id('route-title').focus({ preventScroll: true });
+      route.scrollIntoView({ block: route.offsetHeight > window.innerHeight ? 'start' : 'nearest' });
+    }
+  };
+  function closeRoute() {
+    showRoute(false);
+    card.focus();
+  }
+  id('close-route').onclick = closeRoute;
+  route.onkeydown = (event) => {
+    if (event.key === 'Escape') closeRoute();
+  };
+  stops.forEach((button) => {
+    button.onclick = () => {
+      showRoute(false);
+      destinations[button.dataset.stop]();
+    };
+  });
+
   function renderJourney() {
     const { step, origin, stage, acceptedVia } = state;
     const source = channels[state.channel];
@@ -548,10 +691,10 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     storyText('table-status', !received && state.attempts ? 'Eingang fehlt' : status);
     get('.placecard').classList.toggle('reserved', booked);
 
-    const progress = stage === 'settled' ? 5 : booked ? 4 : received ? 3 : step <= 2 ? step : 0;
+    const progress = stage === 'settled' ? 5 : booked ? 4 : received ? 3 : 0;
     all('[data-step]').forEach((button, i) => {
       button.setAttribute('aria-pressed', i === step);
-      button.classList.toggle('passed', i < progress);
+      button.classList.toggle('passed', i < progress && (!direct || i >= 2));
     });
     get('.channels').hidden = step !== 0 || received;
     all('[data-channel]').forEach((el) =>
@@ -641,7 +784,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   function renderCase() {
     const { stage, acceptedVia, paid } = state;
     const remaining = amount - paid;
-    const route = acceptedVia === 'online' ? 'Online angenommen' : 'Durch das Team bestätigt';
+    const confirmationLabel = acceptedVia === 'online' ? 'Online angenommen' : 'Durch das Team bestätigt';
     const cases = {
       new: [
         0,
@@ -674,7 +817,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       ],
       won: [
         2,
-        route + ' · Auftragswert ' + euro(amount),
+        confirmationLabel + ' · Auftragswert ' + euro(amount),
         'Der Auftrag zählt jetzt einmal. Es ist noch kein Geld eingegangen. Sobald die Rechnung vorliegt, verbindet ihre Nummer sie mit diesem Vorgang.',
         ['Rechnung zuordnen', bill],
       ],
@@ -693,6 +836,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       ],
     };
     const pending = state.drafting && !state.origin;
+    const preview = !state.origin && !pending;
     const [position, title, note, ...options] = pending
       ? [
           -1,
@@ -701,11 +845,15 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
           ['Zur Anfrage'],
         ]
       : cases[stage];
-    id('case-status').textContent = title;
-    id('case-text').textContent = state.duplicate ? 'Beide Bestätigungen gehören zu B-042. ' + note : note;
+    id('case-status').textContent = preview ? 'Beispiel ab Posteingang' : title;
+    id('case-text').textContent = preview
+      ? 'Noch ist keine Anfrage eingegangen. Du kannst an der Tafel starten oder hier mit einer Beispielanfrage direkt einsteigen.'
+      : state.duplicate
+        ? 'Beide Bestätigungen gehören zu B-042. ' + note
+        : note;
     all('.case-steps li').forEach((el, i) => {
-      el.classList.toggle('reached', i <= position);
-      if (i === position && stage !== 'lost') el.setAttribute('aria-current', 'step');
+      el.classList.toggle('reached', !preview && i <= position);
+      if (!preview && i === position && stage !== 'lost') el.setAttribute('aria-current', 'step');
       else el.removeAttribute('aria-current');
     });
     const controls = all('.case-actions button:not(#hu-ed-case-restart)');
@@ -1026,14 +1174,13 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       ? 'Simulation · Beispielvergleich'
       : 'Simulation · Frei erfundene Beispiele';
     const has = (i) => !!(state.actions & (1 << i));
-    id('origin').textContent =
-      state.drafting && !state.origin
-        ? '0 Anfragen'
-        : 'Anfrage B-042 · 24 Gäste · ' +
-          state.date +
-          ' · ' +
-          (state.origin || 'Beispiel ab Eingang') +
-          (state.owner ? ' · ' + state.owner : '');
+    id('origin').textContent = !state.origin
+      ? '0 Anfragen'
+      : 'Anfrage B-042 · 24 Gäste · ' +
+        state.date +
+        ' · ' +
+        state.origin +
+        (state.owner ? ' · ' + state.owner : '');
     renderCase();
     if (state.v === 3) renderJourney();
     const records = [
@@ -1129,6 +1276,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     renderPlanning(week);
   }
   function set(patch) {
+    if (!route.hidden) showRoute(false);
     if ('date' in patch && patch.date !== state.date) {
       state.changed = null;
       state.slots = false;

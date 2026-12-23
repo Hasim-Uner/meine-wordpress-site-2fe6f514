@@ -516,3 +516,95 @@ test('Berlin-Test · keine Aufträge, zu teure Anfragen und Budgetgrenzen', asyn
   await expect(field('planned')).toHaveText('0 €');
   await expect(field('invest')).toBeDisabled();
 });
+
+for (const width of [320, 1120]) {
+  test('Tischkarte · aus dem Rückblick zur offenen Rechnung bei ' + width, async ({ page }) => {
+    const requests = [];
+    page.on('request', (request) => requests.push(request.url()));
+    await openDemo(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const press = (name) => field(name).press('Enter');
+    const stop = (name) => page.locator('[data-stop="' + name + '"]');
+    const tab = (n) => page.locator('[data-v="' + n + '"]').press('Enter');
+    await press('card');
+    await expect(field('route-title')).toBeFocused();
+    await expect(stop('inbox')).toContainText('Noch kein Eingang');
+    await stop('money').press('Space');
+    await expect(field('question')).toBeFocused();
+    await expect(page.locator('.journey-steps .passed')).toHaveCount(0);
+    await tab(1);
+    await expect(field('origin')).toHaveText('0 Anfragen');
+    await expect(page.locator('.case-steps .reached')).toHaveCount(0);
+    await tab(3);
+    await press('card');
+    await stop('start').press('Enter');
+    await page.locator('[data-channel="ad"]').press('Space');
+    for (const action of ['forward', 'forward', 'fail', 'card']) await press(action);
+    await expect(stop('inbox')).toHaveAttribute('aria-current', 'step');
+    await expect(stop('inbox')).toContainText('fehlgeschlagen');
+    await stop('inbox').press('Space');
+    await expect(field('attempts')).toHaveText('1 Versuch');
+    for (const action of [
+      'forward',
+      'forward',
+      'decide',
+      'decide',
+      'online',
+      'team',
+      'forward',
+      'bill',
+      'deposit',
+    ])
+      await press(action);
+    await page.locator('[data-step="0"]').press('Enter');
+    await press('card');
+    await expect(field('route-title')).toContainText('800 €');
+    await expect(stop('money')).toHaveAttribute('aria-current', 'step');
+    await expect(stop('money')).toContainText('400 € bezahlt');
+    await expect(stop('week')).toContainText('1 von 4');
+    await expect(stop('order')).toContainText('1 Auftrag · 1.200 €');
+    await expect(stop('start')).toContainText('Anzeige');
+    await expect(page.locator('.journey-steps')).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(field('card')).toBeFocused();
+    await expect(field('card')).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('[data-step="0"]')).toHaveAttribute('aria-pressed', 'true');
+    await press('card');
+    await stop('money').press('Enter');
+    await expect(field('berlin-due')).toHaveText('800 €');
+    await press('settle');
+    await press('card');
+    await expect(stop('money')).toContainText('1.200 € bezahlt · 0 € offen');
+    await expect(stop('ads')).toHaveAttribute('aria-current', 'step');
+    await stop('ads').press('Enter');
+    await field('proof').check();
+    await field('slots').check();
+    await press('invest');
+    await press('resume');
+    await press('card');
+    await expect(stop('ads')).toContainText('300 € eingeplant');
+    await stop('week').press('Enter');
+    await expect(field('venue-title')).toBeFocused();
+    await press('back-to-story');
+    await expect(field('berlin-due')).toHaveText('0 €');
+    await expect(field('deals')).toHaveText('1');
+    expect(requests).toEqual([]);
+  });
+}
+
+test('Tischkarte · direkter Einstieg im Dashboard mit Absage und Neustart', async ({ page }) => {
+  await openDemo(page, 390);
+  const press = (name) => page.locator('#hu-ed-' + name).press('Enter');
+  await page.locator('[data-v="1"]').press('Space');
+  for (const action of ['case-next', 'case-alt', 'return', 'card']) await press(action);
+  await expect(page.locator('[data-stop="start"]')).toContainText('Herkunft unbekannt');
+  await expect(page.locator('[data-stop="order"]')).toContainText('Abgesagt');
+  await expect(page.locator('[data-stop="week"]')).toHaveAttribute('aria-current', 'step');
+  await press('again');
+  await expect(page.locator('#hu-ed-route')).toBeHidden();
+  await press('card');
+  await expect(page.locator('[data-stop="inbox"]')).toContainText('Noch kein Eingang');
+  await press('close-route');
+  await expect(page.locator('#hu-ed-card')).toBeFocused();
+});
