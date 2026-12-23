@@ -68,18 +68,18 @@ vec3 s=vec3(20.,17.,15.)/255.;c=1.-(1.-clamp(c,0.,1.))*(1.-s);if(u.y<0.||u.y>1.|
  function bahn(i){const j=Math.min(fm.n-1,Math.floor(i)),v=BA[filmArt][j],t=i-j;if(!t)return v;const[x,y,z]=BAHN[filmArt][j],yt=y**t;return[v[0]*x**t,v[1]*yt,v[2]*yt+(Math.abs(y-1)<1e-4?z*t:z*(yt-1)/(y-1))]}
 
  /* 3. Eine Uhr für alles */
- const LANG=2.6;let s=-1,ziel=0,vor=0,an=false,rf=0;
+ const LANG=2.6;let s=-1,ziel=0,vor=0,an=false,rf=0,zahl=0,schritt=0;
  const lies=()=>{ziel=klemm((scrollY-REISE.offsetTop)/SH,0,9)};
  function zeichne(jetzt){const i=klemm(s/LANG)*(fm.n-1),st=START.style,licht=lichtDa&&s<.16;
   if(licht)lichtMalen(jetzt);if(s>.004||!lichtDa)flugMalen(i);CF.style.opacity=lichtDa?weich(.01,.14,s):s>.01||!gl?1:0;
   const hub=1-weich(.02,.62,s);WELT.style.transform=`translate3d(0,${-hub*fm.hub*SH}px,0)`;st.setProperty('--hub',hub);
   const noch=legen(i);AK.style.visibility=noch?'':'hidden';
   const weg=weich(.06,.42,s);H1.style.transform=`translate3d(0,${-weg*SH*.10}px,0)`;H1.style.opacity=1-weg;KA.style.transform=`translate3d(0,${weg*SH*.14}px,0)`;KA.style.opacity=1-weg;KA.style.visibility=weg>.98?'hidden':'';
-  const za=weich(.5,.68,s)*(1-weich(1.5,1.68,s));ZA.style.opacity=za;ZA.style.visibility=za?'visible':'hidden';if(za){const v=2+2*Math.round(74*weich(.5,1.32,s));if(ZB.textContent!=v)ZB.textContent=v;ZA.classList.toggle('voll150',v===150)}
+  const za=weich(.5,.68,s)*(1-weich(1.5,1.68,s));ZA.style.opacity=za;ZA.style.visibility=za?'visible':'hidden';if(za){/* Bleibt jemand mitten in der Fahrt stehen, zählt es von selbst bis 150 weiter. */zahl=Math.max(2+148*weich(.5,1.32,s),Math.min(150,zahl+schritt*.045));const v=2*Math.round(zahl/2);if(ZB.textContent!=v)ZB.textContent=v;ZA.classList.toggle('voll150',v===150)}else zahl=0;
   TU.style.opacity=weich(2.18,2.55,s);TU.style.visibility=s>2.15?'visible':'hidden';WELT.style.visibility=s>2.62?'hidden':'';const q=weich(2.6,2.95,s);st.setProperty('--q',q);
   const au=weich(2.3,2.6,s);AU.style.opacity=au;AU.style.visibility=au?'visible':'hidden';AU.style.transform=`translate3d(0,${(1-au)*46}px,0)`;
-  const fest=ziel<3.1&&scrollY>=REISE.offsetTop,kw=fest?(1-weich(2.5,2.7,s))*(hoch?1-weich(1.3,1.5,s):1):1;KO.classList.toggle('fest',fest);KO.style.opacity=kw;KO.style.visibility=kw?'':'hidden'}
- function takt(jetzt){rf=0;if(!an)return;const dt=Math.min(64,jetzt-vor||16);vor=jetzt;lies();const alt=s;s=s<0?ziel:s+(ziel-s)*(1-Math.exp(-dt/85));if(Math.abs(ziel-s)<.0006)s=ziel;zeichne(jetzt);reiseLeiste(ziel);if(an&&(s!==ziel||s!==alt||(lichtDa&&s<.16)||film&&film.offen()))wach()}
+  const fest=ziel<3.1&&scrollY>=REISE.offsetTop,kw=fest?(1-weich(1.68,1.92,s))*(hoch?1-weich(1.3,1.5,s):1):1;KO.classList.toggle('fest',fest);KO.style.opacity=kw;KO.style.visibility=kw?'':'hidden'}
+ function takt(jetzt){rf=0;if(!an)return;const dt=Math.min(64,jetzt-vor||16);vor=jetzt;schritt=dt;lies();const alt=s;s=s<0?ziel:s+(ziel-s)*(1-Math.exp(-dt/85));if(Math.abs(ziel-s)<.0006)s=ziel;zeichne(jetzt);reiseLeiste(ziel);if(an&&(s!==ziel||s!==alt||(lichtDa&&s<.16)||(zahl&&zahl<150)||film&&film.offen()))wach()}
  function wach(){if(!rf&&an)rf=requestAnimationFrame(takt)}
  function anpassen(){if(!START.clientHeight){an=false;return}const war=hoch,takt=innerWidth<861?128:178;mass();$('.raumboden').style.setProperty('--naht',takt*Math.floor(SH*.86/takt)-SH+'px');const d=Math.min(devicePixelRatio||1,hoch?2:1.5);for(const c of[CL,CF]){const b=Math.round(SW*d),h=Math.round(SH*d);if(c.width!==b||c.height!==h){c.width=b;c.height=h}}gemalt=-1;if(filmArt&&war!==hoch){lichtDa=false;if(gl)lichtLaden().catch(()=>{});folgeLaden()}an=true;wach()}
  new ResizeObserver(anpassen).observe(START);

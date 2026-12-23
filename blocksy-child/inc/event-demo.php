@@ -136,14 +136,3 @@ function hu_event_berlin_has_access() {
 	$expires = is_string( $stamp ) && ctype_digit( $stamp ) ? (int) $stamp : 0; // Kein (int) auf das ganze Token: „1.2e3…“ wäre eine Zahl mit Exponent.
 	return $expires > time() && hash_equals( hu_event_berlin_token( $expires ), $token );
 }
-
-/**
- * Kurze Öffnung des Entwurfs „Die Tafel“ ohne Passwort, etwa für eine Prüfung.
- * Endet von selbst. Passwort und noindex bleiben unverändert.
- *
- * @return bool
- */
-function hu_event_tafel_is_open() {
-	$now = (string) wp_date( 'Y-m-d H:i', null, new DateTimeZone( 'Europe/Berlin' ) );
-	return $now >= '2026-12-23 22:00' && $now < '2026-12-23 22:40';
-}
