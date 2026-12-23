@@ -263,6 +263,7 @@ for (const [width, height] of [[320, 740], [390, 844], [768, 900], [1100, 900], 
         proofOnScreen: rect('.st-belege li:first-child a').bottom <= innerHeight,
         portraitBesideH1: rect('.st-hero__portrait').left >= Math.max(...Array.from(hero.querySelectorAll('h1 .st-messwort')).map(el => el.getBoundingClientRect().right)) && rect('.st-hero__portrait').top < rect('.st-hero__h1').bottom,
         portraitOnScreen: rect('.st-hero__portrait').bottom <= innerHeight,
+        nameOnScreen: rect('.st-hero__name').bottom <= innerHeight,
         h1Size: parseFloat(getComputedStyle(hero.querySelector('h1')).fontSize),
         overflow: document.documentElement.scrollWidth > innerWidth,
         lines: Array.from(hero.querySelectorAll('h1 .st-messzeile')).map(line => line.offsetHeight),
@@ -271,13 +272,14 @@ for (const [width, height] of [[320, 740], [390, 844], [768, 900], [1100, 900], 
     });
     expect(geometry.overflow).toBe(false);
     expect(geometry.waysBelowActions).toBe(true);
-    // From 1100 px the portrait fills the space beside the H1; on smaller screens the project proof comes first.
+    // From 1100 px the portrait fills the space beside the H1; on tablets the project proof comes first,
+    // below 768 px the compact person card.
     if (width >= 1100) {
       expect(geometry.portraitBesideH1).toBe(true);
       if (height >= 800) expect(geometry.portraitOnScreen).toBe(true);
     } else {
-      expect(geometry.proofBeforePortrait).toBe(true);
-      if (width === 390) expect(geometry.proofOnScreen).toBe(true);
+      expect(geometry.proofBeforePortrait).toBe(width >= 768);
+      if (width === 390) expect([geometry.portraitOnScreen, geometry.nameOnScreen, geometry.proofOnScreen]).toEqual([true, true, true]);
     }
     expect(geometry.clipped).toBe(false);
     expect(geometry.lines).toHaveLength(3);

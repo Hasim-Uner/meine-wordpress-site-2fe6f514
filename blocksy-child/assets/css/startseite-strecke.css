@@ -1434,11 +1434,12 @@
   .st[data-st-final] .st-hero--messflaeche .st-hero__titel { display: contents; }
   .st[data-st-final] .st-hero--messflaeche .st-hero__h1 { order: 1; }
   .st[data-st-final] .st-hero--messflaeche .st-hero__unten { order: 2; margin-top: var(--s1); gap: var(--s2); }
-  .st[data-st-final] .st-hero--messflaeche .st-inhalt > .st-hero__meta { order: 4; margin-top: var(--s3); }
+  /* Person vor den Belegen: gleiche order, damit die DOM-Folge gilt. */
+  .st[data-st-final] .st-hero--messflaeche .st-inhalt > .st-hero__meta { order: 3; margin-top: var(--s2); }
   .st[data-st-final] .st-hero--messflaeche .st-inhalt > .st-belege {
     order: 3;
-    margin-top: var(--s3);
-    padding-top: var(--s2);
+    margin-top: var(--s1);
+    padding-top: 0;
     gap: var(--s2);
   }
   .st[data-st-final] .st-hero--messflaeche .st-hero__wege { margin-top: var(--s0); }
@@ -1792,6 +1793,24 @@
 
   .st[data-st-home] .st-hero--messflaeche .st-hero__unten {
     margin-top: var(--s2);
+  }
+
+  /* Kompakte Personenkarte, damit das Gesicht im ersten Screen steht. */
+  .st[data-st-home] .st-hero--messflaeche .st-hero__meta {
+    align-items: center;
+    gap: var(--s1);
+    padding: var(--s0) var(--s1);
+  }
+
+  .st[data-st-home] .st-hero--messflaeche .st-hero__portrait {
+    flex: none;
+    width: 56px;
+  }
+
+  /* 44 px Zielhoehe, ohne die Karte hoeher zu machen. */
+  .st[data-st-home] .st-hero--messflaeche .st-hero__ueber {
+    min-height: 44px;
+    margin-block: -8px -10px;
   }
 
   .st[data-st-home] .st-hero--messflaeche .st-belege {
