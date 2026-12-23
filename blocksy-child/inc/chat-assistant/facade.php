@@ -2,7 +2,8 @@
 /**
  * Chat facade: a round launcher plus the footer entry ([data-hu-chat-open]),
  * no network request before the first click. While the footer is visible the
- * launcher steps aside so it never covers footer links. Hover/focus can preload chat-assistant.css
+ * launcher steps aside so it never covers footer links; on phones it also yields to
+ * links, buttons and form fields underneath. Hover/focus can preload chat-assistant.css
  * and the chat-assistant.js module. Visitors in `preview` mode: administrators
  * only; `live`: everyone.
  */
@@ -96,6 +97,7 @@ function hu_chat_render_facade(): void {
 .hu-chat{position:fixed;right:max(var(--s2),env(safe-area-inset-right));bottom:calc(max(var(--s1),env(safe-area-inset-bottom)) + max(var(--hu-sticky-cta-h,0px),var(--hu-chat-keyboard,0px)));z-index:9001;font-family:var(--serif)}
 .hu-chat__orb.tafel{position:relative;display:grid;place-items:center;width:56px;height:56px;padding:0;border:1px solid var(--haar);border-radius:50%;color:var(--tinte);cursor:pointer;box-shadow:0 12px 28px -12px color-mix(in srgb,var(--papier) 80%,transparent);transition:transform var(--t-norm,.2s) var(--ease-aus,ease),border-color var(--t-norm,.2s) ease,opacity var(--t-norm,.2s) ease,visibility var(--t-norm,.2s)}
 .hu-chat.is-docked:not(.is-open) .hu-chat__orb{opacity:0;visibility:hidden;transform:translateY(8px)}
+.hu-chat.is-yielding:not(.is-open) .hu-chat__orb:not(:focus-visible){opacity:0;pointer-events:none;transform:translateY(8px)}
 .hu-chat__orb svg{flex:none;color:var(--stempel)}
 .hu-chat__orb:hover{transform:translateY(-2px);border-color:var(--grau)}
 .hu-chat button:focus-visible{outline:2px solid var(--stempel);outline-offset:4px}
@@ -131,6 +133,31 @@ if(hero){
   observer.observe(hero);
   compact.addEventListener('change',dock);
 }
+// Phones: yield to whatever can be tapped or typed into underneath. Stays in the
+// tab order; keyboard focus brings it back.
+const under=new Set();let zone='',zoneObserver;
+const give=()=>{const a=document.activeElement;root.classList.toggle('is-yielding',compact.matches&&(under.size>0||(!root.contains(a)&&!!a?.matches('input,textarea,select'))))};
+const watch=()=>{
+  // The observer root is shrunk to the 56px launcher box.
+  const box=root.getBoundingClientRect();
+  const margin=compact.matches?[56-box.bottom,box.right-document.documentElement.clientWidth,box.bottom-innerHeight,56-box.right].map(v=>Math.round(v)+'px').join(' '):'';
+  if(margin===zone)return;
+  zone=margin;zoneObserver?.disconnect();under.clear();
+  if(!margin){give();return}
+  zoneObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.isIntersecting)under.add(entry.target);else under.delete(entry.target);
+    }
+    give();
+  },{rootMargin:margin});
+  document.querySelectorAll('a[href],button,input,select,textarea,summary,label').forEach(el=>{if(!root.contains(el))zoneObserver.observe(el)});
+};
+watch();
+addEventListener('resize',watch,{passive:true});
+// Sticky CTA bars lift the launcher through --hu-sticky-cta-h on <body>.
+new MutationObserver(watch).observe(document.body,{attributes:true,attributeFilter:['style']});
+document.addEventListener('focusin',give);
+document.addEventListener('focusout',give);
 })();
 </script>
 	<?php

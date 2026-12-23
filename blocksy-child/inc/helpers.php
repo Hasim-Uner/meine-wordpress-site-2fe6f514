@@ -683,7 +683,7 @@ function nexus_get_agentur_faq_items() {
 		],
 		[
 			'question' => 'Was kostet eine WordPress-Website oder ein Relaunch?',
-			'answer'   => sprintf( '%1$s Festpreis für Grundsystem und erste Hauptseite. Weitere Standardseiten kosten %2$s, Leistungs- oder Verkaufsseiten %3$s netto. Eine einzelne Landingpage liegt bei %4$s netto. Im Umfangsrechner sehen Sie Preis und Produktionszeit vor dem ersten Gespräch.', hu_freelancer_website_price( true ), hu_format_eur( HU_WEBSITE_PAGE_STANDARD ), hu_format_eur( HU_WEBSITE_PAGE_SALES ), hu_landingpage_price( true ) ),
+			'answer'   => sprintf( '%1$s Festpreis für Grundsystem und erste Hauptseite. Weitere Standardseiten kosten %2$s, Leistungs- oder Verkaufsseiten %3$s netto. Eine einzelne Landingpage liegt bei %4$s. Im Umfangsrechner sehen Sie Preis und Produktionszeit vor dem ersten Gespräch.', hu_freelancer_website_price( true ), hu_format_eur( HU_WEBSITE_PAGE_STANDARD ), hu_format_eur( HU_WEBSITE_PAGE_SALES ), hu_landingpage_price( true ) ),
 		],
 		[
 			'question' => 'Übernehmen Sie auch eine bestehende WordPress-Website von einer anderen Agentur?',
