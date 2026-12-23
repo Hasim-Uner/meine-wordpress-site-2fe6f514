@@ -27,7 +27,7 @@ let reiseLeiste=()=>{};
 if(!FAHRT){const still=()=>{if(START.clientHeight){mass();legen()}};new ResizeObserver(still).observe(START);AK.style.opacity=.92}
 else{
  document.body.classList.add('fahrt');
- const REISE=$('[data-reise]'),CL=$('[data-licht]'),CF=$('[data-flug]'),zf=CF.getContext('2d',{alpha:false}),H1=$('[data-h1]'),KA=START.querySelector('.karte'),ZA=$('[data-zaehler]'),ZB=ZA.firstElementChild,AU=$('.heldt'),TU=$('[data-tuch]'),KO=$('.kopf');
+ const REISE=$('[data-reise]'),CL=$('[data-licht]'),CF=$('[data-flug]'),zf=CF.getContext('2d',{alpha:false}),H1=$('[data-titel]'),KA=START.querySelector('.karte'),ZA=$('[data-zaehler]'),ZB=ZA.firstElementChild,AU=$('.heldt'),TU=$('[data-tuch]'),KO=$('.kopf');
  START.append(AU);
  /* Stühle und Gedecke, die am Ende der Fahrt an die Seite rücken */
  $$('[data-rand]').forEach(r=>{const gedeck=r.dataset.rand==='gedeck';r.innerHTML=[0,1,2,3,4,5,6,7].map(i=>['l','r'].map(s=>`<i class="da ${gedeck?'ge'+s+' dunkel':'st'+s}" style="--i:${i}"></i>`).join('')).join('')});
@@ -77,15 +77,15 @@ vec3 s=vec3(20.,17.,15.)/255.;c=1.-(1.-clamp(c,0.,1.))*(1.-s);if(u.y<0.||u.y>1.|
   const weg=weich(.06,.42,s);H1.style.transform=`translate3d(0,${-weg*SH*.10}px,0)`;H1.style.opacity=1-weg;KA.style.transform=`translate3d(0,${weg*SH*.14}px,0)`;KA.style.opacity=1-weg;KA.style.visibility=weg>.98?'hidden':'';
   const za=weich(.5,.68,s)*(1-weich(1.5,1.68,s));ZA.style.opacity=za;ZA.style.visibility=za?'visible':'hidden';if(za){const v=2+2*Math.round(74*weich(.5,1.32,s));if(ZB.textContent!=v)ZB.textContent=v;ZA.classList.toggle('voll150',v===150)}
   TU.style.opacity=weich(2.18,2.55,s);TU.style.visibility=s>2.15?'visible':'hidden';WELT.style.visibility=s>2.62?'hidden':'';const q=weich(2.95,3.42,s);st.setProperty('--q',q);
-  const au=weich(2.42,2.72,s);AU.style.opacity=au;AU.style.visibility=au?'visible':'hidden';AU.style.transform=`translate3d(0,${(1-au)*46}px,0)`;
-  const fest=ziel<3.5&&scrollY>=REISE.offsetTop,kw=fest?1-weich(2.85,3.05,s):1;KO.classList.toggle('fest',fest);KO.style.opacity=kw;KO.style.visibility=kw?'':'hidden'}
+  const au=weich(2.3,2.6,s);AU.style.opacity=au;AU.style.visibility=au?'visible':'hidden';AU.style.transform=`translate3d(0,${(1-au)*46}px,0)`;
+  const fest=ziel<3.5&&scrollY>=REISE.offsetTop,kw=fest?(1-weich(2.85,3.05,s))*(hoch?1-weich(1.3,1.5,s)*(1-weich(2.4,2.6,s)):1):1;KO.classList.toggle('fest',fest);KO.style.opacity=kw;KO.style.visibility=kw?'':'hidden'}
  function takt(jetzt){rf=0;if(!an)return;const dt=Math.min(64,jetzt-vor||16);vor=jetzt;lies();const alt=s;s=s<0?ziel:s+(ziel-s)*(1-Math.exp(-dt/85));if(Math.abs(ziel-s)<.0006)s=ziel;zeichne(jetzt);reiseLeiste(ziel);if(an&&(s!==ziel||s!==alt||(lichtDa&&s<.16)||film&&film.offen()))wach()}
  function wach(){if(!rf&&an)rf=requestAnimationFrame(takt)}
- function anpassen(){if(!START.clientHeight){an=false;return}const war=hoch;mass();const d=Math.min(devicePixelRatio||1,hoch?2:1.5);for(const c of[CL,CF]){const b=Math.round(SW*d),h=Math.round(SH*d);if(c.width!==b||c.height!==h){c.width=b;c.height=h}}gemalt=-1;if(filmArt&&war!==hoch){lichtDa=false;if(gl)lichtLaden().catch(()=>{});folgeLaden()}an=true;wach()}
+ function anpassen(){if(!START.clientHeight){an=false;return}const war=hoch,takt=innerWidth<861?128:178;mass();$('.raumboden').style.setProperty('--naht',takt*Math.floor(SH*.86/takt)-SH+'px');const d=Math.min(devicePixelRatio||1,hoch?2:1.5);for(const c of[CL,CF]){const b=Math.round(SW*d),h=Math.round(SH*d);if(c.width!==b||c.height!==h){c.width=b;c.height=h}}gemalt=-1;if(filmArt&&war!==hoch){lichtDa=false;if(gl)lichtLaden().catch(()=>{});folgeLaden()}an=true;wach()}
  new ResizeObserver(anpassen).observe(START);
  new IntersectionObserver(e=>{an=e[0].isIntersecting;if(an)wach();else{KO.classList.remove('fest');KO.style.cssText=''}}).observe(REISE);
  addEventListener('scroll',wach,{passive:true});
- mass();const ohne=()=>{gl=null;lichtDa=false;CL.remove();WELT.classList.add('an');wach()};
+ mass();const ohne=()=>{gl=null;lichtDa=false;CL.remove();AK.style.opacity=.92;WELT.classList.add('an');wach()};
  CL.addEventListener('webglcontextlost',ohne);
  (lichtBauen()?lichtLaden():Promise.reject()).then(()=>{WELT.classList.add('an');wach()}).catch(ohne).then(folgeLaden);
 }
