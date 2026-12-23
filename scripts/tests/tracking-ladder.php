@@ -95,4 +95,141 @@ foreach ( range( 1, HU_WEBSITE_CALCULATOR_MAX ) as $pages ) {
 	check( $dashboard['duration_open'] && $dashboard['price_review'] && $plain['price'] === $dashboard['price'] && $plain['days'] === $dashboard['days'], "dashboard remains an explicitly unpriced extension at $pages pages" );
 }
 
+// Kein "netto netto": Liefert ein Preis-Helper den Zusatz schon mit, darf im
+// selben Ausgabetext kein weiteres "netto" direkt folgen (sprintf-Platzhalter,
+// Verkettung, Interpolation, Template-Ausgabe, auch ueber eine Variable).
+$net_helpers = [ 'hu_freelancer_retainer_display' => null, 'hu_tracking_ladder_display' => null, 'hu_whitelabel_price' => null ];
+foreach ( get_defined_functions()['user'] as $name ) {
+	foreach ( ( new ReflectionFunction( $name ) )->getParameters() as $param ) {
+		if ( 'with_net' === $param->getName() ) {
+			$net_helpers[ $name ] = $param->getPosition();
+		}
+	}
+}
+
+/** Top-level arguments of the call whose "(" sits at $open, plus the index of its ")". */
+function call_args( array $tokens, $open ) {
+	$args  = [ [] ];
+	$depth = 0;
+	for ( $i = $open; isset( $tokens[ $i ] ); $i++ ) {
+		$text = $tokens[ $i ]->text;
+		if ( '(' === $text || '[' === $text ) {
+			if ( 1 === ++$depth ) {
+				continue;
+			}
+		} elseif ( ( ')' === $text || ']' === $text ) && 0 === --$depth ) {
+			break;
+		} elseif ( ',' === $text && 1 === $depth ) {
+			$args[] = [];
+			continue;
+		}
+		$args[ count( $args ) - 1 ][] = $tokens[ $i ];
+	}
+	return [ $args, $i ];
+}
+
+/** Whether an expression carries the output of a helper that already says "netto". */
+function has_net_price( array $tokens, array $helpers, array $vars ) {
+	foreach ( $tokens as $i => $token ) {
+		if ( isset( $vars[ $token->text ] ) ) {
+			return true;
+		}
+		if ( ! array_key_exists( $token->text, $helpers ) || '(' !== ( $tokens[ $i + 1 ]->text ?? '' ) ) {
+			continue;
+		}
+		list( $args ) = call_args( $tokens, $i + 1 );
+		$flag         = $helpers[ $token->text ];
+		if ( null === $flag ? "'value'" !== ( $args[1][0]->text ?? '' ) : 'true' === ( $args[ $flag ][0]->text ?? '' ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/** Source lines on which such an output is followed by a literal "netto". */
+function double_netto_lines( $source, array $helpers ) {
+	$tokens  = array_values( array_filter( PhpToken::tokenize( $source ), static fn( $t ) => ! $t->is( [ T_WHITESPACE, T_COMMENT, T_DOC_COMMENT ] ) ) );
+	$follows = '/^(?:\s|\x{00A0}|&nbsp;|<[^>]*>)*netto\b/iu';
+	$vars    = [];
+	$lines   = [];
+
+	foreach ( $tokens as $i => $token ) {
+		$next = $tokens[ $i + 1 ]->text ?? '';
+
+		if ( $token->is( T_FUNCTION ) && '(' !== $next ) {
+			$vars = [];
+		}
+		if ( $token->is( T_VARIABLE ) && '=' === $next ) {
+			$end = $i + 2;
+			while ( isset( $tokens[ $end ] ) && ! in_array( $tokens[ $end ]->text, [ ';', '{' ], true ) && ! $tokens[ $end ]->is( T_CLOSE_TAG ) ) {
+				$end++;
+			}
+			$value = array_slice( $tokens, $i + 2, $end - $i - 2 );
+			unset( $vars[ $token->text ] );
+			if ( $value && ! in_array( $value[0]->text, [ '[', 'sprintf' ], true ) && has_net_price( $value, $helpers, $vars ) ) {
+				$vars[ $token->text ] = true;
+			}
+			continue;
+		}
+
+		if ( 'sprintf' === $token->text && '(' === $next ) {
+			list( $args ) = call_args( $tokens, $i + 1 );
+			$format       = implode( '', array_map( static fn( $t ) => $t->is( T_CONSTANT_ENCAPSED_STRING ) ? substr( $t->text, 1, -1 ) : '', $args[0] ) );
+			preg_match_all( '/%(?:(\d+)\$)?[sd]/', $format, $slots, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
+			foreach ( $slots as $n => $slot ) {
+				$arg = empty( $slot[1][0] ) ? $n + 1 : (int) $slot[1][0];
+				if ( preg_match( $follows, substr( $format, $slot[0][1] + strlen( $slot[0][0] ) ) ) && has_net_price( $args[ $arg ] ?? [], $helpers, $vars ) ) {
+					$lines[] = $token->line;
+				}
+			}
+		}
+
+		if ( isset( $vars[ $token->text ] ) ) {
+			$end = $i;
+		} elseif ( '(' === $next && array_key_exists( $token->text, $helpers ) && has_net_price( array_slice( $tokens, $i, call_args( $tokens, $i + 1 )[1] - $i + 1 ), $helpers, [] ) ) {
+			$end = call_args( $tokens, $i + 1 )[1];
+		} else {
+			continue;
+		}
+		// Skip wrapper calls such as esc_html( ... ) and the end of the statement.
+		do {
+			$after = $tokens[ ++$end ] ?? null;
+		} while ( $after && in_array( $after->text, [ ')', ';', '}' ], true ) );
+		if ( ! $after ) {
+			continue;
+		}
+		if ( '.' === $after->text || $after->is( T_CLOSE_TAG ) ) {
+			$after = $tokens[ $end + 1 ] ?? null;
+		}
+		if ( $after && $after->is( [ T_CONSTANT_ENCAPSED_STRING, T_ENCAPSED_AND_WHITESPACE, T_INLINE_HTML ] )
+			&& preg_match( $follows, $after->is( T_CONSTANT_ENCAPSED_STRING ) ? substr( $after->text, 1 ) : $after->text ) ) {
+			$lines[] = $token->line;
+		}
+	}
+
+	return array_values( array_unique( $lines ) );
+}
+
+foreach ( [
+	'sprintf'  => "sprintf( '%1\$s und %2\$s netto.', \$a, hu_landingpage_price( true ) );",
+	'concat'   => "echo esc_html( hu_anfragestrecke_price( false, true ) ) . ' netto';",
+	'template' => "echo esc_html( hu_seo_finding_price( true ) ); ?></b> netto",
+	'variable' => "\$p = hu_analysis_price( true ); echo \"{\$p} netto\";",
+] as $form => $sample ) {
+	check( [ 1 ] === double_netto_lines( '<?php ' . $sample, $net_helpers ), "double-netto guard detects the $form form" );
+}
+check( [] === double_netto_lines( "<?php sprintf( '%s netto', hu_landingpage_price() ); echo hu_landingpage_price( true ) . '.';", $net_helpers ), 'double-netto guard accepts a single netto' );
+
+$double = [];
+$theme  = dirname( __DIR__, 2 ) . '/blocksy-child';
+foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $theme, FilesystemIterator::SKIP_DOTS ) ) as $file ) {
+	if ( 'php' !== $file->getExtension() ) {
+		continue;
+	}
+	foreach ( double_netto_lines( file_get_contents( $file->getPathname() ), $net_helpers ) as $line ) {
+		$double[] = substr( $file->getPathname(), strlen( $theme ) + 1 ) . ':' . $line;
+	}
+}
+check( [] === $double, rtrim( 'no price helper output is followed by a second "netto" ' . implode( ', ', $double ) ) );
+
 echo "OK tracking-ladder\n";
