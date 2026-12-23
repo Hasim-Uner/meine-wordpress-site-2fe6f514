@@ -997,7 +997,8 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   `event-tafel-linien.php`, `?fassung=2` lädt `event-tafel.php`,
   beide binden die in 3D gerenderte Tafel zum Ausziehen aus `event-tafel-ziehen.php` und die
   Bewegung aus `event-tafel-film.php` und `event-tafel-fluss.php` ein
-  (Passwortfenster `event-tafel-gate.php`). Den Schriftzug je Fassung wählt
+  (Passwortfenster `event-tafel-gate.php`, bis 6. Januar 2027 das Geschenk aus
+  `event-tafel-gate-fest.php`). Den Schriftzug je Fassung wählt
   `$hu_logo` (`event-tafel-logo.php`). Bei reduzierter Bewegung oder
   Datensparmodus stehen fertige Bilder statt der Bildfolgen. Beide Adressen bleiben unabhängig voneinander.
 

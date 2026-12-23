@@ -22,6 +22,8 @@ function get_queried_object() { return null; }
 function current_user_can( $cap ) { return 'manage_options' === $cap && $GLOBALS['owner']; }
 function wp_salt( $scheme ) { return 'fixture-salt'; }
 function is_ssl() { return true; }
+function wp_date( $format ) { return gmdate( $format, strtotime( $GLOBALS['heute'] ) ); }
+$heute = '2026-12-24';
 class DemoRedirect extends Exception {}
 function wp_safe_redirect( $url, $status = 302 ) { throw new DemoRedirect( $status . ' ' . $url ); }
 define( 'HU_EVENT_BERLIN_HASH', password_hash( 'fixturetafel12', PASSWORD_BCRYPT, [ 'cost' => 4 ] ) );
@@ -114,6 +116,10 @@ foreach ( [ null, 'wrong' ] as $invalid ) {
 	check_demo( str_contains( $gate, 'action="https://example.test/la-cocina/tafel/"' ) && ! str_contains( $gate, 'id="platz"' )
 		&& ( null === $invalid ) !== str_contains( $gate, 'role="alert"' ), 'Tafel protected' );
 }
+check_demo( str_contains( $gate, 'Auspacken' ), 'Christmas gate' );
+$heute = '2027-01-07';
+check_demo( str_contains( render_demo( false, null, 'hu_event_berlin_template' ), 'Platz nehmen' ), 'Regular gate after Epiphany' );
+$heute = '2026-12-24';
 if ( ( $argv[1] ?? '' ) === '--tafel-gate' ) {
 	echo $gate;
 	exit;

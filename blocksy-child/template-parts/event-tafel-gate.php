@@ -11,6 +11,12 @@ defined( 'ABSPATH' ) || exit;
 $submitted = $submitted ?? false;
 $hu_target = $hu_target ?? home_url( '/la-cocina/tafel/' );
 $hu_base   = get_stylesheet_directory_uri();
+
+/* Bis zum 6. Januar liegt hier ein Geschenk. Danach gilt wieder das Fenster darunter. */
+if ( wp_date( 'Y-m-d' ) <= '2027-01-06' ) {
+	require __DIR__ . '/event-tafel-gate-fest.php';
+	return;
+}
 ?>
 <!doctype html>
 <html lang="de">
