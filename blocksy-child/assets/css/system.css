@@ -333,6 +333,23 @@ body.nx-custom-header-active {
   padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
+/* Password gate also renders before the event stylesheet is enqueued. */
+.blatt.hu-event-access {
+  box-sizing: border-box;
+  max-width: var(--satz);
+  padding-block: var(--s4);
+}
+
+.hu-event-access input[type="password"] {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--s1);
+  font: inherit;
+  color: var(--tinte);
+  background: var(--papier);
+  border: 1px solid var(--strich);
+}
+
 .doku .reihe {
   display: grid;
   grid-template-columns: var(--rand) minmax(0, 1fr) var(--marg);

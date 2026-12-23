@@ -36,7 +36,7 @@ get_header();
 ?>
 <div class="site-main">
 <?php if ( $is_preview && ! $show_demo ) : ?>
-    <section class="ct-container-narrow" data-vertical-spacing="top:bottom">
+    <section class="doku blatt hu-event-access">
         <h1>Interaktive Event-Vorschau</h1>
         <form method="post" action="<?php echo esc_url( home_url( '/la-cocina/' ) ); ?>" class="post-password-form">
             <?php if ( $submitted ) : ?>
@@ -44,7 +44,7 @@ get_header();
             <?php endif; ?>
             <p><label for="event-password">Gästepasswort</label>
                 <input id="event-password" name="event_password" type="password" autocomplete="current-password" required></p>
-            <button type="submit" class="ct-button">Vorschau öffnen</button>
+            <button type="submit" class="tun">Vorschau öffnen</button>
         </form>
     </section>
 <?php elseif ( ! $is_preview && $needs_password ) : ?>
@@ -53,7 +53,7 @@ get_header();
     <p>Diese Vorschau ist nur für die Bearbeitung freigegeben.</p>
 <?php else : ?>
     <?php if ( $is_preview && $is_owner ) : ?>
-        <details class="ct-container-narrow">
+        <details class="blatt hu-event-access">
             <summary>Gästepasswort anzeigen</summary>
             <code><?php echo esc_html( hu_event_guest_password() ); ?></code>
         </details>

@@ -33,7 +33,7 @@ function hu_is_person_page() {
  * Block-Stylesheet blockiert das Rendering trotzdem mit ~13 KB, von denen
  * Lighthouse 99,8 % als ungenutzt misst. Bewusst nur diese eine Route und
  * bewusst nur wp-block-library: die Inline-Variablen aus theme.json und
- * die Blocksy-Styles bleiben unangetastet.
+ * die lokalen Theme-Styles bleiben unangetastet.
  *
  * @return void
  */
@@ -163,10 +163,6 @@ function hu_enqueue_assets() {
 		// Oeffnen des Overlays von legal-modal.js nachgeladen. So bleibt die
 		// Startseite frei von ungenutzten Rechtstext-Assets.
 		hu_enqueue_js( 'nexus-legal-modal-js', 'legal-modal.js' );
-	}
-
-	if ( ( is_front_page() || $is_sst_route || $is_ga4_route || $is_whitelabel ) && wp_script_is( 'ct-scripts', 'registered' ) ) {
-		hu_mark_script_for_defer( 'ct-scripts' );
 	}
 
 	$calendar_embed = function_exists( 'nexus_get_audit_calendar_embed_config' ) ? nexus_get_audit_calendar_embed_config() : [];
@@ -325,21 +321,6 @@ function hu_enqueue_assets() {
 				'shareTitle'   => wp_strip_all_tags( get_the_title() ),
 			]
 		);
-	}
-
-	if ( is_singular( 'post' ) || $is_seo_cornerstone_template ) {
-
-		// Hide duplicate title from Blocksy (single posts + cornerstone template)
-		wp_add_inline_style( 'blocksy-child-style', '
-			.single-post .entry-header .entry-title,
-			.single-post .ct-page-title,
-			.page-template-page-seo-cornerstone .entry-header .entry-title,
-			.page-template-page-seo-cornerstone .ct-page-title,
-			.single-template-page-seo-cornerstone .entry-header .entry-title,
-			.single-template-page-seo-cornerstone .ct-page-title {
-				display: none !important;
-			}
-		' );
 	}
 
 	// ── E) Personenseite /hasim-uener/ ────────────────────────────
@@ -571,16 +552,6 @@ function hu_enqueue_assets() {
 	// ── G5) Template: Glossar Detail ──────────────────────────────
 	if ( is_singular( 'glossary_term' ) ) {
 		hu_enqueue_css( 'nexus-glossary-css', 'glossary.css', [ 'nexus-system-css' ] );
-
-		wp_add_inline_style(
-			'blocksy-child-style',
-			'
-			.single-glossary_term .entry-header .entry-title,
-			.single-glossary_term .ct-page-title {
-				display: none !important;
-			}
-		'
-		);
 	}
 
 	// ── H2) Template: 360° Deep-Dive ─────────────────────────────
@@ -912,7 +883,6 @@ function hu_get_force_deferred_script_handles() {
 
 	if ( is_front_page() || $is_sst_route || $is_whitelabel ) {
 		$handles = [
-			'ct-scripts',
 			'nexus-core-js',
 		];
 	}

@@ -716,6 +716,12 @@
 	overflow-x: auto;
 }
 
+/* Keep three comparison columns readable as the root font grows.
+   The focusable region owns the horizontal overflow. */
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-risk-matrix > table {
+	min-inline-size: 42.5rem;
+}
+
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-risk-matrix:focus-visible {
 	outline: 2px solid var(--stempel);
 	outline-offset: 3px;

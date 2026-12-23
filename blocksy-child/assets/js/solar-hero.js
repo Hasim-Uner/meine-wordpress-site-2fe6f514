@@ -125,7 +125,7 @@
     if (!bar) return;
 
     var finalCta = document.getElementById('abschluss');
-    var siteFooter = document.querySelector('footer.site-footer, footer[role="contentinfo"], .ct-footer, .site-footer');
+    var siteFooter = document.querySelector('footer.site-footer, footer[role="contentinfo"], .site-footer');
     var watch = [finalCta, siteFooter].filter(Boolean);
     var inView = new WeakSet();
     var nearFooter = false;

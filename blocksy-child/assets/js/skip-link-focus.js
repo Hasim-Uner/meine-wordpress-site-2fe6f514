@@ -15,7 +15,7 @@
 
 	function getStickyOffset() {
 		var offset = 16;
-		var selectors = ['#wpadminbar', '.leiste', '.wl-site-header', '[data-site-header]', '.ct-header'];
+		var selectors = ['#wpadminbar', '.leiste', '.wl-site-header', '[data-site-header]'];
 		var seen = [];
 
 		selectors.forEach(function (selector) {

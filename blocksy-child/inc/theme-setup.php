@@ -113,8 +113,6 @@ function remove_google_fonts() {
 
 	wp_deregister_style( 'google-fonts' );
 	wp_dequeue_style( 'google-fonts' );
-	wp_deregister_style( 'blocksy-fonts' );
-	wp_dequeue_style( 'blocksy-fonts' );
 
 	if ( ! ( $wp_styles instanceof WP_Styles ) ) {
 		return;

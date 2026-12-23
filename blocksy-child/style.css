@@ -166,8 +166,7 @@ Text Domain: blocksy-child
     --text-primary: hsl(30 10% 12%);
 }
 
-body,
-.ct-menu-link {
+body {
     font-family: var(--theme-font-family);
 }
 
@@ -542,11 +541,6 @@ body:not(.single-post) .nexus-article-content {
     }
 }
 
-/* --- NEXUS: Hide Customizer Shortcut X (only in Customizer) --- */
-body.wp-customizer .ct-customizer-shortcut {
-    display: none !important;
-}
-
 /* --- ACTIVE WORDMARK / SHORTCODE CTA STABILITY --- */
 .site-logo,
 .site-logo-container {
@@ -561,8 +555,6 @@ body.wp-customizer .ct-customizer-shortcut {
 /* === ACCESSIBILITY FIX 1: Sichtbare Focus-States für CTAs und Navigation === */
 .wp-block-button__link:focus,
 .wp-block-button__link:focus-visible,
-.ct-button:focus,
-.ct-button:focus-visible,
 a[href*="customer-journey-audit"]:focus,
 a[href*="customer-journey-audit"]:focus-visible,
 a[href*="growth-audit"]:focus,
@@ -577,8 +569,6 @@ button:focus-visible {
 }
 
 /* ACCESSIBILITY FIX 1b: Focus-Styling für Header-/Menü-Links */
-.ct-header a:focus,
-.ct-header a:focus-visible,
 .header-navigation a:focus,
 .header-navigation a:focus-visible {
     outline: 2px solid var(--stempel);
@@ -586,8 +576,6 @@ button:focus-visible {
 }
 
 /* ACCESSIBILITY FIX 1c: Focus-Styling für Anker-Navigation */
-.ct-scrollspy-nav a:focus,
-.ct-scrollspy-nav a:focus-visible,
 .wp-block-navigation a:focus,
 .wp-block-navigation a:focus-visible {
     outline: 2px solid var(--stempel);
@@ -692,7 +680,6 @@ body.home .wp-hero .wp-btn[href*="case-studies"]:hover {
 
 /* === ACCESSIBILITY: Focus States === */
 .wp-block-button__link:focus,
-.ct-button:focus,
 a[href*="customer-journey-audit"]:focus,
 a[href*="growth-audit"]:focus,
 button:focus {

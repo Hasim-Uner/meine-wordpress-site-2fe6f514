@@ -1,6 +1,5 @@
 /* Shared Article Reader TOC — one visual system for every single post. */
 
-.ct-back-to-top { display: none !important; }
 .nexus-reader-toc__toggle { display: none; }
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-sidebar.nexus-reader-toc {

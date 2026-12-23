@@ -1079,9 +1079,6 @@
 }
 
 .sst-product-page .hu-sst__form {
-  --theme-form-field-height: auto;
-  --theme-form-text-initial-color: var(--tinte);
-  --theme-form-text-focus-color: var(--tinte);
   display: grid;
   gap: var(--s3);
   padding: var(--s3);
