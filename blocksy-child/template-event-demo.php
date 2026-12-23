@@ -95,11 +95,41 @@ get_header();
           <h1 id="hu-ed-story">Wie füllt sich <em>die Tafel?</em></h1>
           <div class="supper">
             <?php require __DIR__ . '/template-parts/event-table.php'; ?>
-            <div class="placecard" aria-live="polite">
+            <button type="button" class="placecard" id="hu-ed-card" aria-expanded="false" aria-controls="hu-ed-route">
               <span id="hu-ed-reservation"></span>
-              <strong id="hu-ed-table-status"></strong>
-            </div>
+              <strong id="hu-ed-table-status" aria-live="polite"></strong>
+              <span id="hu-ed-card-label">Überblick öffnen</span>
+            </button>
           </div>
+          <nav id="hu-ed-route" aria-labelledby="hu-ed-route-title" hidden>
+            <div class="eyebrow">Berlin · Beispiel für 24 Gäste</div>
+            <h2 id="hu-ed-route-title" tabindex="-1"></h2>
+            <p id="hu-ed-route-note"></p>
+            <ol>
+              <?php
+              $stops = [
+                  'start'   => [ 'Entdecken', 'M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0zm-2 4 6 6' ],
+                  'site'    => [ 'Website', 'M3 4h18v16H3zM3 9h18M7 6.5h1M11 6.5h1' ],
+                  'inbox'   => [ 'Anfrage', 'M3 5h18v14H3zM3 6l9 7 9-7' ],
+                  'order'   => [ 'Auftrag', 'M5 3h14v18H5zM8 8h8m-8 6 3 3 5-6' ],
+                  'money'   => [ 'Zahlung', 'M18 6a8 8 0 1 0 0 12M3 10h11M3 14h10' ],
+                  'week'    => [ 'Standorte', 'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M7 15h3m4 0h3' ],
+                  'ads'     => [ 'Werbung', 'M3 9h5l12-5v16L8 15H3zM8 9v6l2 5H6l-2-5' ],
+              ];
+              foreach ( $stops as $stop => [ $label, $symbol ] ) :
+                  ?>
+                <li>
+                  <button type="button" data-stop="<?php echo esc_attr( $stop ); ?>">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="<?php echo esc_attr( $symbol ); ?>"/></svg>
+                    <b><?php echo esc_html( $label ); ?></b>
+                    <span></span>
+                    <i aria-hidden="true">→</i>
+                  </button>
+                </li>
+              <?php endforeach; ?>
+            </ol>
+            <button type="button" id="hu-ed-close-route">← Zurück zur Szene</button>
+          </nav>
           <nav class="journey-steps" aria-label="Weg zum Firmenabend">
             <button type="button" data-step="0"><span>01</span>Entdecken</button>
             <button type="button" data-step="1"><span>02</span>Website</button>
