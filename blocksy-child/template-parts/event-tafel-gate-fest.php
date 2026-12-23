@@ -79,12 +79,12 @@ main .fehler{margin-top:10px;font-size:16px;font-weight:600;color:#a3161a;text-a
 <img class="schleife" src="<?php echo esc_url( $hu_fest_img . 'schleife.webp' ); ?>" alt="" width="960" height="730">
 <main>
 	<h1>Frohe Weihnachten.</h1>
-	<p>Hier liegt eine Überraschung für euch. Das Passwort macht sie auf.</p>
+	<p>Hier liegt eine Überraschung für dich. Das Passwort macht sie auf.</p>
 	<form method="post" action="<?php echo esc_url( $hu_target ); ?>">
 		<label for="event-password">Passwort</label>
 		<input id="event-password" name="event_password" type="password" autocomplete="current-password" maxlength="100" required<?php echo $submitted ? ' aria-invalid="true" aria-describedby="event-fehler" autofocus' : ''; ?>>
 		<?php if ( $submitted ) : ?>
-			<p class="fehler" id="event-fehler" role="alert">Das passt noch nicht. Bitte prüft das Passwort und versucht es noch einmal.</p>
+			<p class="fehler" id="event-fehler" role="alert">Das passt noch nicht. Prüf das Passwort und versuch es noch einmal.</p>
 		<?php endif; ?>
 		<button type="submit">Auspacken</button>
 	</form>
@@ -96,7 +96,7 @@ const RUHIG=matchMedia('(prefers-reduced-motion:reduce)').matches,F=document.que
 /* Passwort im Hintergrund prüfen, damit das Papier aufgehen kann. Ohne Skript oder bei einer Störung schickt das Formular ganz normal ab. */
 F.addEventListener('submit',async e=>{e.preventDefault();if(K.disabled)return;K.disabled=true;
  try{const a=await fetch(F.action,{method:'POST',body:new URLSearchParams(new FormData(F)),credentials:'same-origin'});if(!a.ok)throw 0;
-  if((await a.text()).includes('id="event-password"')){K.disabled=false;let E=document.querySelector('#event-fehler');if(E)E.remove();E=document.createElement('p');E.className='fehler';E.id='event-fehler';E.setAttribute('role','alert');E.textContent='Das passt noch nicht. Bitte prüft das Passwort und versucht es noch einmal.';I.after(E);I.setAttribute('aria-invalid','true');I.setAttribute('aria-describedby','event-fehler');I.select();return}
+  if((await a.text()).includes('id="event-password"')){K.disabled=false;let E=document.querySelector('#event-fehler');if(E)E.remove();E=document.createElement('p');E.className='fehler';E.id='event-fehler';E.setAttribute('role','alert');E.textContent='Das passt noch nicht. Prüf das Passwort und versuch es noch einmal.';I.after(E);I.setAttribute('aria-invalid','true');I.setAttribute('aria-describedby','event-fehler');I.select();return}
   document.querySelector('#event-fehler')?.remove();I.removeAttribute('aria-invalid');document.body.classList.add('auf');setTimeout(()=>location.assign(F.action),RUHIG?0:1050)}catch{F.submit()}});
 addEventListener('pageshow',e=>{if(e.persisted){document.body.classList.remove('auf');K.disabled=false}});
 if(RUHIG)return;
