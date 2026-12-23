@@ -14,6 +14,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+$hu_img = get_stylesheet_directory_uri() . '/assets/img/la-cocina-tafel/';
 ?>
 /* Tafel ausziehen: je weiter gezogen wird, desto länger wird die Tafel. Die Kamera hat dieselben Zahlen wie das gerenderte Bild. */
 const KA=(()=>{const a=.62,p=.285,P=[-2.30,-3.25,2.50],f=[Math.cos(p)*Math.cos(a),Math.cos(p)*Math.sin(a),-Math.sin(p)],re=[Math.sin(a),-Math.cos(a),0],u=[re[1]*f[2]-re[2]*f[1],re[2]*f[0]-re[0]*f[2],re[0]*f[1]-re[1]*f[0]];return{P,f,re,u,F:.80,mx:.42,h:.84}})();
