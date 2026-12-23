@@ -123,9 +123,13 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
 /* Pfanne bei Tag */
 .herdb{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:0;align-items:center}.herdb>div:first-child{position:relative;z-index:1}.herdb h2{font-size:var(--g5);line-height:1.08}.pf{position:relative;aspect-ratio:1;margin:-80px calc(var(--in)*-.62) -70px -62px}.pf :is(img,canvas){position:absolute;inset:0;width:100%;height:100%}.pf canvas{opacity:0}.pf canvas.da{opacity:1}.wirft .pf img{opacity:0}
 <?php require __DIR__ . '/event-tafel-fluss-stil.php'; ?>
+/* Der Weg zur Anfrage */
+.was{font-weight:600;text-wrap:balance}.was .nb{white-space:nowrap!important}.fuenf{font-size:var(--g1)}.anf+.vor{margin-bottom:56px}.schluss{margin-top:48px}@media(max-width:860px){.schluss{display:none}.anf+.vor{margin-bottom:40px}}
+.held .was{margin-bottom:min(16px,1.6svh)}.held .fuenf{margin-top:12px;text-align:center;text-wrap:balance}@media(max-width:350px){.held h1{font-size:46px}}
+@media(min-width:861px){.held .voll{height:min(74vh,700px);overflow:hidden}.held .voll img{position:absolute;left:0;bottom:0;height:128%;object-position:30% 100%}}
 .fliesst .voll:not(.wurf){background:none}
 /* Einstieg: Überschrift, Foto und Karte passen zusammen auf jeden Bildschirm */
-@media(min-width:861px){.held{padding-top:min(52px,5.4svh)}.held h1{font-size:clamp(64px,min(7.9vw,12.4svh),118px);margin-bottom:min(40px,4svh)}.held .karte{top:min(44px,2.8svh)}}
+@media(min-width:861px){.held{padding-top:min(52px,5.4svh)}.held h1{font-size:clamp(64px,min(7.9vw,11.4svh),118px);margin-bottom:min(40px,4svh)}.held .karte{top:min(44px,2.8svh)}}
 .herdb+.vor{margin-top:34px}.held .karte label{text-align:center}.held .karte input{text-align:center;font-size:clamp(30px,2.7vw,38px)}
 @media(max-width:560px) and (max-height:700px){.raumboden{padding-top:26px}.held{padding-top:22px}.held h1{margin-bottom:16px}.held .voll img{height:132px}.held .karte{padding:20px 26px 22px}.held .karte .knopf{margin-top:12px;min-height:50px}}
 @media(max-width:860px){.sonne b{width:230vw;left:-30vw}.herdb{grid-template-columns:minmax(0,1fr);gap:0}.herdb h2{font-size:clamp(40px,11.4vw,64px)}.pf{margin:-44px -14px -6px}}
@@ -137,10 +141,10 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
 <main class="tafel"><div class="sonne" aria-hidden="true"><div><b><i></i><i></i></b><u></u></div></div><div class="plaetze st" aria-hidden="true"></div><div class="plaetze" aria-hidden="true"></div>
 
 <div class="seite">
-<section class="held" data-tisch="dunkel"><h1 class="inn" data-h1>Heute kocht <span data-h1n>eure Firma.</span></h1>
+<section class="held" data-tisch="dunkel"><p class="inn was">Kochevents für Firmen in <span class="nb">Berlin-Friedrichshain</span></p><h1 class="inn" data-h1>Heute kocht <span data-h1n>eure Firma.</span></h1>
  <div class="buehne"><figure class="voll"><img src="<?php echo esc_url( $hu_img . 'tafel.webp' ); ?>" alt="Lange schwarze Tafel mit gefalteten Servietten, Gläsern und Blumen vor hohen Fenstern" width="2200" height="1156" fetchpriority="high"></figure>
- <form class="karte" data-kf><label for="fa">Wer kocht?</label><input id="fa" autocomplete="organization" placeholder="Eure Firma" maxlength="40"><button class="knopf" data-cta="einstieg">Tafel decken</button></form></div>
- <div class="inn heldt"><p data-sub>Erst schneidet ihr Zwiebeln, dann steht ihr an der Pfanne, und am Ende esst ihr, was ihr gekocht habt. Kochevents für Firmen in <span class="nb">Berlin-Friedrichshain</span>, ab 12.&nbsp;Februar&nbsp;2027.</p><p class="unterbild"><b class="zahl">150</b><span>Gäste sitzen an einer Tafel, alle in einem Raum.</span></p></div>
+ <form class="karte" data-kf><label for="fa">Wer kocht?</label><input id="fa" autocomplete="organization" placeholder="Eure Firma" maxlength="40"><button class="knopf" data-cta="einstieg">Tafel decken</button><p class="fuenf">Fünf Fragen, dann kommt euer Angebot.</p></form></div>
+ <div class="inn heldt"><p data-sub>Erst schneidet ihr Zwiebeln, dann steht ihr an der Pfanne, und am Ende esst ihr, was ihr gekocht habt. Die ersten Termine gibt es ab 12.&nbsp;Februar&nbsp;2027.</p><p class="unterbild"><b class="zahl">150</b><span>Gäste sitzen an einer Tafel, alle in einem Raum.</span></p></div>
 </section>
 
 <section class="inn abs" data-tisch="dunkel"><h2>Ein Abend in vier Gängen.</h2><p class="vor">Über 800 Quadratmeter auf drei Flächen. Ihr wandert durchs Haus, von der ersten Begrüßung bis zum letzten Glas.</p>
@@ -164,7 +168,7 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
  <div class="note" style="margin-top:56px"><b class="zahl">5,0</b><p>Sterne bei Google, aus über 18.000 Bewertungen in Hamburg, Hannover, Bremen und Wien. Berlin kommt im Februar dazu.</p></div></section>
 
 <section class="inn plan" id="platz" data-tisch="rot"><form id="flow" novalidate>
- <h2 class="hp">Eure Anfrage</h2>
+ <h2 class="anf">Eure Anfrage</h2><p class="vor">Fünf Fragen, dann bekommt ihr ein Angebot mit Ablauf, Menü und Preis. Bis zu eurer Zusage ist nichts verbindlich.</p>
  <ol class="teller" data-teller></ol>
  <p class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
  <div class="feldh">
@@ -189,7 +193,7 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
  <details name="fragen"><summary>Vegetarisch, vegan oder Allergien?</summary><p>Gebt uns vorab Bescheid, wir planen das direkt im Menü ein.</p></details>
  <details name="fragen"><summary>Können wir schon vor der Eröffnung anfragen?</summary><p>Ja, ab sofort, für alle Termine ab dem 12. Februar 2027.</p></details>
  <details name="fragen"><summary>Wir sind eine Agentur. Was bekommen wir?</summary><p>Raumpläne und technische Angaben. Wählt in der Anfrage „Kunde unserer Agentur“.</p></details>
- <details name="fragen"><summary>Wo sitzt ihr?</summary><p>Koppenstraße 8 in Berlin-Friedrichshain.</p></details></div></section>
+ <details name="fragen"><summary>Wo sitzt ihr?</summary><p>Koppenstraße 8 in Berlin-Friedrichshain.</p></details></div><a class="knopf schluss" href="#platz" data-cta="ende">Event anfragen</a></section>
 </div>
 
 <section class="inn" id="danke" data-tisch="rot" aria-labelledby="dh"><h1 id="dh" tabindex="-1">Eure Anfrage liegt in Berlin auf dem Tisch.</h1>
@@ -201,7 +205,7 @@ body.fertig .seite,body.fertig .leiste,body.fertig .kopf nav,body:not(.fertig) #
  <p class="entwurf">Nur im Entwurf: Es wurde nichts verschickt. Auf der fertigen Seite geht eine Kopie an eure E-Mail-Adresse. <button type="button" class="zu" data-neu style="background:none;border:0;padding:0;min-height:48px;font-weight:700;text-decoration:underline;cursor:pointer">Zurück zur Seite</button></p></section>
 </main></div>
 <footer class="fuss"><span>La Cocina GmbH · Koppenstraße 8 · 10243 Berlin</span><span><a href="https://lacocina.de/impressum/">Impressum</a><a href="https://lacocina.de/datenschutz/">Datenschutz</a></span></footer>
-<div class="leiste" data-leiste><a class="knopf" href="#platz" data-cta="leiste">Tafel decken</a></div>
+<div class="leiste" data-leiste><a class="knopf" href="#platz" data-cta="leiste">Event anfragen</a></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),RUHIG=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const uri=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
@@ -238,7 +242,7 @@ if(!RUHIG){const LI='<?php echo esc_url( $hu_img . 'licht/' ); ?>',L=[...$$('.so
  addEventListener('scroll',los,{passive:true})}
 
 /* Botschaft passend zur Anzeige */
-const MOTIV=new URLSearchParams(location.search).get('motiv'),MO={agentur:['Heute kochen eure Gäste.','Erst stehen sie zusammen am Herd, dann sitzen sie an einer Tafel. Drei Flächen in Berlin-Friedrichshain für Agenturen und Veranstalter, ab 12.\u00a0Februar\u00a02027.'],feier:['Erst kochen, dann feiert eure Firma.','Jubiläum, Jahresabschluss oder Dank ans Team. Kochevents für Firmen in Berlin-Friedrichshain, ab 12.\u00a0Februar\u00a02027.']}[MOTIV];
+const MOTIV=new URLSearchParams(location.search).get('motiv'),MO={agentur:['Heute kochen eure Gäste.','Erst stehen sie zusammen am Herd, dann sitzen sie an einer Tafel. Drei Flächen für Agenturen und Veranstalter, ab 12.\u00a0Februar\u00a02027.'],feier:['Erst kochen, dann feiert eure Firma.','Jubiläum, Jahresabschluss oder Dank ans Team. Die ersten Termine gibt es ab 12.\u00a0Februar\u00a02027.']}[MOTIV];
 if(MO){$('[data-h1]').textContent=MO[0];if(MOTIV==='feier')$('[data-h1]').innerHTML='Erst kochen, dann feiert <span data-h1n>eure Firma.</span>';$('[data-sub]').textContent=MO[1]}
 
 /* Aufgaben: der Satz an der Pfanne nennt die erste Verteilung, die Liste beginnt mit dem Tausch */

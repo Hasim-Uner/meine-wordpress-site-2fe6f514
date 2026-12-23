@@ -139,6 +139,12 @@ body.fertig .kopf{position:static;mix-blend-mode:normal;color:var(--tuch)}body.f
 .wurf .wurfb :is(img,canvas){mask-image:linear-gradient(90deg,transparent,#000 6%),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}.wirft .wurf{height:230svh}.wirft .wurfb{position:sticky;top:0;height:100svh}
 @media(min-width:861px){.wurf+.inn{padding-top:72px}}
 <?php require __DIR__ . '/event-tafel-fluss-stil.php'; ?>
+/* Der Weg zur Anfrage */
+.was{font-weight:600;text-wrap:balance}.was .nb{white-space:nowrap!important}.fuenf{font-size:var(--g1)}.anf+.vor{margin-bottom:56px}.schluss{margin-top:48px}@media(max-width:860px){.schluss{display:none}.anf+.vor{margin-bottom:40px}}
+.start .titel{position:absolute;z-index:2;left:0;right:0;top:clamp(74px,10.4svh,104px);text-align:center;will-change:transform,opacity}.start .titel h1{position:static;margin-top:10px}.start .karte>div{grid-area:1/1}.start .karte>.knopf{grid-area:1/2}.start .fuenf{grid-area:1/1;align-self:start;justify-self:end}
+@media(max-width:700px){.start .titel{top:84px}.start .titel h1{margin-top:8px}.start .was{font-size:17px;padding:0 16px}.start .karte>*{grid-area:auto!important}.start .fuenf{justify-self:start;margin-top:-4px}}
+/* Das erste Foto schiebt sich über das Ende des Tischtuchs. Die Naht liegt zwischen zwei Stühlen, den Abstand rechnet das Skript aus. */
+.fahrt .raumboden{margin-top:var(--naht,0);z-index:3;background:var(--aub)}.fahrt .tafel{box-shadow:0 0 0 1px rgba(255,255,255,.04),0 120px 90px 10px rgba(0,0,0,.75),inset 0 0 46px rgba(92,66,38,.13)}
 @media(max-width:1200px) and (min-width:861px){.wurfb>div{margin-left:48px}.wurf .wurfb :is(img,canvas){height:min(92%,68vw);right:-24%}}@media(max-width:860px){.wurfb{align-items:flex-start;padding-top:74px}.wurfb>div{width:auto;margin:0 20px}.wurf h2{font-size:clamp(40px,11.4vw,64px)}.wurf p{margin-top:14px}.wurf .wurfb :is(img,canvas){height:auto!important;width:min(124%,60svh);left:56%;right:auto;top:auto;bottom:62px;translate:-50% 0}.wurf+.inn{padding-top:44px}.wirft .wurf{height:200svh}}
 </style></head><body>
 <?php require __DIR__ . '/event-tafel-wechsel.php'; ?>
@@ -150,8 +156,8 @@ body.fertig .kopf{position:static;mix-blend-mode:normal;color:var(--tuch)}body.f
   <canvas data-licht aria-hidden="true"></canvas><canvas data-flug aria-hidden="true"></canvas>
   <div class="aufkarte" data-auf aria-hidden="true"><span>Eure Firma</span></div>
  </div>
- <h1 data-h1>Heute kocht <span data-h1n>eure Firma.</span></h1>
- <form class="karte" data-kf><div><label for="fa">Wer kocht?</label><input id="fa" autocomplete="organization" placeholder="Eure Firma" maxlength="40"></div><button class="knopf" data-cta="einstieg">Tafel decken</button></form>
+ <div class="titel" data-titel><p class="was">Kochevents für Firmen in <span class="nb">Berlin-Friedrichshain</span></p><h1 data-h1>Heute kocht <span data-h1n>eure Firma.</span></h1></div>
+ <form class="karte" data-kf><div><label for="fa">Wer kocht?</label><input id="fa" autocomplete="organization" placeholder="Eure Firma" maxlength="40"></div><button class="knopf" data-cta="einstieg">Tafel decken</button><p class="fuenf">Fünf Fragen, dann kommt euer Angebot.</p></form>
  <p class="zaehler" data-zaehler aria-hidden="true"><b>2</b><span>Gäste an einer Tafel,<i>alle in einem Raum.</i></span></p>
  <div class="rand plaetze" data-rand="stuhl" aria-hidden="true"></div><div class="tuch" data-tuch aria-hidden="true"></div><div class="rand plaetze" data-rand="gedeck" aria-hidden="true"></div>
 </div>
@@ -161,7 +167,7 @@ body.fertig .kopf{position:static;mix-blend-mode:normal;color:var(--tuch)}body.f
 <main class="tafel"><div class="plaetze st" aria-hidden="true"></div><div class="plaetze" aria-hidden="true"></div>
 
 <div class="seite">
-<section class="held" data-tisch="dunkel"><div class="inn heldt"><p data-sub>Erst schneidet ihr Zwiebeln, dann steht ihr an der Pfanne, und am Ende esst ihr, was ihr gekocht habt. Kochevents für Firmen in <span class="nb">Berlin-Friedrichshain</span>, ab 12.&nbsp;Februar&nbsp;2027.</p><p class="unterbild"><b class="zahl">150</b><span>Gäste sitzen an einer Tafel, alle in einem Raum.</span></p></div>
+<section class="held" data-tisch="dunkel"><div class="inn heldt"><p data-sub>Erst schneidet ihr Zwiebeln, dann steht ihr an der Pfanne, und am Ende esst ihr, was ihr gekocht habt. Die ersten Termine gibt es ab 12.&nbsp;Februar&nbsp;2027.</p><p class="unterbild"><b class="zahl">150</b><span>Gäste sitzen an einer Tafel, alle in einem Raum.</span></p></div>
 <figure class="voll"><img src="<?php echo esc_url( $hu_img . 'tafel.webp' ); ?>" alt="Lange schwarze Tafel mit gefalteten Servietten, Gläsern und Blumen vor hohen Fenstern" width="2200" height="1156" loading="lazy"></figure>
 </section>
 
@@ -187,7 +193,7 @@ body.fertig .kopf{position:static;mix-blend-mode:normal;color:var(--tuch)}body.f
  <div class="note" style="margin-top:56px"><b class="zahl">5,0</b><p>Sterne bei Google, aus über 18.000 Bewertungen in Hamburg, Hannover, Bremen und Wien. Berlin kommt im Februar dazu.</p></div></section>
 
 <section class="inn plan" id="platz" data-tisch="rot"><form id="flow" novalidate>
- <h2 class="hp">Eure Anfrage</h2>
+ <h2 class="anf">Eure Anfrage</h2><p class="vor">Fünf Fragen, dann bekommt ihr ein Angebot mit Ablauf, Menü und Preis. Bis zu eurer Zusage ist nichts verbindlich.</p>
  <ol class="teller" data-teller></ol>
  <p class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
  <div class="feldh">
@@ -212,7 +218,7 @@ body.fertig .kopf{position:static;mix-blend-mode:normal;color:var(--tuch)}body.f
  <details name="fragen"><summary>Vegetarisch, vegan oder Allergien?</summary><p>Gebt uns vorab Bescheid, wir planen das direkt im Menü ein.</p></details>
  <details name="fragen"><summary>Können wir schon vor der Eröffnung anfragen?</summary><p>Ja, ab sofort, für alle Termine ab dem 12. Februar 2027.</p></details>
  <details name="fragen"><summary>Wir sind eine Agentur. Was bekommen wir?</summary><p>Raumpläne und technische Angaben. Wählt in der Anfrage „Kunde unserer Agentur“.</p></details>
- <details name="fragen"><summary>Wo sitzt ihr?</summary><p>Koppenstraße 8 in Berlin-Friedrichshain.</p></details></div></section>
+ <details name="fragen"><summary>Wo sitzt ihr?</summary><p>Koppenstraße 8 in Berlin-Friedrichshain.</p></details></div><a class="knopf schluss" href="#platz" data-cta="ende">Event anfragen</a></section>
 </div>
 
 <section class="inn" id="danke" data-tisch="rot" aria-labelledby="dh"><h1 id="dh" tabindex="-1">Eure Anfrage liegt in Berlin auf dem Tisch.</h1>
@@ -224,7 +230,7 @@ body.fertig .kopf{position:static;mix-blend-mode:normal;color:var(--tuch)}body.f
  <p class="entwurf">Nur im Entwurf: Es wurde nichts verschickt. Auf der fertigen Seite geht eine Kopie an eure E-Mail-Adresse. <button type="button" class="zu" data-neu style="background:none;border:0;padding:0;min-height:48px;font-weight:700;text-decoration:underline;cursor:pointer">Zurück zur Seite</button></p></section>
 </main></div>
 <footer class="fuss"><span>La Cocina GmbH · Koppenstraße 8 · 10243 Berlin</span><span><a href="https://lacocina.de/impressum/">Impressum</a><a href="https://lacocina.de/datenschutz/">Datenschutz</a></span></footer>
-<div class="leiste" data-leiste><a class="knopf" href="#platz" data-cta="leiste">Tafel decken</a></div>
+<div class="leiste" data-leiste><a class="knopf" href="#platz" data-cta="leiste">Event anfragen</a></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),RUHIG=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const uri=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
@@ -234,7 +240,7 @@ const PS=$('.tafel>.plaetze.st'),PG=$('.tafel>.plaetze:not(.st)'),TA=$('.tafel')
 const decken=()=>{const o=TA.getBoundingClientRect(),H=o.height,eng=innerWidth<861?128:178,teile=[];let y=0;$$('.tafel .voll').forEach(v=>{const b=v.getBoundingClientRect();if(!b.height)return;teile.push([y,b.top-o.top,1],[b.top-o.top,b.bottom-o.top,0]);y=b.bottom-o.top});teile.push([y,H,1]);
  const Z=[...$$('[data-tisch]')].filter(e=>e.offsetParent).map(e=>[e.getBoundingClientRect().top-o.top,e.dataset.tisch]);let rot=0;
  const zu=(m,s)=>{let z='dunkel',k=0;Z.forEach(([t,n],i)=>{if(m>=t-30){z=n;k=i}});const ende=(Z.find((q,i)=>i>k&&q[1]!==z)||[H])[0];if(z==='suppe'&&ende-m<620&&(Math.round(m)+(s==='l'?0:1))%3)z='satt';if(z==='rot')return s==='l'&&!rot++?'rot':'dunkel';return z};
- const soll=[];teile.forEach(([a,b,g],i)=>{if(!i)a+=16;if(i==teile.length-1)b-=24;const h=b-a,m=Math.max(1,Math.floor(h/eng));for(let k=0;k<m;k++)for(const s of['l','r']){const m1=a+h/m*(k+.5);soll.push(['st'+s,m1,PS]);if(g)soll.push(['ge'+s+' '+zu(m1,s),m1,PG])}});
+ const soll=[];teile.forEach(([a,b,g],i)=>{if(!i)a+=16;if(i==teile.length-1)b-=24;const h=b-a;if(h<60)return;const m=Math.max(1,Math.floor(h/eng));for(let k=0;k<m;k++)for(const s of['l','r']){const m1=a+h/m*(k+.5);soll.push(['st'+s,m1,PS]);if(g)soll.push(['ge'+s+' '+zu(m1,s),m1,PG])}});
  const alt={};[...PS.children,...PG.children].forEach(e=>(alt[e.dataset.a]||=[]).push(e));soll.forEach(([a,m,P],i)=>{let e=(alt[a]||[]).shift();if(!e){e=document.createElement('i');e.className=a;e.dataset.a=a;P.append(e);da?da.observe(e):e.classList.add('da')}e.style.top=Math.round(m)+'px';e.style.rotate=(a[0]==='s'?[-4,3,-1.5,5,-3,1.5,4][i%7]:[-.8,.5,1,-.4,.7][i%5])+'deg'});Object.values(alt).flat().forEach(e=>e.remove())};
 new ResizeObserver(decken).observe(TA);
 
@@ -244,7 +250,7 @@ require __DIR__ . '/event-tafel-fahrt.php';
 require __DIR__ . '/event-tafel-fluss.php';
 ?>
 /* Botschaft passend zur Anzeige */
-const MOTIV=new URLSearchParams(location.search).get('motiv'),MO={agentur:['Heute kochen eure Gäste.','Erst stehen sie zusammen am Herd, dann sitzen sie an einer Tafel. Drei Flächen in Berlin-Friedrichshain für Agenturen und Veranstalter, ab 12.\u00a0Februar\u00a02027.'],feier:['Erst kochen, dann feiert eure Firma.','Jubiläum, Jahresabschluss oder Dank ans Team. Kochevents für Firmen in Berlin-Friedrichshain, ab 12.\u00a0Februar\u00a02027.']}[MOTIV];
+const MOTIV=new URLSearchParams(location.search).get('motiv'),MO={agentur:['Heute kochen eure Gäste.','Erst stehen sie zusammen am Herd, dann sitzen sie an einer Tafel. Drei Flächen für Agenturen und Veranstalter, ab 12.\u00a0Februar\u00a02027.'],feier:['Erst kochen, dann feiert eure Firma.','Jubiläum, Jahresabschluss oder Dank ans Team. Die ersten Termine gibt es ab 12.\u00a0Februar\u00a02027.']}[MOTIV];
 if(MO){$('[data-h1]').textContent=MO[0];if(MOTIV==='feier')$('[data-h1]').innerHTML='Erst kochen, dann feiert <span data-h1n>eure Firma.</span>';$('[data-sub]').textContent=MO[1]}
 
 /* Aufgaben: der Satz an der Pfanne nennt die erste Verteilung, die Liste beginnt mit dem Tausch */
