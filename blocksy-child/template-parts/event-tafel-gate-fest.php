@@ -1,7 +1,7 @@
 <?php
 /**
  * Passwortfenster zu Weihnachten: ein Geschenk mit Samtschleife zwischen Tannenzweigen. Eigenständiges Dokument ohne Theme-Rahmen.
- * Wird bis zum 6. Januar von event-tafel-gate.php eingebunden. Erwartet $submitted, $hu_target und $hu_base.
+ * Wird bis zum 6. Januar von event-tafel-gate.php eingebunden. Erwartet $submitted und $hu_target.
  *
  * Bilder aus Blender (hasim-betrieb, tisch-3d/feier.py).
  *
@@ -10,6 +10,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+$submitted   = $submitted ?? false;
+$hu_target   = $hu_target ?? home_url( '/la-cocina/tafel/' );
+$hu_base     = get_stylesheet_directory_uri();
 $hu_fest_img = $hu_base . '/assets/img/la-cocina-tafel/fest/';
 
 /* Lämpchen im Tannenzweig, Lage in Prozent des Bildes */
