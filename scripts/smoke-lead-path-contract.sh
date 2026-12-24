@@ -177,7 +177,7 @@ require_pattern "utm_campaign" "$CRM_CONTACT"
 
 CONTACT_PAGE="$ROOT/page-kontakt.php"
 CONTACT_JS="$ROOT/assets/js/contact.js"
-CONTACT_INC="$ROOT/inc/contact-page.php"
+CONTACT_INC="$ROOT/inc/contact-page-rest.php"
 
 require_file "$CONTACT_PAGE"
 require_file "$CONTACT_JS"

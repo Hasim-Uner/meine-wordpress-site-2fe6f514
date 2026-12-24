@@ -4,9 +4,10 @@ Scope: `blocksy-child/inc/*.php`
 
 ## Module Buckets
 
-- Bootstrap and helpers: `enqueue.php`, `menu-setup.php`, `helpers.php` (utilities, FAQ copy) with `helpers-public-urls.php`, `helpers-provisioning.php`, `helpers-redirects.php`
+- Bootstrap and helpers: `enqueue.php`, `menu-setup.php`, `helpers.php` (utilities) with `helpers-{faq,public-urls,provisioning,redirects}.php`
 - Streckenplan und Leselinie der Verkaufsseiten (Routenliste): `weg.php`
 - SEO and schema: `seo-meta.php`, `org-schema.php`, `llms-txt.php`, `seo-cockpit/seo-cockpit-indexnow.php`
+- Contact form: `contact-page.php` (modules `contact-page-{route,options,rest,mail}.php`)
 - Funnel and CRM: `review-crm.php` (Marktcheck intake; modules `review-crm-{options,calendar,storage,qualification,validation,rest,mail,admin,dashboard}.php`), `crm.php`, `crm-sales/`, `blog-notify.php`, `mail.php`
 - Routing and doors: `commercial-routing.php` (routes, navigation contracts), `funnel-doors.php` (six doors, mode and way per request for header and footer)
 - Registries and sync: `glossary/`, `service-cluster-pages.php`, `legacy-system-retirement.php`

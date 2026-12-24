@@ -273,13 +273,13 @@ Texterstellung je Seitentyp, Tracking und Produktionszeit;
 in allen CTA-URLs. Seit 06.10.2026 gehören die Zähler `kurz`, `standard` und
 `leistung` zum Vertrag; `texte`, `screendesign`, `crm` und `dashboard`
 bleiben Optionen. `page-kontakt.php` übernimmt `focus=website`, Gesamtseiten,
-Seitentypen, Art und Optionen; `contact-page.php` prüft, dass Zähler und
+Seitentypen, Art und Optionen; `contact-page-rest.php` prüft, dass Zähler und
 Gesamtseitenzahl zusammenpassen, und berechnet Preis und Zeit serverseitig neu.
 `crm.php` speichert Dimensionen, Optionen und Umfang; beide Mails nennen ihn.
 `hu_website_calculator_rules()` liefert seit 04.10.2026 Preise und Tagesfaktoren
 als gemeinsame Browser-Konfiguration. `design=basis|vorhanden|neu` und
 `design_layouts` (nur neue Gestaltung, höchstens Seitenzahl) ergänzen den Vertrag.
-Altes `screendesign=1` bleibt kompatibel. `contact-page.php` berechnet Werktage,
+Altes `screendesign=1` bleibt kompatibel. `contact-page-rest.php` berechnet Werktage,
 Vorbereitungs-/Umsetzungstage und Regelversion selbst; Browserwerte werden ignoriert.
 CRM persistiert diese Planung, Gesamt-/Designpreis und die Auswahl des individuellen Dashboard-Zusatzes.
 Das Basis-Daten-Cockpit aus Search Console, gespeicherten Formularanfragen und Top-Landingpages
@@ -289,4 +289,4 @@ offenen Zusatzpreis und zusätzliche Zeit; fertige Designs und CRM benötigen Pr
 Seitentyp- und Teil-Tagesbeiträge stehen im Kanon; Rundung erst nach Addition aller Phasen.
 Die Skripte der Seite senden keine Browser-Ereignisse mehr; gezählt wird
 serverseitig über `inc/inquiry-events.php` (Formular `kontakt`).
-`helpers.php` besitzt FAQ-Copy, `org-schema.php` und Template lesen denselben Satz.
+`helpers-faq.php` besitzt FAQ-Copy, `org-schema.php` und Template lesen denselben Satz.
