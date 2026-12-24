@@ -45,15 +45,16 @@
 	min-height: 44px;
 	padding: var(--s0) var(--s2);
 	border: 0;
-	background: transparent;
+	border-top-left-radius: var(--r1);
+	background: var(--tinte);
 	font-family: var(--mono);
 	font-size: var(--mono-l);
-	color: var(--agentur-papier);
+	color: var(--papier);
 	cursor: pointer;
 }
 
 .hu-ratgeber-hero__nochmal:focus-visible {
-	outline: 2px solid var(--agentur-papier);
+	outline: 2px solid var(--papier);
 	outline-offset: -4px;
 }
 
