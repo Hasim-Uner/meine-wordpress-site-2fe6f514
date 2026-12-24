@@ -672,19 +672,6 @@ function nexus_parse_wp_mail_headers( $headers ) {
 }
 
 /**
- * Build a plain text fallback from HTML content.
- *
- * @param string $message Message body.
- * @return string
- */
-function nexus_get_mail_text_fallback( $message ) {
-	$text = wp_strip_all_tags( (string) $message, true );
-	$text = preg_replace( "/\n{3,}/", "\n\n", (string) $text );
-
-	return trim( (string) $text );
-}
-
-/**
  * Convert local attachment paths into Brevo API attachments.
  *
  * @param array<int, string>|string $attachments Attachment list.

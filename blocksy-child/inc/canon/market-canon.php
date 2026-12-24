@@ -256,22 +256,3 @@ function hu_market_figure( $key, $field = 'value', $fallback = '' ) {
 
 	return $fallback;
 }
-
-/**
- * Mandatory qualifier shown with every rendering of the market figures.
- *
- * Ohne diesen Satz stehen fremde Zahlen im selben Layout wie die eigenen und
- * werden als eigene gelesen. Er ist deshalb kein Kleingedrucktes, sondern
- * Bestandteil der Zahlen.
- *
- * Die Quellen stehen namentlich im Satz. Eine Zahl, deren Herkunft erst auf
- * Nachfrage genannt wird, ist auf einer Money Page kein Beleg.
- *
- * @return string
- */
-function hu_market_figures_disclaimer() {
-	return sprintf(
-		'Quellen: Anfragenfluss, CPL-Übersicht Handwerk %1$d · pv magazine, Leitfaden PV-Leadkauf · A&M Beratung, Leadportale im Handwerk. Fremde Zahlen, nicht aus meinen Projekten.',
-		HU_MARKET_FIGURES_YEAR
-	);
-}

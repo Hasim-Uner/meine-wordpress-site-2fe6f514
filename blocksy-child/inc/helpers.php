@@ -31,25 +31,6 @@ function nexus_get_reading_time( $post_id = null, $wpm = 200 ) {
 }
 
 /**
- * Get an ACF field with a safe fallback.
- *
- * Wraps get_field() so templates never break if ACF is inactive.
- *
- * @param  string     $field_name  ACF field name.
- * @param  mixed      $default     Default value if field is empty.
- * @param  int|false  $post_id     Post ID or false for current post.
- * @return mixed
- */
-function nexus_get_field( $field_name, $default = '', $post_id = false ) {
-	if ( ! function_exists( 'get_field' ) ) {
-		return $default;
-	}
-
-	$value = get_field( $field_name, $post_id );
-	return ( $value !== null && $value !== '' && $value !== false ) ? $value : $default;
-}
-
-/**
  * Return the default profile image URL (Profilbild).
  *
  * @return string Absolute URL.
@@ -157,74 +138,6 @@ function nexus_get_public_primary_term() {
 }
 
 /**
- * Return the expanded public framework label.
- *
- * @return string
- */
-function nexus_get_public_framework_label() {
-	$proof = nexus_get_public_proof_data();
-
-	return isset( $proof['framework_label'] ) ? (string) $proof['framework_label'] : '';
-}
-
-/**
- * Return the canonical entry CTA copy for the solar marketcheck.
- *
- * Keep purchase-intent copy in one place so the primary CTA label and its
- * supporting promise stay aligned across key surfaces.
- *
- * @return array<string, mixed>
- */
-function nexus_get_audit_cta_copy() {
-	static $copy = null;
-
-	if ( null !== $copy ) {
-		return $copy;
-	}
-
-	$copy = [
-		'label'             => 'Marktcheck mit Fit-Entscheid starten',
-		'compact_microcopy' => 'Händische Analyse · Befund per E-Mail, ' . hu_marketcheck_reply_label( true ),
-		'footer_note'       => 'Marktcheck: Manueller, tiefer Marktcheck statt Software-Einheitsbrei. Händische Analyse deiner Region — ' . hu_marketcheck_reply_label() . ', per E-Mail.',
-	];
-
-	return $copy;
-}
-
-/**
- * Return the canonical primary CTA label for the marketcheck.
- *
- * @return string
- */
-function nexus_get_audit_cta_label() {
-	$copy = nexus_get_audit_cta_copy();
-
-	return isset( $copy['label'] ) ? (string) $copy['label'] : 'Marktcheck mit Fit-Entscheid starten';
-}
-
-/**
- * Return the compact marketcheck CTA microcopy.
- *
- * @return string
- */
-function nexus_get_audit_compact_microcopy() {
-	$copy = nexus_get_audit_cta_copy();
-
-	return isset( $copy['compact_microcopy'] ) ? (string) $copy['compact_microcopy'] : '';
-}
-
-/**
- * Return the full marketcheck footer note.
- *
- * @return string
- */
-function nexus_get_audit_footer_note() {
-	$copy = nexus_get_audit_cta_copy();
-
-	return isset( $copy['footer_note'] ) ? (string) $copy['footer_note'] : '';
-}
-
-/**
  * Inline up-right arrow for "this leads somewhere" affordances.
  *
  * ↗ (U+2197) has Emoji_Presentation fallbacks in the system font stacks of
@@ -249,91 +162,6 @@ function hu_arrow_up_right_svg( $size = 14 ) {
 }
 
 /**
- * Shared opening for the closing Marktcheck section on the intercept routes.
- *
- * Six Seiten öffneten ihren Final-CTA mit demselben Satz und hängten nur eine
- * seitenspezifische Zusage an. Die geteilte Hälfte steht hier, damit die
- * Antwortzeit nicht wieder auf sechs Seiten einzeln gepflegt wird.
- *
- * @return string
- */
-function nexus_get_marketcheck_final_lead_in() {
-	$reply = hu_marketcheck_reply_label();
-
-	// Kein Gedankenstrich am Ende: die aufrufenden Seiten haengen ihre eigene
-	// Zusage mit einem an. Zwei Striche in einem Satz lesen sich holprig.
-	return sprintf(
-		'Manueller, tiefer Marktcheck statt Software-Einheitsbrei. Händische Analyse Ihrer Region per E-Mail, %s',
-		$reply
-	);
-}
-
-/**
- * Render a tracking-ready CTA button.
- *
- * Outputs an <a> element with proper data-track-* attributes
- * for GTM Server-Side event capture.
- *
- * @param array $args {
- *     @type string $url       Link URL.
- *     @type string $text      Button text.
- *     @type string $action    Tracking action name (e.g. 'cta_audit_hero').
- *     @type string $category  Tracking category (default: 'lead_gen').
- *     @type string $class     CSS classes (default: 'btn btn-primary').
- *     @type bool   $new_tab   Open in new tab (default: false).
- * }
- * @return string HTML.
- */
-function nexus_cta_button( $args = [] ) {
-	$defaults = [
-		'url'      => '#',
-		'text'     => __( 'Jetzt starten', 'blocksy-child' ),
-		'action'   => 'cta_generic',
-		'category' => 'lead_gen',
-		'class'    => 'btn btn-primary',
-		'new_tab'  => false,
-	];
-
-	$args   = wp_parse_args( $args, $defaults );
-	$target = $args['new_tab'] ? ' target="_blank" rel="noopener noreferrer"' : '';
-
-	return sprintf(
-		'<a href="%s" class="%s" data-track-action="%s" data-track-category="%s"%s>%s</a>',
-		esc_url( $args['url'] ),
-		esc_attr( $args['class'] ),
-		esc_attr( $args['action'] ),
-		esc_attr( $args['category'] ),
-		$target,
-		esc_html( $args['text'] )
-	);
-}
-
-/**
- * Truncate a string to a maximum length at word boundaries.
- *
- * @param  string $text    Input text.
- * @param  int    $length  Maximum character length.
- * @param  string $suffix  Suffix to append when truncated.
- * @return string
- */
-function nexus_truncate( $text, $length = 155, $suffix = '…' ) {
-	$text = wp_strip_all_tags( $text );
-
-	if ( mb_strlen( $text ) <= $length ) {
-		return $text;
-	}
-
-	$truncated = mb_substr( $text, 0, $length );
-	$last_space = mb_strrpos( $truncated, ' ' );
-
-	if ( $last_space !== false ) {
-		$truncated = mb_substr( $truncated, 0, $last_space );
-	}
-
-	return $truncated . $suffix;
-}
-
-/**
  * Get theme asset URL (shortcut for frequent use).
  *
  * @param  string $path Relative path within /assets/.
@@ -341,16 +169,6 @@ function nexus_truncate( $text, $length = 155, $suffix = '…' ) {
  */
 function nexus_asset_url( $path ) {
 	return get_stylesheet_directory_uri() . '/assets/' . ltrim( $path, '/' );
-}
-
-/**
- * Get theme asset absolute path.
- *
- * @param  string $path Relative path within /assets/.
- * @return string Absolute file path.
- */
-function nexus_asset_path( $path ) {
-	return get_stylesheet_directory() . '/assets/' . ltrim( $path, '/' );
 }
 
 /**
@@ -1030,19 +848,6 @@ function nexus_get_energy_systems_url() {
 	}
 
 	return home_url( '/solar-waermepumpen-leadgenerierung/' );
-}
-
-/**
- * Resolve the canonical URL for the retired dedicated request page.
- *
- * The public /anfrage/ intake was retired in favor of the marketcheck.
- * Keep this helper as a compatibility alias so old
- * templates and editor links cannot route users back into the old form.
- *
- * @return string
- */
-function nexus_get_anfrage_url() {
-	return function_exists( 'hu_get_request_analysis_url' ) ? hu_get_request_analysis_url() : home_url( '/solar-waermepumpen-leadgenerierung/#marktcheck' );
 }
 
 /**
@@ -2046,73 +1851,6 @@ function nexus_is_contact_page() {
 		|| is_page_template( 'page-kontakt.php' )
 		|| is_page( 'kontakt' )
 		|| is_page( 'kontaktiere-mich' );
-}
-
-/**
- * Determine whether the large footer audit CTA should be hidden on the current request.
- *
- * Hide the button on pages that already end with a dedicated audit CTA block.
- *
- * @return bool
- */
-function nexus_should_hide_footer_primary_cta() {
-	if ( (bool) get_query_var( 'nexus_hide_footer_primary_cta', false ) ) {
-		return true;
-	}
-
-	if ( is_home() ) {
-		return true;
-	}
-
-	if ( function_exists( 'nexus_is_service_cluster_page' ) && nexus_is_service_cluster_page() ) {
-		return true;
-	}
-
-	$results_page_id = nexus_get_results_page_id();
-
-	if ( $results_page_id && is_page( $results_page_id ) ) {
-		return true;
-	}
-
-	$page_templates = [
-		'page-hasim-uener.php',
-		'page-wordpress-agentur.php',
-		'page-wordpress-agentur-hannover.php',
-		'page-ergebnisse.php',
-		'page-case-studies-e-commerce.php',
-		'page-case-study-solar.php',
-		'page-solar-waermepumpen-leadgenerierung.php',
-		'page-solar-leads-kaufen-alternative.php',
-		'page-server-side-tracking-b2b.php',
-		'page-whitelabel-retainer.php',
-	];
-
-	foreach ( $page_templates as $page_template ) {
-		if ( is_page_template( $page_template ) ) {
-			return true;
-		}
-	}
-
-	return is_page(
-		[
-			'hasim-uener',
-			'wordpress-agentur',
-			'wordpress-agentur-hannover',
-			'case-studies-e-commerce',
-			'case-studies',
-			'ergebnisse',
-			'case-study-solar-leadgenerierung',
-			'e3-new-energy',
-			'case-study-domdar',
-			'domdar',
-			'ki-integration-wordpress',
-			'solar-waermepumpen-leadgenerierung',
-			'website-fuer-solar-und-waermepumpen-anbieter',
-			'solar-leads-kaufen-alternative',
-			'server-side-tracking-b2b',
-			'loesungen',
-		]
-	);
 }
 
 add_action( 'template_redirect', 'nexus_redirect_legacy_results_path', 1 );
