@@ -926,6 +926,16 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   `agentic-coding-hero.png` (Quelle `docs/briefings/blog-agentic-coding/`).
   Kontextbrücke: Projektanfrage mit Fokus `website`, sekundär White-Label;
   Abschluss: Ersteinschätzung, Hooks `blog_agentic_close_*`.
+- **Vier Ratgeber mit Werkzeug** (`inc/ratgeber.php`, Dezember 2026):
+  `/agentic-coding/`, `/website-relaunch/`, `/wordpress-projekte-auslagern/` und
+  `/wordpress-seo-keine-anfragen/` bekommen Kopfbild neben dem Titel mit kurzem,
+  einmaligem Clip (lädt nach dem Seitenaufbau, nicht bei reduzierter Bewegung
+  oder Datensparmodus), eigene Werkzeuge (`[hu_werkzeug]`) und neue Titel,
+  Vorspänne und Suchtexte. Quelle je Slug: `hu_ratgeber_registry()`, sie geht
+  den Angaben oben vor. Der Text wird einmalig aus `assets/content/blog/`
+  übernommen, aber nur, wenn der veröffentlichte Stand dem erwarteten
+  Vorgänger entspricht; im Editor geänderte Beiträge bleiben unberührt (Eintrag
+  im Fehlerprotokoll). Titelbilder: `inc/article-covers.php`.
 - **Inhaltsverzeichnis (alle Beiträge mit `#article-content`):** Version 2
   „Kapitelskala“ (`assets/js/article-reader-toc.js`): nur H2 als nummerierte
   Kapitel, H3 nur unter dem aktiven Kapitel, Lesefortschritt als Linie,

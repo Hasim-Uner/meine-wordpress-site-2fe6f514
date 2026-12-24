@@ -24,7 +24,7 @@ function the_post_thumbnail( $size = '', $attrs = [] ) {
 	foreach ( $attrs as $key => $value ) { echo ' ' . esc_attr( $key ) . '="' . esc_attr( $value ) . '"'; }
 	echo '>';
 }
-foreach ( [ 'canon/market-canon', 'shortcodes', 'editorial-bausteine', 'wartung-rechner', 'article-website-relaunch' ] as $module ) {
+foreach ( [ 'canon/market-canon', 'shortcodes', 'editorial-bausteine', 'wartung-rechner', 'ratgeber', 'article-website-relaunch' ] as $module ) {
 	require_once get_stylesheet_directory() . '/inc/' . $module . '.php';
 }
 if ( 'design-ist-mehr-als-aesthetik' === $slug ) {
@@ -48,26 +48,44 @@ if ( 'design-ist-mehr-als-aesthetik' === $slug ) {
 	$GLOBALS['nav_test']['post']['categories'] = [ 'cro' ];
 	return;
 }
-if ( in_array( $slug, [ 'wordpress-projekte-auslagern', 'b2b-landingpage-optimieren' ], true ) ) {
-	$agency = 'wordpress-projekte-auslagern' === $slug;
+if ( null !== hu_ratgeber( $slug ) ) {
 	require_once get_stylesheet_directory() . '/inc/article-agency-outsourcing.php';
-	require_once get_stylesheet_directory() . '/inc/article-content-hygiene-landingpage.php';
-	$source = file_get_contents( $agency
-		? get_stylesheet_directory() . '/assets/content/blog/wordpress-projekte-auslagern.html'
-		: __DIR__ . '/../../docs/briefings/blog-agency-landingpage/landingpage-live-2026-11-01.html' );
+	require_once get_stylesheet_directory() . '/inc/article-agentic-coding.php';
+	$ratgeber = hu_ratgeber( $slug );
+	$source   = hu_ratgeber_source( $slug );
 	$GLOBALS['article_test'] = [
-		'title' => $agency ? 'WordPress-Projekte auslagern: Klare Prozesse für Agenturen und Freelancer' : 'B2B-Landingpage optimieren: Struktur, Proof und CTA systematisch verbessern',
-		'excerpt' => $agency ? 'WordPress-Projekte extern umsetzen lassen: So organisieren Agenturen Scope, Handoff, Staging, QA, Tracking, Deployment und Handover mit Freelancern.' : hu_landingpage_article_reader_excerpt(),
+		'title'        => $ratgeber['title'],
+		'excerpt'      => $ratgeber['excerpt'],
+		'content'      => do_shortcode( $source ),
+		'source'       => $source,
+		'image'        => $ratgeber['motiv'] . '.webp',
+		'image_width'  => 1600,
+		'image_height' => 840,
+		'date'         => '24. September 2026',
+		'served'       => false,
+		'scripts'      => [ 'leiste', 'nexus-core', 'single-editorial', 'article-reader-toc', 'editorial-bausteine', 'ratgeber' ],
+	];
+	$GLOBALS['nav_test']['path']               = '/' . $slug . '/';
+	$GLOBALS['nav_test']['post']['categories'] = [ in_array( $slug, [ 'website-relaunch', 'wordpress-seo-keine-anfragen' ], true ) ? 'cro' : 'wordpress-performance' ];
+	return;
+}
+
+if ( 'b2b-landingpage-optimieren' === $slug ) {
+	require_once get_stylesheet_directory() . '/inc/article-content-hygiene-landingpage.php';
+	$source = file_get_contents( __DIR__ . '/../../docs/briefings/blog-agency-landingpage/landingpage-live-2026-11-01.html' );
+	$GLOBALS['article_test'] = [
+		'title' => 'B2B-Landingpage optimieren: Struktur, Proof und CTA systematisch verbessern',
+		'excerpt' => hu_landingpage_article_reader_excerpt(),
 		'content' => $source,
 		'image' => true,
-		'image_src' => 'https://hasimuener.de/__article_fixture__/' . ( $agency ? 'agency' : 'landing' ) . '-cover.png',
-		'image_width' => $agency ? 1672 : 1200,
-		'image_height' => $agency ? 941 : 1200,
+		'image_src' => 'https://hasimuener.de/__article_fixture__/landing-cover.png',
+		'image_width' => 1200,
+		'image_height' => 1200,
 		'served' => false,
 		'scripts' => [ 'leiste', 'nexus-core', 'single-editorial', 'article-reader-toc' ],
 	];
 	$GLOBALS['nav_test']['path'] = '/' . $slug . '/';
-	$GLOBALS['nav_test']['post']['categories'] = [ $agency ? 'wordpress-performance' : 'cro' ];
+	$GLOBALS['nav_test']['post']['categories'] = [ 'cro' ];
 	return;
 }
 
@@ -95,22 +113,18 @@ if ( in_array( $slug, [ 'meta-ads-fuer-b2b', 'owned-leads-statt-ad-miete' ], tru
 	return;
 }
 
-$wartung = 'wordpress-wartung-kosten' === $slug;
-if ( $wartung ) {
-	require_once get_stylesheet_directory() . '/inc/article-wordpress-wartung-kosten.php';
-	$identity = hu_wartung_kosten_editorial_post_data();
-} else {
-	$identity = hu_website_relaunch_editorial_post_data();
-}
+require_once get_stylesheet_directory() . '/inc/article-wordpress-wartung-kosten.php';
+$identity = hu_wartung_kosten_editorial_post_data();
+$source   = file_get_contents( get_stylesheet_directory() . '/assets/content/blog/' . $slug . '.html' );
 $GLOBALS['article_test'] = [
 	'title' => $identity['post_title'],
 	'excerpt' => $identity['post_excerpt'],
-	'content' => do_shortcode( file_get_contents( get_stylesheet_directory() . '/assets/content/blog/' . $slug . '.html' ) ),
-	'source' => file_get_contents( get_stylesheet_directory() . '/assets/content/blog/' . $slug . '.html' ),
-	'image' => $wartung ? 'wordpress-wartung-kosten-hero.png' : 'website-relaunch-hero-v2.png',
-	'date' => $wartung ? '26. Oktober 2026' : '24. September 2026',
+	'content' => do_shortcode( $source ),
+	'source' => $source,
+	'image' => 'wordpress-wartung-kosten-hero.png',
+	'date' => '26. Oktober 2026',
 	'served' => false,
 	'scripts' => [ 'leiste', 'nexus-core', 'single-editorial', 'article-reader-toc', 'editorial-bausteine', 'wartung-rechner' ],
 ];
 $GLOBALS['nav_test']['path'] = '/' . $slug . '/';
-$GLOBALS['nav_test']['post']['categories'] = [ $wartung ? 'wordpress-performance' : 'cro' ];
+$GLOBALS['nav_test']['post']['categories'] = [ 'wordpress-performance' ];

@@ -61,7 +61,7 @@ if ( isset( $reader_categories[ $slug ] ) ) {
 
 // The reviewed reader references use their actual versioned content,
 // shortcode callbacks, canon and modules instead of an empty article double.
-if ( in_array( $slug, [ 'wordpress-wartung-kosten', 'website-relaunch', 'wordpress-projekte-auslagern', 'b2b-landingpage-optimieren', 'design-ist-mehr-als-aesthetik', 'meta-ads-fuer-b2b', 'owned-leads-statt-ad-miete' ], true ) ) {
+if ( in_array( $slug, [ 'wordpress-wartung-kosten', 'website-relaunch', 'wordpress-projekte-auslagern', 'agentic-coding', 'wordpress-seo-keine-anfragen', 'b2b-landingpage-optimieren', 'design-ist-mehr-als-aesthetik', 'meta-ads-fuer-b2b', 'owned-leads-statt-ad-miete' ], true ) ) {
 	require __DIR__ . '/article-editorial-fixture.php';
 }
 
@@ -137,7 +137,7 @@ $body = (string) ob_get_clean();
 <?php endforeach; ?>
 <style>body { margin: 0; } *, *::before, *::after { box-sizing: border-box; }</style>
 </head>
-<body class="single single-post nx-custom-header-active">
+<body class="single single-post nx-custom-header-active<?php echo function_exists( 'hu_ratgeber' ) && null !== hu_ratgeber( $slug ) ? ' hu-bausteine' : ''; ?>">
 <?php echo $body; // phpcs:ignore -- rendered template. ?>
 <?php echo nav_test_render( 'template-parts/site-footer.php' ); // phpcs:ignore -- rendered template. ?>
 <?php foreach ( $GLOBALS['article_test']['scripts'] ?? [] as $script ) : ?>

@@ -356,9 +356,6 @@ Der Beitrag besitzt die informationelle Query „website relaunch“
 (`docs/seo/query-ownership.csv`) und führt Leser mit Relaunch-Vorhaben direkt
 in die Projektanfrage, nicht auf `/wordpress-agentur-hannover/`:
 
-- **Kontextbrücke** im Reader (`template-parts/single-reader.php`, Override
-  wie beim Auslagerungs-Leitfaden): primär „Relaunch-Projekt anfragen“ →
-  `hu_get_contact_intake_url('project', 'relaunch')`.
 - **Abschluss-Tafel** (`[hu_abschluss]`, `inc/editorial-bausteine.php`):
   primär die Ersteinschätzung (`hu_first_assessment_url()`, Hook
   `blog_relaunch_close_ersteinschaetzung`), sekundär „Relaunch-Projekt
@@ -371,9 +368,6 @@ Kein Marktcheck: Der Beitrag steht im Dossier `cro`, nicht im Energie-Pfad.
 
 ### Fachartikel Agentic Coding (`/agentic-coding/`)
 
-- **Kontextbrücke** (`template-parts/single-reader.php`): primär „Projekt
-  anfragen“ → `hu_get_contact_intake_url('project', 'website')`, sekundär
-  „White-Label für Agenturen“ → `nexus_get_whitelabel_page_url()`.
 - **Abschluss-Tafel**: primär die Ersteinschätzung (Hook
   `blog_agentic_close_ersteinschaetzung`), sekundär „Projekt anfragen“
   (`/kontakt/?type=project&focus=website`, Hook `blog_agentic_close_project`),
@@ -381,6 +375,23 @@ Kein Marktcheck: Der Beitrag steht im Dossier `cro`, nicht im Energie-Pfad.
   Die Zusatzzeile verweist Agenturen auf `/whitelabel-retainer/`.
 
 Kein Marktcheck: Der Beitrag steht im Dossier `wordpress-performance`.
+
+### Vier Ratgeber mit Werkzeug (`inc/ratgeber.php`)
+
+`/agentic-coding/`, `/website-relaunch/`, `/wordpress-projekte-auslagern/` und
+`/wordpress-seo-keine-anfragen/` helfen auch Lesern, die nie anfragen. Deshalb
+entfallen dort Kontextbrücke und Footer-CTA. Es bleiben drei Kontaktwege:
+Kopfleiste, eine Textzeile im Ergebnis jedes Werkzeugs und die Abschluss-Tafel.
+
+| Beitrag | Zeile im Werkzeug (`data-track-section="werkzeug"`) | Abschluss (`abschluss`) |
+|---|---|---|
+| Agentic Coding | `blog_agentic_tool_contact` | `blog_agentic_close_*` |
+| Website-Relaunch | `blog_relaunch_tool_contact` | `blog_relaunch_close_*` |
+| Keine Anfragen | `blog_keine_anfragen_tool_contact` | `blog_keine_anfragen_close_*` |
+| Projekte auslagern | `blog_auslagern_tool_contact`, `blog_auslagern_ticket_contact` | `blog_auslagern_close_whitelabel_task` → `/whitelabel-retainer/#aufgabe`, `blog_auslagern_close_whitelabel` → White-Label-Seite |
+
+Alle mit `data-track-category="lead_gen"`. Die Eingaben in den Werkzeugen
+bleiben im Browser, sie werden weder gespeichert noch gemessen.
 
 ## Über Haşim: persönliche Methodik und Belege
 

@@ -78,6 +78,7 @@ Lädt `template-parts/editorial/abb-{id}.php`. `nr` ist die Nummer in
 | `relaunch-kette` | 1 | Acht Stationen, fünf Bruchstellen, Rückkanal 05 → 01, auf `.tafel`. Waagerecht ab 820 px Abbildungsbreite, darunter senkrecht per Container Query; zeichnet sich einmal beim ersten Sichtkontakt. |
 | `relaunch-besser` | 2 | Vorher und nachher als zwei Bänder über acht Stationen, hell mit Linie oben. Schematisch: vier Übergänge je ein Fünftel besser, am Ende rund doppelt so viele. Werte und Rechnung in `docs/briefings/blog-website-relaunch/abb2.py`, sichtbar nur „+ 20 %“ und „rund 2 ×“. Farben und Schriften des SVG über Klassen aus `system.css`. Unter 640 px Breite scrollt die Grafik in ihrer eigenen Fläche. |
 | `agent-schleife` | 1 | Sechs Schritte vom Auftrag bis zur Freigabe auf `.tafel`, Mensch (gefüllter Punkt) und Agent (offener Punkt), Bogen „Schleife 04 → 03“, je Schritt „Prüft“ und „Typischer Fehler“, Freigabe im Stempel-Ring. Waagerecht ab 760 px Abbildungsbreite, darunter senkrecht; zeichnet sich wie die Kette einmal beim ersten Sichtkontakt. Im Einsatz auf `/agentic-coding/`. |
+| `auslagern-uebergaben` | 1 | Fünf Übergaben zwischen Agentur und Entwickler auf `.tafel`, je Station „Gibt weiter“ und bei dreien „Hier hakt es“. Gestaltung in `ratgeber.css`. |
 
 ```html
 [hu_abb id="relaunch-kette"]
@@ -136,7 +137,7 @@ Ersteinschätzung aus, bleibt nur die Projektanfrage als primärer Button.
 
 | Attribut | Bedeutung |
 |---|---|
-| `variante` | `ersteinschaetzung` (einzige Variante) |
+| `variante` | `ersteinschaetzung` (Standard) oder `whitelabel` für Agenturen: Aufgabe schicken, sekundär White-Label-Seite; Hooks `{track}_close_whitelabel_task`, `{track}_close_whitelabel` |
 | `fokus` | Kontakt-Fokus der Projektanfrage, etwa `relaunch`, `tracking`, `conversion` |
 | `kicker`, `titel` | Kopfzeile und Titel der Tafel |
 | `projekt_label` | Text des Projekt-Buttons |
@@ -147,6 +148,16 @@ Ersteinschätzung aus, bleibt nur die Projektanfrage als primärer Button.
 ```
 
 Neue Hooks in `docs/architecture/CONVERSION_ROUTING.md` eintragen.
+
+### `[hu_werkzeug id="…"]` — Werkzeug zum Mitnehmen
+
+Lädt `template-parts/editorial/werkzeug-{id}.php`: `engpass` (Selbsttest),
+`relaunch` und `auslagern` (Rechner), `auftrag` und `ticket` (Vorlagen zum
+Kopieren). Neue Rechner und Vorlagen rufen `werkzeug-rechner.php` bzw.
+`werkzeug-baukasten.php` mit eigenen Feldern auf. CSS, JS und Kopfbild laden nur
+auf Slugs aus `hu_ratgeber_registry()` (`inc/ratgeber.php`). Regeln: ohne
+JavaScript lesbar, Eingaben bleiben im Browser, Beispielwerte sind als Beispiel
+beschriftet, eine Kontaktzeile erst unter dem Ergebnis.
 
 ### `[hu_quellen]<ol>…</ol>[/hu_quellen]` — Quellen
 

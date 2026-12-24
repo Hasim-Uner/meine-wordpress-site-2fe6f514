@@ -389,6 +389,9 @@ add_shortcode( 'hu_pruefliste', 'hu_pruefliste_shortcode' );
  * Ersteinschaetzung ausgeschaltet, bleibt nur die Projektanfrage als
  * primaerer Button.
  *
+ * `variante="whitelabel"` fuehrt Agenturen in die Aufgabenbeschreibung auf der
+ * White-Label-Seite statt in die Projektanfrage.
+ *
  * Tracking: `{track}_close_ersteinschaetzung` und `{track}_close_project`,
  * Kategorie `lead_gen`, Abschnitt `abschluss` — dieselbe Form wie
  * `home_close_ersteinschaetzung` auf der Startseite. Die Tafel traegt den
@@ -420,6 +423,7 @@ function hu_abschluss_shortcode( $atts, $content = null ) : string {
 
 	$track       = sanitize_key( (string) $atts['track'] );
 	$track       = '' !== $track ? $track : 'blog';
+	$whitelabel  = 'whitelabel' === (string) $atts['variante'];
 	$first_on    = 'ersteinschaetzung' === (string) $atts['variante'] && hu_first_assessment_enabled();
 	$project_url = function_exists( 'hu_get_contact_intake_url' )
 		? hu_get_contact_intake_url( 'project', (string) $atts['fokus'] )
@@ -451,13 +455,25 @@ function hu_abschluss_shortcode( $atts, $content = null ) : string {
 		);
 	}
 
-	$html .= sprintf(
-		'<a class="%1$s" href="%2$s" data-track-action="%3$s" data-track-category="lead_gen" data-track-section="abschluss">%4$s</a>',
-		esc_attr( $first_on ? 'hu-tun hu-tun--still' : 'hu-tun' ),
-		esc_url( $project_url ),
-		esc_attr( $track . '_close_project' ),
-		esc_html( (string) $atts['projekt_label'] )
-	);
+	$wege = [ [ $project_url, $track . '_close_project', (string) $atts['projekt_label'], $first_on ] ];
+
+	if ( $whitelabel ) {
+		$whitelabel_url = nexus_get_whitelabel_page_url();
+		$wege           = [
+			[ add_query_arg( 'case', 'aufgabe', $whitelabel_url ) . '#aufgabe', $track . '_close_whitelabel_task', 'Aufgabe beschreiben', false ],
+			[ $whitelabel_url, $track . '_close_whitelabel', 'So arbeite ich mit Agenturen', true ],
+		];
+	}
+
+	foreach ( $wege as [ $url, $action, $label, $still ] ) {
+		$html .= sprintf(
+			'<a class="%1$s" href="%2$s" data-track-action="%3$s" data-track-category="lead_gen" data-track-section="abschluss">%4$s</a>',
+			esc_attr( $still ? 'hu-tun hu-tun--still' : 'hu-tun' ),
+			esc_url( $url ),
+			esc_attr( $action ),
+			esc_html( $label )
+		);
+	}
 
 	$html .= '</div>';
 
@@ -467,10 +483,13 @@ function hu_abschluss_shortcode( $atts, $content = null ) : string {
 
 	$html .= '</div>';
 
-	if ( $first_on ) {
+	if ( $first_on || $whitelabel ) {
+		$schicken = $whitelabel ? 'Aufgabe, gewünschten Zeitraum und eine E-Mail-Adresse' : hu_first_assessment_text( 'card_send' );
+		$bekommen = $whitelabel ? 'Rückfragen und eine Einschätzung, ob und wann ich es übernehmen kann' : hu_first_assessment_text( 'card_get' );
+
 		$html .= '<dl class="hu-abschluss__ablauf">';
-		$html .= '<div><dt>Sie schicken</dt><dd>' . esc_html( hu_first_assessment_text( 'card_send' ) ) . '</dd></div>';
-		$html .= '<div><dt>Sie bekommen</dt><dd>' . esc_html( hu_first_assessment_text( 'card_get' ) ) . '</dd></div>';
+		$html .= '<div><dt>Sie schicken</dt><dd>' . esc_html( $schicken ) . '</dd></div>';
+		$html .= '<div><dt>Sie bekommen</dt><dd>' . esc_html( $bekommen ) . '</dd></div>';
 		$html .= '<div><dt>Antwort</dt><dd>' . esc_html( hu_response_promise( 'value' ) ) . '</dd></div>';
 		$html .= '</dl>';
 	}

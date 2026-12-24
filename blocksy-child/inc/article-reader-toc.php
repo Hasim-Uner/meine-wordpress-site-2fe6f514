@@ -86,11 +86,6 @@ function hu_enforce_shared_article_reader_assets() : void {
 		return;
 	}
 
-	// This route formerly replaced the complete page with a separate dark
-	// flagship layout. Its content remains, its page-level skin does not.
-	wp_dequeue_style( 'hu-agency-outsourcing-article' );
-	wp_dequeue_script( 'hu-agency-outsourcing-article-ui' );
-
 	$style_path       = get_stylesheet_directory() . '/assets/css/single-reader-unified.css';
 	$style_url        = get_stylesheet_directory_uri() . '/assets/css/single-reader-unified.css';
 	$fallback_version = wp_get_theme()->get( 'Version' );

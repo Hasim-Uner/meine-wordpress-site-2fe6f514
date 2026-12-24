@@ -1,186 +1,140 @@
-<div class="agency-outsourcing-article" data-agency-outsourcing="v2">
-<p class="agency-outsourcing-article__lede">Können Sie in einem Ticket festhalten, was Ihre Agentur auf Staging freigeben wird? Dann können Sie diesen Teil des WordPress-Projekts auslagern. Ein Beispiel: „Das Angebotsformular übernimmt die gewählte Leistung und schickt die Anfrage an unser Testpostfach.“ Dafür kann ein Entwickler Aufwand und Prüfschritte benennen.</p>
+<!--
+  Produktionsfassung 3: Inhalt des Beitrags /wordpress-projekte-auslagern/ (post_content).
+  Gebaut auf den Artikel-Bausteinen (inc/editorial-bausteine.php) und zwei
+  Werkzeugen (inc/ratgeber.php). Titel, Vorspann und Bild stehen in der Registry
+  hu_ratgeber_registry().
+-->
 
-<p>Steht im Ticket nur „Anfrageprozess verbessern“, ist schon das gewünschte Ergebnis offen. Klären Sie mit dem Kunden zuerst, ob mehr passende Anfragen eingehen sollen oder ob vorhandene Anfragen bei der falschen Person landen. Daraus folgen unterschiedliche Aufträge.</p>
+<p>Der Kunde wartet, das Team ist voll, und der eine Entwickler, der es könnte, ist im Urlaub. In dieser Woche wird ausgelagert. Und oft kostet es am Ende mehr Zeit, als es spart: Rückfragen am Abend, Nacharbeit am Freitag, ein Livegang mit Bauchschmerzen.</p>
 
-<aside class="agency-outsourcing-note" aria-label="Verantwortung bei der Übergabe">
-<p><strong>Die Agentur gibt das Ergebnis frei.</strong> Der Entwickler liefert den Prüfstand, das Ergebnis seiner Eigenprüfung und die offenen Punkte. Legen Sie vor dem Start fest, wer auf Agenturseite Rückfragen bündelt und mit dem Endkunden spricht.</p>
-</aside>
+<p>Das liegt selten am Können des Freelancers. Es liegt daran, dass eine halb geklärte Aufgabe die Agentur verlässt. Dieser Leitfaden zeigt, wie Sie das vorher merken.</p>
 
-<h2 id="wann-auslagern">Wann lohnt es sich, WordPress-Projekte auszulagern?</h2>
-
-<p>Auslagern ist sinnvoll, wenn die Aufgabe fachlich klar ist, aber intern Zeit, technische Tiefe oder verlässliche Umsetzungskapazität fehlt.</p>
-
-<ul>
-<li>Ein fertiges Design muss technisch umgesetzt werden.</li>
-<li>Eine Kampagne braucht kurzfristig eine Landingpage oder Anpassung.</li>
-<li>Tracking, Consent, Performance oder technische SEO erfordern zusätzliche Tiefe.</li>
-<li>Das interne Team braucht für Spitzenlasten eine zweite Umsetzungsebene.</li>
-</ul>
-
-<p>Weniger geeignet ist externe Umsetzung, solange Ziel, Seitenstruktur oder Funktionsumfang laufend wechseln. <strong>Auslagerbar wird ein Projekt, sobald die Aufgabe so klar ist, dass jemand außerhalb des Kernteams Verantwortung dafür übernehmen kann.</strong></p>
-
-<h2 id="delivery-kette">Der Prozess: neun Übergaben von Briefing bis Handover</h2>
-
-<p>Die meisten Reibungen entstehen nicht beim eigentlichen WordPress-Build, sondern an den Übergängen davor und danach. Deshalb lohnt es sich, diese Übergaben bewusst zu definieren.</p>
-
-<figure class="agency-delivery-flow" aria-labelledby="agency-delivery-flow-caption">
-<figcaption id="agency-delivery-flow-caption"><strong>Ein sauberer Ablauf:</strong> Jede Station hat einen klaren Input, eine Zuständigkeit und ein überprüfbares Ergebnis.</figcaption>
-<ol class="agency-delivery-flow__track">
-<li><span>01</span><strong>Ziel</strong><small>Was muss die Seite für Kunde und Nutzer leisten?</small></li>
-<li><span>02</span><strong>Design</strong><small>Welche Zustände, Breakpoints und Komponenten sind definiert?</small></li>
-<li><span>03</span><strong>Scope</strong><small>Was ist enthalten – und was ausdrücklich nicht?</small></li>
-<li><span>04</span><strong>Staging</strong><small>Wo wird gebaut, getestet und freigegeben?</small></li>
-<li><span>05</span><strong>Umsetzung</strong><small>Welche WordPress-Architektur trägt das Projekt?</small></li>
-<li><span>06</span><strong>QA</strong><small>Welche Kriterien entscheiden über „fertig“?</small></li>
-<li><span>07</span><strong>Tracking</strong><small>Welche Ereignisse und Consent-Regeln müssen stimmen?</small></li>
-<li><span>08</span><strong>Deployment</strong><small>Wie geht die Änderung kontrolliert live?</small></li>
-<li><span>09</span><strong>Handover</strong><small>Was muss das Team danach wissen und besitzen?</small></li>
-</ol>
-</figure>
-
-<h3>1. Ziel und Scope zuerst klären</h3>
-<p>„Bitte nach Figma umsetzen“ reicht als Richtung, aber nicht als vollständiger Auftrag. Vor dem Start sollte klar sein, welche Rolle die Seite erfüllt, welche Templates und Funktionen dazugehören und welche Leistungen ausdrücklich nicht Teil des Scopes sind.</p>
-
-<h3>2. Design und Technik zusammen denken</h3>
-<p>Ein Handoff sollte auch mobile Zustände, Formulare, wiederverwendbare Komponenten und offene Fragen abdecken. Gleichzeitig muss feststehen, welche WordPress-Architektur später gepflegt werden soll – etwa Child Theme, Custom Blocks, ACF/SCF oder Page Builder.</p>
-
-<h3>3. Entwicklung auf Staging, nicht direkt live</h3>
-<p>Eine getrennte Entwicklungs- oder Staging-Umgebung schafft einen klaren Ort für Umsetzung und Prüfung. Bei laufenden Projekten helfen Versionierung und ein definierter Deployment-Prozess zusätzlich dabei, parallele Änderungen kontrollierbar zu halten.</p>
-
-<h3>4. QA und Tracking gehören zur Abnahme</h3>
-<p>Vereinbaren Sie vor der Umsetzung, woran Ihre Agentur den Auftrag abnimmt. Für das Angebotsformular aus dem Beispiel könnte das Ticket so aussehen:</p>
-<dl>
-<dt><strong>Auftrag</strong></dt><dd>Die auf der Leistungsseite gewählte Option erscheint im Formular und in der Nachricht an das vereinbarte Testpostfach.</dd>
-<dt><strong>Eigenprüfung durch den Entwickler</strong></dt><dd>Auf Staging eine Leistung auswählen, das Formular mit Testdaten ausfüllen und die eingegangene Nachricht mit der Auswahl vergleichen. Prüf-URL, getestete Version und Ergebnis im Ticket festhalten.</dd>
-<dt><strong>Abnahme durch die Agentur</strong></dt><dd>Den Weg selbst durchspielen. Zeigt die Website „gesendet“, aber die Leistung fehlt in der Nachricht, bleibt das Ticket offen. Ist das Testpostfach für den Entwickler gesperrt, bestätigt eine benannte Person der Agentur den Eingang.</dd>
-<dt><strong>Grenze des Auftrags</strong></dt><dd>Eine automatische Zuweisung im CRM braucht ein eigenes Abnahmekriterium. Der erfolgreiche Mailtest belegt nur die Übergabe ans Postfach.</dd>
-</dl>
-<p>Dasselbe Verfahren lässt sich auf ein Template oder eine Tracking-Anpassung übertragen. Halten Sie fest, welche Handlung jemand ausführt, welches Ergebnis er sehen muss und wer es bestätigen kann.</p>
-
-<h3>5. Deployment und Handover abschließen</h3>
-<p>Nach dem Livegang braucht die Agentur einen nachvollziehbaren Stand: Was wurde gebaut? Welche Version ist live? Wie wird die Lösung gepflegt? Welche bekannten Grenzen oder offenen Punkte gibt es?</p>
-
-<aside class="agency-outsourcing-note agency-outsourcing-note--quiet" aria-label="Handover-Prinzip">
-<p><strong>Ein gutes Handover macht die Agentur nicht abhängig.</strong></p>
-<p>Es dokumentiert den Stand so, dass das Team die Lösung verstehen und weiterführen kann.</p>
-</aside>
-
-<h2 id="kontrollverlust">Wie die Agentur beim Auslagern die Kontrolle behält</h2>
-
-<p>Kontrolle bleibt erhalten, wenn Rollen sauber getrennt sind. Die Agentur führt Kunde, Strategie, Prioritäten und Freigaben. Der Freelancer verantwortet den vereinbarten technischen Scope.</p>
-
-<figure class="agency-control-model" aria-labelledby="agency-control-model-caption">
-<figcaption id="agency-control-model-caption"><strong>Klare Rollen statt zusätzlicher Abstimmung:</strong> fachliche Führung bei der Agentur, technische Umsetzung als definierte Ebene im Hintergrund.</figcaption>
-<div class="agency-control-model__grid">
-<section>
-<span class="agency-control-model__eyebrow">Agentur</span>
-<strong>Kunde · Strategie · Angebot</strong>
-<p>Die Agentur führt Beziehung, Prioritäten und Freigaben.</p>
-</section>
-<div class="agency-control-model__bridge" aria-hidden="true">↔</div>
-<section>
-<span class="agency-control-model__eyebrow">Umsetzung</span>
-<strong>WordPress · Tracking · QA</strong>
-<p>Der Freelancer übernimmt den vereinbarten technischen Scope.</p>
-</section>
-<div class="agency-control-model__bridge" aria-hidden="true">→</div>
-<section>
-<span class="agency-control-model__eyebrow">Rückgabe</span>
-<strong>Version · Doku · Freigabe</strong>
-<p>Das Ergebnis geht nachvollziehbar zurück in den Agenturprozess.</p>
-</section>
-</div>
-</figure>
-
-<p>Ein Beispiel für die Rollenverteilung: Der Endkunde möchte kurz vor der Freigabe ein zusätzliches Pflichtfeld. Der Entwickler hält im Ticket fest, welche Formularansichten, E-Mails und Tests sich dadurch ändern. Die Agentur entscheidet mit dem Kunden, ob das Feld in diesen Auftrag gehört, und gibt die Entscheidung an den Entwickler zurück.</p>
-
-<h2 id="freelancer-auswaehlen">Woran erkennt eine Agentur einen guten WordPress-Freelancer?</h2>
-
-<p>Portfolio und technische Fähigkeiten sind wichtig. Für laufende Agenturarbeit zählt zusätzlich, wie zuverlässig jemand in bestehende Prozesse passt.</p>
-
+[hu_kurz]
 <ol>
-<li><strong>Wie wird der Scope abgegrenzt?</strong> Annahmen, Ausschlüsse und Abnahmekriterien sollten klar sein.</li>
-<li><strong>Wie läuft der Design-Handoff?</strong> Offene Zustände und Responsive-Fragen werden vor der Umsetzung geklärt.</li>
-<li><strong>Wie wird entwickelt und getestet?</strong> Staging, Versionierung und Eigenprüfung gehören zum Ablauf.</li>
-<li><strong>Wie werden Änderungen behandelt?</strong> Zusatzaufwand wird transparent benannt statt still eingebaut.</li>
-<li><strong>Wie sieht das Handover aus?</strong> Dokumentation und nachvollziehbarer Code gehören zum Ergebnis.</li>
+<li>Auslagern lässt sich, was Sie abnehmen können. Wenn Sie nicht sagen können, woran Sie „fertig“ erkennen, ist die Aufgabe noch nicht so weit.</li>
+<li>Der Stundensatz entscheidet weniger, als man denkt. Teuer wird die eigene Zeit für Briefing, Rückfragen und Nacharbeit.</li>
+<li>Kunde, Preis und Freigabe bleiben bei der Agentur. Bau, Eigenprüfung und Dokumentation gehen nach außen.</li>
 </ol>
+[/hu_kurz]
 
-<p>Ein gutes Signal ist, wenn vor Projektstart konkrete Rückfragen kommen. Das zeigt nicht Unsicherheit, sondern dass Anforderungen geprüft werden, bevor sie im Code landen.</p>
+<h2 id="wann-auslagern" data-toc="Wann es sich lohnt">Wann lohnt es sich, WordPress-Projekte auszulagern?</h2>
 
-<h2 id="warnsignale">Was vor Projektstart geklärt sein sollte</h2>
+<p>Wenn die Aufgabe klar ist und Ihnen nur Zeit oder Spezialwissen fehlt. Nicht, wenn Sie hoffen, dass jemand anderes die offene Frage für Sie klärt.</p>
 
-<div class="agency-risk-matrix" role="region" aria-label="Offene Punkte und bessere Alternative" tabindex="0">
-<table>
-<thead><tr><th>Offener Punkt</th><th>Folge im Projekt</th><th>Besser</th></tr></thead>
+<div class="hu-tabelle hu-tabelle--breit">
+<table class="hu-tabelle__t hu-tabelle--stapel">
+<thead><tr><th scope="col">Aufgabe</th><th scope="col">Abgeben?</th><th scope="col">Warum</th></tr></thead>
 <tbody>
-<tr><td>Nur ein Figma-Link</td><td>Zustände und Details bleiben Interpretationssache.</td><td>Kurzes Design-Handoff mit offenen Fragen.</td></tr>
-<tr><td>Kein schriftlicher Scope</td><td>Zusatzwünsche vermischen sich mit dem Auftrag.</td><td>Leistung, Ausschlüsse und Abnahme festhalten.</td></tr>
-<tr><td>Entwicklung direkt live</td><td>Test und Produktion laufen im selben System.</td><td>Staging plus kontrolliertes Deployment.</td></tr>
-<tr><td>QA nur durch die Agentur</td><td>Fehler werden erst bei der Übergabe sichtbar.</td><td>Eigenprüfung vor der Abnahme.</td></tr>
-<tr><td>Tracking erst nach dem Build</td><td>Messanforderungen kommen zu spät in die Architektur.</td><td>Events und Consent vorab definieren.</td></tr>
+<tr><td>Fertiges Design in WordPress bauen</td><td data-l="Abgeben?">Ja</td><td data-l="Warum">Ergebnis ist sichtbar und prüfbar</td></tr>
+<tr><td>Formular, Tracking oder Ladezeit reparieren</td><td data-l="Abgeben?">Ja</td><td data-l="Warum">Spezialwissen, das sich intern selten lohnt</td></tr>
+<tr><td>Landingpage für eine laufende Kampagne</td><td data-l="Abgeben?">Ja, mit fertigem Text</td><td data-l="Warum">Ohne Text wartet der Entwickler auf den Kunden</td></tr>
+<tr><td>„Die Website moderner machen“</td><td data-l="Abgeben?">Noch nicht</td><td data-l="Warum">Erst klären, was der Kunde damit erreichen will</td></tr>
+<tr><td>Beratung und Strategie für den Kunden</td><td data-l="Abgeben?">Nein</td><td data-l="Warum">Das ist der Grund, warum er bei Ihnen ist</td></tr>
 </tbody>
 </table>
 </div>
 
-<h2 id="kosten">Der Stundensatz ist nur ein Teil der Kosten</h2>
+[hu_werkzeug id="auslagern"]
 
-<p>Für die Agentur zählt nicht nur der Einkaufspreis einer Entwicklungsstunde, sondern auch der interne Aufwand für Briefing, Rückfragen, Projektmanagement, QA und Nacharbeit.</p>
+<h2 id="ticket" data-toc="Das Ticket">Was gehört in ein Ticket, das ohne Rückfrage funktioniert?</h2>
 
-<p>Deshalb ist die sinnvollere Kennzahl: <strong>Wie viel interne Agenturzeit braucht es, bis aus externer Arbeit ein abnahmefähiges Ergebnis wird?</strong> Ein sauberer Prozess kann einen höheren Stundensatz wirtschaftlicher machen als einen günstigeren Build mit viel Abstimmung.</p>
+<p>Ein gutes Ticket beschreibt, was der Nutzer danach kann. Zum Beispiel: „Die gewählte Leistung steht im Formular und in der E-Mail an unser Testpostfach.“ Dafür kann ein Entwickler Aufwand und Termin nennen.</p>
 
-<h2 id="klein-starten">Mit einem kleinen echten Projekt starten</h2>
+<p>Steht dort nur „Anfrageprozess verbessern“, fehlt das Ergebnis. Sollen mehr Anfragen kommen? Oder landen vorhandene bei der falschen Person? Das sind zwei verschiedene Aufträge.</p>
 
-<p>Wenn beide Seiten noch nicht zusammengearbeitet haben, ist eine klar begrenzte reale Aufgabe meist der beste Test: eine Komponente, ein Template, ein technischer Fix oder eine kleine Landingpage.</p>
+<p class="hu-leitsatz">Schreiben Sie auf, woran Sie „fertig“ erkennen. Alles andere lässt sich nachreichen.</p>
 
-<p>Dabei werden die wichtigen Dinge schnell sichtbar – Kommunikation, Qualität, Geschwindigkeit, QA und Handover. Wenn der Ablauf funktioniert, kann die Zusammenarbeit anschließend ohne großen Neustart wachsen.</p>
+[hu_werkzeug id="ticket"]
 
-<h2 id="checkliste">Checkliste: Ist ein WordPress-Projekt bereit zum Auslagern?</h2>
+<h2 id="ablauf" data-toc="Ablauf">Der Ablauf: fünf Übergaben, bei denen etwas verloren gehen kann</h2>
 
-<div class="agency-readiness-checklist">
-<ol>
-<li>Das Ziel der Seite oder Funktion ist in einem Satz beschreibbar.</li>
-<li>Design und responsive Anforderungen sind ausreichend geklärt.</li>
-<li>Der Scope enthält auch klare Nicht-Leistungen.</li>
-<li>Eine Staging- oder sichere Entwicklungsumgebung ist vorhanden.</li>
-<li>WordPress-Architektur und Pflegeanforderungen sind geklärt.</li>
-<li>Abnahmekriterien für Funktion, Responsive und QA stehen fest.</li>
-<li>Tracking- und Consent-Verantwortung ist zugeordnet.</li>
-<li>Deployment und Rollback sind geklärt.</li>
-<li>Regeln für Kundenkontakt und White-Label sind eindeutig.</li>
-<li>Das Handover ist Teil des Auftrags.</li>
+<p>Es hakt seltener beim Bauen selbst als dort, wo eine Sache von einer Hand in die andere geht. Fünf Übergaben reichen, wenn bei jeder klar ist, wer was bekommt.</p>
+
+[hu_abb id="auslagern-uebergaben"]
+
+<ol class="hu-aufgaben">
+<li><strong>Auftrag</strong> Die Agentur schickt Ticket, Design und Texte. Der Entwickler stellt seine Fragen, bevor er anfängt, und nennt Aufwand und Termin.</li>
+<li><strong>Bau</strong> Er arbeitet in einer Testumgebung, nie auf der Live-Website. Kommt ein Zusatzwunsch, schreibt er den Mehraufwand auf und wartet auf Ihr Ja.</li>
+<li><strong>Eigenprüfung</strong> Er testet selbst auf Handy und Desktop und schickt Ihnen Adresse, Ergebnis und bekannte offene Punkte.</li>
+<li><strong>Abnahme</strong> Sie spielen den Weg selbst durch. Fehlt etwas aus dem Ticket, bleibt es offen. Kommt etwas Neues dazu, wird es ein neues Ticket.</li>
+<li><strong>Livegang und Übergabe</strong> Sie geben frei. Danach haben Sie Code, Zugänge und eine kurze Beschreibung, mit der auch jemand anderes weiterarbeiten kann.</li>
 </ol>
-</div>
 
-<p>Wenn mehrere Punkte offen sind, muss das Projekt nicht gestoppt werden. Die offenen Punkte gehören einfach noch ins Briefing.</p>
-
-<h2 id="zusammenarbeit">Wenn Ihre Agentur WordPress-Kapazität braucht</h2>
-
-<p>Ich arbeite für Agenturen als technische Umsetzungsebene im Hintergrund – für WordPress, Landingpages, Tracking, technische SEO, Performance und Conversion-Themen. Kundenkontakt kann vollständig bei Ihrer Agentur bleiben.</p>
-
-<aside class="agency-outsourcing-cta" data-track-section="agency_outsourcing_article_cta">
-<div>
-<p class="agency-outsourcing-cta__eyebrow">Konkretes Projekt?</p>
-<p><strong>Schicken Sie mir Scope, Design und gewünschten Zeitraum.</strong></p>
-</div>
-<p><a href="/whitelabel-retainer/" class="callout-cta">White-Label-Zusammenarbeit ansehen</a></p>
+<aside class="hu-praxis">
+<p class="hu-praxis__label">Ein typischer Moment</p>
+<p>Kurz vor der Freigabe wünscht sich der Endkunde noch ein Pflichtfeld. Klingt nach fünf Minuten. Es ändert aber Formular, E-Mail, Fehlermeldung und die Prüfung am Ende. Der Entwickler schreibt auf, was sich ändert und wie lange es dauert. Die Agentur entscheidet mit dem Kunden. So bleibt der Entwickler schnell und die Agentur in der Führung.</p>
 </aside>
 
-<h2 id="faq">Kurze Antworten zu externer WordPress-Umsetzung</h2>
+<h2 id="kontrolle" data-toc="Kontrolle behalten">Wie behält Ihre Agentur die Kontrolle?</h2>
 
-<h3>Kann ein Freelancer vollständig White-Label arbeiten?</h3>
-<p>Ja. Wichtig sind klare Regeln für Kundenkontakt, Kommunikation, Zugänge und Handover.</p>
+<p>Indem jede Entscheidung genau eine Person hat. Die Sorge, dass der Freelancer den Kunden übernimmt oder Dinge verspricht, erledigt sich mit drei Zeilen vor dem Start.</p>
 
-<h3>Was sollte eine Agentur vor dem Projektstart liefern?</h3>
-<p>Ziel, Scope, vorhandene Designs oder Anforderungen, Zugänge, Zeitrahmen und Abnahmekriterien.</p>
+<ul class="hu-liste">
+<li><strong>Wer spricht mit dem Kunden?</strong> Die Agentur, immer. Rückfragen laufen über eine feste Ansprechperson.</li>
+<li><strong>Wer entscheidet über Zusatzwünsche?</strong> Die Agentur, nachdem der Entwickler den Aufwand genannt hat.</li>
+<li><strong>Wem gehört das Ergebnis?</strong> Schriftlich regeln: Nutzungsrechte, Zugänge, Verschwiegenheit und ob das Projekt als Referenz genannt werden darf.</li>
+</ul>
 
-<h3>Ist ein Festpreis oder ein Stundensatz besser?</h3>
-<p>Für klar definierte Aufgaben kann ein Festpreis passen. Bei laufender Weiterentwicklung ist ein Stunden- oder Retainer-Modell oft flexibler. Wichtiger als das Modell ist ein klarer Leistungsrahmen.</p>
+<h2 id="freelancer-auswaehlen" data-toc="Freelancer auswählen">Woran erkennen Sie einen guten WordPress-Freelancer?</h2>
 
-<h3>Wer sollte die QA übernehmen?</h3>
-<p>Der Freelancer prüft die eigene Arbeit zuerst gegen die vereinbarten Kriterien. Danach nimmt die Agentur ab.</p>
+<p>An seinen Fragen. Wer vor dem Start wissen will, was bei einem leeren Feld passiert oder wie die Seite auf dem Handy aussieht, hat verstanden, worum es geht. Wer sofort einen Preis nennt, hat das Ticket nicht gelesen.</p>
 
-<h3>Wann ist ein kleines Testprojekt sinnvoll?</h3>
-<p>Wenn beide Seiten noch nicht zusammengearbeitet haben. Eine begrenzte reale Aufgabe zeigt schnell, ob Prozess und Zusammenarbeit funktionieren.</p>
+<div class="hu-tabelle hu-tabelle--breit">
+<table class="hu-tabelle__t hu-tabelle--stapel">
+<thead><tr><th scope="col">Fragen Sie im Erstgespräch</th><th scope="col">Gute Antwort</th><th scope="col">Warnzeichen</th></tr></thead>
+<tbody>
+<tr><td>Was brauchen Sie von uns, bevor Sie anfangen?</td><td data-l="Gute Antwort">Eine konkrete Liste</td><td data-l="Warnzeichen">„Schicken Sie einfach mal den Zugang“</td></tr>
+<tr><td>Wo bauen Sie?</td><td data-l="Gute Antwort">In einer Testumgebung, mit Versionsverwaltung</td><td data-l="Warnzeichen">Direkt auf der Live-Website</td></tr>
+<tr><td>Was tun Sie, wenn der Aufwand steigt?</td><td data-l="Gute Antwort">Melden, bevor weitergebaut wird</td><td data-l="Warnzeichen">„Das kriegen wir schon hin“</td></tr>
+<tr><td>Was bekommen wir am Ende?</td><td data-l="Gute Antwort">Code, Zugänge, Beschreibung, Prüfergebnis</td><td data-l="Warnzeichen">„Die fertige Seite“</td></tr>
+<tr><td>Was machen Sie nicht?</td><td data-l="Gute Antwort">Eine klare Grenze</td><td data-l="Warnzeichen">„Wir können alles“</td></tr>
+</tbody>
+</table>
 </div>
+
+<h2 id="klein-starten" data-toc="Klein anfangen">Fangen Sie mit einer kleinen, echten Aufgabe an</h2>
+
+<p>Ein Probeprojekt ohne Kunden dahinter sagt wenig aus. Nehmen Sie etwas Echtes, das nicht brennt: ein Seitentyp, ein Formular, ein Fehler, den seit Wochen niemand anfasst. Nach einer Woche wissen Sie, wie jemand fragt, wie pünktlich er liefert und ob Sie seinem Prüfergebnis glauben können.</p>
+
+<p>Hat es gepasst, schreiben Sie das zweite Ticket in der Hälfte der Zeit. Das ist der eigentliche Gewinn.</p>
+
+[hu_pruefliste id="auslagern" titel="Ist die Aufgabe bereit zum Abgeben?"]
+<ol>
+<li>Das Ergebnis steht in einem Satz, den auch der Kunde verstehen würde.</li>
+<li>Das Design zeigt auch die Handy-Ansicht, Fehlermeldungen und leere Zustände.</li>
+<li>Die Texte sind fertig oder klar als Platzhalter markiert.</li>
+<li>Es steht dabei, was nicht dazugehört.</li>
+<li>Eine Testumgebung ist vorhanden, der Zugang ist geklärt.</li>
+<li>Es ist entschieden, wie die Seite später gepflegt wird und mit welchem Baukasten oder Theme.</li>
+<li>Eine Person in der Agentur beantwortet Rückfragen am selben Tag.</li>
+<li>Es ist festgelegt, wer abnimmt und woran.</li>
+<li>Tracking und Einwilligungsbanner haben einen Verantwortlichen.</li>
+<li>Der Rückweg steht fest, falls beim Livegang etwas klemmt.</li>
+</ol>
+[/hu_pruefliste]
+
+<p>Drei offene Punkte sind kein Grund zu warten. Schreiben Sie sie als offene Fragen ins Ticket.</p>
+
+<h2 id="faq" data-toc="Häufige Fragen">Häufige Fragen</h2>
+
+<h3>Erfährt der Endkunde, dass ein Freelancer mitarbeitet?</h3>
+
+<p>Das entscheiden Sie. Bei White-Label arbeitet der Freelancer unter dem Namen der Agentur und spricht nicht mit dem Kunden. Prüfen Sie, ob Ihr Kundenvertrag Subunternehmer erlaubt und ob Sie wegen personenbezogener Daten eine Vereinbarung brauchen.</p>
+
+<h3>Festpreis oder nach Stunden?</h3>
+
+<p>Festpreis passt, wenn das Ticket vollständig ist. Nach Stunden passt, wenn Sie laufend kleine Aufgaben haben oder die Ursache eines Fehlers erst gesucht werden muss. Vereinbaren Sie dann eine Obergrenze, bei der sich der Freelancer meldet.</p>
+
+<h3>Wer prüft das Ergebnis?</h3>
+
+<p>Beide, nacheinander. Der Freelancer prüft zuerst gegen das Ticket und schreibt das Ergebnis auf. Danach nimmt die Agentur ab. Eine Abnahme ohne vorherige Eigenprüfung macht Ihr Team zur Testabteilung.</p>
+
+<h3>Was passiert, wenn der Freelancer ausfällt?</h3>
+
+<p>Dann zählt, was bei Ihnen liegt. Lassen Sie den Code von Anfang an in Ihrem Repository ablegen, behalten Sie die Zugänge und verlangen Sie die Beschreibung mit jeder Lieferung, nicht erst am Ende.</p>
+
+<h3>Wie viel Vorlauf braucht eine ausgelagerte Aufgabe?</h3>
+
+<p>Das hängt vom Kalender des Freelancers ab, vor allem aber von Ihrer eigenen Seite. Fragen Sie nach dem frühesten Start und klären Sie bis dahin Texte, Zugänge und Ansprechperson. Fehlt eines davon, steht das Projekt, obwohl alle Zeit hätten.</p>
+
+[hu_abschluss variante="whitelabel" kicker="Wenn bei Ihnen gerade niemand frei ist" titel="Beschreiben Sie mir die Aufgabe. Den Kundennamen können Sie weglassen." track="blog_auslagern"]Ich baue WordPress, Tracking und Landingpages für Agenturen, unter Ihrem Namen und ohne Kontakt zum Kunden.[/hu_abschluss]

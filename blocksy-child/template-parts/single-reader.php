@@ -60,6 +60,7 @@ get_template_part( 'template-parts/blog-header' );
 		$portal_url   = home_url( '/solar-leads-kaufen-alternative/#vergleich' );
 		$cpl_url      = home_url( '/solar-leads-kaufen-alternative/#kosten' );
 
+		$ratgeber              = function_exists( 'hu_ratgeber' ) ? hu_ratgeber( $post_slug ) : null;
 		$is_agency_outsourcing = function_exists( 'hu_is_agency_outsourcing_article' ) && hu_is_agency_outsourcing_article();
 		$is_website_relaunch   = function_exists( 'hu_is_website_relaunch_article' ) && hu_is_website_relaunch_article();
 		$is_agentic_coding     = function_exists( 'hu_is_agentic_coding_article' ) && hu_is_agentic_coding_article();
@@ -301,6 +302,8 @@ get_template_part( 'template-parts/blog-header' );
 				</div>
 			</div>
 
+			<?php if ( $ratgeber ) : ?><?php hu_ratgeber_hero( $ratgeber ); ?><?php endif; ?>
+
 			<?php if ( $is_design_aesthetics && $has_hero_image ) : ?>
 				<figure class="hu-design-hero__art" data-track-section="article_cover">
 					<?php the_post_thumbnail( 'full', [ 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async', 'sizes' => '(max-width: 680px) calc(100vw - 2.2rem), (max-width: 1296px) calc(100vw - 3.5rem), 1240px' ] ); ?>
@@ -314,7 +317,7 @@ get_template_part( 'template-parts/blog-header' );
 		 * Das generierte Ersatzmotiv bleibt dort aus, da post-visual.css fehlt.
 		 */
 		?>
-		<?php if ( ! $is_design_aesthetics && ( $has_hero_image || ! $is_provider_decision_request ) ) : ?>
+		<?php if ( ! $ratgeber && ! $is_design_aesthetics && ( $has_hero_image || ! $is_provider_decision_request ) ) : ?>
 		<figure class="nexus-article-cover nexus-reveal" data-track-section="article_cover">
 			<div class="nexus-hero-image<?php echo esc_attr( $has_hero_image ? '' : ' nexus-hero-image--generated' ); ?>">
 				<?php if ( $has_hero_image ) : ?>
@@ -326,7 +329,8 @@ get_template_part( 'template-parts/blog-header' );
 		</figure>
 		<?php endif; ?>
 
-		<?php if ( ! $is_design_aesthetics && ! $is_aroundhome_decision_request ) : ?>
+		<?php // Ratgeber beginnen mit dem Inhalt; ihr Kontaktweg steht in der Abschluss-Tafel. ?>
+		<?php if ( ! $ratgeber && ! $is_design_aesthetics && ! $is_aroundhome_decision_request ) : ?>
 			<?php get_template_part( 'template-parts/article-context-bridge', null, $context_bridge ); ?>
 		<?php endif; ?>
 
@@ -446,15 +450,13 @@ get_template_part( 'template-parts/blog-header' );
 		<?php if ( ! $is_provider_decision_request ) : ?>
 			<?php set_query_var( 'related_heading', __( 'Das könnte Sie auch interessieren', 'blocksy-child' ) ); set_query_var( 'related_count', 3 ); set_query_var( 'related_type', 'post' ); get_template_part( 'template-parts/related-content' ); ?>
 			<?php
-			if ( $is_agency_outsourcing ) {
-				set_query_var( 'cta_heading', __( 'Sie haben ein Kundenprojekt im Blick?', 'blocksy-child' ) );
-				set_query_var( 'cta_text', __( 'Schicken Sie mir die Aufgabe, den gewünschten Termin und die Kriterien für die Abnahme. Kundennamen können Sie weglassen.', 'blocksy-child' ) );
-				set_query_var( 'cta_url', $article_context['secondary_url'] );
-				set_query_var( 'cta_button_text', __( 'White-Label-Aufgabe beschreiben', 'blocksy-child' ) );
-				set_query_var( 'cta_action', 'cta_footer_whitelabel_task' );
+			if ( $ratgeber ) {
+				// Der Artikel schliesst schon mit einer Kontakt-Tafel.
+				set_query_var( 'nexus_hide_footer_primary_cta', true );
+			} else {
+				get_template_part( 'template-parts/footer-cta' );
 			}
 			?>
-			<?php get_template_part( 'template-parts/footer-cta' ); ?>
 		<?php endif; ?>
 	<?php endwhile; ?>
 </div>
