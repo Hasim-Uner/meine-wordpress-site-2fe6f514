@@ -70,9 +70,24 @@ function hu_get_article_covers() : array {
 			'alt'   => 'Leadfluss: Was bleibt nach dem Video? Ein gewellter kupferfarbener Filmstreifen endet in einer hellen Kontaktkarte.',
 		],
 		'wordpress-seo-keine-anfragen' => [
-			'asset' => 'assets/img/blog/website-sichtbarkeit-keine-anfragen.webp',
-			'title' => 'B2B-Website: Viel Sichtbarkeit. Keine Anfragen.',
-			'alt'   => 'Viel Sichtbarkeit. Keine Anfragen. Hinter einer leeren kupferfarbenen Eingangsschale fächern sich helle Papierstreifen auf.',
+			'asset' => 'assets/img/blog/website-keine-anfragen-rinne.webp',
+			'title' => 'Website: Wo gehen Ihre Anfragen verloren?',
+			'alt'   => 'Wo gehen Ihre Anfragen verloren? Kupferfarbene Kugeln fallen durch die Lücken einer unterbrochenen Rinne, die Schale am Ende bleibt fast leer.',
+		],
+		'agentic-coding' => [
+			'asset' => 'assets/img/blog/agentic-coding-schlussstein.webp',
+			'title' => 'Agentic Coding: Der Agent baut. Sie geben frei.',
+			'alt'   => 'Der Agent baut. Sie geben frei. Über einem hellen Steinbogen schwebt der kupferfarbene Schlussstein.',
+		],
+		'website-relaunch' => [
+			'asset' => 'assets/img/blog/website-relaunch-tragende-steine.webp',
+			'title' => 'Website-Relaunch: Was trägt, bleibt.',
+			'alt'   => 'Was trägt, bleibt. Aus einem Turm mit kupferfarbenen, tragenden Steinen wird ein heller Stein gezogen.',
+		],
+		'wordpress-projekte-auslagern' => [
+			'asset' => 'assets/img/blog/wordpress-projekte-auslagern-passstueck.webp',
+			'title' => 'WordPress-Projekte auslagern: Abgeben, was passt.',
+			'alt'   => 'Abgeben, was passt. Eine kupferfarbene Kachel nähert sich dem freien Feld einer Platte mit neun Feldern.',
 		],
 		'technisches-seo-performance-fundament' => [
 			'asset' => 'assets/img/blog/technisches-seo-website-fundament.webp',
@@ -98,7 +113,7 @@ function hu_get_article_covers() : array {
  * Update only cover metadata on the existing posts, keeping editor-owned copy.
  */
 function hu_maybe_import_article_covers() : void {
-	$version = '2026-12-06-1';
+	$version = '2026-12-24-1';
 
 	// Retain the first import's stored keys so previously assigned covers are not replayed.
 	$option_key = 'hu_article_technical_covers_version';

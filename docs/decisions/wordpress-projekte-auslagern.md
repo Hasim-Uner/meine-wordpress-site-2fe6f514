@@ -28,14 +28,17 @@ Beispielhafte öffentlich geprüfte Wettbewerbsseiten:
 - https://www.purin.at/design-umsetzung/
 - https://www.cms-admins.de/produkte/agenturen-wartungspaket/
 
-## Content-Contract
+## Content-Contract (Dezember 2026)
 
-H1: `WordPress-Projekte auslagern: So arbeiten Agenturen mit Freelancern ohne Kontrollverlust`
+Titel, Vorspann und Suchtexte stehen in `hu_ratgeber_registry()`
+(`blocksy-child/inc/ratgeber.php`).
 
 Slug: `/wordpress-projekte-auslagern/`
 
-SEO-Title: `WordPress-Projekte auslagern: Leitfaden für Agenturen`
+Aufbau: Rechner „Lohnt sich das Abgeben?“, Ticketvorlage, fünf Übergaben mit
+Stolperstellen. Die fünf Übergaben ersetzen die neun Schritte der ersten Fassung.
 
-Primärer CTA: `/whitelabel-retainer/`
+Primärer CTA: `/whitelabel-retainer/` (Aufgabe schicken), erst nach dem Nutzen
+für Leser, die selbst auslagern.
 
-Dossier: `WordPress & Performance`
+Dossier: `WordPress & technisches SEO`

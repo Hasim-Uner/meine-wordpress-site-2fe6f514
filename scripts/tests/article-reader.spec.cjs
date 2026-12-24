@@ -3,10 +3,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const theme = path.resolve(__dirname, '../../blocksy-child');
-const sheets = ['system', 'single', 'single-editorial', 'editorial-bausteine', 'wartung-rechner', 'article-reader-body', 'article-reader-toc', 'single-reader-unified'].map(s => `assets/css/${s}.css`).join(',');
+const sheets = ['system', 'single', 'single-editorial', 'editorial-bausteine', 'wartung-rechner', 'article-reader-body', 'article-reader-toc', 'single-reader-unified', 'ratgeber'].map(s => `assets/css/${s}.css`).join(',');
+// Artikel mit Kopfbild und Werkzeug (inc/ratgeber.php).
+const ratgeber = ['agentic-coding', 'website-relaunch', 'wordpress-projekte-auslagern', 'wordpress-seo-keine-anfragen'];
 async function open(page, slug, width) {
   await page.setViewportSize({ width, height: 1000 });
-  const articleSheets = slug === 'design-ist-mehr-als-aesthetik' ? `${sheets},assets/css/article-design-aesthetics.css` : sheets;
+  const base = ratgeber.includes(slug) ? sheets : sheets.replace(',assets/css/ratgeber.css', '');
+  const articleSheets = slug === 'design-ist-mehr-als-aesthetik' ? `${base},assets/css/article-design-aesthetics.css` : base;
   const html = execFileSync('php', [path.join(__dirname, 'render-article.php'), slug, articleSheets], { encoding: 'utf8' });
   expect(html).not.toContain('Fatal error');
   await page.route('https://hasimuener.de/**', route => {
@@ -15,7 +18,7 @@ async function open(page, slug, width) {
     const prefix = '/wp-content/themes/blocksy-child/';
     if (url.pathname.startsWith(prefix)) {
       const file = path.join(theme, url.pathname.slice(prefix.length));
-      const types = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+      const types = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp4': 'video/mp4' };
       return fs.existsSync(file) ? route.fulfill({ path: file, contentType: types[path.extname(file)] }) : route.fulfill({ status: 404 });
     }
     return route.request().isNavigationRequest() ? route.fulfill({ body: html, contentType: 'text/html' }) : route.fulfill({ status: 404 });
@@ -73,17 +76,22 @@ for (const slug of ['wordpress-wartung-kosten', 'website-relaunch']) {
       const column=await page.locator('#article-content').boundingBox();
       expect(column.x).toBeGreaterThanOrEqual(0);
       expect(column.x+column.width).toBeLessThanOrEqual(width);
-      const cover = page.locator('.nexus-hero-image img');
-      await expect.poll(() => cover.evaluate(el => el.naturalWidth)).toBe(2400);
-      await expect(cover).toHaveCSS('object-fit', 'contain');
-      await expect(cover).toHaveAttribute('sizes', /1100px$/);
+      const relaunch = slug === 'website-relaunch';
+      const cover = page.locator(relaunch ? '.hu-ratgeber-hero img' : '.nexus-hero-image img');
+      if (relaunch) {
+        await expect.poll(() => cover.evaluate(el => el.naturalWidth)).toBeGreaterThan(200);
+      } else {
+        await expect.poll(() => cover.evaluate(el => el.naturalWidth)).toBe(2400);
+        await expect(cover).toHaveCSS('object-fit', 'contain');
+        await expect(cover).toHaveAttribute('sizes', /1100px$/);
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       const titleSize = await page.locator('h1').evaluate(el => parseFloat(getComputedStyle(el).fontSize));
       expect(titleSize).toBeLessThanOrEqual(width < 721 ? 42 : 80);
       if (width < 721) await expect(page.locator('#article-content')).toHaveCSS('font-size', '18px');
       await page.screenshot({ path: test.info().outputPath(`${slug}-${width}-hero.png`) });
       await cover.scrollIntoViewIfNeeded();
-      await expect(page.locator('.nexus-article-cover')).toHaveCSS('opacity', '1');
+      await expect(page.locator(relaunch ? '.hu-ratgeber-hero' : '.nexus-article-cover')).toHaveCSS('opacity', '1');
       await page.screenshot({ path: test.info().outputPath(`${slug}-${width}-cover.png`) });
       const shell = page.locator('.hu-toc');
       const chapter = shell.locator('.hu-toc__link').first();
@@ -191,7 +199,7 @@ test('reader: without JavaScript the actual article, cover and calculator remain
 
 // Next two mandatory articles: exercise the previously unstyled real modules,
 // not a hand-built copy of the component markup.
-for (const slug of ['wordpress-projekte-auslagern', 'b2b-landingpage-optimieren']) {
+for (const slug of ['b2b-landingpage-optimieren']) {
   for (const width of [320, 390, 768, 1440]) {
     test(`next reader ${slug} ${width}: complete process and responsive content`, async ({ page }) => {
       await open(page, slug, width);
@@ -199,46 +207,28 @@ for (const slug of ['wordpress-projekte-auslagern', 'b2b-landingpage-optimieren'
       expect(column.x).toBeGreaterThanOrEqual(0);
       expect(column.x+column.width).toBeLessThanOrEqual(width);
       const cover = page.locator('.nexus-hero-image img');
-      await expect.poll(() => cover.evaluate(el => el.naturalWidth)).toBe(slug.startsWith('wordpress-') ? 1672 : 1200);
+      await expect.poll(() => cover.evaluate(el => el.naturalWidth)).toBe(1200);
       await expect(cover).toHaveCSS('object-fit', 'contain');
       await page.screenshot({path:test.info().outputPath(`${slug}-${width}-hero.png`)});
-      if (slug === 'wordpress-projekte-auslagern') {
-        const steps = page.locator('.agency-delivery-flow__track > li');
-        await expect(steps).toHaveCount(9);
-        for (const step of await steps.all()) {
-          const boxes = await step.evaluate(el => [...el.children].map(child => {
-            const r=child.getBoundingClientRect(); return {top:r.top,bottom:r.bottom,width:r.width};
-          }));
-          expect(boxes[1].top - boxes[0].bottom).toBeGreaterThanOrEqual(8);
-          expect(boxes[2].top - boxes[1].bottom).toBeGreaterThanOrEqual(8);
-        }
-        const columns = await steps.evaluateAll(els => new Set(els.map(el => Math.round(el.getBoundingClientRect().left))).size);
-        expect(columns).toBe(width < 720 ? 1 : 3);
-        await page.locator('.agency-delivery-flow').scrollIntoViewIfNeeded();
-        await page.locator('.agency-delivery-flow').screenshot({path:test.info().outputPath(`agency-${width}-process.png`)});
-        await expect(page.locator('.agency-control-model__grid > section')).toHaveCount(3);
-        await page.locator('.agency-control-model').screenshot({path:test.info().outputPath(`agency-${width}-roles.png`)});
-      } else {
-        const summary=page.locator('.nexus-subtitle');
-        await expect(summary).toContainText('Angebot, Belege und nächsten Schritt');
-        await expect(summary).not.toContainText(/\[…\]|\[\.\.\.\]|Einleitung:/);
-        const table=page.locator('.kpi-table').first();
-        const bounds=await table.boundingBox();
-        expect(bounds.x+bounds.width).toBeLessThanOrEqual(width);
-        await expect(table).toHaveAttribute('tabindex','0');
-        await expect(table).toHaveAttribute('aria-label',/Tabelle:/);
-        await table.evaluate(el=>el.scrollIntoView({block:'center'}));
-        await table.screenshot({path:test.info().outputPath(`landing-${width}-table.png`)});
-        if(width<720) {
-          await table.focus();
-          await table.press('ArrowRight');
-          await expect.poll(()=>table.evaluate(el=>el.scrollLeft)).toBeGreaterThan(0);
-          await table.evaluate(el=>{el.scrollLeft=0;});
-        }
-        await expect(page.locator('.faq-item').first().locator('summary')).toBeVisible();
-        await page.locator('.faq-item').first().locator('summary').press('Enter');
-        await expect(page.locator('.faq-item').first()).toHaveAttribute('open','');
+      const summary=page.locator('.nexus-subtitle');
+      await expect(summary).toContainText('Angebot, Belege und nächsten Schritt');
+      await expect(summary).not.toContainText(/\[…\]|\[\.\.\.\]|Einleitung:/);
+      const table=page.locator('.kpi-table').first();
+      const bounds=await table.boundingBox();
+      expect(bounds.x+bounds.width).toBeLessThanOrEqual(width);
+      await expect(table).toHaveAttribute('tabindex','0');
+      await expect(table).toHaveAttribute('aria-label',/Tabelle:/);
+      await table.evaluate(el=>el.scrollIntoView({block:'center'}));
+      await table.screenshot({path:test.info().outputPath(`landing-${width}-table.png`)});
+      if(width<720) {
+        await table.focus();
+        await table.press('ArrowRight');
+        await expect.poll(()=>table.evaluate(el=>el.scrollLeft)).toBeGreaterThan(0);
+        await table.evaluate(el=>{el.scrollLeft=0;});
       }
+      await expect(page.locator('.faq-item').first().locator('summary')).toBeVisible();
+      await page.locator('.faq-item').first().locator('summary').press('Enter');
+      await expect(page.locator('.faq-item').first()).toHaveAttribute('open','');
       if (width === 390) {
         const toggle=page.locator('.hu-toc__leiste');
         await toggle.press('Enter');
@@ -258,24 +248,87 @@ for (const slug of ['wordpress-projekte-auslagern', 'b2b-landingpage-optimieren'
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
         const content=page.locator('#article-content');
         expect(await content.evaluate(el=>[...el.querySelectorAll('figure,li,.agency-risk-matrix')].every(child=>child.getBoundingClientRect().right<=innerWidth))).toBe(true);
-        if (slug==='wordpress-projekte-auslagern') {
-          const region=page.locator('.agency-risk-matrix');
-          await expect(region).toHaveCSS('overflow-x','auto');
-          await region.focus();
-          await region.press('ArrowRight');
-          await expect.poll(()=>region.evaluate(el=>el.scrollLeft)).toBeGreaterThan(0);
-        }
       }
     });
   }
 }
-test('next reader: agency process remains complete without JavaScript',async({browser})=>{
-  const context=await browser.newContext({javaScriptEnabled:false});
-  const page=await context.newPage();
-  await open(page,'wordpress-projekte-auslagern',390);
-  await expect(page.locator('.agency-delivery-flow__track > li')).toHaveCount(9);
-  await expect(page.locator('.agency-delivery-flow__track > li').last().locator('small')).toBeVisible();
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+// Vier Ratgeber: Kopfbild, Werkzeug zum Mitnehmen und ein freiwilliger Kontaktweg.
+for (const slug of ratgeber) {
+  for (const width of [320, 390, 768, 1440]) {
+    test(`ratgeber ${slug} ${width}: hero, tools and contact fit`, async ({ page }) => {
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await open(page, slug, width);
+      const hero = page.locator('.hu-ratgeber-hero img');
+      await expect.poll(() => hero.evaluate(el => el.naturalWidth)).toBeGreaterThan(200);
+      await expect(hero).toHaveAttribute('fetchpriority', 'high');
+      await expect(hero).toHaveAttribute('alt', /\S/);
+      await expect(page.locator('.hu-ratgeber-hero video')).toHaveCount(0);
+      await expect(page.locator('#article-content')).not.toContainText('[hu_');
+      await expect(page.locator('.hu-werkzeug')).not.toHaveCount(0);
+      await expect(page.locator('#article-content .hu-abschluss')).toHaveCount(1);
+      await expect(page.locator('.nexus-footer-cta__btn')).toHaveCount(0);
+      for (const button of await page.locator('[data-hu-beispiel]').all()) await button.click();
+      for (const block of await page.locator('#article-content h2, .hu-werkzeug').all()) {
+        await block.scrollIntoViewIfNeeded();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      }
+      expect(await page.locator('.hu-werkzeug').evaluateAll(tools => tools.flatMap(tool => [...tool.querySelectorAll('button, input, textarea')])
+        .filter(el => el.getClientRects().length && el.type !== 'radio' && el.getBoundingClientRect().height < 44)
+        .map(el => el.outerHTML.slice(0, 90)))).toEqual([]);
+      if (width === 1440) {
+        await page.addStyleTag({ content: 'html{font-size:200%}' });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      }
+      expect(errors).toEqual([]);
+    });
+  }
+}
+
+test('ratgeber: self-test names the first gap and resets', async ({ page }) => {
+  await open(page, 'wordpress-seo-keine-anfragen', 390);
+  const tool = page.locator('.hu-finder');
+  const answers = ['ja', 'ja', 'nein', 'ja', 'offen', 'ja', 'ja'];
+  await expect(tool.locator('.hu-finder__rat').first()).toBeHidden();
+  for (const [index, value] of answers.entries()) {
+    await tool.locator('.hu-finder__frage').nth(index).locator(`input[value="${value}"]`).check({ force: true });
+  }
+  await expect(tool.locator('.hu-werkzeug__zahl')).toHaveText('Zuerst: Einstieg');
+  await expect(tool.locator('.hu-finder__rat').nth(2)).toBeVisible();
+  await tool.getByRole('button', { name: 'Von vorn' }).click();
+  await expect(tool.locator('input:checked')).toHaveCount(0);
+});
+
+test('ratgeber: calculators use the entered numbers', async ({ page }) => {
+  await open(page, 'website-relaunch', 390);
+  const relaunch = page.locator('.hu-rechner');
+  await relaunch.locator('[data-hu-beispiel]').click();
+  await expect(relaunch.locator('.hu-werkzeug__zahl').first()).toHaveText(/20\s*→\s*36/);
+  await page.unrouteAll();
+  await open(page, 'wordpress-projekte-auslagern', 390);
+  const outsource = page.locator('.hu-rechner');
+  await outsource.locator('[data-hu-beispiel]').click();
+  await expect(outsource.locator('.hu-werkzeug__zahl').first()).toHaveText(/1\.440\s€ oder 1\.500\s€/);
+});
+
+test('ratgeber: hero clip starts after load and never blocks the image', async ({ page }) => {
+  await open(page, 'website-relaunch', 1440);
+  await expect(page.locator('.hu-ratgeber-hero img')).toBeVisible();
+  await expect(page.locator('.hu-ratgeber-hero video')).toHaveCount(1, { timeout: 10000 });
+});
+
+test('ratgeber: readable without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const slug of ratgeber) {
+    await page.unrouteAll();
+    await open(page, slug, 390);
+    await expect(page.locator('.hu-ratgeber-hero img')).toBeVisible();
+    await expect(page.locator('.hu-werkzeug').first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await expect(page.locator('.hu-finder__rat').first()).toBeVisible();
   await context.close();
 });
 
@@ -343,5 +396,5 @@ test('agency reader: header, scope and closing action stay on the white-label ro
   const agency = 'https://hasimuener.de/whitelabel-retainer/';
   await expect(page.locator('header.leiste [data-door="aufgabe"]')).toHaveAttribute('href', agency + '#aufgabe');
   await expect(page.locator('[data-track-action="related_primary_service_click"]')).toHaveAttribute('href', agency + '#test-sprint');
-  await expect(page.locator('.nexus-footer-cta__btn')).toHaveAttribute('href', agency + '?case=aufgabe#aufgabe');
+  await expect(page.locator('[data-track-action="blog_auslagern_close_whitelabel_task"]')).toHaveAttribute('href', /\/whitelabel-retainer\/.*#aufgabe$/);
 });

@@ -18,8 +18,8 @@ $GLOBALS['blog_fixture_terms'] = [
 ];
 $GLOBALS['blog_fixture_posts'] = 'empty' === $mode ? [] : [
 	[ 15831, 'wordpress-wartung-kosten', 'WordPress-Wartung: Was sie kostet und was es kostet, wenn sie fehlt', 'wordpress-wartung-kosten-hero.png', '2026-10-26' ],
-	[ 15730, 'agentic-coding', 'Agentic Coding: Was es bedeutet und warum es Softwareentwicklung verändert', 'agentic-coding-hero.png', '2026-10-18' ],
-	[ 15367, 'website-relaunch', 'Website-Relaunch: Wann die neue Website wirklich besser ist', 'website-relaunch-hero-v2.png', '2026-09-24' ],
+	[ 15730, 'agentic-coding', 'Agentic Coding: Was es ist und wo der Mensch entscheidet', 'agentic-coding-schlussstein.webp', '2026-10-18' ],
+	[ 15367, 'website-relaunch', 'Website-Relaunch im B2B: Planung, SEO-Absicherung und Checkliste', 'website-relaunch-tragende-steine.webp', '2026-09-24' ],
 	[ 15226, 'wordpress-ttfb-google-ads-ladezeit', 'WordPress TTFB optimieren: Was Server-Antwortzeit für Google Ads wirklich bedeutet', '', '2026-05-25' ],
 ];
 function esc_html( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES, 'UTF-8' ); }

@@ -1,0 +1,719 @@
+/* ══════════════════════════════════════════════════════════════
+   RATGEBER MIT WERKZEUG — inc/ratgeber.php
+
+   Laedt nur auf den vier Slugs aus hu_ratgeber_registry(), nach Reader und
+   Artikel-Bausteinen. Nur Tokens aus system.css; dunkle Flaechen tragen .tafel.
+
+   Bewegung: Kopfbild (einmal), Kugel im Selbsttest, Balken. Ohne JS und bei
+   prefers-reduced-motion steht alles sofort.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Kopf: Text links, Bild rechts ──────────────────────────── */
+
+.hu-ratgeber-hero {
+	position: relative;
+	margin: var(--s3) 0 0;
+	border-radius: var(--r1);
+	background: var(--tinte);
+	overflow: hidden;
+	aspect-ratio: 6 / 5;
+}
+
+.hu-ratgeber-hero img,
+.hu-ratgeber-hero video {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.hu-ratgeber-hero video {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+}
+
+.hu-ratgeber-hero.laeuft video {
+	opacity: 1;
+}
+
+.hu-ratgeber-hero__nochmal {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	min-width: 44px;
+	min-height: 44px;
+	padding: var(--s0) var(--s2);
+	border: 0;
+	border-top-left-radius: var(--r1);
+	background: var(--tinte);
+	font-family: var(--mono);
+	font-size: var(--mono-l);
+	color: var(--papier);
+	cursor: pointer;
+}
+
+.hu-ratgeber-hero__nochmal:focus-visible {
+	outline: 2px solid var(--papier);
+	outline-offset: -4px;
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-hero--editorial:has(.hu-ratgeber-hero) .nexus-title {
+	font-size: clamp(2.1rem, 1.4rem + 2.9vw, 3.5rem);
+}
+
+@media (min-width: 981px) {
+	.nexus-article-reader-header ~ .nexus-single-container .nexus-article-hero--editorial:has(.hu-ratgeber-hero) {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		column-gap: var(--s5);
+		align-items: center;
+	}
+
+	.nexus-article-reader-header ~ .nexus-single-container .nexus-article-hero--editorial:has(.hu-ratgeber-hero)::before {
+		grid-column: 1 / -1;
+		margin-bottom: 0;
+	}
+
+	.hu-ratgeber-hero {
+		margin: 0;
+		aspect-ratio: 8 / 7;
+	}
+}
+
+/* ── Abbildung mit fuenf Stationen ──────────────────────────── */
+
+@container (min-width: 820.02px) {
+	#article-content .hu-abb--uebergaben ol.hu-kette {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+
+	#article-content .hu-abb--uebergaben .hu-kette__name {
+		min-height: 1.4em;
+	}
+}
+
+/* ── Werkzeug: gemeinsames Geruest ──────────────────────────── */
+
+#article-content .hu-werkzeug {
+	clear: both;
+	margin: var(--s4) 0 var(--s5);
+	border: 1px solid var(--strich);
+	border-radius: var(--r1);
+	background: var(--papier);
+	container-type: inline-size;
+	overflow: clip; /* hidden wuerde die mitlaufende Rinne festhalten */
+}
+
+@media (min-width: 80rem) {
+	body.hu-bausteine #article-content .hu-werkzeug {
+		margin-right: calc(-1 * (var(--marg) + var(--s5)));
+	}
+}
+
+#article-content .hu-werkzeug__kopf {
+	padding: var(--s3) var(--s3) var(--s2);
+}
+
+#article-content .hu-werkzeug p {
+	max-width: 62ch;
+	margin: 0;
+	font-size: 0.95rem;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+#article-content .hu-werkzeug p.hu-werkzeug__art {
+	font-size: var(--mono-l);
+	font-weight: 600;
+	color: var(--stempel);
+}
+
+#article-content .hu-werkzeug h3.hu-werkzeug__titel {
+	max-width: 24ch;
+	margin: var(--s0) 0 var(--s1);
+	padding: 0;
+	border: 0;
+	font-family: var(--serif-display);
+	font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.1rem);
+	font-weight: 500;
+	line-height: 1.12;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+	color: var(--tinte);
+}
+
+#article-content .hu-werkzeug p.hu-werkzeug__fuss {
+	max-width: none;
+	padding: var(--s1) var(--s3);
+	border-top: 1px solid var(--haar);
+	font-size: 0.8rem;
+	color: var(--grau);
+}
+
+#article-content .hu-werkzeug [hidden] {
+	display: none;
+}
+
+#article-content .hu-werkzeug__ergebnis {
+	display: grid;
+	gap: var(--s2);
+	align-content: center;
+	padding: var(--s3);
+	border-radius: var(--r0);
+}
+
+#article-content .hu-werkzeug__ergebnis p {
+	color: var(--tinte);
+}
+
+#article-content .hu-werkzeug__ergebnis p.hu-werkzeug__zahl {
+	margin-block: var(--s0) var(--s1);
+	font-family: var(--serif-display);
+	font-size: clamp(1.7rem, 1.2rem + 2.2vw, 2.6rem);
+	font-weight: 500;
+	line-height: 1.1;
+	letter-spacing: -0.025em;
+	font-variant-numeric: tabular-nums;
+}
+
+#article-content .hu-werkzeug__tun {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--s1) var(--s2);
+}
+
+#article-content .hu-werkzeug p.hu-werkzeug__hinweis {
+	font-size: 0.8rem;
+	color: var(--grau);
+}
+
+#article-content .hu-werkzeug__ergebnis p.hu-werkzeug__kontakt {
+	max-width: none;
+	padding-top: var(--s2);
+	border-top: 1px solid var(--haar);
+	font-size: 0.9rem;
+	color: var(--grau);
+}
+
+#article-content .hu-werkzeug__kontakt a {
+	color: var(--tinte);
+	text-decoration: underline;
+	text-decoration-color: var(--stempel);
+	text-underline-offset: 0.25em;
+}
+
+#article-content .hu-werkzeug__kontakt a:focus-visible {
+	outline: 2px solid var(--stempel);
+	outline-offset: 3px;
+}
+
+/* ── Selbsttest ─────────────────────────────────────────────── */
+
+#article-content .hu-finder__rinne {
+	position: sticky;
+	top: 58px;
+	z-index: 2;
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: var(--s0);
+	padding: var(--s3) var(--s3) var(--s1);
+	border-bottom: 1px solid var(--haar);
+	background: var(--papier);
+}
+
+/* Unter 981 px steht das Inhaltsverzeichnis als zweite Leiste am Kopf. */
+@media (max-width: 980px) {
+	#article-content .hu-finder__rinne {
+		top: 108px;
+	}
+}
+
+#article-content .hu-finder__stueck {
+	min-width: 0;
+	padding-top: var(--s0);
+	border-top: 6px solid var(--haar);
+	transition: border-color var(--t-norm) var(--ease-weich);
+}
+
+#article-content .hu-finder__stueck b {
+	display: block;
+	font-size: 0.78rem;
+	font-weight: 500;
+	line-height: 1.25;
+	color: var(--grau);
+}
+
+#article-content .hu-finder__stueck[data-antwort="ja"] {
+	border-top-color: var(--tinte);
+}
+
+/* Eine Luecke ist eine Luecke: Das Stueck Rinne verschwindet. */
+#article-content .hu-finder__stueck[data-antwort="nein"],
+#article-content .hu-finder__stueck[data-antwort="offen"] {
+	border-top-color: transparent;
+}
+
+#article-content .hu-finder__stueck[data-antwort="nein"] b,
+#article-content .hu-finder__stueck[data-antwort="offen"] b {
+	font-weight: 700;
+	color: var(--stempel);
+}
+
+#article-content .hu-finder__lauf {
+	position: absolute;
+	top: calc(var(--s3) - 18px);
+	right: var(--s3);
+	left: var(--s3);
+	height: 18px;
+	container-type: inline-size;
+	pointer-events: none;
+}
+
+#article-content .hu-finder__kugel {
+	position: absolute;
+	left: -9px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: var(--stempel);
+	transform: translateX(calc(9px + var(--weit, 0) * (100cqw - 18px)));
+	transition: transform var(--t-gross) var(--ease-aus);
+}
+
+#article-content .hu-finder__kugel.faellt {
+	animation: hu-kugel-faellt 0.9s 0.25s both;
+}
+
+@keyframes hu-kugel-faellt {
+	0% { translate: 0 0; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+	55% { translate: 0 12px; animation-timing-function: ease-out; }
+	75% { translate: 0 7px; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+	100% { translate: 0 12px; }
+}
+
+#article-content ol.hu-finder__fragen {
+	margin: 0;
+	padding: 0 var(--s3);
+	list-style: none;
+	counter-reset: hu-finder;
+}
+
+#article-content .hu-finder__frage {
+	margin: 0;
+	padding: var(--s3) 0;
+	border-bottom: 1px solid var(--haar);
+	counter-increment: hu-finder;
+}
+
+#article-content .hu-finder__frage:last-child {
+	border-bottom: 0;
+}
+
+#article-content .hu-finder fieldset {
+	display: grid;
+	gap: var(--s1);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+#article-content .hu-finder legend {
+	float: left;
+	width: 100%;
+	padding: 0;
+	font-size: 1.12rem;
+	font-weight: 600;
+	line-height: 1.35;
+	text-wrap: pretty;
+	color: var(--tinte);
+}
+
+#article-content .hu-finder legend::before {
+	content: counter(hu-finder) ". ";
+	color: var(--stempel);
+}
+
+#article-content .hu-finder p.hu-finder__probe {
+	color: var(--grau);
+}
+
+#article-content .hu-finder__antworten {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--s1);
+}
+
+#article-content .hu-finder__antworten label {
+	position: relative;
+	cursor: pointer;
+}
+
+#article-content .hu-finder__antworten input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+#article-content .hu-finder__antworten span {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 var(--s2);
+	border: 1px solid var(--matt);
+	border-radius: var(--r1);
+	font-size: 0.95rem;
+	color: var(--tinte);
+	transition: background-color var(--t-mikro) var(--ease-weich), color var(--t-mikro) var(--ease-weich);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	#article-content .hu-finder__antworten label:hover span {
+		border-color: var(--tinte);
+		background: var(--zone);
+	}
+}
+
+#article-content .hu-finder__antworten input:checked + span {
+	border-color: var(--tinte);
+	background: var(--tinte);
+	color: var(--papier);
+}
+
+#article-content .hu-finder__antworten input:focus-visible + span {
+	outline: 2px solid var(--stempel);
+	outline-offset: 2px;
+}
+
+#article-content .hu-finder p.hu-finder__rat {
+	padding: var(--s1) var(--s2);
+	background: var(--zone);
+	color: var(--tinte);
+}
+
+/* Mit JS zeigt sich der Rat erst, wenn er gebraucht wird. */
+#article-content .hu-finder.ist-aktiv .hu-finder__frage:not([data-antwort="nein"], [data-antwort="offen"]) .hu-finder__rat {
+	display: none;
+}
+
+@container (max-width: 560px) {
+	#article-content .hu-finder__stueck b {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	#article-content .hu-finder__rinne {
+		padding-bottom: var(--s3);
+	}
+}
+
+/* ── Rechner ────────────────────────────────────────────────── */
+
+#article-content .hu-rechner__raster {
+	display: grid;
+	border-top: 1px solid var(--haar);
+}
+
+#article-content .hu-rechner__felder {
+	display: grid;
+	align-content: start;
+	padding: var(--s2) var(--s3);
+}
+
+#article-content .hu-rechner__zeile,
+#article-content .hu-rechner p.hu-rechner__spalten {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 7.5rem;
+	gap: var(--s1);
+	align-items: center;
+}
+
+#article-content .hu-rechner--vergleich .hu-rechner__zeile,
+#article-content .hu-rechner p.hu-rechner__spalten {
+	grid-template-columns: minmax(0, 1fr) 6rem 6rem;
+}
+
+#article-content .hu-rechner__zeile {
+	padding: var(--s1) 0;
+	border-bottom: 1px solid var(--haar);
+}
+
+#article-content .hu-rechner p.hu-rechner__spalten {
+	max-width: none;
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--tinte);
+}
+
+#article-content .hu-rechner label {
+	font-size: 0.95rem;
+	line-height: 1.35;
+	color: var(--tinte);
+}
+
+#article-content .hu-rechner label small {
+	display: block;
+	font-size: 0.8rem;
+	color: var(--grau);
+}
+
+#article-content .hu-rechner__eingabe {
+	position: relative;
+	display: block;
+}
+
+#article-content .hu-rechner__eingabe input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 46px;
+	padding: 0 2.6rem 0 var(--s1);
+	border: 1px solid var(--matt);
+	border-radius: var(--r1);
+	background: var(--papier);
+	font-family: var(--serif);
+	font-size: 1rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--tinte);
+	appearance: textfield;
+	-moz-appearance: textfield;
+}
+
+#article-content .hu-rechner__eingabe input::-webkit-inner-spin-button {
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+#article-content .hu-rechner__eingabe input:user-invalid {
+	border-color: var(--stempel);
+}
+
+#article-content .hu-rechner__eingabe input:focus-visible,
+#article-content .hu-baukasten textarea:focus-visible {
+	outline: 2px solid var(--stempel);
+	outline-offset: 1px;
+}
+
+#article-content .hu-rechner__eingabe i {
+	position: absolute;
+	top: 50%;
+	right: var(--s1);
+	font-size: 0.85rem;
+	font-style: normal;
+	color: var(--grau);
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+#article-content .hu-rechner__felder > .hu-knopf-text {
+	justify-self: start;
+	margin-top: var(--s1);
+}
+
+#article-content .hu-rechner [data-rechner="voll"] {
+	display: grid;
+	gap: var(--s2);
+}
+
+#article-content .hu-rechner [data-rechner="voll"][hidden] {
+	display: none;
+}
+
+#article-content .hu-rechner__balken {
+	display: grid;
+	gap: var(--s1);
+}
+
+#article-content .hu-rechner__balken span {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 0 var(--s1);
+	font-size: 0.85rem;
+	color: var(--grau);
+}
+
+#article-content .hu-rechner__balken i {
+	grid-column: 1 / -1;
+	height: 14px;
+	background: var(--grau);
+	transform: scaleX(var(--teil, 0));
+	transform-origin: left;
+	transition: transform var(--t-gross) var(--ease-aus);
+}
+
+#article-content .hu-rechner__balken span:last-child i {
+	background: var(--stempel);
+}
+
+#article-content .hu-rechner__balken b {
+	font-weight: 500;
+}
+
+#article-content .hu-rechner__balken em {
+	font-style: normal;
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+	color: var(--tinte);
+}
+
+#article-content .hu-werkzeug__ergebnis p.hu-rechner__zusatz {
+	color: var(--grau);
+}
+
+@container (min-width: 760px) {
+	#article-content .hu-rechner__raster {
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	}
+}
+
+@container (max-width: 480px) {
+	#article-content .hu-rechner--vergleich .hu-rechner__zeile.ist-paar {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	#article-content .hu-rechner--vergleich .ist-paar label {
+		grid-column: 1 / -1;
+	}
+
+	#article-content .hu-rechner p.hu-rechner__spalten {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	#article-content .hu-rechner__spalten span:first-child {
+		display: none;
+	}
+}
+
+/* ── Vorlagen ───────────────────────────────────────────────── */
+
+#article-content .hu-baukasten__felder {
+	padding: var(--s0) var(--s3) var(--s2);
+}
+
+#article-content .hu-baukasten__feld {
+	display: grid;
+	gap: var(--s0) var(--s3);
+	padding: var(--s2) 0;
+	border-top: 1px solid var(--haar);
+}
+
+#article-content .hu-baukasten__feld label {
+	font-size: 0.95rem;
+	line-height: 1.4;
+	color: var(--grau);
+}
+
+#article-content .hu-baukasten__feld label b {
+	display: block;
+	font-size: 1.05rem;
+	color: var(--tinte);
+}
+
+#article-content .hu-baukasten__feld label b::after {
+	content: " ✓";
+	content: " ✓" / "";
+	color: var(--stempel);
+	opacity: 0;
+	transition: opacity var(--t-norm) var(--ease-weich);
+}
+
+#article-content .hu-baukasten__feld.ist-voll label b::after {
+	opacity: 1;
+}
+
+#article-content .hu-baukasten p.hu-baukasten__beispiel {
+	font-size: 0.85rem;
+	color: var(--grau);
+}
+
+#article-content .hu-baukasten__beispiel b {
+	font-weight: 500;
+}
+
+#article-content .hu-baukasten textarea {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 4.6rem;
+	padding: var(--s1);
+	border: 1px solid var(--matt);
+	border-radius: var(--r1);
+	background: var(--papier);
+	font-family: var(--serif);
+	font-size: 1rem;
+	line-height: 1.45;
+	color: var(--tinte);
+	resize: vertical;
+}
+
+#article-content .hu-baukasten p.hu-baukasten__hinweis:empty {
+	display: none;
+}
+
+#article-content .hu-baukasten p.hu-baukasten__hinweis {
+	font-size: 0.85rem;
+	color: var(--stempel);
+}
+
+#article-content .hu-baukasten__balken {
+	height: 4px;
+	background: var(--haar);
+}
+
+#article-content .hu-baukasten__balken i {
+	display: block;
+	height: 100%;
+	background: var(--stempel);
+	transform: scaleX(var(--teil, 0));
+	transform-origin: left;
+	transition: transform var(--t-norm) var(--ease-aus);
+}
+
+@container (min-width: 700px) {
+	#article-content .hu-baukasten.ist-aktiv .hu-baukasten__feld {
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	}
+
+	#article-content .hu-baukasten.ist-aktiv .hu-baukasten__feld label {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	#article-content .hu-baukasten.ist-aktiv .hu-baukasten__feld p.hu-baukasten__beispiel {
+		grid-column: 1;
+		grid-row: 2;
+	}
+
+	#article-content .hu-baukasten.ist-aktiv .hu-baukasten__feld textarea {
+		grid-column: 2;
+		grid-row: 1 / 3;
+	}
+
+	#article-content .hu-baukasten.ist-aktiv .hu-baukasten__feld p.hu-baukasten__hinweis {
+		grid-column: 2;
+		grid-row: 3;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#article-content .hu-finder__stueck,
+	#article-content .hu-finder__kugel,
+	#article-content .hu-finder__antworten span,
+	#article-content .hu-rechner__balken i,
+	#article-content .hu-baukasten__balken i,
+	#article-content .hu-baukasten__feld label b::after {
+		transition: none;
+	}
+
+	#article-content .hu-finder__kugel.faellt {
+		animation: none;
+		translate: 0 12px;
+	}
+}

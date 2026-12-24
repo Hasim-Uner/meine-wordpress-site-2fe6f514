@@ -3,7 +3,8 @@
  * Agency outsourcing flagship article.
  *
  * Seeds one reviewed article into WordPress and leaves it editor-owned after
- * the seed. Also loads the article-specific editorial diagrams on its route.
+ * the seed. Kopfbild, Werkzeuge und die Auffrischung vom Dezember 2026 liegen
+ * in inc/ratgeber.php.
  *
  * @package Blocksy_Child
  */
@@ -52,40 +53,6 @@ function hu_agency_outsourcing_glossary_aliases( $aliases ) : array {
 	return $aliases;
 }
 add_filter( 'nexus_contextual_glossary_aliases', 'hu_agency_outsourcing_glossary_aliases' );
-
-/**
- * Load article-specific editorial assets.
- *
- * @return void
- */
-function hu_enqueue_agency_outsourcing_article_assets() : void {
-	if ( ! hu_is_agency_outsourcing_article() ) {
-		return;
-	}
-
-	$style_path     = get_stylesheet_directory() . '/assets/css/article-agency-outsourcing.css';
-	$style_url      = get_stylesheet_directory_uri() . '/assets/css/article-agency-outsourcing.css';
-	$style_version  = function_exists( 'hu_get_asset_version' ) ? hu_get_asset_version( $style_path ) : wp_get_theme()->get( 'Version' );
-	$script_path    = get_stylesheet_directory() . '/assets/js/article-agency-outsourcing-ui.js';
-	$script_url     = get_stylesheet_directory_uri() . '/assets/js/article-agency-outsourcing-ui.js';
-	$script_version = function_exists( 'hu_get_asset_version' ) ? hu_get_asset_version( $script_path ) : wp_get_theme()->get( 'Version' );
-
-	wp_enqueue_style(
-		'hu-agency-outsourcing-article',
-		$style_url,
-		[ 'nexus-single-editorial-css' ],
-		$style_version
-	);
-
-	wp_enqueue_script(
-		'hu-agency-outsourcing-article-ui',
-		$script_url,
-		[ 'nexus-single-editorial-js' ],
-		$script_version,
-		true
-	);
-}
-add_action( 'wp_enqueue_scripts', 'hu_enqueue_agency_outsourcing_article_assets', 35 );
 
 /**
  * Find an existing article by slug without assuming the pillar seeder exists.
@@ -154,7 +121,7 @@ function hu_maybe_seed_agency_outsourcing_article() : void {
 	}
 
 	$content = file_get_contents( $source_path );
-	if ( false === $content || '' === trim( $content ) || false === strpos( $content, 'data-agency-outsourcing="v2"' ) ) {
+	if ( false === $content || '' === trim( $content ) || false === strpos( $content, '[/hu_abschluss]' ) ) {
 		return;
 	}
 

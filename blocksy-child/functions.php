@@ -25,13 +25,12 @@ $modules = [
 	'article-content-hygiene-cwv.php',         // … Core-Web-Vitals-Artikel / Evidence Pass
 	'article-content-hygiene-ttfb.php',        // … TTFB-Artikel
 	'article-content-hygiene-landingpage.php', // … Landingpage-Artikel
-	'article-b2b-inquiry-system.php',          // … Artikel zum B2B-Anfragesystem
 	'article-b2b-campaign-guides.php',         // … Ratgeber Meta Ads und Owned Leads
 	'article-design-aesthetics.php',            // … Essay zu Design, Ästhetik und Funktion
 	'article-agency-outsourcing.php',          // … Auslagerungs-Leitfaden für Agenturen
-	'article-agency-outsourcing-hero.php',     // … Hero des Auslagerungs-Leitfadens
 	'article-reader-toc.php',                  // Inhaltsverzeichnis im Artikel-Reader
 	'editorial-bausteine.php',                 // Artikel-Bausteine: Kurzantwort, Notiz, Abbildung, Fall, Prüfliste, Abschluss, Quellen
+	'ratgeber.php',                            // Vier Ratgeber mit Kopfbild, Bewegung und Werkzeug
 	'article-website-relaunch.php',            // … Cornerstone Website-Relaunch
 	'article-agentic-coding.php',              // … Fachartikel Agentic Coding
 	'article-wordpress-wartung-kosten.php',    // … Fachartikel Kosten der WordPress-Wartung
