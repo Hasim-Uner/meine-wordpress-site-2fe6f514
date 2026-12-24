@@ -63,7 +63,7 @@ add_action(
 
 $page            = nexus_get_service_cluster_page( 'performance-marketing' );
 $faq_items       = isset( $page['faq_items'] ) && is_array( $page['faq_items'] ) ? $page['faq_items'] : [];
-$contact_url     = hu_get_commercial_route( 'project_request' );
+$contact_url     = hu_get_contact_intake_url( 'project', 'kampagnen' );
 $tracking_url    = nexus_get_page_url( [ 'ga4-tracking-setup' ], home_url( '/ga4-tracking-setup/' ) );
 $sst_url         = hu_get_commercial_route( 'tracking_b2b' );
 $funnel_url      = hu_get_commercial_route( 'landingpage' );
@@ -267,11 +267,12 @@ get_header();
 					<?php
 					echo esc_html(
 						sprintf(
-							'Für einen %1$s sanken die Kosten pro Anfrage in %2$s von %3$s auf %4$s; über das eigene System kamen %5$s Anfragen insgesamt. Kampagnenoptimierung, Landingpages, Tracking und CRM-Anbindung wirkten zusammen.',
+							'Für einen %1$s habe ich Kampagnen, Landingpages, Messung und CRM verbunden. Eine eigene Anfrage kostete ihn %2$s rund %3$s Werbung. Für eine gekaufte Portal-Anfrage zahlte er vorher %4$s. In %5$s kamen über alle Quellen %6$s Anfragen zusammen. Aufbau und Betreuung kamen als Kosten hinzu.',
 							$case_label,
-							$timeframe,
-							$cpl_before,
+							$e3_canon['cpl_reached_label'],
 							$cpl_after,
+							$cpl_before,
+							$timeframe,
 							$lead_count
 						)
 					);
@@ -279,16 +280,16 @@ get_header();
 				</p>
 				<dl class="perf-proof-metrics" aria-label="Kennzahlen des dokumentierten Falls">
 					<div>
-						<dt>Anfragekosten</dt>
-						<dd class="zahl"><?php echo esc_html( $cpl_before ); ?> → <?php echo esc_html( $cpl_after ); ?></dd>
+						<dt>Gekaufte Portal-Anfrage vorher</dt>
+						<dd class="zahl"><?php echo esc_html( $cpl_before ); ?></dd>
 					</div>
 					<div>
-						<dt>Anfragen · <?php echo esc_html( $timeframe_nom ); ?></dt>
+						<dt>Werbekosten je eigener Anfrage <?php echo esc_html( $e3_canon['cpl_reached_label'] ); ?></dt>
+						<dd class="zahl"><?php echo esc_html( $cpl_after ); ?></dd>
+					</div>
+					<div>
+						<dt>Anfragen aus allen Quellen · <?php echo esc_html( $timeframe_nom ); ?></dt>
 						<dd class="zahl"><?php echo esc_html( $lead_count ); ?></dd>
-					</div>
-					<div>
-						<dt>Zusammenspiel</dt>
-						<dd>Messung, Landingpage, Kampagne &amp; CRM</dd>
 					</div>
 				</dl>
 				<div class="ausgang">

@@ -171,7 +171,7 @@ $arch_nodes = [
 		'optional'   => false,
 		'ceoTitle'   => 'Nur echte Anfragen werden als Signal freigegeben',
 		'ceoText'    => 'Ein Klick auf „Senden“ bei vergessener E-Mail-Adresse darf niemals als Conversion zählen. Erst die erfolgreich verarbeitete Übermittlung stößt das Signal an.',
-		'ceoCheck'   => 'Garantiert: keine Fehlversände in den Reports',
+		'ceoCheck'   => 'Geprüft: Ein Fehlversand zählt nicht als Anfrage',
 		'techTitle'  => 'Serverseitig verifizierter DataLayer-Push',
 		'techText'   => 'Kein Klick- oder Seitenaufruf-Raten. Das Formular emittiert das Conversion-Ereignis ausschließlich nach positivem REST/AJAX-Status inklusive eindeutiger event_id und Fokus-Parametern.',
 		'techCode'   => "window.dataLayer.push({\n  event: 'lead_submit_confirmed',\n  form_id: 'b2b_inquiry',\n  lead_focus: 'tracking',\n  event_id: 'req_9f2a4c'\n});",
@@ -184,7 +184,7 @@ $arch_nodes = [
 		'optional'   => false,
 		'ceoTitle'   => 'Saubere Einwilligungssteuerung ohne Grauzonen',
 		'ceoText'    => 'Ihre Besucher entscheiden über das vorhandene Consent-Banner. Ohne Opt-in werden keine Werbe-Cookies gesetzt — jede Messung bleibt im rechtlich vorgesehenen Rahmen.',
-		'ceoCheck'   => 'Garantiert: kein Bypass & keine Scheingarantie',
+		'ceoCheck'   => 'Geprüft: Ohne Einwilligung keine Werbe-Cookies',
 		'techTitle'  => 'Initiales Default-Blocking & CMP-Update-Hook',
 		'techText'   => 'Vor Initialisierung von gtm.js stehen alle Storage-Signale auf denied. Erst das CMP-Update setzt die konkreten Google-Signale und schaltet freigegebene Tags deterministisch frei.',
 		'techCode'   => "gtag('consent', 'update', {\n  ad_storage: 'granted',\n  analytics_storage: 'granted',\n  ad_user_data: 'granted',\n  ad_personalization: 'granted'\n});",
@@ -197,7 +197,7 @@ $arch_nodes = [
 		'optional'   => false,
 		'ceoTitle'   => 'Ordnung statt Wildwuchs aus drei Agenturen',
 		'ceoText'    => 'Doppelte Skripte und verwaiste Test-Tags werden entfernt. Jeder Trigger ist dokumentiert — Ihr Team und künftige Partner finden sich sofort zurecht.',
-		'ceoCheck'   => 'Garantiert: Container bleibt in Ihrem Eigentum',
+		'ceoCheck'   => 'Der Container gehört Ihnen',
 		'techTitle'  => 'Strikte Trigger-Exceptions & Reload-Deduplizierung',
 		'techText'   => 'Benannte Variablen, saubere Built-in Consent Checks je Tag und Once-per-event/Session-Absicherung verhindern Mehrfachauslösungen bei Browser-Back oder Reload.',
 		'techCode'   => "Tag: Google Ads Conversion\nTrigger: CE lead_submit_confirmed\nConsent Check: ad_storage + ad_user_data\nFiring Option: Once per event (guarded)",
@@ -210,7 +210,7 @@ $arch_nodes = [
 		'optional'   => false,
 		'ceoTitle'   => 'Klare Signale für Smart Bidding und Budget',
 		'ceoText'    => 'Statt Seitenaufrufe oder Scrolltiefe zu belohnen, lernt der Google-Ads-Algorithmus ausschließlich auf maximal drei geschäftskritische Haupt-Conversions.',
-		'ceoCheck'   => 'Garantiert: scharfe Grenze bis Stufe 1 abgedeckt',
+		'ceoCheck'   => 'Im Grundpreis enthalten',
 		'techTitle'  => 'Trennung von GA4-Key-Events & Ads-Bidding-Zielen',
 		'techText'   => 'Sauberes Mapping von generate_lead Parametern in GA4 ohne Redundanz-Import in Ads. Native Ads Conversion Tags inkl. Conversion Linker, Zählweise „One“.',
 		'techCode'   => "GA4 Key Event: generate_lead (Analysis)\nAds Primary Goal: Anfrage_Tracking (Count: One)\nAds Micro Actions: Secondary (No Bidding)",
@@ -510,7 +510,7 @@ get_header();
 				<div class="ga4-arch-head">
 					<div>
 						<p class="mono stempelfarbe">End-to-End Datenfluss · Entscheider &amp; Technik</p>
-						<h2 class="kopf">Vom Klick bis zur sauberen Conversion — jeder Schritt prüfbar.</h2>
+						<h2 class="kopf">Vom Klick bis zur Anfrage. Jeder Schritt ist prüfbar.</h2>
 					</div>
 					<div class="ga4-view-switch" role="tablist" aria-label="Erklärungsperspektive umschalten">
 						<button type="button" role="tab" aria-selected="true" class="is-active" data-arch-view="ceo">Geschäftsführer-Sicht</button>

@@ -959,6 +959,15 @@ function hu_credit_sentence( $finding_price ) {
 }
 
 /**
+ * Credit sentence for the Übernahme-Check, including the maintenance exception.
+ *
+ * @return string
+ */
+function hu_takeover_credit_sentence() {
+	return sprintf( 'Buchen Sie danach die Wartung, rechne ich den Check voll an. Dasselbe gilt für ein Folgeprojekt ab %1$s netto innerhalb von %2$d Tagen.', hu_credit_threshold( HU_FREELANCER_TAKEOVER_CHECK_PRICE ), HU_CREDIT_WINDOW_DAYS );
+}
+
+/**
  * Display all development contingents of the freelancer route as one phrase.
  *
  * Ein Satzbaustein aus allen Stufen, damit keine Oberfläche eine Stufe

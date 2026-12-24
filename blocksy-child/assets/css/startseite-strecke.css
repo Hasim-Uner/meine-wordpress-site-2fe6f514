@@ -1209,11 +1209,28 @@
 .st[data-st-final] .st-saeulen__text { font-size: var(--grad-text); line-height: 1.55; color: var(--grau); }
 .st[data-st-final] .st-saeulen__preis { font-family: var(--mono); font-size: var(--mono-l); line-height: 1.5; font-variant-numeric: tabular-nums; color: var(--tinte); }
 .st[data-st-final] .st-saeulen .st-link { justify-self: start; padding-block: var(--s0); font-size: var(--mono-l); }
-.st[data-st-final] .st-saeulen__weiter { margin-top: var(--s5); }
 @media (min-width: 900px) {
   .st[data-st-final] .st-saeulen { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: var(--s4); row-gap: 0; }
   .st[data-st-final] .st-saeulen li { grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--s1); }
 }
+/* Drei kurze Einstiege unter den Leistungen, leiser als die Leistungen selbst. */
+.st[data-st-final] .st-einstiege-kurz { display: grid; gap: var(--s3); list-style: none; margin: var(--s4) 0 0; padding: 0; }
+.st[data-st-final] .st-einstiege-kurz li { display: grid; align-content: start; gap: var(--s1); padding-top: var(--s2); border-top: 1px solid var(--haar); }
+.st[data-st-final] .st-einstiege-kurz .st-h3 { margin: 0; font-size: var(--grad-text); }
+.st[data-st-final] .st-einstiege-kurz p { font-size: var(--grad-klein); line-height: 1.55; color: var(--grau); }
+.st[data-st-final] .st-einstiege-kurz .st-link { justify-self: start; padding-block: var(--s0); font-size: var(--mono-l); }
+@media (min-width: 900px) {
+  .st[data-st-final] .st-einstiege-kurz { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); column-gap: var(--s4); row-gap: 0; }
+  .st[data-st-final] .st-einstiege-kurz li { grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--s1); }
+}
+/* Angebotsliste zum Aufklappen, gleiche Mechanik wie die Stationen. */
+.st[data-st-final] .st-preisliste { margin-top: var(--s4); border-top: 1px solid var(--tinte); }
+.st[data-st-final] .st-preisliste > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-height: 56px; font-weight: 600; cursor: pointer; list-style: none; }
+.st[data-st-final] .st-preisliste > summary::-webkit-details-marker { display: none; }
+.st[data-st-final] .st-preisliste > summary::after { content: '+'; font-family: var(--mono); font-size: 1.4rem; font-weight: 400; color: var(--stempel); }
+.st[data-st-final] .st-preisliste[open] > summary::after { content: '−'; }
+.st[data-st-final] .st-preisliste > summary:focus-visible { outline: 2px solid var(--stempel); outline-offset: 2px; }
+.st[data-st-final] .st-preisliste .st-angebote { margin-top: var(--s2); }
 .st[data-st-final] .st-angebote { margin-top: var(--s4); }
 /* Zwei Ausgangslagen: die Marke traegt den Stempel, die zweite Gruppe beginnt
    wieder auf der Tintenlinie, damit der Wechsel ohne Ueberschrift lesbar ist. */
@@ -1359,7 +1376,6 @@
 /* 01 Homepage-Hero: Angebot, Projektbeleg, Person und Spezialwege. */
 .st[data-st-final] .st-hero--messflaeche .st-hero__kopfzeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s0) var(--s3); margin-bottom: var(--s3); }
 .st[data-st-final] .st-hero--messflaeche .st-klein-label { letter-spacing: .06em; }
-.st[data-st-final] .st-hero--messflaeche .st-hero__preis { color: var(--stempel); min-height: 24px; }
 .st[data-st-final] .st-hero--messflaeche .st-hero__titel { position: relative; container-type: inline-size; }
 .st[data-st-final] .st-hero--messflaeche .st-hero__h1 { margin: 0; max-inline-size: none; line-height: .95; font-weight: 500; }
 .st .st-hero--messflaeche .st-messzeile:nth-child(2) .st-messwort { transition-delay: 70ms; }
@@ -1578,15 +1594,6 @@
 }
 
 /* 01 Hero */
-.st[data-st-home] .st-hero__preis {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border: 1px solid color-mix(in srgb, var(--stempel) 42%, transparent);
-  border-radius: var(--r1);
-  background: color-mix(in srgb, var(--stempel) 8%, transparent);
-}
-
 .st[data-st-home] .st-hero--messflaeche .st-hero__meta {
   padding: var(--s1);
   background: color-mix(in srgb, var(--tinte) 4%, transparent);

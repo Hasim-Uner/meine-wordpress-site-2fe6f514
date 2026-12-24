@@ -36,7 +36,7 @@ get_header();
 			<p class="gegenstand" id="takeover-offer-title">Der Einstieg: Übernahme-Check</p>
 			<p class="uebernahme-preis"><strong class="zahl"><?php echo esc_html( $price ); ?></strong><span>netto · einmalig</span></p>
 			<p>Schriftlicher Befund mit Prioritäten und Festpreis für den nächsten Schritt.</p>
-			<p>Bei Beauftragung des Folgeprojekts wird der Check verrechnet.</p>
+			<p><?php echo esc_html( hu_takeover_credit_sentence() ); ?></p>
 			<a class="tun" href="<?php echo esc_url( $request_url ); ?>" data-track-action="takeover_request_hero" data-track-category="lead_gen" data-track-section="takeover_intro">Übernahme-Check anfragen <span aria-hidden="true">→</span></a>
 			<p class="uebernahme-hinweis">Die Anfrage ist unverbindlich. Der kostenpflichtige Check beginnt erst nach Beauftragung.</p>
 		</aside>
@@ -115,7 +115,7 @@ get_header();
 				<p>Schicken Sie mir die Adresse und beschreiben Sie kurz, was gerade liegen bleibt. Ich antworte <?php echo esc_html( hu_response_promise( 'window' ) ); ?> auf Ihre Anfrage. Umfang und Termin des Checks klären wir danach.</p>
 			</div>
 			<div class="uebernahme-aktionen">
-				<p><strong>Übernahme-Check: <?php echo esc_html( $price ); ?> netto.</strong> Bei Beauftragung des Folgeprojekts verrechnet.</p>
+				<p><strong>Übernahme-Check: <?php echo esc_html( $price ); ?> netto.</strong> <?php echo esc_html( hu_takeover_credit_sentence() ); ?></p>
 				<a class="tun" href="<?php echo esc_url( $request_url ); ?>" data-track-action="takeover_request_close" data-track-category="lead_gen" data-track-section="takeover_close">Übernahme-Check anfragen <span aria-hidden="true">→</span></a>
 				<p class="uebernahme-hinweis">Unverbindliche Anfrage, keine kostenpflichtige Buchung.</p>
 				<a class="textlink" href="<?php echo esc_url( $routes['whitelabel'] ); ?>" data-track-action="takeover_agency_collaboration" data-track-category="navigation" data-track-section="takeover_close">Sie suchen Unterstützung für Ihre Agentur? <span aria-hidden="true">→</span></a>

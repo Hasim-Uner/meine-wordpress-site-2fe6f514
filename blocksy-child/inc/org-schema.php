@@ -766,7 +766,7 @@ function hu_get_wordpress_takeover_service_definition() {
             [
                 '@type'              => 'Offer',
                 'name'               => 'WordPress-Übernahme-Check',
-                'description'        => 'Prüfung und schriftlicher Befund. Bei Beauftragung des Folgeprojekts verrechnet. Reparaturen, Migrationen und neue Seiten separat.',
+                'description'        => 'Prüfung und schriftlicher Befund. ' . hu_takeover_credit_sentence() . ' Reparaturen, Migrationen und neue Seiten separat.',
                 'price'              => HU_FREELANCER_TAKEOVER_CHECK_PRICE,
                 'priceCurrency'      => 'EUR',
                 'priceSpecification' => [

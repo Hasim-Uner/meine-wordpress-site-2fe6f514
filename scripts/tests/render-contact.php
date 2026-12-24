@@ -14,6 +14,7 @@ $_GET = ( $argv[1] ?? '' ) === 'assessment' ? [ 'focus' => 'ersteinschaetzung' ]
 if ( ( $argv[1] ?? '' ) === 'project' ) unset( $_GET['focus'] );
 if ( ( $argv[1] ?? '' ) === 'landingpage' ) $_GET['focus'] = 'landingpage';
 if ( ( $argv[1] ?? '' ) === 'takeover' ) $_GET['focus'] = 'takeover';
+if ( ( $argv[1] ?? '' ) === 'kampagnen' ) $_GET['focus'] = 'kampagnen';
 if ( ( $argv[1] ?? '' ) === 'seo' ) $_GET['focus'] = 'seo';
 if ( ( $argv[1] ?? '' ) === 'meta_ads_betreuung' ) $_GET['focus'] = 'meta_ads_betreuung';
 if ( in_array( $argv[1] ?? '', [ 'website', 'energy', 'sofortkontakt', 'woocommerce' ], true ) ) {

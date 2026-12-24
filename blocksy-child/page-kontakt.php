@@ -63,7 +63,7 @@ if ( '' === $requested_type && isset( $focus_options[ $requested_focus ] ) ) {
 
 $selected_focus = '';
 if ( 'project' === $selected_type ) {
-	// Sechs Vorhaben statt einzelner Themen (nexus_get_contact_project_focus_groups()).
+	// Feste Vorhaben statt einzelner Themen (nexus_get_contact_project_focus_groups()).
 	// Ein früherer ?focus=-Schlüssel wählt seine Gruppe vor. Gilt er für
 	// Projekte, sendet die Option weiter genau diesen Schlüssel: Texte,
 	// Website-/Solar-Umfang, Mail- und CRM-Label bleiben wie bisher. Sonst
@@ -186,6 +186,11 @@ if ( 'website' === $selected_focus ) {
 	$hero_title = 'Ihre Meta-Kampagnen besprechen.';
 	$message_step_title = 'Was läuft heute in Ihrem Werbekonto?';
 	$show_budget_field  = false;
+} elseif ( 'kampagnen' === $selected_focus ) {
+	// Auch hier zaehlt das Werbebudget, nicht der Budgetrahmen eines Projekts.
+	$hero_title = 'Ihre Werbung betreuen lassen.';
+	$message_step_title = 'Was soll Ihre Werbung besser machen?';
+	$show_budget_field  = false;
 } elseif ( 'tracking' === $selected_focus && 'project' === $selected_type ) {
 	$hero_title = 'Ihr Tracking-Projekt.';
 	$message_step_title = 'Was soll gemessen oder bereinigt werden?';
@@ -205,6 +210,7 @@ if ( 'project' === $selected_type && isset( $project_focus_copy[ $selected_focus
 // Versuch Ersteinschätzung (/kontakt/?focus=ersteinschaetzung). Den Typ gibt
 // es nur bei eingeschaltetem Schalter; alle Texte kommen aus dem Kanon.
 $is_first_assessment = function_exists( 'nexus_is_first_assessment_request' ) && nexus_is_first_assessment_request( $selected_type );
+$asks_ad_budget      = 'project' === $selected_type && in_array( $selected_focus, [ 'kampagnen', 'meta_ads_betreuung' ], true );
 $is_offer_focus      = 'project' === $selected_type && in_array( $selected_focus, nexus_get_contact_offer_focus_keys(), true );
 if ( $is_first_assessment ) {
 	$hero_title   = hu_first_assessment_text( 'title' );
@@ -219,7 +225,7 @@ if ( $is_first_assessment ) {
 } elseif ( $is_question ) {
 	$after_text = 'Ich antworte Ihnen persönlich ' . $response_window . '.';
 } else {
-	$after_text = 'Ich bin Haşim Üner und antworte Ihnen persönlich ' . $response_window . '. Die Anfrage ist unverbindlich.';
+	$after_text = 'Ich bin Haşim Üner und lese jede Anfrage selbst. Sie bekommen ' . $response_window . ' eine Einschätzung oder gezielte Rückfragen. Wenn ich nicht der Richtige bin, sage ich Ihnen das.';
 }
 
 // URL aus dem Feld der Startseite (?url=…). "beispiel.de" ohne Schema wird
@@ -258,6 +264,7 @@ $topic_cards = [
 	'website'                    => [ 'Website & WordPress', 'Neubau oder Relaunch' ],
 	'landingpage_anfragestrecke' => [ 'Mehr Anfragen', 'Landingpage, Formular oder CRM' ],
 	'tracking'                   => [ 'Tracking & Messung', 'Anfragen und Kampagnen messen' ],
+	'kampagnen'                  => [ 'Werbung betreuen lassen', 'Google Ads und Meta' ],
 	'implementation_scope'       => [ 'Bestehende Website', 'Übernahme, Wartung oder Ausbau' ],
 	'energy'                     => [ 'Solar & Wärmepumpe', 'Eigene Anfragen gewinnen' ],
 	'analyse_sonstiges'          => [ 'Noch nicht sicher', 'Ihr Anliegen in eigenen Worten' ],
@@ -266,6 +273,7 @@ $topic_tones = [
 	'website'                    => 'bau',
 	'landingpage_anfragestrecke' => 'vertrieb',
 	'tracking'                   => 'messung',
+	'kampagnen'                  => 'vertrieb',
 	'implementation_scope'       => 'qualitaet',
 	'energy'                     => 'bau',
 	'analyse_sonstiges'          => 'qualitaet',
@@ -462,7 +470,7 @@ $topic_tones = [
 								<input id="contact-website" name="website_url" type="url" autocomplete="url" inputmode="url" placeholder="<?php echo esc_attr( $website_placeholder ); ?>" value="<?php echo esc_attr( $prefill_url ); ?>" aria-describedby="contact-website-error">
 								<p class="contact-field__error is-hidden" id="contact-website-error" aria-live="polite"></p>
 							</div>
-							<?php if ( $is_offer_focus ) : ?>
+							<?php if ( $asks_ad_budget ) : ?>
 							<div class="contact-field" data-contact-field="ad_budget">
 								<label for="contact-ad-budget">Monatliches Werbebudget <span>optional</span></label>
 								<select id="contact-ad-budget" name="ad_budget" aria-describedby="contact-ad_budget-error">

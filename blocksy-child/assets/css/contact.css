@@ -339,6 +339,11 @@
     gap: var(--s1);
 }
 
+/* Ungerade Anzahl: Die letzte Kachel fuellt die Zeile statt allein zu stehen. */
+.contact-page .contact-choice:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
 .contact-page .contact-choice {
     display: flex;
     align-items: center;

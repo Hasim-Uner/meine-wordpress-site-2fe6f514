@@ -576,7 +576,7 @@ for (const [focus, label, help, submitLabel, focusLabel] of [
 
 }
 
-test('unscoped project intake offers six Vorhaben and switches their copy', async ({ page }) => {
+test('unscoped project intake offers seven Vorhaben and switches their copy', async ({ page }) => {
   await page.route('**/*', route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: contactHtml('project') }));
   await page.goto('https://example.test/kontakt/?type=project');
   await page.evaluate(() => { window.NexusContactConfig = { restEndpoint: '/wp-json/nexus/v1/contact-request' }; });
@@ -585,6 +585,7 @@ test('unscoped project intake offers six Vorhaben and switches their copy', asyn
     ['website', 'Website oder Relaunch'],
     ['landingpage_anfragestrecke', 'Landingpage oder Anfragestrecke'],
     ['tracking', 'Tracking und Messung'],
+    ['kampagnen', 'Google Ads oder Meta betreuen lassen'],
     ['implementation_scope', 'Bestehende Website übernehmen, warten, weiterentwickeln'],
     ['energy', 'Anfragesystem Solar und Wärmepumpe'],
     ['analyse_sonstiges', 'Analyse oder etwas anderes'],
@@ -599,6 +600,7 @@ test('unscoped project intake offers six Vorhaben and switches their copy', asyn
   for (const [focus, label, submitLabel] of [
     ['landingpage_anfragestrecke', 'Kurzbeschreibung', 'Projekt anfragen'],
     ['tracking', 'Website, Messziel und aktuelles Setup', 'Tracking anfragen'],
+    ['kampagnen', 'Angebot, laufende Werbung und Ziel', 'Betreuung anfragen'],
     ['implementation_scope', 'Kurzbeschreibung', 'Projekt anfragen'],
     ['energy', 'Zielgebiet, Anfragequellen und Start', 'Anfragesystem anfragen'],
     ['analyse_sonstiges', 'Kurzbeschreibung', 'Projekt anfragen'],
@@ -755,6 +757,18 @@ test('meta ads betreuung entry: visible offer, own budget field, server error, t
   for (const mail of accepted.mails) expect(mail.body).toContain('Meta-Ads-Betreuung für PV-Betriebe');
   expect(events.filter(name => name === 'form_validation_error').length).toBeGreaterThan(0);
   expect(events.filter(name => name === 'form_submitted')).toHaveLength(1);
+});
+
+test('performance page link preselects Kampagnen and asks for the ad budget', async ({ page }) => {
+  await page.route('**/*', route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: contactHtml('kampagnen') }));
+  await page.goto('https://example.test/kontakt/?type=project&focus=kampagnen');
+  await page.evaluate(() => { window.NexusContactConfig = { restEndpoint: '/wp-json/nexus/v1/contact-request' }; });
+  for (const file of ['nexus-core.js', 'contact.js']) await page.addScriptTag({ path: js(file) });
+  await expect(page.locator('h1')).toHaveText('Ihre Werbung betreuen lassen.');
+  await expect(page.locator('[name="focus"]')).toHaveValue('kampagnen');
+  await expect(page.locator('[name="ad_budget"]')).toHaveCount(1);
+  await expect(page.locator('[name="budget"]')).toHaveCount(0);
+  await expect(page.locator('[data-contact-submit]')).toHaveText('Betreuung anfragen');
 });
 
 test('WooCommerce shop URL preselects the shop focus and submits', async ({ page }) => {
