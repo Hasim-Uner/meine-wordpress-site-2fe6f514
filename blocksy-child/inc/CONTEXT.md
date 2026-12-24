@@ -5,6 +5,7 @@ Scope: `blocksy-child/inc/*.php`
 ## Module Buckets
 
 - Bootstrap and helpers: `helpers.php`, `enqueue.php`, `menu-setup.php`
+- Streckenplan und Leselinie der Verkaufsseiten (Routenliste): `weg.php`
 - SEO and schema: `seo-meta.php`, `org-schema.php`, `llms-txt.php`, `seo-cockpit/seo-cockpit-indexnow.php`
 - Funnel and CRM: `review-crm.php`, `crm.php`, `blog-notify.php`, `mail.php`
 - Routing and doors: `commercial-routing.php` (routes, navigation contracts), `funnel-doors.php` (six doors, mode and way per request for header and footer)

@@ -181,6 +181,14 @@ Template lädt die Datei selbst, wie `navigation-ecosystem.css`.
 
 Das `.hu-hp`-Kit bleibt nur für die noch davon abhängigen Case-/WOW-Oberflächen. Die aktuelle Startseite verwendet es nicht mehr. Es ist ein Migrationsbestand, kein zweiter globaler Core.
 
+### Der Weg: `weg.css`, `weg.js`, `inc/weg.php`
+
+Gemeinsamer Rahmen der Verkaufsseiten: Streckenplan unter dem Kopf (sechs Stationen vom Klick bis zum Auftrag, der Abschnitt der Seite ist gefüllt) und Leselinie am linken Rand, die an der Anfrage endet. Eine Seite kommt dazu, indem ihre Route in `hu_weg_routen()` eine Zeile bekommt. Damit erhält sie die Body-Klasse `hu-weg`; Plan, Stylesheet und Skript folgen daraus, Templates bleiben unberührt.
+
+- `weg.css` lädt nach den Routen-Stylesheets und enthält nur Tokens, keine Farbwerte. Token-Umlenkungen für `.hu-weg` (Etiketten in Satzschrift ab 13 px, Papier-Palette der Agenturseite) stehen in `system.css`.
+- Der Plan ist reines HTML und ohne JavaScript vollständig. `weg.js` ergänzt Leselinie, einmaliges Signal und das Zeichnen von Linien und Balken. Text wartet nie auf eine Bewegung; bei `prefers-reduced-motion` steht alles im Endzustand.
+- Routen außerhalb der Liste laden nichts davon und bleiben unverändert.
+
 ## 5. Route-CSS-Vertrag
 
 Route-CSS soll enthalten:
