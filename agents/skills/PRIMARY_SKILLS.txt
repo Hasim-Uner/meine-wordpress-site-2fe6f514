@@ -9,4 +9,5 @@ conversion-architecture
 wordpress-growth-architecture
 performance-marketing
 deploy-qa
+site-operations
 revenue-learning-loop

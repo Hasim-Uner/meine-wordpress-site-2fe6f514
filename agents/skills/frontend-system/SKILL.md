@@ -21,4 +21,11 @@ Hard rules:
 - No React/Vue/Angular/component libraries unless explicitly requested.
 - Open only task-matching guidance/references.
 
+Done means, because these broke most often:
+- 320, 390 and 1440 px without horizontal overflow, also with text at 200 % and after every
+  entrance animation has finished.
+- Route CSS does not redefine a core token of `system.css`; new literal colours or radii use
+  tokens. After a cleanup lower the baseline: `python3 scripts/audit-css-values.py --write-baseline`.
+- A changed label, count or price is changed in its browser check in the same commit.
+
 Deliver the UI change and its final `npm run check` result. For runtime changes, the theme build in that run covers CSS ownership, legacy tokens and literal values.

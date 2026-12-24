@@ -33,15 +33,16 @@ Reach specialists through their primary.
 
 - `agent-system-maintenance` — agent instructions, skill routing, context efficiency, skill tests.
 - `frontend-system` — HTML, CSS, JS, accessibility, browser APIs, UI craft, motion.
-- `seo-intelligence` — SEO triage, live QA, drift, internal links.
+- `seo-intelligence` — SEO triage, live QA, drift, internal links, adding or retiring routes.
 - `seo-cockpit-dev` — SEO output, IndexNow and the retired SEO Cockpit migration.
 - `editorial-seo` — blog/archive/article UX, cornerstone content and editorial internal links.
 - `conversion-copy` — buyer research, teardown, sales copy, iterative copy improvement.
-- `offer-funnel-intelligence` — offer, proof, qualification, Marktcheck, funnel economics, retired-offer boundary.
+- `offer-funnel-intelligence` — offer, price changes, proof, qualification, Marktcheck, funnel economics, retired-offer boundary.
 - `conversion-architecture` — page CRO, route review, campaign landing pages.
-- `wordpress-growth-architecture` — forms, lead routing, REST, CRM.
+- `wordpress-growth-architecture` — forms, lead routing, REST, CRM, protected client previews.
 - `performance-marketing` — cross-site SEO/CRO/tracking audit and Core Web Vitals.
-- `deploy-qa` — release smoke, registries, navigation migration and release gates.
+- `deploy-qa` — release smoke, red CI, registries, navigation migration and release gates.
+- `site-operations` — live state, red deploy, missing inquiries, rollback, post-merge check.
 - `revenue-learning-loop` — post-release evidence, KPI learning, keep/revert decisions.
 
 ## Working with the repo
@@ -86,7 +87,8 @@ Exact wording and route behavior live in the canonical sources.
 ## Validation
 
 Run `npm run check` once on the final diff (`-- --plan` previews, `-- --full` runs all).
-Unknown paths select all checks. Before push or PR include `npm run lint:architecture`,
+Unknown paths select all checks. If the doctor rejects the toolchain (cloud containers),
+run `bash agents/skills/deploy-qa/scripts/local-check.sh`; a version note is no reason to skip. Before push or PR include `npm run lint:architecture`,
 `npm run lint:php` and skill-specific CI checks. Fix failures from their output.
 
 ## Git / deploy

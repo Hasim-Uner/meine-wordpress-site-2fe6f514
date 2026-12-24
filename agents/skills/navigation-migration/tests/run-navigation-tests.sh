@@ -1,24 +1,35 @@
 #!/usr/bin/env bash
+# The checklist must render the live contract. Labels and order are asserted once,
+# in scripts/tests/navigation-contract.php; repeating them here broke this suite
+# with every relabelled footer link.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd -P)"
 cd "$ROOT"
-
-# The checklist must render the contract, not a hand-kept list.
 output="$(bash agents/skills/navigation-migration/scripts/print-checklist.sh)"
-grep -q '^- Referenzen -> /referenzen/ \[nav_header_results\]$' <<<"$output"
-grep -q '^- Website & WordPress: .*WordPress-Wartung /wordpress-wartung/' <<<"$output"
-grep -q '^- Messung & Conversion: Conversion-Tracking /ga4-tracking-setup/.*Server-Side Tracking /server-side-tracking-b2b/' <<<"$output"
-grep -q '^- Impressum /impressum/, Datenschutz /datenschutz/$' <<<"$output"
-grep -q '^- Profil & Belege: Über mich /hasim-uener/, Referenzen /referenzen/, PV-Fallstudie /case-study-solar-leadgenerierung/, Blog /blog/, Glossar /glossar/$' <<<"$output"
-grep -q '^- Solar & Wärmepumpe: Eigenes Anfragesystem /solar-waermepumpen-leadgenerierung/, Meta Ads für PV-Betriebe /meta-ads-solar-betreuung/$' <<<"$output"
-if grep -Eq 'ergebnisse/' <<<"$output"; then
-  echo 'checklist lists a retired target' >&2
-  exit 1
-fi
-# This generic-context checklist keeps the specialised Marktcheck off global navigation.
-if grep -q '#marktcheck' <<<"$output"; then
-  echo 'checklist lists a specialised Marktcheck target in global navigation' >&2
-  exit 1
-fi
-
-php scripts/tests/navigation-contract.php >/dev/null
+CHECKLIST="$output" php -r '
+require "scripts/tests/navigation-harness.php";
+nav_test_use_context( "imprint" );
+$footer = hu_get_site_footer_navigation_contract();
+$items  = array_merge( hu_get_primary_navigation_contract(), ...array_column( $footer["directory"], "items" ), ...[ $footer["legal"] ] );
+$text   = (string) getenv( "CHECKLIST" );
+$missing = 0;
+foreach ( $items as $item ) {
+	$path = (string) parse_url( $item["url"], PHP_URL_PATH );
+	foreach ( [ $item["label"], $path ] as $needle ) {
+		if ( false === strpos( $text, $needle ) ) {
+			fwrite( STDERR, "FAIL checklist lacks contract entry: {$item["label"]} ({$needle})\n" );
+			++$missing;
+		}
+	}
+}
+// The specialised Marktcheck stays off the global navigation.
+if ( false !== strpos( $text, "#marktcheck" ) ) {
+	fwrite( STDERR, "FAIL checklist lists a Marktcheck target in the global navigation\n" );
+	++$missing;
+}
+if ( count( $items ) < 10 ) {
+	fwrite( STDERR, "FAIL contract returned too few entries to prove anything\n" );
+	++$missing;
+}
+exit( $missing ? 1 : 0 );
+'

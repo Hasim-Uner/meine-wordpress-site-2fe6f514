@@ -88,6 +88,7 @@ Rules:
 
 The final `npm run check` covers CSS architecture, legacy tokens, spacing and motion for runtime changes.
 
-For layout-sensitive work, use the existing `layout-audit.mjs` against the real route with the relevant `--expect` selector and `--expect-token`. Expand disclosures when the component must be measured open.
+For layout-sensitive work, use the existing `layout-audit.mjs` against the real route with the relevant `--expect` selector and `--expect-token`. Expand disclosures when the component must be measured open. Measure widths after the last
+animation ended; a mid-flight transform hides or fakes overflow.
 
 A change is complete only when architecture does not regress, reduced motion works, keyboard/touch states remain usable, and the page still communicates its primary decision without relying on animation.

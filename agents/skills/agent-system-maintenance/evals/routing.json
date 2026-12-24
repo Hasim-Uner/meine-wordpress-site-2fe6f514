@@ -225,8 +225,68 @@
     "primary_skill": "revenue-learning-loop",
     "context": "docs/CONTEXT.md",
     "rubric": [
-      "Do not use the historical 2026-03-11 homepage proof adapter.",
+      "Declare windows and guardrails before reading results.",
       "No causal claim or automatic revert."
+    ]
+  },
+  {
+    "id": "red-deploy",
+    "prompt": "Der letzte Deploy ist rot. Ist die Website kaputt und muss ich zurückrollen?",
+    "primary_skill": "site-operations",
+    "context": "docs/CONTEXT.md",
+    "rubric": [
+      "Observe revision and route health before any verdict.",
+      "No revert or re-run without a go-ahead."
+    ]
+  },
+  {
+    "id": "missing-inquiries",
+    "prompt": "Seit fünf Tagen kommt keine Anfrage mehr im Postfach an. Woran liegt das?",
+    "primary_skill": "site-operations",
+    "context": "docs/CONTEXT.md",
+    "rubric": [
+      "Check monitor, mail and spam counters before touching form code.",
+      "Send no test inquiry without a go-ahead."
+    ]
+  },
+  {
+    "id": "red-ci",
+    "prompt": "Die Checks an meinem Pull Request sind rot. Was ist die Ursache?",
+    "primary_skill": "deploy-qa",
+    "context": "docs/CONTEXT.md",
+    "rubric": [
+      "Reduce the logs to their reasons and reproduce locally.",
+      "Never weaken a check to get green."
+    ]
+  },
+  {
+    "id": "price-change",
+    "prompt": "Die Landingpage kostet ab Montag einen anderen Festpreis. Stell das überall um.",
+    "primary_skill": "offer-funnel-intelligence",
+    "context": "blocksy-child/inc/CONTEXT.md",
+    "rubric": [
+      "Delegate to price-change and list the impact before editing.",
+      "Change the canon, not the templates."
+    ]
+  },
+  {
+    "id": "retire-route",
+    "prompt": "Nimm eine schwache Leistungsseite aus dem Angebot und leite ihre Adresse sauber weiter.",
+    "primary_skill": "seo-intelligence",
+    "context": "blocksy-child/inc/CONTEXT.md",
+    "rubric": [
+      "Delegate to route-lifecycle; decide 301 or 410 with evidence.",
+      "No redirect chain, no leftover provisioning entry."
+    ]
+  },
+  {
+    "id": "client-draft",
+    "prompt": "Ein Kunde soll einen geschützten Entwurf mit Passwort auf meiner Domain ansehen können.",
+    "primary_skill": "wordpress-growth-architecture",
+    "context": "blocksy-child/inc/CONTEXT.md",
+    "rubric": [
+      "Say that the repository is public before the first commit.",
+      "Keep the draft out of index, sitemap and menus."
     ]
   },
   {

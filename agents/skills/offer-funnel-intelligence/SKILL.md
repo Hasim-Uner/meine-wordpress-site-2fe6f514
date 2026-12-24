@@ -1,6 +1,6 @@
 ---
 name: offer-funnel-intelligence
-description: "Diagnose offer clarity, proof, qualification and sales handoff when the question is whether a funnel attracts qualified, closeable inquiries."
+description: "Diagnose offer clarity, proof, qualification and sales handoff when the question is whether a funnel attracts qualified, closeable inquiries; change a released price or package."
 ---
 
 # Offer Funnel Intelligence
@@ -19,6 +19,7 @@ Assess buyer fit, offer value and sales quality using the route's actual role.
   show all ten scores; below 60/100 (heuristic, no proven conversion effect) recommends
   pausing paid traffic until P0s are fixed.
   This does not authorize external changes.
+- Released change of a price, scope or term → `price-change`.
 - Focused offer questions: inspect only the relevant diagnosis dimensions and files.
 - Use [report](references/report.md) for the full report and implementation handoff.
 

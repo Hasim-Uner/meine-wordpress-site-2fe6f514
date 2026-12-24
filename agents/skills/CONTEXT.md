@@ -34,22 +34,22 @@ Primary routes: see `AGENTS.md` Skill routing. This file only holds the delegati
 | --- | --- |
 | `agent-system-maintenance` | no mandatory delegate |
 | `frontend-system` | `b2b-design-system`, `modern-web-guidance`, `emil-design-eng`, `animate`, `review-animations`, `improve-animations` |
-| `seo-intelligence` | `seo-agent`, `seo-live-qa`, `seo-drift`, `internal-linking-audit` |
+| `seo-intelligence` | `seo-agent`, `seo-live-qa`, `seo-drift`, `internal-linking-audit`, `route-lifecycle` |
 | `seo-cockpit-dev` | no mandatory delegate |
 | `editorial-seo` | `blog-seo-ux-optimizer`, `pillar-cornerstone-writer`; `internal-linking-audit`, `modern-web-guidance` when the subtask needs them |
 | `conversion-copy` | `buyer-research`, `seo-conversion-copywriting`, `conversion-copy-loop`, `copy-anatomy`, `channel-copy` |
-| `offer-funnel-intelligence` | `buyer-research`, `modern-web-guidance` when the subtask needs them |
-| `conversion-architecture` | `wordpress-cro-content-design-audit`, `route-conversion-review`, `landing-page-builder`, `homepage-proof-monitoring` |
-| `wordpress-growth-architecture` | `b2b-design-system` for included UI craft |
+| `offer-funnel-intelligence` | `price-change`; `buyer-research`, `modern-web-guidance` when the subtask needs them |
+| `conversion-architecture` | `wordpress-cro-content-design-audit`, `route-conversion-review`, `landing-page-builder`, `route-lifecycle` |
+| `wordpress-growth-architecture` | `client-preview`; `b2b-design-system` for included UI craft |
 | `performance-marketing` | `page-speed-audit` |
 | `deploy-qa` | `pre-deploy-smoke`, `registry-release-qa`, `navigation-migration` |
+| `site-operations` | no mandatory delegate |
 | `revenue-learning-loop` | no mandatory delegate |
 
 ## Specialist-only notes
 
 - `emil-design-eng`, `animate`, `review-animations`, `improve-animations` are vendored from `emilkowalski/skills` (MIT). Keep them unchanged and refresh from upstream when needed.
 - `modern-web-guidance` remains a versioned specialist reference. Retrieve only task-matching guidance; never load its guide tree wholesale.
-- `homepage-proof-monitoring` is a pre/post-release proof helper; final KPI decisions belong to `revenue-learning-loop`.
 
 ## Writing skills
 
@@ -57,6 +57,10 @@ A skill states its goal, completion criteria, hard constraints and deliverable, 
 leaves the path to the agent. Use one end-of-workflow check (ideally a script) instead
 of verification after each step. Reach for model effort or a time budget before adding
 instructions. Delegation to subagents is a judgment call, never a required step.
+
+A guard may state a fact once. A skill suite that repeats labels, counts or amounts
+from `scripts/tests/` breaks on every content change without finding anything; assert
+the structure and read the values from the source.
 
 Validation follows `AGENTS.md` Validation. Routing evaluations use
 `agent-system-maintenance/references/benchmark.md`.
