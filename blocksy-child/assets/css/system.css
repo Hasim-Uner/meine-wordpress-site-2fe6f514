@@ -77,6 +77,10 @@
   --agentur-akzent-hell: #e8834f;
   --agentur-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
+  /* Dunkler Grund und Akzent der .tafel fuer Seiten mit Streckenplan. */
+  --weg-nacht: #17140f;
+  --weg-glut: #ef8b4d;
+
   /* ── Messgeraet (Fallstudie). Graphit statt der warmen Tafel:
      neutral, damit der Stempel als einziges Signal leuchtet. Wird in
      e3-case-v2.css lokal auf die Grund-Tokens gelegt. */
@@ -200,8 +204,10 @@ body.nx-custom-header-active {
 }
 
 /* Graphit-Tafel: dieselbe Rolle wie .tafel, neutral statt warm. Traegt das
-   Messgeraet der Fallstudie; die Werte stehen als --geraet-* in :root. */
-.tafel--graphit {
+   Messgeraet der Fallstudie; auf Seiten mit Streckenplan gilt die warme
+   Tafel, damit es nur einen dunklen Grund gibt. Die Werte stehen als
+   --geraet-* in :root. */
+:where(body:not(.hu-weg)) .tafel--graphit {
   --papier: var(--geraet-papier);
   --zone: var(--geraet-zone);
   --zone2: var(--geraet-zone2);
@@ -276,6 +282,29 @@ body.nx-custom-header-active {
   --s5: 4rem;
   --s6: clamp(5rem, 9vw, 8.5rem);
   --r1: 2px;
+}
+
+/* Seiten mit Streckenplan (inc/weg.php, weg.css): eine Schrift fuer
+   Etiketten statt Mono-Versalien, lesbar ab 13 px, und eine gemeinsame
+   Palette. Die lokale Agenturseite gibt dafuer Papier und Holz auf. */
+.hu-weg .doku {
+  --mono: var(--serif);
+  --mono-s: 0.8rem;
+  --mono-m: 0.84rem;
+  --mono-l: 0.92rem;
+  --grad-klein: 0.9rem;
+}
+
+.hu-weg {
+  --agentur-papier: var(--papier);
+  --agentur-papier-2: var(--zone);
+  --agentur-tinte: var(--tinte);
+  --agentur-tinte-2: var(--grau);
+  --agentur-holz: var(--weg-nacht);
+  --agentur-linie: var(--haar);
+  --agentur-akzent: var(--stempel);
+  --agentur-akzent-hell: var(--weg-glut);
+  --agentur-mono: var(--serif);
 }
 
 /* Die font-family muss hier stehen, nicht nur an .doku: style.css setzt
