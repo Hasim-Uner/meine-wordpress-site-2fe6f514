@@ -73,6 +73,67 @@ add_filter( 'wp_sitemaps_posts_query_args', function ( $args, $post_type ) {
 	return $args;
 }, 10, 2 );
 
+// --- 4d. SITEMAP: lastmod für Seiten, deren Inhalt im Theme liegt ---
+/**
+ * Datum der letzten inhaltlichen Änderung je Theme-Seite (Slug => Tag).
+ *
+ * WordPress meldet als lastmod das Speicherdatum im Editor. Bei diesen Seiten
+ * rendert das Theme den Inhalt, das Datum bleibt deshalb stehen. filemtime()
+ * taugt nicht als Ersatz: Jedes Deployment setzt es für alle Dateien neu.
+ *
+ * Nur bei sichtbar geändertem Inhalt, Title, Schema oder Links nachziehen,
+ * nicht bei reinem CSS. Google wertet lastmod nur aus, wenn es stimmt.
+ *
+ * @return array<string, string> Slug => Datum (JJJJ-MM-TT). '' ist die Startseite.
+ */
+function hu_get_template_content_dates(): array {
+	return [
+		''                                   => '2026-12-23',
+		'wordpress-agentur-hannover'         => '2026-12-19',
+		'wordpress-wartung'                  => '2026-12-23',
+		'woocommerce-agentur-hannover'       => '2026-12-19',
+		'webdesign-hannover'                 => '2026-12-19',
+		'kontakt'                            => '2026-12-20',
+		'hasim-uener'                        => '2026-12-20',
+		'whitelabel-retainer'                => '2026-12-20',
+		'performance-marketing'              => '2026-12-20',
+		'landingpage-erstellen-lassen'       => '2026-12-20',
+		'ga4-tracking-setup'                 => '2026-12-09',
+		'server-side-tracking-b2b'           => '2026-12-09',
+		'conversion-optimierung'             => '2026-12-22',
+		'referenzen'                         => '2026-12-16',
+		'solar-waermepumpen-leadgenerierung' => '2026-12-22',
+	];
+}
+
+/**
+ * Hebt lastmod auf das Theme-Datum an, wenn es jünger als das Editordatum ist.
+ *
+ * @param array<string, mixed> $entry Sitemap-Eintrag.
+ * @param WP_Post              $post  Beitrag oder Seite.
+ * @return array<string, mixed>
+ */
+function hu_filter_sitemap_template_lastmod( $entry, $post ) {
+	if ( 'page' !== $post->post_type ) {
+		return $entry;
+	}
+
+	$is_front = (int) get_option( 'page_on_front' ) === (int) $post->ID;
+	$date     = hu_get_template_content_dates()[ $is_front ? '' : $post->post_name ] ?? '';
+
+	if ( '' === $date ) {
+		return $entry;
+	}
+
+	$current = isset( $entry['lastmod'] ) ? substr( (string) $entry['lastmod'], 0, 10 ) : '';
+	if ( $date > $current ) {
+		$entry['lastmod'] = $date;
+	}
+
+	return $entry;
+}
+add_filter( 'wp_sitemaps_posts_entry', 'hu_filter_sitemap_template_lastmod', 10, 2 );
+
 // Entferne die native Users-Sitemap (z.B. /wp-sitemap-users-1.xml).
 // Gründe: die Seite ist eine persönliche Autoren-/User-Seite ("Über mich")
 // und soll nicht als eigenständige Sitemap-Quelle ausgegeben werden.
