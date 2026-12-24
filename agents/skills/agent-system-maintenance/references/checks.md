@@ -23,6 +23,11 @@ forces full validation. Fetch before comparing with an outdated remote ref.
 | Agent contracts, skill sources/discovery | Baseline plus all skill suites | No |
 | Theme, tooling, dependencies, workflows, unknown paths | All existing runtime, browser, PHP-analysis and build gates | Yes |
 
+Independent checks run in parallel, up to four at a time. Browser suites, PHPStan and
+the build header check follow one by one. A failure prints the last 60 log lines and
+the log path locally, the full log in CI. A new check that needs another check's
+output or asserts on timing belongs in `EXCLUSIVE`.
+
 The exact allowlist and check catalog live in `scripts/check.py`. Do not add a
 lightweight exemption without checking consumers and adding a regression case.
 An explicit `--full` broadens validation without making a docs-only diff deployable.
@@ -42,7 +47,7 @@ commands. See `docs/development/TOOLCHAIN.md` for prerequisites and browser limi
 CI installs Node/browser/Composer dependencies only for full checks and also runs
 actionlint. `PHPSTAN_PHAR` may select an existing phar matching the lockfile.
 
-Successful commands print compact status and duration. Failed commands print
-their complete output and make the runner fail. Every command's full log is
+Successful commands print compact status and duration. Any failed
+command makes the runner fail. Every command's full log is
 retained in the printed temporary directory. Passing file/schema checks do not
 measure model quality or token savings.

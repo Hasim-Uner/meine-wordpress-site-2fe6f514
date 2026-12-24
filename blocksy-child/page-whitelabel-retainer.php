@@ -110,7 +110,7 @@ $psi_url           = 'https://pagespeed.web.dev/analysis?url=' . rawurlencode( $
 
 /*
  * Pruefprotokoll: was der Deploy ueber den Live-Stand dieser Seite
- * geschrieben hat (inc/helpers.php, deploy.yml). Nur Werte aus der Datei;
+ * geschrieben hat (inc/helpers-provisioning.php, deploy.yml). Nur Werte aus der Datei;
  * fehlt einer, faellt seine Angabe weg statt geschaetzt zu werden.
  */
 $deploy        = nexus_get_deploy_proof();

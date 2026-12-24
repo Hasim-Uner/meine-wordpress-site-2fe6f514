@@ -89,19 +89,6 @@ function hu_marketcheck_duration_label() {
 }
 
 /**
- * Display value for the visible length of the marketcheck intake.
- *
- * Entry points on other routes make this promise before the visitor ever
- * sees the form. Public copy therefore follows the two rendered screens,
- * not the five internal data groups used by qualification and CRM storage.
- *
- * @return string
- */
-function hu_marketcheck_length_label() {
-	return sprintf( '%d sichtbare Schritte · %s', HU_MARKETCHECK_VISIBLE_STEPS, hu_marketcheck_duration_label() );
-}
-
-/**
  * Display value for the marketcheck reply promise.
  *
  * Gibt die kanonische Antwortzeit aus canon/messaging-canon.php zurueck. Die

@@ -7,11 +7,12 @@ TARGETS=(
   "blocksy-child/page-ergebnisse.php"
   "blocksy-child/page-solar-waermepumpen-leadgenerierung.php"
   "blocksy-child/page-wordpress-agentur.php"
-  "blocksy-child/inc/helpers.php"
+  blocksy-child/inc/helpers*.php
   "blocksy-child/inc/seo-meta.php"
   "blocksy-child/inc/shortcodes.php"
   "blocksy-child/page-whitelabel-retainer.php"
   "docs/architecture/LIVE_STATUS.md"
+  docs/architecture/live-status/*.md
   "docs/architecture/SYSTEM_MAP.md"
 )
 

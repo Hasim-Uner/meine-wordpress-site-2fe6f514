@@ -2,7 +2,10 @@
 
 ## Context
 
-Start with the relevant local context and primary skill (`agents/skills/PRIMARY_SKILLS.txt`).
+Start with `npm run -s context -- <target>`, where the target is a `/route/`, a file or a
+term. It lists template, assets, modules, tests and the matching doc sections with line
+ranges. Read those ranges, not whole canonical docs; `--read` prints them.
+Then use the relevant local context and primary skill (`agents/skills/PRIMARY_SKILLS.txt`).
 Load more only as needed.
 
 - Theme/runtime: `blocksy-child/CONTEXT.md`
@@ -19,9 +22,10 @@ skills. Use account skills only for gaps.
 
 - Public routes / route summaries: `llms.txt`
 - Positioning, brand and public copy: `docs/standards/BRAND_AND_COPY.md`
-- CTA routing: `docs/architecture/CONVERSION_ROUTING.md`
+- CTA routing: `docs/architecture/CONVERSION_ROUTING.md` (rules, route table; details in
+  `conversion-routing/`)
 - SEO ownership: `docs/seo/query-ownership.csv`
-- Live route/runtime status: `docs/architecture/LIVE_STATUS.md`
+- Live route/runtime status: `docs/architecture/LIVE_STATUS.md` (index of `live-status/`)
 - Cross-system dependencies: `docs/architecture/SYSTEM_MAP.md`
 
 Load only sources whose contracts the task touches.
@@ -62,7 +66,8 @@ Reach specialists through their primary.
 ## WordPress/runtime rules
 
 - Deployable runtime is `blocksy-child/`; do not move or rename it.
-- `functions.php` stays a thin bootstrap; modules belong in `inc/`.
+- `functions.php` stays a thin bootstrap; modules belong in `inc/`, new ones under 900 lines.
+  How to split a large one: `blocksy-child/inc/CONTEXT.md`.
 - Canonical/meta/schema/robots logic stays centralized.
 - Use `home_url()` for internal URLs and escape output.
 - Preserve `data-track-*` on conversion surfaces. Confirm before removing hooks.
@@ -86,8 +91,8 @@ Exact wording and route behavior live in the canonical sources.
 ## Validation
 
 Run `npm run check` once on the final diff (`-- --plan` previews, `-- --full` runs all).
-Unknown paths select all checks. Before push or PR include `npm run lint:architecture`,
-`npm run lint:php` and skill-specific CI checks. Fix failures from their output.
+Unknown paths select all checks, architecture, PHP and skill lints included. Do not run
+those separately. Fix failures from the printed log tail; the full log path is next to it.
 
 ## Git / deploy
 
@@ -100,5 +105,6 @@ Unknown paths select all checks. Before push or PR include `npm run lint:archite
 
 ## Update triggers
 
-Update the corresponding Canonical source above when its contract changes.
+Update the corresponding Canonical source above when its contract changes. Replace the
+outdated paragraph instead of appending a dated one.
 Keep repeatable agent workflows in the owning primary or delegated specialist skill.

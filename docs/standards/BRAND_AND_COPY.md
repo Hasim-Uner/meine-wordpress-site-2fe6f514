@@ -173,7 +173,7 @@ Antwortzeit.
 Warum gezählte **Arbeitsstunden** und nicht Kalenderstunden: der Einwand gegen
 eine Stundenangabe war immer, dass sie über ein Wochenende nicht einlösbar ist.
 Das trägt der Zusatz „werktags". `nexus_compute_intake_response_deadline()` in
-`inc/review-crm.php` rechnet nach derselben Regel und liest dieselbe Konstante
+`inc/review-crm-qualification.php` rechnet nach derselben Regel und liest dieselbe Konstante
 (`HU_RESPONSE_HOURS`), damit der berechnete Termin in der Bestätigungsmail und
 die sichtbare Zusage nicht auseinanderlaufen können.
 

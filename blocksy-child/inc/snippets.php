@@ -278,5 +278,5 @@ add_filter( 'login_redirect', function( $redirect_to, $request, $user ) {
     return $redirect_to;
 }, 10, 3 );
 
-// Legacy route redirects and retired 410 paths live in inc/helpers.php:
+// Legacy route redirects and retired 410 paths live in inc/helpers-redirects.php:
 // nexus_get_legacy_offer_redirect_map() and nexus_get_retired_gone_paths().

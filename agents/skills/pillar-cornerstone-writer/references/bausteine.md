@@ -147,7 +147,7 @@ Ersteinschätzung aus, bleibt nur die Projektanfrage als primärer Button.
 [hu_abschluss variante="ersteinschaetzung" fokus="relaunch" kicker="Vor dem Relaunch" titel="Schicken Sie mir Ihre URL. Ich zeige Ihnen, wo am meisten zu holen ist." projekt_label="Relaunch-Projekt anfragen" track="blog_relaunch"]Für das vollständige Inventar gibt es den Übernahme-Check für [hu_price key="freelancer_takeover_check_price"] netto.[/hu_abschluss]
 ```
 
-Neue Hooks in `docs/architecture/CONVERSION_ROUTING.md` eintragen.
+Neue Hooks in `docs/architecture/conversion-routing/artikel.md` eintragen.
 
 ### `[hu_werkzeug id="…"]` — Werkzeug zum Mitnehmen
 

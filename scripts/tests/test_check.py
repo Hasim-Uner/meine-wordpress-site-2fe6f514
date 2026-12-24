@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location('repo_check', ROOT / 'scripts/check.py')
@@ -83,6 +84,26 @@ class SelectionTests(unittest.TestCase):
         self.assertIn('failure-detail', output.getvalue())
         self.assertNotIn('successful-detail', output.getvalue())
         self.assertIn('2 checks, 1 failures', output.getvalue())
+
+    def test_exclusive_checks_start_after_the_parallel_ones(self):
+        with tempfile.TemporaryDirectory() as directory:
+            marker = Path(directory) / 'built'
+            build = f'import time, pathlib; time.sleep(0.3); pathlib.Path({str(marker)!r}).touch()'
+            read = f'import pathlib; raise SystemExit(not pathlib.Path({str(marker)!r}).exists())'
+            with contextlib.redirect_stdout(io.StringIO()):
+                result = check.run_checks([('theme-header', [sys.executable, '-c', read]),
+                                           ('theme-build', [sys.executable, '-c', build])])
+        self.assertEqual(result, 0)
+
+    def test_long_failure_shows_the_end_locally_and_everything_in_ci(self):
+        command = [('noisy', [sys.executable, '-c',
+                              'print("\\n".join(f"line-{i}-" for i in range(500))); raise SystemExit(1)'])]
+        for ci, first_line_visible in (('', False), ('true', True)):
+            output = io.StringIO()
+            with mock.patch.dict(os.environ, {'GITHUB_ACTIONS': ci}), contextlib.redirect_stdout(output):
+                check.run_checks(command)
+            self.assertIn('line-499-', output.getvalue())
+            self.assertEqual('line-0-' in output.getvalue(), first_line_visible)
 
     def test_missing_executable_cannot_pass(self):
         with contextlib.redirect_stdout(io.StringIO()):

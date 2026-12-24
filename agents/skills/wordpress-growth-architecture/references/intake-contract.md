@@ -16,7 +16,7 @@ The browser must not post lead data directly to Brevo, a SaaS CRM, a form plugin
 Before touching frontend forms, form JavaScript, REST intake, or CRM-bound payloads, inspect the relevant handlers and called validation/storage helpers in these files (use targeted searches and ranges):
 
 - `blocksy-child/inc/crm.php` (contact upsert, source and segment labels, attribution sanitizing and meta keys)
-- the endpoint file of the form you touch: `blocksy-child/inc/contact-page.php` (`contact-request`), `blocksy-child/inc/whitelabel-request.php` (`whitelabel-request`) or `blocksy-child/inc/review-crm.php` (`audit-request`)
+- the endpoint file of the form you touch: `blocksy-child/inc/contact-page.php` (`contact-request`: rules in `contact-page-rest.php`, options in `contact-page-options.php`), `blocksy-child/inc/whitelabel-request.php` (`whitelabel-request`) or `blocksy-child/inc/review-crm.php` (`audit-request`: route in `review-crm-rest.php`, rules in `review-crm-validation.php`, meta keys in `review-crm-storage.php`)
 - `docs/architecture/PRIVACY.md` (what is stored where, and which consent applies)
 
 The JSON/FormData payload accepted by the WordPress backend is a hard contract. Do not rename fields, flatten nested structures, change consent flags, remove attribution keys, or alter source/status/segment values unless the backend, spec, and migration path are updated in the same change.
