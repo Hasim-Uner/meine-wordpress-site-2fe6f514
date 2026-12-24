@@ -27,5 +27,6 @@ CHANGELOG.md
 plans/**
 
 # Historical audits and research notes
+docs/archive/**
 docs/audits/**
 docs/references/**
