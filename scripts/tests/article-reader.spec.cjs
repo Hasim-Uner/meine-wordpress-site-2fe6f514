@@ -294,6 +294,23 @@ test('next reader: landingpage tables are scrollable without JavaScript',async({
   await context.close();
 });
 
+for (const slug of ['meta-ads-fuer-b2b', 'owned-leads-statt-ad-miete']) {
+  for (const width of [360, 1440]) {
+    test(`campaign guide ${slug} ${width}: tables, chapters and sources fit`, async ({ page }) => {
+      await open(page, slug, width);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('.hu-tabelle')).toHaveCount(2);
+      await expect(page.locator('.hu-pruef li').first()).toBeVisible();
+      await expect(page.locator('.hu-quellen a').first()).toBeVisible();
+      await expect(page.locator('#article-content')).not.toContainText('[hu_');
+      for (const heading of await page.locator('#article-content h2').all()) {
+        await heading.scrollIntoViewIfNeeded();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      }
+    });
+  }
+}
+
 const campaignPaths = ['/performance-marketing/', '/ga4-tracking-setup/', '/landingpage-erstellen-lassen/'];
 for (const [slug, [primary, secondary, related]] of Object.entries({
   'meta-ads-fuer-b2b': campaignPaths,

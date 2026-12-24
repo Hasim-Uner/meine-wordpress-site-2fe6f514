@@ -105,6 +105,22 @@ Qualität eingegangener Anfragen hilfreich. Dafür wurden weder neue Tracker
 noch automatische Verlinkungen eingebaut. Überarbeitungen oder Zusammenlegungen
 sollten sich auf solche Befunde und inhaltliche Überschneidungen stützen.
 
+## Stand 24. Dezember 2026
+
+Google-Search-Console-Prüfung der einzelnen URLs: Von den Glossarseiten, die am
+22. Dezember fehlten, ist `/glossar/ab-test/` inzwischen aufgenommen (Crawl
+13. Dezember). `/glossar/lcp/` steht weiter auf „Gecrawlt – zurzeit nicht
+indexiert“ (letzter Crawl 14. September).
+
+Registry v14 ergänzt sechs Begriffe um eigene Abschnitte (`sections`), die
+Suchanfragen haben oder bisher fehlten: CRM, interne Verlinkung,
+WordPress-Child-Theme, LCP, A/B-Test und Attribution. Lead-Qualifizierung
+erhält einen kurzen Abschnitt. Jeder Abschnitt liefert etwas zum Anwenden, etwa
+Code, Prüfschritte oder eine Beispielrechnung. Wortzahl ist kein Ziel.
+
+Neue Begriffe kommen erst hinzu, wenn Suchdaten oder eine Leserfrage sie
+begründen.
+
 ## Primärquellen
 
 - [Google: Hilfreiche, verlässliche Inhalte](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
