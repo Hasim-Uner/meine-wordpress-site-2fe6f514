@@ -56,7 +56,7 @@
     hoehe = lagen.length ? lagen[lagen.length - 1] : m.height;
     linie.style.height = hoehe + 'px';
     // Auf einer dunklen Kopftafel uebernimmt die Linie das hellere Orange des Plans.
-    const kopf = plan.classList.contains('tafel') && main.querySelector('.tafel');
+    const kopf = document.body.classList.contains('hu-weg-fahrt') && plan.classList.contains('tafel') && main.querySelector('.tafel');
     if (kopf) linie.style.setProperty('--weg-kopftafel', kopf.getBoundingClientRect().bottom - m.top + 'px');
     halte.forEach((halt, i) => { halt.style.top = lagen[i] + 'px'; });
     if (letzte) {
@@ -88,7 +88,8 @@
   addEventListener('scroll', planen, { passive: true });
   document.fonts?.ready.then(vermessen);
 
-  fahrt();
+  const mitKapsel = document.body.classList.contains('hu-weg-fahrt');
+  if (mitKapsel) fahrt();
   if (ruhig) return;
 
   // Der erste Bericht kennt die Lage beim Laden: Was schon zu sehen ist,
@@ -104,8 +105,14 @@
       }
     });
   }, { threshold: .35 });
-  main.querySelectorAll('.st-messtafel, .agentur-strecke, .agentur-fall-balken, .perf-order-list')
+  main.querySelectorAll('.st-messtafel, .agentur-strecke, .agentur-fall-balken, .perf-order-list, .strecke:has(.stationen), .ablauf, .wl-ablauf, .mas-schritte, .seo-angebot-schritte')
     .forEach(bild => beobachter.observe(bild));
+
+  if (!mitKapsel) {
+    const signal = document.createElement('span');
+    signal.className = 'weg-plan__signal';
+    plan.querySelector('.weg-plan__gleis').append(signal);
+  }
 
   /* Die Fahrt: Eine Kapsel faehrt den Abschnitt der Seite einmal ab. An jedem
      Halt oeffnet sie sich und zeichnet das Zeichen der Station, dann bleibt
