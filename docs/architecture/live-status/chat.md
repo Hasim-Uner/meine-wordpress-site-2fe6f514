@@ -2,12 +2,11 @@
 
 ## KI-Chat-Assistent
 
-`inc/chat-assistant/` liefert NEXUS unten rechts: rundes schwarzes Symbol
-und neutrales schwarzes Hochformat (maximal 380 px breit), etwas tiefer gesetzt.
-Am tatsächlich sichtbaren Footer öffnet das vollständige Fenster einmal je
-Sitzung automatisch ohne Fokuswechsel; aktive Formulare werden nicht gestört.
-Die kleine Hinweisbox entfällt. Im Kopf steht NEXUS, die dezente KI-Kennzeichnung
-bleibt unten bei Datenschutz. Hover/Fokus laden nur die Oberfläche vor, ohne
+`inc/chat-assistant/` liefert ARGOS unten rechts: rundes schwarzes Symbol und
+neutrales schwarzes Hochformat (maximal 380 px breit). Es öffnet nur auf Klick
+(Symbol oder „Argos fragen“ im Footer), nie von selbst. Einstiege je
+Seitenfamilie, Gespräch als Strecke, Antwortvorschläge und Anfragekarte
+beschreibt `CHAT_ASSISTANT.md`. Hover/Fokus laden nur die Oberfläche vor, ohne
 KI-Anfrage. Gespräche laufen über
 `POST /wp-json/nexus/v1/chat/messages` (SSE, zustandslos) gegen Bedrock
 Frankfurt, Übergaben nach Klick des Besuchers über

@@ -29,36 +29,109 @@ function hu_chat_facade_allowed_here(): bool {
 }
 
 /**
- * Greeting and quick replies by page family. A chip either sends a message
- * to the assistant (`send`) or opens a link (`href`, booking or Marktcheck).
+ * Greeting and entry points by page family. Each entry names a situation in
+ * the visitor's words; it either sends a message (`send`) or opens a link
+ * (`href`). Written contact comes first, so no booking link stands here: the
+ * assistant offers the call once the project is clear or somebody asks for it.
  *
- * @return array{greeting: string, chips: array<int, array<string, string>>}
+ * @return array{greeting: string, chips: array<int, array<string, string>>, direct: array<string, string>, form?: string}
  */
 function hu_chat_intro( string $path ): array {
-	$booking = hu_chat_booking_urls();
+	$direct = [ 'label' => 'Lieber direkt an Haşim schreiben', 'href' => home_url( '/kontakt/' ) ];
+	$costs  = [ 'label' => 'Was kostet das?', 'send' => 'Was kostet das ungefähr, und wovon hängt der Preis ab?' ];
+
 	if ( 0 === strpos( $path, '/whitelabel-retainer/' ) ) {
 		return [
-			'greeting' => 'Was habt ihr vor?',
+			'greeting' => 'Was liegt bei euch auf dem Tisch?',
 			'chips'    => [
-				[ 'label' => 'Projekt besprechen', 'send' => 'Wir brauchen eine kurze Beratung.' ],
-				[ 'label' => 'Fit-Gespräch buchen', 'href' => $booking['agency'], 'track' => 'chat_booking' ],
-				[ 'label' => 'Ablauf', 'send' => 'Wie läuft ein erstes Projekt mit euch ab?' ],
+				[ 'label' => 'Eine Aufgabe für einen Kunden', 'send' => 'Wir haben eine konkrete Aufgabe für einen Kunden und suchen Umsetzung.' ],
+				[ 'label' => 'Erst mal klein testen', 'send' => 'Wir möchten erst mit einer kleinen Aufgabe testen. Wie läuft das ab?' ],
+				[ 'label' => 'Wie bleibt der Kunde bei uns?', 'send' => 'Wie ist geregelt, dass unser Kunde bei uns bleibt?' ],
+			],
+			// The agency form lives on this route; agencies are addressed as „ihr“.
+			'direct'   => [],
+			'form'     => 'ihr',
+		];
+	}
+	if ( 0 === strpos( $path, '/kontakt/' ) ) {
+		return [
+			'greeting' => 'Noch eine Frage vorab?',
+			'chips'    => [
+				[ 'label' => 'Was passiert nach der Anfrage?', 'send' => 'Was passiert, nachdem ich eine Anfrage geschickt habe?' ],
+				[ 'label' => 'Passt mein Vorhaben überhaupt?', 'send' => 'Ich bin nicht sicher, ob mein Vorhaben zu Haşim passt.' ],
+				$costs,
+			],
+			'direct'   => [],
+		];
+	}
+
+	$family = [
+		'greeting' => 'Wo hakt es gerade?',
+		'chips'    => [
+			[ 'label' => 'Es kommen zu wenige Anfragen', 'send' => 'Über unsere Website kommen zu wenige Anfragen.' ],
+			[ 'label' => 'Wir brauchen eine neue Website', 'send' => 'Wir brauchen eine neue Website.' ],
+			[ 'label' => 'Unklar, was die Werbung bringt', 'send' => 'Wir sehen nicht, welche Werbung uns Anfragen bringt.' ],
+			$costs,
+		],
+	];
+	if ( preg_match( '#solar|waermepumpe|checkfox|aroundhome|leadgenerierung#', $path ) ) {
+		$family = [
+			'greeting' => 'Woher kommen Ihre Anfragen heute?',
+			'chips'    => [
+				[ 'label' => 'Wir kaufen Leads', 'send' => 'Wir kaufen unsere Leads bei Portalen.' ],
+				[ 'label' => 'Wir schalten eigene Werbung', 'send' => 'Wir schalten eigene Werbung für Solar oder Wärmepumpen.' ],
+				[ 'label' => 'Fast nur über Empfehlungen', 'send' => 'Unsere Anfragen kommen fast nur über Empfehlungen.' ],
+				[ 'label' => 'Zum kostenlosen Marktcheck', 'href' => home_url( '/solar-waermepumpen-leadgenerierung/#marktcheck' ), 'track' => 'chat_marktcheck' ],
+			],
+		];
+	} elseif ( preg_match( '#tracking#', $path ) ) {
+		$family = [
+			'greeting' => 'Was möchten Sie wissen können?',
+			'chips'    => [
+				[ 'label' => 'Welche Werbung Anfragen bringt', 'send' => 'Wir möchten sehen, welche Werbung uns Anfragen bringt.' ],
+				[ 'label' => 'Warum unsere Zahlen nicht stimmen', 'send' => 'Wir messen schon, aber die Zahlen passen nicht zusammen.' ],
+				$costs,
+			],
+		];
+	} elseif ( preg_match( '#performance-marketing|meta-ads#', $path ) ) {
+		$family = [
+			'greeting' => 'Wie läuft Ihre Werbung heute?',
+			'chips'    => [
+				[ 'label' => 'Sie läuft, bringt aber zu wenig', 'send' => 'Wir schalten Anzeigen, aber es kommen zu wenige Anfragen.' ],
+				[ 'label' => 'Wir fangen gerade erst an', 'send' => 'Wir möchten mit Anzeigen anfangen. Was braucht es zuerst?' ],
+				$costs,
+			],
+		];
+	} elseif ( preg_match( '#wartung|uebernehmen#', $path ) ) {
+		$family = [
+			'greeting' => 'Was braucht Ihre Website?',
+			'chips'    => [
+				[ 'label' => 'Jemanden, der sie übernimmt', 'send' => 'Wir suchen jemanden, der unsere bestehende Website übernimmt.' ],
+				[ 'label' => 'Laufende Wartung', 'send' => 'Wir suchen laufende Wartung für unsere WordPress-Website.' ],
+				$costs,
+			],
+		];
+	} elseif ( preg_match( '#woocommerce#', $path ) ) {
+		$family = [
+			'greeting' => 'Was soll Ihr Shop schaffen?',
+			'chips'    => [
+				[ 'label' => 'Mehr Bestellungen', 'send' => 'Unser Shop läuft, bringt aber zu wenige Bestellungen.' ],
+				[ 'label' => 'Wir planen einen neuen Shop', 'send' => 'Wir planen einen neuen Shop oder einen Relaunch.' ],
+				$costs,
+			],
+		];
+	} elseif ( preg_match( '#website-erstellen|landingpage|webdesign#', $path ) ) {
+		$family = [
+			'greeting' => 'Was soll die neue Seite erreichen?',
+			'chips'    => [
+				[ 'label' => 'Mehr passende Anfragen', 'send' => 'Die neue Seite soll uns mehr passende Anfragen bringen.' ],
+				[ 'label' => 'Die alte Website ablösen', 'send' => 'Unsere bestehende Website ist veraltet und soll ersetzt werden.' ],
+				[ 'label' => 'Landingpage oder ganze Website?', 'send' => 'Brauchen wir eine Landingpage oder eine ganze Website?' ],
+				$costs,
 			],
 		];
 	}
-	$chips = [
-		[ 'label' => 'Projekt besprechen', 'send' => 'Ich brauche eine kurze Beratung.' ],
-	];
-	if ( preg_match( '#solar|waermepumpe|checkfox|aroundhome|leadgenerierung#', $path ) ) {
-		$chips[] = [ 'label' => 'Marktcheck', 'href' => home_url( '/solar-waermepumpen-leadgenerierung/#marktcheck' ), 'track' => 'chat_marktcheck' ];
-	} else {
-		$chips[] = [ 'label' => 'Kosten einordnen', 'send' => 'Was kostet das bei Ihnen?' ];
-	}
-	$chips[] = [ 'label' => 'Termin vereinbaren', 'href' => $booking['general'], 'track' => 'chat_booking' ];
-	return [
-		'greeting' => 'Was haben Sie vor?',
-		'chips'    => $chips,
-	];
+	return $family + [ 'direct' => $direct ];
 }
 
 function hu_chat_asset_url( string $relative ): string {
@@ -85,6 +158,8 @@ function hu_chat_render_facade(): void {
 		'intro'    => hu_chat_intro( $path ),
 		'booking'  => array_values( array_unique( hu_chat_booking_urls() ) ),
 		'contact'  => hu_get_contact_email(),
+		'promise'  => hu_response_promise( 'value' ),
+		'projects' => home_url( '/referenzen/' ),
 		'preview'  => 'preview' === hu_chat_config()['mode'],
 	];
 	?>
