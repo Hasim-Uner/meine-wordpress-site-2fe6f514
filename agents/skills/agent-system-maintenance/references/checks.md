@@ -28,6 +28,9 @@ the build header check follow one by one. A failure prints the last 60 log lines
 the log path locally, the full log in CI. A new check that needs another check's
 output or asserts on timing belongs in `EXCLUSIVE`.
 
+Unknown paths include `.claude/agents/`, `.codex/` and `scripts/`: one such file turns a
+skill change into a full check and a production deploy. Look at `-- --plan` before the push.
+
 The exact allowlist and check catalog live in `scripts/check.py`. Do not add a
 lightweight exemption without checking consumers and adding a regression case.
 An explicit `--full` broadens validation without making a docs-only diff deployable.
@@ -44,7 +47,10 @@ runs the environment doctor before starting checks; `--plan` remains independent
 of PHP/Node. Use `python3 scripts/toolchain.py setup` for setup, `npm run doctor`
 for diagnostics and `python3 scripts/toolchain.py exec COMMAND` for individual
 commands. See `docs/development/TOOLCHAIN.md` for prerequisites and browser limits.
-CI installs Node/browser/Composer dependencies only for full checks and also runs
+In a container without the pinned toolchain the doctor fails although the checks run.
+`bash agents/skills/deploy-qa/scripts/local-check.sh` skips the doctor, installs the locked
+packages and runs core, analysis and browser checks side by side. Name the deviating PHP
+version in the report. CI installs Node/browser/Composer dependencies only for full checks and also runs
 actionlint. `PHPSTAN_PHAR` may select an existing phar matching the lockfile.
 
 Successful commands print compact status and duration. Any failed

@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-24 — Skills aus drei Monaten Arbeit nachgezogen
+
+- **Neu:** `site-operations` (Betrieb: Live-Stand, roter Deploy, ausbleibende Anfragen), dazu die Spezialisten `route-lifecycle`, `price-change` und `client-preview`, jeweils mit prüfendem Skript.
+- **Prüfungen:** `deploy-qa` führt die CI-Prüfungen auch ohne festgelegte Toolchain aus und fasst rote Läufe auf ihre Ursache zusammen.
+- **Lernschleife:** `agent-system-maintenance` misst wiederkehrende Fehler und meldet Skill-Texte, die gelöschte Dateien oder Funktionen nennen.
+- **Entfernt:** `homepage-proof-monitoring` (Auswertung eines Releases vom März).
+
 ## 2026-12-24 — Drei Leistungen und neue Preise
 
 - **Positionierung:** Startseite führt mit Webentwicklung, Conversion-Tracking und Performance-Marketing. Hero, Website-, Hannover- und White-Label-Seite tragen dasselbe Versprechen: fertig erst nach einer echten Testanfrage.

@@ -50,12 +50,9 @@ Manual WordPress admin (not verifiable from the repo):
 - Purge the page cache (nginx/Varnish) so no page keeps the old header.
 
 Post-deploy QA, uncached:
-- Header on desktop and mobile: Leistungen -> /#angebote, Für Agenturen ->
-  /whitelabel-retainer/, Referenzen -> /referenzen/, Über mich -> /hasim-uener/.
-- Footer: "Solar & Wärmepumpe" lists the enquiry system and Meta Ads for PV;
-  below 640px use Enter and Space to expand the groups without JavaScript;
-  "Conversion-Tracking" opens /ga4-tracking-setup/.
-- Footer: "Server-Side Tracking" opens /server-side-tracking-b2b/.
+- Header on desktop and mobile shows exactly the header list above; follow every link once.
+- Footer shows the door register and directory above; below 640px Enter and Space
+  expand the groups without JavaScript.
 - Mobile: open the menu, Escape closes it, a link closes it.
 - A 404 URL lists the header routes and no Marktcheck.
 EOF

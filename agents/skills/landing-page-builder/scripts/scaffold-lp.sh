@@ -23,9 +23,16 @@ File:  ${file}
 Slug:  /${slug}/
 Title: ${title}
 
-Required WordPress setup:
-  1. Create page "/${slug}/" in WordPress admin
-  2. Assign template "page-${slug}.php"
+Provisioning (blocksy-child/inc/helpers.php, nexus_get_provisioned_pages()):
+  [
+    'slug'     => '${slug}',
+    'title'    => '${title}',
+    'excerpt'  => '',
+    'template' => 'page-${slug}.php',
+  ],
+The theme creates the page on deploy; nothing to assign in WordPress.
+
+Styles: assets/css/${slug}.css, depends on nexus-system-css, this route only.
 
 --- Template Structure ---
 
@@ -41,13 +48,13 @@ Required WordPress setup:
 
 get_header();
 ?>
-
+<div id="primary" class="doku" data-track-page="${slug//-/_}">
 <!-- Section: Hero -->
 <section class="lp-hero" data-track-section="hero">
   <h1><!-- Ad-aligned headline --></h1>
   <p><!-- Supporting subline --></p>
   <a href="<?php echo esc_url( \$cta_url ); ?>"
-     class="btn btn-primary"
+     class="tun"
      data-track-action="cta_hero"
      data-track-category="lead_gen">
     <?php echo esc_html( \$cta_label ); ?>
@@ -69,13 +76,14 @@ get_header();
 <!-- Section: CTA -->
 <section class="lp-cta" data-track-section="cta_bottom">
   <a href="<?php echo esc_url( \$cta_url ); ?>"
-     class="btn btn-primary"
+     class="tun"
      data-track-action="cta_bottom"
      data-track-category="lead_gen">
     <?php echo esc_html( \$cta_label ); ?>
   </a>
 </section>
 
+</div>
 <?php get_footer(); ?>
 
 --- SEO ---

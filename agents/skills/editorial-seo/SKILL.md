@@ -15,6 +15,7 @@ Hard rules:
 - Preserve query ownership.
 - Do not turn editorial pages into generic sales pages.
 - Keep archive/category/single responsibilities distinct.
+- Prices in articles use the `[hu_price]` shortcode; sample calculations must hold with it.
 - Reuse shared editorial components before adding route-specific duplication.
 
 Deliverable: route-specific editorial improvement with SEO and UX rationale.
