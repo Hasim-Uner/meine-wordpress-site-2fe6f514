@@ -770,7 +770,7 @@ test('technical SEO guide: service link, typed enquiry and cost FAQ remain consi
   expect(visibleFaq[0][1]).toContain(seoFindingPrice);
   expect(visibleFaq[0][1]).toContain('Abnahmekriterien');
   await expect(page.locator('.seo-cornerstone__cta-box')).toContainText(`für ${seoFindingPrice}`);
-  const sections = ['problem', 'pruefbereiche', 'cwv-ads', 'seo-tracking', 'praxisfall', 'reihenfolge', 'checkliste', 'fazit', 'faq'];
+  const sections = ['problem', 'pruefbereiche', 'cwv-ads', 'seo-tracking', 'praxisfall', 'reihenfolge', 'musterbefund', 'checkliste', 'fazit', 'faq'];
   expect(await page.locator('#article-content h2').evaluateAll(headings => headings.map(h => h.id))).toEqual(sections);
   const toc = page.locator('#toc-list a');
   const labels = await toc.allTextContents();
