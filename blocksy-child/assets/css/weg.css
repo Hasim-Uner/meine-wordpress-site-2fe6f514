@@ -25,6 +25,7 @@
 
 .weg-plan {
   position: relative;
+  overflow: hidden; /* Das Signal faehrt sonst ueber den rechten Rand hinaus. */
   padding: 0;
   border-radius: var(--r0);
   background: var(--papier);
