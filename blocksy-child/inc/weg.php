@@ -15,6 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/weg-motive.php';
+
 /**
  * Stationen in Reihenfolge. Namen wie in front-page.php ($stations).
  *
@@ -57,14 +59,30 @@ function hu_weg_routen() {
  * @return array{0:int,1:int,2:string,3?:bool}|null
  */
 function hu_weg_aktuell() {
-	$routen = hu_weg_routen();
+	return hu_weg_routen()[ hu_weg_kennung() ] ?? null;
+}
+
+/**
+ * Kennung der Route: "/" oder der Pfad ohne Schraegstriche. Kontakt und die
+ * Cluster-Routen laufen auch ohne Seite in der Datenbank.
+ *
+ * @return string
+ */
+function hu_weg_kennung() {
 	if ( is_front_page() ) {
-		return $routen['/'];
+		return '/';
 	}
-	// Kontakt und die Cluster-Routen laufen auch ohne Seite in der Datenbank;
-	// der Pfad ist fuer alle sechs die gemeinsame Kennung.
 	$pfad = (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- nur Vergleich gegen feste Schluessel.
-	return $routen[ trim( $pfad, '/' ) ] ?? null;
+	return trim( $pfad, '/' );
+}
+
+/**
+ * Eigenes Bild der Route (weg-motive.php) oder null fuer den Streckenplan.
+ *
+ * @return array<string,mixed>|null
+ */
+function hu_weg_motiv() {
+	return hu_weg_motive()[ hu_weg_kennung() ] ?? null;
 }
 
 /**
@@ -94,6 +112,10 @@ function hu_weg_assets() {
 	}
 	hu_enqueue_css( 'hu-weg', 'weg.css', [ 'nexus-system-css' ] );
 	hu_enqueue_js( 'hu-weg', 'weg.js' );
+	if ( hu_weg_motiv() ) {
+		hu_enqueue_css( 'hu-weg-motiv', 'weg-motiv.css', [ 'hu-weg' ] );
+		hu_enqueue_js( 'hu-weg-motiv', 'weg-motiv.js' );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'hu_weg_assets', 120 );
 
@@ -108,6 +130,11 @@ function hu_weg_plan() {
 		return;
 	}
 	list( $von, $bis, $flaeche ) = $route;
+	$motiv = hu_weg_motiv();
+	if ( $motiv ) {
+		hu_weg_motiv_ausgeben( $motiv, $flaeche );
+		return;
+	}
 	$stationen = hu_weg_stationen();
 	$abschnitt = $von === $bis ? $stationen[ $von ] : $stationen[ $von ] . ' bis ' . $stationen[ $bis ];
 	?>
