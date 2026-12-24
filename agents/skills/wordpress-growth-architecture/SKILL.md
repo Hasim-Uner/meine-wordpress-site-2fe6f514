@@ -1,6 +1,6 @@
 ---
 name: wordpress-growth-architecture
-description: "Implement or repair WordPress forms, REST intake, CRM contracts, lead routing and attribution. Pure visual work belongs to frontend-system."
+description: "Implement or repair WordPress forms, REST intake, CRM contracts, lead routing, attribution and password-protected client previews. Pure visual work belongs to frontend-system."
 ---
 
 # WordPress Growth Architecture
@@ -13,6 +13,7 @@ Own the path from a native theme form through first-party REST to CRM and handof
 - Attribution fields or storage: also read [attribution](references/attribution.md).
 - CTA destinations or external integration: [routing-handoffs](references/routing-handoffs.md).
 - Repo/editor ownership uncertainty: [hybrid-change-map](references/hybrid-change-map.md).
+- Password-protected client draft on the own domain → `client-preview`.
 - Implementation and validation: [delivery-validation](references/delivery-validation.md).
 
 ## Invariants
