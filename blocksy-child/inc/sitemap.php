@@ -136,6 +136,60 @@ function hu_filter_sitemap_template_lastmod( $entry, $post ) {
 }
 add_filter( 'wp_sitemaps_posts_entry', 'hu_filter_sitemap_template_lastmod', 10, 2 );
 
+// --- 4e. SITEMAP: lastmod im Sitemap-Index ---
+/**
+ * Jüngstes lastmod einer Sitemap, unverändert im Format des Eintrags.
+ *
+ * @param array<int, array<string, mixed>> $url_list Einträge einer Sitemap.
+ * @return string Leer, wenn kein Eintrag ein Datum hat.
+ */
+function hu_get_latest_sitemap_lastmod( array $url_list ): string {
+	$latest      = '';
+	$latest_time = 0;
+
+	foreach ( $url_list as $entry ) {
+		$lastmod = (string) ( $entry['lastmod'] ?? '' );
+		$time    = '' === $lastmod ? 0 : (int) strtotime( $lastmod );
+		if ( $time > $latest_time ) {
+			$latest      = $lastmod;
+			$latest_time = $time;
+		}
+	}
+
+	return $latest;
+}
+
+/**
+ * Nennt im Sitemap-Index, wann sich eine Teil-Sitemap zuletzt geändert hat.
+ *
+ * WordPress lässt das Datum dort weg. Google holt den Index fast täglich, die
+ * Teil-Sitemaps aber nur alle paar Tage; das Datum zeigt, welche neu ist.
+ *
+ * @param array<string, mixed> $entry          Eintrag im Sitemap-Index.
+ * @param string               $object_type    Objekttyp der Sitemap.
+ * @param string               $object_subtype Beitragstyp.
+ * @param int                  $page           Seitennummer der Sitemap.
+ * @return array<string, mixed>
+ */
+function hu_filter_sitemap_index_lastmod( $entry, $object_type, $object_subtype, $page ) {
+	if ( 'post' !== $object_type ) {
+		return $entry;
+	}
+
+	$provider = wp_get_sitemap_providers()['posts'] ?? null;
+	if ( ! $provider ) {
+		return $entry;
+	}
+
+	$lastmod = hu_get_latest_sitemap_lastmod( $provider->get_url_list( (int) $page, (string) $object_subtype ) );
+	if ( '' !== $lastmod ) {
+		$entry['lastmod'] = $lastmod;
+	}
+
+	return $entry;
+}
+add_filter( 'wp_sitemaps_index_entry', 'hu_filter_sitemap_index_lastmod', 10, 4 );
+
 // Entferne die native Users-Sitemap (z.B. /wp-sitemap-users-1.xml).
 // Gründe: die Seite ist eine persönliche Autoren-/User-Seite ("Über mich")
 // und soll nicht als eigenständige Sitemap-Quelle ausgegeben werden.

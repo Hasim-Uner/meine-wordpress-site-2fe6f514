@@ -337,14 +337,48 @@ function nexus_indexnow_queue_url( $url, $source ) {
 /**
  * Run one queued IndexNow submission.
  *
- * @param string $url    URL to submit.
- * @param string $source Submission source.
+ * @param array<int, string>|string $url    URL or URLs to submit.
+ * @param string                    $source Submission source.
  * @return void
  */
 function nexus_indexnow_run_scheduled_submission( $url, $source ) {
-	nexus_indexnow_submit_urls( [ (string) $url ], (string) $source );
+	nexus_indexnow_submit_urls( $url, (string) $source );
 }
 add_action( 'nexus_indexnow_submit_scheduled', 'nexus_indexnow_run_scheduled_submission', 10, 2 );
+
+/**
+ * Queue pages whose content ships with the theme after their content date changed.
+ *
+ * A deployment saves no post, so transition_post_status never fires for them.
+ * The delay outlasts the host's page cache (about 12 hours), which a deployment
+ * does not clear; crawlers would otherwise fetch the previous version.
+ *
+ * @return void
+ */
+function nexus_indexnow_queue_template_changes() {
+	if ( ! nexus_indexnow_auto_enabled() || ! function_exists( 'hu_get_template_content_dates' ) ) {
+		return;
+	}
+
+	$dates    = hu_get_template_content_dates();
+	$reported = get_option( 'nexus_indexnow_template_dates', [] );
+	$reported = is_array( $reported ) ? $reported : [];
+
+	// update_option() returns true for one of several parallel requests only.
+	if ( $reported === $dates || ! update_option( 'nexus_indexnow_template_dates', $dates, true ) ) {
+		return;
+	}
+
+	$urls = [];
+	foreach ( array_keys( array_diff_assoc( $dates, $reported ) ) as $slug ) {
+		$urls[] = home_url( '' === $slug ? '/' : '/' . $slug . '/' );
+	}
+
+	if ( $urls ) {
+		wp_schedule_single_event( time() + 13 * HOUR_IN_SECONDS, 'nexus_indexnow_submit_scheduled', [ $urls, 'auto-theme' ] );
+	}
+}
+add_action( 'init', 'nexus_indexnow_queue_template_changes', 30 );
 
 /**
  * Notify IndexNow when a public post is published or updated.
