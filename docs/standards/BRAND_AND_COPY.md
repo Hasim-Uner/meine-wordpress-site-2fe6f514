@@ -310,7 +310,7 @@ Regeln:
 - Targetet nicht `wordpress agentur hannover`
 - Targetet keine White-Label-Queries
 - SEO-Titel: `WordPress Freelancer Hannover: Websites & Tracking | Haşim Üner`. Hannover steht im SEO-Titel sowie in Kicker, Person, FAQ und Schema, nicht in der H1
-- Die H1 nennt WordPress und das Ergebnis für den Leser (seit 2026-12-15: „WordPress vom ersten Klick bis zum Auftrag.“), keine reine Leistungsliste, und trägt keinen Ortsnamen. Abschnitt 02 (Strecke) erklärt die H1 direkt danach: sechs Stationen vom Klick bis zum Auftrag
+- Die H1 nennt das Ergebnis für den Leser (seit 2026-12-24: „Websites, die vom ersten Klick bis zum Auftrag führen.“); WordPress steht im Satz darunter, in der Rolle und im SEO-Titel, keine reine Leistungsliste, und trägt keinen Ortsnamen. Abschnitt 02 (Strecke) erklärt die H1 direkt danach: sechs Stationen vom Klick bis zum Auftrag
 - `WordPress Freelancer` darf auf dieser Route in SEO-Title, Metazeile und Rollenbeschreibung stehen
 - GitHub, versionierter Code, Staging, Review und kontrollierte Deployments dürfen als Workflow-/Qualitätsbeleg sichtbar erklärt werden
 - Lighthouse-Werte nur als Labtest bezeichnen; kein Ersatz für CrUX-/Felddaten

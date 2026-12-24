@@ -25,7 +25,7 @@ async function open(page, { width = 1440, height = 900, off = false, search = ''
   if (awaitFonts) await page.evaluate(() => document.fonts.ready);
 }
 const sections = ['klick', 'strecke', 'angebote', 'arbeiten', 'pruefstand', 'ueber-mich', 'uebergabe', 'fragen', 'anfrage'];
-const heroTitle = 'WordPress vom ersten Klick bis zum Auftrag.';
+const heroTitle = 'Websites, die vom ersten Klick bis zum Auftrag führen.';
 
 for (const width of [360, 768, 1024, 1440]) {
   test(`homepage ${width}: complete route, gutter, keyboard and proportional proof`, async ({ page }) => {

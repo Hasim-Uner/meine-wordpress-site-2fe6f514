@@ -442,11 +442,11 @@ get_header();
 		<?php echo $marke( '01', 'Klick' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
 		<div class="st-inhalt">
 			<div class="st-hero__kopfzeile">
-				<p class="st-klein-label st-hero__kicker">WordPress Freelancer · Pattensen bei Hannover</p>
+				<p class="st-klein-label st-hero__kicker">Web &amp; Marketing · Pattensen bei Hannover</p>
 				<p class="st-klein-label st-hero__preis">Websites ab <?php echo esc_html( $website_price ); ?> netto</p>
 			</div>
 			<div class="st-hero__titel" data-st-titel>
-				<h1 class="st-hero__h1" id="st-h1"><span class="st-messzeile"><span class="st-messwort">WordPress vom</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">ersten Klick bis</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">zum Auftrag.</span></span></h1>
+				<h1 class="st-hero__h1" id="st-h1"><span class="st-messzeile"><span class="st-messwort">Websites, die vom</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">ersten Klick bis</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">zum Auftrag führen.</span></span></h1>
 			</div>
 			<div class="st-hero__unten">
 				<p class="st-hero__satz">Ich entwickle Ihre WordPress-Website oder Ihren Shop, messe, woher Ihre Aufträge kommen, und steuere danach Ihre Werbung. Fertig ist die Arbeit erst, wenn eine echte Testanfrage oder ein Testkauf bei Ihnen ankommt.</p>
