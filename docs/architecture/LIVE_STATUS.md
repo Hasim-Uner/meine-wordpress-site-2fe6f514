@@ -1143,7 +1143,9 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   Repo-Root ist ein Abzug der Route (`lint-entity-crawler-signals.php
   --write-llms`), kein zweiter Pflegeort.
 - Sitemap: `/wp-sitemap.xml`; ausgeschlossene und `noindex, follow`-Slugs
-  zentral in `inc/seo-meta.php` und `inc/helpers.php`.
+  zentral in `inc/seo-meta.php` und `inc/helpers.php`. `lastmod` von Seiten,
+  deren Inhalt im Theme liegt, kommt aus `hu_get_template_content_dates()` in
+  `inc/sitemap.php`; bei sichtbarer Inhaltsänderung dort das Datum nachziehen.
 - Query-Ownership: `docs/seo/query-ownership.csv`, geprüft mit
   `agents/skills/seo-agent/scripts/intent-gate.sh`.
 - og:image: Routen mit Theme-Kachel (`hu_get_route_social_image()`) gehen vor
