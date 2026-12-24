@@ -410,7 +410,7 @@ function nexus_validate_contact_request_payload( $payload ) {
 	$tracking_setup = isset( $payload['tracking_setup'] ) ? mb_substr( sanitize_textarea_field( (string) $payload['tracking_setup'] ), 0, 2000 ) : '';
 	$ad_budget      = isset( $payload['ad_budget'] ) ? sanitize_key( (string) $payload['ad_budget'] ) : '';
 
-	// Bestehende Formulare (u. a. Server-Side-Tracking) behalten ihre Pflichtfelder.
+	// Ohne contact_variant=guided (z. B. aelteres HTML aus dem Seitencache) bleibt der Name Pflicht.
 	$is_guided = 'guided' === ( $payload['contact_variant'] ?? '' )
 		&& ( in_array( $request_type, [ 'project', 'analysis' ], true ) || ( 'general' === $request_type && 'question' === $focus ) );
 	if ( '' === $name && ! $is_first_assessment && ! $is_guided ) {

@@ -112,7 +112,7 @@ $hosting_price       = $format_eur( $calc_hosting );
 $diagnose_canon    = function_exists( 'hu_diagnose_canon' ) ? hu_diagnose_canon() : [];
 $analysis_days     = (int) ( $diagnose_canon['primary_days'] ?? 7 );
 $marketcheck_reply = hu_marketcheck_reply_label();
-$marketcheck_visible_steps = (int) ( $diagnose_canon['marketcheck_visible_steps'] ?? 2 );
+$marketcheck_visible_steps = (int) ( $diagnose_canon['marketcheck_visible_steps'] ?? 6 );
 $marketcheck_fit_q        = (int) ( $diagnose_canon['marketcheck_fit_questions'] ?? 4 );
 $marketcheck_mins         = (int) ( $diagnose_canon['marketcheck_minutes'] ?? 2 );
 
@@ -899,7 +899,7 @@ get_header();
 								<li><?php echo esc_html( $report_item ); ?></li>
 							<?php endforeach; ?>
 						</ul>
-						<p><?php echo esc_html( sprintf( '%d Fragen und Ihre Kontaktdaten, etwa %d Minuten.', $marketcheck_fit_q, $marketcheck_mins ) ); ?> Ihre Angaben liest <a class="textlink" href="<?php echo esc_url( $about_url ); ?>" data-track-action="cta_strecke_marktcheck_to_about" data-track-category="trust" data-track-section="marktcheck">Haşim Üner</a> persönlich.</p>
+						<p><?php echo esc_html( sprintf( '%d kurze Schritte, etwa %d Minuten.', $marketcheck_visible_steps, $marketcheck_mins ) ); ?> Ihre Angaben liest <a class="textlink" href="<?php echo esc_url( $about_url ); ?>" data-track-action="cta_strecke_marktcheck_to_about" data-track-category="trust" data-track-section="marktcheck">Haşim Üner</a> persönlich.</p>
 					</div>
 				</div>
 			</div>

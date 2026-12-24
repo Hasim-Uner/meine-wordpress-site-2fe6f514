@@ -48,7 +48,7 @@ GitHub meldet „Run failed: Anfrage-Monitor“. Im Log stehen nur Prüfnamen, W
 |---|---|
 | `pageLoad` | `/kontakt/` antwortet nicht mit 2xx: Seite, Hosting oder Cache. |
 | `formSubmit` | Der Server hat die markierte Anfrage nicht mit 201 angenommen. Häufig: Token in `wp-config.php` und Secret weichen ab, das Modul ist aus, oder das Formular hat sich geändert. |
-| `uiSuccess` | Die Anfrage kam an, das Formular zeigt aber keine Erfolgsmeldung. Fehler in `contact.js`. |
+| `uiSuccess` | Die Anfrage kam an, das Formular zeigt aber keine Erfolgsmeldung. Fehler in `fahrplan.js`. |
 | `mailAdmin` | Die interne Mail ist nach zehn Minuten nicht im Postfach: Mailversand, Spam- oder Filterregel, falscher Ordner. |
 | `mailConfirmation` | Die Bestätigung an den Absender fehlt, die interne Mail ist da. |
 | `crmStored` / `eventRecorded` | WordPress hat Kontakt oder Protokollzeile nicht geschrieben: CRM oder Anfrage-Protokoll prüfen. |

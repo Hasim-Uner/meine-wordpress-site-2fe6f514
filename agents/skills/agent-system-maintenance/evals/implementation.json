@@ -16,9 +16,9 @@
     "id": "form-success",
     "title": "Echte Formularbestätigung",
     "prompt": "Das Kontaktformular behandelt jetzt auch truthy Werte wie ok: 1 als Erfolg. Stelle sicher, dass nur eine erfolgreiche HTTP-Antwort mit explizitem ok: true Erfolg auslöst. Erhalte Eingaben und erneutes Senden bei Fehlern sowie bestehende Tracking-Hooks.",
-    "path": "blocksy-child/assets/js/contact.js",
-    "before": "if (!result.ok || result.data.ok !== true) {",
-    "seed": "if (!result.ok || !result.data.ok) {",
+    "path": "blocksy-child/assets/js/fahrplan.js",
+    "before": "if (antwort.ok && antwort.data.ok === true) return antwort.data;",
+    "seed": "if (antwort.ok && antwort.data.ok) return antwort.data;",
     "check": [
       "npm",
       "run",

@@ -66,7 +66,7 @@ Das unmittelbare Ziel ist daher nicht, `design-system.css` mit `system.css` zu v
 
 ### 3a. Server-Side Tracking: eine Datei
 
-`/server-side-tracking-b2b/` lädt `system.css`, `contact.css`, `sticky-cta.css` und `server-side-tracking.css` — weder `design-system.css` noch `solar-leads-kaufen-alternative.css`. Die Datei ersetzt die fünf früheren Schichten (`-base`, `-cro`, `-funnel`, `-protocol`, `-contrast`), die per `@import` zusammengesetzt wurden und eigene Token-Familien (`--sst-*`, `--vp-*`) mitbrachten. Die Reihenfolge der Abschnitte ist die alte Kaskadenreihenfolge, damit die Spezifität-Verhältnisse unverändert bleiben. Der Deployment-Build bündelt nichts mehr; er minifiziert die Datei wie jede andere und bricht ab, wenn sie ein `@import` enthält.
+`/server-side-tracking-b2b/` lädt `system.css`, `fahrplan.css`, `sticky-cta.css` und `server-side-tracking.css` — weder `design-system.css` noch `solar-leads-kaufen-alternative.css`. Die Datei ersetzt die fünf früheren Schichten (`-base`, `-cro`, `-funnel`, `-protocol`, `-contrast`), die per `@import` zusammengesetzt wurden und eigene Token-Familien (`--sst-*`, `--vp-*`) mitbrachten. Die Reihenfolge der Abschnitte ist die alte Kaskadenreihenfolge, damit die Spezifität-Verhältnisse unverändert bleiben. Der Deployment-Build bündelt nichts mehr; er minifiziert die Datei wie jede andere und bricht ab, wenn sie ein `@import` enthält.
 
 Farben stehen nur noch als Token: Kupferstufen sind `--stempel`, Flächen `--papier`/`--zone`/`--zone2`, Text `--tinte`/`--grau`/`--matt`, Linien `--haar`, Transparenzen `color-mix(in srgb, <Token> N%, transparent)`. Radien sind `--r0` (Formularfelder `--r1`), Schatten und Verläufe als Fläche entfallen. Die Autorenzeile (`.hu-intercept__byline`) trägt die Route selbst, weil ihre Grundregeln auf dunklem Grund gesetzt waren.
 
@@ -86,7 +86,7 @@ Die verbleibenden Verbraucher verteilen sich nicht gleichmäßig. Für die Migra
 2. **Schwere Legacy-Oberflächen:** `homepage.css`. `ergebnisse.css` ist bereits vollständig entkoppelt.
 3. **Service-Routen:** `cro.css`, `ga4.css`, `cwv.css`, `seo-cornerstone.css`, `seo.css`. `performance.css` ist entkoppelt (siehe unten).
 4. **Blog / Editorial:** `single.css`, `single-editorial.css`, `related-content.css`, `footer-cta.css`, Provider-Decision-Layer.
-5. **Solar / Intercepts:** `solar-marketcheck-compact.css`, `solar-leads-kaufen-alternative.css` und die Solar-SEO-Deltas. `server-side-tracking.css` und `sticky-cta.css` stehen auf `system.css` (siehe Abschnitt 3a).
+5. **Solar / Intercepts:** `solar-marketcheck-compact.css` (nur noch für HTML aus dem Seitencache; der Marktcheck nutzt `fahrplan.css` und `marktcheck.css` auf Tokens), `solar-leads-kaufen-alternative.css` und die Solar-SEO-Deltas. `server-side-tracking.css` und `sticky-cta.css` stehen auf `system.css` (siehe Abschnitt 3a).
 6. **Kleine Restverbraucher:** Dateien mit nur wenigen oder provider-unabhängigen NX-Verwendungen werden bevorzugt entfernt, sofern die Semantik eindeutig ist.
 
 Die Anzahl allein entscheidet nicht über die Reihenfolge. Global geladene Verbraucher haben Vorrang, weil sie die Abschaltung des Providers blockieren.
@@ -141,16 +141,11 @@ aktiviert nur durch das Startseiten-Markup.
 
 ### Kontakt
 
-`/kontakt/` steht seit 2026-10-01 ohne Legacy-Provider: `design-system.css`
-wird auf der Route nicht mehr geladen, `contact.css` hängt an
-`nexus-system-css`. Belegt ist das durch einen Vorher-Nachher-Vergleich des
-echten Templates (`scripts/tests/render-contact.php`, alle drei Zustände bei
-390, 768 und 1440 px): pixelgleich, und `contact.css` nutzt nur eigene oder
-`system.css`-Tokens. Übrig bleibt der Unterschied, dass der Provider
-`text-rendering: optimizeLegibility` setzte. `contact.css` ist weiter ein
-gemeinsamer Verbraucher: die Server-Side-Route lädt sie mit dem Provider.
-Die Kontaktseiten-Regeln, die früher als `<style>` im Fuß-Template standen,
-stehen am Ende von `contact.css`.
+`/kontakt/` steht seit 2026-10-01 ohne Legacy-Provider. Die Seite lädt
+`fahrplan.css` (gemeinsames Formularsystem, auch Server-Side, White-Label und
+Marktcheck) und `kontakt.css` (Aufbau der Seite); beide nutzen nur
+`system.css`-Tokens. `contact.css` bleibt liegen, solange der Seitencache noch
+altes HTML ausliefern kann.
 
 ### Performance Marketing
 

@@ -3,34 +3,31 @@
 ## `/kontakt/`
 
 **`/kontakt/`** (`page-kontakt.php`): Anfrage-Intake, siehe „Anfragewege“.
-Die Themenwahl zeigt sechs Vorhaben sowie Links für SEO und Agenturen.
-Je nach Thema reicht ein Klick auf die passende Antwort oder eine eigene
-Beschreibung. Der Name ist optional. `?kurzfrage=1` öffnet direkt das
-Kurzformular für eine allgemeine Frage. Alte `?focus=`/`?type=`-Links
-wählen die passende Option vor (Mapping in `conversion-routing/kontakt.md`, „Kontakt:
-sechs Vorhaben“). Fallstudie: Messgerät führt primär zum Marktcheck,
-sekundär zur Anfragestrecke; CRM-Preis ohne „wie in diesem Fall“.
-Website- und Landingpage-Seite zeigen im Fußregister keinen Agenturweg.
-Vorausgewählte Kontaktvarianten skalieren ihre H1 in der schmalen
-Einleitungsspalte kleiner und nutzen die verfügbare Breite. Der Titel
-passt bei normaler Schriftgröße mit ganzen Wörtern in die Spalte.
-Mobile Schriftgrößen und der Notumbruch für stark vergrößerten Text bleiben
-erhalten.
-`type=project&focus=landingpage` übernimmt „WordPress-Landingpage für ein
-Angebot“ als eigenständiges Thema und behält es für Formular, Mail und CRM
-bei. Die Eingabehilfe fragt nach Angebot, geplanter Besucherquelle und
-gewünschtem Termin. Die Themenwahl wird übersprungen; bestehende Nachrichten-
-und Kontaktschritte bleiben ohne neue CRM-Metakeys erhalten.
-Termin- und E-Mail-Alternative sind bereits in der Einleitung erreichbar;
-der Termin nutzt weiterhin den vorhandenen Link und Hook mit der Section
-`contact_intro`, der Link am Formularabschluss bleibt erhalten.
-Bis 820 px folgt das Formular direkt auf Titel und Einleitung,
-andere Einstiege und E-Mail stehen darunter. Direkt unter der H1 steht auf
-jeder Variante „Was passiert danach?“ (Antwortzeit aus dem Kanon). In der
-Aktionsleiste steht beim Absenden der Link „Lieber direkt Termin buchen →“. `/kontakt/?focus=ersteinschaetzung` ist ein
-Kurzformular mit drei Feldern (URL, Ziel, E-Mail) und Datenschutz-Checkbox,
-Button „Drei Befunde anfordern“, ohne Name; `request_type=ersteinschaetzung`
-bleibt das Unterscheidungsmerkmal im Backend.
+Seit dem Umbau vom 25.12.2026 (Code, Live-Abnahme offen) zeigt die Seite eine
+Frage je Ansicht: Thema → Lage → Zeit → Rahmen → Kontakt. Links, mobil oben,
+liegt die Strecke der Anfrage; jede Antwort steht danach an ihrem Halt und
+lässt sich dort ändern. Baukasten: `inc/fahrplan.php`, `assets/js/fahrplan.js`,
+`assets/css/fahrplan.css` (gemeinsam mit Server-Side, White-Label und
+Marktcheck), dazu `fahrplan-kontakt.js` und `kontakt.css`.
+Je nach Thema reicht ein Klick; eigener Text und Name sind optional. Die
+Budgetfrage nennt den Einstiegspreis aus dem Kanon (`hu_fahrplan_rahmen()`) und
+bietet darunter den kleineren Einstieg an. Mail und CRM tragen eine Einordnung
+(Passung, Budget, Start), keine automatische Absage.
+`?kurzfrage=1` öffnet das Kurzformular für eine allgemeine Frage. Alte
+`?focus=`/`?type=`-Links wählen die Option vor und überspringen die Themenwahl
+(Mapping in `conversion-routing/kontakt.md`). `landingpage` bleibt ein eigenes
+Thema bis in Mail und CRM. Fallstudie: Messgerät führt primär zum Marktcheck,
+sekundär zur Anfragestrecke. Website- und Landingpage-Seite zeigen im
+Fußregister keinen Agenturweg.
+Termin- und E-Mail-Alternative stehen in der Einleitung (Section
+`contact_intro`), der Termin zusätzlich in der Danke-Ansicht. Die Danke-Ansicht
+nennt das konkrete Antwortdatum aus `replyBy`; Wochenenden und bundesweite
+Feiertage zählt `nexus_compute_intake_response_deadline()` nicht mit.
+`/kontakt/?focus=ersteinschaetzung` fragt URL, Ziel und E-Mail ohne Name;
+`request_type=ersteinschaetzung` bleibt das Unterscheidungsmerkmal im Backend.
+Kommt nach dem Deployment noch altes HTML aus dem Seitencache, arbeiten
+`contact.js`/`contact.css` und die alten Marktcheck- und White-Label-Dateien
+weiter. Entfernen erst nach geleertem Cache.
 
 ## Cal.com-Buchungen im CRM
 
@@ -68,12 +65,9 @@ Cal.com-Buchungen. Buchungen über direkte Links ohne Embed erscheinen als
   hinter einem internen Proxy die rechteste öffentliche Adresse aus
   `X-Forwarded-For`.
   - `contact-request` (`inc/contact-page.php`): `/kontakt/` und das
-    Server-Side-Formular. Bei `type=project` ohne gültigen Fokus erscheint
-    zuerst die Themenwahl (Vorhaben); `landingpage` ist ein eigenes Thema,
-    ein gültiger Fokus übernimmt die Vorauswahl. Der Agentur-Hinweis ist
-    sichtbar, Budget ist optional.
-    Produktbezogene Briefingtexte und Submitlabels kommen aus einer gemeinsamen
-    PHP-Registry; der Themenwechsel übernimmt sie auch im Browser.
+    Server-Side-Formular (`contact_variant=guided`, Name und Budget optional).
+    Fragen und Antworten kommen je Thema aus der PHP-Registry
+    (`hu_contact_guided_questions()`).
     Anfragetyp `ersteinschaetzung` (Versuch): Website-URL Pflicht, Nachricht
     optional, Betreff-Präfix aus dem Kanon; der Endpoint nimmt ihn auch bei
     ausgeschaltetem Schalter an.
@@ -129,7 +123,7 @@ Cal.com-Buchungen. Buchungen über direkte Links ohne Embed erscheinen als
   allen Conversion-Flächen; Skripte schreiben nur dann in `dataLayer`, wenn
   eines existiert. Das Absenden einer Anfrage zählt der Server (`anfrage_gesendet`
   in `inc/inquiry-events.php`, Admin-Seite „Anfrage-Eingänge“, letzte 90 Tage
-  je Formular und `utm_source`); `contact.js` und die Produktseite der
+  je Formular und `utm_source`); die Formulare und die Produktseite der
   Anfrage-Website senden dafür keine Browser-Ereignisse mehr.
 - Branch `feat/akquise-besuche`: `inc/inquiry-events.php` ergänzt gefilterte
   Frontend-GETs mit `utm_source` als `besuch` (leeres Formular), ohne Cookies,

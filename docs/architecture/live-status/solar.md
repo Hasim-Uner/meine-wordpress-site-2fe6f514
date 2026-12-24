@@ -25,10 +25,12 @@ Der Handler in `solar-streckenmodul.js` öffnet bei direkten Hash-Aufrufen,
 Hash-Wechseln und lokalen Ankerlinks die zugehörigen Details vor dem Sprung.
 Einwilligungsgrenzen, Setup und CRM-Rücksignale bleiben im Detailtext erklärt.
 CTA-Hooks, SEO-Title, Canonical und Query Ownership bleiben erhalten.
-Marktcheck am Mount `#sol-quiz-mount`: `solar-leadgenerierung-solara.js` lädt
-`solar-marketcheck-compact.js` nach; vier Fit-Fragen plus Kontaktdaten in
-`HU_MARKETCHECK_VISIBLE_STEPS` Schritten senden an `audit-request`. Ohne
-JavaScript verweist der Mount auf `/kontakt/`. Freemail-Adressen bleiben
+Marktcheck am Mount `#sol-quiz-mount`: vom Server gerendert, Ablauf in
+`fahrplan.js` und `fahrplan-marktcheck.js`; vier Fit-Fragen plus Betrieb und
+Kontaktdaten in `HU_MARKETCHECK_VISIBLE_STEPS` Schritten senden an
+`audit-request`. Wer Anfragen nur weiterverkauft, bekommt vor dem Weitergehen
+den Hinweis auf den Kostenvergleich. Ohne JavaScript verweist der Mount auf
+`/kontakt/`. Freemail-Adressen bleiben
 zulässig und werden im CRM markiert. Auf der Money Page stehen keine eigenen
 Analyse- oder Sofortkontakt-Formulare. Der Kopf bleibt im Modus `fokus`;
 `solar-events.js` zählt die vorhandenen CTA-/Formularereignisse über anonyme

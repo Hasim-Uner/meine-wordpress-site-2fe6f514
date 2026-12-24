@@ -83,7 +83,9 @@ for (const width of [360, 768, 1024, 1100, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(await page.locator('.wl-page *').evaluateAll(els => els.filter(el => {
       const r = el.getBoundingClientRect();
-      return r.width > 0 && r.right > innerWidth + 1 && getComputedStyle(el).position !== 'absolute';
+      // Later stops of the form wait outside the clipped track on purpose.
+      const clipped = el.closest('.fp-gleis') && el.closest('.fp-strecke').getBoundingClientRect().right <= innerWidth + 1;
+      return !clipped && r.width > 0 && r.right > innerWidth + 1 && getComputedStyle(el).position !== 'absolute';
     }).map(el => el.className))).toEqual([]);
     const protocol = page.locator('#livegang-protokoll');
     await expect(protocol.locator('.st-livegang__station')).toHaveCount(5);

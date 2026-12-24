@@ -13,7 +13,7 @@ Der frühere `Growth Audit` ist kein öffentlicher Hauptfunnel mehr. Geschützte
 ## Aktiver Marktcheck
 
 - Render: `blocksy-child/page-solar-waermepumpen-leadgenerierung.php`
-- Frontend: `blocksy-child/assets/js/solar-leadgenerierung-solara.js`
+- Frontend: `blocksy-child/assets/js/fahrplan.js`, `blocksy-child/assets/js/fahrplan-marktcheck.js`
 - Submit: `POST /wp-json/nexus/v1/audit-request`
 - Contract: `2026-05-26.audit-request.v1`, serverseitig in `NEXUS_REVIEW_REQUEST_CONTRACT_VERSION`
 - Persistenz: `nexus_review_request` im Audit-CRM
