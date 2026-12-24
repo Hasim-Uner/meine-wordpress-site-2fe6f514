@@ -11,7 +11,7 @@
     var plan = {};
     try { plan = JSON.parse(form.getAttribute('data-fp-plan') || '{}'); } catch (error) {}
     var rat = root.querySelector('[data-fp-rat]');
-    var trotzdem = ''; // Budgetstufe, zu der die Person den Rat schon gesehen hat.
+    var trotzdem = ''; // Vorhaben und Budget, zu denen die Person den Rat schon gesehen hat.
     var wunsch = '';
 
     function q(auswahl) { return root.querySelector(auswahl); }
@@ -27,6 +27,8 @@
       var p = plan[api.wert('focus')];
       return p && p.klein.indexOf(api.wert('budget')) >= 0 ? p.statt : null;
     }
+
+    function wahl(api) { return api.wert('focus') + '|' + api.wert('budget'); }
 
     function anpassen(api) {
       var p = plan[api.wert('focus')];
@@ -71,7 +73,7 @@
       var frage = Array.prototype.filter.call(api.schritt('lage').querySelectorAll('.fp-frage'), function (h) { return !h.hidden; })[0];
       var eigene = !('fp_lage' in werte) || werte.fp_lage === 'eigene';
       var teile = [frage.textContent.trim() + ' ' + (eigene ? werte.fp_text : werte.fp_lage)];
-      if (wunsch && zuKlein(api)) teile.push('Wunsch: ' + wunsch + '.');
+      if (wunsch && zuKlein(api) && trotzdem === wahl(api)) teile.push('Wunsch: ' + wunsch + '.');
       if (werte.fp_notiz) teile.push(werte.fp_notiz);
       werte.message = teile.join('\n');
     }
@@ -94,7 +96,7 @@
       endpunkt: window.NexusContactConfig && window.NexusContactConfig.restEndpoint,
       anpassen: q('[data-fp-feld="fp_text"]') ? anpassen : null,
       bleibt: function (schritt, api) {
-        return schritt.getAttribute('data-fp-schritt') === 'rahmen' && !!zuKlein(api) && trotzdem !== api.wert('budget');
+        return schritt.getAttribute('data-fp-schritt') === 'rahmen' && !!zuKlein(api) && trotzdem !== wahl(api);
       },
       nutzlast: function (werte, formular, api) {
         if (api.schritt('lage')) nachricht(werte, api);
@@ -132,12 +134,12 @@
 
     q('[data-fp-rat-ja]').addEventListener('click', function () {
       wunsch = zuKlein(api).wunsch;
-      trotzdem = api.wert('budget');
+      trotzdem = wahl(api);
       api.vor();
     });
     q('[data-fp-rat-nein]').addEventListener('click', function () {
       wunsch = '';
-      trotzdem = api.wert('budget');
+      trotzdem = wahl(api);
       api.vor();
     });
 

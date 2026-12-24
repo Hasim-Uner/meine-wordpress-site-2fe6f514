@@ -140,7 +140,7 @@ function hu_validate_whitelabel_request_payload( $payload ) {
 	$access_options = hu_whitelabel_request_access_options();
 
 	$task      = isset( $payload['task'] ) ? sanitize_textarea_field( (string) $payload['task'] ) : '';
-	$email     = isset( $payload['email'] ) ? sanitize_email( (string) $payload['email'] ) : '';
+	$email     = hu_fahrplan_email( $payload['email'] ?? '' );
 	$timeframe = isset( $payload['timeframe'] ) ? sanitize_text_field( (string) $payload['timeframe'] ) : '';
 	$access    = isset( $payload['access'] ) ? sanitize_key( (string) $payload['access'] ) : '';
 	$case      = hu_whitelabel_request_normalize_case( $payload['case'] ?? '' );

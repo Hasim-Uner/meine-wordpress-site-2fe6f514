@@ -37,7 +37,13 @@ function wp_parse_args( $args, $defaults ) { return array_merge( $defaults, $arg
 function sanitize_text_field( $value ) { return trim( strip_tags( $value ) ); }
 function sanitize_textarea_field( $value ) { return trim( strip_tags( $value ) ); }
 function sanitize_key( $value ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $value ) ); }
-function sanitize_email( $value ) { return trim( $value ); }
+// Like WordPress: strips characters it does not know instead of rejecting them.
+function sanitize_email( $value ) {
+	[ $local, $domain ] = array_pad( explode( '@', trim( $value ), 2 ), 2, '' );
+	$local  = preg_replace( '/[^a-zA-Z0-9!#$%&\'*+\/=?^_`{|}~.-]/', '', $local );
+	$domain = preg_replace( '/[^a-z0-9.-]/i', '', $domain );
+	return '' === $local || ! str_contains( $domain, '.' ) ? '' : $local . '@' . $domain;
+}
 function is_email( $value ) { return (bool) filter_var( $value, FILTER_VALIDATE_EMAIL ); }
 function esc_url_raw( $value ) { return trim( $value ); }
 function wp_http_validate_url( $value ) { return (bool) filter_var( $value, FILTER_VALIDATE_URL ); }

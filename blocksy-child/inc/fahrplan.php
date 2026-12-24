@@ -392,6 +392,22 @@ function hu_fahrplan_budget_reicht( $focus, $budget ) {
 }
 
 /**
+ * E-Mail-Adresse uebernehmen, aber nie stillschweigend veraendern.
+ *
+ * sanitize_email() entfernt Umlaute und Kommas. Aus juergen mit Umlaut wuerde
+ * so eine fremde Adresse, an die Bestaetigung und Antwort gingen.
+ *
+ * @param mixed $eingabe Roher Wert aus dem Formular.
+ * @return string Leer, wenn die Adresse so nicht zustellbar ist.
+ */
+function hu_fahrplan_email( $eingabe ) {
+	$roh     = trim( (string) $eingabe );
+	$adresse = sanitize_email( $roh );
+
+	return $adresse === $roh ? $adresse : '';
+}
+
+/**
  * Interne Einordnung einer Projektanfrage fuer Mail und Aktivitaet.
  *
  * Feste Regeln aus den Angaben der Person, keine Bewertung und keine
@@ -407,7 +423,8 @@ function hu_fahrplan_einordnung( $payload ) {
 
 	$focus  = (string) ( $payload['focus'] ?? '' );
 	$budget = (string) ( $payload['budget'] ?? '' );
-	$werbung = (string) ( $payload['ad_budget'] ?? '' );
+	// Nur wer Betreuung anfragt, wird am Werbebudget gemessen.
+	$werbung = in_array( $focus, [ 'kampagnen', 'meta_ads_betreuung' ], true ) ? (string) ( $payload['ad_budget'] ?? '' ) : '';
 	$teile  = [];
 	$reicht = hu_fahrplan_budget_reicht( $focus, $budget );
 	$naechster = 'Einschätzung mit Rückfragen schicken';

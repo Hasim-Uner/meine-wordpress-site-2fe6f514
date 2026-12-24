@@ -1,7 +1,7 @@
 <?php
 /** Execute real endpoint, validation, CRM and mail-building code with isolated WP boundaries. */
 require __DIR__ . '/intake-wordpress-doubles.php';
-foreach ( [ 'canon/messaging-canon', 'canon/pricing-canon', 'canon/e3-proof-canon', 'crm', 'intake-spam-guard', 'contact-page', 'whitelabel-request', 'review-crm', 'blog-notify' ] as $module ) {
+foreach ( [ 'canon/messaging-canon', 'canon/pricing-canon', 'canon/e3-proof-canon', 'crm', 'fahrplan', 'intake-spam-guard', 'contact-page', 'whitelabel-request', 'review-crm', 'blog-notify' ] as $module ) {
 	require __DIR__ . '/../../blocksy-child/inc/' . $module . '.php';
 }
 function check( $condition, $message ) { if ( ! $condition ) throw new RuntimeException( $message ); }
@@ -59,6 +59,30 @@ foreach ( [ 'contact' => $contact, 'whitelabel' => $whitelabel ] as $kind => $pa
 		} );
 	}
 }
+
+foreach ( [ 'contact' => $contact, 'whitelabel' => $whitelabel, 'marketcheck' => $marketcheck ] as $kind => $payload ) {
+	foreach ( [ 'jürgen@example.test', 'max,muster@example.test' ] as $address ) {
+		run_case( "$kind rejects $address instead of writing to someone else", static function () use ( $kind, $payload, $address ) {
+			$payload['email'] = $address;
+			$r = call_intake( $kind, $payload );
+			check( 400 === $r->status && 'invalid_email' === $r->data['error_code'], 'Address is refused, not altered' );
+			check( ! $GLOBALS['intake_test']['mails'], 'No mail leaves' );
+		} );
+	}
+}
+
+run_case( 'internal reading aid measures ad budget only for campaign management', static function () {
+	$request = [ 'request_type' => 'project', 'ad_budget' => 'under_1000' ];
+	check( str_contains( hu_fahrplan_einordnung( $request + [ 'focus' => 'kampagnen' ] ), 'Werbebudget' ), 'Campaign request is measured' );
+	check( ! str_contains( hu_fahrplan_einordnung( $request + [ 'focus' => 'tracking' ] ), 'Betreuung' ), 'Tracking request is not' );
+} );
+
+run_case( 'promised reply date skips public holidays', static function () {
+	foreach ( [ '2026-12-25', '2027-01-01', '2027-03-26', '2027-03-29', '2027-05-06' ] as $holiday ) {
+		check( nexus_is_public_holiday( new DateTimeImmutable( $holiday ) ), "$holiday is a holiday" );
+	}
+	check( ! nexus_is_public_holiday( new DateTimeImmutable( '2026-12-28' ) ), 'The Monday after Christmas is a working day' );
+} );
 
 foreach ( [ 'contact' => $contact, 'whitelabel' => $whitelabel, 'marketcheck' => $marketcheck, 'blog' => $blog ] as $kind => $payload ) {
 	run_case( "$kind spam too fast", static function () use ( $kind, $payload ) {

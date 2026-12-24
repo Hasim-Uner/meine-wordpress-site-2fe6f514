@@ -13,7 +13,7 @@ if ( ! function_exists( 'wp_date' ) ) { function wp_date( $format, $timestamp = 
 function get_site_transient( $key ) { return $GLOBALS['intake_test']['site_transients'][ $key ] ?? false; }
 function delete_option( $key ) { unset( $GLOBALS['intake_test']['options'][ $key ] ); }
 function delete_transient( $key ) { unset( $GLOBALS['intake_test']['transients'][ $key ] ); }
-foreach ( [ 'canon/messaging-canon', 'canon/pricing-canon', 'canon/e3-proof-canon', 'crm', 'crm-sales/sync', 'contact-page', 'review-crm', 'inquiry-events', 'anfrage-monitor' ] as $module ) {
+foreach ( [ 'canon/messaging-canon', 'canon/pricing-canon', 'canon/e3-proof-canon', 'crm', 'crm-sales/sync', 'fahrplan', 'contact-page', 'review-crm', 'inquiry-events', 'anfrage-monitor' ] as $module ) {
 	require __DIR__ . '/../../blocksy-child/inc/' . $module . '.php';
 }
 

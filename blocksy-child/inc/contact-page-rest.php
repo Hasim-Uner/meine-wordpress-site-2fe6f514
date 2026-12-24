@@ -392,7 +392,7 @@ function nexus_validate_contact_request_payload( $payload ) {
 	$ad_budget_options    = nexus_get_contact_ad_budget_options();
 	$ad_platform_options  = nexus_get_contact_ad_platform_options();
 	$name                 = isset( $payload['name'] ) ? sanitize_text_field( (string) $payload['name'] ) : '';
-	$email                = isset( $payload['email'] ) ? sanitize_email( (string) $payload['email'] ) : '';
+	$email                = hu_fahrplan_email( $payload['email'] ?? '' );
 	$request_type         = isset( $payload['request_type'] ) ? sanitize_key( (string) $payload['request_type'] ) : '';
 	$website_url_raw      = isset( $payload['website_url'] ) ? (string) $payload['website_url'] : '';
 	$linkedin_url_raw     = isset( $payload['linkedin_url'] ) ? (string) $payload['linkedin_url'] : '';

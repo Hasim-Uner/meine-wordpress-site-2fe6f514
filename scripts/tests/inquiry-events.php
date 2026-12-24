@@ -8,7 +8,7 @@ require __DIR__ . '/intake-wordpress-doubles.php';
 define( 'ARRAY_A', 'ARRAY_A' );
 if ( ! function_exists( 'wp_salt' ) ) { function wp_salt( $scheme = 'auth' ) { return 'fixture-salt'; } }
 if ( ! function_exists( 'wp_date' ) ) { function wp_date( $format, $timestamp = null ) { return gmdate( $format, $timestamp ?? time() ); } }
-foreach ( [ 'canon/messaging-canon', 'canon/pricing-canon', 'canon/e3-proof-canon', 'crm', 'contact-page', 'whitelabel-request', 'review-crm', 'inquiry-events', 'anfrage-monitor', 'chat-assistant/config', 'chat-assistant/conversation', 'chat-assistant/handover', 'calcom-webhook' ] as $module ) {
+foreach ( [ 'canon/messaging-canon', 'canon/pricing-canon', 'canon/e3-proof-canon', 'crm', 'fahrplan', 'contact-page', 'whitelabel-request', 'review-crm', 'inquiry-events', 'anfrage-monitor', 'chat-assistant/config', 'chat-assistant/conversation', 'chat-assistant/handover', 'calcom-webhook' ] as $module ) {
 	require __DIR__ . '/../../blocksy-child/inc/' . $module . '.php';
 }
 function is_admin() { return $GLOBALS['visit_context']['admin']; }

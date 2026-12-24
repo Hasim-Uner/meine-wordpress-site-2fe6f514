@@ -517,6 +517,44 @@ test('answers move on by pointer, wait for the button by keyboard, and browser b
   await expect(page.locator(f.button)).toBeHidden();
 });
 
+test('a double click answers one question, not two', async ({ page }) => {
+  await setup(page, 'contact', { url: contactUrl + '?type=project&focus=tracking', filled: false });
+  const label = page.locator('[name="fp_lage"]:not(:disabled)').first().locator('xpath=ancestor::label');
+  await label.scrollIntoViewIfNeeded();
+  const box = await label.boundingBox();
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.click(x, y);
+  await expect(step(page, 'zeit')).toBeVisible();
+  await page.mouse.click(x, y);
+  await page.clock.fastForward(1000);
+  await expect(step(page, 'zeit')).toBeVisible();
+  await expect(page.locator('[name="timeline"]:checked')).toHaveCount(0);
+});
+
+test('browser back while sending still ends on the confirmation of this page', async ({ page }) => {
+  await page.route('**/davor/', route => route.fulfill({ contentType: 'text/html', body: '<p>davor</p>' }));
+  await page.goto('https://example.test/davor/');
+  const f = await setup(page, 'whitelabel');
+  const url = page.url();
+  await submit(page, f);
+  await page.goBack();
+  await respond(page, 201, JSON.stringify({ ok: true, message: 'Angekommen.' }));
+  await expect(page.locator(f.success)).toHaveClass(/is-success/);
+  await page.waitForTimeout(300);
+  expect(page.url()).toBe(url);
+  await expect(page.locator(f.success)).toBeVisible();
+});
+
+test('addresses the server would silently alter are stopped in the form', async ({ page }) => {
+  const f = await setup(page, 'whitelabel');
+  for (const address of ['jürgen@web.de', 'max,muster@web.de']) {
+    await page.fill('[name="email"]', address);
+    await page.click(f.button);
+    await expect(page.locator('[name="email"]')).toHaveAttribute('aria-invalid', 'true');
+  }
+  expect(await page.evaluate(() => window.requests.length)).toBe(0);
+});
+
 test('leaving the mail field by clicking the consent box never loses that click', async ({ page }) => {
   await setup(page, 'sst');
   // Without a website the form offers one from the mail domain, right above the box.
@@ -688,6 +726,37 @@ test('a budget below the fixed price gets honest advice instead of a rejection',
   // The internal reading aid stays in the notification, never in the confirmation.
   expect(log.results[0].mails[0].body).toContain('Einordnung:');
   expect(log.results[0].mails[1].body).not.toContain('Einordnung:');
+});
+
+test('advice accepted for one project never travels to another', async ({ page }) => {
+  await openContact(page, 'project', contactUrl + '?type=project');
+  await controller(page, fixtures.contact.scripts);
+  const plan = await page.locator('[data-fp-plan]').evaluate(form => JSON.parse(form.dataset.fpPlan));
+  const small = Object.entries(plan).filter(([, entry]) => entry.klein.length && entry.rahmen === 'projekt');
+  const [first, { statt }] = small.find(([, entry]) => entry.statt.wunsch);
+  const budget = plan[first].klein[0];
+  const [second] = small.find(([key, entry]) => key !== first && entry.klein.includes(budget));
+  const log = await realEndpoint(page);
+  await answer(page, 'focus', first);
+  await page.locator('[name="fp_lage"]:not(:disabled)').first().check();
+  await answer(page, 'timeline', 'this_week');
+  await answer(page, 'budget', budget);
+  await page.click('[data-fp-rat-ja]');
+  await page.click('[data-fp-zu="thema"]');
+  await answer(page, 'focus', second);
+  await page.locator('[name="fp_lage"]:not(:disabled)').first().check();
+  await expect(step(page, 'zeit')).toBeVisible();
+  await next(page);
+  // The advice of the new project shows again before the form moves on.
+  await expect(page.locator('[data-fp-rat]')).toBeVisible();
+  await expect(page.locator('[data-fp-weiter]')).toBeHidden();
+  await page.click('[data-fp-rat-nein]');
+  await page.fill('[name="email"]', 'fixture@example.test');
+  await page.check('[name="consent"]');
+  await page.click(fahrplan.button);
+  await expect(page.locator(fahrplan.success)).toHaveClass(/is-success/);
+  expect(log.payloads[0].focus).toBe(second);
+  expect(log.payloads[0].message).not.toContain(statt.wunsch);
 });
 
 for (const focus of ['energy', 'sofortkontakt']) {

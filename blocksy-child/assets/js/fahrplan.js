@@ -22,6 +22,7 @@
   'use strict';
 
   var PAUSE = 170; // So lange bleibt die gewaehlte Antwort sichtbar markiert.
+  var RUHE = 350;  // So lange nimmt eine neue Frage keinen Zeiger an (Doppelklick).
   var FREEMAIL = /^(gmail|googlemail|gmx|web|t-online|outlook|hotmail|live|icloud|me|yahoo|aol|freenet|mail|posteo|mailbox|proton|protonmail|arcor|online|vodafone|1und1)\./;
   var TIPPFEHLER = {
     'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmail.de': 'gmail.com', 'gamil.com': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.co': 'gmail.com',
@@ -83,6 +84,7 @@
     var zeiger = false; // Letzte Eingabe kam von Maus oder Finger.
     var gedrueckt = false;
     var uhr = 0;
+    var ruheUhr = 0;
     var sendet = false;
     var fertig = false;
     var api = {};
@@ -261,11 +263,19 @@
       strecke();
       if (fliegt) fliegt();
       if (!lage.still) {
+        ruhe();
         meldet(liste[jetzt].getAttribute('data-fp-meldet'));
         insBild();
         var frage = alle(liste[jetzt], '.fp-frage').filter(sichtbar)[0];
         if (frage) frage.focus({ preventScroll: true });
       }
+    }
+
+    // Ein Doppelklick traefe sonst die Antwort, die gerade an derselben Stelle erscheint.
+    function ruhe() {
+      window.clearTimeout(ruheUhr);
+      form.style.pointerEvents = 'none';
+      ruheUhr = window.setTimeout(function () { form.style.pointerEvents = ''; }, RUHE);
     }
 
     // Nur rollen, wenn der Kopf der Karte nicht frei unter der Leiste steht.
@@ -350,7 +360,8 @@
         var wert = feld.type === 'checkbox' ? (feld.checked ? '1' : '') : feld.value.trim();
         var fehlt = feld.getAttribute('data-fp-fehlt') || 'Bitte ausfüllen.';
         if (feld.required && !wert) falsch(feld, fehlt);
-        else if (feld.type === 'email' && wert && !emailOk(wert)) falsch(feld, 'Bitte eine gültige E-Mail-Adresse angeben.');
+        // Der Browser erkennt auch Umlaute und Kommas, die der Server sonst entfernen wuerde.
+        else if (feld.type === 'email' && wert && (!emailOk(wert) || (feld.validity && feld.validity.typeMismatch))) falsch(feld, 'Bitte eine gültige E-Mail-Adresse angeben.');
         else if (feld.type === 'url' && wert && !adresseOk(wert)) falsch(feld, 'Bitte die Adresse prüfen, zum Beispiel ihre-firma.de.');
         else if (feld.pattern && wert && !new RegExp('^(?:' + feld.pattern + ')$').test(wert)) falsch(feld, fehlt);
         else if (feld.required && feld.minLength > 0 && wert.length < feld.minLength) falsch(feld, 'Bitte etwas ausführlicher, mindestens ' + feld.minLength + ' Zeichen.');
@@ -433,7 +444,6 @@
 
     function ankommen(daten) {
       var text = (typeof optionen.danke === 'function' && optionen.danke(daten, api)) || {};
-      var tiefe = jetzt - basis;
       fertig = true;
       form.hidden = true;
       root.classList.add('ist-angekommen');
@@ -451,8 +461,9 @@
       insBild();
       danke.querySelector('[data-fp-danke-titel]').focus({ preventScroll: true });
       // Die Zuruecktaste verlaesst danach die Seite, statt leere Fragen zu zeigen.
+      // Die Tiefe steht im Verlauf: Waehrend des Sendens kann jemand zurueckgegangen sein.
       var hier = window.history.state;
-      if (tiefe > 0 && hier && hier.fahrplan === kennung) window.history.go(-tiefe);
+      if (hier && hier.fahrplan === kennung && hier.halt > basis) window.history.go(basis - hier.halt);
     }
 
     function abschicken() {
