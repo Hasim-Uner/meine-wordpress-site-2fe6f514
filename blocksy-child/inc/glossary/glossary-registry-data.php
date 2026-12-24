@@ -94,8 +94,8 @@ return [
 			],
 		],
 		'related_terms'    => [ 'lazy-loading', 'render-blockierende-ressourcen', 'ttfb' ],
-		'seo_title'        => 'LCP: Definition, gute Werte und Ursachen | Haşim Üner',
-		'seo_description'      => 'Wann erscheint der größte sichtbare Inhalt beim Öffnen einer Seite? Verständlich erklärt mit Beispiel und typischen Fehlern.',
+		'seo_title' => 'LCP: gute Werte und das LCP-Element finden | Haşim Üner',
+		'seo_description' => 'LCP bis 2,5 Sekunden gilt als gut. So finden Sie das LCP-Element auf dem Smartphone und erkennen, welcher der vier Abschnitte die Anzeige bremst.',
 		'example'              => [
 			'text' => 'Oben auf einer Angebotsseite steht ein großes Foto. Die Navigation ist sofort sichtbar, das Foto erscheint erst nach vier Sekunden. Ist dieses Foto das größte relevante Element im sichtbaren Bereich, liegt der LCP ungefähr bei vier Sekunden.',
 		],
@@ -110,6 +110,32 @@ return [
 			[
 				'label' => 'Google: Largest Contentful Paint',
 				'url' => 'https://web.dev/articles/lcp',
+			],
+			[
+				'label' => 'Google: LCP optimieren',
+				'url' => 'https://web.dev/articles/optimize-lcp',
+			],
+		],
+		'sections' => [
+			[
+				'title' => 'Welches Element ist Ihr LCP?',
+				'text' => 'Stellen Sie zuerst fest, welches Element der Browser auf dem Smartphone wertet.',
+				'steps' => [
+					'Öffnen Sie die Seite in Chrome und schalten Sie in den Entwicklertools die Smartphone-Ansicht ein.',
+					'Wählen Sie den Bereich „Performance“ und laden Sie die Seite neu.',
+					'Neben dem lokalen LCP-Wert verlinkt Chrome das zugehörige Element. Fahren Sie mit der Maus darüber, wird es auf der Seite markiert.',
+					'Wiederholen Sie das in der Desktop-Ansicht. Dort kann es ein anderes Element sein.',
+				],
+			],
+			[
+				'title' => 'Woran liegt die Verzögerung?',
+				'text' => 'Der LCP setzt sich aus vier Abschnitten zusammen. Beheben Sie zuerst den längsten.',
+				'items' => [
+					'Serverantwort' => 'Die Seite selbst kommt spät. Prüfen Sie Hosting und Caching.',
+					'Warten auf den Ladestart' => 'Das Bild wird spät entdeckt, etwa durch Lazy Loading oder als CSS-Hintergrund.',
+					'Laden der Datei' => 'Das Bild ist für den Bildschirm zu groß.',
+					'Warten auf die Anzeige' => 'Schriften, CSS oder JavaScript blockieren die Darstellung.',
+				],
 			],
 		],
 	],
@@ -341,6 +367,11 @@ return [
 		'seo_description'      => 'Passt die Zielseite zu dem Versprechen, auf das jemand geklickt hat? Verständlich erklärt mit Beispiel und typischen Fehlern.',
 		'example'              => [
 			'text' => 'Eine Anzeige verspricht „WordPress-Wartung zum Festpreis“. Die Zielseite sollte genau diese Wartung erklären: enthaltene Leistungen, Preis und nächster Schritt. Eine allgemeine Agentur-Startseite mit „Wir machen Sie digital erfolgreich“ beantwortet diese Erwartung kaum.',
+			'context_link' => [
+				'sentence' => 'Ein ausführliches Beispiel steht im Beitrag %s.',
+				'label' => 'B2B-Landingpage optimieren',
+				'url' => '/b2b-landingpage-optimieren/',
+			],
 		],
 		'measurement_label'    => 'So prüfen Sie den Zusammenhang',
 		'sources'              => [],
@@ -374,9 +405,26 @@ return [
 		'seo_description'      => 'Welche Anfragen passen zu Ihrem Angebot und brauchen als Nächstes ein Gespräch? Verständlich erklärt mit Beispiel und typischen Fehlern.',
 		'example'              => [
 			'text' => 'Ein Betrieb sucht eine neue Website. Im Formular nennt er die bestehende URL, den gewünschten Umfang und einen Zeitrahmen. Diese Angaben helfen zu entscheiden, ob ein Erstgespräch sinnvoll ist oder vorher noch etwas geklärt werden muss.',
+			'context_link' => [
+				'sentence' => 'Wie sich diese Einordnung auf Anzeigen auswirkt, zeigt der Vergleich %s.',
+				'label' => 'Meta Ads für B2B',
+				'url' => '/meta-ads-fuer-b2b/',
+			],
 		],
 		'measurement_label'    => 'Welche Kriterien helfen?',
 		'sources'              => [],
+		'sections' => [
+			[
+				'title' => 'Ein Raster mit vier Fragen',
+				'text' => 'Für viele Betriebe genügen vier Antworten. Jede sollte bestimmen, was als Nächstes passiert.',
+				'items' => [
+					'Passt der Bedarf?' => 'Nein: freundlich absagen oder weiterempfehlen.',
+					'Passt der Umfang?' => 'Unklar: eine Rückfrage per Mail.',
+					'Gibt es einen Termin?' => 'Später: Wiedervorlage mit Datum setzen.',
+					'Wer entscheidet mit?' => 'Weitere Personen: zum Gespräch einladen.',
+				],
+			],
+		],
 	],
 	'cta-hierarchie' => [
 		'title'            => 'CTA-Hierarchie',
@@ -440,6 +488,11 @@ return [
 		'seo_description'      => 'Anfragen über die eigene Website und eigene Kontaktwege gewinnen. Verständlich erklärt mit Beispiel und typischen Fehlern.',
 		'example'              => [
 			'text' => 'Ein Interessent klickt auf Ihre Google-Anzeige und fragt über Ihr Websiteformular an. Diese Anfrage zählt hier zu Owned Leads, obwohl der Besuch bezahlt war. Einen von einem Portal gekauften Kontakt haben Sie dagegen nicht über diesen eigenen Weg gewonnen.',
+			'context_link' => [
+				'sentence' => 'Welche Konten und Daten dafür auf Ihren Namen laufen sollten, zeigt die %s.',
+				'label' => 'Prüftabelle für Kampagnenende und Agenturwechsel',
+				'url' => '/owned-leads-statt-ad-miete/#pruefung',
+			],
 		],
 		'measurement_label'    => 'Was gehört zum eigenen Anfrageweg?',
 		'sources'              => [],
@@ -649,7 +702,7 @@ return [
 		'status' => 'publish',
 		'core_area' => 'Strategie',
 		'index_policy' => 'index',
-		'excerpt' => 'Kontakte, Anfragen und nächste Schritte an einem gemeinsamen Ort organisieren.',
+		'excerpt' => 'Kundenbeziehungen organisieren: Kontakte, Anfragen und nächste Schritte an einem Ort.',
 		'short_definition' => 'CRM steht für Customer Relationship Management und bedeutet Kundenbeziehungsmanagement. Dazu gehört, wie ein Unternehmen Anfragen bearbeitet, Gespräche festhält und die nächsten Schritte mit seinen Kunden vereinbart. Eine CRM-Software bündelt diese Informationen pro Kontakt.',
 		'why_it_matters' => 'Wer eine Anfrage übernimmt, braucht zwei Antworten. Was hat die Person schon mit uns besprochen? Und wer hat ihr welche Rückmeldung zugesagt? Im CRM kann auch eine Vertretung den letzten Stand nachlesen.',
 		'measurement' => 'Senden Sie über Ihr WordPress-Formular zwei Testanfragen mit derselben E-Mail-Adresse und unterschiedlichen Anliegen. Prüfen Sie im CRM, ob beide Anfragen mit ihrer Quelle beim richtigen Kontakt stehen. Für jede Anfrage sollte erkennbar sein, wer bis wann antwortet.',
@@ -668,8 +721,23 @@ return [
 		],
 		'related_terms' => [ 'sales-pipeline', 'lead', 'owned-leads' ],
 		'search_terms' => [ 'Customer Relationship Management', 'Kundensystem', 'Kontaktverwaltung' ],
-		'seo_title' => 'CRM: Bedeutung & Beispiel | Haşim Üner',
-		'seo_description' => 'Kontakte, Anfragen und nächste Schritte an einem gemeinsamen Ort organisieren. Kurz erklärt mit Beispiel und typischen Fehlern.',
+		'seo_title' => 'CRM: Bedeutung, Beispiel und Abgrenzung | Haşim Üner',
+		'seo_description' => 'CRM bedeutet Customer Relationship Management. Was dazugehört, wie es sich von ERP und Newsletter-Tool unterscheidet und wann eine Tabelle reicht.',
+		'sections' => [
+			[
+				'title' => 'CRM, ERP oder Newsletter-Programm?',
+				'text' => 'Die drei Systeme überschneiden sich, beantworten aber verschiedene Fragen. Entscheidend ist, wo der aktuelle Stand zu einem Kunden gepflegt wird.',
+				'items' => [
+					'CRM' => 'Wer hat angefragt, was wurde besprochen und wer meldet sich als Nächstes?',
+					'ERP' => 'Was wurde bestellt, geliefert und berechnet?',
+					'Newsletter-Programm' => 'Wer hat eingewilligt und welche Mails wurden verschickt?',
+				],
+			],
+			[
+				'title' => 'Reicht für den Anfang eine Tabelle?',
+				'text' => 'Eine Tabelle reicht, solange eine Person alle Anfragen bearbeitet und jeder Eintrag vier Angaben hat: Kontakt, Anliegen, nächster Schritt, Datum. Ein CRM lohnt sich, sobald mehrere Personen antworten, Zusagen vergessen werden oder Sie wissen möchten, aus welcher Quelle spätere Aufträge kamen.',
+			],
+		],
 	],
 	'sales-pipeline' => [
 		'title' => 'Sales Pipeline',
@@ -824,6 +892,11 @@ return [
 		'measurement_label' => 'Worauf kommt es an?',
 		'example' => [
 			'text' => 'Ein frei gewähltes Rechenbeispiel: 900 Euro Werbebudget führen zu 30 gültigen Anfragen. Der reine Anzeigen-CPL beträgt 30 Euro. Passen davon nur sechs fachlich, liegen die Anzeigenkosten pro passender Anfrage bei 150 Euro. Das sind zwei unterschiedliche Kennzahlen, keine Branchenrichtwerte.',
+			'context_link' => [
+				'sentence' => 'Wie Sie eine Obergrenze pro Anfrage berechnen, zeigt der %s.',
+				'label' => 'Budgetabschnitt zu Meta Ads im B2B',
+				'url' => '/meta-ads-fuer-b2b/#budget',
+			],
 		],
 		'mistakes' => [ 'Reinen Anzeigen-CPL mit vollständig kalkulierten Akquisekosten vergleichen.', 'Nur niedrige Kontaktkosten optimieren und die Anfragequalität ausblenden.' ],
 		'primary_url_key' => 'performance_marketing',
@@ -1077,12 +1150,38 @@ return [
 		],
 		'related_terms' => [ 'staging', 'caching', 'responsive-design' ],
 		'search_terms' => [ 'Child Theme', 'Eltern-Theme', 'Parent Theme' ],
-		'seo_title' => 'WordPress Child-Theme: Bedeutung & Beispiel | Haşim Üner',
-		'seo_description' => 'Ein vorhandenes Theme erweitern, ohne seine Originaldateien direkt zu verändern. Kurz erklärt mit Beispiel und typischen Fehlern.',
+		'seo_title' => 'WordPress Child-Theme: Aufbau und Update-Test | Haşim Üner',
+		'seo_description' => 'Was ein WordPress Child-Theme ist, welche Datei es mindestens braucht und welche fünf Punkte Sie nach einem Update des Eltern-Themes prüfen.',
 		'sources' => [
 			[
 				'label' => 'WordPress: Child-Themes',
 				'url' => 'https://developer.wordpress.org/themes/advanced-topics/child-themes/',
+			],
+			[
+				'label' => 'WooCommerce: Veraltete Vorlagen aktualisieren',
+				'url' => 'https://developer.woocommerce.com/docs/theming/theme-development/fixing-outdated-woocommerce-templates/',
+			],
+		],
+		'sections' => [
+			[
+				'title' => 'Woraus besteht ein Child-Theme?',
+				'text' => 'Ein eigener Ordner unter wp-content/themes und darin eine style.css genügen für den Anfang. Die Zeile Template nennt den Ordnernamen des Eltern-Themes. Schreibt man dort den Anzeigenamen, findet WordPress das Eltern-Theme nicht.',
+				'code' => '/*
+Theme Name: Musterbetrieb Child
+Template:   ordnername-des-eltern-themes
+Version:    1.0.0
+*/',
+			],
+			[
+				'title' => 'Was testen Sie nach einem Update des Eltern-Themes?',
+				'text' => 'Eine überschriebene Vorlage bekommt Verbesserungen und Fehlerkorrekturen des Originals nicht mehr automatisch. Deshalb gehört nach jedem größeren Update dieser Abgleich dazu, zuerst auf einer Testumgebung.',
+				'steps' => [
+					'Listen Sie alle Dateien im Child-Theme auf, die eine Vorlage des Eltern-Themes ersetzen.',
+					'Vergleichen Sie jede davon mit der neuen Originaldatei und übernehmen Sie notwendige Änderungen.',
+					'Öffnen Sie eine Seite je betroffener Vorlage, auf dem Smartphone und am Desktop.',
+					'Schicken Sie eine Testanfrage über das Formular.',
+					'Bei WooCommerce: Unter WooCommerce, Status stehen am Ende die überschriebenen Vorlagen. Veraltete sind dort markiert.',
+				],
 			],
 		],
 	],
@@ -1324,12 +1423,27 @@ return [
 		],
 		'related_terms' => [ 'utm-parameter', 'customer-journey', 'schluesselereignis' ],
 		'search_terms' => [ 'Attributionsmodell', 'Last Click', 'datengetriebene Attribution', 'Zuordnung' ],
-		'seo_title' => 'Attribution: Bedeutung & Beispiel | Haşim Üner',
-		'seo_description' => 'Ein Modell ordnet messbare Ergebnisse den beteiligten Marketingkontakten zu. Kurz erklärt mit Beispiel und typischen Fehlern.',
+		'seo_title' => 'Attribution im Marketing: Modelle mit Beispiel | Haşim Üner',
+		'seo_description' => 'Attribution einfach erklärt: Wie derselbe Auftrag je nach Modell der Anzeige, der Google-Suche oder dem Newsletter zugerechnet wird.',
 		'sources' => [
 			[
 				'label' => 'Google Analytics: Attribution models',
 				'url' => 'https://support.google.com/analytics/answer/16291112?hl=en',
+			],
+		],
+		'sections' => [
+			[
+				'title' => 'Ein Auftrag, drei Antworten',
+				'text' => 'Jemand klickt am Montag auf eine Anzeige, liest am Mittwoch einen Ratgeber aus der Google-Suche und fragt am Freitag nach einem Newsletter an. Je nach Regel steht der Auftrag in einer anderen Zeile.',
+				'items' => [
+					'Erster Kontakt' => 'Die Anzeige bekommt den Auftrag.',
+					'Letzter Kontakt' => 'Der Newsletter bekommt den Auftrag.',
+					'Gleichmäßig verteilt' => 'Jeder Kontakt bekommt ein Drittel.',
+				],
+			],
+			[
+				'title' => 'Was hilft bei wenigen Anfragen?',
+				'text' => 'Bei zehn Anfragen im Monat bringt ein aufwendiges Modell kaum zusätzliche Erkenntnis. Speichern Sie die erste und die letzte bekannte Herkunft an jeder Anfrage und fragen Sie im Gespräch: „Wie sind Sie auf uns aufmerksam geworden?“ Weichen Antwort und Bericht ab, notieren Sie beides.',
 			],
 		],
 	],
@@ -1810,12 +1924,34 @@ return [
 		],
 		'related_terms' => [ 'crawling', 'suchintention', 'xml-sitemap' ],
 		'search_terms' => [ 'interner Link', 'Ankertext', 'Linktext' ],
-		'seo_title' => 'Interne Verlinkung: Bedeutung & Beispiel | Haşim Üner',
-		'seo_description' => 'Links verbinden die eigenen Seiten und führen zu passenden nächsten Informationen. Kurz erklärt mit Beispiel und typischen Fehlern.',
+		'seo_title' => 'Interne Verlinkung: Beispiel und Prüfung | Haşim Üner',
+		'seo_description' => 'Interne Verlinkung erklärt: ein guter und ein ungünstiger Link im HTML-Vergleich, dazu fünf Prüfschritte für eine wichtige Angebotsseite.',
 		'sources' => [
 			[
 				'label' => 'Google: Gute interne Links',
 				'url' => 'https://developers.google.com/search/docs/crawling-indexing/links-crawlable',
+			],
+		],
+		'sections' => [
+			[
+				'title' => 'So sieht ein brauchbarer interner Link aus',
+				'text' => 'Suchmaschinen folgen einem Link zuverlässig, wenn er ein a-Element mit href-Adresse ist. Ein Element, das erst per JavaScript weiterleitet, sieht für Besucher gleich aus, liefert aber keine auslesbare Adresse.',
+				'code' => 'Gut:
+<a href="/wordpress-wartung/">WordPress-Wartung mit Anfrage-Test</a>
+
+Ungünstig:
+<span onclick="location=\'/wordpress-wartung/\'">Mehr erfahren</span>',
+			],
+			[
+				'title' => 'Interne Links in 20 Minuten prüfen',
+				'text' => 'Beginnen Sie mit einer Seite, die Anfragen bringen soll.',
+				'steps' => [
+					'Suchen Sie bei Google nach site:ihre-domain.de und dem Thema. Notieren Sie Beiträge, die zum selben Thema gehören.',
+					'Prüfen Sie in jedem Beitrag, ob er im Text auf die Angebotsseite verweist. Menü und Fußzeile zählen hier nicht.',
+					'Klicken Sie jeden Link an. Führt er über eine Weiterleitung, tragen Sie die endgültige Adresse ein.',
+					'Springt der Link zu einem Abschnitt, muss dieser noch vorhanden sein.',
+					'Lesen Sie nur die Linktexte. Ist ohne den Satz daneben klar, was folgt?',
+				],
 			],
 		],
 	],
@@ -1980,6 +2116,11 @@ return [
 		'measurement_label' => 'Worauf kommt es an?',
 		'example' => [
 			'text' => 'Eine Anzeige bietet Unterstützung bei fehlerhaftem GA4-Tracking an. Die Zielseite erklärt genau diese Leistung, nennt den Ablauf und führt zur passenden Projektanfrage. Ein Einstieg über ein allgemeines WordPress-Portfolio würde mehr Orientierung verlangen.',
+			'context_link' => [
+				'sentence' => 'Wie Sie Anzeige, Seite und Formular nebeneinander prüfen, zeigt der Beitrag %s.',
+				'label' => 'B2B-Landingpage optimieren',
+				'url' => '/b2b-landingpage-optimieren/',
+			],
 		],
 		'mistakes' => [ 'Dieselbe allgemeine Seite für sehr unterschiedliche Anzeigenversprechen verwenden.', 'Eine Vorlage kopieren, ohne Einwände und Informationsbedarf der Zielgruppe zu berücksichtigen.' ],
 		'primary_url_key' => 'landingpage',
@@ -2020,8 +2161,24 @@ return [
 		],
 		'related_terms' => [ 'conversion-rate', 'usability', 'formularabbruch' ],
 		'search_terms' => [ 'AB-Test', 'Split-Test', 'Experiment', 'Variantenvergleich' ],
-		'seo_title' => 'A/B-Test: Bedeutung & Beispiel | Haşim Üner',
-		'seo_description' => 'Zwei Varianten werden unter vergleichbaren Bedingungen gegeneinander geprüft. Kurz erklärt mit Beispiel und typischen Fehlern.',
+		'seo_title' => 'A/B-Test: Wie viele Besucher Sie brauchen | Haşim Üner',
+		'seo_description' => 'Was ein A/B-Test ist und ab wann er sich lohnt: ein Rechenbeispiel zur nötigen Besucherzahl und die Alternative für Websites mit wenig Besuchern.',
+		'sections' => [
+			[
+				'title' => 'Haben Sie genug Besucher für einen Test?',
+				'text' => 'Ein Rechenbeispiel: Von 100 Besuchern fragen heute 2 an. Sie möchten erkennen, ob eine neue Variante auf 3 kommt. Bei üblichen Anforderungen an die Sicherheit brauchen Sie dafür rund 3.800 Besucher je Variante, zusammen also etwa 7.600.',
+				'items' => [
+					'500 Besucher im Monat' => 'rund 15 Monate',
+					'2.000 Besucher im Monat' => 'rund 4 Monate',
+					'8.000 Besucher im Monat' => 'rund 1 Monat',
+				],
+				'note' => 'Gerechnet mit 5 % Irrtumswahrscheinlichkeit, zweiseitig, und 80 % Teststärke. Kleinere Unterschiede brauchen deutlich mehr Besucher.',
+			],
+			[
+				'title' => 'Was tun Sie mit weniger Besuchern?',
+				'text' => 'Beheben Sie zuerst Fehler, für die es keinen Variantenvergleich braucht: ein Formular ohne verständliche Fehlermeldung, ein Button mit falschem Ziel, eine Anfrage, die nicht ankommt. Danach zeigen fünf beobachtete Personen bei einer echten Aufgabe oft mehr als ein Test, der über Monate offenbleibt.',
+			],
+		],
 	],
 	'usability' => [
 		'title' => 'Usability',
@@ -2092,6 +2249,11 @@ return [
 		'measurement_label' => 'Worauf kommt es an?',
 		'example' => [
 			'text' => 'Das Tracking registriert die erste Eingabe im Projektformular. Danach gibt es keinen bestätigten Versand. Vielleicht war ein Pflichtfeld unverständlich; vielleicht wurde die Anfrage später auf einem anderen Gerät gestellt. Beides sieht in einer begrenzten Messung ähnlich aus.',
+			'context_link' => [
+				'sentence' => 'Welches Feld seinen Platz wert ist, erklärt der Beitrag %s.',
+				'label' => 'B2B-Landingpage optimieren',
+				'url' => '/b2b-landingpage-optimieren/',
+			],
 		],
 		'mistakes' => [ 'Jeden Aufruf einer Kontaktseite als begonnenes Formular zählen.', 'Aus fehlendem Tracking unmittelbar auf einen Bedienfehler schließen.' ],
 		'primary_url_key' => 'conversion',

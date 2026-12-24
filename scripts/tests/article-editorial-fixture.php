@@ -71,6 +71,30 @@ if ( in_array( $slug, [ 'wordpress-projekte-auslagern', 'b2b-landingpage-optimie
 	return;
 }
 
+if ( in_array( $slug, [ 'meta-ads-fuer-b2b', 'owned-leads-statt-ad-miete' ], true ) ) {
+	require_once get_stylesheet_directory() . '/inc/article-b2b-campaign-guides.php';
+	require_once get_stylesheet_directory() . '/inc/article-covers.php';
+	$guide  = hu_b2b_campaign_guides()[ $slug ];
+	$cover  = hu_get_article_covers()[ $slug ];
+	$source = hu_b2b_campaign_guide_source( $slug );
+	$GLOBALS['article_test'] = [
+		'title'        => $guide['title'],
+		'excerpt'      => $guide['excerpt'],
+		'content'      => do_shortcode( $source ),
+		'source'       => $source,
+		'image'        => basename( $cover['asset'] ),
+		'image_alt'    => $cover['alt'],
+		'image_width'  => 1600,
+		'image_height' => 840,
+		'date'         => '24. Dezember 2026',
+		'served'       => false,
+		'scripts'      => [ 'leiste', 'nexus-core', 'single-editorial', 'article-reader-toc', 'editorial-bausteine' ],
+	];
+	$GLOBALS['nav_test']['path']               = '/' . $slug . '/';
+	$GLOBALS['nav_test']['post']['categories'] = [ 'leadgenerierung' ];
+	return;
+}
+
 $wartung = 'wordpress-wartung-kosten' === $slug;
 if ( $wartung ) {
 	require_once get_stylesheet_directory() . '/inc/article-wordpress-wartung-kosten.php';

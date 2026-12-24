@@ -237,10 +237,10 @@ function hu_get_forced_singular_seo_map() {
 			// bzw. mit doppelter Description ausgeliefert wurden (Semrush Site
 			// Audit 2026-07-08). Nur 'description' gesetzt: Titel bleiben unberührt.
 			'owned-leads-statt-ad-miete' => [
-				'description' => 'Von gemieteter Reichweite zum eigenen B2B-Anfrageweg. Prüfen Sie, welche Kundendaten, Konten und Kontaktwege nach einer Kampagne bei Ihnen bleiben.',
+				'description' => 'Welche Konten, Kontakte und Seiten gehören Ihnen nach Kampagnenende oder Agenturwechsel? Sieben Bausteine zum Prüfen und eine Checkliste für die Übergabe.',
 			],
 			'meta-ads-fuer-b2b' => [
-				'description' => 'Fünf Kampagnenstrukturen für B2B-Anfragen mit Meta Ads. Dazu die Voraussetzungen für sauberes Tracking und die Auswertung qualifizierter Leads.',
+				'description' => 'Fünf Kampagnenstrukturen für B2B-Anfragen über Facebook und Instagram: wann welche passt, woran Sie sie messen und wie Sie Ihr Budget berechnen.',
 			],
 			'wordpress-seo-keine-anfragen' => [
 				'description' => 'Sichtbarkeit ohne Anfragen? Finden Sie sieben typische Brüche zwischen Suchintention, Landingpage, Formular, Tracking und Vertriebsübergabe.',

@@ -334,9 +334,9 @@
 .blog-index__entry-kicker {
   margin-top: var(--s1);
   color: var(--stempel);
-  font-size: var(--mono-m);
+  font-size: var(--mono-l);
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 

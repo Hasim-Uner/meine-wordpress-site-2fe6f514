@@ -129,8 +129,8 @@
 .glossary .glossary-body .glossary-example { padding: var(--s3); border: 0; }
 .glossary .glossary-body .glossary-example + section { border: 0; }
 .glossary .glossary-example h2 { color: var(--tinte); }
-.glossary-example code { font-family: var(--mono); font-size: var(--mono-l); color: inherit; background: transparent; padding: 0; }
-.glossary-example pre {
+.glossary-example code, .glossary-section code { font-family: var(--mono); font-size: var(--mono-l); color: inherit; background: transparent; padding: 0; }
+.glossary-example pre, .glossary-section pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -140,16 +140,18 @@
   color: var(--tinte);
   border: 1px solid var(--haar);
 }
-.glossary-example dl { margin: var(--s2) 0 0; }
-.glossary-example dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--s2); padding-block: var(--s1); border-top: 1px solid var(--haar); }
-.glossary-example dt { font-family: var(--mono); font-size: var(--mono-l); overflow-wrap: anywhere; }
-.glossary-example dd { margin: 0; }
+.glossary-example dl, .glossary-section dl { margin: var(--s2) 0 0; }
+.glossary-example dl div, .glossary-section dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--s2); padding-block: var(--s1); border-top: 1px solid var(--haar); }
+.glossary-example dt, .glossary-section dt { font-family: var(--mono); font-size: var(--mono-l); overflow-wrap: anywhere; }
+.glossary-example dd, .glossary-section dd { margin: 0; }
 .glossary .glossary-benchmarks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: var(--s2); border-block: 1px solid var(--haar); }
 .glossary-benchmarks div { padding: var(--s2); border-right: 1px solid var(--haar); }
 .glossary-benchmarks div:first-child { padding-left: 0; }
 .glossary-benchmarks div:last-child { border-right: 0; }
 .glossary-benchmarks dt { font-size: 0.875rem; color: var(--grau); }
 .glossary-benchmarks dd { margin: var(--s1) 0 0; font-size: 1.125rem; font-weight: 600; }
+.glossary .glossary-section ol { padding-left: var(--s3); margin: var(--s2) 0 0; }
+.glossary-section ol li + li { margin-top: var(--s1); }
 .glossary .glossary-note { font-size: 0.9375rem; color: var(--grau); }
 .glossary .glossary-mistakes { padding-left: var(--s3); margin: 0; }
 .glossary-mistakes li + li { margin-top: var(--s1); }
@@ -172,5 +174,5 @@
   .glossary-benchmarks div { padding: var(--s1) 0; border-right: 0; border-bottom: 1px solid var(--haar); }
   .glossary-benchmarks div:last-child { border-bottom: 0; }
   .glossary-benchmarks dd { margin-top: var(--s0); }
-  .glossary-example dl div { grid-template-columns: 1fr; gap: var(--s0); }
+  .glossary-example dl div, .glossary-section dl div { grid-template-columns: 1fr; gap: var(--s0); }
 }

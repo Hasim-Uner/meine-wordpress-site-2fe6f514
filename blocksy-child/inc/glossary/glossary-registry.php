@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string
  */
 function nexus_get_glossary_registry_version() {
-	return '2026-12-22-glossary-v13-crm-ab-test';
+	return '2026-12-24-glossary-v14-deep-sections';
 }
 
 /**
@@ -168,6 +168,9 @@ function nexus_get_glossary_registry() {
 		$definition['search_terms']       = array_values( array_filter( array_map( 'strval', (array) ( $definition['search_terms'] ?? [] ) ) ) );
 		$definition['show_in_hub']        = false !== ( $definition['show_in_hub'] ?? true );
 		$definition['example']            = is_array( $definition['example'] ?? null ) ? $definition['example'] : [];
+		$definition['sections']           = array_values( array_filter( (array) ( $definition['sections'] ?? [] ), static function ( $section ) {
+			return is_array( $section ) && ! empty( $section['title'] ) && ! empty( $section['text'] );
+		} ) );
 		$definition['sources']            = array_values( array_filter( (array) ( $definition['sources'] ?? [] ), static function ( $source ) {
 			return is_array( $source ) && ! empty( $source['url'] ) && ! empty( $source['label'] );
 		} ) );
@@ -536,6 +539,33 @@ function nexus_get_glossary_term_content_html( $term, $include_definition = true
 			<?php endif; ?>
 		</section>
 	<?php endif; ?>
+
+	<?php foreach ( $term['sections'] as $section ) : ?>
+		<section class="glossary-section">
+			<h2><?php echo esc_html( $section['title'] ); ?></h2>
+			<p><?php echo esc_html( $section['text'] ); ?></p>
+			<?php if ( ! empty( $section['code'] ) ) : ?>
+				<pre><code><?php echo esc_html( $section['code'] ); ?></code></pre>
+			<?php endif; ?>
+			<?php if ( ! empty( $section['items'] ) ) : ?>
+				<dl>
+					<?php foreach ( $section['items'] as $label => $description ) : ?>
+						<div><dt><?php echo esc_html( $label ); ?></dt><dd><?php echo esc_html( $description ); ?></dd></div>
+					<?php endforeach; ?>
+				</dl>
+			<?php endif; ?>
+			<?php if ( ! empty( $section['steps'] ) ) : ?>
+				<ol>
+					<?php foreach ( $section['steps'] as $step ) : ?>
+						<li><?php echo esc_html( $step ); ?></li>
+					<?php endforeach; ?>
+				</ol>
+			<?php endif; ?>
+			<?php if ( ! empty( $section['note'] ) ) : ?>
+				<p class="glossary-note"><?php echo esc_html( $section['note'] ); ?></p>
+			<?php endif; ?>
+		</section>
+	<?php endforeach; ?>
 
 	<?php if ( '' !== $term['measurement'] || ! empty( $term['benchmarks'] ) ) : ?>
 		<section>

@@ -115,6 +115,7 @@ if ( is_singular( 'post' ) ) {
 						<li><a class="toc-link" href="#seo-tracking">Messung &amp; Zielseiten</a></li>
 						<li><a class="toc-link" href="#praxisfall">Praxisfall</a></li>
 						<li><a class="toc-link" href="#reihenfolge">Umsetzungsreihenfolge</a></li>
+						<li><a class="toc-link" href="#musterbefund">Musterbefund</a></li>
 						<li><a class="toc-link" href="#checkliste">Checkliste</a></li>
 						<li><a class="toc-link" href="#fazit">Fazit</a></li>
 						<li><a class="toc-link" href="#faq">Häufige Fragen</a></li>
@@ -180,6 +181,17 @@ if ( is_singular( 'post' ) ) {
 					<li><strong>Prüfkriterien bei jedem Update festhalten:</strong> Vor jedem Relaunch oder Theme-Update Statuscodes, Weiterleitungen, Formularversand und Event-Auslösung gegen einen dokumentierten Ausgangszustand prüfen.</li>
 				</ol>
 				<p>Als einfaches Entscheidungsraster für die Aufgabenliste genügt ein Ampelprinzip: <strong>Rot</strong> für direkte Indexierungs- oder Formularfehler auf Umsatzseiten, <strong>Gelb</strong> für Ladezeit- und Template-Schulden mit messbarem Reibungseffekt, <strong>Grün</strong> für kosmetische Meldungen ohne Auswirkung auf Crawling oder Conversion.</p>
+
+				<h2 id="musterbefund">Muster: So sieht ein brauchbarer Befund aus</h2>
+				<p>Dieses Beispiel ist erfunden und zeigt den Aufbau. Ein Befund nennt die betroffene Adresse, den Nachweis, die Folge, die Korrektur und die Prüfung für die Abnahme. Fehlt einer dieser Teile, lässt sich die Arbeit weder beauftragen noch prüfen.</p>
+				<p><strong>Beobachtung:</strong> Die Leistungsseite <code>/wartung/</code> fehlt in der Google-Suche. Ihr Canonical zeigt auf die Startseite, weil beim letzten Umbau ein fester Wert in die Seitenvorlage geschrieben wurde.</p>
+				<pre><code><?php echo esc_html( "Vorher, Quelltext von /wartung/\n<link rel=\"canonical\" href=\"https://example.de/\">\n\nNachher\n<link rel=\"canonical\" href=\"https://example.de/wartung/\">" ); ?></code></pre>
+				<ul>
+					<li><strong>Folge:</strong> Google erhält den Hinweis, die Startseite sei die maßgebliche Fassung. Die Leistungsseite kann deshalb aus dem Index fallen.</li>
+					<li><strong>Priorität:</strong> Rot, weil eine Angebotsseite betroffen ist. Alle anderen Seiten mit derselben Vorlage gehören in dieselbe Prüfung.</li>
+					<li><strong>Korrektur:</strong> Den festen Wert aus der Vorlage entfernen. Jede Seite gibt ihre eigene Adresse aus.</li>
+					<li><strong>Abnahme:</strong> Den Quelltext jeder betroffenen Seite nach dem Leeren des Caches abrufen. Danach in der Search Console die URL prüfen und dort die von Google gewählte kanonische Adresse kontrollieren. Diese Anzeige ändert sich erst nach dem nächsten Crawl.</li>
+				</ul>
 
 				<h2 id="checkliste">Sechs Prüf-Fragen für Ihre B2B-Website</h2>
 				<ol>
