@@ -49,7 +49,10 @@ check( 3 === substr_count( hu_tracking_ladder_display( 2 ), ' €' ), 'ladder ph
 check( HU_FREELANCER_WEBSITE_MIN === 1900 && HU_FREELANCER_WEBSITE_PAGES === 1, 'approved request website includes its first main page' );
 check( HU_WEBSITE_PAGE_STANDARD === 300 && HU_WEBSITE_PAGE_SALES === 590 && HU_WEBSITE_PAGE_UTILITY === HU_WEBSITE_PAGE_STANDARD, 'two public page types; a short page is priced as a standard page' );
 check( HU_WEBSITE_COPY_BASE === 290 && HU_WEBSITE_COPY_UTILITY === HU_WEBSITE_COPY_STANDARD && HU_WEBSITE_COPY_STANDARD === 150 && HU_WEBSITE_COPY_SALES === 290, 'copy is priced independently by page type' );
-check( HU_LANDINGPAGE_PRICE === 1990, 'landing page with copy remains unchanged' );
+check( HU_LANDINGPAGE_PRICE === 2490, 'landing page price follows the decision of 2026-12-24' );
+check( [ 1290, 1690, 2290, 3500 ] === [ HU_TRACKING_MEASUREMENT_SETUP, HU_TRACKING_STANDARD_SETUP, HU_TRACKING_PRO_SETUP, HU_TRACKING_CUSTOM_SETUP_MIN ], 'tracking ladder follows the decision of 2026-12-24' );
+check( HU_ANFRAGESTRECKE_PRICE < HU_LANDINGPAGE_PRICE + HU_TRACKING_MEASUREMENT_SETUP, 'the request route costs less than its two main parts' );
+check( HU_CAMPAIGN_CARE_TWO_CHANNELS < 2 * HU_CAMPAIGN_CARE_ONE_CHANNEL, 'two channels cost less than twice one channel' );
 check( HU_WEBSITE_PAGE_SALES < HU_LANDINGPAGE_PRICE, 'an additional sales page reusing the website system costs less than a standalone landing page' );
 check( HU_WHITELABEL_LANDINGPAGE_MIN <= (int) round( HU_LANDINGPAGE_PRICE * 0.75 ), 'agencies pay at least 25 % less than end customers for a landing page' );
 check( str_contains( hu_freelancer_website_scope_display(), hu_format_eur( HU_WEBSITE_PAGE_STANDARD ) ), 'website scope phrase names the starting additional-page price' );
@@ -83,7 +86,7 @@ $rounded = hu_website_quote( 2, 'neubau', false, [ 'texte' => 1, 'design' => 'ne
 check( 0.75 === $rounded['components']['texts'] && 2.5 === $rounded['components']['design'] && 6 === $rounded['days'], 'partial-day phases are summed before rounding, not rounded independently' );
 
 $all = hu_website_quote( 3, 'neubau', true, [ 'crm' => 1, 'design' => 'neu', 'design_layouts' => 3 ] );
-check( 5570 === $all['price'] && 10 === $all['days'] && ! $all['duration_open'], 'all standardized extras form a complete legacy-compatible price and duration' );
+check( 5970 === $all['price'] && 10 === $all['days'] && ! $all['duration_open'], 'all standardized extras form a complete legacy-compatible price and duration' );
 
 foreach ( range( 1, HU_WEBSITE_CALCULATOR_MAX ) as $pages ) {
 	$plain = hu_website_quote( $pages );

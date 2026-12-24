@@ -174,12 +174,12 @@ function nexus_get_llms_txt_sections() {
 				[
 					'label'       => 'Performance Marketing für B2B',
 					'url'         => $urls['performance_marketing'] ?? home_url( '/performance-marketing/' ),
-					'description' => sprintf( 'Bezahlte Nachfrage über Google Ads und Meta in fester Reihenfolge: erst Conversion-Messung (ab %1$s netto), dann Zielseite (Landingpage %2$s netto), dann Budget. Performance-Agenturen werden zu White-Label weitergeführt.', function_exists( 'hu_tracking_price' ) ? hu_tracking_price( 'measurement', 'setup' ) : '', function_exists( 'hu_landingpage_price' ) ? hu_landingpage_price() : '' ),
+					'description' => sprintf( 'Bezahlte Nachfrage über Google Ads und Meta in fester Reihenfolge: erst Conversion-Messung (ab %1$s netto), dann Zielseite (Landingpage %2$s netto), dann Budget. Kampagnenaufbau %3$s netto je Kanal, Betreuung ab %4$s netto im Monat ohne Budgetprovision. Performance-Agenturen werden zu White-Label weitergeführt.', function_exists( 'hu_tracking_price' ) ? hu_tracking_price( 'measurement', 'setup' ) : '', function_exists( 'hu_landingpage_price' ) ? hu_landingpage_price() : '', hu_campaign_prices()['setup'], hu_campaign_prices()['care_one'] ),
 				],
 				[
 					'label'       => 'Meta-Ads-Betreuung für PV-Betriebe',
 					'url'         => hu_get_commercial_route( 'meta_ads_solar' ),
-					'description' => 'Laufende Facebook- und Instagram-Kampagnen für Photovoltaikbetriebe mit eigenem Vertrieb, persönlich betreut von Haşim Üner (Pattensen bei Hannover, remote in DACH). Zeigt einen Beispiel-Monatsbericht ohne echte Kontozahlen, wer was freigibt und ein druckbares Übergabeprotokoll für den Wechsel der Betreuung. Kein öffentlicher Preis; Anfrage über einen eigenen Kontaktfokus, nicht über den Marktcheck.',
+					'description' => sprintf( 'Laufende Facebook- und Instagram-Kampagnen für Photovoltaikbetriebe mit eigenem Vertrieb, persönlich betreut von Haşim Üner (Pattensen bei Hannover, remote in DACH). Zeigt einen Beispiel-Monatsbericht ohne echte Kontozahlen, wer was freigibt und ein druckbares Übergabeprotokoll für den Wechsel der Betreuung. Betreuung %s netto im Monat; Anfrage über einen eigenen Kontaktfokus, nicht über den Marktcheck.', hu_campaign_prices()['care_one'] ),
 				],
 				[
 					'label'       => 'WordPress Agentur Hannover',

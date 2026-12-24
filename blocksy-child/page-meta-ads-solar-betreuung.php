@@ -224,7 +224,7 @@ get_header();
 
 				<div class="protokoll posten mas-grenzen" aria-label="Abgrenzung">
 					<div class="z"><span>Erreichbarkeit</span><b>Wann ich erreichbar bin und wie schnell ich auf Rückfragen antworte, halten wir vor dem Start schriftlich fest.</b></div>
-					<div class="z"><span>Google Ads</span><b>Auf Wunsch als Ergänzung. Eine zweite laufende Kampagnenbetreuung vereinbaren wir gesondert.</b></div>
+					<div class="z"><span>Google Ads</span><b>Auf Wunsch als zweiter Kanal. Meta und Google Ads zusammen kosten <?php echo esc_html( hu_campaign_prices()['care_two'] ); ?> netto im Monat.</b></div>
 					<div class="z"><span>Nicht enthalten</span><b>Organische Beiträge, Antworten auf Kommentare und Nachrichten (Community-Management) und Videoproduktion.</b></div>
 				</div>
 			</div>
@@ -348,7 +348,7 @@ get_header();
 				</div>
 			</div>
 			<aside class="marg">
-				<p class="note"><span class="label">Preis</span>Der Preis richtet sich nach dem Umfang. Ich halte ihn vor dem Start schriftlich fest.</p>
+				<p class="note"><span class="label">Preis</span>Die Betreuung kostet <?php echo esc_html( hu_campaign_prices()['care_one'] ); ?> netto im Monat und ist monatlich kündbar. Baue ich Ihre Kampagnen neu auf, kommen einmalig <?php echo esc_html( hu_campaign_prices()['setup'] ); ?> dazu. Das Werbebudget zahlen Sie direkt an Meta.</p>
 				<p class="note"><span class="label">Telefon</span><a class="satzlink" href="<?php echo esc_url( $phone_link ); ?>" data-track-action="meta_solar_close_phone" data-track-category="lead_gen" data-track-section="meta_solar_close"><?php echo esc_html( $phone_display ); ?></a></p>
 			</aside>
 		</div></div></div></div>

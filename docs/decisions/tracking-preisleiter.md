@@ -1,5 +1,7 @@
 # Tracking-Preisleiter: vier Stufen, eine Definition
 
+> Beträge abgelöst am 2026-12-24, siehe `positionierung-drei-leistungen.md`.
+
 Entscheidung: 2026-09-26. Der Betreiber hat die Server-Side-Stufe bei 1.290 € festgelegt und die übrige Preisfindung ausdrücklich delegiert. Umsetzung im selben PR.
 
 ## Anlass

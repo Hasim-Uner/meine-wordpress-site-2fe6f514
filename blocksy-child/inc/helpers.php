@@ -703,7 +703,7 @@ function nexus_get_agentur_faq_items() {
 		],
 		[
 			'question' => 'Übernehmen Sie auch Tracking und Werbekampagnen?',
-			'answer'   => sprintf( 'Ja, wenn es zum Projekt passt. Conversion-Tracking im Browser (GA4, Google Tag Manager, Consent Mode, Google Ads) startet bei %s. Ich habe selbst Kampagnen gesteuert und verbinde Seite, Messung und Kampagne so, dass sie zusammen arbeiten. Mehr dazu steht unter Performance Marketing.', hu_tracking_price( 'measurement', 'setup', 'display' ) . ' netto' ),
+			'answer'   => sprintf( 'Ja, auch einzeln. Conversion-Tracking im Browser (GA4, Google Tag Manager, Consent Mode, Google Ads) startet bei %1$s netto. Kampagnen bei Google Ads oder Meta baue ich für einmalig %2$s netto je Kanal auf und betreue sie ab %3$s netto im Monat. Mehr dazu steht unter Performance Marketing.', hu_tracking_price( 'measurement', 'setup', 'display' ), hu_campaign_prices()['setup'], hu_campaign_prices()['care_one'] ),
 			'link'     => [
 				'label' => 'Performance Marketing',
 				'url'   => home_url( '/performance-marketing/' ),

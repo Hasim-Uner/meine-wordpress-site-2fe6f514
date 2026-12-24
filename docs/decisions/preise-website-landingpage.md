@@ -1,5 +1,7 @@
 # Preise: Website Kompakt und Landingpage
 
+> Beträge abgelöst am 2026-12-24, siehe `positionierung-drei-leistungen.md`.
+
 Entscheidung: 2026-09-26, vom Betreiber bestätigt. Werte im Kanon
 `blocksy-child/inc/canon/pricing-canon.php`.
 
