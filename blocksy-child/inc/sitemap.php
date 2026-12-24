@@ -90,7 +90,7 @@ function hu_get_template_content_dates(): array {
 	return [
 		''                                   => '2026-12-24',
 		'wordpress-agentur-hannover'         => '2026-12-24',
-		'wordpress-wartung'                  => '2026-12-23',
+		'wordpress-wartung'                  => '2026-12-24',
 		'woocommerce-agentur-hannover'       => '2026-12-19',
 		'webdesign-hannover'                 => '2026-12-19',
 		'kontakt'                            => '2026-12-20',

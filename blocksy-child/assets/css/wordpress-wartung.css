@@ -327,6 +327,18 @@
 
 .wartung .wartung-uebernahme .ausgang { margin-top: var(--s1); }
 
+/* Vertragspunkte: zwei Spalten, mobil gestapelt statt seitlich scrollend. */
+
+.wartung .wartung-vertrag table { min-width: 0; }
+.wartung .wartung-vertrag th { width: 34%; }
+.wartung .wartung-vertrag tr:first-child > * { border-top: 1px solid var(--strich); }
+
+@media (max-width: 560px) {
+  .wartung .wartung-vertrag :is(tr, th, td) { display: block; width: auto; }
+  .wartung .wartung-vertrag th { padding-bottom: 0; border-bottom: 0; }
+  .wartung .wartung-vertrag tr:first-child td { border-top: 0; }
+}
+
 .wartung .wartung-schritte {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
