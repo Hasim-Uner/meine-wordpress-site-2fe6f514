@@ -169,6 +169,32 @@
         }
     }
 
+    /* ── 6b. Angebotsliste ──────────────────────────────────── */
+
+    // Die Liste ist eingeklappt. Ein Anker auf ein Angebot oeffnet sie vor dem
+    // Sprung, damit alte Links und interne Verweise ein sichtbares Ziel haben.
+    var preisliste = root.querySelector('[data-st-preisliste]');
+    function oeffnePreisliste(hash) {
+        if (!preisliste || preisliste.open || !hash || hash.length < 2) return null;
+        var ziel;
+        try { ziel = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return null; }
+        if (!ziel || !preisliste.contains(ziel)) return null;
+        preisliste.open = true;
+        return ziel;
+    }
+    if (preisliste) {
+        document.addEventListener('click', function (event) {
+            var link = event.target.closest && event.target.closest('a[href^="#"]');
+            if (link) oeffnePreisliste(link.getAttribute('href'));
+        }, true);
+        window.addEventListener('hashchange', function () {
+            var ziel = oeffnePreisliste(window.location.hash);
+            if (ziel) ziel.scrollIntoView({ block: 'start' });
+        });
+        var listenZiel = oeffnePreisliste(window.location.hash);
+        if (listenZiel) window.requestAnimationFrame(function () { listenZiel.scrollIntoView({ block: 'start' }); });
+    }
+
     /* ── 7. Ausgangslage: Neubau | Bestand als Tabs ─────────── */
 
     /* WAI-ARIA Tabs mit automatischer Aktivierung: Pfeiltasten, Pos1, Ende.

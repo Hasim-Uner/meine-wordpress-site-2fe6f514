@@ -63,7 +63,8 @@ $shop_care      = $fest( hu_maintenance_price( true ) );
 $care_price     = $fest( hu_maintenance_price() );
 $extra_page     = $fest( hu_freelancer_website_extra_page_price() );
 // Eigener Shop (Shopify, Betreiberangaben mit Fussnote auf /referenzen/).
-$own_shop       = hu_own_shop_results();
+// Die Kaufquote ist eine rueckblickende Schaetzung und bleibt auf /referenzen/.
+$own_shop       = array_diff_key( hu_own_shop_results(), [ 'Conversion-Rate' => true ] );
 $own_shop_drop  = $fest( hu_own_shop_cpo_reduction_display() );
 
 $e3          = hu_e3_canon();
@@ -442,14 +443,13 @@ get_header();
 		<?php echo $marke( '01', 'Klick' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
 		<div class="st-inhalt">
 			<div class="st-hero__kopfzeile">
-				<p class="st-klein-label st-hero__kicker">Web &amp; Marketing · Pattensen bei Hannover</p>
-				<p class="st-klein-label st-hero__preis">Websites ab <?php echo esc_html( $website_price ); ?> netto</p>
+				<p class="st-klein-label st-hero__kicker">Für den Mittelstand · Pattensen bei Hannover</p>
 			</div>
 			<div class="st-hero__titel" data-st-titel>
 				<h1 class="st-hero__h1" id="st-h1"><span class="st-messzeile"><span class="st-messwort">Websites, die vom</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">ersten Klick bis</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">zum Auftrag führen.</span></span></h1>
 			</div>
 			<div class="st-hero__unten">
-				<p class="st-hero__satz">Ich entwickle Ihre WordPress-Website oder Ihren Shop, messe, woher Ihre Aufträge kommen, und steuere danach Ihre Werbung. Fertig ist die Arbeit erst, wenn eine echte Testanfrage oder ein Testkauf bei Ihnen ankommt.</p>
+				<p class="st-hero__satz">Sie sehen, welche Werbung Anfragen bringt. Dafür baue ich Ihre WordPress-Website oder Ihren Shop, richte die Messung ein und betreue Ihre Werbung. Fertig ist die Arbeit erst, wenn eine echte Testanfrage oder ein Testkauf bei Ihnen ankommt.</p>
 				<div class="st-hero__aktionen">
 					<div class="st-hero__ctas">
 						<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="home_head_contact" data-track-category="lead_gen" data-track-section="hero">Projekt anfragen <span class="pf" aria-hidden="true">→</span></a>
@@ -518,8 +518,33 @@ get_header();
 				<?php endforeach; ?>
 			</ul>
 			<p class="st-preisnotiz">Sie wissen nicht, wo es hakt? Die <a class="st-link" href="<?php echo esc_url( $conversion_url ); ?>" data-track-action="home_services_analysis" data-track-category="navigation" data-track-section="angebote">Conversion-Analyse</a> kostet <?php echo esc_html( $analysis_price ); ?> netto und zeigt Ihnen schriftlich, was zuerst zu tun ist.</p>
-			<h3 class="st-h3 st-saeulen__weiter">Neu starten oder die Website übernehmen lassen?</h3>
-			<p class="st-vorspann">Ihre bisherige Betreuung hört auf oder Änderungen bleiben liegen? Im <a class="st-link" href="<?php echo esc_url( $routes['takeover'] ); ?>" data-track-action="home_takeover_intro" data-track-category="navigation" data-track-section="angebote">Übernahme-Check</a> kläre ich, was bleiben kann und was zuerst erledigt werden sollte. Alle Preise sind netto. Umfang und Festpreis vereinbaren wir vorab schriftlich.</p>
+			<ul class="st-einstiege-kurz">
+				<li>
+					<h3 class="st-h3">Ihre Website gibt es schon?</h3>
+					<p>Dann beginnt es mit dem Übernahme-Check für <?php echo esc_html( $takeover_price ); ?>. Danach wissen Sie, was bleiben kann und was zuerst dran ist.</p>
+					<a class="st-link" href="<?php echo esc_url( $routes['takeover'] ); ?>" data-track-action="home_takeover_intro" data-track-category="navigation" data-track-section="angebote">Übernahme-Check ansehen <span aria-hidden="true">→</span></a>
+				</li>
+				<li>
+					<h3 class="st-h3">Sie möchten online verkaufen?</h3>
+					<p>Einen WooCommerce-Shop baue ich ab <?php echo esc_html( $shop_price ); ?>. Vor dem Start teste ich den Kauf bis zur Bestätigung.</p>
+					<a class="st-link" href="<?php echo esc_url( $shop_url ); ?>" data-track-action="home_services_shop" data-track-category="navigation" data-track-section="angebote">Kaufweg im Shop durchklicken <span aria-hidden="true">→</span></a>
+				</li>
+				<li>
+					<h3 class="st-h3">Ihr Vertrieb braucht bessere Anfragen?</h3>
+					<p>Die Anfragestrecke verbindet Landingpage, Formular und Messung für <?php echo esc_html( $strecke_price ); ?>.</p>
+					<a class="st-link" href="#angebot-anfragestrecke" data-track-action="home_services_anfragestrecke" data-track-category="navigation" data-track-section="angebote">Anfragestrecke ansehen <span aria-hidden="true">↓</span></a>
+				</li>
+			</ul>
+			<?php
+			/*
+			 * Einzelne Angebote eingeklappt (Copy-Analyse 24.12.2026): Die drei
+			 * Leistungen tragen die Entscheidung, die Liste ist Nachschlagewerk.
+			 * Ein Anker in die Liste oeffnet sie (startseite-strecke.js); ohne
+			 * Skript bleibt sie nativ bedienbar.
+			 */
+			?>
+			<details class="st-preisliste" id="alle-preise" data-st-preisliste>
+				<summary data-track-action="home_offers_open_list" data-track-category="navigation" data-track-section="angebote">Alle Angebote mit Festpreis ansehen</summary>
 			<?php
 			/*
 			 * Zwei Ausgangslagen als Tabs (seit 19.11.2026). Ohne JS stehen beide
@@ -583,7 +608,8 @@ get_header();
 					<p class="st-preisnotiz">Sie brauchen für Ihre bestehende Website einen vollständigen Anfrageweg? <a class="st-link" href="#angebot-anfragestrecke" data-track-action="home_existing_anfragestrecke" data-track-category="navigation" data-track-section="angebote">Anfragestrecke ab <?php echo esc_html( $strecke_price ); ?> netto ansehen <span aria-hidden="true">→</span></a></p>
 				</div>
 			</div>
-			<p class="st-preisnotiz">Hosting, Lizenzen und externe Dienste stehen getrennt im Angebot und laufen auf Ihren Namen.</p>
+			</details>
+			<p class="st-preisnotiz">Umfang und Festpreis vereinbaren wir vorab schriftlich. Hosting, Lizenzen und externe Dienste stehen getrennt im Angebot und laufen auf Ihren Namen.</p>
 			<?php if ( $first_assessment_on ) : ?>
 			<?php // Auffangnetz unter den Preisen: Haarlinie statt dunkler Tafel, damit es leiser steht als die Angebote. ?>
 			<aside class="st-erstcheck" aria-labelledby="home-erstcheck-h">
@@ -656,7 +682,7 @@ get_header();
 							<div><dt><?php echo esc_html( $metric ); ?></dt><dd><span class="nur-vorlesen">Vorher </span><span class="st-shopbeleg__vorher"><?php echo esc_html( $fest( $values[0] ) ); ?></span> <span aria-hidden="true">→</span> <span class="nur-vorlesen">Nachher </span><strong><?php echo esc_html( $fest( $values[1] ) ); ?></strong></dd></div>
 						<?php endforeach; ?>
 					</dl>
-					<p class="st-shopbeleg__quelle"><?php echo esc_html( hu_domdar_profile()['note'] ); ?></p>
+					<p class="st-shopbeleg__quelle"><?php echo esc_html( hu_domdar_profile()['note_costs'] ); ?></p>
 				</div>
 			</article>
 			<div class="st-folge"><p>Sie möchten wissen, wo auf Ihrer Website oder in Ihrem Shop Kunden verloren gehen?</p><a class="<?php echo esc_attr( $assessment_class ); ?>" href="<?php echo esc_url( $assessment_url ); ?>" data-track-action="<?php echo esc_attr( $first_assessment_on ? 'home_case_ersteinschaetzung' : 'home_case_contact' ); ?>" data-track-category="lead_gen" data-track-section="beweis"><?php echo esc_html( $assessment_label ); ?> <span class="pf" aria-hidden="true">→</span></a></div>

@@ -187,5 +187,7 @@ function hu_domdar_profile() {
 	return [
 		'instagram' => 'https://www.instagram.com/domdar.de/',
 		'note'      => 'Die Werte stammen aus meiner Zeit als Shopbetreiber. Die Kaufquote ist eine rückblickende Schätzung. Mehrere Änderungen liefen gleichzeitig, ihr einzelner Anteil lässt sich daraus nicht bestimmen.',
+		// Ohne Satz zur Kaufquote, wo nur Bestellwert und Kosten stehen (Startseite).
+		'note_costs' => 'Die Werte stammen aus meiner Zeit als Shopbetreiber. Mehrere Änderungen liefen gleichzeitig, ihr einzelner Anteil lässt sich daraus nicht bestimmen.',
 	];
 }

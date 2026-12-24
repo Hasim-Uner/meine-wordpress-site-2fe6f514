@@ -36,7 +36,7 @@ pages, dedicated Solar and White-Label headers and footer keep their own routing
 | `/webdesign-hannover/` | Unternehmen in der Region Hannover | Gestaltung und Relaunch | `/kontakt/?type=project&focus=website` | Umfangsrechner auf dem Website-Angebot |
 | `/woocommerce-agentur-hannover/` | Händler in der Region Hannover | WooCommerce | Shop-Projekt anfragen → `/kontakt/?type=project&focus=woocommerce` (Projektanfrage, Vorhaben Website vorgewählt, sendet `woocommerce` an Mail und CRM; seit 23.12.2026) | Übernahme-Check |
 | `/ga4-tracking-setup/` | Tracking purchase intent: GA4/GTM setup, consent, ads conversions | Tracking offer page; target of the header item „Tracking“ and the footer way (route `tracking_setup`) | `Tracking-Projekt anfragen` → `/kontakt/?type=project&focus=tracking` | Tracking specialist / project evidence |
-| `/performance-marketing/` | B2B companies running Google Ads or Meta | Paid-demand money page (measurement → landing page → budget) | `Ausgangslage prüfen lassen` → `/kontakt/?type=project` | Tracking setup, landing page offer (`/landingpage-erstellen-lassen/`, `perf_to_landingpage_offer`; the former `perf_to_landingpages` → `/#angebot-funnel` is retired), case study; performance agencies → White-Label task (`?type=whitelabel&case=aufgabe`) |
+| `/performance-marketing/` | B2B companies running Google Ads or Meta | Paid-demand money page (measurement → landing page → budget) | `Ausgangslage prüfen lassen` → `/kontakt/?type=project&focus=kampagnen` | Tracking setup, landing page offer (`/landingpage-erstellen-lassen/`, `perf_to_landingpage_offer`; the former `perf_to_landingpages` → `/#angebot-funnel` is retired), case study; performance agencies → White-Label task (`?type=whitelabel&case=aufgabe`) |
 | `/landingpage-erstellen-lassen/` | Direct clients who need one page for one offer (`landingpage erstellen lassen`) | Fixed-price product page (route `landingpage`, since 2026-09-26) | `Landingpage anfragen` → `/kontakt/?type=project&focus=landingpage` (`cta_lp_offer_hero_project`, `cta_lp_offer_scope_project`, `cta_lp_offer_close_project`) | Full tracking setup and website offer as separate products, early case evidence; agencies → White-Label (`lp_offer_hero_whitelabel`) |
 | `/conversion-optimierung/` | B2B websites with visitors but too few matching inquiries (`conversion optimierung b2b`) | Written finding of the inquiry path (Anfragesystem-Analyse), then fixed-price implementation (route `conversion`, since 2026-09-30) | `Analyse anfragen` → `/kontakt/?type=analysis&focus=conversion` (`cro_offer_cta_hero_analysis`, `cro_offer_cta_analysis_scope`, `cro_offer_cta_close_analysis`) | Landingpage and tracking setup as price rows (`cro_offer_to_landingpage`, `cro_offer_to_tracking`), case study (`cro_offer_proof_case`) and hero proof jump (`cro_offer_hero_to_beleg`); no footer door register on this page; no Marktcheck CTA. New direct-contact links in the close: `cro_offer_close_mail`, `cro_offer_close_tel`. Since 2026-10-01 the former `cro_offer_hero_whitelabel`, `cro_offer_to_website` and `cro_offer_reference_open` are retired (hero meta boxes, website row and reference list are gone) |
 | `/wordpress-website-erstellen-lassen/` | Direktkunden, WordPress-Website erstellen lassen | Die Anfrage-Website: Produkt, Umfangsrechner, Festpreis und Bauzeit | `/kontakt/?type=project&focus=website&seiten=N&art=neubau\|relaunch` plus `tracking=1` bei Auswahl; Positionen hero/angebot/beleg/leiste/abschluss | Vergleich, Belege und Bauzeit; Kontextlink von der lokalen Agenturseite |
@@ -102,7 +102,7 @@ angeboten. Es gibt keine öffentliche Auswahl aus vier Preiskarten.
 | Startseite, Angebot 04 und Station „Messung“ | Grundprodukt, technische Erweiterungen als bedarfsabhängiger Hinweis | `/kontakt/?type=project&focus=tracking` (`home_offer_tracking`) |
 | `/ga4-tracking-setup/` | fünf Lieferbausteine, Abnahmeprotokoll und ein Grundpreis; `#stufe-1` bleibt als Anker | `/kontakt/?type=project&focus=tracking` (`cta_tracking_project`) |
 | `/server-side-tracking-b2b/` | eine Server-Messstrecke mit fünf Bausteinen und einem Gesamtpreis einschließlich Browser-Messbasis; Meta/CRM und Hosting separat | eigenes Formular `#anfrage` (`cta_package_standard`); Verweis auf das Grundprodukt (`cta_package_to_measurement` → `/ga4-tracking-setup/#stufe-1`) |
-| `/performance-marketing/` | Einstiegspreis der Messung, dazu Kampagnenaufbau und Betreuung (`#betreuung`) | `/kontakt/?type=project` |
+| `/performance-marketing/` | Einstiegspreis der Messung, dazu Kampagnenaufbau und Betreuung (`#betreuung`) | `/kontakt/?type=project&focus=kampagnen` |
 | `/whitelabel-retainer/`, Margenblock | Endkundenpreis von Stufe 2 neben dem Agenturpreis | Formular `#aufgabe` |
 | `/whitelabel-retainer/`, Margen-Rechner `#rechner` | Agenturpreise aus dem Kanon gegen den Kundenpreis, den die Agentur selbst einstellt; Startwert über dem Agenturpreis nur beim Server-Side-Setup (öffentlicher Endkundenpreis) | kein eigener CTA; Engagement-Hooks `whitelabel_calc_product`, `whitelabel_calc_price` |
 
@@ -142,11 +142,11 @@ Texte für PHP und den Themenwechsel in `contact.js`; der Absenden-Button
 folgt dem aktuellen Fokus. Das native SST-Formular behält seine eigene Copy.
 Endpunkt, Anfragefelder, Typ-/Fokuswerte und Tracking-Actions bleiben erhalten.
 
-### Kontakt: sechs Vorhaben (seit 2026-11-19)
+### Kontakt: sieben Vorhaben (seit 2026-11-19, Kampagnen seit 2026-12-24)
 
-Sechs Gruppen aus `nexus_get_contact_project_focus_groups()` bestimmen
+Sieben Gruppen aus `nexus_get_contact_project_focus_groups()` bestimmen
 die Werte im nativen Auswahlfeld, im CRM und in den Mails. Mit JavaScript
-zeigt die Kontaktseite dafür sechs kürzer beschriftete Schaltflächen und
+zeigt die Kontaktseite dafür sieben kürzer beschriftete Schaltflächen und
 zwei direkte Links zu technischem SEO und zur White-Label-Anfrage.
 Ein vorgewählter Fokus überspringt die Themenwahl.
 
@@ -163,6 +163,7 @@ in einem Schritt mit Nachricht, E-Mail und Einwilligung.
 | Website oder Relaunch | `website` | `website`, `relaunch` |
 | Landingpage oder Anfragestrecke | `landingpage_anfragestrecke` (neu) | `landingpage`, `anfragestrecke` |
 | Tracking und Messung | `tracking` | `tracking` |
+| Google Ads oder Meta betreuen lassen | `kampagnen` (neu) | `kampagnen`; kommt von `/performance-marketing/`, fragt nach dem Werbebudget statt nach dem Projektbudget. `performance` steht weiter für Ladezeit |
 | Bestehende Website übernehmen, warten, weiterentwickeln | `implementation_scope` | `takeover`, `wartung`, `ongoing_scope`, `support`, `existing_client` |
 | Anfragesystem Solar und Wärmepumpe | `energy` | `sofortkontakt` |
 | Analyse oder etwas anderes | `analyse_sonstiges` (neu) | `followup_scope`, `conversion`, `seo`, `performance`, `website_strategy`, `audit_scope`, `question`, `cooperation` |
@@ -179,7 +180,7 @@ Der Server nimmt alle bisherigen Typen und Fokuswerte weiter an.
 ### Kontakt: angebotsgebundener Fokus (seit 2026-12-12)
 
 `nexus_get_contact_offer_focus_keys()` nennt Fokuswerte, die zu genau einer
-Angebotsseite gehören und nicht unter den sechs Vorhaben stehen. Einziger Wert:
+Angebotsseite gehören und nicht unter den sieben Vorhaben stehen. Einziger Wert:
 `meta_ads_betreuung` (nur `type=project`). Kommt `/kontakt/` mit diesem Fokus,
 steht die Option sichtbar und ausgewählt an erster Stelle der Vorhaben-Liste;
 Überschrift, Briefing-Fragen und Absenden-Button („Betreuung besprechen“)
@@ -224,6 +225,11 @@ Ansprechpartner.“ mit reinen Navigationslinks: `home_service_webentwicklung` �
 `/performance-marketing/#betreuung`, `home_services_analysis` →
 `/conversion-optimierung/`. Die Hannover-Seite führt über
 `agentur_to_performance_offer` zu `/performance-marketing/`.
+Darunter stehen drei kurze Einstiege: Übernahme-Check (`home_takeover_intro`),
+WooCommerce-Shop (`home_services_shop` → `/woocommerce-agentur-hannover/`) und
+Anfragestrecke (`home_services_anfragestrecke` → `#angebot-anfragestrecke`).
+Die Angebotskarten und die Bestandsliste liegen im aufklappbaren
+`#alle-preise` (`home_offers_open_list`); ein Anker auf ein Angebot öffnet sie.
 
 | Zeile | Anfrage-Hook (`lead_gen`) | Ziel | Sub-CTA „Was drinsteckt“ (`navigation`) |
 | --- | --- | --- | --- |

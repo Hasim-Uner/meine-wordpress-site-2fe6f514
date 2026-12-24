@@ -71,6 +71,11 @@ for (const width of [360, 768, 1024, 1440]) {
     // One filled action: offers and the assessment stay quiet, the project request leads.
     await expect(page.locator('#angebote .tun:not(.still)')).toHaveCount(0);
     await expect(page.locator('#angebote .st-angebot .tun.still')).toHaveCount(4);
+    // The offer list is folded; its summary opens it. Shop and Anfragestrecke stay visible above.
+    await expect(page.locator('#alle-preise')).not.toHaveAttribute('open', '');
+    await expect(page.locator('[data-track-action="home_services_shop"]')).toHaveAttribute('href', 'https://hasimuener.de/woocommerce-agentur-hannover/');
+    await expect(page.locator('[data-track-action="home_services_anfragestrecke"]')).toHaveAttribute('href', '#angebot-anfragestrecke');
+    await page.locator('#alle-preise > summary').click();
     // Two starting points as tabs: new build active, existing website hidden but in the DOM.
     await expect(page.locator('#angebote [role="tablist"]')).toBeVisible();
     await expect(page.locator('#angebote [role="tab"]')).toHaveText(['Neu bauen', 'Bestehende übernehmen']);
@@ -113,8 +118,8 @@ for (const width of [360, 768, 1024, 1440]) {
     await expect(page.locator('#klick .st-hero__person a')).toHaveAttribute('data-track-action', 'home_about');
     await expect(page.locator('#klick .st-hero__besitz')).toHaveText('Code, Zugänge und Hosting bleiben in Ihrer Hand.');
     // The own shop backs the order side of the case, with its source note.
-    await expect(page.locator('#arbeiten .st-shopbeleg dl > div')).toHaveCount(3);
-    await expect(page.locator('#arbeiten .st-shopbeleg__quelle')).toContainText('Schätzung');
+    await expect(page.locator('#arbeiten .st-shopbeleg dl > div')).toHaveCount(2);
+    await expect(page.locator('#arbeiten .st-shopbeleg__quelle')).toContainText('Mehrere Änderungen liefen gleichzeitig');
     await expect(page.locator('[data-track-action="home_takeover_intro"]')).toHaveAttribute('href', 'https://hasimuener.de/wordpress-website-uebernehmen/');
     await expect(page.locator('[data-track-action="home_own_shop"]')).toHaveAttribute('href', 'https://hasimuener.de/referenzen/#eigener-shop');
     const about = page.locator('#ueber-mich');
@@ -171,6 +176,7 @@ for (const width of [360, 768, 1024, 1440]) {
     await expect(page.locator('.st-hero__wege a')).toHaveCount(3);
     // Without JavaScript: no origin line, no tab bar, both starting points stacked.
     await expect(page.locator('.st-livegang__herkunft')).toHaveCount(0);
+    await page.locator('#alle-preise > summary').click();
     await expect(page.locator('#angebote [role="tablist"]')).toBeHidden();
     await expect(page.locator('#neubau')).toBeVisible();
     await expect(page.locator('#bestand')).toBeVisible();
@@ -205,6 +211,14 @@ test('homepage: offer tabs follow WAI-ARIA keys and open from an anchor', async 
   await page.locator('[data-track-action="home_existing_anfragestrecke"]').click();
   await expect(page.locator('#angebot-anfragestrecke')).toBeInViewport();
   await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
+});
+
+test('homepage: a link to an offer opens the folded list', async ({ page }) => {
+  await open(page);
+  await expect(page.locator('#angebot-anfragestrecke')).toBeHidden();
+  await page.locator('[data-track-action="home_services_anfragestrecke"]').click();
+  await expect(page.locator('#alle-preise')).toHaveAttribute('open', '');
+  await expect(page.locator('#angebot-anfragestrecke')).toBeInViewport();
 });
 
 test('homepage: disabled assessment has project routing at every remaining entry', async ({ page }) => {
