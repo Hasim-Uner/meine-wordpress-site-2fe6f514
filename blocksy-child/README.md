@@ -50,7 +50,7 @@ blocksy-child/
 │   ├── related-content.php    ← Verwandte Inhalte (Flywheel)
 │   └── footer-cta.php         ← Conversion-optimierter Bottom-CTA
 ├── inc/
-│   ├── helpers.php            ← Utility-Funktionen (Reading Time, ACF Fallback, CTA)
+│   ├── helpers.php            ← Utility-Funktionen, FAQ-Texte; lädt helpers-*.php (URLs, Seitenanlage, Redirects)
 │   ├── enqueue.php            ← CSS/JS Asset-Management (filemtime Cache-Busting)
 │   ├── seo-meta.php           ← OG Tags, Canonical, Indexierungssteuerung
 │   ├── org-schema.php         ← JSON-LD Structured Data (LocalBusiness, Service, FAQ)
