@@ -1,0 +1,14 @@
+# Line ceilings for modules that predate the 900-line limit (scripts/context-budget.py).
+# Lower or delete a row when the file shrinks; do not raise or add one.
+blocksy-child/inc/blog-notify.php	1400
+blocksy-child/inc/canon/pricing-canon.php	1250
+blocksy-child/inc/crm.php	1500
+blocksy-child/inc/enqueue.php	1050
+blocksy-child/inc/glossary/glossary-registry.php	1200
+blocksy-child/inc/mail.php	1150
+blocksy-child/inc/org-schema.php	2550
+blocksy-child/inc/seo-meta.php	1800
+blocksy-child/inc/shortcodes.php	1050
+blocksy-child/page-server-side-tracking-b2b.php	1150
+blocksy-child/page-solar-waermepumpen-leadgenerierung.php	1250
+blocksy-child/template-parts/event-berlin.php	1300
