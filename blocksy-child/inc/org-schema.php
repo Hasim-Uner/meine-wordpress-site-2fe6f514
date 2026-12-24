@@ -1436,7 +1436,8 @@ function hu_output_schema()
             ],
         ],
         'wordpress-wartung' => hu_get_wordpress_maintenance_service_definition(),
-        // Laufende Kampagnenbetreuung ohne oeffentlichen Preis: kein Offer.
+        // Der Preis steht auf der Seite (hu_campaign_prices()); die Offers traegt
+        // der Service performance-marketing.
         // Sichtbarer Text und Schema nennen dieselbe Leistung, Branche und Region.
         'meta-ads-solar-betreuung' => [
             'name'          => 'Meta-Ads-Betreuung für PV-Betriebe',
@@ -1681,7 +1682,27 @@ function hu_output_schema()
             'name'        => 'Performance Marketing für B2B',
             'description' => 'Google Ads und Meta für B2B in fester Reihenfolge: erst Conversion-Messung, dann Landingpage, dann Budget. Kampagnenaufbau und Betreuung zum festen Preis, ohne Provision auf das Werbebudget.',
             'serviceType' => 'Performance Marketing',
-            'serviceOutput' => 'Belastbare Conversion-Signale, eine Zielseite, die das Anzeigenversprechen einlöst, und Kampagnen, die auf qualifizierte Anfragen optimieren'
+            'serviceOutput' => 'Belastbare Conversion-Signale, eine Zielseite, die das Anzeigenversprechen einlöst, und Kampagnen, die auf qualifizierte Anfragen optimieren',
+            'offers'      => [
+                [
+                    '@type' => 'Offer',
+                    'name' => 'Kampagnenaufbau je Kanal',
+                    'url' => home_url('/performance-marketing/#betreuung'),
+                    'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => HU_CAMPAIGN_SETUP_PRICE, 'priceCurrency' => 'EUR', 'valueAddedTaxIncluded' => false ],
+                ],
+                [
+                    '@type' => 'Offer',
+                    'name' => 'Kampagnenbetreuung, ein Kanal',
+                    'url' => home_url('/performance-marketing/#betreuung'),
+                    'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => HU_CAMPAIGN_CARE_ONE_CHANNEL, 'priceCurrency' => 'EUR', 'valueAddedTaxIncluded' => false, 'unitCode' => 'MON' ],
+                ],
+                [
+                    '@type' => 'Offer',
+                    'name' => 'Kampagnenbetreuung, zwei Kanäle',
+                    'url' => home_url('/performance-marketing/#betreuung'),
+                    'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => HU_CAMPAIGN_CARE_TWO_CHANNELS, 'priceCurrency' => 'EUR', 'valueAddedTaxIncluded' => false, 'unitCode' => 'MON' ],
+                ],
+            ],
         ],
 
     ];

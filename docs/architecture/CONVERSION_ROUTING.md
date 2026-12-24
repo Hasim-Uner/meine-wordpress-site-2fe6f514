@@ -102,7 +102,7 @@ angeboten. Es gibt keine öffentliche Auswahl aus vier Preiskarten.
 | Startseite, Angebot 04 und Station „Messung“ | Grundprodukt, technische Erweiterungen als bedarfsabhängiger Hinweis | `/kontakt/?type=project&focus=tracking` (`home_offer_tracking`) |
 | `/ga4-tracking-setup/` | fünf Lieferbausteine, Abnahmeprotokoll und ein Grundpreis; `#stufe-1` bleibt als Anker | `/kontakt/?type=project&focus=tracking` (`cta_tracking_project`) |
 | `/server-side-tracking-b2b/` | eine Server-Messstrecke mit fünf Bausteinen und einem Gesamtpreis einschließlich Browser-Messbasis; Meta/CRM und Hosting separat | eigenes Formular `#anfrage` (`cta_package_standard`); Verweis auf das Grundprodukt (`cta_package_to_measurement` → `/ga4-tracking-setup/#stufe-1`) |
-| `/performance-marketing/` | Einstiegspreis der Messung | `/kontakt/?type=project` |
+| `/performance-marketing/` | Einstiegspreis der Messung, dazu Kampagnenaufbau und Betreuung (`#betreuung`) | `/kontakt/?type=project` |
 | `/whitelabel-retainer/`, Margenblock | Endkundenpreis von Stufe 2 neben dem Agenturpreis | Formular `#aufgabe` |
 | `/whitelabel-retainer/`, Margen-Rechner `#rechner` | Agenturpreise aus dem Kanon gegen den Kundenpreis, den die Agentur selbst einstellt; Startwert über dem Agenturpreis nur beim Server-Side-Setup (öffentlicher Endkundenpreis) | kein eigener CTA; Engagement-Hooks `whitelabel_calc_product`, `whitelabel_calc_price` |
 
@@ -216,6 +216,14 @@ verlinkt seit 2026-10-01 `/wordpress-website-erstellen-lassen/`
 (`home_offer_website_detail`). Die Homepage hat kein eigenes Formular.
 `#angebot-funnel` bleibt an der Stationsliste; `#arbeiten`, `#systemprojekt`,
 `#referenzen`, alle `#angebot-*`, `#anfrage` und `#kontakt` bleiben erhalten.
+
+Seit 2026-12-24 steht vor den Angebotskarten der Block „Drei Leistungen. Ein
+Ansprechpartner.“ mit reinen Navigationslinks: `home_service_webentwicklung` →
+`/wordpress-website-erstellen-lassen/`, `home_service_tracking` →
+`/ga4-tracking-setup/`, `home_service_performance` →
+`/performance-marketing/#betreuung`, `home_services_analysis` →
+`/conversion-optimierung/`. Die Hannover-Seite führt über
+`agentur_to_performance_offer` zu `/performance-marketing/`.
 
 | Zeile | Anfrage-Hook (`lead_gen`) | Ziel | Sub-CTA „Was drinsteckt“ (`navigation`) |
 | --- | --- | --- | --- |

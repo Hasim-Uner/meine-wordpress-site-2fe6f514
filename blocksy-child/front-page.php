@@ -331,7 +331,7 @@ $offer_lines = [
 $services = [
 	[
 		'title' => 'Webentwicklung',
-		'nutzen' => 'Ihre Website bringt Anfragen.',
+		'nutzen' => 'Aus Besuchern werden Anfragen.',
 		'text'  => 'Website, Shop oder Landingpage in WordPress. Die technische SEO-Basis ist enthalten.',
 		'price' => sprintf( 'Website ab %1$s · Landingpage %2$s', $website_price, $landing_price ),
 		'url'   => $website_url,
@@ -342,7 +342,7 @@ $services = [
 		'title' => 'Conversion-Tracking',
 		'nutzen' => 'Sie sehen, welche Werbung Anfragen bringt.',
 		'text'  => 'Ich prüfe die Messung mit einer echten Testanfrage. Mit CRM-Anbindung sehen Sie auch, welche Anfrage zum Auftrag wurde.',
-		'price' => sprintf( '%1$s · mit eigenem Server %2$s', $tracking_price, $fest( hu_tracking_price( 'standard', 'setup' ) ) ),
+		'price' => sprintf( '%1$s · mit eigenem Server %2$s · bis ins CRM %3$s', $tracking_price, $fest( hu_tracking_price( 'standard', 'setup' ) ), $fest( hu_tracking_price( 'individual', 'setup' ) ) ),
 		'url'   => $tracking_url,
 		'hook'  => 'home_service_tracking',
 		'label' => 'Messung ansehen',
@@ -351,7 +351,7 @@ $services = [
 		'title' => 'Performance-Marketing',
 		'nutzen' => 'Ihr Budget geht dorthin, wo Aufträge entstehen.',
 		'text'  => 'Ich baue Ihre Kampagnen bei Google und Meta auf und betreue sie. Vorher prüfe ich, ob die Messung stimmt.',
-		'price' => sprintf( 'Aufbau %1$s · Betreuung ab %2$s im Monat', $campaign_price['setup'], $campaign_price['care_one'] ),
+		'price' => sprintf( 'Aufbau %1$s je Kanal · Betreuung ab %2$s im Monat', $campaign_price['setup'], $campaign_price['care_one'] ),
 		'url'   => $campaign_url . '#betreuung',
 		'hook'  => 'home_service_performance',
 		'label' => 'Betreuung ansehen',
@@ -505,7 +505,7 @@ get_header();
 		<?php echo $marke( '03', 'Preise' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
 		<div class="st-inhalt">
 			<h2 class="st-h2" id="angebote-h">Drei Leistungen. Ein Ansprechpartner.</h2>
-			<p class="st-vorspann">Sie können jede Leistung einzeln beauftragen. Den Preis kennen Sie vorher.</p>
+			<p class="st-vorspann">Sie können jede Leistung einzeln beauftragen. Den Preis kennen Sie vorher. Alle Preise sind netto.</p>
 			<ul class="st-saeulen">
 				<?php foreach ( $services as $service ) : ?>
 					<li>

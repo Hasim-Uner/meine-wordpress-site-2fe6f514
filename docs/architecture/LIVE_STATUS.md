@@ -508,7 +508,7 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   Hypothese und Auswertung: `docs/experimente/whitelabel-angebotsphase.md`.
 - **`/performance-marketing/`** (`page-performance.php`, Gutachten-Layout):
   Performance Marketing für B2B in der Reihenfolge Messung → Zielseite →
-  Budget, mit eigenem Weg für Performance-Agenturen zu White-Label. Titel,
+  Betreuung mit öffentlichen Preisen (`#betreuung`, `hu_campaign_prices()`), mit eigenem Weg für Performance-Agenturen zu White-Label. Titel,
   Beschreibung und FAQ kommen aus `nexus_get_service_cluster_page_data()`,
   Service-Schema aus `inc/org-schema.php`. Query-Owner für
   `performance marketing b2b`. Seit 2026-10-30 mit der Messleiter

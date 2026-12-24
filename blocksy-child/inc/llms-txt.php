@@ -179,7 +179,7 @@ function nexus_get_llms_txt_sections() {
 				[
 					'label'       => 'Meta-Ads-Betreuung für PV-Betriebe',
 					'url'         => hu_get_commercial_route( 'meta_ads_solar' ),
-					'description' => 'Laufende Facebook- und Instagram-Kampagnen für Photovoltaikbetriebe mit eigenem Vertrieb, persönlich betreut von Haşim Üner (Pattensen bei Hannover, remote in DACH). Zeigt einen Beispiel-Monatsbericht ohne echte Kontozahlen, wer was freigibt und ein druckbares Übergabeprotokoll für den Wechsel der Betreuung. Kein öffentlicher Preis; Anfrage über einen eigenen Kontaktfokus, nicht über den Marktcheck.',
+					'description' => sprintf( 'Laufende Facebook- und Instagram-Kampagnen für Photovoltaikbetriebe mit eigenem Vertrieb, persönlich betreut von Haşim Üner (Pattensen bei Hannover, remote in DACH). Zeigt einen Beispiel-Monatsbericht ohne echte Kontozahlen, wer was freigibt und ein druckbares Übergabeprotokoll für den Wechsel der Betreuung. Betreuung %s netto im Monat; Anfrage über einen eigenen Kontaktfokus, nicht über den Marktcheck.', hu_campaign_prices()['care_one'] ),
 				],
 				[
 					'label'       => 'WordPress Agentur Hannover',

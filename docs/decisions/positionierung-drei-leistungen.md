@@ -29,3 +29,13 @@ bleiben unverändert. Das löst die Beträge in `tracking-preisleiter.md` und
   `/server-side-tracking-b2b/` für Server-Side Tracking. Keine neue Seite.
 - `/performance-marketing/` trägt die Preise für Aufbau und Betreuung.
 - White-Label nennt keine Kampagnenbetreuung: Kampagnen bleiben bei der Agentur.
+
+## Umfang der Kampagnenleistung
+
+- Betreuung ohne Provision auf das Werbebudget, monatlich kündbar wie Wartung
+  und Tracking Care, mit Anzeigentests und Monatsbericht.
+- Empfohlenes Werbebudget: ab 2.000 € im Monat für einen Kanal.
+- Die Preise gelten auch auf `/meta-ads-solar-betreuung/`; dort stand vorher
+  bewusst kein Preis.
+- Kündigungsfrist und PV-Seite sind Vorschläge und werden mit der Vorschau
+  freigegeben.

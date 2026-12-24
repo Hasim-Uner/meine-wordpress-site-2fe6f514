@@ -770,7 +770,7 @@ define( 'HU_ANFRAGESTRECKE_CRM_PRICE', 5490 );
 // Kampagnen (Entscheidung 24.12.2026): Aufbau je Kanal einmalig, Betreuung als
 // fester Monatsbetrag ohne Provision auf das Werbebudget. Das Werbebudget zahlt
 // der Kunde direkt an Google oder Meta. Unter dem empfohlenen Mindestbudget
-// ginge mehr als ein Drittel der Gesamtausgaben in die Betreuung.
+// (für einen Kanal) ginge mehr als ein Drittel der Gesamtausgaben in die Betreuung.
 define( 'HU_CAMPAIGN_SETUP_PRICE', 990 );
 define( 'HU_CAMPAIGN_CARE_ONE_CHANNEL', 990 );
 define( 'HU_CAMPAIGN_CARE_TWO_CHANNELS', 1490 );

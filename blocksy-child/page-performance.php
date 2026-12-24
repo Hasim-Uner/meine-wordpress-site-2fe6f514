@@ -137,8 +137,8 @@ get_header();
 						</li>
 						<li>
 							<div class="perf-hero-step__top">
-								<span class="perf-hero-step__meta"><span class="perf-hero-step__nr">03</span><span data-chip-tone="vertrieb">Budget</span></span>
-								<span class="perf-hero-step__price zahl">ab <?php echo esc_html( $campaign_price['care_one'] ); ?>/Monat</span>
+								<span class="perf-hero-step__meta"><span class="perf-hero-step__nr">03</span><span data-chip-tone="vertrieb">Betreuung</span></span>
+								<span class="perf-hero-step__price zahl"><?php echo esc_html( $campaign_price['care_one'] ); ?>/Monat</span>
 							</div>
 							<strong>Google Ads &amp; Meta steuern</strong>
 							<span class="perf-hero-step__sub">Skalieren erst, wenn echte Anfragen zählen</span>
@@ -245,15 +245,15 @@ get_header();
 			<div class="haupt">
 				<p class="mono stempelfarbe">Kampagnenaufbau und Betreuung · Preise netto</p>
 				<h2 class="kopf">Was kostet die Betreuung?</h2>
-				<p class="vorspann">Sie zahlen einen festen Betrag im Monat. Eine Provision auf Ihr Werbebudget nehme ich nicht. So verdiene ich nichts daran, wenn Sie mehr ausgeben.</p>
+				<p class="vorspann">Sie zahlen einen festen Betrag im Monat. Eine Provision auf Ihr Werbebudget nehme ich nicht. So verdiene ich nichts daran, wenn Sie mehr ausgeben. Die Betreuung ist monatlich kündbar.</p>
 				<div class="protokoll posten perf-scope-list" aria-label="Preise für Kampagnenaufbau und Betreuung">
 					<div class="z"><span data-chip-tone="bau">Aufbau</span><b><?php echo esc_html( $campaign_price['setup'] ); ?> einmalig je Kanal: Kontostruktur, Kampagnen, Anzeigen und Anschluss an die geprüfte Messung</b></div>
 					<div class="z"><span data-chip-tone="vertrieb">Ein Kanal</span><b><?php echo esc_html( $campaign_price['care_one'] ); ?> im Monat: Google Ads oder Meta, mit laufender Steuerung, Anzeigentests und Monatsbericht</b></div>
 					<div class="z"><span data-chip-tone="vertrieb">Zwei Kanäle</span><b><?php echo esc_html( $campaign_price['care_two'] ); ?> im Monat: Google Ads und Meta zusammen, mit einem gemeinsamen Bericht</b></div>
 				</div>
-				<p class="vorspann">Ich empfehle mindestens <?php echo esc_html( $campaign_price['min_budget'] ); ?> Werbebudget im Monat. Ist Ihr Budget kleiner, sind Messung und Landingpage meist der bessere erste Schritt.</p>
+				<p class="vorspann">Ich empfehle mindestens <?php echo esc_html( $campaign_price['min_budget'] ); ?> Werbebudget im Monat für einen Kanal, für zwei Kanäle entsprechend mehr. Ist Ihr Budget kleiner, sind Messung und Landingpage meist der bessere erste Schritt.</p>
 			</div>
-			<aside class="marg"><p class="note"><span class="label">Werbebudget</span>Das Budget zahlen Sie direkt an Google oder Meta. Die Werbekonten laufen auf Ihren Namen.</p></aside>
+			<aside class="marg"><p class="note"><span class="label">Werbebudget</span>Das Budget zahlen Sie direkt an Google oder Meta. Die Werbekonten laufen auf Ihren Namen.</p><p class="note"><span class="label">Messung für Meta</span>Werben Sie bei Meta, passt „Server-Side mit Meta“ für <?php echo esc_html( hu_tracking_price( 'pro', 'setup' ) ); ?> netto. Darin ist die Messung für Google enthalten.</p></aside>
 		</div>
 	</section>
 

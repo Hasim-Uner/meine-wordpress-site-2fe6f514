@@ -1202,7 +1202,7 @@
 .st[data-st-final] .st-referenzen__name { margin: 0; }
 /* Drei Leistungen: gleich breite Spalten auf der Tintenlinie, Preis und Link
    stehen ueber alle Spalten auf derselben Hoehe. */
-.st[data-st-final] .st-saeulen { display: grid; gap: var(--s4); list-style: none; margin: var(--s4) 0 0; padding: 0; }
+.st[data-st-final] .st-saeulen { display: grid; gap: var(--s4); list-style: none; margin: var(--s4) 0 0; padding: 0 0 var(--s2); }
 .st[data-st-final] .st-saeulen li { display: grid; align-content: start; gap: var(--s1); padding-top: var(--s2); border-top: 1px solid var(--tinte); }
 .st[data-st-final] .st-saeulen .st-h3 { margin: 0; }
 .st[data-st-final] .st-saeulen__nutzen { font-weight: 600; line-height: 1.4; color: var(--tinte); }

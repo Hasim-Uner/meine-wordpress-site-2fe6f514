@@ -320,8 +320,9 @@ Regeln:
   Bei aktivem Ersteinschätzungs-Versuch bleibt dieser Weg in Kopf, Fall und
   Abschluss und erhält nach den Angeboten eine deutliche Tafel mit Eingabe,
   Ergebnis/Passungsgrenze und Kanon-Antwortzeit. Keine zusätzliche
-  Ersteinschätzungs-Weiche im Website-Produktkonfigurator. Tracking/CRM im
-  Hero-Absatz ausdrücklich bedarfsabhängige, separat kalkulierte Bausteine.
+  Ersteinschätzungs-Weiche im Website-Produktkonfigurator. Der Hero-Absatz
+  nennt seit 2026-12-24 die drei Leistungen; dass Tracking bis ins CRM separat
+  kostet, steht mit Preis im Leistungsblock `#angebote`.
 
 ## Route: Server-Side Tracking
 
@@ -365,7 +366,7 @@ Betreuung, Einsatzgebiet und Weg der Anfragen; keine Zugangsdaten. Die Anfrage b
 Der Leser betreibt bereits Meta-Kampagnen und entscheidet über die Übergabe der
 Betreuung, nicht über eine Marktdiagnose. Deshalb führt die Seite in die
 Projektanfrage (`focus=meta_ads_betreuung`), nicht in den Marktcheck. Grenzen
-der Copy: kein öffentlicher Preis und keine Pakete; keine Abwertung der
+der Copy: Preise seit 2026-12-24 aus `hu_campaign_prices()`, keine weiteren Pakete; keine Abwertung der
 bisherigen Agentur; Wärmepumpen nur, wo der Fall es verlangt; Motivproduktion,
 organische Beiträge, Community-Management und Video sind nicht enthalten,
 Google Ads nur als Ergänzung. Der Referenzfall heißt öffentlich
