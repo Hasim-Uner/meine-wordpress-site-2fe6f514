@@ -40,10 +40,18 @@ Alle übrigen Konstanten und Prüfungen gelten unverändert (Abschnitt
   auf ausdrücklichen Wunsch; die dezente Kennzeichnung KI-Assistent bleibt
   unten in der Metazeile bei Datenschutz. Keine fingierten Online-/Nachrichten-
   Signale. Begrüßung und Eingabeplatzhalter bleiben ruhig und sofort lesbar.
-- **Begrüßung und Schnellwahl** (`hu_chat_intro()`): „Was haben Sie vor?“ mit
-  Projekt besprechen, Kosten einordnen und Termin vereinbaren. White-Label:
-  ihr-Form, Projekt besprechen, Fit-Gespräch und Ablauf. Energie: Marktcheck
-  statt Kosten. Die bestehenden Termin-/Marktcheckziele bleiben erhalten.
+- **Begrüßung und Einstiege** (`hu_chat_intro()`): Frage und drei bis vier
+  Situationen in den Worten des Besuchers, je Seitenfamilie (Standard, Energie,
+  Tracking, Werbung, Wartung/Übernahme, Shop, neue Website, Kontakt,
+  White-Label in der ihr-Form). Energie behält den Marktcheck. Kein Terminlink
+  im Einstieg: Der schriftliche Weg kommt zuerst, darunter steht leise
+  „Lieber direkt an Haşim schreiben“ (`/kontakt/`).
+- **Strecke:** Gespräch als Linie mit Halten wie auf den Verkaufsseiten
+  (`weg.css`), gefüllte Endstation an der Anfragekarte.
+- **Antwortvorschläge:** Letzte Zeile `Antworten: A | B | C` einer Antwort wird
+  zu zwei oder drei Schaltflächen; die Zeile selbst ist nie sichtbar und fehlt
+  im mitgesendeten Verlauf.
+- **Touch:** Beim Öffnen und nach einem Tipp bleibt die Bildschirmtastatur zu.
 - KI-Hinweis und Datenschutz-Link (`/datenschutz/#ki-chat`) stehen dauerhaft
   unter dem Eingabefeld. Fehlgeschlagene Anfragen erscheinen als sichtbare
   Statusmeldung und lassen die Eingabe für einen erneuten Versuch stehen.
@@ -55,20 +63,21 @@ Alle übrigen Konstanten und Prüfungen gelten unverändert (Abschnitt
 - Markdown wird ohne `innerHTML` gerendert: Absätze, fett, Listen, Links.
   Klickbar sind nur Links auf den eigenen Host und die beiden Terminlinks
   (neuer Tab), alle anderen bleiben Text.
-- Verlauf in `sessionStorage` (`hu-chat-v1`), „Neues Gespräch“ unter der
-  Eingabe. Esc schließt. Die Leiste ist nicht modal.
-- Tracking-Hooks: `chat_open`, `chat_starter`, `chat_booking`,
-  `chat_marktcheck`, `chat_handover_submit` als `data-track-*`, ohne Inhalte.
+- Verlauf in `sessionStorage` (`hu-chat-v1`), „Neues Gespräch“ im Kopf. Esc schließt. Die Leiste ist nicht modal.
+- Tracking-Hooks: `chat_open`, `chat_starter`, `chat_reply`, `chat_direct`,
+  `chat_booking`, `chat_marktcheck`, `chat_handover_submit` als `data-track-*`, ohne Inhalte.
 
 ## Antwortstil
 
-Der Systemprompt stellt Kürze über alles: höchstens zwei kurze Sätze, genau
+Der Systemprompt stellt Kürze über alles: höchstens zwei kurze Sätze plus
 eine Frage oder ein nächster Schritt am Ende, keine Einleitung, keine
 Aufzählungen ohne Aufforderung. Der Assistent spricht über Haşim in der
 dritten Person („Haşim meldet sich …“) und nie als Haşim. Die Kundenführung
 (zuhören, eine entscheidende Frage, leichte Ja-Schritte, entlasten) ist mit
-kurzen Gut-/Schlecht-Beispielen hinterlegt. Wer einen Menschen sprechen will,
-bekommt sofort den Terminlink. `max_tokens` für den sichtbaren Text: 450.
+kurzen Gut-/Schlecht-Beispielen hinterlegt. Von sich aus bietet Argos die
+schriftliche Anfrage an und ein Gespräch erst bei klarem Vorhaben und
+Zeitrahmen. Wer ausdrücklich einen Menschen sprechen will, bekommt sofort den
+Terminlink. `max_tokens` für den sichtbaren Text: 450.
 
 Terminlinks rendert das Fenster als Schaltfläche („Termin mit Haşim wählen“),
 auch wenn das Modell sie fett setzt oder als nackte Adresse schreibt.
@@ -122,7 +131,7 @@ gemeinsam wechseln.
 ## Übergabe: `POST /nexus/v1/chat/handover`
 
 - Nur nach Klick des Besuchers auf der Übergabe-Karte. Name, E-Mail und
-  Firma sind editierbar, die Zusammenfassung sichtbar, Einwilligung im
+  Firma und Zusammenfassung sind editierbar, Einwilligung im
   Wortlaut des Kontaktformulars Pflicht. „Gesprächsverlauf mitsenden“ ist
   standardmäßig aus.
 - Honeypot, eigenes Stundenlimit (5) und das Limit des Kontaktformulars.

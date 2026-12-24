@@ -211,6 +211,26 @@ const renderMarkdown = (target, source) => {
 	flushPara();
 };
 
+/**
+ * Suggested replies travel as the last line of an answer:
+ * "Antworten: Neubau | Relaunch". The visitor sees buttons, never the line.
+ */
+const REPLY_MARK = 'Antworten:';
+const splitReplies = (source) => {
+	const cut = source.lastIndexOf('\n') + 1;
+	const last = source.slice(cut).trim();
+	if (last.startsWith(REPLY_MARK)) {
+		const replies = last.slice(REPLY_MARK.length).split('|').map((part) => part.trim()).filter((part) => part && part.length <= 48).slice(0, 3);
+		return { text: source.slice(0, cut).trimEnd(), replies: replies.length > 1 ? replies : [] };
+	}
+	// The mark is still arriving: hold the fragment back instead of flashing it.
+	if (cut && last && REPLY_MARK.startsWith(last)) return { text: source.slice(0, cut).trimEnd(), replies: [] };
+	return { text: source, replies: [] };
+};
+
+/** A tap must not raise the on-screen keyboard over the answers. */
+const touchFirst = () => window.matchMedia('(pointer: coarse)').matches;
+
 /** Minimal SSE reader over fetch; yields {event, data}. */
 async function* readEvents(response) {
 	const reader = response.body.getReader();
@@ -256,19 +276,20 @@ class Chat {
 	}
 
 	build() {
-		this.log = el('div', { class: 'hu-chat__log', role: 'log', 'aria-live': 'polite', 'aria-relevant': 'additions', tabindex: '-1' });
+		this.thread = el('div', { class: 'hu-chat__strecke' });
+		this.replies = el('div', { class: 'hu-chat__replies', role: 'group', 'aria-label': 'Antwortvorschläge', hidden: true });
+		this.log = el('div', { class: 'hu-chat__log', role: 'log', 'aria-live': 'polite', 'aria-relevant': 'additions', tabindex: '-1' }, [this.thread, this.replies]);
 		this.greet = el('h2', { class: 'hu-chat__greet', id: 'hu-chat-greet' });
 		this.intro = el('div', { class: 'hu-chat__intro' }, [
-			el('p', { class: 'hu-chat__kicker', text: 'WordPress · Tracking · Conversion' }),
 			this.greet,
-			el('p', { class: 'hu-chat__description', text: 'Eine Frage zum Angebot oder zum nächsten Schritt?' }),
+			el('p', { class: 'hu-chat__description', text: this.say('Argos kennt Leistungen, Preise und Ablauf. Tippen Sie an, was passt, oder fragen Sie frei.', 'Argos kennt Leistungen, Preise und Ablauf. Tippt an, was passt, oder fragt frei.') }),
 		]);
 		this.input = el('textarea', {
 			class: 'hu-chat__input',
 			rows: 1,
 			maxlength: MAX_CHARS,
-			placeholder: 'Was möchten Sie wissen?',
-			'aria-label': 'Ihre Frage an Argos',
+			placeholder: this.say('Was möchten Sie wissen?', 'Was möchtet ihr wissen?'),
+			'aria-label': 'Frage an Argos',
 			oninput: () => this.autosize(),
 			onkeydown: (event) => {
 				if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
@@ -281,9 +302,14 @@ class Chat {
 		this.form = el('form', { class: 'hu-chat__form', onsubmit: (event) => { event.preventDefault(); this.submit(); } }, [this.input, this.send]);
 		this.errorStatus = el('p', { class: 'hu-chat__status', role: 'status', hidden: true });
 		this.chips = el('div', { class: 'hu-chat__chips' });
+		const direct = this.cfg.intro?.direct;
+		this.direct = direct?.href
+			? el('a', { class: 'hu-chat__direct', href: direct.href, text: direct.label, 'data-track-action': 'chat_direct', 'data-track-category': 'lead_gen', 'data-track-section': 'chat_bar' })
+			: null;
 		this.resetButton = el('button', { type: 'button', class: 'hu-chat__reset', text: 'Neues Gespräch', hidden: true, onclick: () => this.reset() });
 		this.bar = el('section', {
 			id: 'hu-chat-bar',
+			tabindex: '-1',
 			class: 'hu-chat__bar tafel tafel--chat',
 			'aria-label': 'ARGOS · KI-Projektassistent',
 			hidden: true,
@@ -298,16 +324,16 @@ class Chat {
 				el('div', { class: 'hu-chat__identity' }, [
 					el('p', { class: 'hu-chat__name' }, ['ARGOS', el('span', { 'aria-hidden': 'true', text: '·' })]),
 				]),
+				this.resetButton,
 				el('button', { type: 'button', class: 'hu-chat__close', 'aria-label': 'Argos einklappen', onclick: () => this.close() }, el('span', { 'aria-hidden': 'true', text: '−' })),
 			]),
-			el('div', { class: 'hu-chat__welcome' }, [this.intro, this.chips]),
+			el('div', { class: 'hu-chat__welcome' }, [this.intro, this.chips, this.direct]),
 			this.log,
 			this.form,
 			this.errorStatus,
 			el('p', { class: 'hu-chat__meta' }, [
 				'KI-Assistent · bitte keine sensiblen Daten · ',
 				el('a', { href: this.cfg.privacy, text: 'Datenschutz' }),
-				this.resetButton,
 			]),
 		]);
 		this.root.append(this.bar);
@@ -325,15 +351,20 @@ class Chat {
 		window.visualViewport?.addEventListener('scroll', fitViewport, { passive: true });
 	}
 
+	/** Agencies are addressed as „ihr“, everyone else as „Sie“. */
+	say(formal, informal) {
+		return this.cfg.intro?.form === 'ihr' ? informal : formal;
+	}
+
 	hasConversation() {
 		return this.state.messages.length > 0;
 	}
 
 	restore() {
-		this.log.replaceChildren();
+		this.thread.replaceChildren();
 		for (const message of this.state.messages) {
 			if (message.card) {
-				this.renderCard(message.card, message.cardDone);
+				this.renderCard(message);
 			} else if (message.text && message.text !== CARD_NOTE) {
 				this.addBubble(message.role, message.text);
 			}
@@ -347,6 +378,7 @@ class Chat {
 		this.bar.classList.toggle('is-talking', talking);
 		this.resetButton.hidden = !talking;
 		this.chips.replaceChildren();
+		this.offerReplies();
 		if (talking) {
 			return;
 		}
@@ -364,22 +396,38 @@ class Chat {
 		}
 	}
 
+	/** Reply buttons belong to the latest answer only. */
+	offerReplies() {
+		const last = this.state.messages[this.state.messages.length - 1];
+		const replies = !this.busy && last?.role === 'assistant' && !last.card ? splitReplies(String(last.text || '')).replies : [];
+		this.replies.replaceChildren(...replies.map((label) => el('button', {
+			type: 'button',
+			class: 'hu-chat__reply',
+			text: label,
+			'data-track-action': 'chat_reply',
+			'data-track-category': 'engagement',
+			'data-track-section': 'chat_answer',
+			onclick: () => this.submit(label),
+		})));
+		this.replies.hidden = replies.length === 0;
+	}
+
 	/** The welcome stays readable immediately, including with reduced motion. */
 	typeGreeting() {
 		if (this.hasConversation()) return;
-		this.greet.textContent = this.cfg.intro?.greeting || 'Was haben Sie vor?';
+		this.greet.textContent = this.cfg.intro?.greeting || 'Wo hakt es gerade?';
 	}
 
 	cyclePlaceholder() {
-		this.input.placeholder = this.hasConversation() ? 'Ihre Antwort …' : 'Was möchten Sie wissen?';
+		this.input.placeholder = this.hasConversation() ? 'Antwort schreiben …' : this.say('Was möchten Sie wissen?', 'Was möchtet ihr wissen?');
 	}
 
 	addBubble(role, text) {
 		const body = el('div', { class: 'hu-chat__text' });
 		const bubble = el('div', { class: `hu-chat__msg hu-chat__msg--${role}` }, body);
-		if (role === 'assistant') renderMarkdown(body, text);
+		if (role === 'assistant') renderMarkdown(body, splitReplies(text).text);
 		else body.textContent = text;
-		this.log.append(bubble);
+		this.thread.append(bubble);
 		this.scroll();
 		return body;
 	}
@@ -410,7 +458,7 @@ class Chat {
 		this.orb.setAttribute('aria-expanded', 'true');
 		this.autosize();
 		this.scroll();
-		if (!opts.auto) window.requestAnimationFrame(() => this.input.focus({ preventScroll: true }));
+		if (!opts.auto) window.requestAnimationFrame(() => (touchFirst() ? this.bar : this.input).focus({ preventScroll: true }));
 		return this;
 	}
 
@@ -463,21 +511,27 @@ class Chat {
 		}
 		this.input.value = '';
 		this.autosize();
+		// Buttons vanish once tapped; keep the focus inside the window.
+		const tapped = preset !== undefined;
 		this.state.messages.push({ role: 'user', text });
+		this.busy = true;
 		this.save();
 		this.sync();
 		this.cyclePlaceholder();
-		this.addBubble('user', text);
-		await this.ask();
+		const bubble = this.addBubble('user', text).parentElement;
+		if (tapped) (touchFirst() ? this.log : this.input).focus({ preventScroll: true });
+		await this.ask(bubble);
 	}
 
-	async ask() {
+	async ask(question) {
 		this.errorStatus.hidden = true;
 		this.errorStatus.textContent = '';
 		this.setBusy(true);
 		const body = this.addBubble('assistant', '');
 		body.parentElement.classList.add('is-typing');
-		body.append(el('span', { class: 'hu-chat__typing', 'aria-label': 'Assistent schreibt' }, [el('i'), el('i'), el('i')]));
+		body.append(el('span', { class: 'hu-chat__typing', text: 'Argos sieht nach …' }));
+		// Announce the finished answer once instead of every streamed fragment.
+		this.log.setAttribute('aria-busy', 'true');
 		let answer = '';
 		let card = null;
 		let failed = '';
@@ -505,7 +559,7 @@ class Chat {
 				if (event === 'text' && typeof data.text === 'string') {
 					answer += data.text;
 					body.parentElement.classList.remove('is-typing');
-					renderMarkdown(body, answer);
+					renderMarkdown(body, splitReplies(answer).text);
 					this.scroll();
 				} else if (event === 'tool' && data.name === 'anfrage_uebergeben' && data.input) {
 					card = data.input;
@@ -520,10 +574,10 @@ class Chat {
 		if (failed && !answer && !card) {
 			this.errorStatus.textContent = failed;
 			this.errorStatus.hidden = false;
-			body.parentElement.classList.add('is-error');
-			body.replaceChildren(el('p', { text: failed }));
+			body.parentElement.remove();
 			// The turn goes back into the input so the visitor can resend it.
 			const lost = this.state.messages.pop();
+			question?.remove();
 			if (lost && lost.role === 'user' && !this.input.value) this.input.value = lost.text;
 			this.save();
 			this.sync();
@@ -534,19 +588,29 @@ class Chat {
 				body.parentElement.remove();
 			}
 			if (card) {
-				this.state.messages.push({ role: 'assistant', card, cardDone: false });
-				this.renderCard(card, false);
+				const message = { role: 'assistant', card, cardDone: false };
+				this.state.messages.push(message);
+				this.renderCard(message);
 			}
 			this.save();
 		}
+		this.log.removeAttribute('aria-busy');
 		this.setBusy(false);
+		this.offerReplies();
+		if (!card) this.scroll();
 		this.autosize();
 		if (!this.bar.hidden && (this.form.contains(document.activeElement) || document.activeElement === document.body)) {
-			this.input.focus({ preventScroll: true });
+			(touchFirst() || card ? this.log : this.input).focus({ preventScroll: true });
 		}
 	}
 
-	renderCard(card, done) {
+	renderCard(message) {
+		const card = message.card;
+		if (message.cardDone) {
+			this.thread.append(this.confirmation(message));
+			this.scroll();
+			return;
+		}
 		const id = 'hu-chat-card-' + Math.random().toString(36).slice(2, 8);
 		const field = (name, label, value, type = 'text', required = false) => el('label', { class: 'hu-chat__field' }, [
 			el('span', { text: label + (required ? '' : ' (optional)') }),
@@ -555,13 +619,13 @@ class Chat {
 		const status = el('p', { class: 'hu-chat__card-status', role: 'status' });
 		const form = el('form', { class: 'hu-chat__card', 'aria-labelledby': id + '-h' }, [
 			el('h3', { id: id + '-h', text: 'Anfrage an Haşim Üner' }),
-			el('p', { class: 'hu-chat__card-sub', text: 'Bitte prüfen. Gesendet wird erst mit Ihrem Klick.' }),
+			el('p', { class: 'hu-chat__card-sub', text: 'Kurz prüfen und bei Bedarf ändern. Gesendet wird erst mit dem Klick unten.' }),
 			field('name', 'Name', card.name, 'text', true),
 			field('email', 'E-Mail', card.email, 'email', true),
 			field('firma', 'Firma', card.firma),
-			el('div', { class: 'hu-chat__summary' }, [
-				el('span', { text: 'Zusammenfassung' }),
-				el('p', { text: card.zusammenfassung || '' }),
+			el('label', { class: 'hu-chat__field' }, [
+				el('span', { text: 'Worum es geht' }),
+				el('textarea', { name: 'zusammenfassung', rows: 5, maxlength: 1500, required: true, text: card.zusammenfassung || '' }),
 			]),
 			el('label', { class: 'hu-chat__check' }, [
 				el('input', { type: 'checkbox', name: 'verlauf' }),
@@ -575,21 +639,30 @@ class Chat {
 			el('div', { class: 'hu-chat__card-actions' }, [
 				el('button', { type: 'submit', class: 'hu-chat__primary', text: 'Anfrage senden', 'data-track-action': 'chat_handover_submit', 'data-track-category': 'lead_gen', 'data-track-section': 'chat_bar' }),
 			]),
+			this.cfg.promise ? el('p', { class: 'hu-chat__card-sub', text: `Unverbindlich. Haşim antwortet ${this.cfg.promise}.` }) : null,
 			status,
 		]);
 		form.addEventListener('submit', (event) => {
 			event.preventDefault();
-			this.handover(form, card, status);
+			this.handover(form, message, status);
 		});
-		if (done) {
-			form.querySelectorAll('input,button').forEach((n) => { n.disabled = true; });
-			status.textContent = 'Gesendet.';
-		}
-		this.log.append(form);
-		this.scroll();
+		this.thread.append(form);
+		// Start at the first field, not at the button below the fold.
+		this.log.scrollTop += form.getBoundingClientRect().top - this.log.getBoundingClientRect().top - 8;
 	}
 
-	async handover(form, card, status) {
+	/** Terminal station of the conversation; replaces the form once it is sent. */
+	confirmation(message) {
+		return el('div', { class: 'hu-chat__done', tabindex: '-1' }, [
+			el('h3', { text: 'Die Anfrage ist bei Haşim.' }),
+			el('p', { text: message.doneText || 'Danke, Ihre Anfrage ist angekommen.' }),
+			message.card.email ? el('p', { class: 'hu-chat__card-sub', text: `Die Antwort geht an ${message.card.email}.` }) : null,
+			this.cfg.projects ? el('p', {}, el('a', { href: this.cfg.projects, text: 'Bis dahin: Projekte ansehen' })) : null,
+		]);
+	}
+
+	async handover(form, message, status) {
+		const card = message.card;
 		const button = form.querySelector('button[type="submit"]');
 		const data = new FormData(form);
 		button.disabled = true;
@@ -600,12 +673,12 @@ class Chat {
 			email: String(data.get('email') || '').trim(),
 			firma: String(data.get('firma') || '').trim(),
 			weg: card.weg,
-			zusammenfassung: card.zusammenfassung,
+			zusammenfassung: String(data.get('zusammenfassung') || '').trim(),
 			naechster_schritt: card.naechster_schritt || '',
 			page: this.cfg.page,
 			company_website: String(data.get('company_website') || ''),
 			verlauf_mitsenden: includeLog,
-			verlauf: includeLog ? this.payloadMessages().filter((m) => m.text !== CARD_NOTE) : [],
+			verlauf: includeLog ? this.payloadMessages().filter((m) => m.text !== CARD_NOTE).map((m) => (m.role === 'assistant' ? { ...m, text: splitReplies(m.text).text } : m)) : [],
 		};
 		try {
 			const headers = { 'Content-Type': 'application/json' };
@@ -613,11 +686,14 @@ class Chat {
 			const response = await fetch(this.cfg.handover, { method: 'POST', credentials: 'same-origin', headers, body: JSON.stringify(payload) });
 			const result = await response.json().catch(() => ({}));
 			if (!response.ok || !result.ok) throw new Error(result.error || result.message || '');
-			status.textContent = result.message || 'Gesendet.';
-			form.querySelectorAll('input,button').forEach((n) => { n.disabled = true; });
-			const stored = this.state.messages.find((m) => m.card === card) || [...this.state.messages].reverse().find((m) => m.card);
-			if (stored) stored.cardDone = true;
+			message.cardDone = true;
+			message.doneText = result.message || '';
+			message.card = { ...card, name: payload.name, email: payload.email, firma: payload.firma, zusammenfassung: payload.zusammenfassung };
 			this.save();
+			const done = this.confirmation(message);
+			form.replaceWith(done);
+			this.scroll();
+			if (!this.bar.hidden) done.focus({ preventScroll: true });
 		} catch (error) {
 			status.textContent = error.message || `Senden hat nicht geklappt. Bitte direkt an ${this.cfg.contact} schreiben.`;
 			button.disabled = false;

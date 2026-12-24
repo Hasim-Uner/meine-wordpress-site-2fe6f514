@@ -3,11 +3,12 @@ const { execFileSync } = require('node:child_process');
 const { readFileSync } = require('node:fs');
 const path = require('node:path');
 const theme = path.resolve(__dirname, '../../blocksy-child');
-const facade = execFileSync('php', [path.join(__dirname, 'render-chat.php')], { encoding: 'utf8' });
+const render = route => execFileSync('php', [path.join(__dirname, 'render-chat.php'), route], { encoding: 'utf8' });
 const system = readFileSync(path.join(theme, 'assets/css/system.css'), 'utf8');
 const answer = 'event: text\ndata: {"text":"Gern. Was soll Ihre Website leisten?"}\n\n';
 
-async function setup(page, { fail = false, delayed = false, home = false } = {}) {
+async function setup(page, { fail = false, delayed = false, home = false, body = answer, start = '/' } = {}) {
+  const facade = render(start);
   const requests = [];
   let release;
   const responseReady = delayed ? new Promise(resolve => { release = resolve; }) : Promise.resolve();
@@ -20,12 +21,16 @@ async function setup(page, { fail = false, delayed = false, home = false } = {})
         body: readFileSync(path.join(theme, url.pathname.replace('/theme/', '')), 'utf8'),
       });
     }
+    if (url.pathname.endsWith('/chat/handover')) {
+      requests.push(route.request().postDataJSON());
+      return route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ ok: true, message: 'Danke, angekommen.' }) });
+    }
     if (url.pathname.startsWith('/wp-json/')) {
       requests.push(url.pathname);
       await responseReady;
       return route.fulfill(fail
         ? { status: 503, contentType: 'application/json', body: JSON.stringify({ message: 'Bitte erneut versuchen.' }) }
-        : { contentType: 'text/event-stream', body: answer });
+        : { contentType: 'text/event-stream', body });
     }
     if (url.origin !== 'https://hasimuener.de') return route.abort();
     return route.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="de"><head>
@@ -78,8 +83,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await expect(page.locator('.hu-chat__top')).not.toContainText('KI-');
     await expect(page.locator('.hu-chat__meta')).toContainText('KI-Assistent');
     await expect(panel).toHaveCSS('background-color', 'rgb(8, 8, 8)');
-    await expect(page.getByRole('heading', { name: 'Was haben Sie vor?' })).toBeVisible();
-    await expect(page.getByRole('textbox', { name: 'Ihre Frage an Argos' })).toBeFocused();
+    await expect(page.getByRole('heading', { name: 'Wo hakt es gerade?' })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Frage an Argos' })).toBeFocused();
     const fits = async () => {
       const box = await panel.boundingBox();
       expect(box.width).toBeLessThanOrEqual(380);
@@ -117,9 +122,11 @@ test('failed response remains visible and keeps the message for retry', async ({
   await expect(page.locator('.hu-chat__status')).toBeVisible();
   await expect(page.locator('.hu-chat__status')).toHaveText('Bitte erneut versuchen.');
   await expect(input).toHaveValue('Meine Frage');
+  // One message, one error: neither the question nor the failure stays in the log.
+  await expect(page.locator('.hu-chat__msg')).toHaveCount(2);
   await page.getByRole('button', { name: 'Neues Gespräch' }).click();
   await expect(page.locator('.hu-chat__status')).toBeHidden();
-  await expect(page.getByRole('heading', { name: 'Was haben Sie vor?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Wo hakt es gerade?' })).toBeVisible();
 });
 
 test('late answer preserves collapse and focus in another form', async ({ page }) => {
@@ -141,7 +148,7 @@ test('reduced motion leaves the chat readable without animation', async ({ page 
   await setup(page);
   await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).click();
   await expect(page.locator('#hu-chat-bar')).toHaveCSS('animation-name', 'none');
-  await expect(page.getByRole('heading', { name: 'Was haben Sie vor?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Wo hakt es gerade?' })).toBeVisible();
 });
 
 test('without JavaScript the normal enquiry stays available and no inert launcher appears', async ({ browser }) => {
@@ -166,4 +173,59 @@ test('mobile homepage keeps project proof clear and restores the launcher after 
   await expect(button).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(button).toBeHidden();
+});
+
+const reply = text => `event: text\ndata: ${JSON.stringify({ text })}\n\n`;
+
+test('suggested replies become buttons, never visible text, and send the tapped answer', async ({ page }) => {
+  await setup(page, { body: reply('Geht es um einen Neubau?\nAntwor') + reply('ten: Neubau | Relaunch') });
+  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).click();
+  await page.getByRole('button', { name: 'Was kostet das?' }).click();
+  const answers = page.getByRole('group', { name: 'Antwortvorschläge' });
+  await expect(answers.getByRole('button')).toHaveText(['Neubau', 'Relaunch']);
+  await expect(page.locator('.hu-chat__msg--assistant')).toHaveText('Geht es um einen Neubau?');
+  await answers.getByRole('button', { name: 'Relaunch' }).click();
+  await expect(page.locator('.hu-chat__msg--user').last()).toHaveText('Relaunch');
+  await expect(page.locator('.hu-chat__msg--assistant')).toHaveCount(2);
+  await page.reload();
+  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).click();
+  await expect(answers.getByRole('button')).toHaveCount(2);
+});
+
+test('enquiry card starts at its first field, sends the edited text and ends in a confirmation', async ({ page }) => {
+  const card = { name: 'anfrage_uebergeben', input: { name: 'Petra Muster', email: 'petra@example.invalid', firma: '', weg: 'projekt', zusammenfassung: 'Relaunch mit acht Seiten.' } };
+  const { requests } = await setup(page, { body: `${reply('Bitte prüfen.\nAntworten: A | B')}event: tool\ndata: ${JSON.stringify(card)}\n\n` });
+  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).click();
+  await page.locator('.hu-chat__input').fill('Bitte anfragen');
+  await page.locator('.hu-chat__input').press('Enter');
+  await expect(page.getByLabel('Name', { exact: true })).toBeInViewport();
+  await expect(page.getByRole('group', { name: 'Antwortvorschläge' })).toBeHidden();
+  await page.getByLabel('Worum es geht').fill('Relaunch mit zehn Seiten.');
+  await page.getByLabel('Gesprächsverlauf mitsenden').check();
+  await page.getByLabel(/Ich stimme zu/).check();
+  await page.getByRole('button', { name: 'Anfrage senden' }).click();
+  await expect(page.getByRole('heading', { name: 'Die Anfrage ist bei Haşim.' })).toBeVisible();
+  await expect(page.locator('.hu-chat__done')).toBeFocused();
+  await expect(page.locator('.hu-chat__card')).toHaveCount(0);
+  const sent = requests.find(entry => typeof entry === 'object');
+  expect(sent.zusammenfassung).toBe('Relaunch mit zehn Seiten.');
+  expect(JSON.stringify(sent.verlauf)).not.toContain('Antworten:');
+});
+
+test('touch devices open without raising the keyboard', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  await setup(page);
+  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).tap();
+  await expect(page.locator('#hu-chat-bar')).toBeFocused();
+  await context.close();
+});
+
+test('entries follow the page family and agencies are addressed informally', async ({ page }) => {
+  await setup(page, { start: '/whitelabel-retainer/' });
+  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Was liegt bei euch auf dem Tisch?' })).toBeVisible();
+  await expect(page.locator('.hu-chat__description')).toContainText('fragt frei');
+  await expect(page.locator('.hu-chat__direct')).toHaveCount(0);
+  await expect(page.locator('.hu-chat__bar a[href*="cal.com"]')).toHaveCount(0);
 });
