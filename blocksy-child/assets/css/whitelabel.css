@@ -1012,6 +1012,7 @@
   align-items: center;
   gap: var(--s1);
   min-height: 44px;
+  margin: 0;
   padding: var(--s0) var(--s2);
   border: 1px solid var(--haar);
   border-radius: var(--r1);
@@ -1029,26 +1030,10 @@
   box-shadow: inset 0 0 0 1px var(--stempel);
 }
 
-@media (min-width: 640px) {
-  .st [data-wl-intent] .wl-request__choices {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .st [data-wl-intent] .wl-request__choices label {
-    padding: var(--s0) var(--s1);
-  }
-}
-
-@media (min-width: 1280px) {
-  .st [data-wl-intent] .wl-request__choices {
-    grid-template-columns: repeat(3, auto);
-  }
-
-  .st [data-wl-intent] .wl-request__choices label {
-    justify-content: center;
-    white-space: nowrap;
-  }
+/* Untereinander in voller Kartenbreite: Nebeneinander passen die drei
+   Antworten in keine Kartenbreite und ragten rechts aus der Karte. */
+.st [data-wl-intent] .wl-request__choices {
+  display: grid;
 }
 
 .st .wl-request__choices input[type="radio"] {
