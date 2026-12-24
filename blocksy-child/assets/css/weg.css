@@ -17,7 +17,8 @@
   --weg-rinne: clamp(1.25rem, 4vw, 3rem);
   --weg-x: max(calc(var(--weg-rinne) / 2 - 3px), calc(50vw - 40.5rem));
   --weg-dicke: 4px;
-  --weg-halt: 18px;
+  --weg-halt: 16px;
+  --weg-kapsel: 30px;
   --weg-ruhe: color-mix(in srgb, var(--stempel) 24%, var(--haar));
 }
 
@@ -25,7 +26,7 @@
 
 .weg-plan {
   position: relative;
-  overflow: hidden; /* Das Signal faehrt sonst ueber den rechten Rand hinaus. */
+  overflow: hidden; /* Kapsel und Schweif ragen sonst ueber den rechten Rand. */
   padding: 0;
   border-radius: var(--r0);
   background: var(--papier);
@@ -48,11 +49,22 @@
 .weg-plan__gleis::before {
   content: "";
   position: absolute;
-  top: calc(1.75rem - var(--weg-dicke) / 2);
+  top: calc(1.75rem - 1px);
   left: calc(1.375rem - 2.5rem);
   right: 0;
-  height: var(--weg-dicke);
+  height: 2px;
   background: var(--weg-ruhe);
+}
+
+/* Beginnt der Abschnitt beim Klick, schliesst er ohne Luecke an den Bogen an. */
+.weg-plan__gleis::after {
+  content: "";
+  position: absolute;
+  top: calc(1.75rem - var(--weg-dicke) / 2);
+  left: calc(1.375rem - 2.5rem);
+  width: calc((2.5rem - 1.375rem) * max(0, 1 - var(--weg-von)));
+  height: var(--weg-dicke);
+  background: var(--stempel);
 }
 
 .weg-plan__bogen {
@@ -83,10 +95,10 @@
 
 .weg-plan__abschnitt {
   position: absolute;
-  top: calc(1.75rem - var(--weg-dicke));
+  top: calc(1.75rem - var(--weg-dicke) / 2);
   left: calc(var(--weg-von) * 20%);
   width: calc((var(--weg-bis) - var(--weg-von)) * 20%);
-  height: calc(var(--weg-dicke) * 2);
+  height: var(--weg-dicke);
   background: var(--stempel);
   transform-origin: 0 50%;
   view-transition-name: weg-abschnitt;
@@ -107,7 +119,7 @@
   left: 0;
   width: var(--weg-halt);
   height: var(--weg-halt);
-  border: var(--weg-dicke) solid var(--weg-ruhe);
+  border: 3px solid var(--weg-ruhe);
   border-radius: 50%;
   background: var(--papier);
 }
@@ -130,11 +142,87 @@
 .weg-plan__halt.ist-hier { color: var(--tinte); }
 .weg-plan__halt.ist-hier i { border-color: var(--stempel); }
 .weg-plan__halt.ist-hier b { font-weight: 600; }
+.weg-plan .weg-plan__halt.ist-durch i { background: var(--stempel); }
+.weg-plan__halt.ist-aktiv b { transform: translateY(0.2rem); }
+
+/* Kapsel: unterwegs ein Punkt mit Schweif, am Halt eine Scheibe mit dem
+   Zeichen der Station. Lage und Takt setzt weg.js. */
+.weg-kapsel {
+  position: absolute;
+  z-index: 1;
+  top: 1.75rem;
+  left: 0;
+  width: 0;
+  height: 0;
+  color: var(--papier);
+  pointer-events: none;
+}
+
+.weg-kapsel > * {
+  position: absolute;
+  top: calc(var(--weg-kapsel) / -2);
+  left: calc(var(--weg-kapsel) / -2);
+  width: var(--weg-kapsel);
+  height: var(--weg-kapsel);
+  border-radius: 50%;
+}
+
+.weg-kapsel__kern { background: var(--stempel); transform: scale(0); }
+.weg-kapsel__welle { border: 2px solid var(--stempel); opacity: 0; }
+.weg-kapsel__schweif {
+  top: -1px;
+  left: -4.5rem;
+  width: 4.5rem;
+  height: 2px;
+  border-radius: var(--r0);
+  background: linear-gradient(90deg, transparent, var(--tinte));
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+}
+.weg-kapsel svg {
+  --weg-zeichen: calc(var(--weg-kapsel) * 0.6);
+  top: calc(var(--weg-zeichen) / -2);
+  left: calc(var(--weg-zeichen) / -2);
+  width: var(--weg-zeichen);
+  height: var(--weg-zeichen);
+  border-radius: var(--r0);
+  opacity: 0;
+}
+.weg-kapsel path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.weg-kapsel.ist-unterwegs .weg-kapsel__kern { background: var(--tinte); transform: scale(0.36); }
+.weg-kapsel.ist-unterwegs .weg-kapsel__schweif { transform: scaleX(var(--weg-richtung, 1)); }
+.weg-kapsel.ist-offen .weg-kapsel__kern { transform: none; }
+.weg-kapsel.ist-offen svg { opacity: 1; }
+.weg-kapsel.ist-offen path { stroke-dashoffset: 0; }
+
+.weg-wort.ist-an { color: var(--stempel); }
 
 /* Der Plan bringt seinen Weissraum mit; der Kopf darunter rueckt nach,
    damit der erste Knopf im Bild bleibt. */
 .hu-weg #main :is(.kopfteil, .hero, .agentur-hero, .st-hero) { padding-top: var(--s2); }
 .hu-weg #main.contact-page { padding-top: var(--s4); }
+
+/* Einfaches Signal: Routen ohne Kapsel (inc/weg.php) behalten die kraeftige
+   Linie und den einmaligen Punkt. */
+.hu-weg:not(.hu-weg-fahrt) { --weg-halt: 18px; }
+.hu-weg:not(.hu-weg-fahrt) .weg-plan__gleis::before { top: calc(1.75rem - var(--weg-dicke) / 2); height: var(--weg-dicke); }
+.hu-weg:not(.hu-weg-fahrt) .weg-plan__gleis::after { content: none; }
+.hu-weg:not(.hu-weg-fahrt) .weg-plan__abschnitt { top: calc(1.75rem - var(--weg-dicke)); height: calc(var(--weg-dicke) * 2); }
+.hu-weg:not(.hu-weg-fahrt) .weg-plan__halt i { border-width: var(--weg-dicke); }
+@media (max-width: 1023px) {
+  .hu-weg:not(.hu-weg-fahrt) { --weg-halt: 13px; --weg-signal-y: 1.25rem; }
+  .hu-weg:not(.hu-weg-fahrt) .weg-plan__gleis::before { top: calc(1.25rem - var(--weg-dicke) / 2); }
+  .hu-weg:not(.hu-weg-fahrt) .weg-plan__abschnitt { top: calc(1.25rem - var(--weg-dicke)); }
+}
 
 /* ══ 2 Leselinie ══════════════════════════════════════════════ */
 
@@ -157,9 +245,8 @@
 }
 
 .weg-linie__stand {
-  background: var(--stempel);
-  transform: scaleY(0);
-  transform-origin: 50% 0;
+  background: linear-gradient(var(--weg-glut) var(--weg-kopftafel, 0), var(--stempel) 0);
+  clip-path: inset(0 0 100% 0);
 }
 
 .weg-linie__halt {
@@ -195,11 +282,14 @@
 .weg-linie__ziel.ist-da { color: var(--stempel); }
 
 @media (max-width: 1023px) {
-  .hu-weg { --weg-dicke: 3px; --weg-halt: 13px; --weg-signal-y: 1.25rem; }
+  .hu-weg { --weg-dicke: 3px; --weg-halt: 12px; --weg-kapsel: 22px; }
   .weg-plan__gleis { height: 3.35rem; margin-left: calc(var(--weg-x) + 1.9rem); }
-  .weg-plan__gleis::before { top: calc(1.25rem - var(--weg-dicke) / 2); left: -0.5rem; }
+  .weg-plan__gleis::before { top: calc(1.25rem - 1px); left: -0.5rem; }
+  .weg-plan__gleis::after { top: calc(1.25rem - var(--weg-dicke) / 2); left: -0.5rem; width: calc(0.5rem * max(0, 1 - var(--weg-von))); }
+  .weg-kapsel { top: 1.25rem; }
+  .weg-kapsel__schweif { left: -2.5rem; width: 2.5rem; }
   .weg-plan__bogen { top: calc(1.25rem - var(--weg-dicke) / 2); }
-  .weg-plan__abschnitt { top: calc(1.25rem - var(--weg-dicke)); }
+  .weg-plan__abschnitt { top: calc(1.25rem - var(--weg-dicke) / 2); }
   .weg-plan__halt { top: 1.25rem; font-size: 0.8125rem; }
   .weg-plan__halt b { top: 0.8rem; }
   .weg-linie__ziel { display: none; }
@@ -234,6 +324,9 @@ body.hu-weg .hu-wayfinding-breadcrumb:not(.agentur-breadcrumb) {
 }
 body.hu-weg .hu-wayfinding-breadcrumb :is(a, span, li, li::after) { color: inherit; }
 
+body.hu-weg .mas-pfad :is(a, li) { color: var(--matt); font: 400 0.84rem/1.4 var(--serif); }
+body.hu-weg .hu-sticky-cta .hu-sticky-cta__primary { font-family: var(--serif); font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+
 /* ══ 3 Etiketten ══════════════════════════════════════════════
    Groesse und Schrift kommen aus den Tokens. Hier faellt nur die
    Versalschreibung mit Laufweite. Die ID in :is() hebt die Regel ohne
@@ -252,6 +345,8 @@ body.hu-weg .hu-wayfinding-breadcrumb :is(a, span, li, li::after) { color: inher
   .hu-tracking-proof-ledger__eyebrow, .ga4-qa-btn, .ga4-qa-btn span, .ga4-qa-id, .ga4-qa-badge, .ga4-q-group legend, .ga4-finder-stage-tag, .ga4-finder-price small,
   .perf-hero-panel__kicker, .glossary-autolink, .glossary-autolink__popover,
   .agentur-label, .agentur-label span, .agentur-metazeile, .agentur-metazeile span, figcaption span, .agentur-klammer, .agentur-fall-balken span, .agentur-textlink, th,
+  .strecke-kopf *, .formkante *, .sst-monitor__title, .sst-monitor__badge, .sst-monitor__tab, .sst-monitor__node-kicker, .sst-fit-card__price *, .sst-diff__tab, .sst-dual-btn,
+  .wl-stempel__kopf, .wl-platte__name, .wl-stack__legende, .wl-angebot__badge, .wl-rechner__legende *, .st-livegang__quelle, .st-livegang__einheit, .st-link--stark, .st-ende *, .mas-fragen__tags, .mas-technik *, .mas-legende b, .mas-pfad *, .sst-hero-facts span, .sst-monitor__log *,
   .contact-eyebrow, .contact-after__label, .contact-route-list__label, .contact-route-list a span, .contact-btn, .contact-submit
 ) {
   letter-spacing: 0;
@@ -283,7 +378,7 @@ body.hu-weg .hu-wayfinding-breadcrumb :is(a, span, li, li::after) { color: inher
 
 /* Linienliste: Aufeinanderfolgende Schritte haengen an einer Linie statt in
    einzelnen Kaesten. Startseite (sechs Stationen) und Performance. */
-.hu-weg :is(.st-stationen, .perf-hero-steps, .perf-order-list) {
+.hu-weg :is([data-st-home] .st-stationen, .perf-hero-steps, .perf-order-list) {
   --weg-ruhe: color-mix(in srgb, var(--stempel) 28%, var(--haar));
   --weg-einzug: 2.75rem;
   --weg-mitte: 1.75rem;
@@ -300,7 +395,7 @@ body.hu-weg .hu-wayfinding-breadcrumb :is(a, span, li, li::after) { color: inher
 .hu-weg :is(.st-stationen, .perf-hero-steps) > li:last-child { border-bottom: 0; }
 
 /* Linie von Halt zu Halt; gefuellt bis zum offenen Schritt. */
-.hu-weg :is(.st-stationen, .perf-hero-steps, .perf-order-list) > :not(:last-child)::before {
+.hu-weg :is([data-st-home] .st-stationen, .perf-hero-steps, .perf-order-list) > :not(:last-child)::before {
   content: "";
   position: absolute;
   top: var(--weg-mitte);
@@ -312,7 +407,7 @@ body.hu-weg .hu-wayfinding-breadcrumb :is(a, span, li, li::after) { color: inher
 
 .hu-weg .st-stationen > li:not(:has(~ li [open]))::before { background-size: 100% 0; }
 
-.hu-weg :is(.st-stationen, .perf-hero-steps, .perf-order-list) > *::after {
+.hu-weg :is([data-st-home] .st-stationen, .perf-hero-steps, .perf-order-list) > *::after {
   content: "";
   position: absolute;
   top: calc(var(--weg-mitte) - var(--weg-halt) / 2);
@@ -369,7 +464,7 @@ body.hu-weg .hu-wayfinding-breadcrumb :is(a, span, li, li::after) { color: inher
 }
 
 @media (max-width: 767px) {
-  .hu-weg :is(.st-stationen, .perf-hero-steps, .perf-order-list) { --weg-einzug: 1.9rem; }
+  .hu-weg :is([data-st-home] .st-stationen, .perf-hero-steps, .perf-order-list) { --weg-einzug: 1.9rem; }
 }
 
 /* Unter 640px stellt die Route die Stationen untereinander. */
@@ -394,8 +489,8 @@ body.hu-weg .hu-wayfinding-breadcrumb :is(a, span, li, li::after) { color: inher
 }
 
 /* Akkordeons: ueberall Plus und Minus. */
-.hu-weg :is(.perf-page, .ga4-page, .anfrage-website) .fragen summary::before,
-.hu-weg :is(.perf-page, .ga4-page, .anfrage-website) .fragen summary::after {
+.hu-weg :is(.perf-page, .ga4-page, .anfrage-website, .lp-offer-page, .cro-offer-page, .sst-product-page, .uebernahme) .fragen summary::before,
+.hu-weg :is(.perf-page, .ga4-page, .anfrage-website, .lp-offer-page, .cro-offer-page, .sst-product-page, .uebernahme) .fragen summary::after {
   content: "";
   position: absolute;
   top: 1.75rem;
@@ -405,8 +500,217 @@ body.hu-weg .hu-wayfinding-breadcrumb :is(a, span, li, li::after) { color: inher
   border: 0;
   background: var(--stempel);
 }
-.hu-weg :is(.perf-page, .ga4-page, .anfrage-website) .fragen summary::after { transform: rotate(90deg); }
-.hu-weg :is(.perf-page, .ga4-page, .anfrage-website) .fragen details[open] > summary::after { transform: none; }
+.hu-weg :is(.perf-page, .ga4-page, .anfrage-website, .lp-offer-page, .cro-offer-page, .sst-product-page, .uebernahme) .fragen summary::after { transform: rotate(90deg); }
+.hu-weg :is(.perf-page, .ga4-page, .anfrage-website, .lp-offer-page, .cro-offer-page, .sst-product-page, .uebernahme) .fragen details[open] > summary::after { transform: none; }
+
+/* Nummerierte Halte: Ablaeufe, deren Schritte schon eine Nummer tragen.
+   Die Nummer wird zum Halt, die Linie laeuft zum naechsten Schritt. */
+.hu-weg :is(.wl-page .wl-ablauf, .cro-offer-page .ablauf) { --weg-nummer: 2.25rem; border-top: 0; }
+.hu-weg :is(.wl-page .wl-ablauf, .cro-offer-page .ablauf) > li {
+  position: relative;
+  grid-template-columns: var(--weg-nummer) minmax(0, 1fr);
+  border-block: 0;
+}
+.hu-weg .wl-page .wl-ablauf__nr,
+.hu-weg .cro-offer-page .ablauf > li::before,
+.hu-weg .seo-angebot .seo-angebot-schritte > li::before {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--weg-nummer);
+  height: var(--weg-nummer);
+  padding: 0;
+  border: 2px solid var(--stempel);
+  border-radius: 50%;
+  background: var(--papier);
+  color: var(--stempel);
+  font: 600 var(--mono-m)/1 var(--serif);
+}
+.hu-weg :is(.wl-page .wl-ablauf, .cro-offer-page .ablauf) > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--s2) + var(--weg-nummer));
+  bottom: calc(-1 * var(--s2));
+  left: calc(var(--weg-nummer) / 2 - 1px);
+  width: 2px;
+  background: var(--stempel);
+}
+
+.hu-weg .seo-angebot .seo-angebot-schritte { --weg-nummer: 2.25rem; padding-left: 0; list-style: none; counter-reset: schritt; }
+.hu-weg .seo-angebot .seo-angebot-schritte > li { position: relative; padding-left: 0; counter-increment: schritt; }
+.hu-weg .seo-angebot .seo-angebot-schritte > li::before { content: counter(schritt); position: relative; margin-bottom: var(--s2); }
+.hu-weg .seo-angebot .seo-angebot-schritte > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--weg-nummer) / 2 - 1px);
+  right: calc(-1 * var(--s4));
+  left: var(--weg-nummer);
+  height: 2px;
+  background: var(--stempel);
+}
+@media (max-width: 800px) {
+  .hu-weg .seo-angebot .seo-angebot-schritte > li { padding-left: calc(var(--weg-nummer) + var(--s2)); }
+  .hu-weg .seo-angebot .seo-angebot-schritte > li::before { position: absolute; top: 0; left: 0; }
+  .hu-weg .seo-angebot .seo-angebot-schritte > li:not(:last-child)::after {
+    top: var(--weg-nummer);
+    right: auto;
+    bottom: calc(-1 * var(--s4));
+    left: calc(var(--weg-nummer) / 2 - 1px);
+    width: 2px;
+    height: auto;
+  }
+}
+
+/* Meta Ads und Webdesign: Liste mit Einzug statt Raster. */
+.hu-weg :is(.mas .mas-schritte, .wd section:has(#wd-process) ol) {
+  --weg-nummer: 2.25rem;
+  padding-left: 0;
+  border-top: 0;
+  list-style: none;
+  counter-reset: schritt;
+}
+.hu-weg :is(.mas .mas-schritte, .wd section:has(#wd-process) ol) > li {
+  position: relative;
+  padding: var(--s2) 0 var(--s2) calc(var(--weg-nummer) + var(--s2));
+  border-block: 0;
+  counter-increment: schritt;
+}
+.hu-weg .mas .mas-schritte > li::before,
+.hu-weg .wd section:has(#wd-process) ol > li::before {
+  content: counter(schritt);
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--s2) - 0.3rem);
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--weg-nummer);
+  height: var(--weg-nummer);
+  border: 2px solid var(--stempel);
+  border-radius: 50%;
+  background: var(--papier);
+  color: var(--stempel);
+  font: 600 var(--mono-m)/1 var(--serif);
+}
+.hu-weg .wd section:has(#wd-process) ol > li::before { background: var(--zone); }
+.hu-weg :is(.mas .mas-schritte, .wd section:has(#wd-process) ol) > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--s2) - 0.3rem + var(--weg-nummer));
+  bottom: calc(0.3rem - var(--s2));
+  left: calc(var(--weg-nummer) / 2 - 1px);
+  width: 2px;
+  background: var(--stempel);
+}
+
+/* Server-Side: Der Ablauf in fuenf Schritten liegt auf einer Linie. */
+.hu-weg .sst-product-page .sst-process-strip { --weg-nummer: 2.25rem; }
+.hu-weg .sst-product-page .sst-process-strip li {
+  position: relative;
+  padding: 0;
+  border-top: 0;
+  background: none;
+}
+.hu-weg .sst-product-page .sst-process-strip li > span {
+  display: grid;
+  place-items: center;
+  width: var(--weg-nummer);
+  height: var(--weg-nummer);
+  margin-bottom: var(--s1);
+  border: 2px solid var(--stempel);
+  border-radius: 50%;
+  background: var(--papier);
+  font: 600 var(--mono-m)/1 var(--serif);
+}
+@media (min-width: 1101px) {
+  .hu-weg .sst-product-page .sst-process-strip li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--weg-nummer) / 2 - 1px);
+    right: calc(-1 * var(--s2));
+    left: var(--weg-nummer);
+    height: 2px;
+    background: var(--stempel);
+  }
+}
+@media (max-width: 1100px) {
+  .hu-weg .sst-product-page .sst-process-strip ol { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hu-weg .sst-product-page .sst-process-strip li { min-height: 4.5rem; padding: 0 0 var(--s2) calc(var(--weg-nummer) + var(--s2)); }
+  .hu-weg .sst-product-page .sst-process-strip li > span { position: absolute; top: 0; left: 0; }
+  .hu-weg .sst-product-page .sst-process-strip li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: var(--weg-nummer);
+    bottom: 0;
+    left: calc(var(--weg-nummer) / 2 - 1px);
+    width: 2px;
+    background: var(--stempel);
+  }
+}
+
+/* Conversion-Optimierung: Bis zum Formular laeuft die Strecke durch,
+   dahinter liegt sie still. */
+@container strecke (min-width: 36rem) {
+  .hu-weg .cro-offer-page .stationen { border-top: 0; }
+  .hu-weg .cro-offer-page .station { padding-top: var(--s4); border-right: 0; }
+  .hu-weg .cro-offer-page .station:nth-child(n)::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    right: 0;
+    left: 0;
+    width: auto;
+    height: var(--weg-dicke);
+    border: 0;
+    border-radius: var(--r0);
+    background: var(--stempel);
+    transform: none;
+  }
+  .hu-weg .cro-offer-page .station::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: calc((var(--weg-dicke) - var(--weg-halt)) / 2);
+    left: var(--s2);
+    width: var(--weg-halt);
+    height: var(--weg-halt);
+    border: 3px solid var(--stempel);
+    border-radius: 50%;
+    background: var(--stempel);
+  }
+  .hu-weg .cro-offer-page .formkante::before,
+  .hu-weg .cro-offer-page .formkante::after { background: none; }
+  .hu-weg .cro-offer-page .station.hinten::after { background: var(--weg-ruhe); }
+  .hu-weg .cro-offer-page .station.hinten::before { background: var(--papier); }
+}
+
+/* Einzelne Details ohne Fragenliste: dasselbe Plus statt des Browser-Dreiecks. */
+.hu-weg .doku :is(.lp-details, .hu-sst__form-details, .wl-request__optional, .wl-protokoll__details) > summary {
+  position: relative;
+  padding-right: var(--s4);
+  list-style: none;
+}
+.hu-weg .doku :is(.lp-details, .hu-sst__form-details, .wl-request__optional, .wl-protokoll__details) > summary::-webkit-details-marker { display: none; }
+.hu-weg .doku :is(.lp-details, .hu-sst__form-details, .wl-request__optional, .wl-protokoll__details) > summary::before,
+.hu-weg .doku :is(.lp-details, .hu-sst__form-details, .wl-request__optional, .wl-protokoll__details) > summary::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  right: 0;
+  width: 0.8rem;
+  height: 2px;
+  background: var(--stempel);
+}
+.hu-weg .doku :is(.lp-details, .hu-sst__form-details, .wl-request__optional, .wl-protokoll__details) > summary::after { transform: rotate(90deg); }
+.hu-weg .doku :is(.lp-details, .hu-sst__form-details, .wl-request__optional, .wl-protokoll__details)[open] > summary::after { transform: none; }
+
+/* White-Label: Die Auswahl schob die Felder ueber den Rand der Karte. */
+.hu-weg .wl-request :is(.wl-request__form, .wl-request__access) { grid-template-columns: minmax(0, 1fr); }
+.hu-weg .wl-request__form > * { min-width: 0; }
+.hu-weg .wl-request__access legend { margin-inline: 0; }
+
+.hu-weg .uebernahme-abschluss .kopf { margin-bottom: var(--s2); }
 
 /* ══ 5 Bewegung ═══════════════════════════════════════════════
    weg.js setzt .weg-wartet nur auf Bausteine unterhalb des ersten
@@ -425,7 +729,6 @@ body.hu-weg .hu-wayfinding-breadcrumb :is(a, span, li, li::after) { color: inher
   .hu-weg .st-stationen > li::before { transition: background-size var(--t-gross) var(--ease-aus); }
   .hu-weg .st-stationen > li::after { transition: background-color var(--t-norm) var(--ease-weich), border-color var(--t-norm) var(--ease-weich); }
 
-  /* Ein Signal laeuft beim Oeffnen einmal durch den Abschnitt der Seite. */
   .weg-plan__signal {
     position: absolute;
     top: var(--weg-signal-y, 1.75rem);
@@ -446,6 +749,18 @@ body.hu-weg .hu-wayfinding-breadcrumb :is(a, span, li, li::after) { color: inher
     animation: weg-puls 0.7s var(--ease-aus) 1.45s both;
   }
 
+  /* Bis weg.js die Fahrt beginnt, ist der Abschnitt leer; faellt das Skript
+     aus, fuellt er sich nach drei Sekunden selbst. */
+  @media (scripting: enabled) {
+    .hu-weg-fahrt .weg-plan:not(.ist-bereit) .weg-plan__abschnitt { animation: weg-zug-x 0.6s var(--ease-aus) 3s both; }
+  }
+  .weg-plan__halt i { transition: background-color var(--t-norm) var(--ease-weich); }
+  .weg-plan__halt b { transition: transform var(--t-norm) var(--ease-aus); }
+  .weg-kapsel__kern { transition: transform var(--t-norm) var(--ease-aus), background-color var(--t-norm) var(--ease-weich); }
+  .weg-kapsel.ist-unterwegs .weg-kapsel__schweif { transition: transform var(--t-norm) var(--ease-weich) 0.08s; }
+  .weg-kapsel.ist-offen path { transition: stroke-dashoffset 0.32s var(--ease-weich) 0.08s; }
+  .weg-wort { transition: color var(--t-gross) var(--ease-weich); }
+
   .weg-lauf .agentur-strecke-direkt .agentur-stationen::before { animation: weg-zug-x 1.1s var(--ease-weich) both; transform-origin: 0 50%; }
   @media (max-width: 640px) {
     .weg-lauf .agentur-strecke-direkt .agentur-stationen::before { animation-name: weg-zug-y; transform-origin: 50% 0; }
@@ -454,6 +769,23 @@ body.hu-weg .hu-wayfinding-breadcrumb :is(a, span, li, li::after) { color: inher
   .agentur-fall-balken.weg-lauf i::after { animation: weg-zug-x 0.9s var(--ease-aus) both; transform-origin: 0 50%; }
   .perf-order-list.weg-lauf > .z::before { animation: weg-zug-y 0.5s var(--ease-weich) both; transform-origin: 50% 0; }
   .perf-order-list.weg-lauf > .z:nth-child(2)::before { animation-delay: 0.45s; }
+
+  .weg-lauf .station:not(.hinten)::after { animation: weg-zug-x 0.45s linear both; transform-origin: 0 50%; }
+  .weg-lauf .station:nth-child(2)::after { animation-delay: 0.45s; }
+  .weg-lauf .station:nth-child(3)::after { animation-delay: 0.9s; }
+  .weg-lauf:is(.wl-ablauf, .ablauf, .mas-schritte) > li::after { animation: weg-zug-y 0.35s var(--ease-weich) calc(var(--weg-nr, 0) * 0.2s) both; transform-origin: 50% 0; }
+  .seo-angebot-schritte.weg-lauf > li::after { animation: weg-zug-x 0.5s var(--ease-weich) both; transform-origin: 0 50%; }
+  .seo-angebot-schritte.weg-lauf > li:nth-child(2)::after { animation-delay: 0.4s; }
+  @media (max-width: 800px) {
+    .seo-angebot-schritte.weg-lauf > li::after { animation-name: weg-zug-y; transform-origin: 50% 0; }
+  }
+  .weg-lauf > li:nth-child(2) { --weg-nr: 1; }
+  .weg-lauf > li:nth-child(3) { --weg-nr: 2; }
+  .weg-lauf > li:nth-child(4) { --weg-nr: 3; }
+
+  .weg-wartet .station:not(.hinten)::after,
+  .weg-wartet.seo-angebot-schritte > li::after { scale: 0 1; }
+  .weg-wartet:is(.wl-ablauf, .ablauf, .mas-schritte) > li::after { scale: 1 0; }
 
   .weg-wartet .st-balken i,
   .weg-wartet .agentur-strecke-direkt .agentur-stationen::before,

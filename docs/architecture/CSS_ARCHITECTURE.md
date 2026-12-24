@@ -186,7 +186,8 @@ Das `.hu-hp`-Kit bleibt nur für die noch davon abhängigen Case-/WOW-Oberfläch
 Gemeinsamer Rahmen der Verkaufsseiten: Streckenplan unter dem Kopf (sechs Stationen vom Klick bis zum Auftrag, der Abschnitt der Seite ist gefüllt) und Leselinie am linken Rand, die an der Anfrage endet. Eine Seite kommt dazu, indem ihre Route in `hu_weg_routen()` eine Zeile bekommt. Damit erhält sie die Body-Klasse `hu-weg`; Plan, Stylesheet und Skript folgen daraus, Templates bleiben unberührt.
 
 - `weg.css` lädt nach den Routen-Stylesheets und enthält nur Tokens, keine Farbwerte. Token-Umlenkungen für `.hu-weg` (Etiketten in Satzschrift ab 13 px, Papier-Palette der Agenturseite) stehen in `system.css`.
-- Der Plan ist reines HTML und ohne JavaScript vollständig. `weg.js` ergänzt Leselinie, einmaliges Signal und das Zeichnen von Linien und Balken. Text wartet nie auf eine Bewegung; bei `prefers-reduced-motion` steht alles im Endzustand.
+- Abläufe mit nummerierten Schritten bekommen nummerierte Halte an einer Linie (`weg.css`, Abschnitt 4). Kommt eine Seite mit eigener Ablaufliste dazu, wird deren Klasse dort und im Beobachter von `weg.js` ergänzt.
+- Der Plan ist reines HTML und ohne JavaScript vollständig. `weg.js` ergänzt Leselinie, das Zeichnen von Linien und Balken und die Fahrt: Eine Kapsel fährt den Abschnitt der Seite einmal ab (rund fünf Sekunden, keine Schleife) und folgt danach nur dem Zeiger. Sie fährt nur auf Routen mit viertem Wert `true` in `hu_weg_routen()`; die übrigen zeigen ein einfaches Signal. Auf der Startseite leuchten dabei „Klick“ und „Auftrag“ in der H1, und ein Licht läuft einmal vom Auftrag zum Klick zurück (Rückmeldung an die Werbekonten). Text wartet nie auf eine Bewegung; bei `prefers-reduced-motion` steht alles im Endzustand.
 - Routen außerhalb der Liste laden nichts davon und bleiben unverändert.
 
 ## 5. Route-CSS-Vertrag
