@@ -16,7 +16,7 @@ Use this reference only while planning or reviewing a revenue learning cycle.
 | Layer | Evidence | Owner |
 | --- | --- | --- |
 | Repo | `data-track-*`, local emitters, route/template, commit | Repo |
-| WordPress | SEO Cockpit, Koko context, audit CRM, statuses, attribution | Manual WP |
+| WordPress | CRM requests, qualification, sales stages, attribution | Manual WP |
 | Search | GSC clicks, impressions, CTR, position, query/page pairs | External |
 | Event routing | GTM/GA4/sGTM mapping and consent behavior | External |
 | Sales | qualified, progressed, won, rejection reason | Sales |
@@ -25,7 +25,7 @@ The presence of a repo hook proves only that markup exists. It does not prove
 collection, consent, transport, mapping, deduplication, or reporting.
 
 The presence of `_nexus_review_qualification_status` in the CRM likewise does
-not prove that the Cockpit exposes a route/window `qualified` count. Run
+not prove a route/window `qualified` count; no repo code aggregates one. Run
 `scripts/outcome-contract-check.py` before selecting `qualified_rate` as the
 primary outcome. Also verify manually that progressed/won definitions are
 qualification-scoped rather than independent status totals.
