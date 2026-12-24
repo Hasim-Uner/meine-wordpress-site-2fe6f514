@@ -14,6 +14,12 @@ Das Theme liefert die SEO-Signale direkt aus. Search-Console-Auswertung, Ranking
 
 Die bestehende Schlüsseldatei antwortet unter `/{key}.txt`. WordPress meldet publizierte, aktualisierte und gelöschte öffentliche Inhalte verzögert per `nexus_indexnow_submit_scheduled`. Die bisherige Einstellung `nexus_seo_cockpit_indexnow_auto` gilt weiter. Wenn keine Einstellung vorliegt, sind die automatischen Meldungen aktiv. Der Schlüssel, die Rewrite-Version und bereits geplante Meldungen werden beim Upgrade weiterverwendet.
 
+Seiten, deren Inhalt im Theme liegt, speichert ein Deployment nicht in WordPress. Sie werden gemeldet, sobald sich ihr Datum in `hu_get_template_content_dates()` ändert, 13 Stunden später, damit der Seiten-Cache des Hosters abgelaufen ist.
+
+## Google
+
+Google nutzt IndexNow nicht, und die Indexing API ist nur für Stellenanzeigen und Livestreams erlaubt. Für den Knopf „Indexierung beantragen“ gibt es keine Schnittstelle. Der Weg zu Google ist die Sitemap: Beiträge und Seiten tragen `lastmod`, und der Index `/wp-sitemap.xml` nennt je Teil-Sitemap das jüngste Datum.
+
 ## Upgrade und Abnahme
 
 Beim ersten WordPress-Start mit der neuen Theme-Version beendet [die Upgrade-Routine](../../blocksy-child/inc/seo-cockpit-retirement.php) die früheren Cockpit-Cron-Jobs und entfernt Search-Console-Einstellungen, Tokens und Berichte. Sie löscht auch zwischengespeicherte Berichte anhand der gespeicherten Transient-Namen. Bei einem externen Objektcache ohne durchsuchbare Transient-Namen laufen ausschließlich dort vorhandene dynamische Transients über ihre bestehende TTL aus.
