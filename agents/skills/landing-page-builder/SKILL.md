@@ -13,13 +13,19 @@ Use this skill to create or optimize landing pages for paid traffic (Google Ads)
 agents/skills/landing-page-builder/scripts/scaffold-lp.sh "Page Title" "optional-slug"
 ```
 
-The script prints the required file skeleton and section structure.
+The script prints the file skeleton, the provisioning entry and the section structure.
 
 ## Architecture Rules
 
-- Landing pages live as `blocksy-child/page-<slug>.php`
+- Landing pages live as `blocksy-child/page-<slug>.php` and get an entry in
+  `nexus_get_provisioned_pages()`; the theme then creates the page on deploy
+- Buttons are `.tun`, secondary links `.textlink`; tokens come from `system.css`
+- Own section CSS goes into one route stylesheet that depends on `nexus-system-css` and
+  loads on this route only; no additions to a shared stylesheet
+- Decide index or noindex first. An ad page with the same intent as a public page stays
+  noindex and out of `llms.txt`; `validate-route-architecture.py` keeps such pages out of the
+  provisioning list, so creating it in WordPress stays a manual step
 - Reuse existing template-parts from `blocksy-child/template-parts/`
-- Follow the b2b-design-system patterns (if active)
 - Primary CTA follows the intent, per `docs/architecture/CONVERSION_ROUTING.md`: WordPress, tracking, CRO or technical SEO → `hu_get_commercial_route( 'project_request' )`; agencies → `hu_get_commercial_route( 'whitelabel' )`; Solar, Wärmepumpe or Speicher → `hu_get_commercial_route( 'marketcheck' )`. Never hardcode the URL and never use the Marktcheck as a generic CTA.
 - Add `data-track-action`, `data-track-category`, `data-track-section` attributes to every CTA
 - No cookies, no browser storage, no client-side tracking scripts — `NexusCore` reads UTM params and referrer from the form page at submit time; session attribution stays off without consent (`docs/architecture/PRIVACY.md`)
@@ -35,7 +41,7 @@ The script prints the required file skeleton and section structure.
 ## Deliver
 
 1. PHP template file with all sections
-2. Any new CSS added to existing stylesheet (no new CSS files)
+2. Provisioning entry and route stylesheet, enqueued for this route only
 3. `data-track-*` attributes on all interactive elements
-4. Meta title + description suggestion
+4. Meta title and description in `inc/seo-meta.php`, index decision included
 5. Recommended ad headline ↔ landing page headline alignment check

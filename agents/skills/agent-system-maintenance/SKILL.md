@@ -22,6 +22,8 @@ The primary/specialist map in `agents/skills/CONTEXT.md` defines skill ownership
 - For routing changes or cross-agent comparisons, use
   [benchmark](references/benchmark.md). A fixture/schema pass is not an agent eval.
 - For switching agents on unfinished work, use [handoff](references/handoff.md).
+- To derive skill changes from recent work (failed CI, repeated fixes), use the
+  [learning review](references/learning-review.md).
 - To stress-test generated SEO/conversion measures with an external critic
   (Kern gate), use [adversarial review](references/adversarial-review.md).
 - Report bytes/lines as context proxies only. Actual token/cost claims need

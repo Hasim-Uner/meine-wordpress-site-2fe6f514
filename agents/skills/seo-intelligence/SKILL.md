@@ -1,6 +1,6 @@
 ---
 name: seo-intelligence
-description: "Diagnose technical SEO, indexing, ranking drift, query ownership and internal links."
+description: "Diagnose canonicals, indexing, ranking drift, query ownership and internal links in code or live; add, merge or retire public routes."
 ---
 
 # SEO Intelligence
@@ -10,6 +10,7 @@ Resources by task:
 - Live canonical/indexing/redirect QA → `seo-live-qa`
 - Period-over-period regression → `seo-drift`
 - Internal link graph → `internal-linking-audit`
+- Add, rename, merge or retire a public route → `route-lifecycle`
 - Cockpit code → `seo-cockpit-dev`; page speed → `performance-marketing`
 
 Hard rules:
