@@ -1200,6 +1200,20 @@
 .st[data-st-final] .st-referenzen__liste { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: var(--s3); }
 .st[data-st-final] .st-referenzen__liste li { display: grid; gap: var(--s0) var(--s4); padding-block: var(--s2); }
 .st[data-st-final] .st-referenzen__name { margin: 0; }
+/* Drei Leistungen: gleich breite Spalten auf der Tintenlinie, Preis und Link
+   stehen ueber alle Spalten auf derselben Hoehe. */
+.st[data-st-final] .st-saeulen { display: grid; gap: var(--s4); list-style: none; margin: var(--s4) 0 0; padding: 0 0 var(--s2); }
+.st[data-st-final] .st-saeulen li { display: grid; align-content: start; gap: var(--s1); padding-top: var(--s2); border-top: 1px solid var(--tinte); }
+.st[data-st-final] .st-saeulen .st-h3 { margin: 0; }
+.st[data-st-final] .st-saeulen__nutzen { font-weight: 600; line-height: 1.4; color: var(--tinte); }
+.st[data-st-final] .st-saeulen__text { font-size: var(--grad-text); line-height: 1.55; color: var(--grau); }
+.st[data-st-final] .st-saeulen__preis { font-family: var(--mono); font-size: var(--mono-l); line-height: 1.5; font-variant-numeric: tabular-nums; color: var(--tinte); }
+.st[data-st-final] .st-saeulen .st-link { justify-self: start; padding-block: var(--s0); font-size: var(--mono-l); }
+.st[data-st-final] .st-saeulen__weiter { margin-top: var(--s5); }
+@media (min-width: 900px) {
+  .st[data-st-final] .st-saeulen { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: var(--s4); row-gap: 0; }
+  .st[data-st-final] .st-saeulen li { grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--s1); }
+}
 .st[data-st-final] .st-angebote { margin-top: var(--s4); }
 /* Zwei Ausgangslagen: die Marke traegt den Stempel, die zweite Gruppe beginnt
    wieder auf der Tintenlinie, damit der Wechsel ohne Ueberschrift lesbar ist. */

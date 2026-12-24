@@ -232,7 +232,7 @@ test('homepage: FAQ schema and retained anchors', async ({ page }) => {
   const visible = await page.locator('#fragen details').evaluateAll(els => els.map(el => ({ q: el.querySelector('summary').textContent, a: el.querySelector('.antwort').textContent })));
   const schema = await page.locator('#fragen script[type="application/ld+json"]').textContent();
   expect(JSON.parse(schema).mainEntity.map(entry => ({ q: entry.name, a: entry.acceptedAnswer.text }))).toEqual(visible);
-  expect(visible.length).toBe(6);
+  expect(visible.length).toBe(7);
   expect(visible.map(entry => entry.q).join(' ')).not.toContain('Protokoll');
   const fragments = await page.locator('a[href^="#"]:not([href="#"])').evaluateAll(links => [...new Set(links.map(link => link.hash.slice(1)))]);
   for (const id of new Set([...fragments, 'ueber-mich', 'pruefstand', 'angebot-funnel', 'systemprojekt', 'arbeiten', 'referenzen', 'kontakt', 'angebot-website', 'angebot-landingpage', 'angebot-anfragestrecke', 'angebot-conversion', 'angebot-tracking', 'angebot-weiterentwicklung'])) {

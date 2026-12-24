@@ -1520,7 +1520,8 @@ body.nx-custom-header-active {
   .leiste .rechts > .tuer[data-door="ersteinschaetzung"] .preis { display: none; }
 }
 
-@media (max-width: 370px) {
+/* Vierstellige Betraege passen erst ab 390 px neben Wortmarke und Menue. */
+@media (max-width: 389px) {
   .leiste .rechts > .tuer .preis { display: none; }
 }
 

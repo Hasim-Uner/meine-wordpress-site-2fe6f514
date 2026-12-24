@@ -724,6 +724,7 @@ get_header();
 						<p class="mono stempelfarbe">Festpreis für das Grundprodukt</p>
 						<h2><?php echo esc_html( $entry['name'] ); ?> für <?php echo esc_html( $entry['price'] ); ?> netto.</h2>
 						<p class="aufriss">Alle fünf Lieferbausteine gelten für eine Website und bis zu drei Haupt-Conversions. Systeme, Formulare und Zugänge grenzen wir vor dem Start schriftlich ab.</p>
+						<p><strong>Warum dieser Preis?</strong> Einrichtung, Einwilligung, Prüfung und Übergabe sind enthalten. Ich sende eine echte Testanfrage und prüfe, ob sie genau einmal ankommt. Auch abgebrochene Anfragen teste ich, damit sie nicht mitgezählt werden. Alle Konten gehören Ihnen.</p>
 						<p class="mono"><?php echo esc_html( $entry['weeks'] ); ?> · <?php echo esc_html( $entry['terms'] ); ?></p>
 						<div class="ausgang"><a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cta_tracking_project" data-track-category="lead_gen">Tracking anfragen <span class="pf" aria-hidden="true">→</span></a></div>
 					</div>

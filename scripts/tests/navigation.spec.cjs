@@ -136,7 +136,7 @@ for (const [width, door] of [[320, null], [360, 'Projekt'], [390, 'Projekt'], [4
   });
 }
 
-// Spec: unter 560 px Kurztext, unter 370 px ohne Betrag; bei 360 px bleiben Wortmarke, Tuer und Menue in einer Zeile.
+// Spec: unter 560 px Kurztext, unter 390 px ohne Betrag; bei 360 px bleiben Wortmarke, Tuer und Menue in einer Zeile.
 for (const context of ['tracking', 'whitelabel', 'case_study']) {
   for (const width of [360, 371, 375, 380, 390, 400, 414, 560, 561, 768]) {
     test(`narrow ${width} (${context}): wordmark, door and menu share one row`, async ({ page }) => {
