@@ -1046,11 +1046,31 @@
   min-height: 48px;
 }
 
-/* ── 06 Formular (#anfrage) auf dunkler .tafel ──────────────── */
+/* ── 06 Formular (#anfrage) ─────────────────────────────────── */
 
 .sst-product-page .sst-product-form {
   background: var(--papier);
 }
+
+.sst-product-page .sst-form-kopf {
+  display: grid;
+  gap: var(--s2) var(--s4);
+  margin-bottom: var(--s4);
+}
+
+.sst-product-page .sst-form-kopf > * {
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .sst-product-page .sst-form-kopf {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
+  }
+}
+
+/* Die folgenden .sst-form-Regeln gestalten nur noch zwischengespeicherte
+   Seiten; das neue Formular gestaltet fahrplan.css. */
 
 .sst-product-page .sst-form-shell {
   display: grid;

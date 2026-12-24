@@ -126,7 +126,8 @@ add_action( 'wp_enqueue_scripts', 'hu_weg_assets', 120 );
  */
 function hu_weg_plan() {
 	$route = hu_weg_aktuell();
-	if ( ! $route ) {
+	// Auf /kontakt/ ist das Formular selbst die Strecke (inc/fahrplan.php).
+	if ( ! $route || 'kontakt' === hu_weg_kennung() ) {
 		return;
 	}
 	list( $von, $bis, $flaeche ) = $route;

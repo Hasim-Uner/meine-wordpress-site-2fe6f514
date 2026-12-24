@@ -53,6 +53,7 @@ $modules = [
 	'header.php',         // Eigener globaler Header + Navigation
 	'review-crm.php',     // Marktcheck-Intake + WordPress CRM
 	'solar-events.php',   // Anonyme Tageszähler der drei Solar-Türen und der Kontaktschritte
+	'fahrplan.php',       // Gemeinsames Formularsystem: Strecke, Antworten, Preisorientierung, Einordnung
 	'contact-page.php',   // Kontakt-Route, schlanke Kontaktform und Mailversand
 	'whitelabel-request.php', // Vierfeldriges Agentur-Formular der White-Label-Route
 	'calcom-webhook.php', // Cal.com-Buchungen per Webhook ins CRM, mit Quelle und interner Mail

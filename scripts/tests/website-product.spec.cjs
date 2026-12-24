@@ -310,7 +310,7 @@ test('product -> contact -> REST -> CRM keeps typed scope and recalculates serve
   const html = execFileSync('php', [path.join(__dirname,'render-contact.php'), 'website', search], { encoding:'utf8' });
   await page.setContent('<style>.is-hidden,[hidden]{display:none!important}</style>' + html);
 
-  await expect(page.locator('[name="focus"]')).toHaveValue('website');
+  await expect(page.locator('[name="focus"]:checked')).toHaveValue('website');
   await expect(page.locator('[name="kurz"]')).toHaveValue('0');
   await expect(page.locator('[name="standard"]')).toHaveValue('2');
   await expect(page.locator('[name="leistung"]')).toHaveValue('2');
@@ -326,16 +326,20 @@ test('product -> contact -> REST -> CRM keeps typed scope and recalculates serve
   });
 
   await page.evaluate(() => { window.NexusContactConfig = { restEndpoint:'/wp-json/nexus/v1/contact-request' }; });
-  for (const file of ['nexus-core.js','contact.js']) await page.addScriptTag({ path:path.join(theme,'assets/js',file) });
-  await expect(page.locator('[data-contact-question]')).toHaveText('Was soll Ihre neue Website leisten?');
-  await expect(page.locator('[data-contact-answers]')).not.toContainText('Relaunch');
-  await page.locator('[name="message"]').fill('Wir bieten Beratung an und möchten im November starten.');
-  await page.locator('[data-contact-next]').click();
+  for (const file of ['nexus-core.js','fahrplan.js','fahrplan-kontakt.js']) await page.addScriptTag({ path:path.join(theme,'assets/js',file) });
+  const question = page.locator('[data-fp-schritt="lage"]');
+  await expect(question.locator('.fp-frage:visible')).toHaveText('Was soll Ihre neue Website leisten?');
+  await expect(question.locator('.fp-antwort:visible', { hasText:'Relaunch' })).toHaveCount(0);
+  await question.locator('[name="fp_lage"][value="eigene"]:not(:disabled)').check();
+  await page.locator('[name="fp_text"]').fill('Wir bieten Beratung an und möchten im November starten.');
+  await page.locator('[data-fp-weiter]').click();
+  // The configured scope already names the price: no second budget question.
+  await page.locator('[name="timeline"]').first().check();
   await page.locator('[name="name"]').fill('Fixture Person');
   await page.locator('[name="email"]').fill('fixture@example.test');
   await page.locator('[name="consent"]').check();
   await page.locator('[data-contact-submit]').click();
-  await expect(page.locator('[data-contact-feedback]')).toHaveClass(/is-success/);
+  await expect(page.locator('[data-fp-danke]')).toHaveClass(/is-success/);
 
   expect(response.status).toBe(201);
   const meta = response.meta['1'];

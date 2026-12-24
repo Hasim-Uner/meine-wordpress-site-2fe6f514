@@ -93,6 +93,42 @@ function nexus_compute_lead_qualification( $validated ) {
 }
 
 /**
+ * Gesetzliche Feiertage in Niedersachsen: die neun bundesweiten und der
+ * Reformationstag. Ohne sie nennt die Bestaetigung nach einer Anfrage an
+ * Heiligabend den ersten Weihnachtstag als Termin.
+ *
+ * @param DateTimeInterface $day Tag in der Zeitzone der Website.
+ * @return bool
+ */
+function nexus_is_public_holiday( DateTimeInterface $day ) {
+	if ( in_array( $day->format( 'm-d' ), [ '01-01', '05-01', '10-03', '10-31', '12-25', '12-26' ], true ) ) {
+		return true;
+	}
+
+	// Ostersonntag nach der gregorianischen Osterformel; easter_date() braucht
+	// ext/calendar und ist nicht ueberall vorhanden.
+	$year    = (int) $day->format( 'Y' );
+	$a       = $year % 19;
+	$century = intdiv( $year, 100 );
+	$h       = ( 19 * $a + $century - intdiv( $century, 4 ) - intdiv( $century - intdiv( $century + 8, 25 ) + 1, 3 ) + 15 ) % 30;
+	$rest    = $year % 100;
+	$l       = ( 32 + 2 * ( $century % 4 ) + 2 * intdiv( $rest, 4 ) - $h - $rest % 4 ) % 7;
+	$m       = intdiv( $a + 11 * $h + 22 * $l, 451 );
+	$n       = $h + $l - 7 * $m + 114;
+	$easter  = new DateTimeImmutable( sprintf( '%04d-%02d-%02d', $year, intdiv( $n, 31 ), $n % 31 + 1 ), new DateTimeZone( 'UTC' ) );
+	$today   = $day->format( 'Y-m-d' );
+
+	// Karfreitag, Ostermontag, Himmelfahrt, Pfingstmontag.
+	foreach ( [ -2, 1, 39, 50 ] as $offset ) {
+		if ( $easter->modify( sprintf( '%+d days', $offset ) )->format( 'Y-m-d' ) === $today ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
  * Compute the SLA deadline for a fresh intake.
  *
  * Die Stundenzahl kommt aus HU_RESPONSE_HOURS — das ist dieselbe Zusage, die
@@ -100,8 +136,8 @@ function nexus_compute_lead_qualification( $validated ) {
  * stand hier eine eigene 48, waehrend die Copy eine andere Frist nannte: die
  * Mail versprach das eine, der berechnete Termin das andere.
  *
- * Weekends are skipped: an intake submitted Friday afternoon shifts into
- * Monday afternoon, not Saturday. Public holidays are not considered.
+ * Weekends and the public holidays in Lower Saxony are skipped: an intake
+ * submitted Friday afternoon shifts into Monday afternoon, not Saturday.
  *
  * $hours overrides the working-hour span; the response watchdog uses it to
  * compute its reminder point on the same weekday logic as the promise.
@@ -125,7 +161,7 @@ function nexus_compute_intake_response_deadline( $now_ts = null, $hours = null )
 	while ( $hours_left > 0 ) {
 		$cursor = $cursor->modify( '+1 hour' );
 		$dow    = (int) $cursor->format( 'N' );
-		if ( $dow < 6 ) {
+		if ( $dow < 6 && ! nexus_is_public_holiday( $cursor ) ) {
 			$hours_left--;
 		}
 	}

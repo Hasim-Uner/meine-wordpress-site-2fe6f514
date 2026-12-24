@@ -73,14 +73,14 @@ test('solar no JS keeps the true PV offer and a usable request', async ({ browse
 test('solar handoff renders canonical scope and registered Sofortkontakt topic', async ({ page }) => {
   await page.setContent(execFileSync('php', [path.join(__dirname, 'render-contact.php'), 'energy',
     'type=project&focus=energy&products=photovoltaik,waermepumpe&price=1'], { encoding: 'utf8' }));
-  await expect(page.locator('[name="focus"]')).toHaveValue('energy');
+  await expect(page.locator('[name="focus"]:checked')).toHaveValue('energy');
   await expect(page.locator('[name="products"]')).toHaveValue('photovoltaik,waermepumpe');
   await expect(page.locator('[data-energy-scope]')).toContainText('Photovoltaik + Wärmepumpe');
   await expect(page.locator('[data-energy-scope]')).toContainText('keine Beauftragung');
   await page.setContent(execFileSync('php', [path.join(__dirname, 'render-contact.php'), 'sofortkontakt',
     'type=project&focus=sofortkontakt'], { encoding: 'utf8' }));
-  await expect(page.locator('[name="focus"]')).toHaveValue('sofortkontakt');
-  await expect(page.locator('[data-contact-submit]')).toHaveText('Sofortkontakt anfragen');
+  await expect(page.locator('[name="focus"]:checked')).toHaveValue('sofortkontakt');
+  await expect(page.locator('h1')).toHaveText('Sofortkontakt einrichten.');
 });
 
 test('solar reduced motion preserves an immediate price update', async ({ page }) => {

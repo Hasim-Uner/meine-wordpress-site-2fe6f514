@@ -22,9 +22,10 @@
      Er bleibt als separate Datei wartbar, wird aber nur auf dieser Route
      geladen. Neben der Script-Version traegt das CSS eine eigene Revision,
      damit reine CSS-Aenderungen nicht an einem alten Browser-/CDN-Cache
-     haengen bleiben. */
+     haengen bleiben. Seit dem Fahrplan (fahrplan.css, marktcheck.css) brauchen
+     ihn nur noch zwischengespeicherte Seiten mit dem alten Formular. */
   function marktcheckStyles() {
-    if (document.querySelector('link[data-strecke-marketcheck-style]')) {
+    if (document.querySelector('link[data-strecke-marketcheck-style], #sol-quiz-mount.fp')) {
       return;
     }
 

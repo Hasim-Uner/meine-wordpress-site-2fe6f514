@@ -131,7 +131,7 @@ run_case( 'ersteinschaetzung without name: domain label, no stored name, plain t
 	check( 201 === $r->status, 'Accepted without name' );
 	check( '' === get_post_meta( 1, '_nexus_contact_name' ), 'No name is written when none was asked' );
 	$confirmation = $GLOBALS['intake_test']['mails'][1]['body'];
-	check( false !== strpos( $confirmation, 'Danke. Ich prüfe' ) && false === strpos( $confirmation, 'Danke, example.test' ), 'Confirmation does not greet a domain' );
+	check( false !== strpos( $confirmation, 'Danke. Ich lese' ) && false === strpos( $confirmation, 'Danke, example.test' ), 'Confirmation does not greet a domain' );
 	check( false !== strpos( $GLOBALS['intake_test']['mails'][0]['subject'], 'example.test' ), 'Internal subject names the domain' );
 } );
 

@@ -255,29 +255,33 @@ $parallel_diff_cases = [
 	],
 ];
 
-// ── Formular Quick-Chips ──────────────────────────────────────
+// ── Formular: typische Ausgangslagen (text geht in die Nachricht) ──────────────────────────────────────
 $form_quick_chips = [
 	[
 		'key'    => 'ads_ga4_gap',
-		'label'  => 'Ads vs. GA4 weichen ab',
+		'short'  => 'GA4 und Google Ads nennen andere Zahlen als Ihr Postfach',
+		'label'  => 'Zahlen passen nicht zusammen',
 		'action' => 'sst_form_chip_ads_ga4',
 		'text'   => 'GA4 und Google Ads melden deutlich andere Anfragenzahlen als unser Postfach bzw. CRM.',
 	],
 	[
 		'key'    => 'meta_capi',
-		'label'  => 'Meta zählt doppelt / CAPI',
+		'short'  => 'Pixel und Conversion API sauber nebeneinander',
+		'label'  => 'Meta zählt doppelt',
 		'action' => 'sst_form_chip_meta',
 		'text'   => 'Meta Pixel und Conversion API sollen mit sauberer event_id-Deduplizierung parallel laufen.',
 	],
 	[
 		'key'    => 'safari_itp',
-		'label'  => 'Safari / ITP & Signalverlust',
+		'short'  => 'Signale gehen bei Safari, iOS und Blockern verloren',
+		'label'  => 'Safari und Signalverlust',
 		'action' => 'sst_form_chip_itp',
 		'text'   => 'Hoher Anteil an Safari-/iOS-Nutzern und Content-Blockern; wir brauchen eine eigene First-Party-Subdomain.',
 	],
 	[
 		'key'    => 'crm_feedback',
-		'label'  => 'CRM-Rücksignal an Ads',
+		'short'  => 'Gute Anfragen und Abschlüsse zurück an Google und Meta',
+		'label'  => 'Rücksignal aus dem CRM',
 		'action' => 'sst_form_chip_crm',
 		'text'   => 'Qualifizierte Leads und Abschlüsse aus dem CRM sollen als Offline-Conversion zurück an die Werbekonten.',
 	],
@@ -879,205 +883,102 @@ get_header();
 		</div></div></div>
 	</section>
 
-	<?php // ── 06 Formular ── dunkel auf .tafel ────────────────────────── ?>
+	<?php // ── 06 Formular ── gemeinsamer Fahrplan ────────────────────────── ?>
 	<section class="abschluss sst-product-form" id="anfrage" aria-labelledby="hu-sst-form-title" data-track-section="sst_form">
 		<div class="blatt">
-			<div class="tafel sst-form-shell">
-				<div class="sst-form-aside">
-					<p class="mono stempelfarbe">06 · Nächster Schritt</p>
-					<h2 class="kopf" id="hu-sst-form-title">Welche Messstrecke soll bei Ihnen funktionieren?</h2>
-					<p class="vorspann">
-						Beschreiben Sie kurz, welche Zahlen nicht zusammenpassen oder was künftig sauber gemessen werden soll. Sie erhalten eine ehrliche Einordnung, die passende Stufe und die offenen Voraussetzungen. Die Anfrage ist unverbindlich.
-					</p>
-					<div class="protokoll">
-						<div class="z"><span>Rückmeldung</span><b><?php echo esc_html( hu_response_promise( 'compact' ) ); ?></b></div>
-						<div class="z"><span>Zugänge</span><b>Für Ersteinordnung nicht nötig</b></div>
-						<div class="z"><span>Status</span><b>Anfrage ist noch kein Auftrag</b></div>
-					</div>
-				</div>
+			<div class="sst-form-kopf">
+				<h2 class="kopf" id="hu-sst-form-title">Welche Messstrecke soll bei Ihnen funktionieren?</h2>
+				<p class="vorspann">Vier kurze Fragen. Sie bekommen eine Einordnung, die passende Stufe und die offenen Voraussetzungen. Die Anfrage ist unverbindlich, Zugänge brauche ich dafür nicht.</p>
+			</div>
 
-				<div class="sst-form-card">
-					<div class="contact-error-summary is-hidden" role="alert" aria-live="assertive" tabindex="-1" data-contact-error-summary>
-						<p class="contact-error-summary__title">Bitte prüfen Sie folgende Felder:</p>
-						<ul class="contact-error-summary__list" data-contact-error-list></ul>
-					</div>
+			<div class="fp" data-fahrplan="kontakt">
+				<div class="fp-karte">
+				<?php
+				hu_fahrplan_strecke( [
+					'lage'    => [ 'Ausgangslage', 'messung' ],
+					'werbung' => [ 'Werbung', 'werbung' ],
+					'rahmen'  => [ 'Werbebudget', 'rahmen' ],
+					'kontakt' => [ 'Ihre E-Mail', 'kontakt' ],
+				] );
+				?>
+				<div class="fp-buehne">
+					<form class="fp-form" data-contact-form data-fp-form action="<?php echo esc_url( $rest_endpoint ); ?>" method="post" novalidate>
+						<?php hu_fahrplan_koeder(); ?>
+						<?php // Anfragetyp und Thema stehen auf dieser Seite fest. ?>
+						<input type="hidden" name="form_origin" value="sst">
+						<input type="hidden" name="contact_variant" value="guided">
+						<input type="hidden" name="request_type" value="project">
+						<input type="hidden" name="focus" value="tracking">
+						<?php foreach ( [ 'ads_source', 'ads_keyword', 'utm_medium', 'utm_campaign', 'gclid', 'matchtype' ] as $hidden_field ) : ?>
+						<input type="hidden" name="<?php echo esc_attr( $hidden_field ); ?>" value="">
+						<?php endforeach; ?>
 
-					<form
-						class="contact-form hu-sst__form"
-						data-contact-form
-						data-contact-dom-error-order
-						action="<?php echo esc_url( $rest_endpoint ); ?>"
-						method="post"
-						novalidate
-					>
-						<div class="contact-form__honeypot" aria-hidden="true">
-							<label for="contact-company-website">Website</label>
-							<input id="contact-company-website" type="text" name="company_website" tabindex="-1" autocomplete="off">
-						</div>
-						<input type="hidden" name="ads_source" id="ads_source" value="">
-						<input type="hidden" name="ads_keyword" id="ads_keyword" value="">
-						<input type="hidden" name="utm_medium" id="utm_medium" value="">
-						<input type="hidden" name="utm_campaign" id="utm_campaign" value="">
-						<input type="hidden" name="gclid" id="gclid" value="">
-						<input type="hidden" name="matchtype" id="matchtype" value="">
-
-						<?php
-						// Anfragetyp und Thema sind auf dieser Seite fest vorbelegt. Das
-						// gemeinsame Formular-JS prüft ein gesetztes Radio und eine
-						// Focus-Option, deren data-types den Anfragetyp enthält.
-						?>
-						<div class="hu-sst__form-fixed" hidden>
-							<input type="hidden" name="form_origin" value="sst">
-							<input
-								id="contact-type-project"
-								type="radio"
-								name="request_type"
-								value="project"
-								checked
-								required
-								data-contact-type-input
-							>
-							<label for="contact-type-project">Projektprüfung</label>
-							<label for="contact-focus">Thema</label>
-							<select id="contact-focus" name="focus" required data-contact-focus-select aria-describedby="contact-focus-error">
-								<option value="tracking" data-types="<?php echo esc_attr( $tracking_focus_types ); ?>" selected>Tracking &amp; Analytics</option>
-							</select>
-							<p class="contact-field__error is-hidden" id="contact-focus-error" aria-live="polite"></p>
+						<div class="fp-schritt" data-fp-schritt="lage">
+							<h3 class="fp-frage" id="fp-frage-lage" tabindex="-1">Was stimmt bei Ihrer Messung nicht?</h3>
+							<?php
+							$sst_answers = [];
+							foreach ( $form_quick_chips as $chip ) {
+								$sst_answers[ $chip['text'] ] = [
+									'titel' => $chip['label'],
+									'text'  => $chip['short'],
+									'attr'  => [ 'data-track-action' => $chip['action'], 'data-track-category' => 'server_side_tracking_b2b', 'data-track-section' => 'sst_form' ],
+								];
+							}
+							$sst_answers['eigene'] = [ 'titel' => 'Etwas anderes', 'offen' => true, 'leise' => true ];
+							hu_fahrplan_antworten( 'fp_lage', $sst_answers, [ 'frage' => 'fp-frage-lage' ] );
+							hu_fahrplan_feld( 'fp_text', 'In Ihren Worten', [ 'typ' => 'textarea', 'aus' => true, 'attr' => [ 'rows' => '4', 'data-fp-fehlt' => 'Ein kurzer Satz reicht: Was soll gemessen werden?', 'placeholder' => 'Zum Beispiel: Neue Website, die Messung soll von Anfang an stimmen.' ] ] );
+							?>
 						</div>
 
-						<div class="contact-form__row">
-							<div class="contact-field" data-contact-field="name">
-								<label for="contact-name">Name</label>
-								<input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
-								<p class="contact-field__error is-hidden" id="contact-name-error" aria-live="polite"></p>
-							</div>
-
-							<div class="contact-field" data-contact-field="email">
-								<label for="contact-email">Geschäftliche E-Mail</label>
-								<input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error">
-								<p class="contact-field__error is-hidden" id="contact-email-error" aria-live="polite"></p>
-							</div>
+						<div class="fp-schritt" data-fp-schritt="werbung" hidden>
+							<h3 class="fp-frage" id="fp-frage-werbung" tabindex="-1">Wo werben Sie?</h3>
+							<p class="fp-hilfe" id="fp-werbung-help">Mehrere sind möglich. Ohne Werbung einfach weiter.</p>
+							<?php
+							$sst_platforms = [];
+							foreach ( $ad_platform_options as $platform_key => $platform_label ) {
+								$sst_platforms[ $platform_key ] = 'meta' === $platform_key ? [ 'titel' => 'Meta', 'text' => 'Facebook und Instagram' ] : [ 'titel' => $platform_label ];
+							}
+							hu_fahrplan_antworten( 'ad_platform_', $sst_platforms, [ 'frage' => 'fp-frage-werbung', 'mehrfach' => true ] );
+							?>
 						</div>
 
-						<div class="contact-field" data-contact-field="website_url">
-							<label for="contact-website">Website <span class="hu-sst__optional">optional</span></label>
-							<p id="contact-website-help" class="contact-field__help">Hilft bei der ersten technischen Einordnung; Zugänge sind dafür nicht nötig.</p>
-							<input id="contact-website" name="website_url" type="url" autocomplete="url" inputmode="url" placeholder="https://example.de" aria-describedby="contact-website-help contact-website-error">
-							<p class="contact-field__error is-hidden" id="contact-website-error" aria-live="polite"></p>
+						<div class="fp-schritt" data-fp-schritt="rahmen" hidden>
+							<h3 class="fp-frage" id="fp-frage-rahmen" tabindex="-1">Wie viel fließt im Monat in Ihre Werbung?</h3>
+							<p class="fp-hilfe"><?php echo esc_html( sprintf( 'Bei wenig Werbebudget reicht oft Conversion-Tracking im Browser für %s netto. Dann sage ich Ihnen das.', $measurement_product['price'] ) ); ?></p>
+							<?php
+							$sst_budgets = [];
+							foreach ( $ad_budget_options as $budget_key => $budget_label ) {
+								$sst_budgets[ $budget_key ] = [ 'titel' => hu_fahrplan_stufentext( $budget_label ) ] + ( 'unsure' === $budget_key ? [ 'leise' => true ] : [ 'zeichen' => 'stufe' . ( count( $sst_budgets ) + 1 ) ] );
+							}
+							hu_fahrplan_antworten( 'ad_budget', $sst_budgets, [ 'frage' => 'fp-frage-rahmen', 'klasse' => 'fp-wahl--kachel' ] );
+							?>
 						</div>
 
-						<div class="contact-field" data-contact-field="message">
-							<label for="contact-message">Konkretes Problem oder Ziel</label>
-							<p id="contact-message-help" class="contact-field__help">Welche Zahlen widersprechen sich oder was soll künftig verlässlich als Conversion ankommen? Typische Ausgangslagen per Klick ergänzen:</p>
-							<div class="sst-chips" role="group" aria-label="Typische Ausgangslagen einfügen" data-sst-chips hidden>
-								<?php foreach ( $form_quick_chips as $chip ) : ?>
-									<button
-										type="button"
-										class="sst-chip"
-										aria-pressed="false"
-										data-sst-chip="<?php echo esc_attr( $chip['key'] ); ?>"
-										data-sst-chip-text="<?php echo esc_attr( $chip['text'] ); ?>"
-										data-track-action="<?php echo esc_attr( $chip['action'] ); ?>"
-										data-track-category="server_side_tracking_b2b"
-										data-track-section="sst_form"
-									><?php echo esc_html( $chip['label'] ); ?></button>
-								<?php endforeach; ?>
-							</div>
-							<textarea
-								id="contact-message"
-								name="message"
-								rows="5"
-								required
-								minlength="24"
-								aria-describedby="contact-message-help contact-message-error"
-								data-contact-message
-								data-contact-message-placeholder="z. B. GA4 meldet weniger Anfragen als Google Ads; Meta zählt doppelt."
-							></textarea>
-							<p class="contact-field__error is-hidden" id="contact-message-error" aria-live="polite"></p>
+						<div class="fp-schritt" data-fp-schritt="kontakt" hidden>
+							<h3 class="fp-frage" id="fp-frage-kontakt" tabindex="-1">Wohin darf ich antworten?</h3>
+							<?php
+							hu_fahrplan_feld( 'email', 'Geschäftliche E-Mail', [ 'id' => 'contact-email', 'typ' => 'email', 'pflicht' => 'Bitte eine gültige E-Mail-Adresse angeben.', 'attr' => [ 'autocomplete' => 'email', 'inputmode' => 'email', 'data-fp-zeige' => '' ] ] );
+							hu_fahrplan_feld( 'website_url', 'Website', [ 'id' => 'contact-website', 'zusatz' => 'falls vorhanden', 'typ' => 'url', 'attr' => [ 'autocomplete' => 'url', 'inputmode' => 'url', 'placeholder' => 'ihre-firma.de' ] ] );
+							hu_fahrplan_feld( 'name', 'Name', [ 'id' => 'contact-name', 'zusatz' => 'optional', 'attr' => [ 'autocomplete' => 'name' ] ] );
+							?>
+							<details class="fp-mehr">
+								<summary>Mehr zum Setup mitgeben</summary>
+								<?php
+								hu_fahrplan_feld( 'tracking_setup', 'Was läuft heute?', [ 'id' => 'contact-tracking-setup', 'zusatz' => 'optional', 'typ' => 'textarea', 'hilfe' => 'Zum Beispiel GA4, Google Ads, Meta Pixel, Plugins oder ein Server-Container. Bitte keine Passwörter oder Zugangsdaten.', 'attr' => [ 'rows' => '3', 'maxlength' => '2000' ] ] );
+								hu_fahrplan_feld( 'consent_tool', 'Consent-Tool', [ 'id' => 'contact-consent-tool', 'zusatz' => 'optional', 'attr' => [ 'maxlength' => '120', 'placeholder' => 'z. B. Cookiebot, Usercentrics, Complianz' ] ] );
+								hu_fahrplan_feld( 'company', 'Unternehmen', [ 'id' => 'contact-company', 'zusatz' => 'optional', 'attr' => [ 'autocomplete' => 'organization', 'maxlength' => '120' ] ] );
+								if ( ! empty( $referral_options ) ) {
+									hu_fahrplan_feld( 'referral_source', 'Wie sind Sie auf mich aufmerksam geworden?', [ 'id' => 'contact-referral', 'zusatz' => 'optional', 'typ' => 'select', 'optionen' => $referral_options ] );
+								}
+								?>
+							</details>
+							<?php hu_fahrplan_einwilligung( 'consent', sprintf( 'Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden. Mehr dazu in der <a href="%s">Datenschutzerklärung</a>.', esc_url( $privacy_url ) ) ); ?>
 						</div>
-
-						<?php if ( ! empty( $referral_options ) ) : ?>
-							<div class="contact-field">
-								<label for="contact-referral">Wie sind Sie auf mich aufmerksam geworden? <span class="hu-sst__optional">optional</span></label>
-								<select id="contact-referral" name="referral_source">
-									<option value="" selected>Bitte auswählen</option>
-									<?php foreach ( $referral_options as $referral_key => $referral_label ) : ?>
-										<option value="<?php echo esc_attr( $referral_key ); ?>"><?php echo esc_html( $referral_label ); ?></option>
-									<?php endforeach; ?>
-								</select>
-							</div>
-						<?php endif; ?>
-
-						<details class="hu-sst__form-details">
-							<summary>Technische Angaben <span>optional</span></summary>
-							<div class="hu-sst__form-details-body">
-								<div class="contact-field">
-									<label for="contact-company">Unternehmen <span class="hu-sst__optional">optional</span></label>
-									<input id="contact-company" name="company" type="text" autocomplete="organization" maxlength="120">
-								</div>
-
-								<fieldset class="hu-sst__fieldset">
-									<legend>Verwendete Werbeplattformen <span class="hu-sst__optional">optional</span></legend>
-									<div class="hu-sst__checks">
-										<?php foreach ( $ad_platform_options as $platform_key => $platform_label ) : ?>
-											<label class="hu-sst__check" for="<?php echo esc_attr( 'contact-ad-platform-' . $platform_key ); ?>">
-												<input
-													id="<?php echo esc_attr( 'contact-ad-platform-' . $platform_key ); ?>"
-													type="checkbox"
-													name="<?php echo esc_attr( 'ad_platform_' . $platform_key ); ?>"
-													value="1"
-												>
-												<span><?php echo esc_html( $platform_label ); ?></span>
-											</label>
-										<?php endforeach; ?>
-									</div>
-								</fieldset>
-
-								<div class="contact-field" data-contact-field="ad_budget">
-									<label for="contact-ad_budget">Ungefähres monatliches Werbebudget <span class="hu-sst__optional">optional</span></label>
-									<select id="contact-ad_budget" name="ad_budget" aria-describedby="contact-ad_budget-error">
-										<option value="" selected>Bitte auswählen</option>
-										<?php foreach ( $ad_budget_options as $budget_key => $budget_label ) : ?>
-											<option value="<?php echo esc_attr( $budget_key ); ?>"><?php echo esc_html( $budget_label ); ?></option>
-										<?php endforeach; ?>
-									</select>
-									<p class="contact-field__error is-hidden" id="contact-ad_budget-error" aria-live="polite"></p>
-								</div>
-
-								<div class="contact-field">
-									<label for="contact-tracking-setup">Aktuelles Tracking-Setup <span class="hu-sst__optional">optional</span></label>
-									<p id="contact-tracking-setup-help" class="contact-field__help">Was heute läuft: GA4, Google Ads, Meta Pixel, Plugins, bereits vorhandener Server-Container.</p>
-									<textarea id="contact-tracking-setup" name="tracking_setup" rows="3" maxlength="2000" aria-describedby="contact-tracking-setup-help"></textarea>
-								</div>
-
-								<div class="contact-field">
-									<label for="contact-consent-tool">Verwendetes Consent-Tool <span class="hu-sst__optional">optional</span></label>
-									<input id="contact-consent-tool" name="consent_tool" type="text" maxlength="120" placeholder="z. B. Cookiebot, Usercentrics, Complianz">
-								</div>
-							</div>
-						</details>
-
-						<label class="contact-consent" data-contact-field="consent">
-							<input type="checkbox" name="consent" value="1" required aria-describedby="contact-consent-error">
-							<span>
-								Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden.
-								Mehr dazu in der <a href="<?php echo esc_url( $privacy_url ); ?>">Datenschutzerklärung</a>.
-							</span>
-							<p class="contact-field__error is-hidden" id="contact-consent-error" aria-live="polite"></p>
-						</label>
-
-						<p class="hu-sst__form-hint">
-							Bitte keine Passwörter, API-Keys oder Zugangsdaten in dieses Formular eintragen. Zugänge werden erst nach Beauftragung und auf sicherem Weg ausgetauscht.
-						</p>
-
-						<div class="contact-form__actions">
-							<button class="contact-submit" type="submit" data-contact-submit data-contact-submit-label="<?php echo esc_attr( $setup_cta_label ); ?>" data-track-action="contact_submit" data-track-category="server_side_tracking_b2b" data-track-section="sst_form">
-								<?php echo esc_html( $setup_cta_label ); ?>
-							</button>
-						</div>
-
-						<div class="contact-form__feedback" data-contact-feedback aria-live="polite" role="status"></div>
+						<?php hu_fahrplan_knoepfe( $setup_cta_label, [ 'data-contact-submit' => '', 'data-track-action' => 'contact_submit', 'data-track-category' => 'server_side_tracking_b2b', 'data-track-section' => 'sst_form' ] ); ?>
 					</form>
+					<?php hu_fahrplan_danke( [ 'text' => 'Ihre Anfrage ist da. Ich sehe mir Ihr Setup an und schreibe Ihnen zurück.' ] ); ?>
+					<noscript><p class="fp-ohne-skript">Ohne JavaScript sendet dieses Formular nicht. Schreiben Sie mir direkt an <a href="<?php echo esc_url( 'mailto:' . hu_get_contact_email() ); ?>"><?php echo esc_html( hu_get_contact_email() ); ?></a>.</p></noscript>
+				</div>
 				</div>
 			</div>
 		</div>

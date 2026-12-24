@@ -179,9 +179,13 @@ function nexus_handle_contact_request_submission( WP_REST_Request $request ) {
 			'ok'      => true,
 			'contactId' => $contact_id,
 			'confirmationSent' => $confirmation_sent,
+			// Konkrete Frist fuer die Danke-Ansicht, aus derselben Stundenzahl
+			// wie hu_response_promise(). Steht nur in der Antwort, nie im
+			// zwischengespeicherten Markup.
+			'replyBy' => function_exists( 'nexus_compute_intake_response_deadline' ) ? nexus_compute_intake_response_deadline()['human'] : null,
 			'message' => sprintf(
 				$confirmation_sent
-					? 'Danke. Ihre %1$s ist eingegangen. Sie erhalten %2$s eine händisch geprüfte Rückmeldung.'
+					? 'Danke. Ihre %1$s ist eingegangen. Sie erhalten %2$s meine persönliche Antwort.'
 					: 'Danke. Ihre %1$s ist eingegangen. Die Bestätigungs-E-Mail konnte gerade nicht gesendet werden. Ich melde mich %2$s persönlich zurück.',
 				nexus_get_contact_request_response_label( $validated['request_type'] ),
 				hu_response_promise( 'window' )
@@ -595,6 +599,11 @@ function nexus_get_contact_request_activity_summary( $payload ) {
 		if ( '' !== (string) $value ) {
 			$lines[] = $label . ': ' . $value;
 		}
+	}
+
+	$assessment = function_exists( 'hu_fahrplan_einordnung' ) ? hu_fahrplan_einordnung( $payload ) : '';
+	if ( '' !== $assessment ) {
+		$lines[] = 'Einordnung: ' . $assessment;
 	}
 
 	$lines[] = '';

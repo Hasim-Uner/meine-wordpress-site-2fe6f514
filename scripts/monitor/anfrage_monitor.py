@@ -43,17 +43,28 @@ POLL_INTERVAL_S = 20
 UI_SUCCESS_TIMEOUT_MS = 15_000
 STEP_TIMEOUT_MS = 15_000
 
-# Selektoren des Kontaktformulars (page-kontakt.php, assets/js/contact.js).
+# Selektoren des Kontaktformulars (page-kontakt.php, assets/js/fahrplan.js).
 FORM = "[data-contact-form]"
-TOPIC_BUTTON = FORM + " [data-contact-topic='website']"
-FOCUS_SELECT = FORM + " [data-contact-focus-select]"
-MESSAGE_FIELD = FORM + " [data-contact-step='message'] textarea[name='message']"
-NEXT_BUTTON = FORM + " [data-contact-next]"
+TOPIC = FORM + " [data-contact-topic='website']"
+GUIDED_FORM = "[data-fp-form]" + FORM
+GUIDED_ANSWERS = (  # je Frage eine Antwort; der Klick schaltet weiter. Leeres Budget = "Noch offen".
+    FORM + " input[name='fp_lage']:not(:disabled) >> visible=true >> nth=0",
+    FORM + " input[name='timeline'] >> visible=true >> nth=0",
+    FORM + " input[name='budget'][value=''] >> visible=true",
+)
+NOTE_TOGGLE = FORM + " [data-fp-schritt='kontakt'] details:not([open]) > summary"
+NOTE_FIELD = FORM + " textarea[name='fp_notiz']"
 NAME_FIELD = FORM + " input[name='name']"
 EMAIL_FIELD = FORM + " input[name='email']"
 CONSENT_FIELD = FORM + " input[name='consent']"
 SUBMIT_BUTTON = FORM + " [data-contact-submit]"
-FEEDBACK_SUCCESS = FORM + " [data-contact-feedback].is-success"
+FEEDBACK_SUCCESS = "[data-fp-danke].is-success, " + FORM + " [data-contact-feedback].is-success"
+
+# Bisherige Fassung (contact.js). Der Seitencache liefert sie nach einem Deploy
+# noch eine Weile aus; danach koennen diese drei Zeilen und fill_legacy() weg.
+FOCUS_SELECT = FORM + " [data-contact-focus-select]"
+MESSAGE_FIELD = FORM + " [data-contact-step='message'] textarea[name='message']"
+NEXT_BUTTON = FORM + " [data-contact-next]"
 
 
 # ── Konfiguration ───────────────────────────────────────────────────────────
@@ -189,6 +200,32 @@ def message_text(run_id: str) -> str:
     )
 
 
+def fill_guided(page, run_id: str) -> None:
+    """Eine Frage je Ansicht: Vorhaben, Ausgangslage, Zeit, Budget, Kontakt."""
+    page.click(TOPIC)
+    for answer in GUIDED_ANSWERS:
+        page.click(answer)
+    page.wait_for_selector(EMAIL_FIELD, state="visible")
+    page.click(NOTE_TOGGLE)
+    page.fill(NOTE_FIELD, message_text(run_id))
+
+
+def fill_legacy(page, run_id: str) -> None:
+    """Fassung aus dem Seitencache: Thema, Nachricht, Kontakt."""
+    if page.is_visible(TOPIC):
+        page.click(TOPIC)
+    elif page.is_visible(FOCUS_SELECT):
+        focus_value = page.eval_on_selector(
+            FOCUS_SELECT,
+            "s => { const o = [...s.options].find(o => o.value && !o.disabled && !o.hidden); return o ? o.value : null; }",
+        )
+        if not focus_value:
+            raise RuntimeError("keine waehlbare Themenoption")
+        page.select_option(FOCUS_SELECT, focus_value)  # contact.js schaltet nach kurzer Pause weiter
+    page.fill(MESSAGE_FIELD, message_text(run_id))
+    page.click(NEXT_BUTTON)
+
+
 def run_browser(cfg: Config, run_id: str) -> BrowserOutcome:
     """Fuellt das Formular wie eine Person und prueft Seite, Absenden und Erfolgsmeldung."""
     from playwright.sync_api import sync_playwright  # erst hier: Selbsttest braucht kein Playwright
@@ -229,21 +266,13 @@ def run_browser(cfg: Config, run_id: str) -> BrowserOutcome:
             if not outcome.checks["pageLoad"]:
                 return outcome
 
-            # 2. Formular ausfuellen und absenden. Schritte: Thema -> Nachricht -> Kontakt.
+            # 2. Formular ausfuellen und absenden. Der Text mit der Laufnummer steht in der Nachricht.
             stage = "formFill"
             page.wait_for_selector(FORM, state="visible")
-            if page.is_visible(TOPIC_BUTTON):
-                page.click(TOPIC_BUTTON)
-            elif page.is_visible(FOCUS_SELECT):  # bisherige, ggf. noch gecachte Fassung
-                focus_value = page.eval_on_selector(
-                    FOCUS_SELECT,
-                    "s => { const o = [...s.options].find(o => o.value && !o.disabled && !o.hidden); return o ? o.value : null; }",
-                )
-                if not focus_value:
-                    raise RuntimeError("keine waehlbare Themenoption")
-                page.select_option(FOCUS_SELECT, focus_value)  # contact.js schaltet nach kurzer Pause weiter
-            page.fill(MESSAGE_FIELD, message_text(run_id))
-            page.click(NEXT_BUTTON)
+            if page.query_selector(GUIDED_FORM):
+                fill_guided(page, run_id)
+            else:
+                fill_legacy(page, run_id)
             page.fill(NAME_FIELD, "Anfrage-Monitor")
             page.fill(EMAIL_FIELD, cfg.sender_email)
             page.check(CONSENT_FIELD)

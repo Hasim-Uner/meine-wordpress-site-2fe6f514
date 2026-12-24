@@ -293,9 +293,9 @@ for (const width of [360, 1440]) {
     await open(page, width);
     await expect(page.locator('[data-wl-status]')).toHaveText('Prüflauf braucht JavaScript. Es läuft keine Prüfung.');
     await expect(page.locator('.wl-stempel')).toBeHidden();
-    await expect(page.locator('.wl-request__ohne-js')).toBeVisible();
+    await expect(page.locator('.fp-ohne-skript')).toBeVisible();
     await expect(page.locator('[data-wl-rechner]')).toBeHidden();
-    await expect(page.locator('[data-wl-submit]')).toBeDisabled();
+    await expect(page.locator('[data-wl-submit]')).toBeHidden();
     await page.locator('#lieferfelder summary').nth(2).click();
     await expect(page.locator('#lieferfelder details').nth(2)).toHaveAttribute('open', '');
     await page.locator('#faq summary').first().click();
@@ -309,22 +309,28 @@ for (const [way, hook] of [['aufgabe', 'cta_whitelabel_hero_task_brief'], ['ange
   test(`whitelabel actual page submits ${way} to the unchanged REST contract`, async ({ page }) => {
     await open(page, 1440, `?case=${way}`);
     await page.locator(`[data-track-action="${hook}"]`).click();
-    await expect(page.locator('[data-wl-case]')).toHaveValue(way);
-    const choice = page.locator('[name="wl_intent"]:checked');
-    await expect(choice).toHaveValue(way);
+    // The link preselects the way and opens its question; the first stop changes it.
+    await expect(page.locator('[name="case"]:checked')).toHaveValue(way);
+    await expect(page.locator('[data-fp-schritt="aufgabe"]')).toBeVisible();
     const alternative = way === 'aufgabe' ? 'vormerken' : 'aufgabe';
-    await page.locator('[name="wl_intent"][value="' + alternative + '"]').check();
-    await expect(page.locator('[data-wl-case]')).toHaveValue(alternative);
-    await page.locator('[name="wl_intent"][value="' + way + '"]').check();
+    for (const choice of [alternative, way]) {
+      await page.locator('[data-fp-zurueck]').click();
+      await page.locator('[name="case"][value="' + choice + '"]').check();
+      await expect(page.locator('[data-fp-schritt="aufgabe"]')).toBeVisible();
+      await expect(page.locator('[name="case"]:checked')).toHaveValue(choice);
+    }
     let received;
     await page.route('**/wp-json/nexus/v1/whitelabel-request', route => {
       received = route.request().postDataJSON();
       return route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ ok: true, case: way, message: 'Testanfrage angekommen.' }) });
     });
     await page.locator('[name="task"]').fill('WordPress-Formular an das vorhandene CRM anbinden.');
+    await page.locator('[data-fp-weiter]').click();
+    await page.locator('[name="timeframe"]').first().check();
     await page.locator('[name="email"]').fill('fixture@example.test');
     await page.locator('[data-wl-submit]').click();
-    await expect(page.locator('[data-wl-feedback]')).toHaveClass(/is-success/);
+    await expect(page.locator('[data-fp-danke]')).toHaveClass(/is-success/);
+    await expect(page.locator('[data-fp-danke]')).toContainText('Testanfrage angekommen.');
     expect(received.case).toBe(way);
     expect(received.company_website).toBe('');
   });

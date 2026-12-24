@@ -102,31 +102,15 @@ function nexus_get_contact_confirmation_step_three( $request_type ) {
 		return hu_first_assessment_text( 'promise' );
 	}
 
-	if ( 'client' === $request_type ) {
-		return 'Wenn es schneller geht, ziehen wir das Thema direkt in die laufende Priorisierung.';
-	}
-
 	if ( 'general' === $request_type ) {
-		return 'Wenn ein Termin sinnvoller ist als E-Mail-Pingpong, schlage ich direkt den passenden nächsten Schritt vor.';
+		return 'Brauche ich mehr Angaben, frage ich per E-Mail nach.';
 	}
 
-	if ( 'audit' === $request_type ) {
-		return 'Sie erhalten die Bestätigung und die diagnostische Rückmeldung per E-Mail.';
+	if ( 'project' === $request_type || 'implementation' === $request_type ) {
+		return 'Passt das Vorhaben, bekommen Sie einen Vorschlag mit Umfang und Preis. Wenn ich nicht der Richtige bin, sage ich Ihnen das.';
 	}
 
-	if ( 'analysis' === $request_type ) {
-		return 'Wenn der Fit klar ist, verdichten wir die Website-Hebel und den sinnvollsten nächsten Schritt sauber.';
-	}
-
-	if ( 'project' === $request_type ) {
-		return 'Wenn der Fit klar ist, folgt daraus eine saubere Entscheidung: Korrektur, Umsetzung, Weiterentwicklung oder bewusst kein gemeinsamer nächster Schritt.';
-	}
-
-	if ( 'ongoing' === $request_type ) {
-		return 'Wenn die Zusammenarbeit passt, entsteht daraus planbare Weiterentwicklung statt loses Ticket-Pingpong.';
-	}
-
-	return 'Wenn der Fit klar ist, folgt daraus ein sauber umrissener Umsetzungs- oder Optimierungsschritt.';
+	return 'Passt das Vorhaben, schlage ich den nächsten Schritt vor. Wenn ich nicht der Richtige bin, sage ich Ihnen das.';
 }
 
 /**
@@ -223,6 +207,13 @@ function nexus_send_contact_request_admin_notification( $payload, $contact_id = 
 			'<br><strong style="color:#f7f3ee;">Unternehmen:</strong> %s',
 			esc_html( (string) $payload['company'] )
 		);
+	}
+
+	// Interne Lesehilfe: was die Angaben fuer die Antwort bedeuten. Steht nie
+	// in der Bestaetigung an die anfragende Person.
+	$assessment = function_exists( 'hu_fahrplan_einordnung' ) ? hu_fahrplan_einordnung( $payload ) : '';
+	if ( '' !== $assessment ) {
+		$meta_rows .= '<br><strong style="color:#f7f3ee;">Einordnung:</strong> ' . esc_html( $assessment );
 	}
 
 	$energy_summary = nexus_get_energy_scope_summary( $payload );
@@ -360,7 +351,7 @@ function nexus_send_contact_request_admin_notification( $payload, $contact_id = 
 			'preheader' => 'Neue ' . strtolower( $payload['request_type_label'] ) . ' von ' . $payload['name'],
 			'eyebrow'   => $payload['request_type_label'],
 			'headline'  => 'Neue Anfrage eingegangen',
-			'intro'     => 'Eine neue qualifizierte Anfrage ist über die Kontaktseite eingegangen.',
+			'intro'     => 'Eine neue Anfrage ist über die Website eingegangen.',
 			'content'   => $content,
 			'footer'    => 'Sie können direkt auf diese E-Mail antworten. Reply-To zeigt bereits auf die anfragende Person.',
 		]
@@ -426,8 +417,8 @@ function nexus_send_contact_request_confirmation( $payload ) {
 				<td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
 					<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">Was jetzt passiert</div>
 					<div style="font-size:14px; line-height:1.8; color:#c5ced7;">
-						<strong style="color:#f7f3ee;">1.</strong> Ihre Nachricht ist sauber eingegangen.<br>
-						<strong style="color:#f7f3ee;">2.</strong> Sie erhalten ' . esc_html( hu_response_promise( 'window' ) ) . ' eine händisch geprüfte, persönliche Rückmeldung.<br>
+						<strong style="color:#f7f3ee;">1.</strong> Ihre Nachricht ist angekommen.<br>
+						<strong style="color:#f7f3ee;">2.</strong> Sie erhalten ' . esc_html( hu_response_promise( 'window' ) ) . ' meine persönliche Antwort.<br>
 						<strong style="color:#f7f3ee;">3.</strong> %1$s
 					</div>
 				</td>
@@ -450,7 +441,7 @@ function nexus_send_contact_request_confirmation( $payload ) {
 			'preheader' => 'Ihre Anfrage ist eingegangen.',
 			'eyebrow'   => $payload['request_type_label'],
 			'headline'  => 'Ihre Anfrage ist eingegangen.',
-			'intro'     => 'Danke. Ich prüfe Ihre Angaben persönlich und melde mich zeitnah zurück.',
+			'intro'     => 'Danke. Ich lese Ihre Angaben selbst und antworte Ihnen persönlich.',
 			'content'   => $content,
 			'footer'    => 'Viele Grüße, Haşim Üner',
 		]

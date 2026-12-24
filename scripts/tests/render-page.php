@@ -18,6 +18,7 @@
 
 require __DIR__ . '/glossary-links-harness.php';
 require_once get_stylesheet_directory() . '/inc/canon/reference-canon.php';
+require_once get_stylesheet_directory() . '/inc/fahrplan.php';
 
 $context  = $argv[1] ?? 'imprint';
 $template = $argv[2] ?? '';
@@ -29,6 +30,11 @@ if ( 'page-solar-leads-kaufen-alternative.php' === $template ) {
 	require_once get_stylesheet_directory() . '/inc/org-schema.php';
 	require_once get_stylesheet_directory() . '/inc/seo-meta.php';
 	require_once get_stylesheet_directory() . '/inc/cpo-calculator.php';
+}
+
+// The Server-Side form takes its answers from the shared contact options.
+if ( 'page-server-side-tracking-b2b.php' === $template ) {
+	require_once get_stylesheet_directory() . '/inc/contact-page-options.php';
 }
 
 // The Meta-Ads page reads its handover protocol and contact URL from its module.

@@ -630,58 +630,94 @@ $marke = static function ( $nr, $name ) {
 			<div class="wl-anfrage__text">
 				<h2 class="st-h2 st-anfrage__h2" id="anfrage-h">Konkretes Projekt <span class="st-leiser">oder erste Einschätzung?</span></h2>
 				<p class="st-vorspann">Schickt mir Ziel, aktuellen Stand und Wunschtermin. Ich lese selbst und antworte persönlich <?php echo esc_html( $response_short ); ?> mit klarer Einschätzung, Festpreisrahmen oder gezielten Rückfragen.</p>
-				<ul class="wl-wege">
-					<li>
-						<p class="st-klein-label wl-wege__label">Angebotsphase</p>
-						<p>Ihr steckt noch in der Angebotsphase? Dann sage ich euch, ob es machbar ist und was es kostet, bevor ihr eurem Kunden zusagt.</p>
-						<a class="st-link st-link--stark" href="<?php echo esc_url( $wl_form_offer_url ); ?>" data-wl-form-link data-track-action="cta_whitelabel_way_offer" data-track-category="lead_gen" data-track-section="naechster_schritt">Vorhaben zur Einschätzung beschreiben&nbsp;<span aria-hidden="true">→</span></a>
-					</li>
-					<li>
-						<p class="st-klein-label wl-wege__label">Vormerken</p>
-						<p>Gerade kein aktuelles Ticket, aber bald wieder Bedarf? Dann schickt mir kurz euren Stack und typische Aufgaben.</p>
-						<a class="st-link st-link--stark" href="<?php echo esc_url( $wl_form_later_url ); ?>" data-wl-form-link data-track-action="cta_whitelabel_way_later" data-track-category="lead_gen" data-track-section="naechster_schritt">Für das nächste Projekt vormerken&nbsp;<span aria-hidden="true">→</span></a>
-					</li>
-					<li>
-						<p class="st-klein-label wl-wege__label">Direktgespräch</p>
-						<p>Lieber zuerst kurz persönlich sprechen, ob Arbeitsweise und Stack zusammenpassen?</p>
-						<a class="st-link st-link--stark" href="<?php echo esc_url( $whitelabel_fit_url ); ?>" data-track-action="cta_whitelabel_form_call" data-track-category="lead_gen" data-track-section="naechster_schritt"><?php echo esc_html( hu_whitelabel_delivery_promise( 'call' ) ); ?> buchen&nbsp;<span aria-hidden="true">↗</span></a>
-					</li>
-				</ul>
-
 			</div>
 
-			<div class="wl-request" id="aufgabe">
-				<div class="wl-request__head">
-					<p class="st-klein-label" data-wl-case-label aria-live="polite"><?php echo esc_html( $wl_case_texts['aufgabe']['label'] ); ?></p>
-					<h3 class="st-h3">Wobei braucht ihr Unterstützung?</h3>
-					<p class="wl-request__pflicht">Nur Aufgabenbeschreibung und geschäftliche E-Mail sind Pflicht. Keine Kundendaten oder Zugänge nötig.</p>
-				</div>
-				<div id="wl-form-errors" class="wl-request__error-summary is-hidden" role="alert" tabindex="-1" data-wl-error-summary><strong>Bitte prüft eure Angaben.</strong><ul data-wl-error-list></ul></div>
-				<form class="wl-request__form" data-wl-request-form data-wl-case-texts="<?php echo esc_attr( (string) wp_json_encode( $wl_case_texts ) ); ?>" action="<?php echo esc_url( $wl_form_endpoint ); ?>" method="post" novalidate>
-					<div class="wl-request__honeypot" aria-hidden="true"><label for="wl-company-website">Website</label><input id="wl-company-website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
-					<input type="hidden" name="case" value="aufgabe" data-wl-case>
-					<fieldset class="wl-request__access" data-wl-intent hidden>
-						<legend>Wo steht ihr gerade?</legend>
-						<div class="wl-request__choices">
-							<?php foreach ( [ 'aufgabe' => 'Konkrete Aufgabe', 'angebotsphase' => 'Angebot vorbereiten', 'vormerken' => 'Künftige Projekte' ] as $way => $label ) : ?>
-								<label><input type="radio" name="wl_intent" value="<?php echo esc_attr( $way ); ?>"><span><?php echo esc_html( $label ); ?></span></label>
-							<?php endforeach; ?>
+			<div class="fp" id="aufgabe" data-fahrplan="whitelabel">
+				<div class="fp-karte">
+				<?php
+				// Texte je Weg stehen oben in $wl_case_texts. Serverseitig ist kein
+				// Weg gewaehlt, weil die Route gecacht wird; ?case= und die Links der
+				// Seite setzt fahrplan-whitelabel.js.
+				hu_fahrplan_strecke( [
+					'weg'     => [ 'Euer Stand', 'lage' ],
+					'aufgabe' => [ 'Aufgabe', 'aufgabe' ],
+					'zeit'    => [ 'Zeit', 'zeit' ],
+					'kontakt' => [ 'Eure E-Mail', 'kontakt' ],
+				], [ 'titel' => 'Eure Anfrage' ] );
+				?>
+				<div class="fp-buehne">
+					<form class="fp-form" data-fp-form data-wl-case-texts="<?php echo esc_attr( (string) wp_json_encode( $wl_case_texts ) ); ?>" action="<?php echo esc_url( $wl_form_endpoint ); ?>" method="post" novalidate>
+						<?php hu_fahrplan_koeder(); ?>
+						<div class="fp-schritt" data-fp-schritt="weg">
+							<h3 class="fp-frage" id="fp-frage-weg" tabindex="-1">Wo steht ihr gerade?</h3>
+							<?php
+							hu_fahrplan_antworten( 'case', [
+								'aufgabe'       => [ 'titel' => 'Konkrete Aufgabe', 'text' => 'Das Projekt steht, die Umsetzung fehlt', 'zeichen' => 'aufgabe' ],
+								'angebotsphase' => [ 'titel' => 'Angebot vorbereiten', 'text' => 'Machbarkeit und Preis vor eurer Zusage', 'zeichen' => 'rahmen' ],
+								'vormerken'     => [ 'titel' => 'Künftige Projekte', 'text' => 'Noch kein Ticket, aber bald wieder Bedarf', 'zeichen' => 'zeit3' ],
+							], [ 'frage' => 'fp-frage-weg', 'klasse' => 'fp-wahl--eine' ] );
+							?>
 						</div>
-					</fieldset>
-					<input type="hidden" name="ads_source" id="wl-ads-source" value="">
-					<input type="hidden" name="utm_campaign" id="wl-utm-campaign" value="">
-					<div class="wl-request__field"><label for="wl-task"><span data-wl-task-label><?php echo esc_html( $wl_case_texts['aufgabe']['field'] ); ?></span> <span>(Pflichtfeld)</span></label><textarea id="wl-task" name="task" rows="5" required minlength="12" maxlength="4000" aria-describedby="wl-task-hint" placeholder="<?php echo esc_attr( $wl_case_texts['aufgabe']['placeholder'] ); ?>"></textarea><p id="wl-task-hint" class="wl-request__hint"><?php echo esc_html( $wl_case_texts['aufgabe']['hint'] ); ?></p></div>
-					<div class="wl-request__field"><label for="wl-email">Eure geschäftliche E-Mail <span>(Pflichtfeld)</span></label><input id="wl-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="name@agentur.de"></div>
-					<div class="wl-request__field"><label for="wl-timeframe">Gewünschter Zeitraum <span>(optional)</span></label><input id="wl-timeframe" name="timeframe" type="text" maxlength="160" placeholder="Zum Beispiel: ab nächstem Monat" autocomplete="off"></div>
-					<div class="wl-request__field"><label for="wl-referral">Wie seid ihr auf mich aufmerksam geworden? <span>(optional)</span></label><select id="wl-referral" name="referral_source"><option value="">Bitte wählen</option><?php foreach ( $wl_referral_options as $value => $label ) : ?><option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $label ); ?></option><?php endforeach; ?></select></div>
-					<details class="wl-request__optional"><summary>Schon Informationen zu den Zugängen? <span>(optional)</span></summary><fieldset class="wl-request__access"><legend>Sind die benötigten Zugänge verfügbar?</legend><div class="wl-request__choices"><?php foreach ( $wl_access_options as $value => $label ) : ?><label for="wl-access-<?php echo esc_attr( $value ); ?>"><input id="wl-access-<?php echo esc_attr( $value ); ?>" name="access" type="radio" value="<?php echo esc_attr( $value ); ?>"><span><?php echo esc_html( $label ); ?></span></label><?php endforeach; ?></div></fieldset></details>
-					<button class="tun" type="submit" data-wl-submit disabled><?php echo esc_html( $wl_case_texts['aufgabe']['submit'] ); ?></button>
-					<p class="wl-request__legal">Mit dem Absenden fragt ihr unverbindlich an. Eure Angaben nutze ich zur Beantwortung. Details in der <a href="<?php echo esc_url( $privacy_url ); ?>">Datenschutzerklärung</a>.</p>
-					<div class="wl-request__feedback" data-wl-feedback aria-live="polite" role="status" tabindex="-1"></div>
-				</form>
-				<noscript><p class="wl-request__ohne-js">Ohne JavaScript sendet das Formular nicht. Schickt eure Aufgabe dann an <a href="<?php echo esc_url( 'mailto:' . $contact_email ); ?>"><?php echo esc_html( $contact_email ); ?></a>.</p></noscript>
-				<p class="wl-request__fallback">Ihr habt meine E-Mail schon? Antwortet mir direkt darauf oder schreibt an <a href="<?php echo esc_url( 'mailto:' . $contact_email ); ?>"><?php echo esc_html( $contact_email ); ?></a></p>
+						<div class="fp-schritt" data-fp-schritt="aufgabe" hidden>
+							<h3 class="fp-frage" id="fp-frage-aufgabe" tabindex="-1" data-wl-frage><?php echo esc_html( $wl_case_texts['aufgabe']['field'] ); ?></h3>
+							<?php hu_fahrplan_feld( 'task', 'Eure Beschreibung', [ 'id' => 'wl-task', 'typ' => 'textarea', 'pflicht' => $wl_case_texts['aufgabe']['error'], 'hilfe' => $wl_case_texts['aufgabe']['hint'], 'attr' => [ 'rows' => '6', 'minlength' => '12', 'maxlength' => '4000', 'placeholder' => $wl_case_texts['aufgabe']['placeholder'] ] ] ); ?>
+						</div>
+						<div class="fp-schritt" data-fp-schritt="zeit" hidden>
+							<h3 class="fp-frage" id="fp-frage-zeit" tabindex="-1">Wann braucht ihr mich?</h3>
+							<?php
+							$wl_times = [];
+							foreach ( [ 'So schnell wie möglich', 'In 2 bis 4 Wochen', 'In 1 bis 3 Monaten', 'Noch offen' ] as $position => $wl_time ) {
+								$wl_times[ $wl_time ] = [ 'titel' => $wl_time, 'zeichen' => 'zeit' . ( $position + 1 ) ];
+							}
+							hu_fahrplan_antworten( 'timeframe', $wl_times, [ 'frage' => 'fp-frage-zeit', 'klasse' => 'fp-wahl--kachel' ] );
+							?>
+						</div>
+						<div class="fp-schritt" data-fp-schritt="kontakt" hidden>
+							<h3 class="fp-frage" id="fp-frage-kontakt" tabindex="-1">Wohin darf ich antworten?</h3>
+							<?php hu_fahrplan_feld( 'email', 'Eure geschäftliche E-Mail', [ 'id' => 'wl-email', 'typ' => 'email', 'pflicht' => 'Bitte eine gültige E-Mail-Adresse angeben.', 'attr' => [ 'autocomplete' => 'email', 'inputmode' => 'email', 'placeholder' => 'name@agentur.de', 'data-fp-zeige' => '' ] ] ); ?>
+							<details class="fp-mehr">
+								<summary>Noch etwas mitgeben</summary>
+								<?php
+								hu_fahrplan_feld( 'access', 'Sind die benötigten Zugänge schon da?', [ 'id' => 'wl-access', 'zusatz' => 'optional', 'typ' => 'select', 'optionen' => $wl_access_options ] );
+								if ( ! empty( $wl_referral_options ) ) {
+									hu_fahrplan_feld( 'referral_source', 'Wie seid ihr auf mich aufmerksam geworden?', [ 'id' => 'wl-referral', 'zusatz' => 'optional', 'typ' => 'select', 'optionen' => $wl_referral_options ] );
+								}
+								?>
+							</details>
+							<p class="fp-hilfe">Mit dem Absenden fragt ihr unverbindlich an. Eure Angaben nutze ich zur Beantwortung. Details in der <a href="<?php echo esc_url( $privacy_url ); ?>">Datenschutzerklärung</a>.</p>
+						</div>
+						<?php hu_fahrplan_knoepfe( $wl_case_texts['aufgabe']['submit'], [ 'data-wl-submit' => '' ] ); ?>
+					</form>
+					<?php
+					hu_fahrplan_danke( [
+						'termin'      => $whitelabel_fit_url,
+						'termin_text' => 'Lieber gleich sprechen?',
+						'attr'        => [ 'data-track-action' => 'cta_whitelabel_success_call', 'data-track-category' => 'lead_gen', 'data-track-section' => 'naechster_schritt' ],
+					] );
+					?>
+					<noscript><p class="fp-ohne-skript">Ohne JavaScript sendet das Formular nicht. Schickt eure Aufgabe dann an <a href="<?php echo esc_url( 'mailto:' . $contact_email ); ?>"><?php echo esc_html( $contact_email ); ?></a>.</p></noscript>
+				</div>
+				</div>
+				<p class="wl-direkt">Ihr habt meine E-Mail schon? Antwortet direkt darauf oder schreibt an <a href="<?php echo esc_url( 'mailto:' . $contact_email ); ?>"><?php echo esc_html( $contact_email ); ?></a>.</p>
 			</div>
+
+			<ul class="wl-wege">
+				<li>
+					<p class="st-klein-label wl-wege__label">Angebotsphase</p>
+					<p>Ihr steckt noch in der Angebotsphase? Dann sage ich euch, ob es machbar ist und was es kostet, bevor ihr eurem Kunden zusagt.</p>
+					<a class="st-link st-link--stark" href="<?php echo esc_url( $wl_form_offer_url ); ?>" data-wl-form-link data-track-action="cta_whitelabel_way_offer" data-track-category="lead_gen" data-track-section="naechster_schritt">Vorhaben zur Einschätzung beschreiben&nbsp;<span aria-hidden="true">→</span></a>
+				</li>
+				<li>
+					<p class="st-klein-label wl-wege__label">Vormerken</p>
+					<p>Gerade kein aktuelles Ticket, aber bald wieder Bedarf? Dann schickt mir kurz euren Stack und typische Aufgaben.</p>
+					<a class="st-link st-link--stark" href="<?php echo esc_url( $wl_form_later_url ); ?>" data-wl-form-link data-track-action="cta_whitelabel_way_later" data-track-category="lead_gen" data-track-section="naechster_schritt">Für das nächste Projekt vormerken&nbsp;<span aria-hidden="true">→</span></a>
+				</li>
+				<li>
+					<p class="st-klein-label wl-wege__label">Direktgespräch</p>
+					<p>Lieber zuerst kurz persönlich sprechen, ob Arbeitsweise und Stack zusammenpassen?</p>
+					<a class="st-link st-link--stark" href="<?php echo esc_url( $whitelabel_fit_url ); ?>" data-track-action="cta_whitelabel_form_call" data-track-category="lead_gen" data-track-section="naechster_schritt"><?php echo esc_html( hu_whitelabel_delivery_promise( 'call' ) ); ?> buchen&nbsp;<span aria-hidden="true">↗</span></a>
+				</li>
+			</ul>
 		</div>
 	</section>
 
