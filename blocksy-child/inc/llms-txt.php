@@ -174,7 +174,7 @@ function nexus_get_llms_txt_sections() {
 				[
 					'label'       => 'Performance Marketing für B2B',
 					'url'         => $urls['performance_marketing'] ?? home_url( '/performance-marketing/' ),
-					'description' => sprintf( 'Bezahlte Nachfrage über Google Ads und Meta in fester Reihenfolge: erst Conversion-Messung (ab %1$s netto), dann Zielseite (Landingpage %2$s netto), dann Budget. Performance-Agenturen werden zu White-Label weitergeführt.', function_exists( 'hu_tracking_price' ) ? hu_tracking_price( 'measurement', 'setup' ) : '', function_exists( 'hu_landingpage_price' ) ? hu_landingpage_price() : '' ),
+					'description' => sprintf( 'Bezahlte Nachfrage über Google Ads und Meta in fester Reihenfolge: erst Conversion-Messung (ab %1$s netto), dann Zielseite (Landingpage %2$s netto), dann Budget. Kampagnenaufbau %3$s netto je Kanal, Betreuung ab %4$s netto im Monat ohne Budgetprovision. Performance-Agenturen werden zu White-Label weitergeführt.', function_exists( 'hu_tracking_price' ) ? hu_tracking_price( 'measurement', 'setup' ) : '', function_exists( 'hu_landingpage_price' ) ? hu_landingpage_price() : '', hu_campaign_prices()['setup'], hu_campaign_prices()['care_one'] ),
 				],
 				[
 					'label'       => 'Meta-Ads-Betreuung für PV-Betriebe',

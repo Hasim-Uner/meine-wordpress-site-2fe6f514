@@ -56,11 +56,14 @@ function nexus_get_service_cluster_page_data() {
 				[
 					'question' => 'Was kostet das?',
 					'answer'   => sprintf(
-						'Die Messung beginnt mit %1$s für %2$s netto. Braucht Ihr Setup mehr, kosten die Stufen darüber: %3$s. Eine Landingpage zum Festpreis kostet %4$s netto. Die Kampagnenbetreuung richtet sich nach dem Umfang; Scope und Preis stehen vor dem Start schriftlich fest. Beschreiben Sie kurz die Ausgangslage, dann kommt eine konkrete Einschätzung zurück.',
+						'Die Messung beginnt mit %1$s für %2$s netto. Braucht Ihr Setup mehr, kosten die Stufen darüber: %3$s. Eine Landingpage zum Festpreis kostet %4$s netto. Der Kampagnenaufbau kostet einmalig %5$s netto je Kanal. Die Betreuung kostet %6$s netto im Monat für einen Kanal und %7$s netto für Google Ads und Meta zusammen. Ihr Werbebudget zahlen Sie direkt an Google oder Meta.',
 						hu_tracking_product_ladder()['measurement']['name'],
 						hu_tracking_price( 'measurement', 'setup' ),
 						hu_tracking_ladder_display( 2 ),
-						hu_landingpage_price()
+						hu_landingpage_price(),
+						hu_campaign_prices()['setup'],
+						hu_campaign_prices()['care_one'],
+						hu_campaign_prices()['care_two']
 					),
 				],
 				[

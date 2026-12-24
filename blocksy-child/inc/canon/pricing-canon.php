@@ -243,10 +243,11 @@ function hu_analysis_price( $with_net = false ) {
 // Google Ads im Browser, ohne eigenen Server. Bis 2026-09-26 hatte sie keinen
 // eigenen Preis; Startseite und /ga4-tracking-setup/ liehen sich den
 // Server-Side-Betrag und verkauften damit ein anderes Produkt als
-// /server-side-tracking-b2b/ zum selben Preis. Herleitung der 890 € aus
+// /server-side-tracking-b2b/ zum selben Preis. Herleitung der Stufen aus
 // veroeffentlichten Festpreisen im Markt:
 // docs/decisions/tracking-preisleiter.md.
-define( 'HU_TRACKING_MEASUREMENT_SETUP', 890 );
+// 1.290 statt 890 seit 2026-12-24, siehe docs/decisions/positionierung-drei-leistungen.md.
+define( 'HU_TRACKING_MEASUREMENT_SETUP', 1290 );
 define( 'HU_TRACKING_MEASUREMENT_WEEKS_MIN', 1 );
 define( 'HU_TRACKING_MEASUREMENT_WEEKS_MAX', 2 );
 
@@ -256,10 +257,10 @@ define( 'HU_TRACKING_MEASUREMENT_WEEKS_MAX', 2 );
 // White-Label-Block mitgeprueft werden, sonst zahlen Agenturen mehr als
 // Endkunden — auf zwei indexierten Seiten nachlesbar.
 // Die Monatsbeitraege der Tracking Care bleiben davon unberuehrt.
-define( 'HU_TRACKING_STANDARD_SETUP', 1290 );
+define( 'HU_TRACKING_STANDARD_SETUP', 1690 );
 define( 'HU_TRACKING_STANDARD_CARE_MONTHLY', 99 );
 define( 'HU_TRACKING_STANDARD_INCLUDED_MINUTES', 30 );
-define( 'HU_TRACKING_PRO_SETUP', 1900 );
+define( 'HU_TRACKING_PRO_SETUP', 2290 );
 define( 'HU_TRACKING_PRO_CARE_MONTHLY', 149 );
 define( 'HU_TRACKING_PRO_INCLUDED_MINUTES', 60 );
 define( 'HU_TRACKING_CUSTOM_SETUP_MIN', 3500 );
@@ -748,21 +749,32 @@ function hu_website_quote( $pages, $kind = 'neubau', $tracking = false, $options
 // Landingpage: eine Seite, ein Angebot, ein Ziel. Festpreis inklusive Text,
 // Anfrageformular und Herkunftsmessung. Der höhere Preis gegenüber einer
 // Anfrage-Website erklärt sich durch den spezialisierten Angebotsumfang und die Messung.
-define( 'HU_LANDINGPAGE_PRICE', 1990 );
+define( 'HU_LANDINGPAGE_PRICE', 2490 );
 
 // Anfragestrecke (Entscheidung 22.10.2026): das Produkt zum dokumentierten Fall.
 // Eine Landingpage für ein Angebot plus alles danach. Zwei Stufen, beide aus
 // den bestehenden Bausteinen hergeleitet, damit kein Preis frei schwebt:
-// - Anfragestrecke: Landingpage inkl. Text (1.990) + Conversion-Tracking im
-//   Browser (890) + mehrstufiges Formular mit Vorqualifizierung,
+// - Anfragestrecke: Landingpage inkl. Text + Conversion-Tracking im
+//   Browser + mehrstufiges Formular mit Vorqualifizierung,
 //   Team-Benachrichtigung und Bestätigung mit Terminlink.
 // - Mit CRM: zusätzlich CRM Standard (990), Server-Side statt Browser-Messung
 //   (Differenz der Tracking-Leiter) und Rückgabe qualifizierter Anfragen an
 //   Google Ads. Das ist der Umfang, der im dokumentierten Fall gebaut wurde.
 // Die Solar-Vertikale liegt darüber, weil sie Kampagnen, Branchen-
 // Vorqualifizierung, Rechner und SEO-Basis zusätzlich enthält.
+// Seit 2026-12-24 liegt die Strecke bewusst unter der Summe ihrer Bausteine
+// (Paketvorteil); die beiden Streckenpreise blieben bei der Erhöhung gleich.
 define( 'HU_ANFRAGESTRECKE_PRICE', 3490 );
 define( 'HU_ANFRAGESTRECKE_CRM_PRICE', 5490 );
+
+// Kampagnen (Entscheidung 24.12.2026): Aufbau je Kanal einmalig, Betreuung als
+// fester Monatsbetrag ohne Provision auf das Werbebudget. Das Werbebudget zahlt
+// der Kunde direkt an Google oder Meta. Unter dem empfohlenen Mindestbudget
+// ginge mehr als ein Drittel der Gesamtausgaben in die Betreuung.
+define( 'HU_CAMPAIGN_SETUP_PRICE', 990 );
+define( 'HU_CAMPAIGN_CARE_ONE_CHANNEL', 990 );
+define( 'HU_CAMPAIGN_CARE_TWO_CHANNELS', 1490 );
+define( 'HU_CAMPAIGN_MIN_BUDGET', 2000 );
 
 // Technischer SEO-Befund (Entscheidung 22.10.2026): fester Einstieg der
 // SEO-Route, gleiche Logik wie Conversion-Analyse und Übernahme-Check.
@@ -850,6 +862,23 @@ function hu_landingpage_price( $with_net = false ) {
 	$price = hu_format_eur( HU_LANDINGPAGE_PRICE );
 
 	return $with_net ? $price . ' netto' : $price;
+}
+
+/**
+ * Return the canonical campaign prices as display values.
+ *
+ * Eine Quelle für Seite, FAQ, Schema, llms.txt und Chat. "netto" ergänzt die
+ * Oberfläche einmal je Satz.
+ *
+ * @return array<string, string>
+ */
+function hu_campaign_prices() {
+	return [
+		'setup'      => hu_format_eur( HU_CAMPAIGN_SETUP_PRICE ),
+		'care_one'   => hu_format_eur( HU_CAMPAIGN_CARE_ONE_CHANNEL ),
+		'care_two'   => hu_format_eur( HU_CAMPAIGN_CARE_TWO_CHANNELS ),
+		'min_budget' => hu_format_eur( HU_CAMPAIGN_MIN_BUDGET ),
+	];
 }
 
 /**
@@ -1040,10 +1069,12 @@ define( 'HU_WHITELABEL_TRACKING_AUDIT_MIN', 690 );
 
 // 900 statt zuvor 1.290: HU_TRACKING_STANDARD_SETUP oben ist der oeffentlich
 // auf /server-side-tracking-b2b/ genannte Endkundenpreis fuer dieselbe
-// Leistung und steht ebenfalls bei 1.290. Bei identischem Betrag hat die
+// Leistung und stand damals ebenfalls bei 1.290. Bei identischem Betrag hat die
 // Agentur keinen Margenspielraum — der Kaufgrund fehlt, und beide Zahlen sind
 // auf indexierten Seiten nachlesbar. 900 haelt den rund 30-prozentigen
 // Abstand, den jede andere Sprosse dieser Leiter einhaelt.
+// Seit 2026-12-24 kostet dieselbe Leistung Endkunden mehr, der Abstand ist
+// also groesser. Der Agenturpreis bleibt bis zur eigenen Pruefung stehen.
 define( 'HU_WHITELABEL_SERVER_SIDE_MIN', 900 );
 
 // 1.390 statt zuvor 1.900 (bis 2026-09-26): Seit es mit HU_LANDINGPAGE_PRICE

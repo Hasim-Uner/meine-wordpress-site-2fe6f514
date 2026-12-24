@@ -45,7 +45,10 @@ Sperrliste aufgenommen — nicht andersherum.
 - Wortwahl Tracking (seit 2026-12-17): Auf der Startseite und in der E-Mail-Signatur spricht die Copy Betriebe auf Deutsch an: `Erfolgsmessung`, `Messung`, `Messplan` oder konkret, was der Kunde sieht (welche Anzeige oder Seite eine Anfrage gebracht hat). `Tracking` bleibt dort, wo danach gesucht wird oder ein Fachbegriff erwartet wird: SEO-Titles, Navigation, Linktexte zum Tracking-Angebot, Produktnamen (`Conversion-Tracking`, `Server-Side Tracking`), Fachseiten und White-Label. Die interne Klammer oben bleibt für Entity und Schema unverändert.
 - Öffentliche Rolle: **WordPress-Entwickler** für Unternehmen; für Agenturen zusätzlich White-Label-Partner. Die Startseite bleibt aus SEO-Gründen Query-Owner für `wordpress freelancer` / `wordpress freelancer hannover`, ohne „Freelancer“ zur globalen Entity-Rolle zu machen.
 - Kernkompetenzen: WordPress-Entwicklung, technisches SEO, Tracking/Attribution, Server-Side Tracking, Landingpages/Funnel, Conversion-Optimierung
-- Performance-Marketing ist eine vorhandene Kompetenz und kann als Leistung sichtbar sein, ist aber **nicht** der globale Rollen-Claim
+- Drei Leistungen (seit 2026-12-24): **Webentwicklung** (mit technischer SEO-Basis), **Conversion-Tracking**, **Performance-Marketing**. Jede ist einzeln beauftragbar. Satz: „Ich entwickle WordPress-Websites, messe, woher Ihre Aufträge kommen, und steuere danach Ihre Werbung. Ein Ansprechpartner, feste Preise.“
+- Hauptversprechen: Fertig ist die Arbeit erst, wenn eine echte Testanfrage (oder ein Testkauf) beim Kunden ankommt
+- Performance-Marketing ist eine der drei Leistungen, aber **nicht** der globale Rollen-Claim. Auf der White-Label-Seite bleiben Kampagnen bei der Agentur
+- Nicht behaupten: „einzigartig“, „der Einzige“, „exklusiv“, „High Performance“, „holistisch“. KI ist kein eigenes Angebot, sondern Teil der Arbeitsweise mit persönlicher Verantwortung
 - Solar, Wärmepumpe und Speicher bleiben eine **spezialisierte Vertikale mit eigenem Funnel und starkem Proof**, nicht mehr die einzige globale Positionierung
 - Nicht: reine Webdesign-Agentur, reine Performance-Marketing-Agentur, reine Beratung, allgemeiner Full-Service-Bauchladen
 

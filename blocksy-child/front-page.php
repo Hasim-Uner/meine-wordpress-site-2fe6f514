@@ -30,6 +30,7 @@ $tracking_url   = $routes['tracking_setup'];
 $website_url    = $routes['website'];
 $landing_url    = $routes['landingpage'];
 $conversion_url = $routes['conversion'];
+$campaign_url   = home_url( '/performance-marketing/' );
 $about_url      = $routes['about'];
 $shop_url       = home_url( '/woocommerce-agentur-hannover/' );
 $webdesign_url  = home_url( '/webdesign-hannover/' );
@@ -51,6 +52,7 @@ $tracking_offer = hu_tracking_product_ladder()['measurement'];
 $tracking_price = $fest( $tracking_offer['price'] );
 $takeover_price = $fest( hu_freelancer_takeover_check_price() );
 $landing_price  = $fest( hu_landingpage_price() );
+$campaign_price = array_map( $fest, hu_campaign_prices() );
 $strecke_price  = $fest( hu_anfragestrecke_price() );
 $strecke_crm    = $fest( hu_anfragestrecke_price( true ) );
 $seo_price      = $fest( hu_seo_finding_price() );
@@ -322,6 +324,41 @@ $offer_lines = [
 ];
 
 /*
+ * Drei Leistungen (Entscheidung 24.12.2026) als Einstieg in die Preise. Jede
+ * nennt den Nutzen, einen Satz zum Umfang und den Kanonpreis; Details stehen
+ * auf der jeweiligen Fachseite.
+ */
+$services = [
+	[
+		'title' => 'Webentwicklung',
+		'nutzen' => 'Ihre Website bringt Anfragen.',
+		'text'  => 'Website, Shop oder Landingpage in WordPress. Die technische SEO-Basis ist enthalten.',
+		'price' => sprintf( 'Website ab %1$s · Landingpage %2$s', $website_price, $landing_price ),
+		'url'   => $website_url,
+		'hook'  => 'home_service_webentwicklung',
+		'label' => 'Website planen',
+	],
+	[
+		'title' => 'Conversion-Tracking',
+		'nutzen' => 'Sie sehen, welche Werbung Anfragen bringt.',
+		'text'  => 'Ich prüfe die Messung mit einer echten Testanfrage. Mit CRM-Anbindung sehen Sie auch, welche Anfrage zum Auftrag wurde.',
+		'price' => sprintf( '%1$s · mit eigenem Server %2$s', $tracking_price, $fest( hu_tracking_price( 'standard', 'setup' ) ) ),
+		'url'   => $tracking_url,
+		'hook'  => 'home_service_tracking',
+		'label' => 'Messung ansehen',
+	],
+	[
+		'title' => 'Performance-Marketing',
+		'nutzen' => 'Ihr Budget geht dorthin, wo Aufträge entstehen.',
+		'text'  => 'Ich baue Ihre Kampagnen bei Google und Meta auf und betreue sie. Vorher prüfe ich, ob die Messung stimmt.',
+		'price' => sprintf( 'Aufbau %1$s · Betreuung ab %2$s im Monat', $campaign_price['setup'], $campaign_price['care_one'] ),
+		'url'   => $campaign_url . '#betreuung',
+		'hook'  => 'home_service_performance',
+		'label' => 'Betreuung ansehen',
+	],
+];
+
+/*
  * Drei Sonderwege am Ende des Heros (frueher der Block
  * "Drei Faelle mit eigenem Weg" in der Uebergabe). Ziele und Hooks wie dort.
  */
@@ -367,6 +404,10 @@ $faqs = [
 		'a' => 'Den Zeitrahmen nenne ich mit dem Angebot. Darin steht auch, wann ich Texte, Bilder, Zugänge und Freigaben von Ihnen brauche. Auf Ihrer Seite braucht es eine Person, die entscheidet und freigibt.',
 	],
 	[
+		'q' => 'Arbeiten Sie mit KI?',
+		'a' => 'Ja, für Recherche, Entwürfe und Prüfungen. Was Sie bekommen, entscheide und verantworte ich. Sie zahlen den vereinbarten Festpreis, egal mit welchen Werkzeugen ich arbeite.',
+	],
+	[
 		'q' => 'Arbeiten Sie nur mit Unternehmen aus Hannover?',
 		'a' => 'Nein. Ich sitze in Pattensen bei Hannover und arbeite remote mit Unternehmen in Deutschland, Österreich und der Schweiz.',
 		'link' => [
@@ -408,7 +449,7 @@ get_header();
 				<h1 class="st-hero__h1" id="st-h1"><span class="st-messzeile"><span class="st-messwort">WordPress vom</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">ersten Klick bis</span></span> <span class="st-messzeile st-leise"><span class="st-messwort">zum Auftrag.</span></span></h1>
 			</div>
 			<div class="st-hero__unten">
-				<p class="st-hero__satz">Ich entwickle und übernehme WordPress-Websites und WooCommerce-Shops. Bei der Abnahme prüfen wir eine echte Anfrage bis in Ihren Vertrieb oder einen Testkauf bis ins Werbekonto.</p>
+				<p class="st-hero__satz">Ich entwickle Ihre WordPress-Website oder Ihren Shop, messe, woher Ihre Aufträge kommen, und steuere danach Ihre Werbung. Fertig ist die Arbeit erst, wenn eine echte Testanfrage oder ein Testkauf bei Ihnen ankommt.</p>
 				<div class="st-hero__aktionen">
 					<div class="st-hero__ctas">
 						<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="home_head_contact" data-track-category="lead_gen" data-track-section="hero">Projekt anfragen <span class="pf" aria-hidden="true">→</span></a>
@@ -463,7 +504,21 @@ get_header();
 	<section class="st-abschnitt st-leistungen st-wash" id="angebote" aria-labelledby="angebote-h" data-st-abschnitt="03" data-track-section="angebote">
 		<?php echo $marke( '03', 'Preise' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside the helper. ?>
 		<div class="st-inhalt">
-			<h2 class="st-h2" id="angebote-h">Neu starten oder die Website übernehmen lassen?</h2>
+			<h2 class="st-h2" id="angebote-h">Drei Leistungen. Ein Ansprechpartner.</h2>
+			<p class="st-vorspann">Sie können jede Leistung einzeln beauftragen. Den Preis kennen Sie vorher.</p>
+			<ul class="st-saeulen">
+				<?php foreach ( $services as $service ) : ?>
+					<li>
+						<h3 class="st-h3"><?php echo esc_html( $service['title'] ); ?></h3>
+						<p class="st-saeulen__nutzen"><?php echo esc_html( $service['nutzen'] ); ?></p>
+						<p class="st-saeulen__text"><?php echo esc_html( $service['text'] ); ?></p>
+						<p class="st-saeulen__preis"><?php echo esc_html( $service['price'] ); ?></p>
+						<a class="st-link" href="<?php echo esc_url( $service['url'] ); ?>" data-track-action="<?php echo esc_attr( $service['hook'] ); ?>" data-track-category="navigation" data-track-section="angebote"><?php echo esc_html( $service['label'] ); ?> <span aria-hidden="true">→</span></a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<p class="st-preisnotiz">Sie wissen nicht, wo es hakt? Die <a class="st-link" href="<?php echo esc_url( $conversion_url ); ?>" data-track-action="home_services_analysis" data-track-category="navigation" data-track-section="angebote">Conversion-Analyse</a> kostet <?php echo esc_html( $analysis_price ); ?> netto und zeigt Ihnen schriftlich, was zuerst zu tun ist.</p>
+			<h3 class="st-h3 st-saeulen__weiter">Neu starten oder die Website übernehmen lassen?</h3>
 			<p class="st-vorspann">Ihre bisherige Betreuung hört auf oder Änderungen bleiben liegen? Im <a class="st-link" href="<?php echo esc_url( $routes['takeover'] ); ?>" data-track-action="home_takeover_intro" data-track-category="navigation" data-track-section="angebote">Übernahme-Check</a> kläre ich, was bleiben kann und was zuerst erledigt werden sollte. Alle Preise sind netto. Umfang und Festpreis vereinbaren wir vorab schriftlich.</p>
 			<?php
 			/*

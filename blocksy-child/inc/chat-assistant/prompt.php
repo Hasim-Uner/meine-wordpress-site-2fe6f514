@@ -12,6 +12,7 @@ function hu_chat_price_ladder() {
 		'Übernahme-Check: ' . hu_freelancer_takeover_check_price( true ),
 		'Weiterentwicklung: ' . hu_freelancer_retainer_display(),
 		'Kanon Energie und Website: ' . wp_json_encode( hu_pricing_canon(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ),
+		sprintf( 'Kampagnen (Google Ads, Meta), netto: Aufbau %1$s je Kanal; Betreuung %2$s im Monat für einen, %3$s für zwei Kanäle; Werbebudget separat, empfohlen ab %4$s im Monat', ...array_values( hu_campaign_prices() ) ),
 		'Tracking-Angebote: ' . wp_json_encode( hu_tracking_product_ladder(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ),
 		'White-Label-Angebote: ' . wp_json_encode( hu_whitelabel_pricing_canon(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ),
 	];

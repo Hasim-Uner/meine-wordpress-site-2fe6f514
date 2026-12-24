@@ -1679,7 +1679,7 @@ function hu_output_schema()
 
         'performance-marketing' => [
             'name'        => 'Performance Marketing für B2B',
-            'description' => 'Google Ads und Meta für B2B in fester Reihenfolge: erst Conversion-Messung, dann Landingpage, dann Budget. Kampagnenbetreuung dort, wo sie an WordPress, Tracking und Conversion hängt.',
+            'description' => 'Google Ads und Meta für B2B in fester Reihenfolge: erst Conversion-Messung, dann Landingpage, dann Budget. Kampagnenaufbau und Betreuung zum festen Preis, ohne Provision auf das Werbebudget.',
             'serviceType' => 'Performance Marketing',
             'serviceOutput' => 'Belastbare Conversion-Signale, eine Zielseite, die das Anzeigenversprechen einlöst, und Kampagnen, die auf qualifizierte Anfragen optimieren'
         ],

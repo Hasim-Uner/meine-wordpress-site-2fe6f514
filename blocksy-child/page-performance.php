@@ -74,6 +74,7 @@ $response        = hu_response_promise( 'compact' );
 $response_window = hu_response_promise( 'window' );
 $tracking_price  = hu_tracking_price( 'measurement', 'setup' ); // Einstieg der Tracking-Leiter.
 $landing_price   = hu_landingpage_price(); // Zielseite zum Festpreis, nicht "nach Umfang".
+$campaign_price  = hu_campaign_prices();
 $e3_canon        = hu_e3_canon();
 $case_url        = $e3_canon['url'];
 $case_label      = $e3_canon['case_label_accusative'] ?? HU_E3_CASE_LABEL_ACCUSATIVE;
@@ -137,7 +138,7 @@ get_header();
 						<li>
 							<div class="perf-hero-step__top">
 								<span class="perf-hero-step__meta"><span class="perf-hero-step__nr">03</span><span data-chip-tone="vertrieb">Budget</span></span>
-								<span class="perf-hero-step__price">nach Umfang</span>
+								<span class="perf-hero-step__price zahl">ab <?php echo esc_html( $campaign_price['care_one'] ); ?>/Monat</span>
 							</div>
 							<strong>Google Ads &amp; Meta steuern</strong>
 							<span class="perf-hero-step__sub">Skalieren erst, wenn echte Anfragen zählen</span>
@@ -212,7 +213,7 @@ get_header();
 			<div class="haupt">
 				<p class="mono stempelfarbe">Was dazugehört – und was nicht</p>
 				<h2 class="kopf">Kampagnen dort, wo sie an Ihrer Website hängen.</h2>
-				<p class="vorspann">Ich arbeite an der Stelle, an der Anzeige, Website und Vertrieb zusammenkommen. Kampagnenbetreuung gehört dazu, soweit sie an WordPress, Tracking und Conversion hängt – nicht als Mediaplanung für jedes Budget.</p>
+				<p class="vorspann">Ich arbeite an der Stelle, an der Anzeige, Website und Vertrieb zusammenkommen. Ich baue Ihre Kampagnen auf und betreue sie, sobald Messung und Zielseite stimmen.</p>
 				<div class="protokoll posten perf-scope-list" aria-label="Umfang">
 					<div class="z"><span data-chip-tone="vertrieb">Dazu</span><b>Conversion-Messung, Consent und Conversion-Import in Google Ads und Meta</b></div>
 					<div class="z"><span data-chip-tone="vertrieb">Dazu</span><b>Landingpages und Formulare in WordPress, inklusive Qualifizierung</b></div>
@@ -232,15 +233,33 @@ get_header();
 				?>
 			</div>
 			<aside class="marg">
-				<p class="note"><span class="label">Preis</span><b>Messung ab <?php echo esc_html( $tracking_price ); ?>, Landingpage <?php echo esc_html( $landing_price ); ?>.</b> Beides Festpreise, netto. Kampagnenbetreuung nach Umfang, vor dem Start schriftlich festgelegt.</p>
+				<p class="note"><span class="label">Preis</span><b>Messung ab <?php echo esc_html( $tracking_price ); ?>, Landingpage <?php echo esc_html( $landing_price ); ?>.</b> Beides Festpreise, netto. Der Umfang steht vor dem Start schriftlich fest.</p>
 				<p class="note"><span class="label">Konten</span>Werbekonten, Tag Manager und Website bleiben bei Ihnen. Übergeben werden Messplan, Prüfprotokoll und Dokumentation.</p>
 			</aside>
 		</div>
 	</section>
 
+	<section id="betreuung" data-track-section="perf_care">
+		<div class="blatt reihe">
+			<div class="spalte-links"><div class="kapitel" aria-hidden="true"><span class="nr">04</span><span class="titel">Betreuung</span><span class="strich"></span></div></div>
+			<div class="haupt">
+				<p class="mono stempelfarbe">Kampagnenaufbau und Betreuung · Preise netto</p>
+				<h2 class="kopf">Was kostet die Betreuung?</h2>
+				<p class="vorspann">Sie zahlen einen festen Betrag im Monat. Eine Provision auf Ihr Werbebudget nehme ich nicht. So verdiene ich nichts daran, wenn Sie mehr ausgeben.</p>
+				<div class="protokoll posten perf-scope-list" aria-label="Preise für Kampagnenaufbau und Betreuung">
+					<div class="z"><span data-chip-tone="bau">Aufbau</span><b><?php echo esc_html( $campaign_price['setup'] ); ?> einmalig je Kanal: Kontostruktur, Kampagnen, Anzeigen und Anschluss an die geprüfte Messung</b></div>
+					<div class="z"><span data-chip-tone="vertrieb">Ein Kanal</span><b><?php echo esc_html( $campaign_price['care_one'] ); ?> im Monat: Google Ads oder Meta, mit laufender Steuerung, Anzeigentests und Monatsbericht</b></div>
+					<div class="z"><span data-chip-tone="vertrieb">Zwei Kanäle</span><b><?php echo esc_html( $campaign_price['care_two'] ); ?> im Monat: Google Ads und Meta zusammen, mit einem gemeinsamen Bericht</b></div>
+				</div>
+				<p class="vorspann">Ich empfehle mindestens <?php echo esc_html( $campaign_price['min_budget'] ); ?> Werbebudget im Monat. Ist Ihr Budget kleiner, sind Messung und Landingpage meist der bessere erste Schritt.</p>
+			</div>
+			<aside class="marg"><p class="note"><span class="label">Werbebudget</span>Das Budget zahlen Sie direkt an Google oder Meta. Die Werbekonten laufen auf Ihren Namen.</p></aside>
+		</div>
+	</section>
+
 	<section id="beleg" data-track-section="perf_proof">
 		<div class="blatt reihe">
-			<div class="spalte-links"><div class="kapitel" aria-hidden="true"><span class="nr">04</span><span class="titel">Beleg</span><span class="strich"></span></div></div>
+			<div class="spalte-links"><div class="kapitel" aria-hidden="true"><span class="nr">05</span><span class="titel">Beleg</span><span class="strich"></span></div></div>
 			<div class="haupt">
 				<p class="mono stempelfarbe">Dokumentierter Fall</p>
 				<h2 class="kopf">Der Hebel lag vor der Kampagne.</h2>
@@ -284,7 +303,7 @@ get_header();
 
 	<section id="agenturen" data-track-section="perf_agencies">
 		<div class="blatt reihe">
-			<div class="spalte-links"><div class="kapitel" aria-hidden="true"><span class="nr">05</span><span class="titel">Agenturen</span><span class="strich"></span></div></div>
+			<div class="spalte-links"><div class="kapitel" aria-hidden="true"><span class="nr">06</span><span class="titel">Agenturen</span><span class="strich"></span></div></div>
 			<div class="haupt">
 				<p class="mono stempelfarbe">Für Performance-Agenturen</p>
 				<h2 class="kopf">Die Kampagnen laufen bei Ihnen. Messung und Landingpage fehlen im Team?</h2>
@@ -300,7 +319,7 @@ get_header();
 	<?php if ( ! empty( $faq_items ) ) : ?>
 		<section id="fragen" data-track-section="perf_faq">
 			<div class="blatt reihe">
-				<div class="spalte-links"><div class="kapitel" aria-hidden="true"><span class="nr">06</span><span class="titel">Fragen</span><span class="strich"></span></div></div>
+				<div class="spalte-links"><div class="kapitel" aria-hidden="true"><span class="nr">07</span><span class="titel">Fragen</span><span class="strich"></span></div></div>
 				<div class="haupt">
 					<p class="mono stempelfarbe">Vor der Beauftragung</p>
 					<h2 class="kopf leise">Häufige Fragen zum Performance Marketing.</h2>

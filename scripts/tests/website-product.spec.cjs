@@ -314,7 +314,7 @@ test('product -> contact -> REST -> CRM keeps typed scope and recalculates serve
   await expect(page.locator('[name="kurz"]')).toHaveValue('0');
   await expect(page.locator('[name="standard"]')).toHaveValue('2');
   await expect(page.locator('[name="leistung"]')).toHaveValue('2');
-  await expect(page.locator('[data-website-scope]')).toContainText('5 Seiten · Relaunch · Tracking dazu · 7.495 € netto · mindestens ' + workingDays(14));
+  await expect(page.locator('[data-website-scope]')).toContainText('5 Seiten · Relaunch · Tracking dazu · 7.895 € netto · mindestens ' + workingDays(14));
 
   let response;
   await page.route('**/wp-json/nexus/v1/contact-request', async route => {
@@ -350,7 +350,7 @@ test('product -> contact -> REST -> CRM keeps typed scope and recalculates serve
   expect(meta._nexus_contact_website_preparation_days).toBe(2.5);
   expect(meta._nexus_contact_website_implementation_days).toBe(11);
   expect(meta._nexus_contact_website_duration_open).toBe(1);
-  expect(meta._nexus_contact_website_price).toBe(7495);
+  expect(meta._nexus_contact_website_price).toBe(7895);
   expect(meta._nexus_contact_website_relaunch_price).toBe(995);
   expect(meta._nexus_contact_website_page_price).toBe(1780);
   expect(meta._nexus_contact_website_text_price).toBe(0);
@@ -358,7 +358,7 @@ test('product -> contact -> REST -> CRM keeps typed scope and recalculates serve
 
   expect(response.mails).toHaveLength(2);
   for (const mail of response.mails) {
-    expect(mail.body).toContain('7.495');
+    expect(mail.body).toContain('7.895');
     expect(mail.body).toContain('5 × 199 € = 995 €');
     expect(mail.body).toContain('Freigegebene Texte vorhanden');
     expect(mail.body).toContain('CRM-Anbindung Standard');
