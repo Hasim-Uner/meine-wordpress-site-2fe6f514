@@ -30,7 +30,7 @@
   Bezeichnung und Kanonpreis (Abstand `--s1`) auf `#marktcheck`, nicht sticky,
   höchstens 56 px; unter 561 px als gefüllter Button (44 px).
   Sofortkontakt steht im Seiteninhalt. Die Tür ist kontextabhängig (Matrix in
-  `docs/architecture/CONVERSION_ROUTING.md`): Projekt anfragen (ohne Betrag),
+  `docs/architecture/conversion-routing/header-footer.md`): Projekt anfragen (ohne Betrag),
   Tracking anfragen („ab“ Messung-Setup), Test-Sprint anfragen, Marktcheck
   (bezahlt) oder Sofortkontakt; Beträge kommen aus dem Kanon. Quelle der
   Punkte ist `hu_get_site_header_navigation_contract()` in

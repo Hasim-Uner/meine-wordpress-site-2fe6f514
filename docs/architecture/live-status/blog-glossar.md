@@ -82,7 +82,7 @@ Abbildungen (Kette, schematisches Vorher/Nachher), FAQ-Schema mit sechs
 Fragen, Titelbild und og:image `website-relaunch-hero-v2.png` in voller
 Größe über das Feld „Open Graph Bild“. Kontextbrücke und Abschluss führen in
 die Projektanfrage mit Fokus `relaunch` bzw. in die Ersteinschätzung
-(`docs/architecture/CONVERSION_ROUTING.md`).
+(`docs/architecture/conversion-routing/artikel.md`).
 
 ## `/wordpress-wartung-kosten/`
 

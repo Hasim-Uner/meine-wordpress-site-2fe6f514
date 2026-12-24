@@ -7,7 +7,7 @@ Die Themenwahl zeigt sechs Vorhaben sowie Links für SEO und Agenturen.
 Je nach Thema reicht ein Klick auf die passende Antwort oder eine eigene
 Beschreibung. Der Name ist optional. `?kurzfrage=1` öffnet direkt das
 Kurzformular für eine allgemeine Frage. Alte `?focus=`/`?type=`-Links
-wählen die passende Option vor (Mapping in `CONVERSION_ROUTING.md`, „Kontakt:
+wählen die passende Option vor (Mapping in `conversion-routing/kontakt.md`, „Kontakt:
 sechs Vorhaben“). Fallstudie: Messgerät führt primär zum Marktcheck,
 sekundär zur Anfragestrecke; CRM-Preis ohne „wie in diesem Fall“.
 Website- und Landingpage-Seite zeigen im Fußregister keinen Agenturweg.

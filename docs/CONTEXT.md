@@ -4,8 +4,9 @@ Scope: durable documentation under `docs/`.
 
 ## Durable Docs
 
-- `docs/architecture/`: system map, contracts and live status (`LIVE_STATUS.md` is the
-  index, one file per topic in `live-status/`)
+- `docs/architecture/`: system map, contracts and live status. `LIVE_STATUS.md` and
+  `CONVERSION_ROUTING.md` are entry points; details sit in `live-status/` and
+  `conversion-routing/`, one file per topic
 - `docs/systems/`: operating docs for real systems
 - `docs/decisions/`: durable decisions
 - `docs/seo/` and `docs/ux/`: stable guidance

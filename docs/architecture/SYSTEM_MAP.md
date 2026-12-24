@@ -70,7 +70,7 @@ Kritische Dateien:
   der Homepage das Fußregister. Globale Kopf-/Fuß-Templates bleiben unverändert.
 - Herkunft und Besuchsprotokoll bleiben ausschließlich im Browser; E3-Zahlen
   und der erreichte Projektmonat kommen aus `inc/canon/e3-proof-canon.php`.
-  Details: `CONVERSION_ROUTING.md` und `../decisions/homepage-freelancer-konsolidierung.md`.
+  Details: `conversion-routing/startseite.md` und `../decisions/homepage-freelancer-konsolidierung.md`.
 
 ### Konsolidierter Solar-Bereich (2026-10-14, Repository)
 
