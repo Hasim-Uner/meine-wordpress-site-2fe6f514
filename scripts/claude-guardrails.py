@@ -24,7 +24,7 @@ DEPLOY_WRITE = re.compile(
     r'(\bsed\s+(-\S*\s+)*-i|\bperl\s+-\S*i|\btee\b|\bmv\b|\bcp\b|\brm\b|>{1,2}\s*\S*deploy\.yml)')
 LINTS = (
     ('lint:architecture', ['bash', 'scripts/validate-architecture.sh']),
-    ('lint:php', ['bash', '-c', "find blocksy-child -name '*.php' -print0 | xargs -0 -n1 php -l"]),
+    ('lint:php', ['bash', '-c', "find blocksy-child -name '*.php' -print0 | xargs -0 -n1 -P4 php -l"]),
 )
 
 

@@ -102,6 +102,22 @@ class LineReferenceTests(unittest.TestCase):
         self.assertTrue(all('goes stale' in e for e in errors))
 
 
+class ThemeFileTests(unittest.TestCase):
+    def test_deleted_theme_file_in_a_skill_script_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scripts = root / 'agents/skills' / 'alpha/scripts'
+            tests = root / 'agents/skills' / 'alpha/tests'
+            for folder in (scripts, tests, root / 'blocksy-child/inc'):
+                folder.mkdir(parents=True)
+            (root / 'blocksy-child/inc/kept.php').write_text('<?php\n')
+            (scripts / 'check.py').write_text('A = "blocksy-child/inc/kept.php"\nB = "blocksy-child/inc/gone.php"\n')
+            (tests / 'test_check.py').write_text('C = "blocksy-child/inc/invented.php"\n')
+            errors = validator.missing_theme_files(root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn('blocksy-child/inc/gone.php', errors[0])
+
+
 class RepositoryTests(unittest.TestCase):
     def test_current_tree_has_no_specialist_handoffs(self):
         primary = [s for s in (ROOT / 'agents/skills/PRIMARY_SKILLS.txt').read_text().splitlines()

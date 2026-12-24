@@ -59,6 +59,24 @@ def line_references(path, root=ROOT):
             if any((base / target).is_file() for base in bases)]
 
 
+THEME_PATH = re.compile(r'(?<![\w./-])blocksy-child/[\w./-]+\.(?:php|css|js)\b')
+
+
+def missing_theme_files(root=ROOT):
+    """Skills and their scripts must not name theme files that no longer exist."""
+    errors = []
+    for path in sorted((root / 'agents/skills').rglob('*')):
+        relative = path.relative_to(root)
+        # Tests use invented files; the vendored web guides know no theme.
+        if (path.suffix not in {'.md', '.py', '.sh'} or 'tests' in relative.parts
+                or 'modern-web-guidance' in relative.parts):
+            continue
+        errors += [f'{relative}: names missing theme file {target}'
+                   for target in sorted(set(THEME_PATH.findall(path.read_text(errors='ignore'))))
+                   if not (root / target).is_file()]
+    return errors
+
+
 def document_errors(path, root=ROOT):
     return broken_links(path, root) + line_references(path, root)
 
@@ -182,6 +200,7 @@ def main():
     if result.returncode:
         errors.append('benchmark contract validation failed')
     errors.extend(internal_errors)
+    errors.extend(missing_theme_files())
     for error in errors:
         print(f'FAIL {error}', file=sys.stderr)
     print(f'{len(primary)} public entrypoints, {total} bytes, {len(errors)} failures. '

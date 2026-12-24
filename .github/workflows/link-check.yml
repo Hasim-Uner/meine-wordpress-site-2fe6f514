@@ -2,8 +2,14 @@ name: Links prüfen
 
 # Links vor dem Merge oder bei Bedarf manuell prüfen.
 on:
-  pull_request: # Bei jedem Pull Request
+  pull_request: # Nur wenn sich geprüfte Dateien ändern
+    paths: ['**/*.md', '**/*.html', '.github/workflows/link-check.yml']
   workflow_dispatch: # Erlaubt manuelles Starten per Klick
+
+# Ein neuer Push ersetzt den laufenden Lauf desselben Pull Requests.
+concurrency:
+  group: links-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   link-checker:

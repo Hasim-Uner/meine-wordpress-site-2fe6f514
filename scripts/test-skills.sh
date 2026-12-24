@@ -11,21 +11,28 @@ for dependency in python3 php rg; do
     exit 127
   fi
 done
-log_file="$(mktemp "${TMPDIR:-/tmp}/skill-tests.XXXXXX")"
-trap 'rm -f "$log_file"' EXIT
 shopt -s nullglob
 suites=(agents/skills/*/tests/*.sh)
 if [[ ${#suites[@]} -eq 0 ]]; then
   echo 'FAIL: no skill test suites discovered' >&2
   exit 1
 fi
+log_dir="$(mktemp -d "${TMPDIR:-/tmp}/skill-tests.XXXXXX")"
+trap 'rm -rf "$log_dir"' EXIT
+# Suites work in their own temporary directories, so they can run side by side.
+# A suite passes only if its marker file exists afterwards.
+printf '%s\0' "${suites[@]}" | LOG_DIR="$log_dir" xargs -0 -n1 -P4 bash -c '
+  name="${1//\//_}"
+  if bash "$1" >"$LOG_DIR/$name.log" 2>&1; then touch "$LOG_DIR/$name.ok"; fi
+' _ || true
 failures=0
 for suite in "${suites[@]}"; do
-  if bash "$suite" >"$log_file" 2>&1; then
+  name="${suite//\//_}"
+  if [[ -f "$log_dir/$name.ok" ]]; then
     printf 'PASS %s\n' "$suite"
   else
     printf 'FAIL %s\n' "$suite" >&2
-    cat "$log_file" >&2
+    cat "$log_dir/$name.log" >&2 2>/dev/null || echo 'suite did not start' >&2
     failures=$((failures + 1))
   fi
 done

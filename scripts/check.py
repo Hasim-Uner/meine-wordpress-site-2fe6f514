@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Select and run the same repository checks locally and in CI (stdlib only)."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
 from pathlib import Path
@@ -13,6 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DOC_ROOTS = ('docs/', 'content/', 'seo-research/')
 DOC_SUFFIXES = {'.md', '.txt', '.csv', '.json', '.svg', '.png', '.jpg', '.webp', '.pdf'}
 AGENT_ROOTS = ('agents/skills/', '.agents/skills/', '.claude/skills/')
+# Run alone, after the rest: they assert on timing, use every core, or (theme-header)
+# read the result of theme-build.
+EXCLUSIVE = {'forms', 'navigation-ui', 'php-analysis', 'theme-header'}
+FAILURE_LINES = 60
 AGENT_FILES = {'AGENTS.md', 'CLAUDE.md', '.claudeignore', '.claude/settings.json'}
 
 
@@ -95,7 +100,8 @@ def checks(plan, base, head, skip_browser=False, skip_analysis=False):
     diff_refs = [base, head]
     result = [
         ('architecture', ['bash', 'scripts/validate-architecture.sh']),
-        ('php-syntax', ['bash', '-c', "find blocksy-child -name '*.php' -print0 | xargs -0 -n1 php -l"]),
+        ('php-syntax', ['bash', '-c', "find blocksy-child -name '*.php' -print0 | xargs -0 -n1 -P4 php -l"]),
+        ('context-budget', ['python3', 'scripts/context-budget.py']),
         ('skill-contracts', ['python3', 'scripts/validate-skills.py']),
         ('check-selection', ['python3', '-m', 'unittest', 'discover', '-s', 'scripts/tests', '-p', 'test_check*.py']),
         ('canon', ['bash', 'scripts/canon-guard.sh']),
@@ -135,35 +141,56 @@ def checks(plan, base, head, skip_browser=False, skip_analysis=False):
         result.extend(runtime_checks)
     return result
 
+
+def run_check(name, command, log_dir, root, env):
+    started = time.monotonic()
+    log_path = log_dir / (name + '.log')
+    try:
+        with log_path.open('w') as log:
+            status = subprocess.run(command, cwd=root, stdout=log, stderr=subprocess.STDOUT,
+                                    env={**env, 'PYTHONDONTWRITEBYTECODE': '1'}).returncode
+    except OSError as exc:
+        log_path.write_text(str(exc) + '\n')
+        status = 127
+    return name, status, time.monotonic() - started, log_path
+
+
+def report_check(name, status, seconds, log_path):
+    print(f"{'FAIL' if status else 'PASS'} {name} ({seconds:.1f}s)", flush=True)
+    if not status:
+        return
+    text = log_path.read_text(errors='replace')
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        print(f'::group::{name} failure\n{text}\n::endgroup::', flush=True)
+        return
+    # The log stays on disk; the end of it names the cause in nearly every check.
+    lines = text.splitlines()
+    if len(lines) > FAILURE_LINES:
+        print(f'… {len(lines) - FAILURE_LINES} earlier lines: {log_path}')
+    print('\n'.join(lines[-FAILURE_LINES:]), flush=True)
+
+
 def run_checks(selected, root=ROOT, env=None):
-    """Keep success output small, retain complete logs, and propagate any failure."""
+    """Run independent checks in parallel, keep output small, propagate any failure."""
     check_env = dict(os.environ if env is None else env)
     log_dir = (root / check_env['CHECK_LOG_DIR'] if check_env.get('CHECK_LOG_DIR')
                else Path(tempfile.mkdtemp(prefix='repo-check-')))
     log_dir.mkdir(parents=True, exist_ok=True)
     print(f'Logs: {log_dir}', flush=True)
     failures = 0
+    with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+        jobs = [pool.submit(run_check, name, command, log_dir, root, check_env)
+                for name, command in selected if name not in EXCLUSIVE]
+        for job in as_completed(jobs):
+            result = job.result()
+            report_check(*result)
+            failures += bool(result[1])
     for name, command in selected:
-        started = time.monotonic()
-        print(f'RUN  {name}', flush=True)
-        log_path = log_dir / (name + '.log')
-        try:
-            with log_path.open('w') as log:
-                result = subprocess.run(command, cwd=root, stdout=log, stderr=subprocess.STDOUT,
-                                        env={**check_env, 'PYTHONDONTWRITEBYTECODE': '1'})
-            status = result.returncode
-        except OSError as exc:
-            log_path.write_text(str(exc) + '\n')
-            status = 127
-        label = 'FAIL' if status else 'PASS'
-        print(f'{label} {name} ({time.monotonic() - started:.1f}s)', flush=True)
-        if status:
-            failures += 1
-            if os.environ.get('GITHUB_ACTIONS') == 'true':
-                print(f'::group::{name} failure', flush=True)
-            print(log_path.read_text(errors='replace'), flush=True)
-            if os.environ.get('GITHUB_ACTIONS') == 'true':
-                print('::endgroup::', flush=True)
+        if name in EXCLUSIVE:
+            print(f'RUN  {name}', flush=True)
+            result = run_check(name, command, log_dir, root, check_env)
+            report_check(*result)
+            failures += bool(result[1])
     print(f'{len(selected)} checks, {failures} failures. Logs: {log_dir}', flush=True)
     return 1 if failures else 0
 
