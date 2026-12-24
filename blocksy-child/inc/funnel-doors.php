@@ -18,7 +18,7 @@
  * haengt nur Anker an. Die Tracking-Actions des Kopfs sind eigene Werte
  * (`nav_header_door_*`); `nav_header_project` bleibt unveraendert.
  *
- * Doku: docs/architecture/CONVERSION_ROUTING.md (Header, Footer).
+ * Doku: docs/architecture/conversion-routing/header-footer.md.
  *
  * @package Blocksy_Child
  */
@@ -416,7 +416,7 @@ function hu_footer_shows_register() {
  *         whitelabel, energy oder ''.
  *
  * Reihenfolge der Pruefung ist die Tuerenmatrix in
- * docs/architecture/CONVERSION_ROUTING.md. White-Label steht vor der
+ * docs/architecture/conversion-routing/header-footer.md. White-Label steht vor der
  * Fallstudie, weil nexus_is_results_context() die Agenturseite einschliesst.
  *
  * @return array{mode: string, door: string|null, route: string}

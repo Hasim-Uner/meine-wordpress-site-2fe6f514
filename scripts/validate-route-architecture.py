@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 THEME = ROOT / "blocksy-child"
-HELPERS = THEME / "inc" / "helpers.php"
+INC = THEME / "inc"
 SEO_META = THEME / "inc" / "seo-meta.php"
 
 failures = []
@@ -47,10 +47,11 @@ def quoted_slugs(body):
     return [value.strip("/") for value in values if value.strip("/")]
 
 
-helpers = HELPERS.read_text(encoding="utf-8")
+provisioning = (INC / "helpers-provisioning.php").read_text(encoding="utf-8")
+redirects = (INC / "helpers-redirects.php").read_text(encoding="utf-8")
 seo = SEO_META.read_text(encoding="utf-8")
 
-provisioned_body = function_body(helpers, "nexus_get_provisioned_pages")
+provisioned_body = function_body(provisioning, "nexus_get_provisioned_pages")
 entries = re.findall(
     r"'slug'\s*=>\s*'([^']+)'.*?'template'\s*=>\s*'([^']+)'",
     provisioned_body,
@@ -92,8 +93,8 @@ for slug, template in entries:
 
 noindex = set(quoted_slugs(function_body(seo, "hu_get_noindex_follow_slugs")))
 noindex |= set(quoted_slugs(function_body(seo, "hu_get_noindex_nofollow_slugs")))
-retired = set(quoted_slugs(function_body(helpers, "nexus_get_retired_gone_paths")))
-legacy_redirect_body = function_body(helpers, "nexus_get_legacy_offer_redirect_map")
+retired = set(quoted_slugs(function_body(redirects, "nexus_get_retired_gone_paths")))
+legacy_redirect_body = function_body(redirects, "nexus_get_legacy_offer_redirect_map")
 legacy_redirects = {
     value.strip("/")
     for value in re.findall(r"['\"](/[^'\"]+/)['\"]\s*=>", legacy_redirect_body)
@@ -134,7 +135,7 @@ required_lock_symbols = [
     "nexus_route_pages_ensure_due",
 ]
 for symbol in required_lock_symbols:
-    if f"function {symbol}" not in helpers:
+    if f"function {symbol}" not in provisioning:
         fail(f"missing provisioning lock symbol: {symbol}")
     else:
         ok(f"provisioning lock symbol present: {symbol}")

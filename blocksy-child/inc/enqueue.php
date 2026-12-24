@@ -951,26 +951,6 @@ function hu_mark_script_for_defer( $handle ) {
 }
 
 /**
- * Helper: Enqueue a JS module file with environment-aware cache busting.
- *
- * @param string $handle Script handle.
- * @param string $file   Filename inside assets/js/.
- * @param array  $deps   Dependencies.
- * @return void
- */
-function hu_enqueue_module_js( $handle, $file, $deps = [] ) {
-	global $hu_module_script_handles;
-
-	hu_enqueue_js( $handle, $file, $deps );
-
-	if ( ! is_array( $hu_module_script_handles ) ) {
-		$hu_module_script_handles = [];
-	}
-
-	$hu_module_script_handles[] = $handle;
-}
-
-/**
  * Print selected script handles as ES modules.
  *
  * @param string $tag    Original script tag.

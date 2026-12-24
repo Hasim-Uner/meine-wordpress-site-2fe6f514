@@ -12,17 +12,17 @@ Stand: 2026-10-21. Diese Karte beschreibt Systemgrenzen und Abhängigkeiten nach
 | Anfrage-Monitor | Wöchentlicher Echtweg-Test (montags) des Kontaktformulars mit öffentlicher Ampel; Beleg für das Wartungsangebot | `blocksy-child/inc/anfrage-monitor.php`, `page-anfrage-monitor.php`, `assets/css/anfrage-monitor.css`, Marker in `inc/contact-page.php`, `inc/crm.php`, `inc/crm-sales/sync.php`, `inc/inquiry-events.php`; Runner `scripts/monitor/anfrage_monitor.py`, `.github/workflows/anfrage-monitor.yml`; Briefing `docs/briefings/anfrage-monitor/` | Runner GitHub Actions (montags, nur `main`): Browser-Testanfrage mit `monitor_token`/`monitor_run_id`, Postfachprüfung per IMAP (Infomaniak, nur Betreffzeilen, lesend), Meldung an `POST /nexus/v1/monitor/result` mit Bearer; GitHub-Secrets `HU_MONITOR_TOKEN`, `MONITOR_IMAP_USER`, `MONITOR_IMAP_PASSWORD`; `GET /nexus/v1/monitor/status` öffentlich | aus ohne `HU_MONITOR_TOKEN` (wp-config, ≥ 32 Zeichen); Testanfragen archiviert, nie Verkaufschance, Ereignis `monitor_test` statt `anfrage_gesendet` |
 | Crawl- und KI-Signale | textbasierte Discovery- und Crawl-Signale für Search- und KI-Crawler; `llms.txt` ist der kompakte Routen- und Positionierungsindex fuer Agenten | `blocksy-child/inc/robots-txt.php`, `blocksy-child/inc/llms-txt.php`, `llms.txt` | Search-/KI-Crawler, native WordPress-Sitemap | repo-seitig live |
 | Website-Kalkulation für Browser-Agenten | WebMCP-Werkzeug `calculate_website_quote` für unverbindlichen Preis, Produktionszeit und Anfragelink | `blocksy-child/assets/js/anfrage-website.js`, `blocksy-child/inc/canon/pricing-canon.php` | experimentelles `document.modelContext`; PHP-gerenderte Preisregeln; bestehende Kontaktstrecke | im Repo implementiert; Livegang ausstehend; rein lokale Berechnung, keine Speicherung oder Anfrageübermittlung |
-| Growth-Audit-Legacypfad | keine eigene UI mehr; geschützte Audit-Einstiege führen per 301 zum Marktcheck, alte Tools liefern 410 | `blocksy-child/inc/system-diagnose-page.php`, `blocksy-child/inc/helpers.php`, `docs/systems/audit-funnel.md` | WordPress | öffentlich retired; nur Redirect-/Kompatibilitätsvertrag |
-| Nexus CRM & Blog Notify | gemeinsames CRM für Projekt-, White-Label- und Marktcheck-Anfragen mit Sales-Pipeline, Aktivitätsverlauf, Herkunft und Antwortfrist-Wächter, plus DOI- und Artikel-Mail-Logik | `blocksy-child/inc/crm.php`, `blocksy-child/inc/crm-sales/`, `blocksy-child/inc/contact-page.php`, `blocksy-child/inc/whitelabel-request.php`, `blocksy-child/inc/review-crm.php`, `blocksy-child/inc/blog-notify.php`, `docs/systems/nexus-crm-sales.md`, `docs/systems/blog-notify.md` | WordPress CPT/Meta, WordPress REST, wp_mail, Brevo, WP-Cron | repo-seitig live; `analysis-submit` (`inc/analysis-intake.php`) standardmäßig abgeschaltet |
+| Growth-Audit-Legacypfad | keine eigene UI mehr; geschützte Audit-Einstiege führen per 301 zum Marktcheck, alte Tools liefern 410 | `blocksy-child/inc/system-diagnose-page.php`, `blocksy-child/inc/helpers-redirects.php`, `docs/systems/audit-funnel.md` | WordPress | öffentlich retired; nur Redirect-/Kompatibilitätsvertrag |
+| Nexus CRM & Blog Notify | gemeinsames CRM für Projekt-, White-Label- und Marktcheck-Anfragen mit Sales-Pipeline, Aktivitätsverlauf, Herkunft und Antwortfrist-Wächter, plus DOI- und Artikel-Mail-Logik | `blocksy-child/inc/crm.php`, `blocksy-child/inc/crm-sales/`, `blocksy-child/inc/contact-page.php`, `blocksy-child/inc/whitelabel-request.php`, `blocksy-child/inc/review-crm.php` (Module `review-crm-*.php`), `blocksy-child/inc/blog-notify.php`, `docs/systems/nexus-crm-sales.md`, `docs/systems/blog-notify.md` | WordPress CPT/Meta, WordPress REST, wp_mail, Brevo, WP-Cron | repo-seitig live; `analysis-submit` (`inc/analysis-intake.php`) standardmäßig abgeschaltet |
 | SEO-Ausgabe und IndexNow | SEO-Metadaten, strukturierte Daten, Sitemap, robots.txt und Benachrichtigung bei Änderungen | `blocksy-child/inc/seo-meta.php`, `blocksy-child/inc/org-schema.php`, `blocksy-child/inc/sitemap.php`, `blocksy-child/inc/robots-txt.php`, `blocksy-child/inc/seo-cockpit/seo-cockpit-indexnow.php` | Theme-SEO-Felder, native WordPress-Sitemap, IndexNow | Search-Console-Berichte gehen ins externe Dashboard. [Details](../systems/seo-cockpit.md) |
 | Messung | `data-track-*`-Hooks, cookiefreie Anfrage-Herkunft im CRM, SEO-/Schema-Layer | `blocksy-child/assets/js/nexus-core.js`, `blocksy-child/inc/crm.php`, `blocksy-child/inc/seo-meta.php`, `blocksy-child/inc/org-schema.php`, Templates mit `data-track-*` | Koko Analytics (Plugin), Google Search Console | live; kein GTM, GA4 oder Pixel auf dieser Website |
 | CTA- und Leadflow | CTA-Hierarchie vom ersten Besuch bis zur Diagnose, Folgeeinordnung und Qualifizierung | `blocksy-child/inc/shortcodes.php`, `blocksy-child/template-parts/footer-cta.php`, `blocksy-child/template-parts/trust-section.php`, Service-Templates | WordPress-Editor, Audit-Funnel, Cal.com, CRM | live |
-| Technisches SEO für WordPress | Befund, vereinbarte Korrektur und technische Abnahme als eigener Leistungseinstieg | `blocksy-child/page-technisches-seo-wordpress.php`, `blocksy-child/assets/css/technisches-seo.css`, `blocksy-child/page-seo-cornerstone.php`, `blocksy-child/inc/commercial-routing.php`, `blocksy-child/inc/helpers.php`, `blocksy-child/inc/contact-page.php`, `blocksy-child/inc/seo-meta.php`, `blocksy-child/inc/org-schema.php` | native Seiten-Provisionierung, bestehender Kontakt-/CRM-Vertrag mit SEO-Fokus | Paket 4: Repo-Stand, Live-Abnahme ausstehend |
-| WordPress-Übernahme | vorhandenen Check und anschließende Weiterentwicklung als eigenen Einstieg erklären | `blocksy-child/page-wordpress-website-uebernehmen.php`, `blocksy-child/assets/css/wordpress-uebernahme.css`, `blocksy-child/inc/canon/pricing-canon.php`, `blocksy-child/inc/helpers.php`, `blocksy-child/inc/commercial-routing.php`, `blocksy-child/inc/contact-page.php`, `blocksy-child/inc/seo-meta.php`, `blocksy-child/inc/org-schema.php` | Referenzkanon, native Seiten-Provisionierung, bestehender Kontakt-REST-Endpunkt, CRM und Mails | Paket 3: Repo-Stand, Live-Abnahme ausstehend |
+| Technisches SEO für WordPress | Befund, vereinbarte Korrektur und technische Abnahme als eigener Leistungseinstieg | `blocksy-child/page-technisches-seo-wordpress.php`, `blocksy-child/assets/css/technisches-seo.css`, `blocksy-child/page-seo-cornerstone.php`, `blocksy-child/inc/commercial-routing.php`, `blocksy-child/inc/helpers-provisioning.php`, `blocksy-child/inc/contact-page.php`, `blocksy-child/inc/seo-meta.php`, `blocksy-child/inc/org-schema.php` | native Seiten-Provisionierung, bestehender Kontakt-/CRM-Vertrag mit SEO-Fokus | Paket 4: Repo-Stand, Live-Abnahme ausstehend |
+| WordPress-Übernahme | vorhandenen Check und anschließende Weiterentwicklung als eigenen Einstieg erklären | `blocksy-child/page-wordpress-website-uebernehmen.php`, `blocksy-child/assets/css/wordpress-uebernahme.css`, `blocksy-child/inc/canon/pricing-canon.php`, `blocksy-child/inc/helpers-provisioning.php`, `blocksy-child/inc/commercial-routing.php`, `blocksy-child/inc/contact-page.php`, `blocksy-child/inc/seo-meta.php`, `blocksy-child/inc/org-schema.php` | Referenzkanon, native Seiten-Provisionierung, bestehender Kontakt-REST-Endpunkt, CRM und Mails | Paket 3: Repo-Stand, Live-Abnahme ausstehend |
 | Public Proof Layer | zentraler öffentlicher Proof- und Vokabular-Layer für kaufnahe Seiten, neue Referenzübersicht aus vorhandenem Projektkanon | `blocksy-child/inc/canon/reference-canon.php`, `blocksy-child/page-referenzen.php`, `blocksy-child/inc/helpers.php`, `blocksy-child/inc/shortcodes.php`, `blocksy-child/front-page.php`, `blocksy-child/page-wordpress-agentur.php`, `blocksy-child/page-kontakt.php`, `blocksy-child/inc/contact-page.php` | WordPress-Editor, öffentliche Cases und Profile | live |
 | Content- und SEO-System | Blog, Kategorie-Archive, Cornerstone-Content, Glossar-Registry und interne Verlinkung | `blocksy-child/home.php`, `blocksy-child/category.php`, `blocksy-child/single.php`, `blocksy-child/template-parts/post-title-visual.php`, `blocksy-child/page-seo-cornerstone.php`, `blocksy-child/inc/glossary/`, `blocksy-child/inc/blog-provider-posts.php`, `content/blog-drafts/` | WordPress-Editor, einmalige Theme-Seeds | live plus Ausbau |
 | Client Portal | Kunden-Cockpit mit Login, Upload und optionalen Nutzer-Metadaten für Ressourcen, KPI und Roadmap | `blocksy-child/template-portal.php`, `blocksy-child/inc/client-portal.php`, `blocksy-child/inc/snippets.php` | WordPress-User-System, User Meta, Media Library | live; keine Mock-Daten mehr, Empty-State ohne gepflegtes `nexus_client_portal`; Pflege im Benutzerprofil |
-| Marktcheck / System-Diagnose-Legacy | aktiver B2B-System-Intake auf der Solar-Landingpage; frühere System-Diagnose-Route bleibt als Redirect erhalten | `blocksy-child/page-solar-waermepumpen-leadgenerierung.php`, `blocksy-child/assets/js/solar-leadgenerierung-solara.js`, `blocksy-child/assets/js/solar-marketcheck-compact.js`, `blocksy-child/inc/system-diagnose-page.php`, `blocksy-child/inc/review-crm.php` | WordPress, Audit-CRM, Brevo/wp_mail, Cal.com | System-Intake aktiv über `/wp-json/nexus/v1/audit-request` mit Contract `2026-05-26.audit-request.v1`, Trace-ID und strukturierten Fehlern; `/system-diagnose/`, `/readiness-diagnose/` und `/anfrage/` als Legacy-Redirects |
+| Marktcheck / System-Diagnose-Legacy | aktiver B2B-System-Intake auf der Solar-Landingpage; frühere System-Diagnose-Route bleibt als Redirect erhalten | `blocksy-child/page-solar-waermepumpen-leadgenerierung.php`, `blocksy-child/assets/js/solar-leadgenerierung-solara.js`, `blocksy-child/assets/js/solar-marketcheck-compact.js`, `blocksy-child/inc/system-diagnose-page.php`, `blocksy-child/inc/review-crm.php` (Module `review-crm-*.php`) | WordPress, Audit-CRM, Brevo/wp_mail, Cal.com | System-Intake aktiv über `/wp-json/nexus/v1/audit-request` mit Contract `2026-05-26.audit-request.v1`, Trace-ID und strukturierten Fehlern; `/system-diagnose/`, `/readiness-diagnose/` und `/anfrage/` als Legacy-Redirects |
 | Agenten- und Skill-System | Kontext, Guardrails und wiederholbare Skills; konkrete public Routes werden an `llms.txt` delegiert | `AGENTS.md`, `agents/skills/`, `llms.txt` | keine direkte Laufzeitabhaengigkeit | aktiv verdichtet |
 
 ## Website
@@ -56,7 +56,7 @@ Kritische Dateien:
 
 - `/` ist Marke und Freelancer-Money-Page. `hu_get_commercial_route_map()`
   liefert für `home` und `freelancer` dieselbe URL. Spezialfunnel bleiben getrennt.
-- `inc/helpers.php` leitet den früheren Freelancer-Pfad und alte Seiten-ID-/
+- `inc/helpers-redirects.php` leitet den früheren Freelancer-Pfad und alte Seiten-ID-/
   Template-Einstiege mit 301 nach `/` um; Routingparameter werden entfernt,
   Kampagnenparameter erhalten. `inc/seo-meta.php` schließt den alten Slug aus
   der Sitemap aus. Bestehende WordPress-Daten werden nicht gelöscht.
@@ -70,12 +70,12 @@ Kritische Dateien:
   der Homepage das Fußregister. Globale Kopf-/Fuß-Templates bleiben unverändert.
 - Herkunft und Besuchsprotokoll bleiben ausschließlich im Browser; E3-Zahlen
   und der erreichte Projektmonat kommen aus `inc/canon/e3-proof-canon.php`.
-  Details: `CONVERSION_ROUTING.md` und `../decisions/homepage-freelancer-konsolidierung.md`.
+  Details: `conversion-routing/startseite.md` und `../decisions/homepage-freelancer-konsolidierung.md`.
 
 ### Konsolidierter Solar-Bereich (2026-10-14, Repository)
 
 - Fünf wiederholende Fachseiten gehen in Hauptangebot, Kaufvergleich und
-  Kostenleitfaden auf. `inc/helpers.php` hält die direkten 301-Ziele,
+  Kostenleitfaden auf. `inc/helpers-redirects.php` hält die direkten 301-Ziele,
   einschließlich früherer Template- und Seiten-ID-Einstiege.
 - Die Kostenroute verwendet den bestehenden lokalen CPO-Rechner aus
   `inc/cpo-calculator.php` und dessen CSS/JS mit leeren Eingaben. Der Rechner
@@ -273,13 +273,13 @@ Texterstellung je Seitentyp, Tracking und Produktionszeit;
 in allen CTA-URLs. Seit 06.10.2026 gehören die Zähler `kurz`, `standard` und
 `leistung` zum Vertrag; `texte`, `screendesign`, `crm` und `dashboard`
 bleiben Optionen. `page-kontakt.php` übernimmt `focus=website`, Gesamtseiten,
-Seitentypen, Art und Optionen; `contact-page.php` prüft, dass Zähler und
+Seitentypen, Art und Optionen; `contact-page-rest.php` prüft, dass Zähler und
 Gesamtseitenzahl zusammenpassen, und berechnet Preis und Zeit serverseitig neu.
 `crm.php` speichert Dimensionen, Optionen und Umfang; beide Mails nennen ihn.
 `hu_website_calculator_rules()` liefert seit 04.10.2026 Preise und Tagesfaktoren
 als gemeinsame Browser-Konfiguration. `design=basis|vorhanden|neu` und
 `design_layouts` (nur neue Gestaltung, höchstens Seitenzahl) ergänzen den Vertrag.
-Altes `screendesign=1` bleibt kompatibel. `contact-page.php` berechnet Werktage,
+Altes `screendesign=1` bleibt kompatibel. `contact-page-rest.php` berechnet Werktage,
 Vorbereitungs-/Umsetzungstage und Regelversion selbst; Browserwerte werden ignoriert.
 CRM persistiert diese Planung, Gesamt-/Designpreis und die Auswahl des individuellen Dashboard-Zusatzes.
 Das Basis-Daten-Cockpit aus Search Console, gespeicherten Formularanfragen und Top-Landingpages
@@ -289,4 +289,4 @@ offenen Zusatzpreis und zusätzliche Zeit; fertige Designs und CRM benötigen Pr
 Seitentyp- und Teil-Tagesbeiträge stehen im Kanon; Rundung erst nach Addition aller Phasen.
 Die Skripte der Seite senden keine Browser-Ereignisse mehr; gezählt wird
 serverseitig über `inc/inquiry-events.php` (Formular `kontakt`).
-`helpers.php` besitzt FAQ-Copy, `org-schema.php` und Template lesen denselben Satz.
+`helpers-faq.php` besitzt FAQ-Copy, `org-schema.php` und Template lesen denselben Satz.

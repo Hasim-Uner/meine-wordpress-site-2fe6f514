@@ -1,6 +1,6 @@
 <?php
 /**
- * Contract test for page provisioning in blocksy-child/inc/helpers.php:
+ * Contract test for page provisioning in blocksy-child/inc/helpers-provisioning.php:
  * once per deployed revision, cross-request locking, legacy slugs renamed
  * before inserting, templates written only when they differ. Loads the real
  * functions.
@@ -45,12 +45,13 @@ function wp_insert_post( $post ) { log_call( "insert:{$post['post_name']}" ); $i
 function get_post_meta( $id, $key ) { return $GLOBALS['site']['meta'][ $id ][ $key ] ?? ''; }
 function update_post_meta( $id, $key, $value ) { log_call( "template:$value" ); $GLOBALS['site']['meta'][ $id ][ $key ] = $value; }
 
-$source = file_get_contents( __DIR__ . '/../../blocksy-child/inc/helpers.php' );
+$inc    = __DIR__ . '/../../blocksy-child/inc/';
+$source = file_get_contents( $inc . 'helpers.php' ) . file_get_contents( $inc . 'helpers-provisioning.php' );
 foreach ( [ 'nexus_get_page_id', 'nexus_get_deploy_marker_sha', 'nexus_get_route_pages_stamp', 'nexus_get_route_pages_lock_name',
 	'nexus_acquire_route_pages_lock', 'nexus_release_route_pages_lock', 'nexus_route_pages_ensure_due',
 	'nexus_mark_route_pages_ensured', 'nexus_get_provisioned_pages', 'nexus_ensure_provisioned_page', 'nexus_maybe_ensure_provisioned_pages', 'nexus_maybe_ensure_case_study_page' ] as $name ) {
 	if ( ! preg_match( '/^function ' . $name . '\(.*?^}$/ms', $source, $match ) ) {
-		throw new RuntimeException( "missing $name() in helpers.php" );
+		throw new RuntimeException( "missing $name() in helpers.php or helpers-provisioning.php" );
 	}
 	// The due flag is cached per request; strip the static so each case is a fresh request.
 	eval( str_replace( "static \$due = null;\n\n\tif ( null === \$due ) {", "\$due = null;\n\n\tif ( null === \$due ) {", $match[0] ) );

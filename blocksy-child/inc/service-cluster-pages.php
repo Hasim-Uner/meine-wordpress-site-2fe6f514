@@ -22,7 +22,7 @@ function nexus_get_service_cluster_page_data() {
 	}
 
 	// Die Cluster wordpress-seo-hannover, core-web-vitals und conversion-rate-optimization
-	// sind in die Agentur-Page integriert; 301-Redirects sitzen in inc/helpers.php
+	// sind in die Agentur-Page integriert; 301-Redirects sitzen in inc/helpers-redirects.php
 	// (nexus_redirect_legacy_offer_paths). Daten-Arrays wurden hier entfernt, damit
 	// kein verwaister Konfigurations-Ballast in jedem Request initialisiert wird.
 	$pages = [

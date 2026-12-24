@@ -85,23 +85,6 @@ function nexus_render_site_header() {
 }
 
 /**
- * Resolve the preferred nav location for the custom header.
- *
- * @return string
- */
-function nexus_get_site_header_menu_location() {
-	$locations = [ 'primary-slim', 'primary' ];
-
-	foreach ( $locations as $location ) {
-		if ( has_nav_menu( $location ) ) {
-			return $location;
-		}
-	}
-
-	return '';
-}
-
-/**
  * Check whether wp_nav_menu args target the primary header navigation.
  *
  * @param stdClass|array|string $args wp_nav_menu arguments.
@@ -113,43 +96,6 @@ function nexus_is_primary_header_menu_args( $args ) {
 	}
 
 	return in_array( (string) $args->theme_location, [ 'primary-slim', 'primary' ], true );
-}
-
-/**
- * Provide a sane navigation fallback if no WordPress menu is assigned.
- *
- * Reads the canonical navigation contract.
- * The shape (label/url/active/class/track) is kept for existing callers.
- *
- * @return array<int, array<string, mixed>>
- */
-function nexus_get_site_header_fallback_items() {
-	if ( ! function_exists( 'hu_get_primary_navigation_contract' ) ) {
-		return [];
-	}
-
-	$items = [];
-
-	foreach ( hu_get_primary_navigation_contract() as $item ) {
-		if ( ! is_array( $item ) ) {
-			continue;
-		}
-
-		$item['label']    = (string) ( $item['label'] ?? '' );
-		$item['url']      = (string) ( $item['url'] ?? '' );
-		$item['active']   = ! empty( $item['current'] );
-		$item['class']    = (string) ( $item['class'] ?? '' );
-		$item['track']    = (string) ( $item['track'] ?? '' );
-		$item['category'] = (string) ( $item['category'] ?? 'navigation' );
-		$item['section']  = (string) ( $item['section'] ?? 'header' );
-		$item['kind']     = (string) ( $item['kind'] ?? 'group' );
-		$item['kicker']   = (string) ( $item['kicker'] ?? '' );
-		$item['desc']     = (string) ( $item['desc'] ?? '' );
-
-		$items[] = $item;
-	}
-
-	return $items;
 }
 
 /**
@@ -481,12 +427,3 @@ function nexus_energy_nav_cta_label( $items, $args ) {
 	return $items;
 }
 add_filter( 'wp_nav_menu_objects', 'nexus_energy_nav_cta_label', 20, 2 );
-
-/**
- * Resolve the compact header eyebrow text.
- *
- * @return string
- */
-function nexus_get_site_header_eyebrow() {
-	return '';
-}

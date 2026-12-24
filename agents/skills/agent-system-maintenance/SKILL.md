@@ -17,6 +17,8 @@ The primary/specialist map in `agents/skills/CONTEXT.md` defines skill ownership
 - Run `npm run check` after changes; use `-- --plan` to preview the selection.
   Agent changes include skill suites; unknown/tooling changes use all checks.
   For dependencies and CI behavior, see [checks](references/checks.md).
+- Canonical docs and PHP modules have size ceilings (`scripts/context-budget.py`).
+  At a ceiling, split by topic instead of raising it.
 - For routing changes or cross-agent comparisons, use
   [benchmark](references/benchmark.md). A fixture/schema pass is not an agent eval.
 - For switching agents on unfinished work, use [handoff](references/handoff.md).

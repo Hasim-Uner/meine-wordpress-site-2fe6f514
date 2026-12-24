@@ -15,8 +15,8 @@ sollen ueber Brevo zugestellt werden.
 ## Repo-Layer
 
 - `blocksy-child/inc/mail.php`
-- `blocksy-child/inc/review-crm.php`
-- `blocksy-child/inc/contact-page.php`
+- `blocksy-child/inc/review-crm-mail.php`
+- `blocksy-child/inc/contact-page-mail.php`
 
 Die eigentlichen Fachmails werden weiter ueber `wp_mail` ausgelost.
 

@@ -37,10 +37,10 @@ print_reindex() {
 
 print_redirects() {
   echo '[REDIRECTS]'
-  extract map "$INC/helpers.php" nexus_get_legacy_offer_redirect_map
-  extract map "$INC/helpers.php" nexus_get_consolidated_solar_redirect_map
-  extract paths "$INC/helpers.php" nexus_redirect_legacy_results_path
-  extract paths "$INC/helpers.php" nexus_redirect_legacy_energy_systems_path
+  extract map "$INC/helpers-redirects.php" nexus_get_legacy_offer_redirect_map
+  extract map "$INC/helpers-redirects.php" nexus_get_consolidated_solar_redirect_map
+  extract paths "$INC/helpers-redirects.php" nexus_redirect_legacy_results_path
+  extract paths "$INC/helpers-redirects.php" nexus_redirect_legacy_energy_systems_path
   extract paths "$INC/system-diagnose-page.php" hu_get_request_analysis_legacy_paths
   echo 'Ziele der Variablen und Status: docs/architecture/LIVE_STATUS.md.'
 }
@@ -48,7 +48,7 @@ print_redirects() {
 print_gone() {
   echo '[410 GONE — absichtlich, kein zu behebender Fehler]'
   echo 'Ein 301 auf einen dieser Pfade waere eine Rueckabwicklung der Entscheidung, kein Bugfix.'
-  extract paths "$INC/helpers.php" nexus_get_retired_gone_paths
+  extract paths "$INC/helpers-redirects.php" nexus_get_retired_gone_paths
 }
 
 print_noindex() {

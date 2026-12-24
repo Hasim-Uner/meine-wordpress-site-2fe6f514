@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check whether CRM qualification can reach route-level revenue decisions."""
+"""Check whether intake qualification and route reach the CRM sales pipeline."""
 
 from __future__ import annotations
 
@@ -11,10 +11,15 @@ import sys
 from pathlib import Path
 
 
-CRM_PATH = Path("blocksy-child/inc/review-crm.php")
-LEADS_PATH = Path("blocksy-child/inc/seo-cockpit/seo-cockpit-leads.php")
-COMMAND_PATH = Path("blocksy-child/inc/seo-cockpit/seo-cockpit-command-center.php")
+INTAKE_PATHS = (
+    Path("blocksy-child/inc/review-crm-qualification.php"),
+    Path("blocksy-child/inc/review-crm-rest.php"),
+    Path("blocksy-child/inc/review-crm-storage.php"),
+)
+SALES_PATH = Path("blocksy-child/inc/crm-sales/sync.php")
 QUALIFICATION_META = "_nexus_review_qualification_status"
+ROUTE_META = "_nexus_review_landing_page_url"
+REQUEST_LINK_META = "_nexus_opportunity_review_request_id"
 
 
 def repo_root(explicit: str | None = None) -> Path:
@@ -49,30 +54,14 @@ def read_required(root: Path, relative: Path) -> str:
         raise ValueError(f"cannot read {relative}: {error}") from error
 
 
-def has_qualification_bucket(text: str) -> bool:
-    return bool(re.search(r"['\"]qualified['\"]\s*=>\s*0", text))
+def syncs_on_qualification(text: str) -> bool:
+    """The sync callback must react to both the first and later status writes."""
+    callback = r"add_action\(\s*'%s',\s*'nexus_crm_sales_on_review_qualification'"
+    return all(re.search(callback % hook, text) for hook in ("added_post_meta", "updated_post_meta"))
 
 
-def has_qualification_increment(text: str) -> bool:
-    patterns = (
-        r"\[['\"]qualified['\"]\]\s*\+=\s*1",
-        r"\[['\"]qualified['\"]\]\+\+",
-        r"\+\+\s*\$[^;\n]*\[['\"]qualified['\"]\]",
-    )
-    return any(re.search(pattern, text) for pattern in patterns)
-
-
-def accepted_qualification_values(text: str) -> list[str]:
-    values: set[str] = set()
-    for match in re.finditer(
-        r"in_array\s*\(\s*\$qualification\s*,\s*\[([^\]]*)\]",
-        text,
-        re.DOTALL,
-    ):
-        values.update(re.findall(r"['\"]([a-z][a-z0-9_]*)['\"]", match.group(1)))
-    for match in re.finditer(r"['\"]([a-z][a-z0-9_]*)['\"]\s*===\s*\$qualification", text):
-        values.add(match.group(1))
-    return sorted(values)
+def mapped_stages(text: str) -> list[str]:
+    return sorted(set(re.findall(r"'([a-z_]+)'\s*===\s*\$qual\b", text)))
 
 
 def crm_returned_statuses(text: str) -> list[str]:
@@ -92,45 +81,41 @@ def crm_returned_statuses(text: str) -> list[str]:
 
 def build_report(root: Path) -> dict:
     root = root.resolve()
-    crm = read_required(root, CRM_PATH)
-    leads = read_required(root, LEADS_PATH)
-    command = read_required(root, COMMAND_PATH)
+    intake = "\n".join(read_required(root, path) for path in INTAKE_PATHS)
+    sales = read_required(root, SALES_PATH)
 
-    crm_statuses = crm_returned_statuses(crm)
-    command_values = accepted_qualification_values(command)
+    statuses = crm_returned_statuses(intake)
+    stages = mapped_stages(sales)
     checks = [
         {
             "id": "crm_persists_qualification",
-            "ok": QUALIFICATION_META in crm and "update_post_meta" in crm,
-            "detail": f"CRM writes {QUALIFICATION_META}",
+            "ok": QUALIFICATION_META in intake and "update_post_meta" in intake,
+            "detail": f"Intake writes {QUALIFICATION_META}",
         },
         {
             "id": "crm_enum_is_explicit",
-            "ok": {"qualified", "nurture"}.issubset(set(crm_statuses)),
-            "detail": f"CRM returned statuses: {', '.join(crm_statuses) or 'none detected'}",
+            "ok": {"qualified", "nurture"}.issubset(statuses),
+            "detail": f"Intake returned statuses: {', '.join(statuses) or 'none detected'}",
         },
         {
-            "id": "cockpit_reads_qualification",
-            "ok": QUALIFICATION_META in leads,
-            "detail": f"Lead aggregation reads {QUALIFICATION_META}",
+            "id": "crm_persists_route",
+            "ok": ROUTE_META in intake,
+            "detail": f"Intake writes {ROUTE_META}",
         },
         {
-            "id": "cockpit_has_qualified_bucket",
-            "ok": has_qualification_bucket(leads),
-            "detail": "Lead aggregation exposes a qualified count",
+            "id": "sales_syncs_on_qualification",
+            "ok": QUALIFICATION_META in sales and syncs_on_qualification(sales),
+            "detail": "Sales sync runs when the qualification is written",
         },
         {
-            "id": "cockpit_increments_qualified",
-            "ok": has_qualification_increment(leads),
-            "detail": "Lead aggregation increments the qualified count",
+            "id": "sales_stage_matches_intake",
+            "ok": {"qualified", "nurture"}.issubset(stages),
+            "detail": f"Sales sync maps: {', '.join(stages) or 'none detected'}",
         },
         {
-            "id": "command_center_enum_matches_crm",
-            "ok": "qualified" in command_values and not ({"green", "yellow"} & set(command_values)),
-            "detail": (
-                "Command Center qualification values: "
-                f"{', '.join(command_values) or 'none detected'}; expected qualified/nurture contract"
-            ),
+            "id": "opportunity_links_request",
+            "ok": REQUEST_LINK_META in sales,
+            "detail": f"Opportunity keeps {REQUEST_LINK_META}, so the route stays traceable",
         },
     ]
 
@@ -140,13 +125,14 @@ def build_report(root: Path) -> dict:
         "checks": checks,
         "failure_count": len(failures),
         "decision_metric_gate": (
-            "qualified_rate may be sourced from the repo-owned outcome layer"
+            "qualified counts may be taken from the repo-owned CRM"
             if not failures
-            else "qualified_rate is not decision-ready from the repo-owned outcome layer"
+            else "qualified counts are not decision-ready from the repo-owned CRM"
         ),
         "manual_gate": (
-            "Even when code checks pass, verify CRM status freshness, attribution, external event "
-            "mapping, and whether progressed/won semantics are qualification-scoped."
+            "No repo code aggregates these counts per route and window; take them from the CRM by "
+            "hand. Verify status freshness, attribution, external event mapping, and whether "
+            "progressed/won semantics are qualification-scoped."
         ),
     }
 

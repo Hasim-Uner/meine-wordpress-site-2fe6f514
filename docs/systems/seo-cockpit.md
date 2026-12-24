@@ -20,4 +20,4 @@ Beim ersten WordPress-Start mit der neuen Theme-Version beendet [die Upgrade-Rou
 
 Auf einer Staging-Installation mit Produktionsdaten umfasst die Abnahme den Vergleich der SEO-Tags im `<head>`, der nativen Sitemap und von `robots.txt`, die Erreichbarkeit der IndexNow-Datei sowie Dashboard, Editor und `wp cron event list`. `/sitemap.xml` leitet auf `/wp-sitemap.xml`. Die beiden alten Beitragsadressen mit `/hasim/` antworten mit 301 auf den jeweiligen Beitrag.
 
-Die [V2-Dokumentation](../seo-cockpit-v2.md) und die [V3-Dokumentation](../architecture/SEO_COCKPIT_DASHBOARD_V3.md) beschreiben die frühere Reporting-Oberfläche.
+Die [V2-Dokumentation](../archive/seo-cockpit-v2.md) und die [V3-Dokumentation](../archive/SEO_COCKPIT_DASHBOARD_V3.md) beschreiben die frühere Reporting-Oberfläche.

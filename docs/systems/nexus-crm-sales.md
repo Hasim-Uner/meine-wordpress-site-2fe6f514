@@ -118,8 +118,8 @@ Herkunft der letzten Anfrage, die interne Mail einen Block „Herkunft“.
 ## Relevante Dateien
 
 - `blocksy-child/inc/crm.php`
-- `blocksy-child/inc/review-crm.php`
-- `blocksy-child/inc/contact-page.php`
+- `blocksy-child/inc/review-crm.php` mit `review-crm-*.php`
+- `blocksy-child/inc/contact-page.php` mit `contact-page-*.php`
 - `blocksy-child/inc/whitelabel-request.php`
 - `blocksy-child/inc/crm-sales.php`
 - `blocksy-child/inc/crm-sales/`
