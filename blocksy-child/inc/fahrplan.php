@@ -89,9 +89,9 @@ function hu_fahrplan_antworten( $name, $antworten, $args = [] ) {
 	$gewaehlt = $args['gewaehlt'] ?? null;
 	$i        = 0;
 	$mehrfach = ! empty( $args['mehrfach'] );
-	$fehler   = 'fp-' . sanitize_key( $name ) . ( isset( $args['fuer'] ) ? '-' . sanitize_key( $args['fuer'] ) : '' ) . '-error';
+	$fehler   = 'fp-' . sanitize_key( $name ) . ( isset( $args['bei'] ) ? '-' . sanitize_key( $args['bei'] ) : '' ) . '-error';
 	?>
-	<div class="fp-gruppe" data-fp-gruppe data-fp-fehlt="<?php echo esc_attr( $args['fehlt'] ?? 'Bitte eine Antwort wählen.' ); ?>"<?php if ( isset( $args['fuer'] ) ) : ?> data-fp-fuer="<?php echo esc_attr( $args['fuer'] ); ?>"<?php endif; ?><?php if ( ! empty( $args['aus'] ) ) : ?> hidden<?php endif; ?>>
+	<div class="fp-gruppe" data-fp-gruppe data-fp-fehlt="<?php echo esc_attr( $args['fehlt'] ?? 'Bitte eine Antwort wählen.' ); ?>"<?php if ( isset( $args['bei'] ) ) : ?> data-fp-fuer="<?php echo esc_attr( $args['bei'] ); ?>"<?php endif; ?><?php if ( ! empty( $args['aus'] ) ) : ?> hidden<?php endif; ?>>
 		<div class="fp-wahl<?php echo esc_attr( isset( $args['klasse'] ) ? ' ' . $args['klasse'] : '' ); ?>" role="<?php echo $mehrfach ? 'group' : 'radiogroup'; ?>" aria-labelledby="<?php echo esc_attr( $args['frage'] ?? '' ); ?>" aria-describedby="<?php echo esc_attr( $fehler ); ?>">
 			<?php foreach ( $antworten as $wert => $antwort ) : ?>
 			<label class="fp-antwort<?php echo esc_attr( empty( $antwort['leise'] ) ? '' : ' fp-antwort--leise' ); ?>" style="--i:<?php echo (int) $i++; ?>"<?php if ( ! empty( $args['haken'] ) ) : ?> <?php echo esc_attr( $args['haken'] ); ?>="<?php echo esc_attr( (string) $wert ); ?>"<?php endif; ?>>

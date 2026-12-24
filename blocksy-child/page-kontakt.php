@@ -358,7 +358,7 @@ $consent_text = sprintf(
 						$is_current        = $is_scoped_focus && $focus_plan[ $selected_focus ]['frage'] === $question_key;
 						?>
 					<h2 class="fp-frage" id="fp-frage-lage-<?php echo esc_attr( $question_key ); ?>" tabindex="-1" data-fp-fuer="<?php echo esc_attr( $question_key ); ?>"<?php if ( ! $is_current ) : ?> hidden<?php endif; ?>><?php echo esc_html( $question[0] ); ?></h2>
-					<?php hu_fahrplan_antworten( 'fp_lage', $answers, [ 'frage' => 'fp-frage-lage-' . $question_key, 'fuer' => $question_key, 'aus' => ! $is_current, 'gewaehlt' => $is_current && '' !== $prefill_message ? 'eigene' : null ] ); ?>
+					<?php hu_fahrplan_antworten( 'fp_lage', $answers, [ 'frage' => 'fp-frage-lage-' . $question_key, 'bei' => $question_key, 'aus' => ! $is_current, 'gewaehlt' => $is_current && '' !== $prefill_message ? 'eigene' : null ] ); ?>
 					<?php endforeach; ?>
 					<h2 class="fp-frage" id="fp-frage-lage-text" tabindex="-1" data-fp-fuer="text" hidden>Was möchten Sie erreichen?</h2>
 					<p class="fp-hilfe fp-hilfe--preis" data-fp-festpreis hidden></p>
@@ -387,13 +387,13 @@ $consent_text = sprintf(
 						$budgets[ $budget_key ] = [ 'titel' => hu_fahrplan_stufentext( $budget_options[ $budget_key ] ), 'zeichen' => 'stufe' . ( $position + 1 ) ];
 					}
 					$budgets[''] = [ 'titel' => 'Noch offen', 'leise' => true ];
-					hu_fahrplan_antworten( 'budget', $budgets, [ 'frage' => 'fp-frage-rahmen-projekt', 'fuer' => 'projekt', 'aus' => true, 'klasse' => 'fp-wahl--kachel' ] );
+					hu_fahrplan_antworten( 'budget', $budgets, [ 'frage' => 'fp-frage-rahmen-projekt', 'bei' => 'projekt', 'aus' => true, 'klasse' => 'fp-wahl--kachel' ] );
 
 					$ad_budgets = [];
 					foreach ( nexus_get_contact_ad_budget_options() as $ad_key => $ad_label ) {
 						$ad_budgets[ $ad_key ] = [ 'titel' => hu_fahrplan_stufentext( $ad_label ) ] + ( 'unsure' === $ad_key ? [ 'leise' => true ] : [ 'zeichen' => 'stufe' . ( count( $ad_budgets ) + 1 ) ] );
 					}
-					hu_fahrplan_antworten( 'ad_budget', $ad_budgets, [ 'frage' => 'fp-frage-rahmen-werbung', 'fuer' => 'werbung', 'aus' => true, 'klasse' => 'fp-wahl--kachel' ] );
+					hu_fahrplan_antworten( 'ad_budget', $ad_budgets, [ 'frage' => 'fp-frage-rahmen-werbung', 'bei' => 'werbung', 'aus' => true, 'klasse' => 'fp-wahl--kachel' ] );
 					?>
 					<div class="fp-rat" data-fp-rat aria-live="polite" hidden>
 						<p data-fp-rat-text></p>
