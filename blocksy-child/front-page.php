@@ -350,7 +350,7 @@ $services = [
 	],
 	[
 		'title' => 'Performance-Marketing',
-		'nutzen' => 'Ihr Budget geht dorthin, wo Aufträge entstehen.',
+		'nutzen' => 'Ihr Budget geht dorthin, wo Anfragen entstehen.',
 		'text'  => 'Ich baue Ihre Kampagnen bei Google und Meta auf und betreue sie. Vorher prüfe ich, ob die Messung stimmt.',
 		'price' => sprintf( 'Aufbau %1$s je Kanal · Betreuung ab %2$s im Monat', $campaign_price['setup'], $campaign_price['care_one'] ),
 		'url'   => $campaign_url . '#betreuung',

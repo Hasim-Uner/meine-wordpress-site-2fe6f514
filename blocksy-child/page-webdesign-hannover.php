@@ -28,7 +28,7 @@ get_header();
 		<div>
 			<p class="gegenstand">Haşim Üner · WordPress &amp; Design</p>
 			<h1>Webdesign<br><em>Hannover.</em></h1>
-			<p class="aufriss">Als Webdesigner aus Pattensen bei Hannover gestalte ich Ihre WordPress-Website und mache sichtbar, welche Seiten Ihrem Vertrieb Aufträge bringen.</p>
+			<p class="aufriss">Als Webdesigner aus Pattensen bei Hannover gestalte ich Ihre WordPress-Website und mache sichtbar, welche Seiten Ihrem Vertrieb Anfragen bringen.</p>
 			<a class="tun" href="<?php echo esc_url( $request ); ?>" data-track-action="webdesign_request" data-track-category="lead_gen" data-track-section="hero">Projekt anfragen <span aria-hidden="true">→</span></a>
 			<a class="textlink" href="#kosten" data-track-action="webdesign_costs" data-track-category="navigation" data-track-section="hero">Preise ansehen ↓</a>
 		</div>
