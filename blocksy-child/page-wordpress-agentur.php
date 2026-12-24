@@ -210,6 +210,14 @@ $services = [
 		'track'  => 'agentur_to_tracking_offer',
 	],
 	[
+		'url'    => home_url( '/performance-marketing/' ),
+		'label'  => 'Werbung',
+		'title'  => 'Performance-Marketing mit Google Ads und Meta',
+		'detail' => 'Kampagnen aufbauen und betreuen, sobald die Messung stimmt.',
+		'price'  => sprintf( 'ab %s / Monat', $fest( hu_campaign_prices()['care_one'] ) ),
+		'track'  => 'agentur_to_performance_offer',
+	],
+	[
 		'key'    => 'conversion',
 		'label'  => 'Wirkung',
 		'title'  => 'Conversion-Optimierung für B2B',
@@ -286,7 +294,7 @@ get_header();
 			<div class="agentur-hero-text">
 				<p class="agentur-label">WordPress Agentur Hannover · Direkt beim Entwickler aus Pattensen</p>
 				<h1><span>WordPress Agentur Hannover.</span> Entwicklung, Relaunch und messbare Anfragen aus einer Hand.</h1>
-				<p class="aufriss">Sie suchen eine WordPress-Agentur in Hannover, wollen aber direkt mit der Person arbeiten, die plant, programmiert und prüft. Ich entwickle neue Websites, übernehme bestehende WordPress-Installationen und verbinde Seite, Messung und Anfrageprozess so, dass Ihr Vertrieb mit den Ergebnissen arbeiten kann.</p>
+				<p class="aufriss">Sie suchen eine WordPress-Agentur in Hannover, wollen aber direkt mit der Person arbeiten, die plant, programmiert und prüft. Ich entwickle oder übernehme Ihre Website, messe, woher Ihre Aufträge kommen, und steuere danach Ihre Werbung. Fertig ist die Arbeit erst, wenn eine echte Testanfrage bei Ihnen ankommt.</p>
 				<div class="ausgang">
 					<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cta_agentur_hero_project" data-track-category="lead_gen">Projekt einordnen <span class="pf" aria-hidden="true">→</span></a>
 					<a class="tun still" href="<?php echo esc_url( $website_url . '#angebot' ); ?>" data-track-action="cta_agentur_hero_website" data-track-category="navigation">Website-Preis berechnen</a>

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-24 — Drei Leistungen und neue Preise
+
+- **Positionierung:** Startseite führt mit Webentwicklung, Conversion-Tracking und Performance-Marketing. Hero, Website-, Hannover- und White-Label-Seite tragen dasselbe Versprechen: fertig erst nach einer echten Testanfrage.
+- **Preise:** Conversion-Tracking 1.290 €, Server-Side 1.690 €, mit Meta 2.290 €, Landingpage 2.490 €. Neu und öffentlich: Kampagnenaufbau und Betreuung (`hu_campaign_prices()`), sichtbar auf `/performance-marketing/#betreuung`. Übrige Preise unverändert.
+- **KI:** eine Frage auf der Startseite, kein eigenes Angebot.
+
 ## 2026-10-07 — Solar-Money-Page Final Cut
 
 - **Premium-Prinzip statt Dekoration:** Hero auf Ergebnis + Eigentum verdichtet: eigene Anfragequelle auf der eigenen Domain, ein dominanter Marktcheck und ein leiser Sofortkontakt-Ausgang für bestehende Portal-Nutzer. Direkt darunter stehen drei belegte Kennzahlen aus dem dokumentierten Fall samt Einzelfall-Hinweis.

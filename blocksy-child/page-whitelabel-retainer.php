@@ -319,7 +319,7 @@ $marke = static function ( $nr, $name ) {
 			<div class="wl-hero__raster">
 				<div class="wl-hero__links">
 					<h1 class="wl-hero__h1" id="wl-title" data-wl-mess="h1">WordPress, Tracking &amp; CRM <span class="st-leise">unter eurem Namen.</span></h1>
-					<p class="st-hero__satz" data-wl-mess="satz">Eure Projekte warten nicht auf Entwickler-Termine. Ich übernehme Landingpages, Tracking und CRM-Anbindungen in eurem Stack: unsichtbar im Hintergrund oder als Technik-Lead im Kundengespräch. Festpreis und Liefertermin stehen vor eurer Kundenzusage.</p>
+					<p class="st-hero__satz" data-wl-mess="satz">Eure Projekte warten nicht auf Entwickler-Termine. Ich übernehme Landingpages, Tracking und CRM-Anbindungen in eurem Stack. Die Kampagnen bleiben bei euch. Fertig ist eine Strecke erst, wenn eine echte Testanfrage beim Kunden ankommt. Festpreis und Liefertermin stehen vor eurer Kundenzusage.</p>
 					<div class="st-hero__ctas">
 						<a class="tun" href="<?php echo esc_url( $wl_form_task_url ); ?>" data-wl-form-link data-wl-mess="cta" data-track-action="cta_whitelabel_hero_task_brief" data-track-category="lead_gen" data-track-section="hero">Projekt einschätzen lassen <span class="pf" aria-hidden="true">→</span></a>
 						<a class="st-link" href="#einstieg" data-track-action="cta_whitelabel_hero_prices" data-track-category="navigation" data-track-section="hero">Agenturpreise &amp; Marge ansehen <span aria-hidden="true">↓</span></a>
