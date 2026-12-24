@@ -17,7 +17,8 @@
   --weg-rinne: clamp(1.25rem, 4vw, 3rem);
   --weg-x: max(calc(var(--weg-rinne) / 2 - 3px), calc(50vw - 40.5rem));
   --weg-dicke: 4px;
-  --weg-halt: 18px;
+  --weg-halt: 16px;
+  --weg-kapsel: 30px;
   --weg-ruhe: color-mix(in srgb, var(--stempel) 24%, var(--haar));
 }
 
@@ -25,7 +26,7 @@
 
 .weg-plan {
   position: relative;
-  overflow: hidden; /* Das Signal faehrt sonst ueber den rechten Rand hinaus. */
+  overflow: hidden; /* Kapsel und Schweif ragen sonst ueber den rechten Rand. */
   padding: 0;
   border-radius: var(--r0);
   background: var(--papier);
@@ -48,11 +49,22 @@
 .weg-plan__gleis::before {
   content: "";
   position: absolute;
-  top: calc(1.75rem - var(--weg-dicke) / 2);
+  top: calc(1.75rem - 1px);
   left: calc(1.375rem - 2.5rem);
   right: 0;
-  height: var(--weg-dicke);
+  height: 2px;
   background: var(--weg-ruhe);
+}
+
+/* Beginnt der Abschnitt beim Klick, schliesst er ohne Luecke an den Bogen an. */
+.weg-plan__gleis::after {
+  content: "";
+  position: absolute;
+  top: calc(1.75rem - var(--weg-dicke) / 2);
+  left: calc(1.375rem - 2.5rem);
+  width: calc((2.5rem - 1.375rem) * max(0, 1 - var(--weg-von)));
+  height: var(--weg-dicke);
+  background: var(--stempel);
 }
 
 .weg-plan__bogen {
@@ -83,10 +95,10 @@
 
 .weg-plan__abschnitt {
   position: absolute;
-  top: calc(1.75rem - var(--weg-dicke));
+  top: calc(1.75rem - var(--weg-dicke) / 2);
   left: calc(var(--weg-von) * 20%);
   width: calc((var(--weg-bis) - var(--weg-von)) * 20%);
-  height: calc(var(--weg-dicke) * 2);
+  height: var(--weg-dicke);
   background: var(--stempel);
   transform-origin: 0 50%;
   view-transition-name: weg-abschnitt;
@@ -107,7 +119,7 @@
   left: 0;
   width: var(--weg-halt);
   height: var(--weg-halt);
-  border: var(--weg-dicke) solid var(--weg-ruhe);
+  border: 3px solid var(--weg-ruhe);
   border-radius: 50%;
   background: var(--papier);
 }
@@ -130,6 +142,69 @@
 .weg-plan__halt.ist-hier { color: var(--tinte); }
 .weg-plan__halt.ist-hier i { border-color: var(--stempel); }
 .weg-plan__halt.ist-hier b { font-weight: 600; }
+.weg-plan .weg-plan__halt.ist-durch i { background: var(--stempel); }
+.weg-plan__halt.ist-aktiv b { transform: translateY(0.2rem); }
+
+/* Kapsel: unterwegs ein Punkt mit Schweif, am Halt eine Scheibe mit dem
+   Zeichen der Station. Lage und Takt setzt weg.js. */
+.weg-kapsel {
+  position: absolute;
+  z-index: 1;
+  top: 1.75rem;
+  left: 0;
+  width: 0;
+  height: 0;
+  color: var(--papier);
+  pointer-events: none;
+}
+
+.weg-kapsel > * {
+  position: absolute;
+  top: calc(var(--weg-kapsel) / -2);
+  left: calc(var(--weg-kapsel) / -2);
+  width: var(--weg-kapsel);
+  height: var(--weg-kapsel);
+  border-radius: 50%;
+}
+
+.weg-kapsel__kern { background: var(--stempel); transform: scale(0); }
+.weg-kapsel__welle { border: 2px solid var(--stempel); opacity: 0; }
+.weg-kapsel__schweif {
+  top: -1px;
+  left: -4.5rem;
+  width: 4.5rem;
+  height: 2px;
+  border-radius: var(--r0);
+  background: linear-gradient(90deg, transparent, var(--tinte));
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+}
+.weg-kapsel svg {
+  --weg-zeichen: calc(var(--weg-kapsel) * 0.6);
+  top: calc(var(--weg-zeichen) / -2);
+  left: calc(var(--weg-zeichen) / -2);
+  width: var(--weg-zeichen);
+  height: var(--weg-zeichen);
+  border-radius: var(--r0);
+  opacity: 0;
+}
+.weg-kapsel path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.weg-kapsel.ist-unterwegs .weg-kapsel__kern { background: var(--tinte); transform: scale(0.36); }
+.weg-kapsel.ist-unterwegs .weg-kapsel__schweif { transform: scaleX(var(--weg-richtung, 1)); }
+.weg-kapsel.ist-offen .weg-kapsel__kern { transform: none; }
+.weg-kapsel.ist-offen svg { opacity: 1; }
+.weg-kapsel.ist-offen path { stroke-dashoffset: 0; }
+
+.weg-wort.ist-an { color: var(--stempel); }
 
 /* Der Plan bringt seinen Weissraum mit; der Kopf darunter rueckt nach,
    damit der erste Knopf im Bild bleibt. */
@@ -157,9 +232,8 @@
 }
 
 .weg-linie__stand {
-  background: var(--stempel);
-  transform: scaleY(0);
-  transform-origin: 50% 0;
+  background: linear-gradient(var(--weg-glut) var(--weg-kopftafel, 0), var(--stempel) 0);
+  clip-path: inset(0 0 100% 0);
 }
 
 .weg-linie__halt {
@@ -195,11 +269,14 @@
 .weg-linie__ziel.ist-da { color: var(--stempel); }
 
 @media (max-width: 1023px) {
-  .hu-weg { --weg-dicke: 3px; --weg-halt: 13px; --weg-signal-y: 1.25rem; }
+  .hu-weg { --weg-dicke: 3px; --weg-halt: 12px; --weg-kapsel: 22px; }
   .weg-plan__gleis { height: 3.35rem; margin-left: calc(var(--weg-x) + 1.9rem); }
-  .weg-plan__gleis::before { top: calc(1.25rem - var(--weg-dicke) / 2); left: -0.5rem; }
+  .weg-plan__gleis::before { top: calc(1.25rem - 1px); left: -0.5rem; }
+  .weg-plan__gleis::after { top: calc(1.25rem - var(--weg-dicke) / 2); left: -0.5rem; width: calc(0.5rem * max(0, 1 - var(--weg-von))); }
+  .weg-kapsel { top: 1.25rem; }
+  .weg-kapsel__schweif { left: -2.5rem; width: 2.5rem; }
   .weg-plan__bogen { top: calc(1.25rem - var(--weg-dicke) / 2); }
-  .weg-plan__abschnitt { top: calc(1.25rem - var(--weg-dicke)); }
+  .weg-plan__abschnitt { top: calc(1.25rem - var(--weg-dicke) / 2); }
   .weg-plan__halt { top: 1.25rem; font-size: 0.8125rem; }
   .weg-plan__halt b { top: 0.8rem; }
   .weg-linie__ziel { display: none; }
@@ -425,26 +502,17 @@ body.hu-weg .hu-wayfinding-breadcrumb :is(a, span, li, li::after) { color: inher
   .hu-weg .st-stationen > li::before { transition: background-size var(--t-gross) var(--ease-aus); }
   .hu-weg .st-stationen > li::after { transition: background-color var(--t-norm) var(--ease-weich), border-color var(--t-norm) var(--ease-weich); }
 
-  /* Ein Signal laeuft beim Oeffnen einmal durch den Abschnitt der Seite. */
-  .weg-plan__signal {
-    position: absolute;
-    top: var(--weg-signal-y, 1.75rem);
-    left: calc(var(--weg-von) * 20%);
-    width: calc((var(--weg-bis) - var(--weg-von)) * 20%);
-    height: 0;
-    animation: weg-fahrt 1.3s var(--ease-weich) 0.35s both;
+  /* Bis weg.js die Fahrt beginnt, ist der Abschnitt leer; faellt das Skript
+     aus, fuellt er sich nach drei Sekunden selbst. */
+  @media (scripting: enabled) {
+    .weg-plan:not(.ist-bereit) .weg-plan__abschnitt { animation: weg-zug-x 0.6s var(--ease-aus) 3s both; }
   }
-  .weg-plan__signal::before {
-    content: "";
-    position: absolute;
-    top: calc(var(--weg-halt) / -2);
-    left: calc(var(--weg-halt) / -2);
-    width: var(--weg-halt);
-    height: var(--weg-halt);
-    border-radius: 50%;
-    background: var(--stempel);
-    animation: weg-puls 0.7s var(--ease-aus) 1.45s both;
-  }
+  .weg-plan__halt i { transition: background-color var(--t-norm) var(--ease-weich); }
+  .weg-plan__halt b { transition: transform var(--t-norm) var(--ease-aus); }
+  .weg-kapsel__kern { transition: transform var(--t-norm) var(--ease-aus), background-color var(--t-norm) var(--ease-weich); }
+  .weg-kapsel.ist-unterwegs .weg-kapsel__schweif { transition: transform var(--t-norm) var(--ease-weich) 0.08s; }
+  .weg-kapsel.ist-offen path { transition: stroke-dashoffset 0.32s var(--ease-weich) 0.08s; }
+  .weg-wort { transition: color var(--t-gross) var(--ease-weich); }
 
   .weg-lauf .agentur-strecke-direkt .agentur-stationen::before { animation: weg-zug-x 1.1s var(--ease-weich) both; transform-origin: 0 50%; }
   @media (max-width: 640px) {
@@ -465,8 +533,6 @@ body.hu-weg .hu-wayfinding-breadcrumb :is(a, span, li, li::after) { color: inher
     .weg-wartet .agentur-strecke-direkt .agentur-stationen::before { scale: 1 0; }
   }
 
-  @keyframes weg-fahrt { from { transform: translateX(0); } to { transform: translateX(100%); } }
-  @keyframes weg-puls { from { transform: scale(1); opacity: 0.7; } to { transform: scale(2.6); opacity: 0; } }
   @keyframes weg-zug-x { from { scale: 0 1; } to { scale: 1 1; } }
   @keyframes weg-zug-y { from { scale: 1 0; } to { scale: 1 1; } }
 }
