@@ -426,13 +426,13 @@ run_case( 'energy configuration validates all combinations and invalid inputs', 
 	check( ! is_wp_error( nexus_validate_contact_request_payload( array_merge( $contact, [ 'focus' => 'sofortkontakt' ] ) ) ), 'Sofortkontakt route is accepted' );
 } );
 
-run_case( 'six project Vorhaben cover every focus key and validate', static function () use ( $contact ) {
+run_case( 'seven project Vorhaben cover every focus key and validate', static function () use ( $contact ) {
 	$groups  = nexus_get_contact_project_focus_groups();
 	$options = nexus_get_contact_focus_options( true );
-	check( 6 === count( $groups ), 'Project intake shows six Vorhaben' );
+	check( 7 === count( $groups ), 'Project intake shows seven Vorhaben' );
 	$members = array_merge( ...array_values( $groups ) );
 	check( count( $members ) === count( array_unique( $members ) ), 'Every focus key belongs to exactly one Vorhaben' );
-	// Offer-bound keys (one landing page each) stay out of the six Vorhaben.
+	// Offer-bound keys (one landing page each) stay out of the Vorhaben list.
 	$expected = array_diff( array_keys( $options ), [ hu_first_assessment_key() ], nexus_get_contact_offer_focus_keys() );
 	check( [] === array_diff( $expected, $members ) && [] === array_diff( $members, array_keys( $options ) ), 'Groups cover all registered focus keys' );
 	foreach ( array_keys( $groups ) as $group ) {
@@ -442,6 +442,16 @@ run_case( 'six project Vorhaben cover every focus key and validate', static func
 	check( 'landingpage_anfragestrecke' === nexus_get_contact_project_focus_group( 'anfragestrecke' ) && 'analyse_sonstiges' === nexus_get_contact_project_focus_group( 'seo' ), 'Earlier focus keys map to their Vorhaben' );
 	$shop = nexus_validate_contact_request_payload( array_merge( $contact, [ 'focus' => 'woocommerce' ] ) );
 	check( 'website' === nexus_get_contact_project_focus_group( 'woocommerce' ) && ! is_wp_error( $shop ) && 'WooCommerce-Shop' === $shop['focus_label'], 'Shop link focus woocommerce preselects Website and keeps its label' );
+} );
+
+run_case( 'kampagnen focus from the performance page reaches endpoint, mails and CRM', static function () use ( $contact ) {
+	$r = call_intake( 'contact', array_merge( $contact, [ 'focus' => 'kampagnen', 'ad_budget' => '1000_5000' ] ) );
+	check( 201 === $r->status && true === $r->data['ok'], 'Kampagnen accepted as project focus' );
+	check( 'kampagnen' === get_post_meta( 1, '_nexus_contact_focus' ), 'Kampagnen focus persisted in CRM' );
+	check( '1000_5000' === get_post_meta( 1, '_nexus_contact_ad_budget' ), 'Ad budget persisted in CRM' );
+	foreach ( $GLOBALS['intake_test']['mails'] as $mail ) {
+		check( str_contains( $mail['body'], 'Google Ads oder Meta betreuen lassen' ), 'Both mails carry the Kampagnen label' );
+	}
 } );
 
 run_case( 'meta ads betreuung focus reaches endpoint, mails and CRM without Marktcheck', static function () use ( $contact ) {

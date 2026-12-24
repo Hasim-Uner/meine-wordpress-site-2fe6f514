@@ -129,7 +129,7 @@ function nexus_get_llms_txt_sections() {
 				[
 					'label'       => 'WordPress-Übernahme und Weiterentwicklung',
 					'url'         => hu_get_commercial_route( 'takeover' ),
-					'description' => 'Bestehende WordPress-Websites prüfen und gezielt weiterentwickeln: bezahlter Übernahme-Check mit schriftlichem Befund und Festpreis für den nächsten Schritt. Bei Beauftragung des Folgeprojekts verrechnet. Danach Einzelprojekt oder optionales Monatskontingent, ohne Bereitschaftsdienst.',
+					'description' => 'Bestehende WordPress-Websites prüfen und gezielt weiterentwickeln: bezahlter Übernahme-Check mit schriftlichem Befund und Festpreis für den nächsten Schritt. ' . hu_takeover_credit_sentence() . ' Danach Einzelprojekt oder optionales Monatskontingent, ohne Bereitschaftsdienst.',
 				],
 				[
 					'label'       => 'Webdesign Hannover',

@@ -545,7 +545,7 @@ function hu_offer_header() {
 		],
 		'performance-marketing' => [
 			'short' => 'Projekt',
-			'focus' => '',
+			'focus' => 'kampagnen',
 			'links' => [ 'diagnose' => 'Diagnose', 'reihenfolge' => 'Ablauf', 'umfang' => 'Umfang', 'beleg' => 'Beleg', 'fragen' => 'FAQ' ],
 		],
 		'meta-ads-solar-betreuung' => [

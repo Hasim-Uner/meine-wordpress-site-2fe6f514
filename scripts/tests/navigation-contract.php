@@ -303,7 +303,7 @@ $offer_headers = [
 	'technisches-seo-wordpress' => [ 'SEO', '/kontakt/?type=project&focus=seo', '#pruefumfang #abnahme #arbeitsbeispiel #abgrenzung' ],
 	'wordpress-agentur-hannover' => [ 'Projekt', '/kontakt/?type=project', '#belege #vergleich #zusammenarbeit #woocommerce #hannover #faq' ],
 	'webdesign-hannover' => [ 'Website', '/kontakt/?type=project&focus=website', '#kundenweg #domdar #arbeiten #ablauf #kosten #fragen' ],
-	'performance-marketing' => [ 'Projekt', '/kontakt/?type=project', '#diagnose #reihenfolge #umfang #beleg #fragen' ],
+	'performance-marketing' => [ 'Projekt', '/kontakt/?type=project&focus=kampagnen', '#diagnose #reihenfolge #umfang #beleg #fragen' ],
 	'meta-ads-solar-betreuung' => [ 'Betreuung', '/kontakt/?type=project&focus=meta_ads_betreuung', '#bericht #zusammenarbeit #fall #uebergabe' ],
 	'server-side-tracking-b2b' => [ 'Tracking', '#anfrage', '#umfang #pruefung #pakete #vertiefung #faq #anfrage' ],
 ];

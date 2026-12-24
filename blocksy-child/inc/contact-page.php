@@ -333,7 +333,7 @@ function nexus_get_contact_request_type_labels( $include_inactive = false ) {
  */
 function nexus_get_contact_focus_options( $include_inactive = false ) {
 	// Alle Schluessel bleiben gueltig (alte Links, zwischengespeicherte
-	// Formulare). Die Labels der sechs Gruppen-Schluessel aus
+	// Formulare). Die Labels der Gruppen-Schluessel aus
 	// nexus_get_contact_project_focus_groups() sind die sichtbaren Vorhaben;
 	// Mail, CRM und Aktivitaet tragen denselben Text.
 	$options = [
@@ -361,6 +361,12 @@ function nexus_get_contact_focus_options( $include_inactive = false ) {
 		// nicht in der Vorhaben-Liste (nexus_get_contact_offer_focus_keys()).
 		'meta_ads_betreuung' => [
 			'label' => 'Meta-Ads-Betreuung für PV-Betriebe',
+			'types' => [ 'project' ],
+		],
+		// Eigenes Vorhaben fuer Google Ads und Meta (/performance-marketing/).
+		// Nicht 'performance': Dieser Schluessel steht seit jeher fuer Ladezeit.
+		'kampagnen' => [
+			'label' => 'Google Ads oder Meta betreuen lassen',
 			'types' => [ 'project' ],
 		],
 		'ongoing_scope'    => [
@@ -457,7 +463,8 @@ function nexus_get_contact_focus_options( $include_inactive = false ) {
 }
 
 /**
- * Die sechs sichtbaren Vorhaben der Projektanfrage (seit 19.11.2026).
+ * Die sieben sichtbaren Vorhaben der Projektanfrage (seit 19.11.2026,
+ * Kampagnen seit 24.12.2026).
  *
  * Schluessel ist der Fokus, den die Option sendet, wenn sie in der Liste
  * gewaehlt wird; sein Label in nexus_get_contact_focus_options() ist der
@@ -473,6 +480,7 @@ function nexus_get_contact_project_focus_groups() {
 		'website'                    => [ 'website', 'relaunch', 'woocommerce' ],
 		'landingpage_anfragestrecke' => [ 'landingpage_anfragestrecke', 'landingpage', 'anfragestrecke' ],
 		'tracking'                   => [ 'tracking' ],
+		'kampagnen'                  => [ 'kampagnen' ],
 		'implementation_scope'       => [ 'implementation_scope', 'takeover', 'wartung', 'ongoing_scope', 'support', 'existing_client' ],
 		'energy'                     => [ 'energy', 'sofortkontakt' ],
 		'analyse_sonstiges'          => [ 'analyse_sonstiges', 'followup_scope', 'conversion', 'seo', 'performance', 'website_strategy', 'audit_scope', 'question', 'cooperation' ],
@@ -482,7 +490,7 @@ function nexus_get_contact_project_focus_groups() {
 /**
  * Angebotsgebundene Vorhaben der Projektanfrage.
  *
- * Diese Schluessel stehen in keiner der sechs Gruppen und erscheinen nicht in
+ * Diese Schluessel stehen in keiner der Gruppen und erscheinen nicht in
  * der Vorhaben-Liste. Nur ein Link mit ?focus=<schluessel> waehlt sie vor; das
  * Formular zeigt das Vorhaben dann sichtbar an und sendet genau diesen
  * Schluessel, damit Mail, CRM und Aktivitaet den Angebotskontext tragen.
@@ -587,6 +595,12 @@ function nexus_get_contact_project_focus_copy() {
 			'messagePlaceholder' => 'Kampagnen: … · Betreut bisher: … · Einsatzgebiet: … · Anfragen landen in …',
 			'submitLabel'        => 'Betreuung besprechen',
 		],
+		'kampagnen' => [
+			'messageLabel'       => 'Angebot, laufende Werbung und Ziel',
+			'messageHelp'        => 'Was bieten Sie an, wo werben Sie heute, und was kostet Sie eine Anfrage? Wenn Sie es nicht wissen, schreiben Sie das einfach. Bitte keine Zugangsdaten eintragen.',
+			'messagePlaceholder' => 'Angebot: … · Werbung läuft bei … · Eine Anfrage kostet etwa …',
+			'submitLabel'        => 'Betreuung anfragen',
+		],
 		'woocommerce' => [
 			'messageLabel'       => 'Shop, Sortiment und Ziel',
 			'messageHelp'        => 'Neuer Shop oder bestehender? Wie viele Produkte etwa, und was soll der Shop besser können? Stichworte reichen. Bitte keine Zugangsdaten eintragen.',
@@ -659,6 +673,10 @@ function hu_contact_guided_questions( $configured_website ) {
 		'meta_ads_betreuung' => [
 			'Worum geht es bei Ihren Kampagnen?',
 			[ 'Anfragen sind zu teuer', 'Zu wenige Termine', 'Abschlüsse sind unklar', 'Ich möchte die Betreuung abgeben' ],
+		],
+		'kampagnen' => [
+			'Was soll Ihre Werbung besser machen?',
+			[ 'Mehr passende Anfragen', 'Anfragen sind zu teuer', 'Ergebnis ist unklar', 'Ich möchte neu starten' ],
 		],
 		'performance' => [
 			'Wann ist Ihre Website zu langsam?',
