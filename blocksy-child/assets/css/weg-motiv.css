@@ -1,0 +1,210 @@
+/* ══════════════════════════════════════════════════════════════
+   DER WEG — eigene Bilder je Leistung (inc/weg-motive.php)
+
+   Laedt nur auf Routen mit Motiv, nach weg.css. Gezeichnet ist immer
+   der Endzustand; weg-motiv.js spielt ihn einmal ab.
+   --x in Prozent, --y in Sechzehnteln eines rem.
+   ══════════════════════════════════════════════════════════════ */
+
+.weg-motiv { --weg-hoch: calc(var(--weg-y) / 16 * 1rem); }
+
+.weg-motiv .weg-plan__bogen { top: calc(var(--weg-hoch) - 2px); }
+
+.weg-motiv .weg-plan__bogen path { stroke-width: var(--weg-dicke); }
+
+.weg-motiv__bild {
+  position: relative;
+  height: 6rem;
+  margin-left: calc(var(--weg-x) + 2.5rem);
+  margin-right: max(var(--weg-rinne), calc(50vw - 37.5rem));
+}
+
+/* Schliesst das Bild an den Bogen an. */
+.weg-motiv__bild::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--weg-hoch) - var(--weg-dicke) / 2);
+  left: calc(1.375rem - 2.5rem);
+  width: calc(2.5rem - 1.375rem);
+  height: var(--weg-dicke);
+  background: var(--stempel);
+}
+
+.weg-motiv__linie {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--stempel);
+  stroke-width: var(--weg-dicke);
+}
+
+.weg-motiv__linie.ist-offen { stroke: var(--matt); stroke-width: 2px; stroke-dasharray: 2 6; }
+.weg-motiv__linie.ist-rueck { stroke: var(--tinte); stroke-width: 2px; }
+.weg-motiv__linie.ist-flaeche { fill: var(--stempel); stroke: none; }
+.weg-motiv__linie.ist-spur { stroke: none; }
+
+.weg-motiv__halt {
+  position: absolute;
+  top: calc(var(--y) / 16 * 1rem);
+  left: calc(var(--x) * 1%);
+  color: var(--tinte);
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+
+.weg-motiv__halt > :is(i, em, svg) {
+  position: absolute;
+  top: calc(var(--gross, var(--weg-halt)) / -2);
+  left: calc(var(--gross, var(--weg-halt)) / -2);
+  width: var(--gross, var(--weg-halt));
+  height: var(--gross, var(--weg-halt));
+}
+
+.weg-motiv__halt i {
+  border: 3px solid var(--stempel);
+  border-radius: 50%;
+  background: var(--papier);
+}
+
+.weg-motiv__halt svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.weg-motiv__halt path { stroke-dasharray: 1; }
+
+.weg-motiv__halt b {
+  position: absolute;
+  top: 0.85rem;
+  left: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.weg-motiv__halt b:is(.ist-unten, .ist-oben, .ist-auf) { translate: -50% 0; }
+.weg-motiv__halt b:is(.ist-oben, .ist-oben-start, .ist-oben-ende) { top: auto; bottom: 0.85rem; }
+.weg-motiv__halt b:is(.ist-unten-ende, .ist-oben-ende) { right: 0; left: auto; }
+.weg-motiv__halt b.ist-unten-innen { left: 0.9rem; }
+.weg-motiv__halt b.ist-unten-links { right: -0.75rem; left: auto; }
+.weg-motiv__halt b.ist-rechts { top: -0.55rem; left: 1.4rem; }
+.weg-motiv__halt b.ist-auf { top: -0.6rem; padding-inline: var(--s1); background: var(--papier); }
+
+.weg-motiv__halt.ist-stumm i { display: none; }
+.weg-motiv__halt.ist-klein { --gross: 10px; }
+.weg-motiv__halt.ist-klein i { background: var(--stempel); }
+
+.weg-motiv__halt.ist-scheibe { --gross: var(--weg-kapsel); }
+.weg-motiv__halt.ist-scheibe i { background: var(--stempel); }
+.weg-motiv__halt.ist-scheibe svg { padding: calc(var(--gross) * 0.2); color: var(--papier); }
+
+/* Bau: Die Teile stehen auf der Linie. */
+.weg-motiv__halt.ist-teil i { background: var(--stempel); --weg-halt: 10px; top: -5px; left: -5px; width: 10px; height: 10px; }
+.weg-motiv__halt.ist-teil svg { top: -3.15rem; left: -1.4rem; width: 2.8rem; height: 2.35rem; stroke-width: 1.7; }
+.weg-motiv__halt.ist-ziel svg { color: var(--stempel); stroke-width: 2.2; }
+
+/* Abgleich: Paare haengen an einer Sprosse, die falsche Zaehlung nicht. */
+.weg-motiv__halt.ist-paar i { background: var(--stempel); }
+.weg-motiv__halt.ist-paar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 2px;
+  height: 2.25rem;
+  background: var(--stempel);
+  transform-origin: 50% 0;
+}
+.weg-motiv__halt.ist-paar::after {
+  content: "";
+  position: absolute;
+  top: calc(2.25rem - var(--weg-halt) / 2);
+  left: calc(var(--weg-halt) / -2);
+  width: var(--weg-halt);
+  height: var(--weg-halt);
+  border-radius: 50%;
+  background: var(--stempel);
+}
+.weg-motiv__halt.ist-falsch { color: var(--matt); }
+.weg-motiv__halt.ist-falsch i { border-color: var(--matt); }
+.weg-motiv__halt.ist-falsch::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -1px;
+  left: -0.8rem;
+  width: 1.6rem;
+  height: 2px;
+  background: var(--tinte);
+  rotate: -45deg;
+}
+.weg-motiv__halt.ist-falsch b { font-weight: 500; }
+[data-motiv="abgleich"] .weg-motiv__halt.ist-scheibe b { top: 1.55rem; }
+
+/* Gabel: Die Sperre im Browser. */
+.weg-motiv__halt.ist-sperre { color: var(--matt); }
+.weg-motiv__halt.ist-sperre i { left: -2px; width: 4px; border: 0; border-radius: var(--r0); background: var(--tinte); }
+
+/* Verlust: Jeder Hebel haengt unter der Stelle, an der etwas verloren geht. */
+.weg-motiv__halt.ist-hebel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 2px;
+  height: 1.6rem;
+  background: var(--tinte);
+}
+.weg-motiv__halt.ist-hebel em {
+  --gross: 1.6rem;
+  top: 1.5rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--tinte);
+  border-radius: 50%;
+  background: var(--papier);
+  font: 600 0.84rem/1 var(--serif);
+}
+
+/* Bewegliche Punkte aus weg-motiv.js. */
+.weg-motiv__signal {
+  position: absolute;
+  z-index: 2;
+  top: -5px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tinte);
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .weg-motiv__bild { margin-left: calc(var(--weg-x) + 1.9rem); }
+  .weg-motiv__bild::before { left: -0.5rem; width: 0.5rem; }
+  .weg-motiv__halt { font-size: 0.8125rem; }
+  .weg-motiv__signal { top: -4px; left: -4px; width: 8px; height: 8px; }
+}
+
+@media (max-width: 767px) {
+  .weg-motiv__bild { margin-right: 2rem; }
+  .weg-motiv__halt b:is(.ist-unten-ende, .ist-oben-ende) { right: -1.4rem; }
+  [data-motiv="verlust"] .weg-motiv__halt b.ist-oben-start { left: -1rem; }
+  .weg-motiv__halt.ist-schmal-aus b { display: none; }
+  .weg-motiv__halt.ist-teil svg { left: -1.2rem; width: 2.4rem; }
+}
+
+/* Bis das Skript beginnt, ist die Zeichnung verdeckt; faellt es aus,
+   erscheint sie nach drei Sekunden von selbst. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .weg-motiv:not(.ist-bereit) :is(.weg-motiv__linie, i, em, .weg-motiv__halt svg),
+  .weg-motiv:not(.ist-bereit) .weg-motiv__halt::before,
+  .weg-motiv:not(.ist-bereit) .weg-motiv__halt::after { animation: weg-motiv-da 0.4s var(--ease-aus) 3s both; }
+}
+@keyframes weg-motiv-da { from { opacity: 0; } to { opacity: 1; } }
+
+/* Das Bild ist hoeher als der Streckenplan; der Kopf gibt etwas zurueck. */
+.weg-motiv ~ #main :is(.kopfteil, .hero) { padding-top: var(--s1); }

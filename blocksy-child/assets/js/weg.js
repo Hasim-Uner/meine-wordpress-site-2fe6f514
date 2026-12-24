@@ -88,7 +88,9 @@
   addEventListener('scroll', planen, { passive: true });
   document.fonts?.ready.then(vermessen);
 
-  const mitKapsel = document.body.classList.contains('hu-weg-fahrt');
+  // Routen mit eigenem Bild spielt weg-motiv.js ab.
+  const mitMotiv = plan.classList.contains('weg-motiv');
+  const mitKapsel = !mitMotiv && document.body.classList.contains('hu-weg-fahrt');
   if (mitKapsel) fahrt();
   if (ruhig) return;
 
@@ -108,7 +110,7 @@
   main.querySelectorAll('.st-messtafel, .agentur-strecke, .agentur-fall-balken, .perf-order-list, .strecke:has(.stationen), .ablauf, .wl-ablauf, .mas-schritte, .seo-angebot-schritte')
     .forEach(bild => beobachter.observe(bild));
 
-  if (!mitKapsel) {
+  if (!mitKapsel && !mitMotiv) {
     const signal = document.createElement('span');
     signal.className = 'weg-plan__signal';
     plan.querySelector('.weg-plan__gleis').append(signal);
