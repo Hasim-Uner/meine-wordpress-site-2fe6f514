@@ -24,6 +24,27 @@ function hu_is_maintenance_page() {
 }
 
 /**
+ * Contract terms shown on the maintenance page (label => rule).
+ *
+ * Nennt nur Zusagen, die auch Kanon und Fragen tragen. Zahlen kommen aus
+ * pricing-canon.php.
+ *
+ * @return array<string, string>
+ */
+function hu_maintenance_contract_terms() {
+	return [
+		'Laufzeit'              => 'Keine Mindestlaufzeit, zum Monatsende kündbar.',
+		'Updates'               => sprintf( 'Sicherheitsupdates werktags innerhalb von %d Stunden, alle anderen wöchentlich. Vor jedem Update entsteht ein Backup.', HU_MAINTENANCE_SECURITY_UPDATE_HOURS ),
+		'Prüfung'               => 'Jeden Monat eine echte Testanfrage bis ins Postfach oder CRM. Im Shop prüfe ich zusätzlich Warenkorb und Kasse.',
+		'Reaktion bei Ausfall'  => sprintf( 'Website oder Formular ausgefallen: %s. Sonstige Fehler am nächsten Werktag.', hu_maintenance_outage_promise() ),
+		'Wochenende und Urlaub' => 'Kein Notdienst nachts, am Wochenende oder an Feiertagen. Bei angekündigter Abwesenheit ruht die Reaktionszusage. Sie erfahren es vorher.',
+		'Wiederherstellung'     => 'Nach einem Ausfall stelle ich die Website aus dem Backup wieder her. Eine tiefere Bereinigung nach einem Angriff rechne ich nach Aufwand ab.',
+		'Nicht enthalten'       => 'Hosting, Plugin-Lizenzen, neue Inhalte und neue Funktionen.',
+		'Zugänge und Ausstieg'  => 'Hosting und Lizenzen laufen über Ihr Konto. Zugänge, Backups und Berichte bleiben bei Ihnen, auch wenn Sie kündigen.',
+	];
+}
+
+/**
  * Visible FAQ of the maintenance page; also the FAQPage schema source.
  *
  * @return array<int, array{question: string, answer: string}>

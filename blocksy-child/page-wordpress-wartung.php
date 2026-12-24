@@ -100,8 +100,8 @@ get_header();
 
 	<section id="preis" class="wartung-pakete" data-track-section="maintenance_price" aria-labelledby="wartung-preis-titel">
 		<div class="blatt">
-			<h2 class="kopf" id="wartung-preis-titel">Wartungsvertrag für Website oder Shop</h2>
-			<p class="vorspann">Monatlicher Festpreis. Den Anfrage-Test und den privaten Monatsbericht bekommen Sie in beiden Varianten.</p>
+			<h2 class="kopf" id="wartung-preis-titel">WordPress-Wartung für Website oder Shop</h2>
+			<p class="vorspann">Updates, tägliche externe Backups, Überwachung und jeden Monat eine echte Testanfrage zum monatlichen Festpreis. Den privaten Monatsbericht bekommen Sie in beiden Varianten.</p>
 			<div class="wartung-pakete__raster" data-motion="aufbau" data-motion-stagger>
 				<article class="tafel wartung-paket">
 					<h3>WordPress-Website</h3>
@@ -134,6 +134,22 @@ get_header();
 					</div>
 					<p class="wartung-klein">Die Anfrage ist unverbindlich. Der Vertrag ist zum Monatsende kündbar.</p>
 				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="vertrag" data-track-section="maintenance_contract" aria-labelledby="wartung-vertrag-titel">
+		<div class="blatt">
+			<h2 class="kopf" id="wartung-vertrag-titel">WordPress-Wartungsvertrag: Das gilt bei mir</h2>
+			<p class="vorspann">Fragen Sie diese Punkte bei jedem Anbieter ab, bevor Sie unterschreiben. Hier stehen meine Antworten.</p>
+			<div class="tabelle wartung-vertrag">
+				<table aria-labelledby="wartung-vertrag-titel">
+					<tbody>
+						<?php foreach ( hu_maintenance_contract_terms() as $term => $rule ) : ?>
+							<tr><th scope="row"><?php echo esc_html( $term ); ?></th><td><?php echo esc_html( $rule ); ?></td></tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
 			</div>
 		</div>
 	</section>
@@ -174,14 +190,8 @@ get_header();
 			<div>
 				<h2 class="kopf" id="wartung-zusage-titel">Meine Zusage für den Monatstest</h2>
 				<p class="vorspann"><strong><?php echo esc_html( hu_maintenance_guarantee() ); ?></strong></p>
-				<p><?php echo esc_html( hu_maintenance_guarantee( 'condition' ) ); ?></p>
 			</div>
-			<dl class="wartung-bericht__daten">
-				<div><dt>Website- oder Formularausfall</dt><dd><?php echo esc_html( ucfirst( $outage ) ); ?></dd></div>
-				<div><dt>Sonstige Fehler</dt><dd>Am nächsten Werktag</dd></div>
-				<div><dt>Wochenenden und Feiertage</dt><dd>Kein Notdienst</dd></div>
-				<div><dt>Angekündigte Abwesenheit</dt><dd>Die Reaktionszusage ruht. Sie erfahren es vorher.</dd></div>
-			</dl>
+			<p><?php echo esc_html( hu_maintenance_guarantee( 'condition' ) ); ?></p>
 		</div>
 	</section>
 

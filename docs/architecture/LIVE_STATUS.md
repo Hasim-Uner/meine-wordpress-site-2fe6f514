@@ -597,7 +597,8 @@ Zentrale Metadaten und `CollectionPage` bleiben unverändert. Startseite und Whi
   `hu_response_promise()`, Fragen aus `inc/wordpress-wartung.php` (zugleich
   FAQPage-Quelle). Anfrage-CTAs → `/kontakt/?type=project&focus=wartung`.
   Der Einstieg zeigt den Anfrageweg als umschaltbares Beispiel, gefolgt von
-  Preisen für Website und WooCommerce, Ablauf und privatem Monatsbericht.
+  Preisen für Website und WooCommerce, Vertragspunkten (`#vertrag`, aus
+  `hu_maintenance_contract_terms()`), Ablauf und privatem Monatsbericht.
   Den letzten Status des wöchentlichen Tests für hasimuener.de lädt die
   Seite über die öffentliche Status-API und verlinkt `/anfrage-monitor/`.
   Ortsbezogene Wartungs-Queries bleiben auf
