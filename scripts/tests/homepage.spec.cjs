@@ -27,6 +27,14 @@ async function open(page, { width = 1440, height = 900, off = false, search = ''
 const sections = ['klick', 'strecke', 'angebote', 'arbeiten', 'pruefstand', 'ueber-mich', 'uebergabe', 'fragen', 'anfrage'];
 const heroTitle = 'Websites, die vom ersten Klick bis zum Auftrag führen.';
 
+test('homepage names the reading time only after ten seconds on the page', async ({ page }) => {
+  await page.addInitScript(() => { const now = performance.now.bind(performance); performance.now = () => now() + 60000; });
+  await open(page);
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await expect(page.locator('[data-st-ende-zeit]')).toHaveText(/^erreicht nach 01:\d{2}$/);
+  await expect(page.locator('[data-st-ende-zeit]')).toBeVisible();
+});
+
 for (const width of [360, 768, 1024, 1440]) {
   test(`homepage ${width}: complete route, gutter, keyboard and proportional proof`, async ({ page }) => {
     const errors = [];
@@ -154,7 +162,8 @@ for (const width of [360, 768, 1024, 1440]) {
     expect(ratios[1]).toBeCloseTo(numeric(values[1]) / numeric(values[0]));
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect(page.locator('.st-rail__punkt.st-erreicht')).toHaveCount(sections.length);
-    await expect(page.locator('[data-st-ende-zeit]')).toBeVisible();
+    // Direkt ans Ende gesprungen: keine Uhr mit 00:00.
+    await expect(page.locator('[data-st-ende-zeit]')).toBeHidden();
     await expect(page.locator('#station-seite-detail [data-st-lcp-kopie]')).toHaveText(/^\d+,\d{2} s$/);
     await expect.poll(() => portrait.evaluate(el => el.naturalWidth)).toBeGreaterThan(0);
     expect(errors).toEqual([]);
