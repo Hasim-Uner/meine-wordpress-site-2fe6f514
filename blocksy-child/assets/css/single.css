@@ -1322,19 +1322,29 @@ button.nexus-share-btn {
     text-decoration: underline;
 }
 
+/* Der Artikel steht immer auf hellem Papier, das alte Dunkel-Theme setzt die
+   Textfarben aber hell. Hier auf die Farben des hellen Systems umlegen, damit
+   kein Baustein im Artikel hell auf hell stehen kann. */
+.single-post .nexus-article-content {
+    --nx-text: var(--tinte);
+    --nx-text-secondary: var(--grau);
+    --nx-text-muted: var(--grau);
+    --nx-text-dim: var(--grau);
+}
+
 /* ── Article FAQ (details/summary) ─────────────────────────── */
 
 .nexus-article-content details {
-    background: hsl(var(--accent-hsl) / 0.04);
-    border: 1px solid var(--nx-border);
-    border-radius: var(--nx-radius-md, 8px);
+    background: var(--zone);
+    border: 1px solid var(--haar);
+    border-radius: 0;
     margin-bottom: 0.75rem;
     overflow: hidden;
     transition: border-color var(--duration-fast, 0.15s) ease;
 }
 
 .nexus-article-content details[open] {
-    border-color: hsl(var(--accent-hsl) / 0.22);
+    border-color: var(--stempel);
 }
 
 .nexus-article-content details summary {
