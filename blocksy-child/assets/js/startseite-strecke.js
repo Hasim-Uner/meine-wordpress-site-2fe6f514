@@ -348,7 +348,8 @@
         if (!endeErreicht && ende && anker >= ende.y) {
             endeErreicht = true;
             var t = jetzt();
-            if (endeZeit) {
+            // Wer per Anker oder Zurueck-Taste direkt hier landet, hat die Strecke nicht gelesen.
+            if (endeZeit && t >= 10000) {
                 endeZeit.textContent = 'erreicht nach ' + uhr(t);
                 endeZeit.hidden = false;
             }
