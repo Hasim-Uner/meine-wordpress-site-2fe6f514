@@ -140,8 +140,8 @@
         var eintrag = halt(schluessel(schritt));
         if (!eintrag) return;
         var stelle = liste.indexOf(schritt);
-        // Nach dem Senden ist das Formular weg, die Antworten bleiben stehen.
-        var wert = fertig ? eintrag.querySelector('[data-fp-wert]').textContent : wertVon(schritt);
+        // Beim Senden sind die Felder gesperrt, danach ist das Formular weg: Die Antworten bleiben stehen.
+        var wert = fertig || sendet ? eintrag.querySelector('[data-fp-wert]').textContent : wertVon(schritt);
         var hier = !fertig && stelle === jetzt;
         eintrag.hidden = stelle < 0;
         eintrag.classList.toggle('ist-hier', hier);
@@ -196,6 +196,7 @@
       var eintrag = halt(schluessel(schritt));
       var wert = eintrag && eintrag.querySelector('[data-fp-wert]');
       if (!titel || !wert || ruhig() || !titel.animate || !wert.offsetParent) return null;
+      if (window.getComputedStyle(wert.parentNode).position === 'absolute') return null; // Am Handy ist der Wert nur zum Vorlesen da.
       var von = titel.getBoundingClientRect();
       return function () {
         var nach = wert.getBoundingClientRect();
@@ -546,7 +547,11 @@
       loescheFehler(radio);
       aktualisieren();
       var schritt = aktive()[jetzt];
-      if (!zeiger || !schritt || !schritt.contains(radio)) return;
+      if (!schritt || !schritt.contains(radio)) return;
+      // Haelt ein Rat die Fahrt an, muss man ihn sehen: Er steht unter den Antworten.
+      var rat = alle(schritt, '[data-fp-rat]').filter(sichtbar)[0];
+      if (rat) rat.scrollIntoView({ block: 'nearest', behavior: ruhig() ? 'auto' : 'smooth' });
+      if (!zeiger) return;
       if (radio.hasAttribute('data-fp-offen')) {
         var text = alle(schritt, 'textarea').filter(sichtbar)[0];
         if (text) text.focus();

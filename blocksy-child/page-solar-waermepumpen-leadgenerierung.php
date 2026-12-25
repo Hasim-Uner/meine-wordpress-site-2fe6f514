@@ -854,7 +854,7 @@ get_header();
 									<?php
 									hu_fahrplan_antworten( 'project_timing', [
 										'sofort'               => [ 'titel' => 'Sofort', 'zeichen' => 'zeit1' ],
-										'naechste_4_wochen'    => [ 'titel' => 'In den nächsten 4 Wochen', 'zeichen' => 'zeit2' ],
+										'naechste_4_wochen'    => [ 'titel' => 'Binnen 4 Wochen', 'zeichen' => 'zeit2' ],
 										'eins_bis_drei_monate' => [ 'titel' => 'In 1 bis 3 Monaten', 'zeichen' => 'zeit3' ],
 										'erstmal_orientierung' => [ 'titel' => 'Erst mal orientieren', 'zeichen' => 'zeit4' ],
 									], [ 'frage' => 'fp-frage-zeit', 'klasse' => 'fp-wahl--kachel' ] );

@@ -69,7 +69,9 @@ test('Solar counters send only daily aggregates, without cookies or form values'
 const contactHtml = (kind, query) => execFileSync('php', [path.join(__dirname, 'render-contact.php'), kind, ...(query ? [query] : [])], { encoding: 'utf8' });
 const pageHtml = (script, ...args) => execFileSync('php', [path.join(__dirname, script), ...args], { encoding: 'utf8', maxBuffer: 8e6 });
 const css = name => path.resolve(__dirname, '../../blocksy-child/assets/css', name);
-const hiddenStyle = '<style>[hidden]{display:none!important}</style>';
+// The flying answer is out of the flow, as in fahrplan.css. In the flow its removal
+// shortens the page and can move a button away between mouse down and mouse up.
+const hiddenStyle = '<style>[hidden]{display:none!important}.fp-flug{position:fixed}</style>';
 
 // Cuts the element carrying data-fahrplan out of a full page render.
 function formOf(html) {
@@ -556,6 +558,31 @@ test('addresses the server would silently alter are stopped in the form', async 
   expect(await page.evaluate(() => window.requests.length)).toBe(0);
 });
 
+test('answers fly to their stop only where the stop shows text, and stay readable while sending', async ({ page }) => {
+  const flights = async width => {
+    await setup(page, 'contact', { url: contactUrl + '?type=project&focus=tracking', filled: false });
+    await page.setViewportSize({ width, height: 900 });
+    for (const file of ['system.css', 'fahrplan.css']) await page.addStyleTag({ path: css(file) });
+    await page.evaluate(() => {
+      window.flights = 0;
+      new MutationObserver(changes => changes.forEach(change => change.addedNodes.forEach(node => { if (node.className === 'fp-flug') window.flights += 1; })))
+        .observe(document.querySelector('[data-fahrplan]'), { childList: true });
+    });
+    await page.locator('[name="fp_lage"]:not(:disabled)').first().check();
+    await expect(step(page, 'zeit')).toBeVisible();
+    return page.evaluate(() => window.flights);
+  };
+  expect(await flights(390)).toBe(0);
+  expect(await flights(1280)).toBe(1);
+
+  const f = await setup(page, 'contact');
+  const value = page.locator('[data-fp-halt="zeit"] [data-fp-wert]');
+  const before = await value.textContent();
+  await submit(page, f);
+  expect(before).not.toBe('');
+  await expect(value).toHaveText(before);
+});
+
 test('leaving the mail field by clicking the consent box never loses that click', async ({ page }) => {
   await setup(page, 'sst');
   // Without a website the form offers one from the mail domain, right above the box.
@@ -705,6 +732,7 @@ test('unscoped project intake offers seven Vorhaben and asks each its own questi
 });
 
 test('a budget below the fixed price gets honest advice instead of a rejection', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await openContact(page, 'project', contactUrl + '?type=project');
   await controller(page, fixtures.contact.scripts);
   const plan = await page.locator('[data-fp-plan]').evaluate(form => JSON.parse(form.dataset.fpPlan));
@@ -713,7 +741,7 @@ test('a budget below the fixed price gets honest advice instead of a rejection',
   await page.locator('[name="fp_lage"]:not(:disabled)').first().check();
   await answer(page, 'timeline', 'this_week');
   await answer(page, 'budget', klein[0]);
-  await expect(page.locator('[data-fp-rat]')).toBeVisible();
+  await expect(page.locator('[data-fp-rat]')).toBeInViewport();
   await page.clock.install();
   await expect(step(page, 'rahmen')).toBeVisible();
   const log = await realEndpoint(page);
