@@ -179,9 +179,13 @@ function nexus_handle_contact_request_submission( WP_REST_Request $request ) {
 			'ok'      => true,
 			'contactId' => $contact_id,
 			'confirmationSent' => $confirmation_sent,
+			// Konkrete Frist fuer die Danke-Ansicht, aus derselben Stundenzahl
+			// wie hu_response_promise(). Steht nur in der Antwort, nie im
+			// zwischengespeicherten Markup.
+			'replyBy' => function_exists( 'nexus_compute_intake_response_deadline' ) ? nexus_compute_intake_response_deadline()['human'] : null,
 			'message' => sprintf(
 				$confirmation_sent
-					? 'Danke. Ihre %1$s ist eingegangen. Sie erhalten %2$s eine händisch geprüfte Rückmeldung.'
+					? 'Danke. Ihre %1$s ist eingegangen. Sie erhalten %2$s meine persönliche Antwort.'
 					: 'Danke. Ihre %1$s ist eingegangen. Die Bestätigungs-E-Mail konnte gerade nicht gesendet werden. Ich melde mich %2$s persönlich zurück.',
 				nexus_get_contact_request_response_label( $validated['request_type'] ),
 				hu_response_promise( 'window' )
@@ -388,7 +392,7 @@ function nexus_validate_contact_request_payload( $payload ) {
 	$ad_budget_options    = nexus_get_contact_ad_budget_options();
 	$ad_platform_options  = nexus_get_contact_ad_platform_options();
 	$name                 = isset( $payload['name'] ) ? sanitize_text_field( (string) $payload['name'] ) : '';
-	$email                = isset( $payload['email'] ) ? sanitize_email( (string) $payload['email'] ) : '';
+	$email                = hu_fahrplan_email( $payload['email'] ?? '' );
 	$request_type         = isset( $payload['request_type'] ) ? sanitize_key( (string) $payload['request_type'] ) : '';
 	$website_url_raw      = isset( $payload['website_url'] ) ? (string) $payload['website_url'] : '';
 	$linkedin_url_raw     = isset( $payload['linkedin_url'] ) ? (string) $payload['linkedin_url'] : '';
@@ -406,7 +410,7 @@ function nexus_validate_contact_request_payload( $payload ) {
 	$tracking_setup = isset( $payload['tracking_setup'] ) ? mb_substr( sanitize_textarea_field( (string) $payload['tracking_setup'] ), 0, 2000 ) : '';
 	$ad_budget      = isset( $payload['ad_budget'] ) ? sanitize_key( (string) $payload['ad_budget'] ) : '';
 
-	// Bestehende Formulare (u. a. Server-Side-Tracking) behalten ihre Pflichtfelder.
+	// Ohne contact_variant=guided (z. B. aelteres HTML aus dem Seitencache) bleibt der Name Pflicht.
 	$is_guided = 'guided' === ( $payload['contact_variant'] ?? '' )
 		&& ( in_array( $request_type, [ 'project', 'analysis' ], true ) || ( 'general' === $request_type && 'question' === $focus ) );
 	if ( '' === $name && ! $is_first_assessment && ! $is_guided ) {
@@ -595,6 +599,11 @@ function nexus_get_contact_request_activity_summary( $payload ) {
 		if ( '' !== (string) $value ) {
 			$lines[] = $label . ': ' . $value;
 		}
+	}
+
+	$assessment = function_exists( 'hu_fahrplan_einordnung' ) ? hu_fahrplan_einordnung( $payload ) : '';
+	if ( '' !== $assessment ) {
+		$lines[] = 'Einordnung: ' . $assessment;
 	}
 
 	$lines[] = '';

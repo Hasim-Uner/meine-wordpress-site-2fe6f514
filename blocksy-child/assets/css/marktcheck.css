@@ -1,0 +1,23 @@
+/* Marktcheck-Abschnitt der Solarseite. Das Formular gestaltet fahrplan.css. */
+.strecke-doc #marktcheck .fp { margin-top: var(--s4); }
+.strecke-doc #marktcheck { padding-bottom: clamp(4.5rem, 8vw, 7.5rem); }
+.strecke-doc #marktcheck .vorspann { max-width: 62ch; }
+.strecke-doc #marktcheck + #fragen { padding-top: clamp(4.5rem, 8vw, 7rem); border-top: 0; }
+.strecke-doc #marktcheck + #fragen::before { content: ""; display: block; width: min(100% - 2.5rem, 92rem); height: 1px; margin: 0 auto clamp(3rem, 6vw, 5rem); background: var(--haar); }
+
+/* Register im sichtbaren Bereich unter der festen Kopfleiste zentrieren. */
+@media (min-width: 1280px) and (min-height: 620px) and (hover: hover) and (pointer: fine) {
+  .strecke-doc .register { top: calc(50% + 2.75rem); max-height: calc(100vh - 7rem); }
+}
+
+.mc-befund { display: grid; gap: var(--s1) var(--s4); margin-top: var(--s4); padding-top: var(--s2); border-top: 1px solid var(--strich); }
+.mc-befund h3 { margin: 0; font-size: 1.15rem; }
+.mc-befund ul { display: grid; gap: var(--s0) var(--s3); margin: 0; padding: 0; list-style: none; }
+.mc-befund li { padding-left: 1.4rem; background: radial-gradient(circle at 5px 0.75em, var(--stempel) 4px, transparent 4.5px) no-repeat; }
+.mc-befund p { margin: 0; color: var(--grau); font-size: 0.98rem; }
+
+@media (min-width: 768px) {
+  .mc-befund { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
+  .mc-befund ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mc-befund p { grid-column: 2; }
+}

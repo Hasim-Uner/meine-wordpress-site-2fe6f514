@@ -60,8 +60,9 @@ Payloads, Einwilligungen, CRM-Einträge und Koko-Statistik bleiben getrennt.
 ### Kontaktformular (seit 06.12.2026)
 
 `assets/js/contact-events.js` nutzt denselben Endpunkt und dieselbe Tabelle nur
-auf `/kontakt/`. `contact.js` meldet per `nexus:contact-form` den angezeigten
-Schritt (`step_focus`, `step_message`, `step_identity`), Eingabe- und
+auf `/kontakt/`. `fahrplan-kontakt.js` meldet per `nexus:contact-form` den angezeigten
+Schritt (`step_focus`, `step_message`, `step_timeline`, `step_budget`,
+`step_identity`), Eingabe- und
 Serverfehler (`form_validation_error`, `form_submit_error`) und die
 erfolgreiche Annahme (`form_submitted`); `form_opened` zählt bei der ersten
 Fokussierung im Formular. Jedes Ereignis zählt höchstens einmal je Seitenladung.
@@ -70,7 +71,7 @@ JavaScript; der Einstieg ins Formular ist `form_opened`. Ein Feldfehler vom
 Server zählt sowohl `form_validation_error` als auch `form_submit_error`.
 Weitere Seiten mit `page-kontakt.php` zählen unter `/kontakt/`. Solar und
 Kontakt teilen das globale Minutenlimit; eine Seitenladung sendet höchstens
-sieben Ereignisse.
+neun Ereignisse. White-Label und Server-Side zählen keine Schritte.
 Hasim hat die cookiefreie Kontaktzählung und den Absatz in der
 Datenschutzerklärung am 06.12.2026 bestätigt.
 Die Spalte `door` trägt die Formularvariante aus dem Server-Markup (`kurz`,
@@ -240,7 +241,7 @@ Einstieg (`entry_page_url`), sonst bleibt der Einstieg leer. Das SEO-Cockpit
 fällt dann auf Vorseite und Formularseite zurück.
 
 Beim direkten Wechsel von der Hannover-Seite zum Kontaktformular übernimmt
-`assets/js/contact.js` beim Absenden die feste Kampagne `google_business_profile`
+`assets/js/fahrplan-kontakt.js` beim Absenden die feste Kampagne `google_business_profile`
 aus der Vorseiten-URL derselben Domain, sofern das Formular noch keine
 Kampagnenquelle, kein Medium und keinen Kampagnennamen hat. Der Query-String der
 Vorseite wird nicht übertragen. Die Kontakt-URL bleibt ohne Kampagnenparameter,

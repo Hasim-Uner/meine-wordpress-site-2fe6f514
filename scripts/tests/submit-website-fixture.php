@@ -1,7 +1,7 @@
 <?php
 /** Real intake/CRM/mail builders; isolated storage and fixture recipients only. */
 require __DIR__ . '/intake-wordpress-doubles.php';
-foreach ( [ 'canon/messaging-canon', 'canon/pricing-canon', 'crm', 'contact-page' ] as $module ) {
+foreach ( [ 'canon/messaging-canon', 'canon/pricing-canon', 'fahrplan', 'crm', 'review-crm', 'contact-page' ] as $module ) {
     require __DIR__ . '/../../blocksy-child/inc/' . $module . '.php';
 }
 intake_reset();

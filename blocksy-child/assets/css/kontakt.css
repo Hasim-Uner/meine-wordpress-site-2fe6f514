@@ -1,0 +1,42 @@
+/* Kontaktseite: Ueberschrift, Formular (fahrplan.css), andere Wege. */
+
+.contact-page {
+  --rinne: clamp(1.25rem, 4vw, 3rem);
+  padding: var(--s4) max(var(--rinne), calc((100% - 76rem) / 2)) var(--s6);
+  background: var(--zone);
+}
+
+.contact-page > * { min-width: 0; }
+
+.kontakt-kopf { display: grid; gap: var(--s1) var(--s4); margin-bottom: var(--s3); }
+.contact-page .kontakt-kopf__titel { font-size: clamp(2.1rem, 1.5rem + 3vw, 3.7rem); line-height: 1.02; overflow-wrap: break-word; }
+.contact-page .kontakt-kopf__text { max-width: 52ch; margin: 0; color: var(--grau); font-size: 1.02rem; }
+
+.kontakt-wege { display: grid; margin-top: var(--s4); border-top: 1px solid var(--strich); }
+.kontakt-wege a { display: block; padding: var(--s1) 0; border-bottom: 1px solid var(--haar); color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.kontakt-wege small { display: block; color: var(--grau); font-size: 0.92rem; }
+.kontakt-wege strong { font-size: 1.05rem; font-weight: 600; }
+.kontakt-wege a:focus-visible { outline: 2px solid var(--stempel); outline-offset: 2px; }
+
+@media (hover: hover) {
+  .kontakt-wege a:hover strong { text-decoration: underline; text-decoration-color: var(--stempel); text-underline-offset: 0.3em; }
+}
+
+@media (min-width: 640px) {
+  .kontakt-wege { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); }
+}
+
+@media (min-width: 1024px) {
+  .kontakt-kopf { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; }
+  .kontakt-wege { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s3); }
+  .kontakt-wege a { border-bottom: 0; }
+}
+
+/* Schmal steht das Formular direkt unter der Ueberschrift. */
+@media (max-width: 1023px) {
+  .contact-page { display: flex; flex-direction: column; padding-top: var(--s2); }
+  .kontakt-kopf { display: contents; }
+  .contact-page .kontakt-kopf__titel { order: -2; margin-bottom: var(--s2); }
+  .contact-page > .fp { order: -1; }
+  .contact-page .kontakt-kopf__text { margin-top: var(--s3); }
+}

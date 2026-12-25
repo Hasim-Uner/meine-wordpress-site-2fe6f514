@@ -399,7 +399,7 @@ function nexus_get_contact_project_focus_copy() {
  * Frage und Antwort gehen als lesbarer Teil der bestehenden Nachricht ein.
  * Mit Konfigurator ist die Projektart bereits bekannt.
  */
-function hu_contact_guided_questions( $configured_website ) {
+function hu_contact_guided_questions( $configured_website, $configured_energy = false ) {
 	$questions = [
 		'website' => [
 			'Was steht bei Ihrer Website an?',
@@ -457,11 +457,26 @@ function hu_contact_guided_questions( $configured_website ) {
 			'Was soll Ihre Werbung besser machen?',
 			[ 'Mehr passende Anfragen', 'Anfragen sind zu teuer', 'Ergebnis ist unklar', 'Ich möchte neu starten' ],
 		],
+		'woocommerce' => [
+			'Worum geht es bei Ihrem Shop?',
+			[ 'Ein neuer Shop', 'Ein Relaunch', 'Den bestehenden Shop verbessern', 'Ich brauche eine Einschätzung' ],
+		],
+		'analyse_sonstiges' => [
+			'Was stört Sie gerade am meisten?',
+			[ 'Zu wenige Anfragen', 'Unpassende Anfragen', 'Die Website ist veraltet', 'Die Zahlen passen nicht zusammen' ],
+		],
 		'performance' => [
 			'Wann ist Ihre Website zu langsam?',
 			[ 'Beim ersten Aufruf', 'Auf dem Smartphone', 'Beim Ausfüllen des Formulars', 'Im Shop' ],
 		],
 	];
+	// Produkte stehen beim konfigurierten Anfragesystem schon fest.
+	if ( $configured_energy ) {
+		$questions['energy'] = [
+			'Woher kommen Ihre Anfragen heute?',
+			[ 'Portale und gekaufte Leads', 'Empfehlungen', 'Eigene Werbung', 'Es kommen kaum welche' ],
+		];
+	}
 	if ( $configured_website ) {
 		$questions['website'] = [
 			'Was soll Ihre neue Website leisten?',

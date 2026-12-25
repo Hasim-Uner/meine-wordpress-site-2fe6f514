@@ -170,7 +170,7 @@ Tracking die beiden Hooks erfasst. Keine neue Analytics im Messmodul.
 | Antwortzeit | `hu_response_promise()`, keine eigene Fassung |
 | Buttons Startseite | `blocksy-child/front-page.php`, Stil in `assets/css/system.css` (`.tun`), Anordnung in `assets/css/startseite-strecke.css` |
 | Abschluss-Tafel im Beitrag | `[hu_abschluss]` in `blocksy-child/inc/editorial-bausteine.php`, Intro ohne Antwortzeit `hu_first_assessment_text( 'intro_short' )` |
-| Formular-Variante | `blocksy-child/page-kontakt.php`, `assets/js/contact.js` |
+| Formular-Variante | `blocksy-child/page-kontakt.php`, `assets/js/fahrplan-kontakt.js` |
 | Validierung, Betreff-Präfix | `blocksy-child/inc/contact-page.php` |
 
 Das Formular ist das bestehende `/kontakt/`-Formular am Endpoint

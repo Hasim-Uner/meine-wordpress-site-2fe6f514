@@ -9,21 +9,23 @@ Angebot und Starttermin, Landingpage nach Angebot, Besucherquelle und Termin,
 Energie-Anfragesystem nach Zielgebiet, Anfragequellen und Start, Sofortkontakt
 nach Anfragequellen, CRM und Rückruf, Tracking nach Website, Messziel und
 aktuellem Setup. `nexus_get_contact_project_focus_copy()` liefert dieselben
-Texte für PHP und den Themenwechsel in `contact.js`; der Absenden-Button
-folgt dem aktuellen Fokus. Das native SST-Formular behält seine eigene Copy.
+Texte; ist ein Vorhaben vorgewählt, folgt der Absenden-Button dem Fokus,
+sonst heißt er „Anfrage senden“. Das native SST-Formular behält seine eigene Copy.
 Endpunkt, Anfragefelder, Typ-/Fokuswerte und Tracking-Actions bleiben erhalten.
 
 ## Kontakt: sieben Vorhaben (seit 2026-11-19, Kampagnen seit 2026-12-24)
 
 Sieben Gruppen aus `nexus_get_contact_project_focus_groups()` bestimmen
 die Werte im nativen Auswahlfeld, im CRM und in den Mails. Mit JavaScript
-zeigt die Kontaktseite dafür sieben kürzer beschriftete Schaltflächen und
+zeigt die Kontaktseite dafür sieben kürzer beschriftete Antworten und
 zwei direkte Links zu technischem SEO und zur White-Label-Anfrage.
 Ein vorgewählter Fokus überspringt die Themenwahl.
 
 `hu_contact_guided_questions()` liefert die zum Fokus passende Frage.
 Eine Auswahl genügt. Frage, Antwort und optionaler Freitext bilden gemeinsam
-`message`. Alternativ bleibt die reine Texteingabe möglich. Der Website-Rechner
+`message`. Alternativ bleibt die reine Texteingabe möglich. Danach folgen
+Start (`timeline`), Rahmen (`budget` oder `ad_budget`) und Kontakt als eigene
+Schritte; ein Weg ohne passenden Rahmen überspringt die Budgetfrage. Der Website-Rechner
 führt direkt zur Frage nach dem Ziel. Eine vorausgefüllte Ausgangslage aus
 der Fallstudie und ein konfiguriertes Energie-Angebot behalten ihr Briefing.
 Die Kurzfrage unter `/kontakt/?kurzfrage=1` nutzt `general` und `question`

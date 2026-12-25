@@ -25,7 +25,7 @@ function sst_check( bool $condition, string $message ): void {
 
 $root = dirname( __DIR__, 2 );
 $cmd  = sprintf(
-	'php %s server_side page-server-side-tracking-b2b.php assets/css/system.css,assets/css/contact.css,assets/css/server-side-tracking.css',
+	'php %s server_side page-server-side-tracking-b2b.php assets/css/system.css,assets/css/fahrplan.css,assets/css/server-side-tracking.css',
 	escapeshellarg( __DIR__ . '/render-page.php' )
 );
 
@@ -134,7 +134,7 @@ $with_options_cmd = sprintf(
 	'php -r %s',
 	escapeshellarg(
 		sprintf(
-			'require %s; function nexus_get_inquiry_referral_options(){return ["empfehlung"=>"Empfehlung","suche"=>"Google"];} function nexus_get_contact_ad_platform_options(){return ["google_ads"=>"Google Ads","meta"=>"Meta"];} function nexus_get_contact_ad_budget_options(){return ["1000_5000"=>"1.000 – 5.000 € pro Monat"];} require %s;',
+			'require %s; function nexus_get_inquiry_referral_options(){return ["empfehlung"=>"Empfehlung","suche"=>"Google"];} require %s;',
 			var_export( __DIR__ . '/glossary-links-harness.php', true ),
 			var_export( __DIR__ . '/render-page.php', true )
 		)
@@ -143,12 +143,10 @@ $with_options_cmd = sprintf(
 // Use direct env/shim inline via php -r that sets argv for render-page.php.
 $full_html = shell_exec(
 	sprintf(
-		'php -r %s server_side page-server-side-tracking-b2b.php assets/css/system.css,assets/css/contact.css,assets/css/server-side-tracking.css',
+		'php -r %s server_side page-server-side-tracking-b2b.php assets/css/system.css,assets/css/fahrplan.css,assets/css/server-side-tracking.css',
 		escapeshellarg(
 			'define("WP_TESTS_SHIM", true);' .
 			'function nexus_get_inquiry_referral_options(){return ["empfehlung"=>"Empfehlung","suche"=>"Google oder andere Suche"];}' .
-			'function nexus_get_contact_ad_platform_options(){return ["google_ads"=>"Google Ads","meta"=>"Meta (Facebook/Instagram)"];}' .
-			'function nexus_get_contact_ad_budget_options(){return ["under_1000"=>"unter 1.000 € pro Monat","1000_5000"=>"1.000 – 5.000 € pro Monat"];}' .
 			'$argv = ["render-page.php","server_side","page-server-side-tracking-b2b.php","assets/css/system.css"];' .
 			'require ' . var_export( __DIR__ . '/render-page.php', true ) . ';'
 		)
@@ -160,31 +158,30 @@ $full_dom->loadHTML( '<?xml encoding="utf-8" ?>' . (string) $full_html );
 libxml_clear_errors();
 $full_xpath = new DOMXPath( $full_dom );
 
-$dark_form = $full_xpath->query( '//section[@id="anfrage"]//div[contains(@class, "tafel")]//form[@data-contact-form]' );
-sst_check( 1 === $dark_form->length, '#anfrage wraps the contact form inside a dark .tafel container' );
-
-$chips_before_textarea = $full_xpath->query( '//div[@data-contact-field="message"]//div[@data-sst-chips]/following-sibling::textarea[@id="contact-message"]' );
-sst_check( 1 === $chips_before_textarea->length, 'Problem Quick-Chips sit directly before #contact-message' );
-sst_check( $full_xpath->query( '//button[@data-sst-chip]' )->length >= 4, 'At least 4 problem Quick-Chips rendered' );
+$guided_form = $full_xpath->query( '//section[@id="anfrage"]//*[@data-fahrplan="kontakt"]//form[@data-contact-form and @data-fp-form]' );
+sst_check( 1 === $guided_form->length, '#anfrage carries the guided contact form' );
+sst_check( [ 'lage', 'werbung', 'rahmen', 'kontakt' ] === array_map( static fn( $step ) => $step->getAttribute( 'data-fp-schritt' ), iterator_to_array( $full_xpath->query( '//section[@id="anfrage"]//*[@data-fp-schritt]' ) ) ), 'Four questions in order' );
+sst_check( $full_xpath->query( '//input[@name="fp_lage" and @data-track-action]' )->length >= 4, 'At least 4 tracked problem answers rendered' );
 
 $required_controls = [
 	'//input[@name="form_origin" and @value="sst"]',
 	'//input[@name="request_type" and @value="project"]',
-	'//select[@name="focus"]//option[@value="tracking"]',
+	'//input[@name="focus" and @value="tracking"]',
 	'//input[@name="name"]',
 	'//input[@name="email"]',
 	'//input[@name="website_url"]',
-	'//textarea[@name="message"]',
+	'//textarea[@name="fp_text"]',
 	'//select[@name="referral_source"]/option[@value="suche"]',
 	'//input[@name="company"]',
 	'//input[@name="ad_platform_google_ads"]',
-	'//select[@name="ad_budget"]/option[@value="1000_5000"]',
+	'//input[@name="ad_budget" and @value="1000_5000"]',
 	'//textarea[@name="tracking_setup"]',
 	'//input[@name="consent_tool"]',
 	'//input[@name="consent"]',
 	'//input[@name="company_website"]',
 	'//button[@data-contact-submit]',
-	'//div[@data-contact-feedback]',
+	'//*[@data-fp-panne]',
+	'//*[@data-fp-danke]',
 ];
 foreach ( $required_controls as $query ) {
 	sst_check( $full_xpath->query( $query )->length >= 1, "Form preserves required control: {$query}" );

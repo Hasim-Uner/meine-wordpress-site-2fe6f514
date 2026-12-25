@@ -11,7 +11,7 @@
     if (new URL(config.endpoint, window.location.href).origin !== window.location.origin) return;
   } catch (error) { return; }
 
-  var names = ['form_opened', 'step_focus', 'step_message', 'step_identity',
+  var names = ['form_opened', 'step_focus', 'step_message', 'step_timeline', 'step_budget', 'step_identity',
     'form_validation_error', 'form_submit_error', 'form_submitted'];
   var variants = ['kurz', 'mit_thema', 'ohne_thema'];
   var counted = {};

@@ -3,10 +3,12 @@
 require __DIR__ . '/intake-wordpress-doubles.php';
 require __DIR__ . '/../../blocksy-child/inc/canon/messaging-canon.php';
 require __DIR__ . '/../../blocksy-child/inc/canon/pricing-canon.php';
+require __DIR__ . '/../../blocksy-child/inc/fahrplan.php';
 require __DIR__ . '/../../blocksy-child/inc/contact-page.php';
 require __DIR__ . '/../../blocksy-child/inc/crm.php';
 require __DIR__ . '/../../blocksy-child/inc/review-crm.php';
 function get_header() {}
+function get_stylesheet_directory_uri() { return home_url( '/wp-content/themes/blocksy-child' ); }
 function get_footer() {}
 function rest_url( $path ) { return home_url( '/wp-json/' . $path ); }
 function selected( $left, $right ) { if ( (string) $left === (string) $right ) echo 'selected'; }

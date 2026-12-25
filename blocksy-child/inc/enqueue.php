@@ -372,32 +372,21 @@ function hu_enqueue_assets() {
 
 	// ── E2) Kontakt ───────────────────────────────────────────────
 	if ( $is_contact_route ) {
-		hu_enqueue_css( 'nexus-contact-css', 'contact.css', [ 'nexus-system-css' ] );
-		// Vor contact.js, damit der Zuhoerer steht, bevor das Formular den ersten Schritt meldet.
+		// contact.css und contact.js bleiben nur fuer zwischengespeichertes
+		// Markup im Theme; neue Seiten laden den gemeinsamen Fahrplan.
+		hu_fahrplan_assets();
+		hu_enqueue_css( 'nexus-contact-css', 'kontakt.css', [ 'hu-fahrplan' ] );
+		// Vor dem Formular, damit der Zuhoerer steht, bevor es den ersten Schritt meldet.
 		hu_enqueue_js( 'nexus-contact-events-js', 'contact-events.js', [] );
 		wp_localize_script( 'nexus-contact-events-js', 'NexusContactEventsConfig', [
 			'endpoint' => esc_url_raw( rest_url( 'nexus/v1/solar-events' ) ),
 			'page'     => nexus_contact_event_page(),
 		] );
-		hu_enqueue_js( 'nexus-contact-js', 'contact.js', [ 'nexus-core-js' ] );
-		$contact_requested_type = isset( $_GET['type'] ) ? sanitize_key( wp_unslash( $_GET['type'] ) ) : '';
-		$contact_type_options   = function_exists( 'nexus_get_contact_request_type_options' ) ? nexus_get_contact_request_type_options() : [];
-		$contact_is_scoped_landing = in_array( $contact_requested_type, [ 'audit', 'implementation', 'ongoing' ], true )
-			&& isset( $contact_type_options[ $contact_requested_type ] );
-
+		hu_enqueue_js( 'nexus-contact-js', 'fahrplan-kontakt.js', [ 'hu-fahrplan' ] );
 		wp_localize_script(
 			'nexus-contact-js',
 			'NexusContactConfig',
-			[
-				'restEndpoint'     => esc_url_raw( rest_url( 'nexus/v1/contact-request' ) ),
-				'successMessage'   => sprintf(
-					'Danke. Ihre Anfrage ist eingegangen. Sie erhalten %s eine persönliche, händisch geprüfte Rückmeldung per E-Mail.',
-					hu_response_promise( 'window' )
-				),
-				'errorMessage'     => 'Die Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut.',
-				'callUrl'          => esc_url_raw( function_exists( 'nexus_get_audit_calendar_url' ) ? nexus_get_audit_calendar_url() : home_url( '/kontakt/' ) ),
-				'isScopedLanding'  => $contact_is_scoped_landing,
-			]
+			[ 'restEndpoint' => esc_url_raw( rest_url( 'nexus/v1/contact-request' ) ) ]
 		);
 	}
 
@@ -429,31 +418,23 @@ function hu_enqueue_assets() {
 			'endpoint' => esc_url_raw( rest_url( 'nexus/v1/solar-events' ) ),
 			'page' => nexus_solar_event_page(),
 		] );
-		hu_enqueue_js( 'nexus-solar-leadgen-solara-js', 'solar-leadgenerierung-solara.js', [ 'nexus-core-js' ] );
+		// Der Marktcheck laeuft ueber den gemeinsamen Fahrplan. Das alte Paar
+		// solar-leadgenerierung-solara.js / solar-marketcheck-compact.js liegt nur
+		// noch fuer zwischengespeichertes Markup im Theme.
+		hu_fahrplan_assets();
+		hu_enqueue_css( 'hu-marktcheck', 'marktcheck.css', [ 'hu-fahrplan', 'nexus-anfragestrecke-css' ] );
+		hu_enqueue_js( 'hu-marktcheck', 'fahrplan-marktcheck.js', [ 'hu-fahrplan' ] );
 
 		$marktcheck_cfg = [
 			'restEndpoint' => esc_url_raw( rest_url( 'nexus/v1/audit-request' ) ),
 			'contractVersion' => function_exists( 'nexus_get_review_request_contract_version' )
 				? nexus_get_review_request_contract_version()
 				: '',
-			'calcomUrl'    => function_exists( 'hu_get_analysis_calcom_base_url' )
-				? hu_get_analysis_calcom_base_url()
-				: 'https://cal.com/hasim-uener/30min?overlayCalendar=true',
-			'diagnoseUrl'  => function_exists( 'hu_get_request_analysis_url' )
-				? hu_get_request_analysis_url()
-				: home_url( '/solar-waermepumpen-leadgenerierung/#marktcheck' ),
-			'caseUrl'      => home_url( '/case-study-solar-leadgenerierung/' ),
-			'privacyUrl'   => home_url( '/datenschutz/' ),
-			// Der Erfolgsdialog des Marktchecks hatte seine eigene Fassung der
-			// Zusage im Skript stehen und konnte sie damit ueberschreiben.
-			// Jetzt reicht der Canon sie durch.
-			'replyPromise' => hu_response_promise( 'window' ),
-			'marketcheckPrice' => function_exists( 'hu_marketcheck_price' ) ? hu_marketcheck_price( true ) : 'kostenlos',
 			'pageUrl'      => function_exists( 'nexus_get_energy_systems_url' )
 				? nexus_get_energy_systems_url()
 				: home_url( '/solar-waermepumpen-leadgenerierung/' ),
 		];
-		wp_localize_script( 'nexus-solar-leadgen-solara-js', 'NexusMarktcheckConfig', $marktcheck_cfg );
+		wp_localize_script( 'hu-marktcheck', 'NexusMarktcheckConfig', $marktcheck_cfg );
 	}
 
 	// ── F1a-int) SEO-Sub-Pages mit gemeinsamem .hu-intercept-System ──
@@ -488,36 +469,18 @@ function hu_enqueue_assets() {
 	// ── F1a-int-sst) Money-Page-Layout NUR auf /server-side-tracking-b2b/ ──
 	// Die Seite rendert ein eigenes Formular auf den bestehenden Kontakt-Intake
 	// (nexus/v1/contact-request, type=project, focus=tracking) und braucht dafür
-	// contact.css/contact.js wie die Agentur-Seite. Das Page-Delta-Stylesheet
+	// den gemeinsamen Fahrplan. Das Page-Delta-Stylesheet
 	// lädt zuletzt und ist über .hu-sst gescopet – keine andere Intercept-Seite
 	// wird berührt.
 	if ( $is_sst_route ) {
-		hu_enqueue_css( 'nexus-contact-css', 'contact.css', [ 'nexus-system-css' ] );
-		hu_enqueue_css( 'nexus-sst-css', 'server-side-tracking.css', [ 'nexus-system-css', 'nexus-contact-css' ] );
-		hu_enqueue_js( 'nexus-contact-js', 'contact.js', [ 'nexus-core-js' ] );
+		hu_fahrplan_assets();
+		hu_enqueue_css( 'nexus-sst-css', 'server-side-tracking.css', [ 'nexus-system-css', 'hu-fahrplan' ] );
+		hu_enqueue_js( 'nexus-contact-js', 'fahrplan-kontakt.js', [ 'hu-fahrplan' ] );
 		hu_enqueue_js( 'nexus-sst-js', 'server-side-tracking.js', [] );
-
 		wp_localize_script(
 			'nexus-contact-js',
 			'NexusContactConfig',
-			[
-				'restEndpoint'    => esc_url_raw( rest_url( 'nexus/v1/contact-request' ) ),
-				// Stand zuvor auf einer eigenen Support-Frist der Tracking Care.
-				// Das war die Reaktionszeit im laufenden Vertrag, nicht die
-				// Antwort auf eine Anfrage — und als Intake-Zusage die zweite
-				// Antwortzeit der Seite. Heute gilt dieselbe Zusage.
-				'successMessage'  => sprintf(
-					'Danke. Ihre Anfrage ist eingegangen. Sie erhalten %s eine persönliche Rückmeldung zu Ihrem Tracking-Setup.',
-					hu_response_promise( 'window' )
-				),
-				'errorMessage'    => 'Die Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut.',
-				'callUrl'         => esc_url_raw(
-					function_exists( 'nexus_get_audit_calendar_url' )
-						? nexus_get_audit_calendar_url()
-						: home_url( '/kontakt/' )
-				),
-				'isScopedLanding' => true,
-			]
+			[ 'restEndpoint' => esc_url_raw( rest_url( 'nexus/v1/contact-request' ) ) ]
 		);
 	}
 
@@ -649,6 +612,8 @@ function hu_enqueue_assets() {
 		hu_enqueue_css( 'nexus-whitelabel-css', 'whitelabel.css', [ 'nexus-startseite-strecke-css' ] );
 		hu_enqueue_js( 'nexus-startseite-strecke-js', 'startseite-strecke.js', [] );
 		hu_enqueue_js( 'nexus-whitelabel-js', 'whitelabel.js', [ 'nexus-core-js' ] );
+		hu_fahrplan_assets();
+		hu_enqueue_js( 'hu-whitelabel-anfrage', 'fahrplan-whitelabel.js', [ 'hu-fahrplan' ] );
 	}
 
 }

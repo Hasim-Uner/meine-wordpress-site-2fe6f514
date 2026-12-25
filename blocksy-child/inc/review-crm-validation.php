@@ -235,7 +235,7 @@ function nexus_validate_review_request_payload( $payload ) {
 	$primary_goal      = isset( $payload['primary_goal'] ) ? sanitize_key( (string) $payload['primary_goal'] ) : '';
 	$extra_context     = isset( $payload['extra_context'] ) ? sanitize_textarea_field( (string) $payload['extra_context'] ) : '';
 	$name              = isset( $payload['name'] ) ? sanitize_text_field( (string) $payload['name'] ) : '';
-	$email             = isset( $payload['email'] ) ? sanitize_email( (string) $payload['email'] ) : '';
+	$email             = hu_fahrplan_email( $payload['email'] ?? '' );
 	$linkedin          = isset( $payload['linkedin'] ) ? trim( (string) $payload['linkedin'] ) : '';
 	$consent_privacy   = isset( $payload['consent_privacy'] ) ? sanitize_key( (string) $payload['consent_privacy'] ) : '';
 
@@ -339,7 +339,7 @@ function nexus_validate_growth_audit_simple_review_request_payload( $payload ) {
 	$page_url            = isset( $payload['page_url'] ) ? trim( (string) $payload['page_url'] ) : '';
 	$current_challenge   = isset( $payload['current_challenge'] ) ? sanitize_textarea_field( (string) $payload['current_challenge'] ) : '';
 	$name                = isset( $payload['name'] ) ? sanitize_text_field( (string) $payload['name'] ) : '';
-	$email               = isset( $payload['email'] ) ? sanitize_email( (string) $payload['email'] ) : '';
+	$email               = hu_fahrplan_email( $payload['email'] ?? '' );
 	$consent_privacy     = isset( $payload['consent_privacy'] ) ? sanitize_key( (string) $payload['consent_privacy'] ) : '';
 
 	if ( empty( $page_url ) ) {
@@ -441,7 +441,7 @@ function nexus_validate_energy_review_request_payload( $payload ) {
 	$company               = isset( $payload['company'] ) ? sanitize_text_field( (string) $payload['company'] ) : '';
 	$name                  = isset( $payload['name'] ) ? sanitize_text_field( (string) $payload['name'] ) : '';
 	$position              = isset( $payload['position'] ) ? sanitize_text_field( (string) $payload['position'] ) : '';
-	$email                 = isset( $payload['email'] ) ? sanitize_email( (string) $payload['email'] ) : '';
+	$email                 = hu_fahrplan_email( $payload['email'] ?? '' );
 	$phone                 = isset( $payload['phone'] ) ? sanitize_text_field( (string) $payload['phone'] ) : '';
 	$consent_privacy       = isset( $payload['consent_privacy'] ) ? sanitize_key( (string) $payload['consent_privacy'] ) : '';
 	$has_current_qualification_fields = $is_b2b_system_intake && (

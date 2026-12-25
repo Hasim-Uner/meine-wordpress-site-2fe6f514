@@ -901,6 +901,12 @@
   line-height: 1.45;
 }
 
+/* Das Formular selbst gestaltet fahrplan.css. Die .wl-request-Regeln darunter
+   gelten nur noch fuer zwischengespeicherte Seiten und duerfen spaeter weg. */
+.st .wl-anfrage .fp { margin-top: var(--s4); }
+.st .wl-direkt { margin: var(--s2) 0 0; color: var(--grau); font-size: var(--grad-klein); }
+.st .wl-direkt a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+
 .st .wl-request {
   margin-top: var(--s5);
   padding: var(--s3);
@@ -1151,11 +1157,17 @@
   .st .wl-anfrage .wl-anfrage__raster {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr;
     column-gap: var(--s5);
     align-items: start;
   }
 
   .st .wl-request { margin-top: 0; }
+
+  /* Das Formular steht im Quelltext vor den anderen Wegen: Auf dem Telefon
+     folgt es direkt auf die Ueberschrift, hier steht es rechts daneben. */
+  .st .wl-anfrage .fp { grid-area: 1 / 2 / span 2; margin-top: 0; }
+  .st .wl-anfrage .fp ~ .wl-wege { grid-area: 2 / 1; }
 }
 
 @media (max-width: 767px) {

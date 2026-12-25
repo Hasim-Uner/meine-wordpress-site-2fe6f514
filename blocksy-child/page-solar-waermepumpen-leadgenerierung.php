@@ -112,7 +112,7 @@ $hosting_price       = $format_eur( $calc_hosting );
 $diagnose_canon    = function_exists( 'hu_diagnose_canon' ) ? hu_diagnose_canon() : [];
 $analysis_days     = (int) ( $diagnose_canon['primary_days'] ?? 7 );
 $marketcheck_reply = hu_marketcheck_reply_label();
-$marketcheck_visible_steps = (int) ( $diagnose_canon['marketcheck_visible_steps'] ?? 2 );
+$marketcheck_visible_steps = (int) ( $diagnose_canon['marketcheck_visible_steps'] ?? 6 );
 $marketcheck_fit_q        = (int) ( $diagnose_canon['marketcheck_fit_questions'] ?? 4 );
 $marketcheck_mins         = (int) ( $diagnose_canon['marketcheck_minutes'] ?? 2 );
 
@@ -243,18 +243,8 @@ $fit_yes = [
 $report_items = [
 	'Erste Einordnung Ihres Betriebs und Zielgebiets',
 	'Einschätzung anhand Ihrer Projektgröße und Vertriebsstruktur',
-	'Drei priorisierte Ansatzpunkte — auch wenn keine Zusammenarbeit passt',
+	'Drei priorisierte Ansatzpunkte, auch wenn eine Zusammenarbeit nicht passt',
 	'Eine klare Empfehlung: jetzt, später oder gar nicht',
-];
-
-$receipt_rows = [
-	[ 'k' => 'Form',          'v' => 'Befund per E-Mail' ],
-	[ 'k' => 'Frist',         'v' => $marketcheck_reply ],
-	// "Geprüft von" statt "Geprüft" brach im schmalen Panel auf zwei Zeilen
-	// um, ohne etwas hinzuzufuegen: der Name daneben sagt das "von" schon.
-	[ 'k' => 'Geprüft',       'v' => 'Haşim Üner, persönlich' ],
-	[ 'k' => 'Auch bei Nein', 'v' => 'drei priorisierte Hebel' ],
-	[ 'k' => 'Preis',         'v' => $marketcheck_price ],
 ];
 
 // ── 07 Fragen ──────────────────────────────────────────────────
@@ -798,78 +788,118 @@ get_header();
 					<h2 class="kopf" id="marktcheck-titel">Marktcheck, <?php echo esc_html( $marketcheck_price ); ?>.</h2>
 					<p class="vorspann">Bevor Sie in den Aufbau investieren, prüfe ich Ihr Angebot, Ihre Projektgrößen, Ihr Zielgebiet und die Bearbeitung Ihrer Anfragen. Sie erhalten <?php echo esc_html( $marketcheck_reply ); ?> einen Befund per E-Mail: eine Empfehlung und drei priorisierte Ansatzpunkte. Der Marktcheck kostet nichts und verpflichtet zu nichts.</p>
 
-					<div class="gate">
-						<div>
-							<span class="mono">Was im Befund steht</span>
-							<ol>
-								<?php foreach ( $report_items as $report_item ) : ?>
-									<li><?php echo esc_html( $report_item ); ?></li>
-								<?php endforeach; ?>
-							</ol>
-							<p class="hinweis">
-								Gefragt wird nach Leistungsfokus, Projekt-Fit, Vertriebsverantwortung,
-								Umsetzungshorizont und geschäftlichen Eckdaten.
-								<?php echo esc_html( sprintf( '%d Fit-Fragen · %d sichtbare Schritte · etwa %d Minuten.', $marketcheck_fit_q, $marketcheck_visible_steps, $marketcheck_mins ) ); ?>
-							</p>
-						</div>
-
-						<div class="schein tafel">
-							<?php
-							// Der Beleg steht ausserhalb des Mounts. Was Sie bekommen,
-							// aendert sich nicht dadurch, dass das Formular laedt — und
-							// solar-leadgenerierung-solara.js raeumt beim Mounten alles
-							// weg, was im Mount steht.
-							?>
-							<span class="mono">Was Sie bekommen</span>
-							<?php foreach ( $receipt_rows as $receipt_row ) : ?>
-								<div class="z">
-									<span><?php echo esc_html( $receipt_row['k'] ); ?></span>
-									<b><?php echo esc_html( $receipt_row['v'] ); ?></b>
+					<?php
+					// #sol-quiz-mount ist der Anker der Messung (solar-events.js) und
+					// bleibt am Formular. Ablauf: fahrplan-marktcheck.js.
+					?>
+					<div class="fp" id="sol-quiz-mount" data-fahrplan="marktcheck">
+						<div class="fp-karte">
+						<?php
+						hu_fahrplan_strecke( [
+							'angebot'  => [ 'Angebot', 'sonne' ],
+							'projekte' => [ 'Projekte', 'haus' ],
+							'vertrieb' => [ 'Vertrieb', 'team' ],
+							'zeit'     => [ 'Zeit', 'zeit' ],
+							'betrieb'  => [ 'Betrieb', 'betrieb' ],
+							'kontakt'  => [ 'Ihre E-Mail', 'kontakt' ],
+						], [ 'titel' => 'Ihr Marktcheck', 'ziel' => 'Befund ' . $marketcheck_reply ] );
+						?>
+						<div class="fp-buehne">
+							<form class="fp-form" data-fp-form action="<?php echo esc_url( rest_url( 'nexus/v1/audit-request' ) ); ?>" method="post" novalidate>
+								<?php hu_fahrplan_koeder(); ?>
+								<div class="fp-schritt" data-fp-schritt="angebot">
+									<h3 class="fp-frage" id="fp-frage-angebot" tabindex="-1">Was verkaufen Sie?</h3>
+									<?php
+									hu_fahrplan_antworten( 'solution_focus', [
+										'photovoltaik'      => [ 'titel' => 'Photovoltaik', 'zeichen' => 'sonne' ],
+										'waermepumpen'      => [ 'titel' => 'Wärmepumpen', 'zeichen' => 'waerme' ],
+										'speicher'          => [ 'titel' => 'Speicher', 'zeichen' => 'speicher' ],
+										'mehrere_loesungen' => [ 'titel' => 'Mehreres davon', 'zeichen' => 'mehrere' ],
+										'sonstiges'         => [ 'titel' => 'Etwas anderes', 'leise' => true ],
+									], [ 'frage' => 'fp-frage-angebot' ] );
+									?>
 								</div>
-							<?php endforeach; ?>
-
+								<div class="fp-schritt" data-fp-schritt="projekte" hidden>
+									<h3 class="fp-frage" id="fp-frage-projekte" tabindex="-1">Welche Projekte?</h3>
+									<?php
+									hu_fahrplan_antworten( 'business_fit', [
+										'b2c_high_value_own_sales' => [ 'titel' => 'Privat ab ca. 15.000 €', 'text' => 'mit eigenem Vertrieb', 'zeichen' => 'haus' ],
+										'b2b_high_value_own_sales' => [ 'titel' => 'Gewerbe ab ca. 50.000 €', 'text' => 'mit eigenem Vertrieb', 'zeichen' => 'betrieb' ],
+										'founder_led_regional'     => [ 'titel' => 'Kleiner Betrieb', 'text' => 'die Geschäftsführung verkauft', 'zeichen' => 'person' ],
+										'resale_or_short_term'     => [ 'titel' => 'Vermittlung', 'text' => 'oder schnell einzelne Leads', 'zeichen' => 'tausch' ],
+									], [ 'frage' => 'fp-frage-projekte' ] );
+									?>
+									<div class="fp-rat" data-fp-rat aria-live="polite" hidden>
+										<p>Einzelne Leads verkaufe ich nicht. Ein eigener Anfrageweg braucht etwas Zeit und einen Vertrieb, der nachfasst. Ob sich das gegen gekaufte Leads rechnet, können Sie vorher selbst vergleichen.</p>
+										<p class="fp-rat__wege">
+											<a class="fp-weiter" href="<?php echo esc_url( home_url( '/solar-leads-kaufen-alternative/' ) ); ?>">Kosten vergleichen</a>
+											<button type="button" class="fp-zurueck" data-fp-rat-nein>Trotzdem prüfen lassen</button>
+										</p>
+									</div>
+								</div>
+								<div class="fp-schritt" data-fp-schritt="vertrieb" hidden>
+									<h3 class="fp-frage" id="fp-frage-vertrieb" tabindex="-1">Wer verkauft bei Ihnen?</h3>
+									<?php
+									hu_fahrplan_antworten( 'sales_team_size', [
+										'none'           => [ 'titel' => 'Die Geschäftsführung' ],
+										'one'            => [ 'titel' => 'Eine Person' ],
+										'two_to_five'    => [ 'titel' => '2 bis 5 Personen' ],
+										'more_than_five' => [ 'titel' => 'Mehr als 5 Personen' ],
+										'no_owner'       => [ 'titel' => 'Noch niemand fest', 'leise' => true ],
+									], [ 'frage' => 'fp-frage-vertrieb' ] );
+									?>
+								</div>
+								<div class="fp-schritt" data-fp-schritt="zeit" hidden>
+									<h3 class="fp-frage" id="fp-frage-zeit" tabindex="-1">Wann soll sich etwas ändern?</h3>
+									<?php
+									hu_fahrplan_antworten( 'project_timing', [
+										'sofort'               => [ 'titel' => 'Sofort', 'zeichen' => 'zeit1' ],
+										'naechste_4_wochen'    => [ 'titel' => 'Binnen 4 Wochen', 'zeichen' => 'zeit2' ],
+										'eins_bis_drei_monate' => [ 'titel' => 'In 1 bis 3 Monaten', 'zeichen' => 'zeit3' ],
+										'erstmal_orientierung' => [ 'titel' => 'Erst mal orientieren', 'zeichen' => 'zeit4' ],
+									], [ 'frage' => 'fp-frage-zeit', 'klasse' => 'fp-wahl--kachel' ] );
+									?>
+								</div>
+								<div class="fp-schritt" data-fp-schritt="betrieb" data-fp-meldet="step_identity" hidden>
+									<h3 class="fp-frage" id="fp-frage-betrieb" tabindex="-1">Welchen Betrieb prüfe ich?</h3>
+									<?php
+									hu_fahrplan_feld( 'company', 'Unternehmen', [ 'id' => 'mc-company', 'pflicht' => 'Bitte Unternehmen angeben.', 'attr' => [ 'autocomplete' => 'organization', 'minlength' => '2', 'data-fp-zeige' => '' ] ] );
+									hu_fahrplan_feld( 'postal_code', 'Firmen-PLZ', [ 'id' => 'mc-postal-code', 'pflicht' => 'Bitte die Firmen-PLZ angeben.', 'hilfe' => 'Für den Wettbewerb in Ihrer Region.', 'attr' => [ 'autocomplete' => 'postal-code', 'inputmode' => 'numeric', 'pattern' => '[0-9]{4,5}', 'maxlength' => '5' ] ] );
+									?>
+								</div>
+								<div class="fp-schritt" data-fp-schritt="kontakt" hidden>
+									<h3 class="fp-frage" id="fp-frage-kontakt" tabindex="-1">Wohin darf der Befund?</h3>
+									<?php
+									$marketcheck_roles = [ 'Geschäftsführung / Inhaber', 'Vertriebsleitung', 'Marketing / Web-Verantwortung', 'Andere' ];
+									hu_fahrplan_feld( 'email', 'E-Mail', [ 'id' => 'mc-email', 'typ' => 'email', 'pflicht' => 'Bitte eine gültige E-Mail-Adresse angeben.', 'attr' => [ 'autocomplete' => 'email', 'inputmode' => 'email', 'data-fp-zeige' => '' ] ] );
+									hu_fahrplan_feld( 'name', 'Ihr Name', [ 'id' => 'mc-name', 'pflicht' => 'Bitte Ihren Namen angeben.', 'attr' => [ 'autocomplete' => 'name', 'minlength' => '2' ] ] );
+									hu_fahrplan_feld( 'position', 'Ihre Rolle', [ 'id' => 'mc-position', 'typ' => 'select', 'optionen' => array_combine( $marketcheck_roles, $marketcheck_roles ), 'pflicht' => 'Bitte Ihre Rolle wählen.' ] );
+									hu_fahrplan_einwilligung( 'consent_privacy', sprintf( 'Ich akzeptiere die <a href="%s">Datenschutzhinweise</a> und möchte zu meiner Anfrage kontaktiert werden.', esc_url( $privacy_url ) ), 'accepted' );
+									?>
+								</div>
+								<?php hu_fahrplan_knoepfe( 'Marktcheck anfragen' ); ?>
+							</form>
 							<?php
-							// Marktcheck-Mount. Das Skript ersetzt den Inhalt dieses
-							// Knotens durch die mehrstufige Sequenz. Was hier steht,
-							// ist der Zustand ohne JavaScript und muss fuer sich allein
-							// einen gangbaren Kontaktweg anbieten.
-							//
-							// Kein mailto: der Ausweichweg fuehrt auf das
-							// serverseitig gerenderte Formular auf /kontakt/. Die
-							// Adresse bleibt als Text lesbar, aber nicht als Ziel
-							// eines CTA, der "Marktcheck starten" verspricht.
+							hu_fahrplan_danke( [
+								'frist'       => 'Ihr Befund',
+								'termin'      => home_url( '/case-study-solar-leadgenerierung/' ),
+								'termin_text' => 'Bis dahin:',
+								'termin_link' => 'So lief es bei einem anderen Betrieb',
+							] );
 							?>
-							<div data-sol-quiz id="sol-quiz-mount">
-								<h3 id="sol-quiz-title" class="nur-vorlesen">Marktcheck für Ihren Vertrieb starten</h3>
-								<p class="klein">
-									Der Marktcheck läuft über ein mehrstufiges Formular und braucht JavaScript.
-								</p>
-								<a class="tun" href="<?php echo esc_url( $contact_url ); ?>"
-									data-track-action="cta_strecke_marktcheck_fallback_kontakt"
-									data-track-category="lead_gen"
-									data-track-section="marktcheck"
-									data-track-funnel-stage="intake_open"
-								>Über das Kontaktformular anfragen <span class="pf" aria-hidden="true">→</span></a>
-								<p class="klein">
-									Anfrage ist noch keine Buchung · kein Pflicht-Call<br>
-									<?php echo esc_html( $contact_email ); ?>
-								</p>
-							</div>
-
-							<?php
-							// Person-Signal bleibt ausserhalb des Mounts, damit es beim
-							// Mounten nicht mit dem Ausgangszustand weggeraeumt wird.
-							?>
-							<p class="person">
-								Ihre Angaben liest
-								<a class="textlink" href="<?php echo esc_url( $about_url ); ?>"
-									data-track-action="cta_strecke_marktcheck_to_about"
-									data-track-category="trust"
-									data-track-section="marktcheck"
-								>Haşim Üner</a>
-								persönlich — kein automatischer Standardbericht.
-							</p>
+							<noscript><p class="fp-ohne-skript">Ohne JavaScript sendet der Marktcheck nicht. Schreiben Sie mir über das <a href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cta_strecke_marktcheck_fallback_kontakt" data-track-category="lead_gen" data-track-section="marktcheck" data-track-funnel-stage="intake_open">Kontaktformular</a> oder an <?php echo esc_html( $contact_email ); ?>.</p></noscript>
 						</div>
+						</div>
+					</div>
+
+					<div class="mc-befund">
+						<h3>Das steht im Befund</h3>
+						<ul>
+							<?php foreach ( $report_items as $report_item ) : ?>
+								<li><?php echo esc_html( $report_item ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+						<p><?php echo esc_html( sprintf( '%d kurze Schritte, etwa %d Minuten.', $marketcheck_visible_steps, $marketcheck_mins ) ); ?> Ihre Angaben liest <a class="textlink" href="<?php echo esc_url( $about_url ); ?>" data-track-action="cta_strecke_marktcheck_to_about" data-track-category="trust" data-track-section="marktcheck">Haşim Üner</a> persönlich.</p>
 					</div>
 				</div>
 			</div>

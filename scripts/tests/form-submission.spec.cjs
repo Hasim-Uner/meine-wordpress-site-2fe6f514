@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
+const sichtpruefung = require('./sichtpruefung.cjs');
 const js = name => path.resolve(__dirname, '../../blocksy-child/assets/js', name);
 
 test('Solar counters send only daily aggregates, without cookies or form values', async ({ page, context }) => {
@@ -64,44 +65,111 @@ test('Solar counters send only daily aggregates, without cookies or form values'
   expect(await context.cookies()).toHaveLength(1);
 });
 
-// Actual contact PHP template; small native fixtures for the adjacent forms.
-const contactHtml = kind => execFileSync('php', [path.join(__dirname, 'render-contact.php'), kind], { encoding: 'utf8' });
+// Actual PHP templates for every inquiry form; a small native fixture for the blog.
+const contactHtml = (kind, query) => execFileSync('php', [path.join(__dirname, 'render-contact.php'), kind, ...(query ? [query] : [])], { encoding: 'utf8' });
+const pageHtml = (script, ...args) => execFileSync('php', [path.join(__dirname, script), ...args], { encoding: 'utf8', maxBuffer: 8e6 });
+const css = name => path.resolve(__dirname, '../../blocksy-child/assets/css', name);
+// The flying answer is out of the flow, as in fahrplan.css. In the flow its removal
+// shortens the page and can move a button away between mouse down and mouse up.
+const hiddenStyle = '<style>[hidden]{display:none!important}.fp-flug{position:fixed}</style>';
+
+// Cuts the element carrying data-fahrplan out of a full page render.
+function formOf(html) {
+  const [, tag] = html.match(/<(\w+)[^>]*\sdata-fahrplan=/);
+  const start = html.search(new RegExp(`<${tag}[^>]*\\sdata-fahrplan=`));
+  const tags = new RegExp(`<(/?)${tag}\\b`, 'g');
+  tags.lastIndex = start;
+  for (let depth = 0, match; (match = tags.exec(html));) {
+    depth += match[1] ? -1 : 1;
+    if (!depth) return html.slice(start, html.indexOf('>', match.index) + 1);
+  }
+  throw new Error('Unclosed form element');
+}
+
+const fahrplan = { form: '[data-fp-form]', feedback: '[data-fp-panne]', success: '[data-fp-danke]', button: '[data-fp-senden]' };
+const step = (page, name) => page.locator(`[data-fp-schritt="${name}"]`);
+const answer = async (page, name, value) => {
+  await page.locator(`[name="${name}"][value="${value}"]:not(:disabled)`).check();
+};
+const next = page => page.click('[data-fp-weiter]');
 
 const fixtures = {
-  contact: { script: 'contact.js', html: contactHtml('contact'), form: '[data-contact-form]', feedback: '[data-contact-feedback]', button: '[data-contact-submit]' },
-  assessment: { script: 'contact.js', html: contactHtml('assessment'), form: '[data-contact-form]', feedback: '[data-contact-feedback]', button: '[data-contact-submit]' },
-  whitelabel: {
-    script: 'whitelabel.js', form: '[data-wl-request-form]', feedback: '[data-wl-feedback]', button: '[data-wl-submit]',
-    html: `<div data-wl-error-summary class="is-hidden" tabindex="-1"><ul data-wl-error-list></ul></div>
-      <form data-wl-request-form action="https://example.test/wp-json/nexus/v1/whitelabel-request" novalidate>
-      <textarea id="wl-task" name="task"></textarea><input id="wl-email" name="email" type="email">
-      <input data-wl-case name="case" value="aufgabe" hidden>
-      <input type="hidden" name="ads_source" id="wl-ads-source" value=""><input type="hidden" name="utm_campaign" id="wl-utm-campaign" value="">
-      <button data-wl-submit>Aufgabe senden</button>
-      <div data-wl-feedback role="status"></div></form>`,
-  },
+  contact: { ...fahrplan, scripts: ['fahrplan.js', 'fahrplan-kontakt.js'], html: contactHtml('contact') },
+  assessment: { ...fahrplan, scripts: ['fahrplan.js', 'fahrplan-kontakt.js'], html: contactHtml('assessment') },
+  sst: { ...fahrplan, scripts: ['fahrplan.js', 'fahrplan-kontakt.js'], html: formOf(pageHtml('render-page.php', 'server_side', 'page-server-side-tracking-b2b.php')) },
+  whitelabel: { ...fahrplan, scripts: ['fahrplan.js', 'fahrplan-whitelabel.js'], html: formOf(pageHtml('render-whitelabel.php')) },
+  marketcheck: { ...fahrplan, scripts: ['fahrplan.js', 'fahrplan-marktcheck.js'], html: formOf(pageHtml('render-page.php', 'solar', 'page-solar-waermepumpen-leadgenerierung.php')) },
   blog: {
-    script: 'blog-notify.js', form: '[data-blog-notify-form]', feedback: '[data-blog-notify-feedback]', button: 'button[type="submit"]',
+    scripts: ['blog-notify.js'], form: '[data-blog-notify-form]', feedback: '[data-blog-notify-feedback]', success: '[data-blog-notify-feedback]', button: 'button[type="submit"]',
     html: `<form data-blog-notify-form><input name="email" type="email"><input name="nonce" value="fixture-nonce" hidden>
       <button type="submit">Neue Artikel erhalten</button><div data-blog-notify-feedback role="status"></div></form>`,
   },
-  marketcheck: {
-    script: 'solar-marketcheck-compact.js', form: '.mc2-form', feedback: '.mc2-submit-error', button: '.mc2-primary[type="submit"]',
-    html: '<div class="solara-landing"><div id="sol-quiz-mount"></div></div>',
-  },
 };
 
-async function setup(page, kind, { url = 'https://example.test/kontakt/?utm_source=fixture', referer } = {}) {
+const firstTrackingAnswer = 'Tracking neu einrichten';
+
+// Answers every question up to the contact details, like a visitor would.
+const walk = {
+  async contact(page) {
+    await answer(page, 'fp_lage', firstTrackingAnswer);
+    await answer(page, 'timeline', 'this_week');
+    await answer(page, 'budget', '');
+    await page.fill('[name="website_url"]', 'https://example.test/');
+    await page.fill('[name="name"]', 'Fixture Person');
+    await page.check('[name="consent"]');
+  },
+  async assessment(page) {
+    await page.fill('[name="website_url"]', 'https://example.test/');
+    await page.check('[name="consent"]');
+  },
+  async sst(page) {
+    await answer(page, 'fp_lage', 'eigene');
+    await page.fill('[name="fp_text"]', 'Bitte das bestehende Tracking prüfen.');
+    await next(page);
+    await page.check('[name="ad_platform_google_ads"]');
+    await page.check('[name="ad_platform_meta"]');
+    await next(page);
+    await answer(page, 'ad_budget', '1000_5000');
+    await page.check('[name="consent"]');
+  },
+  async whitelabel(page) {
+    await answer(page, 'case', 'aufgabe');
+    await page.fill('[name="task"]', 'Bitte das bestehende Tracking prüfen.');
+    await next(page);
+    await answer(page, 'timeframe', 'Noch offen');
+  },
+  async marketcheck(page) {
+    await answer(page, 'solution_focus', 'photovoltaik');
+    await answer(page, 'business_fit', 'founder_led_regional');
+    await answer(page, 'sales_team_size', 'one');
+    await answer(page, 'project_timing', 'sofort');
+    await page.fill('[name="company"]', 'Fixture GmbH');
+    await page.fill('[name="postal_code"]', '30159');
+    await next(page);
+    await page.fill('[name="name"]', 'Fixture Person');
+    await page.selectOption('[name="position"]', 'Geschäftsführung / Inhaber');
+    await page.check('[name="consent_privacy"]');
+  },
+  async blog() {},
+};
+
+async function controller(page, scripts) {
+  await page.evaluate(() => {
+    window.NexusContactConfig = { restEndpoint: '/wp-json/nexus/v1/contact-request' };
+    window.NexusBlogNotifyConfig = { restEndpoint: '/wp-json/nexus/v1/blog-subscribe' };
+    window.NexusMarktcheckConfig = { restEndpoint: '/wp-json/nexus/v1/audit-request', contractVersion: '2026-05-26.audit-request.v1' };
+  });
+  for (const file of ['nexus-core.js', ...scripts]) await page.addScriptTag({ path: js(file) });
+}
+
+async function setup(page, kind, { url = 'https://example.test/kontakt/?utm_source=fixture', referer, filled = true } = {}) {
   const fixture = fixtures[kind];
   // No real server, cookies, CRM or mail: every network attempt is intercepted.
   await page.route('**/*', route => route.fulfill({ contentType: 'text/html', body: '<html></html>' }));
   await page.goto(url, { referer });
-  await page.setContent('<style>.is-hidden,[hidden]{display:none!important}</style>' + fixture.html);
+  await page.setContent(hiddenStyle + fixture.html);
   await page.clock.install();
   await page.evaluate(() => {
-    window.NexusContactConfig = { restEndpoint: '/wp-json/nexus/v1/contact-request' };
-    window.NexusBlogNotifyConfig = { restEndpoint: '/wp-json/nexus/v1/blog-subscribe' };
-    window.NexusMarktcheckConfig = { restEndpoint: '/wp-json/nexus/v1/audit-request' };
     window.requests = [];
     window.nativeFetch = window.fetch;
     window.fetch = (url, options) => new Promise((resolve, reject) => {
@@ -109,31 +177,9 @@ async function setup(page, kind, { url = 'https://example.test/kontakt/?utm_sour
       window.requests.push({ url, options, resolve, reject });
     });
   });
-  await page.addScriptTag({ path: js('nexus-core.js') });
-  await page.addScriptTag({ path: js(fixture.script) });
-  if (kind === 'marketcheck') {
-    for (const [name, value] of Object.entries({ solution_focus: 'photovoltaik', business_fit: 'founder_led_regional', sales_team_size: 'one', project_timing: 'sofort' })) {
-      await page.selectOption(`[name="${name}"]`, value);
-    }
-    await page.click(fixture.button);
-    await page.fill('[name="company"]', 'Fixture GmbH');
-    await page.fill('[name="name"]', 'Fixture Person');
-    await page.selectOption('[name="position"]', 'Geschäftsführung / Inhaber');
-    await page.fill('[name="postal_code"]', '30159');
-    await page.check('[name="consent_privacy"]');
-  } else if (kind === 'assessment') {
-    // Kurzformular: URL, Ziel (optional), E-Mail, Einwilligung. Kein Weiter, kein Name.
-    await page.fill('[name="website_url"]', 'https://example.test/');
-    await page.check('[name="consent"]');
-  } else if (kind === 'contact') {
-    await page.fill('[name="website_url"]', 'https://example.test/');
-    await page.fill('[name="message"]', 'Bitte das bestehende Tracking prüfen.');
-    await page.click('[data-contact-next]');
-    await page.fill('[name="name"]', 'Fixture Person');
-    await page.check('[name="consent"]');
-  } else if (kind === 'whitelabel') {
-    await page.fill('[name="task"]', 'Bitte das bestehende Tracking prüfen.');
-  }
+  await controller(page, fixture.scripts);
+  if (!filled) return fixture;
+  await walk[kind](page);
   await page.fill('[name="email"]', 'fixture@example.test');
   return fixture;
 }
@@ -150,10 +196,33 @@ async function respond(page, status, body, index = 0) {
   }, { status, body, index });
 }
 
+const sent = (page, index = 0) => page.evaluate(i => JSON.parse(window.requests[i].options.body), index);
+
 async function submit(page, fixture) {
   await page.click(fixture.button);
   await expect.poll(() => page.evaluate(() => window.requests.length)).toBe(1);
   await expect(page.locator(fixture.button)).toBeDisabled();
+}
+
+// Runs the payload through the real REST handler with CRM and mail doubles.
+async function realEndpoint(page, before = () => null) {
+  const log = { payloads: [], results: [] };
+  await page.route('**/wp-json/nexus/v1/contact-request', async route => {
+    const payload = route.request().postDataJSON();
+    log.payloads.push(payload);
+    const early = before(log.payloads.length);
+    if (early) return route.fulfill(early);
+    const result = JSON.parse(execFileSync('php', [path.join(__dirname, 'submit-website-fixture.php')], { input: JSON.stringify(payload), encoding: 'utf8' }));
+    log.results.push(result);
+    return route.fulfill({ status: result.status, json: result.data });
+  });
+  return log;
+}
+
+async function openContact(page, kind, url) {
+  const query = url.split('?')[1] || '';
+  await page.route('**/*', route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: hiddenStyle + contactHtml(kind, ['website', 'energy', 'sofortkontakt', 'woocommerce'].includes(kind) ? query : '') }));
+  await page.goto(url);
 }
 
 const gbpLandingPath = '/wordpress-agentur-hannover/?utm_source=google&utm_medium=organic&utm_campaign=google_business_profile';
@@ -169,14 +238,14 @@ test('contact reads origin fields only on submit and keeps attribution out of st
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
 
   await submit(page, fixture);
-  const payload = await page.evaluate(() => JSON.parse(window.requests[0].options.body));
+  const payload = await sent(page);
   expect(payload).toMatchObject({
     landing_page_url: contactUrl, entry_page_url: contactUrl, previous_internal_url: '',
     referrer_url: 'https://referrer.test/article', ads_source: 'linkedin', utm_medium: 'organic', utm_campaign: 'hannover',
     request_type: 'project', focus: 'tracking', consent: '1',
   });
   expect(JSON.stringify(payload)).not.toContain('private=');
-  await expect(page.locator('[name="utm_campaign"]')).toHaveValue('hannover');
+  for (const name of ['fp_lage', 'fp_text', 'fp_notiz']) expect(payload).not.toHaveProperty(name);
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
   expect(await context.cookies()).toEqual([]);
   expect(page.url()).toBe(url);
@@ -185,8 +254,7 @@ test('contact reads origin fields only on submit and keeps attribution out of st
 test('contact retains the known internal page without inventing an earlier entry', async ({ page }) => {
   const fixture = await setup(page, 'contact', { url: contactUrl, referer: 'https://example.test/wordpress-agentur-hannover/?private=discard#woocommerce' });
   await submit(page, fixture);
-  const payload = await page.evaluate(() => JSON.parse(window.requests[0].options.body));
-  expect(payload).toMatchObject({
+  expect(await sent(page)).toMatchObject({
     entry_page_url: '', previous_internal_url: 'https://example.test/wordpress-agentur-hannover/',
     referrer_url: 'https://example.test/wordpress-agentur-hannover/',
   });
@@ -200,8 +268,7 @@ test('contact refreshes campaign fields on retry after the URL changes', async (
   await page.evaluate(() => history.replaceState(null, '', '/kontakt/?utm_source=current'));
   await page.click(fixture.button);
   await expect.poll(() => page.evaluate(() => window.requests.length)).toBe(2);
-  const payload = await page.evaluate(() => JSON.parse(window.requests[1].options.body));
-  expect(payload).toMatchObject({ ads_source: 'current', utm_medium: '', utm_campaign: '' });
+  expect(await sent(page, 1)).toMatchObject({ ads_source: 'current', utm_medium: '', utm_campaign: '' });
 });
 
 for (const [label, url, refererOrigin, expected] of [
@@ -212,8 +279,7 @@ for (const [label, url, refererOrigin, expected] of [
   test(`contact ${label}`, async ({ page }) => {
     const fixture = await setup(page, 'contact', { url, referer: refererOrigin + gbpLandingPath });
     await submit(page, fixture);
-    const payload = await page.evaluate(() => JSON.parse(window.requests[0].options.body));
-    expect(payload).toMatchObject(expected);
+    expect(await sent(page)).toMatchObject(expected);
     expect(page.url()).toBe(url);
   });
 }
@@ -227,7 +293,9 @@ const malformed = [
 
 for (const kind of Object.keys(fixtures)) {
   test.describe(kind, () => {
-    for (const [label, body] of malformed) {
+    // The response parser is shared (NexusCore.submitJson); the full list runs
+    // once per controller family, every other form proves its wiring once.
+    for (const [label, body] of ['contact', 'blog'].includes(kind) ? malformed : malformed.slice(2, 3)) {
       test(`rejects ${label} with HTTP 200`, async ({ page }) => {
         const f = await setup(page, kind);
         const before = await values(page, f);
@@ -236,7 +304,7 @@ for (const kind of Object.keys(fixtures)) {
         await expect(page.locator(f.feedback)).toContainText('nicht bestätigt');
         await expect(page.locator(f.button)).toBeEnabled();
         expect(await values(page, f)).toEqual(before);
-        await expect(page.locator('.is-success, .mc2-success')).toHaveCount(0);
+        await expect(page.locator('.is-success')).toHaveCount(0);
         await expect(page.locator('[name="email"]')).toBeEnabled();
       });
     }
@@ -258,13 +326,16 @@ for (const kind of Object.keys(fixtures)) {
         const f = await setup(page, kind);
         await submit(page, f);
         await respond(page, status, '{"ok":true,"contactId":0,"message":"Danke. Eingegangen."}');
-        if (kind === 'marketcheck') {
-          await expect(page.locator('.mc2-success')).toBeVisible();
-          await expect(page.locator(f.form)).toHaveCount(0);
-        } else {
-          await expect(page.locator(f.feedback)).toHaveClass(/is-success/);
+        await expect(page.locator(f.success)).toHaveClass(/is-success/);
+        if (kind === 'blog') {
           await expect(page.locator('[name="email"]')).toHaveValue('');
           await expect(page.locator(f.button)).toBeEnabled();
+        } else {
+          await expect(page.locator(f.success)).toBeVisible();
+          await expect(page.locator(f.form)).toBeHidden();
+          await expect(page.locator('[data-fp-danke-titel]')).toBeFocused();
+          await page.locator(f.form).dispatchEvent('submit');
+          expect(await page.evaluate(() => window.requests.length)).toBe(1);
         }
       });
     }
@@ -276,7 +347,7 @@ for (const kind of Object.keys(fixtures)) {
       await respond(page, 500, '{"ok":true}');
       await expect(page.locator(f.button)).toBeEnabled();
       expect(await values(page, f)).toEqual(before);
-      await expect(page.locator('.is-success, .mc2-success')).toHaveCount(0);
+      await expect(page.locator('.is-success')).toHaveCount(0);
       await expect(page.locator(f.feedback)).not.toBeEmpty();
     });
 
@@ -308,7 +379,7 @@ for (const kind of Object.keys(fixtures)) {
       await respond(page, 201, '{"ok":true}', 0);
       await expect(page.locator(f.button)).toBeDisabled();
       expect(await values(page, f)).toEqual(before);
-      await expect(page.locator('.is-success, .mc2-success')).toHaveCount(0);
+      await expect(page.locator('.is-success')).toHaveCount(0);
       await respond(page, 429, '{"ok":false,"error":"Bitte später.","message":"Bitte später."}', 1);
       await expect(page.locator(f.feedback)).toContainText('Bitte später');
       await expect(page.locator(f.button)).toBeEnabled();
@@ -316,96 +387,81 @@ for (const kind of Object.keys(fixtures)) {
   });
 }
 
+for (const [kind, expected] of Object.entries({
+  sst: { request_type: 'project', focus: 'tracking', form_origin: 'sst', contact_variant: 'guided', ad_platform_google_ads: '1', ad_platform_meta: '1', ad_budget: '1000_5000', message: 'Was stimmt bei Ihrer Messung nicht? Bitte das bestehende Tracking prüfen.', consent: '1' },
+  whitelabel: { case: 'aufgabe', task: 'Bitte das bestehende Tracking prüfen.', timeframe: 'Noch offen' },
+  marketcheck: {
+    contract_version: '2026-05-26.audit-request.v1', intake_variant: 'energy_systems', audit_type: 'b2b_system_intake',
+    solution_focus: 'photovoltaik', business_fit: 'founder_led_regional', sales_team_size: 'one', project_timing: 'sofort',
+    company: 'Fixture GmbH', postal_code: '30159', name: 'Fixture Person', position: 'Geschäftsführung / Inhaber', consent_privacy: 'accepted',
+  },
+})) {
+  test(`${kind} payload keeps its REST contract`, async ({ page }) => {
+    const f = await setup(page, kind);
+    await submit(page, f);
+    const payload = await sent(page);
+    expect(payload).toMatchObject({ ...expected, email: 'fixture@example.test', company_website: '' });
+    expect(payload.form_elapsed_ms).toBeGreaterThanOrEqual(0);
+    for (const name of ['fp_lage', 'fp_text']) expect(payload).not.toHaveProperty(name);
+  });
+}
+
 test('assessment short form: three fields, canonical copy, request_type, no browser event sink', async ({ page }) => {
   const f = await setup(page, 'assessment');
   await expect(page.locator('h1')).toHaveText('Welche Website soll ich mir ansehen?');
-  await expect(page.locator('.contact-after__text')).toContainText('antworte innerhalb von 24 Stunden werktags');
+  await expect(page.locator('.kontakt-kopf__text')).toContainText('kostenlos');
   await expect(page.locator(f.button)).toHaveText('Drei Befunde anfordern');
-  await expect(page.locator('.contact-form__promise')).toHaveText('Antwort innerhalb von 24 Stunden werktags. Passt die Seite nicht zu meiner Arbeit, sage ich das direkt.');
-  await expect(page.locator('.contact-form__aux-link')).toContainText('Lieber direkt Termin buchen');
   // Sichtbare Eingaben: genau URL, Ziel, E-Mail (plus die Datenschutz-Checkbox).
   const visible = await page.locator(f.form).evaluate(form => [...form.querySelectorAll('input, select, textarea')]
-    .filter(control => control.type !== 'hidden' && control.type !== 'radio' && !control.closest('.contact-form__honeypot') && control.type !== 'checkbox')
+    .filter(control => !['hidden', 'radio', 'checkbox'].includes(control.type) && control.name !== 'company_website')
     .map(control => control.name));
   expect(visible).toEqual(['website_url', 'message', 'email']);
-  await expect(page.locator('[name="name"], [data-contact-focus-select], [data-contact-step="identity"]')).toHaveCount(0);
-  await expect(page.locator('[name="website_url"]')).toHaveAttribute('type', 'url');
+  await expect(page.locator('[data-fp-weiter]')).toBeHidden();
   await expect(page.locator('[name="website_url"]')).toHaveAttribute('required', '');
   await expect(page.locator('[name="message"]')).not.toHaveAttribute('required', '');
   await submit(page, f);
-  const payload = await page.evaluate(() => JSON.parse(window.requests[0].options.body));
+  const payload = await sent(page);
   expect(payload).toMatchObject({ request_type: 'ersteinschaetzung', focus: 'ersteinschaetzung', website_url: 'https://example.test/', email: 'fixture@example.test', consent: '1' });
   expect(payload).not.toHaveProperty('name');
   expect(await page.evaluate(() => typeof window.dataLayer)).toBe('undefined');
-});
-
-test('whitelabel takes utm_source and utm_campaign from the URL into hidden fields, like the contact form', async ({ page }) => {
-  await page.route('**/*', route => route.fulfill({ contentType: 'text/html', body: '<html></html>' }));
-  await page.goto('https://example.test/whitelabel-retainer/?utm_source=linkedin&utm_campaign=agentur-herbst');
-  await page.setContent('<style>[hidden]{display:none!important}</style>' + fixtures.whitelabel.html);
-  await page.evaluate(() => {
-    window.requests = [];
-    window.fetch = (url, options) => new Promise(resolve => { window.requests.push({ url, options, resolve }); });
-  });
-  await page.addScriptTag({ path: js('nexus-core.js') });
-  await page.addScriptTag({ path: js('whitelabel.js') });
-  await expect(page.locator('#wl-ads-source')).toHaveValue('linkedin');
-  await expect(page.locator('#wl-utm-campaign')).toHaveValue('agentur-herbst');
-  await page.fill('[name="task"]', 'Bitte das bestehende Tracking prüfen.');
-  await page.fill('[name="email"]', 'fixture@example.test');
-  await page.click('[data-wl-submit]');
-  await expect.poll(() => page.evaluate(() => window.requests.length)).toBe(1);
-  const payload = await page.evaluate(() => JSON.parse(window.requests[0].options.body));
-  expect(payload).toMatchObject({ ads_source: 'linkedin', utm_campaign: 'agentur-herbst', email: 'fixture@example.test' });
 });
 
 test('assessment requires the URL on the client before sending', async ({ page }) => {
   const f = await setup(page, 'assessment');
   await page.fill('[name="website_url"]', '');
   await page.click(f.button);
-  await expect(page.locator('#contact-website-error')).toContainText('Adresse Ihrer Website');
+  await expect(page.locator('[data-fp-feld="website_url"] [data-fp-fehler]')).toContainText('Adresse Ihrer Website');
+  await expect(page.locator('[name="website_url"]')).toBeFocused();
   expect(await page.evaluate(() => window.requests.length)).toBe(0);
 });
 
-for (const kind of ['contact', 'assessment', 'whitelabel', 'marketcheck']) {
+test('whitelabel takes utm_source and utm_campaign from the URL, like the contact form', async ({ page }) => {
+  const f = await setup(page, 'whitelabel', { url: 'https://example.test/whitelabel-retainer/?utm_source=linkedin&utm_campaign=agentur-herbst' });
+  await submit(page, f);
+  expect(await sent(page)).toMatchObject({ ads_source: 'linkedin', utm_campaign: 'agentur-herbst', email: 'fixture@example.test' });
+});
+
+for (const kind of ['contact', 'assessment', 'sst', 'whitelabel', 'marketcheck']) {
   test(`${kind} server validation marks the field and preserves inputs`, async ({ page }) => {
     const f = await setup(page, kind);
     const before = await values(page, f);
     await submit(page, f);
     await respond(page, 400, JSON.stringify({ ok: false, error: 'Bitte E-Mail prüfen.', message: 'Bitte E-Mail prüfen.', error_code: 'invalid_email', error_details: { field: 'email' } }));
     await expect(page.locator('[name="email"]')).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('[name="email"]')).toBeFocused();
+    await expect(page.locator('[data-fp-feld="email"] [data-fp-fehler]')).toContainText('Bitte E-Mail prüfen');
     await expect(page.locator(f.button)).toBeEnabled();
-    await expect(page.locator(kind === 'marketcheck' ? '[data-field="email"] .mc2-error' : f.feedback)).toContainText('Bitte E-Mail prüfen');
     expect(await values(page, f)).toEqual(before);
   });
 }
 
-for (const kind of ['contact', 'assessment']) {
-  test(`${kind} website validation reveals the earlier step`, async ({ page }) => {
-    const f = await setup(page, kind);
-    const before = await values(page, f);
-    await submit(page, f);
-    await respond(page, 400, '{"ok":false,"error":"Bitte Website prüfen.","error_code":"invalid_website"}');
-    await expect(page.locator('[name="website_url"]')).toHaveAttribute('aria-invalid', 'true');
-    await expect(page.locator('[name="website_url"]')).toBeVisible();
-    await expect(page.locator('[name="website_url"]')).toBeFocused();
-    expect(await values(page, f)).toEqual(before);
-    await expect(page.locator('[data-contact-next]')).toBeEnabled();
-  });
-}
-
-test('local validation keeps the assessment URL required and project message required', async ({ page }) => {
-  for (const kind of ['contact', 'assessment']) {
-    const f = await setup(page, kind);
-    const field = kind === 'assessment' ? 'website_url' : 'message';
-    // Die Kurzvariante hat nur einen Schritt: kein Zurueck, Pruefung beim Absenden.
-    if (kind === 'contact') await page.click('[data-contact-prev]');
-    await page.fill(`[name="${field}"]`, '');
-    await page.click(kind === 'assessment' ? f.button : '[data-contact-next]');
-    await expect(page.locator(`[name="${field}"]`)).toHaveAttribute('aria-invalid', 'true');
-    expect(await page.evaluate(() => window.requests.length)).toBe(0);
-    await expect(page.locator(f.button)).toBeEnabled();
-  }
+test('a server error on an earlier answer reveals that question', async ({ page }) => {
+  const f = await setup(page, 'contact');
+  await submit(page, f);
+  await respond(page, 400, '{"ok":false,"error":"Bitte Starttermin prüfen.","error_code":"invalid_timeline"}');
+  await expect(step(page, 'zeit')).toBeVisible();
+  await expect(step(page, 'zeit').locator('[data-fp-fehler]')).toContainText('Bitte Starttermin prüfen');
+  await expect(page.locator('[name="email"]')).toHaveValue('fixture@example.test');
 });
 
 test('response body timeout, without AbortController, ignores a late body', async ({ page }) => {
@@ -435,349 +491,428 @@ test('contact native fetch confirms payload and rejects a proxy HTML response', 
   await expect(page.locator(f.feedback)).toContainText('nicht bestätigt');
   expect(payload).toMatchObject({ request_type: 'project', focus: 'tracking', consent: '1', ads_source: 'fixture', company_website: '' });
   expect(await values(page, f)).toEqual(before);
-  await expect(page.locator(f.button)).toBeEnabled();
+  // The way out keeps the visitor's words: a prefilled mail.
+  await expect(page.locator('[data-fp-panne-mail]')).toHaveAttribute('href', /^mailto:.+body=.*Tracking/);
 });
 
-test('unscoped project still advances from topic to message to identity', async ({ page }) => {
-    await page.route('**/*', route => route.fulfill({ contentType: 'text/html', body: contactHtml('project') }));
-    await page.goto('https://example.test/kontakt/?type=project');
-    await page.evaluate(() => { window.NexusContactConfig = { restEndpoint: '/wp-json/nexus/v1/contact-request' }; });
-    await page.addScriptTag({ path: js('nexus-core.js') });
-    await page.addScriptTag({ path: js('contact.js') });
-    await page.click('[data-contact-topic="tracking"]');
-    await expect(page.locator('[name="message"]')).toBeVisible();
-    await page.fill('[name="message"]', 'Bitte das bestehende Tracking prüfen.');
-    await page.click('[data-contact-next]');
-    await expect(page.locator('[name="email"]')).toBeVisible();
-    await expect(page.locator(fixtures.contact.button)).toBeVisible();
+test('answers move on by pointer, wait for the button by keyboard, and browser back goes one question back', async ({ page }) => {
+  const f = await setup(page, 'contact', { url: contactUrl + '?type=project&focus=tracking', filled: false });
+  await expect(step(page, 'lage')).toBeVisible();
+  await expect(page.locator('[data-fp-weiter]')).toBeHidden();
+  await page.locator('[name="fp_lage"]:not(:disabled)').first().focus();
+  await page.keyboard.press('ArrowDown');
+  await page.clock.fastForward(1000);
+  await expect(step(page, 'lage')).toBeVisible();
+  await expect(page.locator('[data-fp-weiter]')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(step(page, 'zeit')).toBeVisible();
+  await expect(step(page, 'zeit').locator('.fp-frage')).toBeFocused();
+  await answer(page, 'timeline', 'this_week');
+  await expect(step(page, 'rahmen')).toBeVisible();
+  await page.goBack();
+  await expect(step(page, 'zeit')).toBeVisible();
+  await expect(page.locator('[name="timeline"][value="this_week"]')).toBeChecked();
+  await page.goForward();
+  await expect(step(page, 'rahmen')).toBeVisible();
+  await page.click('[data-fp-zu="lage"]');
+  await expect(step(page, 'lage')).toBeVisible();
+  expect(page.url()).toBe(contactUrl + '?type=project&focus=tracking');
+  await expect(page.locator(f.button)).toBeHidden();
+});
+
+test('a double click answers one question, not two', async ({ page }) => {
+  await setup(page, 'contact', { url: contactUrl + '?type=project&focus=tracking', filled: false });
+  const label = page.locator('[name="fp_lage"]:not(:disabled)').first().locator('xpath=ancestor::label');
+  await label.scrollIntoViewIfNeeded();
+  const box = await label.boundingBox();
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.click(x, y);
+  await expect(step(page, 'zeit')).toBeVisible();
+  await page.mouse.click(x, y);
+  await page.clock.fastForward(1000);
+  await expect(step(page, 'zeit')).toBeVisible();
+  await expect(page.locator('[name="timeline"]:checked')).toHaveCount(0);
+});
+
+test('browser back while sending still ends on the confirmation of this page', async ({ page }) => {
+  await page.route('**/davor/', route => route.fulfill({ contentType: 'text/html', body: '<p>davor</p>' }));
+  await page.goto('https://example.test/davor/');
+  const f = await setup(page, 'whitelabel');
+  const url = page.url();
+  await submit(page, f);
+  await page.goBack();
+  await respond(page, 201, JSON.stringify({ ok: true, message: 'Angekommen.' }));
+  await expect(page.locator(f.success)).toHaveClass(/is-success/);
+  await page.waitForTimeout(300);
+  expect(page.url()).toBe(url);
+  await expect(page.locator(f.success)).toBeVisible();
+});
+
+test('addresses the server would silently alter are stopped in the form', async ({ page }) => {
+  const f = await setup(page, 'whitelabel');
+  for (const address of ['jürgen@web.de', 'max,muster@web.de']) {
+    await page.fill('[name="email"]', address);
+    await page.click(f.button);
+    await expect(page.locator('[name="email"]')).toHaveAttribute('aria-invalid', 'true');
+  }
+  expect(await page.evaluate(() => window.requests.length)).toBe(0);
+});
+
+test('answers fly to their stop only where the stop shows text, and stay readable while sending', async ({ page }) => {
+  const flights = async width => {
+    await setup(page, 'contact', { url: contactUrl + '?type=project&focus=tracking', filled: false });
+    await page.setViewportSize({ width, height: 900 });
+    for (const file of ['system.css', 'fahrplan.css']) await page.addStyleTag({ path: css(file) });
+    await page.evaluate(() => {
+      window.flights = 0;
+      new MutationObserver(changes => changes.forEach(change => change.addedNodes.forEach(node => { if (node.className === 'fp-flug') window.flights += 1; })))
+        .observe(document.querySelector('[data-fahrplan]'), { childList: true });
+    });
+    await page.locator('[name="fp_lage"]:not(:disabled)').first().check();
+    await expect(step(page, 'zeit')).toBeVisible();
+    return page.evaluate(() => window.flights);
+  };
+  expect(await flights(390)).toBe(0);
+  expect(await flights(1280)).toBe(1);
+
+  const f = await setup(page, 'contact');
+  const value = page.locator('[data-fp-halt="zeit"] [data-fp-wert]');
+  const before = await value.textContent();
+  await submit(page, f);
+  expect(before).not.toBe('');
+  await expect(value).toHaveText(before);
+});
+
+test('leaving the mail field by clicking the consent box never loses that click', async ({ page }) => {
+  await setup(page, 'sst');
+  // Without a website the form offers one from the mail domain, right above the box.
+  await page.uncheck('[name="consent"]');
+  await page.fill('[name="email"]', 'person@musterfirma.test');
+  await page.locator('[name="consent"]').click();
+  await expect(page.locator('[name="consent"]')).toBeChecked();
+  await expect(page.locator('[data-fp-feld="website_url"] [data-fp-tipp] button')).toBeVisible();
+});
+
+test('typing help repairs a mistyped mail domain and offers the company website', async ({ page }) => {
+  await setup(page, 'contact');
+  await page.fill('[name="website_url"]', '');
+  await page.fill('[name="email"]', 'person@gmial.com');
+  await page.locator('[name="name"]').focus();
+  await page.locator('[data-fp-feld="email"] [data-fp-tipp] button').click();
+  await expect(page.locator('[name="email"]')).toHaveValue('person@gmail.com');
+  await page.fill('[name="email"]', 'person@musterfirma.test');
+  await page.locator('[name="name"]').focus();
+  await page.locator('[data-fp-feld="website_url"] [data-fp-tipp] button').click();
+  await expect(page.locator('[name="website_url"]')).toHaveValue('https://musterfirma.test');
 });
 
 for (const quick of [false, true]) {
   test(quick ? 'short question needs consent but no name' : 'guided selection survives back and retry without leaking previous topic', async ({ page }) => {
     const query = quick ? 'kurzfrage=1' : 'type=project';
-    const html = execFileSync('php', [path.join(__dirname, 'render-contact.php'), 'website', query], { encoding: 'utf8' });
-    await page.route('**/*', route => route.fulfill({ contentType: 'text/html', body: html }));
-    await page.goto('https://example.test/kontakt/?' + query + '&utm_source=fixture&private=skip');
-    await page.evaluate(() => { window.NexusContactConfig = { restEndpoint: '/wp-json/nexus/v1/contact-request' }; });
-    for (const file of ['nexus-core.js', 'contact.js']) await page.addScriptTag({ path: js(file) });
-    let result;
-    const attempts = [];
-    await page.route('**/wp-json/nexus/v1/contact-request', async route => {
-      const payload = route.request().postDataJSON();
-      attempts.push(payload);
-      if (!quick && attempts.length === 1) {
-        return route.fulfill({ status: 503, json: { message: 'Bitte erneut versuchen.' } });
-      }
-      result = JSON.parse(execFileSync('php', [path.join(__dirname, 'submit-website-fixture.php')], {
-        input: JSON.stringify(payload), encoding: 'utf8',
-      }));
-      return route.fulfill({ status: result.status, json: result.data });
-    });
+    await openContact(page, 'website', contactUrl + '?' + query + '&utm_source=fixture&private=skip');
+    await controller(page, fixtures.contact.scripts);
+    const log = await realEndpoint(page, count => (!quick && count === 1 ? { status: 503, json: { ok: false, message: 'Bitte erneut versuchen.' } } : null));
     let message = 'Können Sie auch eine laufende Website betreuen?';
     if (quick) {
       await expect(page.locator('[name="name"]')).toHaveCount(0);
       await page.fill('[name="message"]', message);
     } else {
-      const href = await page.locator('.contact-quick').getAttribute('href');
+      const href = await page.locator('.fp-neben a').first().getAttribute('href');
       expect(href).toContain('kurzfrage=1');
       expect(href).toContain('utm_source=fixture');
       expect(href).not.toContain('private=');
-      await page.click('[data-contact-topic="website"]');
-      const first = page.locator('[data-contact-answers] button').first();
-      await first.click();
-      await page.click('[data-contact-prev]');
-      await page.click('[data-contact-topic="tracking"]');
-      await expect(first).toHaveAttribute('aria-pressed', 'false');
-      await first.click();
-      message = 'Was soll bei der Messung besser werden? Tracking neu einrichten';
-      await page.click('[data-contact-next]');
-      await expect(page.locator('[data-contact-summary]')).toContainText('Tracking neu einrichten');
-      await page.click('[data-contact-prev]');
-      await expect(first).toHaveAttribute('aria-pressed', 'true');
-      await page.click('[data-contact-next]');
+      await answer(page, 'focus', 'website');
+      await page.locator('[name="fp_lage"]:not(:disabled)').first().check();
+      await expect(step(page, 'zeit')).toBeVisible();
+      await page.click('[data-fp-zu="thema"]');
+      await answer(page, 'focus', 'tracking');
+      await expect(page.locator('[name="fp_lage"]:not(:disabled):checked')).toHaveCount(0);
+      await answer(page, 'fp_lage', firstTrackingAnswer);
+      message = 'Was soll bei der Messung besser werden? ' + firstTrackingAnswer;
+      await expect(page.locator('[data-fp-halt="lage"] [data-fp-wert]')).toHaveText(firstTrackingAnswer);
+      await answer(page, 'timeline', 'this_week');
+      await answer(page, 'budget', '');
     }
     await page.fill('[name="email"]', 'fixture@example.test');
-    await page.click('[data-contact-submit]');
-    await expect(page.locator('#contact-consent-error')).toBeVisible();
-    expect(attempts).toHaveLength(0);
+    await page.click(fahrplan.button);
+    await expect(page.locator('[data-fp-feld="consent"] [data-fp-fehler]')).toBeVisible();
+    expect(log.payloads).toHaveLength(0);
     await page.check('[name="consent"]');
-    await page.click('[data-contact-submit]');
+    await page.click(fahrplan.button);
     if (!quick) {
-      await expect(page.locator('[data-contact-feedback]')).toHaveClass(/is-error/);
-      await page.click('[data-contact-submit]');
+      await expect(page.locator(fahrplan.feedback)).toContainText('Bitte erneut versuchen');
+      await page.click(fahrplan.button);
     }
-    await expect(page.locator('[data-contact-feedback]')).toHaveClass(/is-success/);
+    await expect(page.locator(fahrplan.success)).toHaveClass(/is-success/);
+    await expect(page.locator('[data-fp-zeile="frist"] dd')).toHaveText(/^bis /);
     const focus = quick ? 'question' : 'tracking';
-    for (const payload of attempts) expect(payload).toMatchObject({
+    for (const payload of log.payloads) expect(payload).toMatchObject({
       focus, message, request_type: quick ? 'general' : 'project', contact_variant: 'guided', consent: '1',
     });
+    const [result] = log.results;
     expect(result.status).toBe(201);
     expect(result.meta['1']).toMatchObject({ _nexus_contact_focus: focus, _nexus_contact_message: message });
     expect(result.meta['1']).not.toHaveProperty('_nexus_contact_name');
-    expect(result.mails[0].body).toContain(message);
+    expect(result.mails[0].body).toContain(message.split('?')[0]);
   });
 }
 
-for (const [focus, label, help, submitLabel, focusLabel] of [
-  ['landingpage', 'Angebot, Besucherquelle und Termin', 'woher kommen die Besucher', 'Landingpage anfragen', 'WordPress-Landingpage für ein Angebot'],
-  ['takeover', 'Website und Anlass der Übernahme', 'Bitte keine Passwörter', 'Übernahme-Check anfragen', 'WordPress-Übernahme-Check'],
-  ['seo', 'Website, betroffene Seiten und beobachtetes Problem', 'Umfang und Preis', 'SEO-Projekt anfragen', 'Technisches SEO'],
+for (const [focus, title, price, focusLabel, budget] of [
+  ['landingpage', 'Landingpage für Ihr Angebot.', /€/, 'WordPress-Landingpage für ein Angebot', true],
+  ['takeover', 'Ihre Website übernehmen.', /€/, 'WordPress-Übernahme-Check', false],
+  ['seo', 'Technisches SEO für WordPress.', null, 'Technisches SEO', true],
 ]) {
   test(`${focus} entry keeps its product briefing through REST, CRM and mail`, async ({ page }) => {
-    const html = '<style>.is-hidden,[hidden]{display:none!important}</style>' + contactHtml(focus);
-    await page.route('**/*', route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: html }));
-    await page.goto(`https://example.test/kontakt/?type=project&focus=${focus}`);
-
+    await openContact(page, focus, `${contactUrl}?type=project&focus=${focus}`);
     // The server-rendered page already carries the selection and useful copy.
-    await expect(page.locator('[name="focus"]')).toHaveValue(focus);
+    await expect(page.locator('h1')).toHaveText(title);
+    await expect(page.locator('[name="focus"]:checked')).toHaveValue(focus);
     await expect(page.locator('[name="request_type"]')).toHaveValue('project');
-    await expect(page.locator('[data-contact-step="focus"]')).toHaveAttribute('data-contact-step-skip', 'true');
-    await expect(page.locator('[data-contact-message-label]')).toHaveText(label);
-    await expect(page.locator('.contact-alternatives a').first()).toHaveAttribute('href', 'https://cal.com/hasim-uener/30min?overlayCalendar=true');
-    await expect(page.locator('.contact-alternatives a').last()).toHaveAttribute('href', 'mailto:kontakt@hasimuener.de');
+    await expect(page.locator('.kontakt-wege a').first()).toHaveAttribute('href', 'https://cal.com/hasim-uener/30min?overlayCalendar=true');
+    await expect(page.locator('.kontakt-wege a').nth(1)).toHaveAttribute('href', 'mailto:kontakt@hasimuener.de');
 
-    let response;
-    let payload;
-    await page.route('**/wp-json/nexus/v1/contact-request', async route => {
-      payload = route.request().postDataJSON();
-      response = JSON.parse(execFileSync('php', [path.join(__dirname, 'submit-website-fixture.php')], {
-        input: JSON.stringify(payload), encoding: 'utf8',
-      }));
-      await route.fulfill({ status: response.status, contentType: 'application/json', body: JSON.stringify(response.data) });
-    });
-    await page.evaluate(() => { window.NexusContactConfig = { restEndpoint: '/wp-json/nexus/v1/contact-request' }; });
-    for (const file of ['nexus-core.js', 'contact.js']) await page.addScriptTag({ path: js(file) });
+    const log = await realEndpoint(page);
+    await controller(page, fixtures.contact.scripts);
+    await expect(step(page, 'thema')).toBeHidden();
+    await expect(step(page, 'lage')).toBeVisible();
+    const own = page.locator('[name="fp_lage"][value="eigene"]:not(:disabled)');
+    if (await own.count()) await own.check();
+    const briefing = 'Bisherige Betreuung endet. Formular und Angebotsseite sollen verbessert werden.';
+    await page.locator('[name="fp_text"]').fill(briefing);
+    if (!budget && price) await expect(page.locator('[data-fp-festpreis]')).toHaveText(price);
+    await next(page);
+    await answer(page, 'timeline', 'this_week');
+    if (budget) {
+      await expect(step(page, 'rahmen')).toBeVisible();
+      if (price) await expect(page.locator('[data-fp-preis]')).toHaveText(price);
+      await answer(page, 'budget', '');
+    }
+    await page.fill('[name="name"]', 'Fixture Person');
+    await page.fill('[name="email"]', 'fixture@example.test');
+    await page.check('[name="consent"]');
+    await page.click(fahrplan.button);
+    await expect(page.locator(fahrplan.success)).toHaveClass(/is-success/);
 
-    await expect(page.locator('[data-contact-message-help]')).toContainText(help);
-    await expect(page.locator('[data-contact-step="focus"]')).toBeHidden();
-    await expect(page.locator('[data-contact-step-label]').first()).toHaveText('Schritt 1 von 2 - Ausgangslage');
-    const briefing = 'Website: https://example.test/ · Bisherige Betreuung endet. Formular und Angebotsseite sollen verbessert werden.';
-    await page.locator('[name="message"]').fill(briefing);
-    await page.locator('[data-contact-next]').click();
-    await expect(page.locator('[data-contact-summary]')).toContainText(focusLabel);
-    await page.locator('[name="name"]').fill('Fixture Person');
-    await page.locator('[name="email"]').fill('fixture@example.test');
-    await page.locator('[name="consent"]').check();
-    await expect(page.locator('[data-contact-submit]')).toHaveText(submitLabel);
-    await page.locator('[data-contact-submit]').click();
-    await expect(page.locator('[data-contact-feedback]')).toHaveClass(/is-success/);
-
-    expect(payload).toMatchObject({ request_type: 'project', focus, message: briefing, consent: '1' });
+    const [payload] = log.payloads;
+    const [response] = log.results;
+    expect(payload).toMatchObject({ request_type: 'project', focus, consent: '1' });
+    expect(payload.message).toContain(briefing);
     expect(response.status).toBe(201);
     expect(response.meta['1']).toMatchObject({
       _nexus_contact_focus: focus,
       _nexus_contact_focus_label: focusLabel,
       _nexus_contact_source: 'project_request',
-      _nexus_contact_message: briefing,
+      _nexus_contact_message: payload.message,
     });
     expect(response.mails).toHaveLength(2);
     for (const mail of response.mails) expect(mail.body).toContain(focusLabel);
   });
-
 }
 
-test('unscoped project intake offers seven Vorhaben and switches their copy', async ({ page }) => {
-  await page.route('**/*', route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: contactHtml('project') }));
-  await page.goto('https://example.test/kontakt/?type=project');
-  await page.evaluate(() => { window.NexusContactConfig = { restEndpoint: '/wp-json/nexus/v1/contact-request' }; });
-  for (const file of ['nexus-core.js', 'contact.js']) await page.addScriptTag({ path: js(file) });
-  expect(await page.locator('[name="focus"] option:not([value=""])').evaluateAll(els => els.map(el => [el.value, el.textContent]))).toEqual([
-    ['website', 'Website oder Relaunch'],
-    ['landingpage_anfragestrecke', 'Landingpage oder Anfragestrecke'],
-    ['tracking', 'Tracking und Messung'],
-    ['kampagnen', 'Google Ads oder Meta betreuen lassen'],
-    ['implementation_scope', 'Bestehende Website übernehmen, warten, weiterentwickeln'],
-    ['energy', 'Anfragesystem Solar und Wärmepumpe'],
-    ['analyse_sonstiges', 'Analyse oder etwas anderes'],
+test('unscoped project intake offers seven Vorhaben and asks each its own question', async ({ page }) => {
+  await openContact(page, 'project', contactUrl + '?type=project');
+  await controller(page, fixtures.contact.scripts);
+  expect(await page.locator('[name="focus"]').evaluateAll(els => els.map(el => el.value))).toEqual([
+    'website', 'landingpage_anfragestrecke', 'tracking', 'kampagnen', 'implementation_scope', 'energy', 'analyse_sonstiges',
   ]);
-  await page.click('[data-contact-topic="website"]');
-  await expect(page.locator('[name="message"]')).toBeVisible();
-  await expect(page.locator('[data-contact-message-label]')).toHaveText('Ihr Angebot und gewünschter Starttermin');
-  await page.locator('[name="message"]').fill('Eine Landingpage für unsere Beratung, Besucher aus Google Ads.');
-  await page.locator('[data-contact-next]').click();
-  await expect(page.locator('[data-contact-submit]')).toHaveText('Website-Projekt anfragen');
-  // Returning to the topic must replace the previous option's copy and label.
-  for (const [focus, label, submitLabel] of [
-    ['landingpage_anfragestrecke', 'Kurzbeschreibung', 'Projekt anfragen'],
-    ['tracking', 'Website, Messziel und aktuelles Setup', 'Tracking anfragen'],
-    ['kampagnen', 'Angebot, laufende Werbung und Ziel', 'Betreuung anfragen'],
-    ['implementation_scope', 'Kurzbeschreibung', 'Projekt anfragen'],
-    ['energy', 'Zielgebiet, Anfragequellen und Start', 'Anfragesystem anfragen'],
-    ['analyse_sonstiges', 'Kurzbeschreibung', 'Projekt anfragen'],
-  ]) {
-    await page.locator('[data-contact-prev]').click();
-    await page.locator('[data-contact-prev]').click();
-    await page.click('[data-contact-topic="' + focus + '"]');
-    await expect(page.locator('[name="message"]')).toBeVisible();
-    await expect(page.locator('[data-contact-message-label]')).toHaveText(label);
-    await expect(page.locator('[data-contact-message-help]')).not.toContainText('Der Check kostet');
-    await expect(page.locator('[name="message"]')).toHaveValue('Eine Landingpage für unsere Beratung, Besucher aus Google Ads.');
-    await page.locator('[data-contact-next]').click();
-    await expect(page.locator('[data-contact-submit]')).toHaveText(submitLabel);
+  const seen = new Set();
+  for (const focus of ['website', 'landingpage_anfragestrecke', 'tracking', 'kampagnen', 'implementation_scope', 'energy', 'analyse_sonstiges']) {
+    await answer(page, 'focus', focus);
+    await expect(step(page, 'lage')).toBeVisible();
+    await expect(step(page, 'lage').locator('.fp-frage:visible')).toHaveCount(1);
+    seen.add(await step(page, 'lage').locator('.fp-frage:visible').textContent());
+    // Every question leaves room for the visitor's own words.
+    const own = page.locator('[name="fp_lage"][value="eigene"]:not(:disabled)');
+    if (await own.count()) await own.check();
+    await expect(page.locator('[name="fp_text"]')).toBeVisible();
+    await page.click('[data-fp-zurueck]');
+    await expect(step(page, 'thema')).toBeVisible();
   }
+  expect(seen.size).toBeGreaterThanOrEqual(6);
 });
 
-for (const [focus, label, help, placeholder] of [
-  ['energy', 'Zielgebiet, Anfragequellen und Start', 'In welcher Region', 'Zielgebiet:'],
-  ['sofortkontakt', 'Anfragequellen, CRM und Rückruf', 'wer übernimmt den Rückruf', 'Unser CRM:'],
-]) {
-  test(`${focus} keeps its product briefing after the contact controller initializes`, async ({ page }) => {
-    await page.route('**/*', route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: contactHtml(focus) }));
-    await page.goto(`https://example.test/kontakt/?type=project&focus=${focus}`);
-    await expect(page.locator('[data-contact-message-label]')).toHaveText(label);
-    await expect(page.locator('[data-contact-message-help]')).toContainText(help);
-    await page.evaluate(() => { window.NexusContactConfig = { restEndpoint: '/wp-json/nexus/v1/contact-request' }; });
-    for (const file of ['nexus-core.js', 'contact.js']) await page.addScriptTag({ path: js(file) });
-    await expect(page.locator('[data-contact-message-label]')).toHaveText(label);
-    await expect(page.locator('[data-contact-message-help]')).toContainText(help);
-    await expect(page.locator('[name="message"]')).toHaveAttribute('placeholder', new RegExp(placeholder));
-    await expect(page.locator('[name="focus"]')).toHaveValue(focus);
-    await expect(page.locator('[data-contact-step="focus"]')).toBeHidden();
+test('a budget below the fixed price gets honest advice instead of a rejection', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openContact(page, 'project', contactUrl + '?type=project');
+  await controller(page, fixtures.contact.scripts);
+  const plan = await page.locator('[data-fp-plan]').evaluate(form => JSON.parse(form.dataset.fpPlan));
+  const [focus, { klein }] = Object.entries(plan).find(([, entry]) => entry.klein.length && entry.rahmen === 'projekt' && entry.statt.wunsch);
+  await answer(page, 'focus', focus);
+  await page.locator('[name="fp_lage"]:not(:disabled)').first().check();
+  await answer(page, 'timeline', 'this_week');
+  await answer(page, 'budget', klein[0]);
+  await expect(page.locator('[data-fp-rat]')).toBeInViewport();
+  await page.clock.install();
+  await expect(step(page, 'rahmen')).toBeVisible();
+  const log = await realEndpoint(page);
+  await page.click('[data-fp-rat-ja]');
+  await page.fill('[name="email"]', 'fixture@example.test');
+  await page.check('[name="consent"]');
+  await page.click(fahrplan.button);
+  await expect(page.locator(fahrplan.success)).toHaveClass(/is-success/);
+  expect(log.payloads[0].budget).toBe(klein[0]);
+  expect(log.payloads[0].message).toContain('Wunsch: ' + plan[focus].statt.wunsch);
+  // The internal reading aid stays in the notification, never in the confirmation.
+  expect(log.results[0].mails[0].body).toContain('Einordnung:');
+  expect(log.results[0].mails[1].body).not.toContain('Einordnung:');
+});
+
+test('advice accepted for one project never travels to another', async ({ page }) => {
+  await openContact(page, 'project', contactUrl + '?type=project');
+  await controller(page, fixtures.contact.scripts);
+  const plan = await page.locator('[data-fp-plan]').evaluate(form => JSON.parse(form.dataset.fpPlan));
+  const small = Object.entries(plan).filter(([, entry]) => entry.klein.length && entry.rahmen === 'projekt');
+  const [first, { statt }] = small.find(([, entry]) => entry.statt.wunsch);
+  const budget = plan[first].klein[0];
+  const [second] = small.find(([key, entry]) => key !== first && entry.klein.includes(budget));
+  const log = await realEndpoint(page);
+  await answer(page, 'focus', first);
+  await page.locator('[name="fp_lage"]:not(:disabled)').first().check();
+  await answer(page, 'timeline', 'this_week');
+  await answer(page, 'budget', budget);
+  await page.click('[data-fp-rat-ja]');
+  await page.click('[data-fp-zu="thema"]');
+  await answer(page, 'focus', second);
+  await page.locator('[name="fp_lage"]:not(:disabled)').first().check();
+  await expect(step(page, 'zeit')).toBeVisible();
+  await next(page);
+  // The advice of the new project shows again before the form moves on.
+  await expect(page.locator('[data-fp-rat]')).toBeVisible();
+  await expect(page.locator('[data-fp-weiter]')).toBeHidden();
+  await page.click('[data-fp-rat-nein]');
+  await page.fill('[name="email"]', 'fixture@example.test');
+  await page.check('[name="consent"]');
+  await page.click(fahrplan.button);
+  await expect(page.locator(fahrplan.success)).toHaveClass(/is-success/);
+  expect(log.payloads[0].focus).toBe(second);
+  expect(log.payloads[0].message).not.toContain(statt.wunsch);
+});
+
+for (const focus of ['energy', 'sofortkontakt']) {
+  test(`${focus} link opens on its own question`, async ({ page }) => {
+    await openContact(page, focus, `${contactUrl}?type=project&focus=${focus}`);
+    await controller(page, fixtures.contact.scripts);
+    await expect(page.locator('[name="focus"]:checked')).toHaveValue(focus);
+    await expect(step(page, 'thema')).toBeHidden();
+    await expect(step(page, 'lage')).toBeVisible();
   });
 }
 
 test('whitelabel case link swaps form texts, validation and payload case', async ({ page }) => {
-  const texts = {
-    aufgabe: { label: 'Konkrete Aufgabe', field: 'Aufgabe?', placeholder: 'A', hint: 'Hinweis A', error: 'Fehler A', submit: 'Aufgabe senden' },
-    vormerken: { label: 'Vormerken', field: 'Stack?', placeholder: 'V', hint: 'Hinweis V', error: 'Fehler V', submit: 'Vormerken lassen' },
-  };
-  const f = fixtures.whitelabel;
-  await page.route('**/*', route => route.fulfill({ contentType: 'text/html', body: '<html></html>' }));
-  await page.goto('https://example.test/whitelabel-retainer/');
-  await page.setContent('<style>.is-hidden,[hidden]{display:none!important}</style>'
-    + '<a data-wl-form-link href="/whitelabel-retainer/?case=vormerken#aufgabe">Vormerken</a><p data-wl-case-label>Konkrete Aufgabe</p>'
-    + f.html.replace('novalidate>', `novalidate data-wl-case-texts='${JSON.stringify(texts)}'><label for="wl-task" data-wl-task-label>Aufgabe?</label><p id="wl-task-hint">Hinweis A</p>`));
+  const f = await setup(page, 'whitelabel', { url: 'https://example.test/whitelabel-retainer/', filled: false });
+  const texts = await page.locator(f.form).evaluate(form => JSON.parse(form.dataset.wlCaseTexts));
+  // A second visitor arrives through the link that names the later project.
+  await page.goto('https://example.test/whitelabel-retainer/?case=vormerken');
+  await page.setContent(hiddenStyle + f.html);
   await page.evaluate(() => {
     window.requests = [];
     window.fetch = (url, options) => new Promise(resolve => { window.requests.push({ url, options, resolve }); });
   });
-  await page.addScriptTag({ path: js('nexus-core.js') });
-  await page.addScriptTag({ path: js(f.script) });
-  await page.click('[data-wl-form-link]');
-  await expect(page.locator('[data-wl-case-label]')).toHaveText('Vormerken');
-  await expect(page.locator('[data-wl-task-label]')).toHaveText('Stack?');
-  await expect(page.locator('#wl-task-hint')).toHaveText('Hinweis V');
-  await expect(page.locator('#wl-task')).toHaveAttribute('placeholder', 'V');
-  await expect(page.locator(f.button)).toHaveText('Vormerken lassen');
-  await expect(page.locator('#wl-task')).toBeFocused();
-  await page.fill('[name="email"]', 'fixture@example.test');
-  await page.click(f.button);
-  await expect(page.locator('[data-wl-error-list]')).toContainText('Fehler V');
-  expect(await page.evaluate(() => window.requests.length)).toBe(0);
+  await controller(page, f.scripts);
+  await expect(page.locator('[name="case"]:checked')).toHaveValue('vormerken');
+  await expect(step(page, 'aufgabe')).toBeVisible();
+  await expect(page.locator('[data-wl-frage]')).toHaveText(texts.vormerken.field);
+  await expect(page.locator('#wl-task')).toHaveAttribute('placeholder', texts.vormerken.placeholder);
+  await next(page);
+  await expect(page.locator('[data-fp-feld="task"] [data-fp-fehler]')).toHaveText(texts.vormerken.error);
   await page.fill('[name="task"]', 'WordPress mit Elementor, im Frühjahr zwei Relaunches.');
+  await next(page);
+  await answer(page, 'timeframe', 'Noch offen');
+  await page.fill('[name="email"]', 'fixture@example.test');
+  await expect(page.locator(f.button)).toHaveText(texts.vormerken.submit);
   await submit(page, f);
-  expect(await page.evaluate(() => JSON.parse(window.requests[0].options.body).case)).toBe('vormerken');
+  expect((await sent(page)).case).toBe('vormerken');
   await respond(page, 201, '{"ok":true,"case":"vormerken","message":"Danke, ihr seid vorgemerkt."}');
-  await expect(page.locator(f.feedback)).toHaveClass(/is-success/);
-  await expect(page.locator('[data-wl-case]')).toHaveValue('vormerken');
-  await expect(page.locator(f.button)).toHaveText('Vormerken lassen');
+  await expect(page.locator('[data-fp-danke-text]')).toHaveText('Danke, ihr seid vorgemerkt.');
 });
 
-test('scoped tracking form keeps its submit label and optional payload', async ({ page }) => {
-  const f = await setup(page, 'contact');
+test('marketcheck tells resellers before they continue and counts anonymously', async ({ page }) => {
+  await setup(page, 'marketcheck', { filled: false });
   await page.evaluate(() => {
-    const form = document.querySelector('[data-contact-form]');
-    const field = document.createElement('input');
-    field.name = 'ad_platform_google_ads';
-    field.type = 'hidden';
-    field.value = '1';
-    form.appendChild(field);
+    window.seen = [];
+    window.addEventListener('nexus:solar-form', event => window.seen.push(event.detail));
   });
-  const label = await page.locator(f.button).textContent();
-  await submit(page, f);
-  expect(await page.evaluate(() => JSON.parse(window.requests[0].options.body))).toMatchObject({ ad_platform_google_ads: '1', focus: 'tracking' });
-  await respond(page, 201, '{"ok":true,"contactId":123}');
-  await expect(page.locator(f.feedback)).toHaveClass(/is-success/);
-  await expect(page.locator(f.button)).toHaveText(label);
+  await answer(page, 'solution_focus', 'photovoltaik');
+  await answer(page, 'business_fit', 'resale_or_short_term');
+  await page.clock.fastForward(1000);
+  await expect(page.locator('[data-fp-rat]')).toBeVisible();
+  await expect(step(page, 'projekte')).toBeVisible();
+  await page.click('[data-fp-rat-nein]');
+  await answer(page, 'sales_team_size', 'one');
+  await answer(page, 'project_timing', 'sofort');
+  await expect(step(page, 'betrieb')).toBeVisible();
+  const events = await page.evaluate(() => window.seen);
+  expect(events).toEqual([{ event: 'form_step_two', door: 'marktcheck' }]);
 });
 
-test('meta ads betreuung entry: visible offer, own budget field, server error, then success', async ({ page }) => {
-  const html = '<style>.is-hidden,[hidden]{display:none!important}</style>' + contactHtml('meta_ads_betreuung');
-  await page.route('**/*', route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: html }));
-  await page.goto('https://example.test/kontakt/?type=project&focus=meta_ads_betreuung&utm_source=akquise&utm_campaign=ausschreibung');
-
-  // Server-rendered context: own heading, visible offer, no Marktcheck way.
+test('meta ads betreuung entry: visible offer, own budget question, server error, then success', async ({ page }) => {
+  await openContact(page, 'meta_ads_betreuung', contactUrl + '?type=project&focus=meta_ads_betreuung&utm_source=akquise&utm_campaign=ausschreibung');
+  // Server-rendered context: own heading, no Marktcheck way.
   await expect(page.locator('h1')).toHaveText('Ihre Meta-Kampagnen besprechen.');
-  await expect(page.locator('[data-offer-scope]')).toHaveText('Vorhaben: Meta-Ads-Betreuung für PV-Betriebe');
-  await expect(page.locator('[name="focus"]')).toHaveValue('meta_ads_betreuung');
+  await expect(page.locator('[name="focus"]:checked')).toHaveValue('meta_ads_betreuung');
   expect(await page.locator('a[href*="marktcheck"], a[href*="solar-waermepumpen-leadgenerierung"]').count()).toBe(0);
-  expect(await page.locator('[name="budget"]').count()).toBe(0);
 
   const events = [];
   await page.exposeFunction('recordFlow', name => events.push(name));
-  await page.evaluate(() => {
-    window.addEventListener('nexus:contact-form', event => window.recordFlow(event.detail.event));
-    window.NexusContactConfig = { restEndpoint: '/wp-json/nexus/v1/contact-request' };
-  });
-  const responses = [];
-  let payload;
-  await page.route('**/wp-json/nexus/v1/contact-request', async route => {
-    payload = route.request().postDataJSON();
-    if (responses.length === 0) {
-      responses.push(400);
-      return route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, error: 'Bitte Werbebudget prüfen.', message: 'Bitte Werbebudget prüfen.', error_code: 'invalid_ad_budget' }) });
-    }
-    const response = JSON.parse(execFileSync('php', [path.join(__dirname, 'submit-website-fixture.php')], { input: JSON.stringify(payload), encoding: 'utf8' }));
-    responses.push(response);
-    await route.fulfill({ status: response.status, contentType: 'application/json', body: JSON.stringify(response.data) });
-  });
-  for (const file of ['nexus-core.js', 'contact.js']) await page.addScriptTag({ path: js(file) });
+  await page.evaluate(() => { window.addEventListener('nexus:contact-form', event => window.recordFlow(event.detail.event)); });
+  const log = await realEndpoint(page, count => (count === 1
+    ? { status: 400, json: { ok: false, error: 'Bitte Werbebudget prüfen.', message: 'Bitte Werbebudget prüfen.', error_code: 'invalid_ad_budget' } } : null));
+  await controller(page, fixtures.contact.scripts);
 
-  await expect(page.locator('[data-contact-message-label]')).toHaveText('Laufende Kampagnen, Einsatzgebiet und Weg der Anfragen');
-  const briefing = 'Kampagnen: Leadformulare und Website · Betreut bisher: Agentur · Einsatzgebiet: Region Hannover · Anfragen landen in unserem CRM';
-  await page.locator('[name="message"]').fill(briefing);
-  await page.selectOption('[name="ad_budget"]', '1000_5000');
-  await page.locator('[data-contact-next]').click();
-  await page.locator('[name="name"]').fill('Fixture Person');
-  await page.locator('[name="email"]').fill('fixture@example.test');
+  const briefing = 'Kampagnen: Leadformulare und Website · Betreut bisher: Agentur · Einsatzgebiet: Region Hannover';
+  const own = page.locator('[name="fp_lage"][value="eigene"]:not(:disabled)');
+  if (await own.count()) await own.check();
+  await page.locator('[name="fp_text"]').fill(briefing);
+  await next(page);
+  await answer(page, 'timeline', 'this_week');
+  await expect(page.locator('[name="budget"]:not(:disabled)')).toHaveCount(0);
+  await answer(page, 'ad_budget', '1000_5000');
+  await page.fill('[name="name"]', 'Fixture Person');
+  await page.fill('[name="email"]', 'fixture@example.test');
 
   // Client validation: no consent, no request, no success event.
-  await page.locator('[data-contact-submit]').click();
+  await page.click(fahrplan.button);
   await expect(page.locator('[name="consent"]')).toHaveAttribute('aria-invalid', 'true');
-  expect(responses).toHaveLength(0);
+  expect(log.payloads).toHaveLength(0);
 
-  // Server validation: the error lands on the budget field, still no success event.
-  await page.locator('[name="consent"]').check();
-  await expect(page.locator('[data-contact-submit]')).toHaveText('Betreuung besprechen');
-  await page.locator('[data-contact-submit]').click();
-  await expect(page.locator('[name="ad_budget"]')).toHaveAttribute('aria-invalid', 'true');
-  await expect(page.locator('#contact-ad_budget-error')).toBeVisible();
-  await expect(page.locator('[name="ad_budget"]')).toBeVisible();
+  // Server validation: the error lands on the budget question, still no success event.
+  await page.check('[name="consent"]');
+  await page.click(fahrplan.button);
+  await expect(step(page, 'rahmen')).toBeVisible();
+  await expect(page.locator('[data-fp-gruppe]:visible [data-fp-fehler]')).toContainText('Bitte Werbebudget prüfen');
   expect(events).not.toContain('form_submitted');
 
-  // Accepted request: intercepted mails and CRM fixture, no real sending.
-  await page.selectOption('[name="ad_budget"]', '1000_5000');
-  await page.locator('[data-contact-next]').click();
-  await page.locator('[data-contact-submit]').click();
-  await expect(page.locator('[data-contact-feedback]')).toHaveClass(/is-success/);
-  expect(payload).toMatchObject({ request_type: 'project', focus: 'meta_ads_betreuung', ad_budget: '1000_5000', message: briefing, consent: '1', ads_source: 'akquise', utm_campaign: 'ausschreibung' });
-  const accepted = responses[1];
+  await answer(page, 'ad_budget', '1000_5000');
+  const more = page.locator('[data-fp-weiter]:visible');
+  if (await more.count()) await more.click();
+  await page.click(fahrplan.button);
+  await expect(page.locator(fahrplan.success)).toHaveClass(/is-success/);
+  expect(log.payloads[1]).toMatchObject({ request_type: 'project', focus: 'meta_ads_betreuung', ad_budget: '1000_5000', consent: '1', ads_source: 'akquise', utm_campaign: 'ausschreibung' });
+  expect(log.payloads[1].message).toContain(briefing);
+  const [accepted] = log.results;
   expect(accepted.status).toBe(201);
   expect(accepted.meta['1']).toMatchObject({ _nexus_contact_focus: 'meta_ads_betreuung', _nexus_contact_focus_label: 'Meta-Ads-Betreuung für PV-Betriebe' });
   for (const mail of accepted.mails) expect(mail.body).toContain('Meta-Ads-Betreuung für PV-Betriebe');
   expect(events.filter(name => name === 'form_validation_error').length).toBeGreaterThan(0);
   expect(events.filter(name => name === 'form_submitted')).toHaveLength(1);
+  for (const name of ['step_message', 'step_timeline', 'step_budget', 'step_identity']) expect(events).toContain(name);
 });
 
 test('performance page link preselects Kampagnen and asks for the ad budget', async ({ page }) => {
-  await page.route('**/*', route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: contactHtml('kampagnen') }));
-  await page.goto('https://example.test/kontakt/?type=project&focus=kampagnen');
-  await page.evaluate(() => { window.NexusContactConfig = { restEndpoint: '/wp-json/nexus/v1/contact-request' }; });
-  for (const file of ['nexus-core.js', 'contact.js']) await page.addScriptTag({ path: js(file) });
+  await openContact(page, 'kampagnen', contactUrl + '?type=project&focus=kampagnen');
+  await controller(page, fixtures.contact.scripts);
   await expect(page.locator('h1')).toHaveText('Ihre Werbung betreuen lassen.');
-  await expect(page.locator('[name="focus"]')).toHaveValue('kampagnen');
-  await expect(page.locator('[name="ad_budget"]')).toHaveCount(1);
-  await expect(page.locator('[name="budget"]')).toHaveCount(0);
-  await expect(page.locator('[data-contact-submit]')).toHaveText('Betreuung anfragen');
+  await expect(page.locator('[name="focus"]:checked')).toHaveValue('kampagnen');
+  await expect(page.locator('[name="budget"]:not(:disabled)')).toHaveCount(0);
+  expect(await page.locator('[name="ad_budget"]:not(:disabled)').count()).toBeGreaterThan(2);
 });
 
 test('WooCommerce shop URL preselects the shop focus and submits', async ({ page }) => {
-  const shop = execFileSync('php', [path.join(__dirname, 'render-page.php'), 'woocommerce', 'page-woocommerce-agentur-hannover.php'], { encoding: 'utf8' });
+  const shop = pageHtml('render-page.php', 'woocommerce', 'page-woocommerce-agentur-hannover.php');
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
     if (url.pathname === '/kontakt/') {
-      const body = execFileSync('php', [path.join(__dirname, 'render-contact.php'), 'woocommerce', url.search.slice(1)], { encoding: 'utf8' });
-      return route.fulfill({ contentType: 'text/html; charset=utf-8', body });
+      return route.fulfill({ contentType: 'text/html; charset=utf-8', body: hiddenStyle + contactHtml('woocommerce', url.search.slice(1)) });
     }
     return route.fulfill({ contentType: 'text/html; charset=utf-8', body: url.pathname === '/woocommerce-agentur-hannover/' ? shop : '' });
   });
@@ -786,23 +921,49 @@ test('WooCommerce shop URL preselects the shop focus and submits', async ({ page
   await page.fill('#shop-url', 'shop.example.test');
   await page.click('#shop-url + button');
   await expect(page).toHaveURL('https://hasimuener.de/kontakt/?type=project&focus=woocommerce&url=shop.example.test');
-  await page.route('**/wp-json/nexus/v1/contact-request', async route => {
-    const response = JSON.parse(execFileSync('php', [path.join(__dirname, 'submit-website-fixture.php')], {
-      input: route.request().postData(), encoding: 'utf8',
-    }));
-    expect(response.status).toBe(201);
-    await route.fulfill({ status: response.status, json: response.data });
-  });
-  await page.evaluate(() => { window.NexusContactConfig = { restEndpoint: '/wp-json/nexus/v1/contact-request' }; });
-  for (const file of ['nexus-core.js', 'contact.js']) await page.addScriptTag({ path: js(file) });
-  await expect(page.locator('[name="focus"]')).toHaveValue('woocommerce');
+  const log = await realEndpoint(page);
+  await controller(page, fixtures.contact.scripts);
+  await expect(page.locator('[name="focus"]:checked')).toHaveValue('woocommerce');
   await expect(page.locator('#contact-title')).toHaveText('Ihr WooCommerce-Shop.');
   await expect(page.locator('[name="website_url"]')).toHaveValue('https://shop.example.test');
-  await page.fill('[name="message"]', 'Bestehender Shop, etwa 200 Produkte, die Kasse soll schneller werden.');
-  await page.click('[data-contact-next]');
-  await page.fill('[name="name"]', 'Fixture Person');
+  const own = page.locator('[name="fp_lage"][value="eigene"]:not(:disabled)');
+  if (await own.count()) await own.check();
+  await page.fill('[name="fp_text"]', 'Bestehender Shop, etwa 200 Produkte, die Kasse soll schneller werden.');
+  await next(page);
+  await answer(page, 'timeline', 'this_week');
+  await answer(page, 'budget', '');
   await page.fill('[name="email"]', 'fixture@example.test');
   await page.check('[name="consent"]');
-  await page.click('[data-contact-submit]');
-  await expect(page.locator('[data-contact-feedback]')).toHaveClass(/is-success/);
+  await page.click(fahrplan.button);
+  await expect(page.locator(fahrplan.success)).toHaveClass(/is-success/);
+  expect(log.results[0].status).toBe(201);
+  expect(log.payloads[0].website_url).toBe('https://shop.example.test');
 });
+
+// Every question of every form, at phone, tablet and desktop widths: nothing
+// may stick out of the card, be hard to read or make the page scroll sideways.
+for (const kind of ['contact', 'assessment', 'sst', 'whitelabel', 'marketcheck']) {
+  test(`${kind} stays inside its card at every width`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await setup(page, kind, { filled: false });
+    await page.addStyleTag({ content: '*,*::before,*::after{box-sizing:border-box}body{margin:0;padding:0 16px}a{color:inherit}' }); // Links take their colour from the page.
+    for (const file of ['system.css', 'fahrplan.css']) await page.addStyleTag({ path: css(file) });
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const parts = await page.locator('.fp-karte').locator('[data-fp-schritt], [data-fp-danke]').count();
+      for (let index = 0; index < parts; index += 1) {
+        const name = await page.evaluate(index => {
+          const parts = [...document.querySelectorAll('.fp-karte [data-fp-schritt], .fp-karte [data-fp-danke]')];
+          parts.forEach((part, other) => { part.hidden = other !== index; });
+          const radio = parts[index].querySelector('input[type="radio"]:not(:disabled)');
+          if (radio) radio.checked = true;
+          // Colours fade over; the check needs the final ones.
+          document.getAnimations().forEach(animation => animation.finish());
+          return parts[index].dataset.fpSchritt || 'danke';
+        }, index);
+        expect(await page.evaluate(sichtpruefung), `${name} ${width} px`).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} ${width} px sideways`).toBe(true);
+      }
+    }
+  });
+}

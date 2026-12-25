@@ -27,7 +27,7 @@ define( 'HU_REQUEST_ANALYSIS_PRICE_LABEL', 'nur für passende Betriebe nach Pote
 // bestehen; oeffentliche Copy darf dafuer nur HU_MARKETCHECK_VISIBLE_STEPS
 // verwenden. Der Lead-Path-Smoke sichert beide Ebenen getrennt ab.
 define( 'HU_MARKETCHECK_STEPS', 5 );
-define( 'HU_MARKETCHECK_VISIBLE_STEPS', 2 );
+define( 'HU_MARKETCHECK_VISIBLE_STEPS', 6 );
 define( 'HU_MARKETCHECK_FIT_QUESTIONS', 4 );
 define( 'HU_MARKETCHECK_MINUTES', 2 );
 

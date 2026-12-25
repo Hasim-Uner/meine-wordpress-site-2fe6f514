@@ -37,7 +37,7 @@ function nexus_solar_event_page() {
  */
 function nexus_contact_event_names() {
 	return [
-		'form_opened', 'step_focus', 'step_message', 'step_identity',
+		'form_opened', 'step_focus', 'step_message', 'step_timeline', 'step_budget', 'step_identity',
 		'form_validation_error', 'form_submit_error', 'form_submitted',
 	];
 }

@@ -1,0 +1,535 @@
+/* ══════════════════════════════════════════════════════════════
+   FAHRPLAN — alle Anfrageformulare (inc/fahrplan.php, fahrplan.js)
+
+   1 Karte      dunkle Strecke neben (schmal: ueber) der Frage
+   2 Strecke    Halt je Frage, Kapsel, Ziel mit Portraet
+   3 Buehne     Frage, Antworten, Felder, Knoepfe
+   4 Rat, Panne, Danke
+   5 Bewegung
+
+   Die Karte misst sich selbst (Container), nicht das Fenster: Sie steht auf
+   /kontakt/ frei und auf Angebotsseiten in einer Spalte.
+   ══════════════════════════════════════════════════════════════ */
+
+.fp {
+  container: fp / inline-size;
+  position: relative;
+  padding: 0;
+  border: 0;
+  color: var(--tinte);
+  font-family: var(--serif);
+  line-height: 1.45;
+  scroll-margin-top: calc(var(--leiste-h) + var(--s1));
+}
+
+.fp [hidden] { display: none !important; } /* Klassen mit display wuerden das Attribut sonst aufheben. */
+
+/* ══ 1 Karte ══════════════════════════════════════════════════ */
+
+.fp-karte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: clip;
+  border-radius: var(--r1);
+  background: var(--papier);
+  box-shadow: 0 0 0 1px var(--haar), 0 1.5rem 3rem -2rem color-mix(in srgb, var(--strich) 35%, transparent);
+}
+
+/* ══ 2 Strecke ════════════════════════════════════════════════ */
+
+.fp .fp-strecke {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s1) var(--s2);
+  align-items: baseline;
+  padding: var(--s2) var(--s2) var(--s1);
+  border-radius: 0;
+}
+
+.fp-strecke p { margin: 0; }
+.fp-strecke__titel { font-size: 0.95rem; font-weight: 600; }
+.fp-strecke__stand { min-height: 1.45em; color: var(--grau); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+
+.fp-gleis {
+  --ax: 0px;
+  --ay: 0px;
+  --laenge: 0px;
+  --anteil: 0;
+  position: relative;
+  grid-column: 1 / -1;
+}
+
+.fp-gleis::before,
+.fp-gleis__stand {
+  content: "";
+  position: absolute;
+  top: calc(var(--ay) - 1px);
+  left: var(--ax);
+  width: var(--laenge);
+  height: 2px;
+  background: color-mix(in srgb, var(--stempel) 30%, var(--haar));
+}
+
+.fp-gleis__stand {
+  top: calc(var(--ay) - 2px);
+  height: 4px;
+  background: var(--stempel);
+  transform: scaleX(var(--anteil));
+  transform-origin: 0 0;
+}
+
+.fp-halte {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fp .fp-halt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 1 2.75rem;
+  min-width: 0;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+.fp-halt::before { content: none; }
+
+.fp-halt__punkt {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border: 3px solid color-mix(in srgb, var(--stempel) 45%, var(--haar));
+  border-radius: 50%;
+  background: var(--papier);
+}
+
+.fp-halt.ist-da .fp-halt__punkt { border-color: var(--stempel); background: var(--stempel); }
+
+.fp .fp-halt--ziel { flex-shrink: 0; }
+.fp-halt--ziel .fp-halt__punkt {
+  overflow: hidden;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-width: 2px;
+}
+
+.fp-halt--ziel img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fp-halt--ziel.ist-hier .fp-halt__punkt { border-color: var(--stempel); }
+
+.fp-halt__knopf {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-indent: 200%;
+  white-space: nowrap;
+}
+
+button.fp-halt__knopf:not(:disabled) { cursor: pointer; }
+button.fp-halt__knopf:disabled { color: inherit; opacity: 1; }
+.fp-strecke :focus-visible { outline: 2px solid var(--stempel); outline-offset: 2px; }
+
+.fp-kapsel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  background: var(--stempel);
+  color: var(--papier);
+  transform: translate(var(--x, 0), var(--y, 0));
+  pointer-events: none;
+}
+
+.fp-kapsel svg { width: 18px; height: 18px; }
+.fp-kapsel path,
+.fp-zeichen path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fp-kapsel path { stroke-dasharray: 1; }
+
+/* Angekommen: Die Kapsel sitzt am Rand des Portraets, das Gesicht bleibt frei. */
+.fp.ist-angekommen .fp-kapsel { width: 22px; height: 22px; margin: 4px 0 0 4px; box-shadow: 0 0 0 3px var(--zone); }
+.fp.ist-angekommen .fp-kapsel svg { width: 14px; height: 14px; }
+
+@container fp (min-width: 50rem) {
+  .fp-karte { grid-template-columns: minmax(16rem, 19rem) minmax(0, 1fr); }
+
+  .fp .fp-strecke {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 0;
+    padding: var(--s4) var(--s3) var(--s3);
+  }
+
+  .fp-strecke__titel { font-size: 1.15rem; }
+  .fp-gleis { display: grid; margin-top: var(--s3); }
+
+  .fp-gleis::before,
+  .fp-gleis__stand {
+    top: var(--ay);
+    left: calc(var(--ax) - 1px);
+    width: 2px;
+    height: var(--laenge);
+  }
+
+  .fp-gleis__stand {
+    left: calc(var(--ax) - 2px);
+    width: 4px;
+    transform: scaleY(var(--anteil));
+  }
+
+  .fp-halte { flex-direction: column; align-items: stretch; gap: var(--s2); }
+
+  .fp .fp-halt {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    place-items: start center;
+    flex: 0 0 auto;
+    min-height: 3.4rem;
+    height: auto;
+  }
+
+  .fp-halt__punkt { margin-top: 0.3rem; }
+
+  .fp-halt__knopf {
+    position: static;
+    display: block;
+    width: 100%;
+    overflow: visible;
+    padding-left: var(--s0);
+    text-indent: 0;
+    white-space: normal;
+  }
+
+  .fp-halt__name { display: block; color: var(--grau); font-size: 0.95rem; font-weight: 500; }
+  .fp-halt.ist-hier .fp-halt__name { color: var(--tinte); }
+  .fp-halt__wert {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-top: 0.1rem;
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .fp-halt__wert:empty { display: none; }
+
+  .fp-halt--ziel { margin-top: auto; }
+  .fp .fp-halt--ziel { align-items: center; min-height: 3.5rem; }
+  .fp-halt--ziel .fp-halt__punkt { width: 3rem; height: 3rem; margin: 0; }
+  .fp-halt--ziel .fp-halt__knopf { padding-left: var(--s1); }
+  .fp-halt--ziel .fp-halt__name { color: var(--tinte); font-weight: 600; }
+  .fp-halt--ziel .fp-halt__wert { color: var(--grau); font-size: 0.92rem; font-weight: 400; }
+}
+
+@media (hover: hover) {
+  .fp-halt__knopf:not(:disabled):hover .fp-halt__wert { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+}
+
+/* ══ 3 Buehne ═════════════════════════════════════════════════ */
+
+.fp-buehne {
+  display: grid;
+  min-width: 0;
+  padding: var(--s3) var(--s2) var(--s2);
+}
+
+.fp-form { display: flex; flex-direction: column; min-width: 0; margin: 0; }
+.fp-koeder { position: absolute; left: -9999px; }
+
+.fp .fp-frage {
+  max-width: 22ch;
+  margin: 0 0 var(--s2);
+  font-size: clamp(1.6rem, 1.2rem + 2.4cqi, 2.5rem);
+  line-height: 1.08;
+}
+
+.fp-frage:focus { outline: none; } /* Fokusziel nach dem Wechsel, kein Bedienelement. */
+
+.fp .fp-hilfe { max-width: 58ch; margin: 0 0 var(--s2); color: var(--grau); font-size: 0.98rem; }
+.fp .fp-frage + .fp-hilfe { margin-top: calc(var(--s1) * -1); }
+
+.fp-wahl { display: grid; gap: 0.6rem; }
+
+.fp .fp-antwort {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--s2);
+  align-items: center;
+  min-height: 3.9rem;
+  margin: 0;
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--haar);
+  border-radius: var(--r1);
+  background: var(--papier);
+  cursor: pointer;
+  transition: background-color var(--t-mikro) var(--ease-weich), border-color var(--t-mikro) var(--ease-weich), color var(--t-mikro) var(--ease-weich);
+}
+
+.fp-antwort input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.fp-antwort__text { grid-column: 2; min-width: 0; }
+.fp .fp-antwort:not(:has(.fp-zeichen)) { grid-template-columns: minmax(0, 1fr) auto; }
+.fp-antwort:not(:has(.fp-zeichen)) .fp-antwort__text { grid-column: 1; }
+.fp-antwort__titel { display: block; font-size: 1.08rem; font-weight: 600; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; }
+.fp-antwort small { display: block; margin-top: 0.15rem; color: var(--grau); font-size: 0.92rem; }
+.fp-zeichen { display: block; width: 28px; height: 28px; color: var(--stempel); }
+.fp-zeichen path { stroke-width: 1.7; }
+
+.fp-antwort__halt {
+  width: 18px;
+  height: 18px;
+  border: 3px solid color-mix(in srgb, var(--stempel) 35%, var(--haar));
+  border-radius: 50%;
+  transition: border-color var(--t-mikro) var(--ease-weich), background-color var(--t-mikro) var(--ease-weich);
+}
+
+.fp .fp-antwort--leise { border-color: transparent; background: var(--zone); }
+
+.fp .fp-wahl--eine { grid-template-columns: minmax(0, 1fr); }
+
+/* Kacheln fuer Zeit und Budget: Zeichen oben, Antwort unten. */
+.fp .fp-wahl--kachel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fp .fp-wahl--kachel .fp-antwort:not(.fp-antwort--leise) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s1);
+  align-items: start;
+  min-height: 7.6rem;
+  padding: var(--s2);
+}
+.fp-wahl--kachel .fp-antwort:not(.fp-antwort--leise) .fp-antwort__text { grid-column: 1 / -1; align-self: end; }
+.fp-wahl--kachel .fp-antwort:not(.fp-antwort--leise) .fp-antwort__halt { grid-area: 1 / 2; }
+.fp-wahl--kachel .fp-zeichen { width: 40px; height: 40px; }
+.fp-wahl--kachel .fp-zeichen path { stroke-width: 1.4; }
+.fp-wahl--kachel .fp-antwort--leise { grid-column: 1 / -1; }
+
+@media (hover: hover) {
+  .fp .fp-antwort:not(:has(:checked)):hover { border-color: var(--strich); }
+  .fp-antwort:not(:has(:checked)):hover .fp-antwort__halt { border-color: var(--stempel); }
+}
+
+.fp .fp-antwort:has(:checked) { border-color: var(--weg-nacht); background: var(--weg-nacht); color: var(--papier); }
+.fp-antwort:has(:checked) small { color: inherit; }
+.fp-antwort:has(:checked) .fp-zeichen { color: var(--weg-glut); }
+.fp-antwort:has(:checked) .fp-antwort__halt { border-color: var(--weg-glut); background: var(--weg-glut); }
+.fp-antwort:has(:focus-visible) { outline: 2px solid var(--stempel); outline-offset: 2px; }
+
+@container fp (min-width: 34rem) {
+  .fp-wahl { grid-template-columns: repeat(auto-fit, minmax(max(40%, min(100%, 16rem)), 1fr)); }
+  .fp-antwort--leise { grid-column: 1 / -1; }
+}
+
+@container fp (min-width: 50rem) {
+  .fp-buehne { min-height: 38rem; padding: var(--s4) clamp(1.75rem, 5cqi, 3.75rem) var(--s3); }
+  .fp .fp-antwort { min-height: 5rem; }
+  .fp .fp-antwort--leise { min-height: 3.6rem; }
+  .fp .fp-wahl--kachel .fp-antwort:not(.fp-antwort--leise) { min-height: 9.5rem; }
+  .fp-wahl--kachel .fp-antwort__titel { font-size: 1.25rem; }
+}
+
+/* Felder */
+.fp-feld { margin: 0 0 var(--s2); }
+.fp-gruppe + .fp-feld { margin-top: var(--s2); }
+.fp-feld > label { display: block; margin-bottom: 0.4rem; font-size: 1rem; font-weight: 600; }
+.fp-feld > label small { color: var(--grau); font-size: 0.92rem; font-weight: 400; }
+
+.fp .fp-feld :is(input:not([type="checkbox"], [type="radio"]), textarea, select) {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  min-height: 3.4rem;
+  margin: 0;
+  padding: 0.8rem var(--s2);
+  border: 1px solid var(--matt);
+  border-radius: var(--r1);
+  background: var(--papier);
+  color: var(--tinte);
+  font: inherit;
+  font-size: 1.08rem;
+  transition: border-color var(--t-mikro) var(--ease-weich);
+}
+
+.fp .fp-feld textarea { min-height: 7rem; resize: vertical; }
+.fp .fp-feld ::placeholder { color: var(--matt); opacity: 1; }
+.fp .fp-feld :is(input, textarea, select):focus { border-color: var(--stempel); outline: 2px solid var(--stempel); outline-offset: 0; }
+.fp .fp-feld :is(input, textarea, select)[aria-invalid="true"] { border-color: var(--stempel); border-width: 2px; }
+.fp .fp-feld .fp-hilfe { margin: 0.4rem 0 0; font-size: 0.92rem; }
+
+.fp .fp-fehler { margin: 0.45rem 0 0; color: var(--stempel); font-size: 0.98rem; font-weight: 600; }
+
+.fp .fp-tipp { margin: 0.4rem 0 0; }
+.fp-tipp button {
+  min-height: 2.75rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--stempel);
+  border-radius: var(--r1);
+  background: none;
+  color: var(--stempel);
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fp .fp-feld--ja > label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s1); max-width: 40rem; margin: 0; font-size: 0.95rem; font-weight: 400; cursor: pointer; }
+.fp .fp-feld--ja input {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--matt);
+  border-radius: var(--r1);
+  appearance: none;
+  background: var(--papier);
+  cursor: pointer;
+}
+.fp .fp-feld--ja input::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.85rem;
+  border: solid var(--papier);
+  border-width: 0 2.5px 2.5px 0;
+  opacity: 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.fp .fp-feld--ja input:checked { border-color: var(--stempel); background: var(--stempel); }
+.fp .fp-feld--ja input:checked::before { opacity: 1; }
+.fp .fp-feld--ja input[aria-invalid="true"] { border-color: var(--stempel); }
+.fp .fp-feld--ja input:focus-visible { outline: 2px solid var(--stempel); outline-offset: 2px; }
+.fp-feld--ja a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+
+.fp-nur-lesen { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
+.fp .fp-feld > .fp-nur-lesen { margin: 0; }
+
+.fp-mehr,
+.fp-umfang { max-width: 40rem; margin: 0 0 var(--s2); }
+.fp-mehr summary,
+.fp-umfang summary { padding-block: 0.6rem; font-weight: 600; cursor: pointer; }
+.fp-mehr summary { color: var(--stempel); }
+.fp-mehr[open] summary { margin-bottom: var(--s0); }
+.fp-umfang { padding: 0 var(--s2); border-radius: var(--r1); background: var(--zone); font-size: 0.95rem; }
+.fp-umfang p { margin: 0 0 var(--s1); color: var(--grau); }
+.fp-mehr summary:focus-visible,
+.fp-umfang summary:focus-visible { outline: 2px solid var(--stempel); outline-offset: 2px; }
+
+.fp .fp-neben { display: flex; flex-wrap: wrap; gap: 0 var(--s3); margin: var(--s1) 0 0; font-size: 0.98rem; }
+.fp-neben a,
+.fp .fp-link { display: inline-block; padding-block: 0.6rem; color: inherit; font-weight: 500; text-decoration: underline; text-decoration-color: var(--stempel); text-underline-offset: 0.3em; }
+
+/* Knoepfe */
+.fp-knoepfe { display: flex; gap: var(--s1); align-items: center; margin-top: auto; padding-top: var(--s2); }
+.fp-knoepfe:not(:has(> :not([hidden]))) { display: none; }
+
+.fp :is(.fp-weiter, .fp-zurueck) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--r1);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--t-mikro) var(--ease-weich), border-color var(--t-mikro) var(--ease-weich), transform var(--t-mikro) var(--ease-aus);
+}
+
+.fp .fp-weiter { background: var(--aktion); color: var(--aktion-text); }
+.fp .fp-zurueck { padding-inline: 1rem; border-color: var(--haar); background: none; color: var(--tinte); }
+.fp :is(.fp-weiter, .fp-zurueck):active { transform: scale(0.98); }
+.fp :is(.fp-weiter, .fp-zurueck):focus-visible { outline: 2px solid var(--stempel); outline-offset: 3px; }
+.fp .fp-weiter:disabled { opacity: 0.75; cursor: progress; }
+
+@media (hover: hover) {
+  .fp .fp-weiter:not(:disabled):hover { background: var(--weg-nacht); box-shadow: none; color: var(--papier); transform: none; }
+  .fp .fp-zurueck:hover { border-color: var(--strich); }
+}
+
+@container fp (max-width: 33.99rem) {
+  .fp .fp-antwort { gap: 0.9rem; padding-inline: 0.9rem; }
+  .fp-antwort__halt { width: 16px; height: 16px; }
+  .fp-weiter--senden { flex: 1; }
+}
+
+/* ══ 4 Rat, Panne, Danke ══════════════════════════════════════ */
+
+.fp-rat,
+.fp-panne { margin-top: var(--s2); padding: var(--s2); border-radius: var(--r1); background: var(--zone); }
+.fp-rat p,
+.fp-panne p { max-width: 56ch; margin: 0; }
+.fp .fp-rat__wege { display: flex; flex-wrap: wrap; gap: var(--s1); max-width: none; margin-top: var(--s2); }
+.fp-rat { min-width: 0; scroll-margin-block: var(--s6) var(--s4); overflow-wrap: anywhere; }
+.fp .fp-rat__wege > * { max-width: 100%; white-space: normal; }
+.fp-panne { outline: 0; box-shadow: inset 0 0 0 2px var(--stempel); }
+.fp-panne a { display: inline-block; padding-block: 0.6rem; color: var(--stempel); font-weight: 600; }
+
+.fp-danke { align-self: center; min-width: 0; }
+.fp .fp-danke__text { max-width: 44ch; margin: 0 0 var(--s3); font-size: 1.15rem; }
+.fp-danke__daten { max-width: 34rem; margin: 0 0 var(--s3); border-top: 1px solid var(--strich); }
+.fp-danke__daten > div { display: flex; flex-wrap: wrap; gap: 0 var(--s2); justify-content: space-between; padding-block: var(--s1); border-bottom: 1px solid var(--haar); }
+.fp-danke__daten dt { color: var(--grau); font-size: 1rem; }
+.fp-danke__daten dd { min-width: 0; margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.fp .fp-danke__termin { margin: 0; }
+.fp-ohne-skript { margin: var(--s2) 0 0; font-weight: 600; }
+
+/* ══ 5 Bewegung ═══════════════════════════════════════════════
+   Erst wenn das Skript den Anfangsstand gesetzt hat (.ist-bereit), sonst
+   faehrt die Kapsel beim Laden aus der Ecke los. */
+
+.fp-flug {
+  position: fixed;
+  z-index: 5;
+  color: var(--weg-glut);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ist-bereit .fp-kapsel { transition: transform var(--t-gross) var(--ease-weich), margin var(--t-norm) var(--ease-aus); }
+  .ist-bereit .fp-gleis__stand { transition: transform var(--t-gross) var(--ease-weich); }
+  .ist-bereit .fp-halt__punkt { transition: border-color var(--t-norm) var(--ease-weich) 300ms, background-color var(--t-norm) var(--ease-weich) 300ms; }
+
+  .fp-ein > :is(.fp-frage, .fp-hilfe, .fp-feld, .fp-mehr, .fp-neben),
+  .fp-ein .fp-antwort,
+  .fp-danke.fp-ein > * { animation: fp-ein 380ms var(--ease-aus) backwards; }
+  .fp-ein .fp-antwort { animation-delay: calc(70ms + var(--i, 0) * 45ms); }
+  .fp-ein > .fp-hilfe { animation-delay: 45ms; }
+  .fp-ein > .fp-feld:nth-of-type(n + 2) { animation-delay: 90ms; }
+  .fp-ein > :is(.fp-mehr, .fp-neben, .fp-feld--ja) { animation-delay: 180ms; }
+  .fp-danke.fp-ein > * { animation-delay: 420ms; }
+  .fp-danke.fp-ein > * + * { animation-delay: 500ms; }
+  .fp-danke.fp-ein > * + * + * { animation-delay: 580ms; }
+
+  .fp.ist-unterwegs .fp-kapsel { animation: fp-unterwegs 900ms var(--ease-weich) infinite alternate; }
+
+  @keyframes fp-ein {
+    from { opacity: 0; transform: translateY(calc(var(--richtung, 1) * 18px)); }
+  }
+
+  @keyframes fp-unterwegs {
+    to { opacity: 0.55; }
+  }
+}
