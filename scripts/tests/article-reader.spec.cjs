@@ -29,11 +29,13 @@ async function open(page, slug, width, change = html => html) {
 for (const width of [390, 1440]) {
   test(`table of contents shows one number per chapter when headings carry their own ${width}`, async ({ page }) => {
     let n = 0;
-    await open(page, 'website-relaunch', width, html => html.replace(/data-toc="[^"]*"/g, '').replace(/(<h2 id=[^>]*>)(?!\s*<)/g, (tag) => `${tag}${++n}. `));
+    await open(page, 'website-relaunch', width, html => html.replace(/data-toc="[^"]*"/g, '').replace(/(<h2 id=[^>]*>)(?!\s*<)/g, (tag) => (n++ ? `${tag}${n - 1}. ` : tag)));
     expect(n).toBeGreaterThan(3);
     const labels = await page.locator('.hu-toc__text').allTextContents();
     expect(labels.length).toBeGreaterThan(3);
     expect(labels.filter(label => /^\d+\. /.test(label))).toEqual([]);
+    // The unnumbered summary stays without a number, so list and article count alike.
+    expect((await page.locator('.hu-toc__nr').allTextContents()).slice(0, 3)).toEqual(['', '01', '02']);
     expect(await page.locator('#article-content h2').filter({ hasText: /^1\. / }).count()).toBe(1);
   });
 }
