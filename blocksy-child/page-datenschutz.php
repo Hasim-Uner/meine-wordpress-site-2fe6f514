@@ -384,8 +384,7 @@ while ( have_posts() ) :
 						<h3>Wann der Assistent geladen wird</h3>
 						<p>
 							Der Assistent wird von unserem eigenen Server geladen, wenn Sie auf sein Symbol
-							klicken oder einmal von selbst, wenn Sie weit nach unten scrollen. Dabei wird
-							nichts an Dritte übertragen. Daten gehen erst an das Sprachmodell, wenn Sie
+							klicken. Dabei wird nichts an Dritte übertragen. Daten gehen erst an das Sprachmodell, wenn Sie
 							eine Nachricht absenden oder eine Schnellwahl antippen.
 						</p>
 
@@ -433,9 +432,7 @@ while ( have_posts() ) :
 						<p>
 							Damit Ihr Gespräch beim Wechsel zwischen Seiten erhalten bleibt, speichert der
 							Assistent den Verlauf im Sitzungsspeicher Ihres Browsers (sessionStorage),
-							sobald Sie die erste Nachricht senden. Schließen Sie den Assistenten oder öffnen
-							Sie ihn selbst, merkt sich der Browser das für diese Sitzung, damit er nicht
-							erneut von selbst erscheint. Der Sitzungsspeicher wird gelöscht, wenn Sie den
+							sobald Sie die erste Nachricht senden. Der Sitzungsspeicher wird gelöscht, wenn Sie den
 							Tab schließen; „Neues Gespräch“ löscht den Verlauf sofort. Es werden keine
 							Cookies gesetzt und kein dauerhafter Speicher (localStorage) genutzt.
 						</p>
