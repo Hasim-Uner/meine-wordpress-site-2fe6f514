@@ -1,14 +1,28 @@
 /**
  * Sichtprüfung für gerenderte Seiten: findet Text unter dem AA-Kontrast und
- * Elemente, die aus ihrer Karte ragen oder ungleich hoch nebeneinander stehen.
+ * Elemente, die aus ihrer Karte ragen oder ungleich hoch nebeneinander stehen,
+ * dazu Fragenlisten, in denen mehrere Antworten offen bleiben.
  *
  * Läuft als Ganzes im Browser: `await page.evaluate(sichtpruefung)`.
  * Klappt alle <details> auf. Text auf Bildern und absolut Positioniertes
  * bewertet sie nicht, das bleibt Sache des Auges.
  */
 module.exports = function sichtpruefung() {
-  document.querySelectorAll('details').forEach(d => { d.removeAttribute('name'); d.open = true; });
   const befunde = new Set();
+
+  /* ── Aufklapplisten: benachbarte <details> teilen sich einen name ── */
+  const listen = new Map();
+  document.querySelectorAll('details').forEach(d => {
+    if (d.closest('nav, footer, form, [data-faq-multi]')) return;
+    const liste = d.parentElement.matches('li') ? d.parentElement.parentElement : d.parentElement;
+    listen.set(liste, [...(listen.get(liste) || []), d]);
+  });
+  listen.forEach(liste => {
+    const ohne = liste.filter(d => !d.getAttribute('name'));
+    if (liste.length > 1 && ohne.length) befunde.add(`Mehrere Antworten bleiben offen: „${ohne[0].querySelector('summary').textContent.trim().slice(0, 40)}“`);
+  });
+  document.querySelectorAll('details').forEach(d => { d.removeAttribute('name'); d.open = true; });
+
   const stile = new Map();
   const stil = el => stile.get(el) || stile.set(el, getComputedStyle(el)).get(el);
   const name = el => el.tagName.toLowerCase() + (el.id ? `#${el.id}` : '')
