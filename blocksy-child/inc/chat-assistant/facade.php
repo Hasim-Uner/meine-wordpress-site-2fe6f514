@@ -178,7 +178,7 @@ function hu_chat_render_facade(): void {
 .hu-chat__orb:hover .hu-chat__eyes{animation:hu-chat-blink .9s ease-in-out}
 .hu-chat__label{display:grid;gap:2px;max-height:100%;max-width:min(20rem,calc(100vw - var(--knopf) - 2.5rem));padding:0 17px 0 12px;overflow:hidden;line-height:1.2;white-space:nowrap;transition:max-width var(--t-norm,.2s) var(--ease-aus,ease),padding var(--t-norm,.2s) var(--ease-aus,ease),opacity var(--t-norm,.2s) ease}
 .hu-chat__label strong,.hu-chat__label small{overflow:hidden;text-overflow:ellipsis}
-.hu-chat__label strong{color:var(--tinte);font-size:1rem;font-weight:600}
+.hu-chat__label strong{color:var(--tinte);font-size:clamp(.8125rem,3.6vw,1rem);font-weight:600}
 .hu-chat__label small{font-size:.8rem;color:var(--grau)}
 .hu-chat.is-compact .hu-chat__orb:not(:focus-visible) .hu-chat__label{max-width:0;padding-inline:0;opacity:0}
 @media (hover:hover){.hu-chat.is-compact .hu-chat__orb:hover .hu-chat__label{max-width:min(20rem,calc(100vw - var(--knopf) - 2.5rem));padding:0 17px 0 12px;opacity:1}}
