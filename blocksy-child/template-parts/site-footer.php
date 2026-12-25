@@ -177,7 +177,7 @@ $sender_address = 'Warschauer Str. 5, 30982 Pattensen';
 					data-track-action="cta_footer_mail"
 					data-track-category="lead_gen"
 					data-track-section="footer"
-				><?php echo str_replace( '@', '<wbr>@', esc_html( $contact_email ) ); // raw-ok -- escaped address plus a static break point. ?></a>
+				><?php echo esc_html( $contact_email ); ?></a>
 				<?php if ( '' !== $response_value ) : ?>
 					<p class="antwort"><?php echo esc_html( $response_value ); ?></p>
 				<?php endif; ?>
