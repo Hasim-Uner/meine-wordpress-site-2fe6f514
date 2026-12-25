@@ -385,9 +385,12 @@
         },
 
         /** Schliesst sich eine Antwort weiter oben, bleibt die gewaehlte Frage
-         *  an ihrer Stelle im Bild. Sobald jemand selbst scrollt, endet das. */
+         *  an ihrer Stelle im Bild. Sobald jemand selbst scrollt oder ein Skript
+         *  woandershin springt, endet das. */
         holdInView: function (el) {
             var top = el.getBoundingClientRect().top;
+            var scrolled = window.scrollY;
+            var place = top + scrolled;
             var end = performance.now() + 600;
             var inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
             var stop = function () {
@@ -398,8 +401,13 @@
 
             window.requestAnimationFrame(function step() {
                 if (performance.now() > end) return stop();
-                var shift = el.getBoundingClientRect().top - top;
-                if (Math.abs(shift) >= 1) window.scrollBy({ top: shift, behavior: 'instant' });
+                var now = el.getBoundingClientRect().top;
+                var moved = Math.abs(now + window.scrollY - place) >= 1;
+                // Nur das Zuklappen verschiebt die Frage im Dokument, fremdes Scrollen nicht.
+                if (!moved && Math.abs(window.scrollY - scrolled) >= 1) return stop();
+                if (moved && Math.abs(now - top) >= 1) window.scrollBy({ top: now - top, behavior: 'instant' });
+                scrolled = window.scrollY;
+                place = el.getBoundingClientRect().top + scrolled;
                 window.requestAnimationFrame(step);
             });
         },

@@ -62,7 +62,6 @@ for (const width of [390, 1440]) {
     const offen = () => page.locator('details[open] > summary').allTextContents();
 
     await page.getByText('Frage 1').click();
-    await page.waitForTimeout(700); // Haltezeit von holdInView
     const zweite = page.getByText('Frage 2');
     await zweite.evaluate(el => window.scrollBy(0, el.getBoundingClientRect().top - 400));
     await zweite.focus();
