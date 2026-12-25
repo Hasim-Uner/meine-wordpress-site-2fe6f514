@@ -13,6 +13,8 @@ const seiten = {
   whitelabel: ['render-whitelabel.php'],
   blog: ['render-blog-entry.php', 'home'],
   artikel: ['render-article.php', 'technisches-seo-performance-fundament', `${artikelCss},assets/css/seo-cornerstone.css`],
+  fuss: ['render-navigation.php', 'imprint'],
+  'fuss-bisher': ['render-navigation.php', 'agentur_local'],
   impressum: ['render-legal.php', 'impressum'],
   datenschutz: ['render-legal.php', 'datenschutz'],
 };

@@ -201,10 +201,13 @@ const open=from=>{load().then(c=>c.open({returnTo:from})).catch(()=>{location.hr
 orb.addEventListener('click',()=>open(orb));
 // Footer entry: a real link to the form, enhanced into the chat.
 document.querySelectorAll('[data-hu-chat-open]').forEach(link=>{link.addEventListener('pointerenter',warm,{once:true});link.addEventListener('focus',warm,{once:true});link.addEventListener('click',e=>{e.preventDefault();open(link)})});
-// Keep the footer and the mobile homepage introduction clear of the launcher.
+// Keep the mobile homepage introduction clear of the launcher. A footer with its
+// own chat entry hides it too; any other footer leaves it a free corner and only
+// gets the round symbol without the question.
 if(!('IntersectionObserver' in window))return;
 const footer=document.querySelector('footer.fuss, #colophon, footer[role="contentinfo"]');
 const hero=document.querySelector('[data-st-home] [data-st-hero]');
+const entry=footer?.querySelector('[data-hu-chat-open]');
 const compact=matchMedia('(max-width: 767px)');
 const visible=new Set();
 // The question shows for one screen of reading, and once more in the last third.
@@ -213,10 +216,10 @@ const size=()=>{tick=0;
   if(from===null&&!root.classList.contains('is-docked'))from=scrollY;
   const late=(document.documentElement.scrollHeight-innerHeight)*.66;
   const reading=(from===null||scrollY-from<innerHeight*.9)||(scrollY>late&&scrollY<late+innerHeight*.9);
-  root.classList.toggle('is-compact',!reading||wide.size>0);
+  root.classList.toggle('is-compact',!reading||wide.size>0||visible.has(footer));
 };
 addEventListener('scroll',()=>{tick||=requestAnimationFrame(size)},{passive:true});
-const dock=()=>{root.classList.toggle('is-docked',visible.has(footer)||(compact.matches&&visible.has(hero)));size()};
+const dock=()=>{root.classList.toggle('is-docked',(entry&&visible.has(footer))||(compact.matches&&visible.has(hero)));size()};
 const observer=new IntersectionObserver(entries=>{
   for(const entry of entries){
     if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target);

@@ -95,7 +95,7 @@ nav_check( [ 'freelancer', 'tracking', 'whitelabel' ] === array_column( $footer[
 nav_check( [ [ 'projekt' ], [ 'tracking' ], [ 'aufgabe' ] ] === array_column( $footer['routes'], 'doors' ), 'footer main ways cover services and agencies' );
 nav_check( ! array_key_exists( 'picks', $footer ), 'footer contract no longer carries landing-page picks' );
 nav_check( count( hu_get_site_footer_door_urls() ) === count( array_unique( hu_get_site_footer_door_urls() ) ) && 0 < count( hu_get_site_footer_door_urls() ), 'footer door URLs are listed once for the SEO cockpit' );
-nav_check( [ 'Website & WordPress', 'Messung & Conversion', 'Profil & Belege', 'Solar & Wärmepumpe' ] === array_column( $footer['directory'], 'title' ), 'footer directory has four groups, services split by buying occasion' );
+nav_check( [ 'Website & WordPress', 'Marketing & Messung', 'Hannover & Solar', 'Profil & Belege' ] === array_column( $footer['directory'], 'title' ), 'footer directory has four groups of similar length' );
 nav_check( [ 'Impressum', 'Datenschutz' ] === array_column( (array) ( $footer['legal'] ?? [] ), 'label' ), 'legal links sit in the closing line, not in the directory' );
 nav_check( count( hu_get_site_footer_directory_urls() ) === count( array_merge( ...array_column( $footer['directory'], 'items' ) ) ) + count( $footer['legal'] ), 'SEO cockpit counts directory and legal links as sitewide footer links' );
 
@@ -105,10 +105,10 @@ nav_check( ( $by_label['Eigenes Anfragesystem'] ?? '' ) === $routes['energy'], '
 nav_check( '/meta-ads-solar-betreuung/' === nav_path( $routes['meta_ads_solar'] ) && ( $by_label['Meta Ads für PV-Betriebe'] ?? '' ) === $routes['meta_ads_solar'], 'Meta Ads uses the PV management route' );
 nav_check( '/case-study-solar-leadgenerierung/' === nav_path( $by_label['PV-Fallstudie'] ?? '' ), 'PV proof keeps its case study target' );
 $action_groups = [
-	[ 'website_offer', 'shop', 'landingpage', 'takeover', 'maintenance', 'technical_seo', 'webdesign_local', 'agentur_local' ],
-	[ 'tracking', 'server_side_tracking', 'conversion', 'performance_marketing' ],
+	[ 'website_offer', 'shop', 'landingpage', 'takeover', 'maintenance' ],
+	[ 'technical_seo', 'performance_marketing', 'tracking', 'server_side_tracking', 'conversion' ],
+	[ 'webdesign_local', 'agentur_local', 'energy', 'meta_ads_solar' ],
 	[ 'about', 'references', 'case_study_proof', 'insights', 'glossary' ],
-	[ 'energy', 'meta_ads_solar' ],
 ];
 foreach ( $action_groups as $index => $actions ) {
 	$expected = array_map( static function ( $key ) { return 'cta_footer_nav_' . $key; }, $actions );
@@ -320,8 +320,16 @@ foreach ( $offer_headers as $slug => $expected ) {
 	}
 }
 
+// Seiten in laufender Messung behalten den bisherigen Fuss bis zum Stichtag.
+foreach ( [ 'wordpress-agentur-hannover' => '2027-01-03', 'blog/aroundhome-solar-einordnung' => '2027-01-03', 'woocommerce-agentur-hannover' => '2027-01-12', 'wordpress-wartung' => '2027-01-23', 'wordpress-wartung-kosten' => '2027-01-23' ] as $slug => $last_day ) {
+	nav_check( hu_footer_ist_bisher( "/{$slug}/", $last_day ), "{$slug}: previous footer through {$last_day}" );
+	nav_check( ! hu_footer_ist_bisher( "/{$slug}/", gmdate( 'Y-m-d', strtotime( $last_day . ' +1 day' ) ) ), "{$slug}: new footer the day after" );
+}
+nav_check( ! hu_footer_ist_bisher( '/', '2026-12-25' ) && ! hu_footer_ist_bisher( '/ga4-tracking-setup/', '2026-12-25' ), 'every other page shows the new footer at once' );
+
 foreach ( nav_test_contexts() as $context => $definition ) {
 	nav_test_use_context( $context );
+	$is_previous = hu_footer_ist_bisher( $definition['path'] );
 	$mode        = $expect_funnel[ $context ][0];
 	$door_key    = $expect_funnel[ $context ][1];
 	$footer_html = nav_test_render( 'template-parts/site-footer.php' );
@@ -368,11 +376,19 @@ foreach ( nav_test_contexts() as $context => $definition ) {
 		nav_links( $footer_html, '//nav[@class="verzeichnis"]//a' ),
 		nav_links( $footer_html, '//nav[@class="recht"]//a' )
 	);
-	nav_check( array_column( $footer_link_items, 'track' ) === array_column( $footer_nav, 'track' ), "{$context}: every directory and legal link rendered exactly once in contract order" );
+	$expected_tracks = array_column( $footer_link_items, 'track' );
+	$rendered_tracks = array_column( $footer_nav, 'track' );
+	if ( $is_previous ) {
+		sort( $expected_tracks );
+		sort( $rendered_tracks );
+	}
+	nav_check( $expected_tracks === $rendered_tracks, "{$context}: every directory and legal link rendered exactly once in contract order" );
+	nav_check( ( $is_previous ? 0 : 1 ) === $footer_x->query( '//footer[contains(@class,"fuss--strecke")]' )->length, "{$context}: " . ( $is_previous ? 'previous' : 'new' ) . ' footer' );
+	nav_check( $is_previous || 0 === $footer_x->query( '//footer//*[@data-hu-chat-open]' )->length, "{$context}: new footer has no second chat entry" );
 	nav_check( 1 === $footer_x->query( '//nav[@class="verzeichnis"]//a[@data-track-action="cta_footer_nav_meta_ads_solar" and @data-track-category="navigation" and @data-track-section="footer"]' )->length, "{$context}: Meta Ads navigation tracking" );
 	nav_check( 0 === $footer_x->query( '//nav[@class="verzeichnis"]//a[contains(@href, "?")]' )->length, "{$context}: directory links have no parameters" );
 	nav_check( 2 === count( nav_links( $footer_html, '//div[@class="schluss"]/nav[@aria-label="Rechtliches"]//a' ) ), "{$context}: Impressum and Datenschutz sit in the closing line" );
-	nav_check( 'Kontakt' === trim( (string) nav_dom( $footer_html )->query( '//p[@class="direkt"]/span[@class="was"]' )->item( 0 )->textContent ), "{$context}: contact line is labelled Kontakt" );
+	nav_check( 'Kontakt' === trim( (string) nav_dom( $footer_html )->query( '//*[@class="direkt"]//span[@class="was"]' )->item( 0 )->textContent ), "{$context}: contact line is labelled Kontakt" );
 	$header_x    = nav_dom( $header_html );
 	$doors_html  = nav_links( $header_html, '//a[contains(concat(" ", @class, " "), " tuer ")]' );
 	$header_el   = $header_x->query( '//header' )->item( 0 );

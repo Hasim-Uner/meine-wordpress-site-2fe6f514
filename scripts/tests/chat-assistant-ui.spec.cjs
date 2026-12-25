@@ -7,7 +7,7 @@ const render = route => execFileSync('php', [path.join(__dirname, 'render-chat.p
 const system = readFileSync(path.join(theme, 'assets/css/system.css'), 'utf8');
 const answer = 'event: text\ndata: {"text":"Gern. Was soll Ihre Website leisten?"}\n\n';
 
-async function setup(page, { fail = false, delayed = false, home = false, body = answer, start = '/' } = {}) {
+async function setup(page, { fail = false, delayed = false, home = false, body = answer, start = '/', footer = '<footer class="fuss" role="contentinfo">Kontakt <a href="/kontakt/" data-hu-chat-open>Argos fragen</a></footer>' } = {}) {
   const facade = render(start);
   const requests = [];
   let release;
@@ -38,7 +38,7 @@ async function setup(page, { fail = false, delayed = false, home = false, body =
       <style>body{margin:0}main{min-height:2600px;padding:24px}#contact{margin-top:1800px}footer.fuss{min-height:400px;padding:24px}</style>
       </head><body><main>${home ? '<div data-st-home><section data-st-hero style="height:1200px">Projektbelege</section></div>' : '<h1>WordPress-Projekte</h1>'}<section id="contact"><h2>Projekt anfragen</h2>
       <label>E-Mail<input id="contact-email" type="email"></label></section></main>
-      <footer class="fuss" role="contentinfo">Kontakt <a href="/kontakt/" data-hu-chat-open>Argos fragen</a></footer>${facade}</body></html>` });
+      ${footer}${facade}</body></html>` });
   });
   await page.goto('https://hasimuener.de/');
   return { requests, release: () => release?.() };
@@ -66,6 +66,31 @@ test('footer never auto-opens the chat; the launcher steps aside and the footer 
   await page.evaluate(() => scrollTo(0, 0));
   await expect(launcher).toBeVisible();
 });
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768 }, { width: 820, height: 1180 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
+  test(`launcher stays at the end of the site footer and covers nothing ${viewport.width}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    const html = execFileSync('php', [path.join(__dirname, 'render-navigation.php'), 'home'], { encoding: 'utf8' });
+    await setup(page, { footer: `<style>*{box-sizing:border-box}footer.fuss{min-height:0}</style>${html.match(/<footer[\s\S]*<\/footer>/)[0]}` });
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    const launcher = page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ });
+    await expect(launcher).toBeVisible();
+    await expect(page.locator('.hu-chat')).toHaveClass(/is-compact/);
+    await expect(page.locator('.hu-chat')).not.toHaveClass(/is-yielding/);
+    await page.waitForTimeout(400);
+    const covered = await launcher.evaluate(orb => {
+      const o = orb.getBoundingClientRect();
+      return [...document.querySelectorAll('.fuss :is(a, summary, span, address, p)')].filter(el => el.checkVisibility()).filter(el => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return [...range.getClientRects()].some(r => r.width > 1 && r.right > o.left && r.left < o.right && r.bottom > o.top && r.top < o.bottom);
+      }).map(el => el.textContent.trim());
+    });
+    expect(covered).toEqual([]);
+    await launcher.click();
+    await expect(page.locator('#hu-chat-bar')).toBeVisible();
+  });
+}
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
   test(`black chat fits ${viewport.width}×${viewport.height}, preserves KI identity and keyboard access`, async ({ page }) => {

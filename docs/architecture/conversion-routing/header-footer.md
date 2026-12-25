@@ -131,14 +131,21 @@ Seite rendert einen eigenen, reduzierten Fuß ohne Türregister (Landeseite).
 
 ## Footer: Türregister (seit 2026-10-01)
 
+Seit 2026-12-25 ist der Fuß ein dunkler Abschluss (`.fuss--strecke`): Türregister,
+Kontakt mit großer Mailadresse, Verzeichnis als Linie mit vier Stationen,
+Schlusszeile. Seiten in laufender SEO-Messung zeigen bis zu ihrem Stichtag
+`template-parts/site-footer-bisher.php`; Routen und Daten stehen in
+`hu_footer_bisher_bis()` (`inc/footer-uebergang.php`), der Wechsel geschieht am
+Folgetag von selbst. Sind alle Daten vorbei, beide Dateien entfernen.
+
 Quelle: `hu_get_site_footer_navigation_contract()` in
 `blocksy-child/inc/commercial-routing.php` (Wege, Selbstauskunftssätze,
 Türschlüssel) und `hu_funnel_doors()` in `blocksy-child/inc/funnel-doors.php`
 (Bezeichnung und Ziel), gerendert von `template-parts/site-footer.php`.
 Der Fuß trägt keinen Sammel-CTA. Er fragt, wer der Besucher ist, in derselben
 Reihenfolge wie der Kopf, und führt jeden Weg auf seine Türen statt auf eine
-Landingpage. Die drei Wege folgen Leistungen und Agenturen. Kopfzeile des Registers: links „Welcher Weg passt?“, rechts
-`hu_response_promise()`.
+Landingpage. Die drei Wege folgen Leistungen und Agenturen. Kopfzeile des Registers: „Welcher Weg passt?“. Die Antwortzusage
+(`hu_response_promise()`) steht im Kontaktblock.
 
 | Satz | Türen (Schlüssel) | Event je Tür |
 |---|---|---|
@@ -178,15 +185,14 @@ unverändert, Direktzeile, Verzeichnis und Absender erscheinen weiter. Eine weit
 Money Page ohne Register trägt man mit ihrer Template-Datei in diese Liste ein;
 `scripts/tests/navigation-contract.php` prüft unter anderem `home`, `conversion` und `references`.
 
-„Solar & Wärmepumpe“ bündelt im Verzeichnis das eigene Anfragesystem und
-die laufende Meta-Ads-Betreuung. Die PV-Fallstudie belegt die Arbeit für alle
+„Hannover & Solar“ bündelt im Verzeichnis die lokalen Seiten, das eigene
+Anfragesystem und die laufende Meta-Ads-Betreuung. Die PV-Fallstudie belegt die Arbeit für alle
 Routen und bleibt deshalb unter „Profil & Belege“. Das
 Türregister enthält nur Projekt, Tracking und Agenturen. Der Kopf zeigt den
 Marktcheck weiterhin ausschließlich im Energie-Kontext.
 
-Darunter die Kontaktzeile (Etikett „Kontakt“, seit 2026-10-30; vorher „Lieber
-direkt“, das ohne Register darüber keinen Bezug hatte), ebenfalls `lead_gen`.
-Auf `/kontakt/` trägt „Kontaktformular“ `aria-current="page"`:
+Darunter der Kontaktblock (Etikett „Kontakt“): Mailadresse groß, „Kontaktformular“
+als einzige Schaltfläche, auf `/kontakt/` leise und mit `aria-current="page"`:
 
 | Direct path | Destination | Event |
 |---|---|---|
@@ -194,11 +200,10 @@ Auf `/kontakt/` trägt „Kontaktformular“ `aria-current="page"`:
 | Telefon | `tel:` the canonical number | `cta_footer_tel` |
 | Kontaktformular | `/kontakt/` | `cta_footer_form` |
 | LinkedIn (Profil, neuer Tab, `rel="me"`) | `https://www.linkedin.com/in/hasim-uener/` | `cta_footer_linkedin` (Category `trust`) |
-| Argos fragen (nur wenn der Assistent auf der Route freigegeben ist) | Chat öffnen; ohne Skript `/kontakt/` | `chat_open` (Category `engagement`, Section `footer`) |
 
-Seit 2026-10-31 stehen LinkedIn und der KI-Assistent in der Kontaktzeile;
-das LinkedIn-Zeichen in der Schlusszeile entfällt, und der Chat klappt am Fuss
-nicht mehr automatisch auf (Details `docs/architecture/CHAT_ASSISTANT.md`).
+Der KI-Assistent hat im Fuß keinen eigenen Eintrag. Sein Knopf bleibt dort
+sichtbar, rund und ohne Frage; die Schlusszeile lässt ihm rechts seine Ecke
+(Details `docs/architecture/CHAT_ASSISTANT.md`).
 
 Das Verzeichnis gruppiert die Seiten nach Aufgabe. Alle Links stehen einmal
 im HTML. Unter 640 px schaltet je ein natives `details` mit `summary` die
@@ -213,24 +218,24 @@ ohne Bedienelement sichtbar. Der Link zur aktuellen Seite trägt
 | Website & WordPress | Landingpage | `/landingpage-erstellen-lassen/` | `cta_footer_nav_landingpage` | `navigation` |
 | Website & WordPress | Übernahme & Weiterentwicklung | `/wordpress-website-uebernehmen/` | `cta_footer_nav_takeover` | `navigation` |
 | Website & WordPress | WordPress-Wartung | `/wordpress-wartung/` | `cta_footer_nav_maintenance` | `navigation` |
-| Website & WordPress | Technisches SEO | `/technisches-seo-wordpress/` | `cta_footer_nav_technical_seo` | `navigation` |
-| Website & WordPress | Webdesign Hannover | `/webdesign-hannover/` | `cta_footer_nav_webdesign_local` | `navigation` |
-| Website & WordPress | WordPress Agentur Hannover | `/wordpress-agentur-hannover/` | `cta_footer_nav_agentur_local` | `navigation` |
-| Messung & Conversion | Conversion-Tracking | `/ga4-tracking-setup/` | `cta_footer_nav_tracking` | `navigation` |
-| Messung & Conversion | Server-Side Tracking | `/server-side-tracking-b2b/` | `cta_footer_nav_server_side_tracking` | `navigation` |
-| Messung & Conversion | Conversion-Optimierung | `/conversion-optimierung/` | `cta_footer_nav_conversion` | `navigation` |
-| Messung & Conversion | Performance Marketing | `/performance-marketing/` | `cta_footer_nav_performance_marketing` | `navigation` |
+| Marketing & Messung | Technisches SEO | `/technisches-seo-wordpress/` | `cta_footer_nav_technical_seo` | `navigation` |
+| Marketing & Messung | Performance Marketing | `/performance-marketing/` | `cta_footer_nav_performance_marketing` | `navigation` |
+| Marketing & Messung | Conversion-Tracking | `/ga4-tracking-setup/` | `cta_footer_nav_tracking` | `navigation` |
+| Marketing & Messung | Server-Side Tracking | `/server-side-tracking-b2b/` | `cta_footer_nav_server_side_tracking` | `navigation` |
+| Marketing & Messung | Conversion-Optimierung | `/conversion-optimierung/` | `cta_footer_nav_conversion` | `navigation` |
+| Hannover & Solar | Webdesign Hannover | `/webdesign-hannover/` | `cta_footer_nav_webdesign_local` | `navigation` |
+| Hannover & Solar | WordPress Agentur Hannover | `/wordpress-agentur-hannover/` | `cta_footer_nav_agentur_local` | `navigation` |
+| Hannover & Solar | Eigenes Anfragesystem | `/solar-waermepumpen-leadgenerierung/` | `cta_footer_nav_energy` | `navigation` |
+| Hannover & Solar | Meta Ads für PV-Betriebe | `/meta-ads-solar-betreuung/` | `cta_footer_nav_meta_ads_solar` | `navigation` |
 | Profil & Belege | Über mich | `/hasim-uener/` | `cta_footer_nav_about` | `navigation` |
 | Profil & Belege | Referenzen | `/referenzen/` | `cta_footer_nav_references` | `trust` |
 | Profil & Belege | PV-Fallstudie | `/case-study-solar-leadgenerierung/` | `cta_footer_nav_case_study_proof` | `trust` |
 | Profil & Belege | Blog | `/blog/` | `cta_footer_nav_insights` | `navigation` |
 | Profil & Belege | Glossar | `/glossar/` | `cta_footer_nav_glossary` | `navigation` |
-| Solar & Wärmepumpe | Eigenes Anfragesystem | `/solar-waermepumpen-leadgenerierung/` | `cta_footer_nav_energy` | `navigation` |
-| Solar & Wärmepumpe | Meta Ads für PV-Betriebe | `/meta-ads-solar-betreuung/` | `cta_footer_nav_meta_ads_solar` | `navigation` |
 
 Rechtliches steht seit 2026-10-30 nicht mehr als Verzeichnisgruppe, sondern im
 Contract-Schlüssel `legal` und in der Schlusszeile neben „© Jahr Haşim Üner ·
-WordPress-Entwickler“ und LinkedIn (`nav.recht`, `aria-label="Rechtliches"`).
+WordPress-Entwickler“ und der Anschrift (`nav.recht`, `aria-label="Rechtliches"`).
 `hu_get_site_footer_directory_urls()` zählt beide Listen für das SEO Cockpit.
 
 | Ort | Link | Destination | Event | Category |

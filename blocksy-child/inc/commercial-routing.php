@@ -419,6 +419,12 @@ function hu_get_site_footer_navigation_contract() {
 						'track'    => 'cta_footer_nav_maintenance',
 						'category' => 'navigation',
 					],
+				],
+			],
+			[
+				'key'   => 'messung',
+				'title' => __( 'Marketing & Messung', 'blocksy-child' ),
+				'items' => [
 					[
 						'label'    => __( 'Technisches SEO', 'blocksy-child' ),
 						'url'      => $routes['technical_seo'],
@@ -426,23 +432,11 @@ function hu_get_site_footer_navigation_contract() {
 						'category' => 'navigation',
 					],
 					[
-						'label'    => __( 'Webdesign Hannover', 'blocksy-child' ),
-						'url'      => home_url( '/webdesign-hannover/' ),
-						'track'    => 'cta_footer_nav_webdesign_local',
+						'label'    => __( 'Performance Marketing', 'blocksy-child' ),
+						'url'      => $urls['performance_marketing'] ?? home_url( '/performance-marketing/' ),
+						'track'    => 'cta_footer_nav_performance_marketing',
 						'category' => 'navigation',
 					],
-					[
-						'label'    => __( 'WordPress Agentur Hannover', 'blocksy-child' ),
-						'url'      => $routes['agentur_local'],
-						'track'    => 'cta_footer_nav_agentur_local',
-						'category' => 'navigation',
-					],
-				],
-			],
-			[
-				'key'   => 'messung',
-				'title' => __( 'Messung & Conversion', 'blocksy-child' ),
-				'items' => [
 					[
 						'label'    => __( 'Conversion-Tracking', 'blocksy-child' ),
 						'url'      => $routes['tracking_setup'],
@@ -461,10 +455,34 @@ function hu_get_site_footer_navigation_contract() {
 						'track'    => 'cta_footer_nav_conversion',
 						'category' => 'navigation',
 					],
+				],
+			],
+			[
+				'key'   => 'region',
+				'title' => __( 'Hannover & Solar', 'blocksy-child' ),
+				'items' => [
 					[
-						'label'    => __( 'Performance Marketing', 'blocksy-child' ),
-						'url'      => $urls['performance_marketing'] ?? home_url( '/performance-marketing/' ),
-						'track'    => 'cta_footer_nav_performance_marketing',
+						'label'    => __( 'Webdesign Hannover', 'blocksy-child' ),
+						'url'      => home_url( '/webdesign-hannover/' ),
+						'track'    => 'cta_footer_nav_webdesign_local',
+						'category' => 'navigation',
+					],
+					[
+						'label'    => __( 'WordPress Agentur Hannover', 'blocksy-child' ),
+						'url'      => $routes['agentur_local'],
+						'track'    => 'cta_footer_nav_agentur_local',
+						'category' => 'navigation',
+					],
+					[
+						'label'    => __( 'Eigenes Anfragesystem', 'blocksy-child' ),
+						'url'      => $routes['energy'],
+						'track'    => 'cta_footer_nav_energy',
+						'category' => 'navigation',
+					],
+					[
+						'label'    => __( 'Meta Ads für PV-Betriebe', 'blocksy-child' ),
+						'url'      => hu_get_commercial_route( 'meta_ads_solar' ),
+						'track'    => 'cta_footer_nav_meta_ads_solar',
 						'category' => 'navigation',
 					],
 				],
@@ -501,24 +519,6 @@ function hu_get_site_footer_navigation_contract() {
 						'label'    => __( 'Glossar', 'blocksy-child' ),
 						'url'      => $urls['glossary'] ?? home_url( '/glossar/' ),
 						'track'    => 'cta_footer_nav_glossary',
-						'category' => 'navigation',
-					],
-				],
-			],
-			[
-				'key'   => 'solar',
-				'title' => __( 'Solar & Wärmepumpe', 'blocksy-child' ),
-				'items' => [
-					[
-						'label'    => __( 'Eigenes Anfragesystem', 'blocksy-child' ),
-						'url'      => $routes['energy'],
-						'track'    => 'cta_footer_nav_energy',
-						'category' => 'navigation',
-					],
-					[
-						'label'    => __( 'Meta Ads für PV-Betriebe', 'blocksy-child' ),
-						'url'      => hu_get_commercial_route( 'meta_ads_solar' ),
-						'track'    => 'cta_footer_nav_meta_ads_solar',
 						'category' => 'navigation',
 					],
 				],

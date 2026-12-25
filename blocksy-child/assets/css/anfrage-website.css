@@ -2217,7 +2217,7 @@
 /* Route-only reflow: larger text may wrap the existing navigation and footer. */
 .hu-website-offer-page .leiste .in, .hu-website-offer-page .leiste .rechts, .hu-website-offer-page .leiste nav { flex-wrap: wrap; }
 .hu-website-offer-page .leiste .rechts { min-width: 0; max-width: 100%; justify-content: flex-end; }
-.hu-website-offer-page .fuss .verzeichnis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.hu-website-offer-page .fuss:not(.fuss--strecke) .verzeichnis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
 .hu-website-offer-page .fuss a { max-width: 100%; overflow-wrap: anywhere; }
 .hu-website-offer-page .fuss { overflow-wrap: anywhere; }
 

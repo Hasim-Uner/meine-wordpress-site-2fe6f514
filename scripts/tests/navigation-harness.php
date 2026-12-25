@@ -207,6 +207,7 @@ foreach ( [
 	'commercial-routing.php',
 	'seo-subpage-cluster-links.php',
 	'funnel-doors.php',
+	'footer-uebergang.php',
 ] as $module ) {
 	require_once $theme . $module;
 }
