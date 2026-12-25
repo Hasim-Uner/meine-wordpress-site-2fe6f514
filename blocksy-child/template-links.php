@@ -34,6 +34,7 @@ body{background:var(--nacht);color:var(--tinte);font:500 1.0625rem/1.4 Satoshi,s
 a{color:inherit;-webkit-tap-highlight-color:transparent}
 h1,h2,b{font-weight:900;letter-spacing:-.03em;line-height:1.04}
 :focus-visible{outline:3px solid var(--ring);outline-offset:4px}
+.buehne :focus-visible{outline-color:var(--tinte)}
 
 /* Grad */
 .buehne{position:relative;background:var(--stein);overflow:clip;display:grid;justify-items:center}
@@ -49,7 +50,7 @@ h1,h2,b{font-weight:900;letter-spacing:-.03em;line-height:1.04}
 h1{position:absolute;left:var(--rand);top:18px;z-index:2;font-size:clamp(1.35rem,5.6vw,2rem);padding:.34em .6em .42em;rotate:-2deg}
 .wahl{position:absolute;z-index:2;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:12px;padding-inline:var(--rand);list-style:none}
 .wahl a{font-weight:900;letter-spacing:-.03em;font-size:clamp(1.7rem,7.6vw,2.6rem);line-height:1;padding:.4em .55em .48em;text-decoration:none;transition:rotate .3s var(--aus),translate .3s var(--aus)}
-.wahl{align-items:end}.wahl li:first-child a{rotate:-3deg;font-size:clamp(2.3rem,11vw,3.7rem)}.wahl li:last-child a{rotate:2.4deg;font-size:clamp(1.2rem,5.4vw,1.8rem);padding-block:.6em .68em;background:var(--nacht);color:var(--papier)}
+.wahl{align-items:end}.wahl li:first-child a{rotate:-3deg;font-size:min(11vw,3.7rem)}.wahl li:last-child a{rotate:2.4deg;font-size:min(5.4vw,1.8rem);padding-block:.6em .68em;background:var(--nacht);color:var(--papier)}
 .wahl a:active{translate:0 3px;rotate:0deg}
 
 /* Tisch mit Papieren */
@@ -65,7 +66,7 @@ h2+p{margin-top:10px;max-width:32em;color:#ddd6cb}
 .unter svg{flex:none}
 .unter b{display:block;font-size:1.3rem;line-height:1.12}
 .unter i,.klein i{display:block;font-style:normal;margin-top:5px;color:#4b463f}
-.paar{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.paar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:16px;margin-top:22px}
 .klein{padding:18px 16px 20px}
 .klein:first-child{rotate:1.3deg}.klein:last-child{rotate:-1.6deg}
 .klein b{font-size:clamp(1.35rem,6.2vw,1.8rem);display:block}
@@ -75,7 +76,7 @@ h2+p{margin-top:10px;max-width:32em;color:#ddd6cb}
 
 /* Beruf */
 .beruf{background:var(--nacht);color:var(--papier);padding:52px var(--rand) 48px}
-.strecke{position:relative;display:flex;justify-content:space-between;margin:34px 0 30px;padding:30px 0 0;color:#ddd6cb;list-style:none}
+.strecke{font-size:min(1.0625rem,5vw);position:relative;display:flex;justify-content:space-between;margin:34px 0 30px;padding:30px 0 0;color:#ddd6cb;list-style:none}
 .strecke::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:#6b4027}
 .strecke::after{content:"";position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;background:#ef8b4d;animation:fahrt 4.5s var(--aus) infinite}
 @keyframes fahrt{0%,8%{left:0}40%,52%{left:calc(50% - 10px)}86%,100%{left:calc(100% - 21px)}}
@@ -87,16 +88,18 @@ h2+p{margin-top:10px;max-width:32em;color:#ddd6cb}
 footer{background:var(--nacht);color:#cdc5ba;padding:0 var(--rand) 30px;display:flex;flex-wrap:wrap;gap:0 24px}
 footer a{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:.25em}
 @media(hover:hover){.papier:hover{rotate:0deg;translate:0 -5px}.wahl a:hover{rotate:0deg}.knopf:hover::after{translate:6px}}
-@media(max-width:350px){.paar{grid-template-columns:1fr}.wahl{gap:8px}}
+@media(max-width:350px){.wahl{gap:8px}}
 @media(min-width:900px){
 	:root{--rand:clamp(36px,4vw,72px)}
 	body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 	.buehne{position:sticky;top:0;height:100vh;align-items:end;grid-row:1/4}
 	.grad{width:min(100%,86vh);max-width:none;margin:0 0 -2px}
 	h1{top:32px}.wahl{bottom:44px}
+	.wahl li:first-child a{font-size:min(5.5vw,3.7rem)}.wahl li:last-child a{font-size:min(2.7vw,1.8rem)}
 	.tisch{padding-block:56px 60px}
 	main{display:contents}.rechts{grid-column:2}
 }
+@media(max-height:480px){.wahl{bottom:10px}.wahl li:first-child a{font-size:1.5rem}.wahl li:last-child a{font-size:1.1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.strecke::after{left:calc(100% - 21px)}}
 </style>
 </head>
