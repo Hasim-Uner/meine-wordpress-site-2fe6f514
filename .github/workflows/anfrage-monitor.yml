@@ -1,6 +1,6 @@
 name: Anfrage-Monitor
 
-# Woechentlich (montags) eine echte Testanfrage ueber das Kontaktformular, Postfachpruefung per IMAP,
+# Woechentlich (montags) je eine echte Testanfrage ueber alle Anfrageformulare, Postfachpruefung per IMAP,
 # Meldung an /wp-json/nexus/v1/monitor/result. Schlaegt der Lauf fehl, schickt GitHub
 # die uebliche Mail zu fehlgeschlagenen Workflows. Einrichtung: docs/briefings/anfrage-monitor/stufe-1b-runner.md
 on:
@@ -16,37 +16,34 @@ permissions:
   contents: read
 
 jobs:
-  monitor:
+  # Der Hoster bricht zeitweise alle Verbindungen einzelner GitHub-Rechner ab, obwohl die
+  # Website laeuft. Jeder Job laeuft auf einem neuen Rechner mit neuer Adresse. Vor dem
+  # ersten Absenden wird geprueft, also entstehen keine doppelten Testmails.
+  rechner-1:
     # Geheimnisse nur fuer main: kein Zugriff aus Branches oder Pull Requests.
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
-    # Erster Lauf am 2026-10-26: Browser-Installation 11 Minuten, dazu bis zu
-    # 10 Minuten Postfachabfrage. 20 Minuten brachen den Lauf mitten im Test ab.
-    timeout-minutes: 35
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+    uses: ./.github/workflows/anfrage-monitor-lauf.yml
+    secrets:
+      HU_MONITOR_TOKEN: ${{ secrets.HU_MONITOR_TOKEN }}
+      MONITOR_IMAP_USER: ${{ secrets.MONITOR_IMAP_USER }}
+      MONITOR_IMAP_PASSWORD: ${{ secrets.MONITOR_IMAP_PASSWORD }}
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+  rechner-2:
+    needs: rechner-1
+    if: github.ref == 'refs/heads/main' && needs.rechner-1.outputs.erreichbar == 'nein'
+    uses: ./.github/workflows/anfrage-monitor-lauf.yml
+    secrets:
+      HU_MONITOR_TOKEN: ${{ secrets.HU_MONITOR_TOKEN }}
+      MONITOR_IMAP_USER: ${{ secrets.MONITOR_IMAP_USER }}
+      MONITOR_IMAP_PASSWORD: ${{ secrets.MONITOR_IMAP_PASSWORD }}
 
-      - name: Cache Playwright-Browser
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-chromium-1.63.0-${{ runner.os }}
-
-      - name: Install Playwright
-        run: |
-          python -m pip install playwright==1.63.0
-          python -m playwright install --with-deps chromium
-
-      - name: Run Anfrage-Monitor
-        env:
-          HU_MONITOR_TOKEN: ${{ secrets.HU_MONITOR_TOKEN }}
-          MONITOR_IMAP_USER: ${{ secrets.MONITOR_IMAP_USER }}
-          MONITOR_IMAP_PASSWORD: ${{ secrets.MONITOR_IMAP_PASSWORD }}
-          MONITOR_SITE_URL: ${{ vars.MONITOR_SITE_URL || 'https://hasimuener.de' }}
-        run: python scripts/monitor/anfrage_monitor.py
+  rechner-3:
+    needs: rechner-2
+    if: github.ref == 'refs/heads/main' && needs.rechner-2.outputs.erreichbar == 'nein'
+    uses: ./.github/workflows/anfrage-monitor-lauf.yml
+    with:
+      letzter-rechner: true
+    secrets:
+      HU_MONITOR_TOKEN: ${{ secrets.HU_MONITOR_TOKEN }}
+      MONITOR_IMAP_USER: ${{ secrets.MONITOR_IMAP_USER }}
+      MONITOR_IMAP_PASSWORD: ${{ secrets.MONITOR_IMAP_PASSWORD }}
