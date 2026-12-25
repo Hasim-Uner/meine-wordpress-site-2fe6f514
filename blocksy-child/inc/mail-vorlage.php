@@ -164,7 +164,7 @@ function hu_mail_wege( $email, $betreff, $eintrag ) {
  */
 function hu_mail_herkunft( array $payload, array $weitere = [] ) {
 	$zeilen = function_exists( 'nexus_get_inquiry_attribution_pairs' ) ? nexus_get_inquiry_attribution_pairs( $payload ) : [];
-	$zeilen = array_filter( array_map( 'strval', $zeilen + $weitere ), 'strlen' );
+	$zeilen = array_filter( array_map( 'strval', $zeilen + $weitere ), static function ( $wert ) { return '' !== $wert; } );
 	$start  = rtrim( home_url( '/' ), '/' );
 
 	if ( ! $zeilen ) {
@@ -448,7 +448,7 @@ function hu_mail_klartext( array $args ) {
 		$teile[] = implode( "\n", array_map( static function ( $link ) { return $link[0] . ': ' . $link[1]; }, hu_mail_fusslinks() ) );
 	}
 
-	return implode( "\n\n", array_filter( array_map( 'trim', $teile ), 'strlen' ) ) . "\n";
+	return implode( "\n\n", array_filter( array_map( 'trim', $teile ), static function ( $wert ) { return '' !== $wert; } ) ) . "\n";
 }
 
 /* ── Versand ──────────────────────────────────────────────────────── */
