@@ -10,14 +10,29 @@ Use this skill to find and fix performance bottlenecks in the Blocksy child them
 ## Measurement
 
 ```bash
-agents/skills/page-speed-audit/scripts/audit.sh [url]
+node scripts/ladezeit.cjs /route/ [/route/ …]
 ```
 
-Default URL: `https://hasimuener.de/`. The script runs a PageSpeed Insights API check and prints a structured report.
+Median of three uncached phone loads with slow 4G and a four times slower CPU. About 15 seconds
+per route. PageSpeed Insights without an API key is over its daily quota; field data are open.
+
+## Budget
+
+Per route, checked by the script (exit 1 when exceeded):
+
+| Value | Limit | Measured 2026-12-25, 21 routes |
+| --- | --- | --- |
+| LCP | 2.0 s | 0.92 to 1.50 s, `/webdesign-hannover/` 2.44 s |
+| CLS | 0.1 | up to 0.084, `/solar-waermepumpen-leadgenerierung/` 0.123 |
+| Transfer | 500 KB | 225 to 475 KB |
+
+A change may not push a route over the limit. When working towards the budget: at most three
+rounds per route, each with a measured gain, then report what is left and why. Routes in a
+running SEO measurement stay untouched. Never raise a limit to get green.
 
 ## Audit Scope
 
-1. **LCP** — Largest Contentful Paint (target < 2.5s)
+1. **LCP** — Largest Contentful Paint (limit: budget above)
 2. **CLS** — Cumulative Layout Shift (target < 0.1)
 3. **INP** — Interaction to Next Paint (target < 200ms)
 4. **Unused CSS/JS** — bytes wasted by unused code
