@@ -263,9 +263,15 @@ check( $thrown && [] === $unused->attempts, 'no second answer after visible text
 
 $store = [ 'options' => [], 'transients' => [] ];
 $reservation = hu_chat_budget_reserve( $config, 1000, 450, [ 'config' => $lead, 'bytes' => 1000, 'max_tokens' => 4546 ] );
-check( $reservation['amount'] === 2 * $reservation['one'] + $reservation['lead'] && $reservation['lead'] === (int) ceil( 2024 * 22 + 4546 * 22 ), 'reservation covers lead and base attempts' );
+check( $reservation['amount'] === 2 * $reservation['one'] + $reservation['lead'] && $reservation['lead'] === (int) ceil( 2024 / 1.5 * 5.5 + 4546 * 22 ), 'reservation covers lead and base attempts' );
 hu_chat_spike_settle( $reservation, [], $config['prices'], $speaks->attempts, HU_CHAT_LEAD_MODEL['prices'] );
 check( 374 === $store['options'][ $reservation['key'] ] && 374 === $store['transients'][ hu_chat_lead_day_key() ], 'lead answer billed at lead prices, month and day' );
+
+$store = [ 'options' => [], 'transients' => [] ];
+$busy  = array_merge( $config, [ 'budget' => '20', 'prices' => [ 'input' => '3.30', 'output' => '16.50', 'cache_write' => '4.13', 'cache_read' => '0.33' ] ] );
+$open  = 0;
+while ( $open < 20 && hu_chat_budget_reserve( $busy, 200000, 450 ) ) $open++;
+check( $open >= 10, 'ten visitors at once fit into the monthly budget' );
 
 $store = [ 'options' => [], 'transients' => [] ];
 hu_chat_count_started();

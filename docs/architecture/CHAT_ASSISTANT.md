@@ -152,10 +152,12 @@ gemeinsam wechseln.
   `preview` verlangt `manage_options`; dafür sendet die Fassade nur
   eingeloggten Nutzern einen REST-Nonce, anonyme Seiten bleiben cachebar.
 - Reihenfolge: Payload (die Bytezahl bestimmt die Reservierung), Systemprompt,
-  Budget, Stundenlimit (30 je gesalzenem IP-Hash). Die Reservierung zählt jedes
-  Request-Byte als höchstens ein Token zum höchsten Preis plus 450
-  Ausgabetokens, für Stream und Fallback zusammen, dazu ein Versuch des
-  Beratungsmodells zu dessen Preisen.
+  Budget, Stundenlimit (30 je gesalzenem IP-Hash). Die Reservierung rechnet
+  je 1,5 Request-Bytes ein Token zum höheren der beiden Eingabepreise (neu
+  oder Cache-Schreiben) plus 450 Ausgabetokens, für Stream und Fallback
+  zusammen, dazu ein Versuch des Beratungsmodells zu dessen Preisen. Sie gilt
+  nur, bis die Antwort fertig ist; danach zählt der echte Verbrauch. Sie muss
+  klein genug bleiben, dass mehrere Besucher gleichzeitig fragen können.
 - Bedrock-Body: Systemprompt mit `cache_control: ephemeral`, ein zweiter
   Systemblock mit der aktuellen Seite, Tool `anfrage_uebergeben`,
   `max_tokens` 450.
