@@ -127,10 +127,17 @@
                 }
             });
             if (!kapitel.length) return false;
-            // Traegt die Ueberschrift ihre Nummer selbst, genuegt die Nummer der Liste.
-            kapitel.forEach(function (k, i) {
-                k.titel = k.titel.replace(new RegExp('^0?' + (i + 1) + '[.)]\\s+'), '');
+            // Nummeriert der Artikel selbst, gilt seine Zaehlung: Die Liste zeigt sie
+            // einmal, Kapitel ohne Nummer (etwa die Kurzfassung) bleiben ohne.
+            var eigeneZaehlung = false;
+            kapitel.forEach(function (k) {
+                var treffer = k.titel.match(/^(\d{1,2})[.)]\s+(?=\S)/);
+                if (!treffer) return;
+                eigeneZaehlung = true;
+                k.nr = zweistellig(Number(treffer[1]));
+                k.titel = k.titel.slice(treffer[0].length);
             });
+            if (!eigeneZaehlung) kapitel.forEach(function (k, i) { k.nr = zweistellig(i + 1); });
 
             woerter = text(content).split(' ').length;
 
@@ -163,7 +170,7 @@
             liste.className = 'hu-toc__liste';
             liste.id = 'hu-toc-liste';
 
-            kapitel.forEach(function (k, i) {
+            kapitel.forEach(function (k) {
                 var li = document.createElement('li');
                 li.className = 'hu-toc__kapitel';
 
@@ -171,7 +178,7 @@
                 a.className = 'hu-toc__link';
                 var sprungziel = k.h.closest('[data-toc-anchor][id]') || k.h;
                 a.href = '#' + sprungziel.id;
-                a.innerHTML = '<span class="hu-toc__nr" aria-hidden="true">' + zweistellig(i + 1) + '</span><span class="hu-toc__text"></span>';
+                a.innerHTML = '<span class="hu-toc__nr" aria-hidden="true">' + (k.nr || '') + '</span><span class="hu-toc__text"></span>';
                 a.querySelector('.hu-toc__text').textContent = k.titel;
                 if (k.titel !== text(k.h)) a.setAttribute('title', text(k.h));
                 li.appendChild(a);
