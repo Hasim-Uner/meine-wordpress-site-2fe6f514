@@ -100,6 +100,9 @@ If the doctor rejects the toolchain (cloud containers), run
 ## Git / deploy
 
 - One coherent intent per commit/PR.
+- Clear defects and improvements to existing pages need no approval: fix, open a PR, merge on
+  green checks, verify live, then report in one sentence. Ask first for new design, new copy or
+  articles, prices, positioning, retired-boundary changes and anything hard to reverse.
 - Prefer a PR for architecture, tracking contracts, REST contracts, schema, registries,
   deployment configuration or large theme changes.
 - `main` may deploy production after CI passes.
