@@ -378,12 +378,12 @@ function nexus_render_review_request_detail_rows_html( $rows ) {
  *
  * @param int   $post_id Request post ID.
  * @param array $payload Validated payload.
- * @return void
+ * @return bool Whether wp_mail() accepted the notification.
  */
 function nexus_send_review_request_admin_notification( $post_id, $payload ) {
 	$recipient = nexus_get_audit_notification_email();
 	if ( ! $recipient || ! is_email( $recipient ) ) {
-		return;
+		return false;
 	}
 
 	$lead_label = $payload['company'] ? $payload['company'] : ( $payload['domain'] ? $payload['domain'] : $payload['name'] );
@@ -392,6 +392,9 @@ function nexus_send_review_request_admin_notification( $post_id, $payload ) {
 		$payload['audit_type_label'],
 		$lead_label
 	);
+	if ( ! empty( $payload['monitor_run_id'] ) ) {
+		$subject = hu_monitor_mark_subject( $subject, $payload['monitor_run_id'] );
+	}
 	$edit_url = admin_url( 'post.php?post=' . $post_id . '&action=edit' );
 	$page_url = $payload['page_url'];
 	$headers  = [];
@@ -505,22 +508,25 @@ function nexus_send_review_request_admin_notification( $post_id, $payload ) {
 		]
 	);
 
-	nexus_send_audit_html_mail( $recipient, $subject, $html, $headers );
+	return nexus_send_audit_html_mail( $recipient, $subject, $html, $headers );
 }
 
 /**
  * Send a short confirmation email to the requester.
  *
  * @param array $payload Validated payload.
- * @return void
+ * @return bool Whether wp_mail() accepted the confirmation.
  */
 function nexus_send_review_request_confirmation( $payload ) {
 	if ( empty( $payload['email'] ) || ! is_email( $payload['email'] ) ) {
-		return;
+		return false;
 	}
 
 	$reply_to = nexus_get_audit_notification_email();
 	$subject  = sprintf( '[%s] %s angefragt', wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), $payload['audit_type_label'] );
+	if ( ! empty( $payload['monitor_run_id'] ) ) {
+		$subject = hu_monitor_mark_subject( $subject, $payload['monitor_run_id'], true );
+	}
 	$detail_rows = nexus_get_review_request_detail_rows( $payload );
 	$detail_html = nexus_render_review_request_detail_rows_html( $detail_rows );
 	$is_order = in_array( $payload['intake_variant'] ?? '', [ 'analyse', 'sofortkontakt' ], true );
@@ -583,5 +589,5 @@ function nexus_send_review_request_confirmation( $payload ) {
 		]
 	);
 
-	nexus_send_audit_html_mail( $payload['email'], $subject, $html, $headers );
+	return nexus_send_audit_html_mail( $payload['email'], $subject, $html, $headers );
 }

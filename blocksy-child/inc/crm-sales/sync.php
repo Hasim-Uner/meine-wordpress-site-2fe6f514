@@ -73,6 +73,11 @@ function nexus_sync_review_request_to_crm_sales( $review_request_id ) {
 		return 0;
 	}
 
+	// Testanfragen des Anfrage-Monitors gehoeren nie in die Pipeline.
+	if ( '' !== (string) get_post_meta( $review_request_id, '_nexus_review_monitor_run', true ) ) {
+		return 0;
+	}
+
 	$email = (string) get_post_meta( $review_request_id, '_nexus_review_email', true );
 	if ( '' === $email || ! is_email( $email ) ) {
 		return 0;

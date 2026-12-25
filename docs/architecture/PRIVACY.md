@@ -86,12 +86,13 @@ zugehörigen PRs ist Hasims Bestätigung zur cookiefreien Linie erforderlich.
 
 ## Anfrage-Monitor
 
-`inc/anfrage-monitor.php` lässt täglich eine Testanfrage mit eigener Absenderadresse
-durch `/kontakt/` laufen. Sie trägt den Marker `monitor_token`/`monitor_run_id`,
-landet als archivierter `nexus_contact` ohne Verkaufschance und schreibt im
-Protokoll das Ereignis `monitor_test`. Gespeichert werden je Lauf nur Lauf-ID,
+`inc/anfrage-monitor.php` lässt montags je eine Testanfrage mit eigener Absenderadresse
+durch die vier Anfrageformulare laufen (`HU_MONITOR_FORMS`). Sie trägt den Marker
+`monitor_token`/`monitor_run_id`, landet archiviert und ohne Verkaufschance im CRM
+(`nexus_contact`, beim Marktcheck `nexus_review_request`; dessen Vorgänger wandert
+in den Papierkorb) und schreibt im Protokoll das Ereignis `monitor_test`. Gespeichert werden je Lauf nur Lauf-ID,
 Zeitpunkt, Prüfergebnisse und Dauern (Optionen `hu_monitor_runs`, 90 Läufe, und
-`hu_monitor_intake`, 20 Läufe). `GET /nexus/v1/monitor/status` und
+`hu_monitor_intake`, 40 Testanfragen). `GET /nexus/v1/monitor/status` und
 `/anfrage-monitor/` zeigen Ampeln, Verlauf und die Tage seit der letzten echten
 Anfrage, keine Personendaten.
 

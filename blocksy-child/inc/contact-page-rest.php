@@ -70,7 +70,7 @@ function nexus_handle_contact_request_submission( WP_REST_Request $request ) {
 	}
 
 	// Testanfrage des Anfrage-Monitors (inc/anfrage-monitor.php): gleicher Weg,
-	// aber ohne Spam-Guard und Rate-Limit, damit der taegliche Lauf nie
+	// aber ohne Spam-Guard und Rate-Limit, damit der Lauf nie
 	// selbst ausgesperrt wird. Der Honeypot bleibt aktiv.
 	$monitor_run = function_exists( 'hu_monitor_request_run_id' ) ? hu_monitor_request_run_id( $payload ) : '';
 
@@ -160,22 +160,12 @@ function nexus_handle_contact_request_submission( WP_REST_Request $request ) {
 		nexus_record_lead_notification_failure( $contact_id, 'contact_request', 'confirmation' );
 	}
 
-	$monitor = null;
-	if ( '' !== $monitor_run ) {
-		$monitor = [
-			'runId'            => $monitor_run,
-			'contactStored'    => $contact_id > 0,
-			'notified'         => (bool) $notified,
-			'eventRecorded'    => (bool) $event_recorded,
-			'confirmationSent' => (bool) $confirmation_sent,
-		];
-		hu_monitor_record_intake( $monitor_run, $monitor );
-		hu_monitor_current_run( '' );
-	}
+	$monitor = '' !== $monitor_run
+		? hu_monitor_finish_intake( $monitor_run, $contact_id > 0, $notified, $event_recorded, $confirmation_sent )
+		: [];
 
 	return new WP_REST_Response(
-		array_filter( [
-			'monitor' => $monitor,
+		array_filter( $monitor + [
 			'ok'      => true,
 			'contactId' => $contact_id,
 			'confirmationSent' => $confirmation_sent,

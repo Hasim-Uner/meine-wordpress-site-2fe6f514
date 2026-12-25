@@ -2,7 +2,7 @@
 /**
  * Virtuelle Route /anfrage-monitor/ (inc/anfrage-monitor.php).
  *
- * Zeigt oeffentlich, ob die woechentliche Testanfrage ankommt. Serverseitig
+ * Zeigt oeffentlich, ob die woechentlichen Testanfragen ankommen. Serverseitig
  * gerendert, ohne JavaScript, ohne personenbezogene Daten.
  *
  * @package Blocksy_Child
@@ -33,7 +33,7 @@ if ( $hu_mon_enabled ) {
 
 	$inquiry_meta = '' !== hu_monitor_human_time( $inquiries['at'] ?? null ) ? 'Letzter Lauf: ' . hu_monitor_human_time( $inquiries['at'] ?? null ) : '';
 	if ( ! empty( $inquiries['failedAt'] ) ) {
-		$inquiry_meta .= ' · Abbruch bei: ' . hu_monitor_check_label( $inquiries['failedAt'] );
+		$inquiry_meta .= ' · Abbruch bei: ' . hu_monitor_check_label( $inquiries['failedAt'], $inquiries['failedForm'] ?? null );
 	}
 
 	$hu_mon_lights = [
@@ -63,7 +63,7 @@ if ( $hu_mon_enabled ) {
 		<header class="anfrage-monitor__kopf">
 			<p class="anfrage-monitor__kicker">Anfrage-Monitor · hasimuener.de</p>
 			<h1>Kommen Anfragen über diese Website an?</h1>
-			<p class="anfrage-monitor__lead">Jeden Montagmorgen läuft eine echte Testanfrage durch das Kontaktformular dieser Website. Geprüft wird, ob sie ankommt: im Postfach, im CRM und im Anfrageprotokoll.</p>
+			<p class="anfrage-monitor__lead">Jeden Montagmorgen läuft durch jedes der vier Anfrageformulare dieser Website eine echte Testanfrage. Geprüft wird, ob sie ankommt: im Postfach, im CRM und im Anfrageprotokoll.</p>
 		</header>
 
 		<?php if ( ! $hu_mon_enabled ) : ?>
@@ -99,12 +99,12 @@ if ( $hu_mon_enabled ) {
 						<?php foreach ( array_reverse( (array) $hu_mon_status['verlauf'] ) as $run ) : ?>
 							<?php
 							$run_ok    = ! empty( $run['ok'] );
-							$run_label = hu_monitor_human_time( $run['datum'] ?? null ) . ': ' . ( $run_ok ? 'angekommen' : 'Störung bei ' . hu_monitor_check_label( $run['failedAt'] ?? null ) );
+							$run_label = hu_monitor_human_time( $run['datum'] ?? null ) . ': ' . ( $run_ok ? 'angekommen' : 'Störung bei ' . hu_monitor_check_label( $run['failedAt'] ?? null, $run['failedForm'] ?? null ) );
 							?>
 							<li class="anfrage-monitor__punkt" data-ok="<?php echo $run_ok ? '1' : '0'; ?>" title="<?php echo esc_attr( $run_label ); ?>"><span class="screen-reader-text"><?php echo esc_html( $run_label ); ?></span></li>
 						<?php endforeach; ?>
 					</ol>
-					<p class="anfrage-monitor__hinweis">Älteste links, neueste rechts. Ein Kreuz markiert einen Lauf, bei dem die Testanfrage nicht vollständig ankam.</p>
+					<p class="anfrage-monitor__hinweis">Älteste links, neueste rechts. Ein Kreuz markiert einen Lauf, bei dem eine Testanfrage nicht vollständig ankam.</p>
 				<?php endif; ?>
 			</section>
 		<?php endif; ?>
@@ -116,7 +116,7 @@ if ( $hu_mon_enabled ) {
 					<li><?php echo esc_html( hu_monitor_check_label( $check ) ); ?></li>
 				<?php endforeach; ?>
 			</ol>
-			<p class="anfrage-monitor__hinweis">Die Testanfrage ist markiert: Sie zählt in keiner Auswertung und landet archiviert im CRM. Die Stille-Ampel zählt nur echte Anfragen und meldet sich, wenn ungewöhnlich lange keine kommt.</p>
+			<p class="anfrage-monitor__hinweis">Das gilt für jedes Formular: <?php echo esc_html( implode( ', ', HU_MONITOR_FORMS ) ); ?>. Die Testanfragen sind markiert: Sie zählen in keiner Auswertung und landen archiviert im CRM. Die Stille-Ampel zählt nur echte Anfragen und meldet sich, wenn ungewöhnlich lange keine kommt.</p>
 		</section>
 
 		<section class="anfrage-monitor__kunden" aria-labelledby="anfrage-monitor-kunden">

@@ -107,7 +107,8 @@ Cal.com-Buchungen. Buchungen über direkte Links ohne Embed erscheinen als
   `noindex, follow`): aktiv erst mit `HU_MONITOR_TOKEN` in `wp-config.php`;
   ohne Runner (GitHub Actions `anfrage-monitor.yml`, Stufe 1b; läuft nur auf
   `main` und braucht die drei GitHub-Secrets) zeigt die Seite "Noch kein Testlauf".
-  Testanfragen umgehen Spam-Guard und Rate-Limit, nicht den Honeypot, und
+  Montags je eine Testanfrage über Kontakt, White-Label, Server-Side-Tracking
+  und Marktcheck. Testanfragen umgehen Spam-Guard und Rate-Limit, nicht den Honeypot, und
   erscheinen weder in Pipeline noch Antwortfrist-Wächter noch Anfrage-Eingängen.
 - Antwortfrist-Wächter (`inc/crm-sales/watchdog.php`): stündlich am Event
   `nexus_crm_sales_followup_cron`. Sechs Werktagsstunden vor Ablauf der

@@ -178,7 +178,7 @@ function nexus_send_contact_request_admin_notification( $payload, $contact_id = 
 		$payload['request_type']
 	);
 	if ( ! empty( $payload['monitor_run_id'] ) ) {
-		$subject = '[MONITOR ' . $payload['monitor_run_id'] . '] ' . $subject;
+		$subject = hu_monitor_mark_subject( $subject, $payload['monitor_run_id'] );
 	}
 	$headers = [];
 
@@ -377,7 +377,7 @@ function nexus_send_contact_request_confirmation( $payload ) {
 		$payload['request_type']
 	);
 	if ( ! empty( $payload['monitor_run_id'] ) ) {
-		$subject = '[MONITOR ' . $payload['monitor_run_id'] . ' · Bestätigung] ' . $subject;
+		$subject = hu_monitor_mark_subject( $subject, $payload['monitor_run_id'], true );
 	}
 	$meta_rows = sprintf(
 		'<strong style="color:#f7f3ee;">Anfragetyp:</strong> %1$s<br><strong style="color:#f7f3ee;">Thema:</strong> %2$s',

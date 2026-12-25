@@ -145,8 +145,11 @@ function nexus_get_review_request_success_message( $payload ) {
 function nexus_process_review_request_submission( $payload, $trace_id = '' ) {
 	$trace_id = '' !== $trace_id ? sanitize_key( $trace_id ) : nexus_generate_review_request_trace_id();
 
+	// Testanfrage des Anfrage-Monitors: gleicher Weg ohne Spam-Guard und Rate-Limit.
+	$monitor_run = function_exists( 'hu_monitor_request_run_id' ) ? hu_monitor_request_run_id( $payload ) : '';
+
 	$honeypot = isset( $payload['company_website'] ) ? trim( (string) $payload['company_website'] ) : '';
-	if ( '' !== $honeypot || ( function_exists( 'nexus_intake_is_spam' ) && nexus_intake_is_spam( $payload, 'audit' ) ) ) {
+	if ( '' !== $honeypot || ( '' === $monitor_run && function_exists( 'nexus_intake_is_spam' ) && nexus_intake_is_spam( $payload, 'audit' ) ) ) {
 		return [
 			'ok'              => true,
 			'ignored'         => true,
@@ -166,7 +169,7 @@ function nexus_process_review_request_submission( $payload, $trace_id = '' ) {
 		return $contract_error;
 	}
 
-	$rate_limit_error = nexus_validate_review_request_rate_limit();
+	$rate_limit_error = '' === $monitor_run ? nexus_validate_review_request_rate_limit() : true;
 	if ( is_wp_error( $rate_limit_error ) ) {
 		return $rate_limit_error;
 	}
@@ -179,6 +182,11 @@ function nexus_process_review_request_submission( $payload, $trace_id = '' ) {
 	$validated['contract_version'] = nexus_get_review_request_contract_version();
 	$validated['trace_id']         = $trace_id;
 
+	if ( '' !== $monitor_run ) {
+		$validated['monitor_run_id'] = $monitor_run;
+		hu_monitor_current_run( $monitor_run );
+	}
+
 	$post_id = nexus_create_review_request_post( $validated );
 	if ( is_wp_error( $post_id ) ) {
 		return new WP_Error(
@@ -187,18 +195,26 @@ function nexus_process_review_request_submission( $payload, $trace_id = '' ) {
 		);
 	}
 
+	// Vor der Qualifizierung: Deren Meta legt sonst eine Verkaufschance an.
+	if ( '' !== $monitor_run ) {
+		hu_monitor_archive_review_request( (int) $post_id, $monitor_run );
+	}
+
 	$qualification = nexus_compute_lead_qualification( $validated );
 	update_post_meta( $post_id, '_nexus_review_qualification_status', sanitize_key( $qualification['status'] ) );
 	update_post_meta( $post_id, '_nexus_review_qualification_reason', sanitize_key( $qualification['reason'] ) );
 
-	nexus_send_review_request_admin_notification( $post_id, $validated );
-	nexus_send_review_request_confirmation( $validated );
+	$notified          = nexus_send_review_request_admin_notification( $post_id, $validated );
+	$confirmation_sent = nexus_send_review_request_confirmation( $validated );
+	$event_recorded    = function_exists( 'hu_record_inquiry_event' )
+		? hu_record_inquiry_event( hu_inquiry_event_form_for_audit( $validated ), $payload )
+		: false;
 
-	if ( function_exists( 'hu_record_inquiry_event' ) ) {
-		hu_record_inquiry_event( hu_inquiry_event_form_for_audit( $validated ), $payload );
-	}
+	$monitor = '' !== $monitor_run
+		? hu_monitor_finish_intake( $monitor_run, $post_id > 0, $notified, $event_recorded, $confirmation_sent )
+		: [];
 
-	return [
+	return $monitor + [
 		'ok'            => true,
 		'requestId'     => $post_id,
 		'message'       => nexus_get_review_request_success_message( $validated ),

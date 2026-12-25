@@ -618,14 +618,26 @@ function nexus_sync_contact_request_to_crm( $payload ) {
 		unset( $contact_args['meta']['_nexus_contact_name'] );
 	}
 
-	// Testanfrage des Anfrage-Monitors: archiviert, nie eine Verkaufschance
-	// (nexus_crm_contact_is_sales_relevant() liest die Lauf-Meta).
+	return nexus_upsert_crm_contact( nexus_mark_monitor_crm_contact( $contact_args, $payload ) );
+}
+
+/**
+ * Archive a CRM contact written by a run of the inquiry monitor.
+ *
+ * nexus_crm_contact_is_sales_relevant() reads the run meta, so a test request
+ * never becomes a sales opportunity.
+ *
+ * @param array $contact_args Arguments for nexus_upsert_crm_contact().
+ * @param array $payload      Validated payload, with monitor_run_id for test requests.
+ * @return array
+ */
+function nexus_mark_monitor_crm_contact( $contact_args, $payload ) {
 	if ( ! empty( $payload['monitor_run_id'] ) ) {
 		$contact_args['status']                             = 'archived';
 		$contact_args['meta']['_nexus_contact_monitor_run'] = sanitize_key( (string) $payload['monitor_run_id'] );
 	}
 
-	return nexus_upsert_crm_contact( $contact_args );
+	return $contact_args;
 }
 
 /**
@@ -648,26 +660,29 @@ function nexus_sync_whitelabel_request_to_crm( $payload ) {
 	$title      = 'White-Label · ' . ( '' !== $domain && ! $is_free ? $domain : $email );
 
 	return nexus_upsert_crm_contact(
-		[
-			'email'         => $email,
-			'title'         => $title,
-			'source'        => 'whitelabel_request',
-			'latest_source' => 'whitelabel_request',
-			'status'        => 'new',
-			'segments'      => [ 'contact_inquiry', 'whitelabel_request' ],
-			'refresh_title' => false,
-			'meta'          => nexus_get_inquiry_attribution_meta( $payload ) + [
-				'_nexus_contact_request_type'       => 'whitelabel',
-				'_nexus_contact_request_type_label' => 'White-Label-Anfrage',
-				'_nexus_contact_focus'              => 'whitelabel_' . $case,
-				'_nexus_contact_focus_label'        => 'White-Label · ' . $case_label,
-				'_nexus_contact_timeline'           => '',
-				'_nexus_contact_timeline_label'     => sanitize_text_field( (string) ( $payload['timeframe'] ?? '' ) ),
-				'_nexus_contact_whitelabel_access'  => sanitize_text_field( (string) ( $payload['access_label'] ?? '' ) ),
-				'_nexus_contact_message'            => sanitize_textarea_field( (string) ( $payload['task'] ?? '' ) ),
-				'_nexus_contact_last_inquiry_at'    => current_time( 'timestamp' ),
+		nexus_mark_monitor_crm_contact(
+			[
+				'email'         => $email,
+				'title'         => $title,
+				'source'        => 'whitelabel_request',
+				'latest_source' => 'whitelabel_request',
+				'status'        => 'new',
+				'segments'      => [ 'contact_inquiry', 'whitelabel_request' ],
+				'refresh_title' => false,
+				'meta'          => nexus_get_inquiry_attribution_meta( $payload ) + [
+					'_nexus_contact_request_type'       => 'whitelabel',
+					'_nexus_contact_request_type_label' => 'White-Label-Anfrage',
+					'_nexus_contact_focus'              => 'whitelabel_' . $case,
+					'_nexus_contact_focus_label'        => 'White-Label · ' . $case_label,
+					'_nexus_contact_timeline'           => '',
+					'_nexus_contact_timeline_label'     => sanitize_text_field( (string) ( $payload['timeframe'] ?? '' ) ),
+					'_nexus_contact_whitelabel_access'  => sanitize_text_field( (string) ( $payload['access_label'] ?? '' ) ),
+					'_nexus_contact_message'            => sanitize_textarea_field( (string) ( $payload['task'] ?? '' ) ),
+					'_nexus_contact_last_inquiry_at'    => current_time( 'timestamp' ),
+				],
 			],
-		]
+			$payload
+		)
 	);
 }
 

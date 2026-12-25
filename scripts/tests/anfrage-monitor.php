@@ -11,9 +11,11 @@ define( 'HU_MONITOR_TOKEN', 'fixture-monitor-token-0123456789abcdef' );
 if ( ! function_exists( 'wp_salt' ) ) { function wp_salt( $scheme = 'auth' ) { return 'fixture-salt'; } }
 if ( ! function_exists( 'wp_date' ) ) { function wp_date( $format, $timestamp = null ) { return gmdate( $format, $timestamp ?? time() ); } }
 function get_site_transient( $key ) { return $GLOBALS['intake_test']['site_transients'][ $key ] ?? false; }
+if ( ! function_exists( 'get_post_type' ) ) { function get_post_type( $id ) { return $GLOBALS['intake_test']['posts'][ $id ]['post_type'] ?? ''; } }
+function wp_trash_post( $id ) { $GLOBALS['intake_test']['trashed'][] = $id; unset( $GLOBALS['intake_test']['posts'][ $id ] ); }
 function delete_option( $key ) { unset( $GLOBALS['intake_test']['options'][ $key ] ); }
 function delete_transient( $key ) { unset( $GLOBALS['intake_test']['transients'][ $key ] ); }
-foreach ( [ 'canon/messaging-canon', 'canon/pricing-canon', 'canon/e3-proof-canon', 'crm', 'crm-sales/sync', 'fahrplan', 'contact-page', 'review-crm', 'inquiry-events', 'anfrage-monitor' ] as $module ) {
+foreach ( [ 'canon/messaging-canon', 'canon/pricing-canon', 'canon/e3-proof-canon', 'crm', 'crm-sales/sync', 'fahrplan', 'contact-page', 'whitelabel-request', 'review-crm', 'inquiry-events', 'anfrage-monitor' ] as $module ) {
 	require __DIR__ . '/../../blocksy-child/inc/' . $module . '.php';
 }
 
@@ -43,6 +45,12 @@ function run_case( $name, $callback ) {
 function contact( $extra = [] ) {
 	$payload = [ 'name' => 'Monitor', 'email' => 'monitor@example.test', 'request_type' => 'project', 'focus' => 'tracking', 'message' => 'Automatische Testanfrage des Anfrage-Monitors.', 'consent' => '1' ] + $extra;
 	return nexus_handle_contact_request_submission( new WP_REST_Request( $payload ) );
+}
+function whitelabel( $extra = [] ) {
+	return hu_handle_whitelabel_request_submission( new WP_REST_Request( [ 'task' => 'Automatische Testanfrage des Anfrage-Monitors.', 'email' => 'monitor@example.test', 'case' => 'aufgabe' ] + $extra ) );
+}
+function marktcheck( $extra = [] ) {
+	return nexus_handle_review_request_submission( new WP_REST_Request( [ 'intake_variant' => 'energy_systems', 'audit_type' => 'b2b_system_intake', 'solution_focus' => 'photovoltaik', 'business_fit' => 'founder_led_regional', 'sales_team_size' => 'one', 'project_timing' => 'sofort', 'name' => 'Monitor', 'company' => 'Monitor', 'position' => 'Inhaber', 'email' => 'monitor@example.test', 'postal_code' => '30159', 'consent_privacy' => 'accepted' ] + $extra ) );
 }
 function marker( $run = 'run-20261025' ) { return [ 'monitor_token' => HU_MONITOR_TOKEN, 'monitor_run_id' => $run ]; }
 
@@ -91,21 +99,65 @@ run_case( 'marker skips the rate limit, honeypot still drops', static function (
 	check( 200 === $r->status && [] === $GLOBALS['intake_test']['mails'], 'Honeypot still drops silently' );
 } );
 
+foreach ( [ 'whitelabel' => 'whitelabel', 'solar' => 'marktcheck' ] as $form => $send ) {
+	run_case( "$form: marker runs the real path without a sales opportunity", static function () use ( $form, $send ) {
+		$run = 'run-20261228-' . $form;
+		$r   = $send( marker( $run ) );
+		check( 201 === $r->status && $run === $r->data['monitor']['runId'], 'Accepted with monitor block' );
+		check( [ true, true, true, true ] === [ $r->data['monitor']['contactStored'], $r->data['monitor']['notified'], $r->data['monitor']['eventRecorded'], $r->data['monitor']['confirmationSent'] ], 'Every station reported' );
+		$subjects = array_column( $GLOBALS['intake_test']['mails'], 'subject', 'to' );
+		check( 0 === strpos( $subjects['internal@example.test'], "[MONITOR $run] " ), 'Internal mail subject carries the run' );
+		check( 0 === strpos( $subjects['monitor@example.test'], "[MONITOR $run · Bestätigung] " ), 'Confirmation mail subject carries the run' );
+		check( 'monitor_test' === $GLOBALS['wpdb']->rows[0]['event'], 'Never counted as a real inquiry' );
+		check( '' === hu_monitor_current_run(), 'Run marker cleared after the request' );
+		$id = array_key_last( $GLOBALS['intake_test']['posts'] );
+		if ( 'solar' === $form ) {
+			check( 'archived' === get_post_meta( $id, '_nexus_review_status' ), 'Marktcheck entry archived' );
+			check( 0 === nexus_sync_review_request_to_crm_sales( $id ), 'Backfill skips the test entry' );
+			$real = marktcheck( [ 'email' => 'person@example.test' ] )->data['requestId'];
+			$send( marker( $run . '2' ) );
+			check( [ $id ] === $GLOBALS['intake_test']['trashed'], 'Next run trashes only the previous test entry' );
+			check( 'new' === get_post_meta( $real, '_nexus_review_status' ), 'Real request untouched' );
+		} else {
+			check( 'archived' === get_post_meta( $id, '_nexus_contact_status' ) && ! nexus_crm_contact_is_sales_relevant( $id ), 'CRM contact archived' );
+		}
+	} );
+	run_case( "$form: marker skips the rate limit, wrong token does not", static function () use ( $send ) {
+		for ( $i = 0; $i < 12; $i++ ) {
+			check( 201 === $send( marker( 'run-rate-' . $i . 'xx' ) )->status, "Monitor request $i not rate limited" );
+		}
+		for ( $i = 0; $i < 12; $i++ ) {
+			$last = $send( [ 'monitor_token' => 'wrong-token-0123456789abcdef0123456789', 'monitor_run_id' => 'run-20261025' ] );
+			check( ! isset( $last->data['monitor'] ), 'No monitor block without the token' );
+		}
+		check( 429 === $last->status, 'Normal requests are still rate limited' );
+	} );
+}
+
 run_case( 'result endpoint: auth, normalisation, server facts win', static function () {
 	check( is_wp_error( hu_monitor_authorize( new MonitorRequest( [] ) ) ), 'No header: 401' );
 	check( is_wp_error( hu_monitor_authorize( new MonitorRequest( [], 'Bearer nope' ) ) ), 'Wrong bearer: 401' );
 	check( true === hu_monitor_authorize( new MonitorRequest( [], 'Bearer ' . HU_MONITOR_TOKEN ) ), 'Valid bearer' );
 
-	contact( marker() );
-	$all = array_fill_keys( HU_MONITOR_CHECKS, true );
-	$r   = hu_monitor_handle_result( new MonitorRequest( [ 'runId' => 'run-20261025', 'startedAt' => gmdate( 'c' ), 'checks' => $all ] ) );
+	foreach ( [ 'kontakt' => 'contact', 'whitelabel' => 'whitelabel', 'sst' => 'contact', 'solar' => 'marktcheck' ] as $form => $send ) {
+		$send( marker( 'run-20261025-' . $form ) );
+	}
+	$all   = [ 'checks' => array_fill_keys( HU_MONITOR_CHECKS, true ) ];
+	$forms = array_fill_keys( array_keys( HU_MONITOR_FORMS ), $all );
+	$post  = static fn( $run, $forms ) => hu_monitor_handle_result( new MonitorRequest( [ 'runId' => $run, 'startedAt' => gmdate( 'c' ), 'forms' => $forms ] ) );
+
+	$r = $post( 'run-20261025', $forms );
 	check( 201 === $r->status && true === $r->data['run']['ok'], 'Complete run is ok' );
 
-	$r = hu_monitor_handle_result( new MonitorRequest( [ 'runId' => 'run-unknown1', 'startedAt' => gmdate( 'c' ), 'checks' => $all ] ) );
+	$r = $post( 'run-unknown1', $forms );
 	check( false === $r->data['run']['ok'] && 'crmStored' === $r->data['run']['failedAt'], 'Unknown run: server did not see the request' );
 
-	$r = hu_monitor_handle_result( new MonitorRequest( [ 'runId' => 'run-20261025', 'startedAt' => gmdate( 'c' ), 'checks' => [ 'mailAdmin' => false ] + $all ] ) );
-	check( 'mailAdmin' === $r->data['run']['failedAt'], 'First failing check named' );
+	$r = $post( 'run-20261025', array_replace_recursive( $forms, [ 'sst' => [ 'checks' => [ 'mailAdmin' => false ] ] ] ) );
+	check( 'mailAdmin' === $r->data['run']['failedAt'] && 'sst' === $r->data['run']['failedForm'], 'First failing check and form named' );
+	check( 'Server-Side-Tracking, Anfrage im Postfach' === hu_monitor_check_label( 'mailAdmin', 'sst' ), 'Failure readable' );
+
+	unset( $forms['solar'] );
+	check( 'solar' === $post( 'run-20261025', $forms )->data['run']['failedForm'], 'A form missing from the report fails the run' );
 
 	check( 400 === hu_monitor_handle_result( new MonitorRequest( [ 'runId' => 'BAD ID', 'startedAt' => gmdate( 'c' ) ] ) )->status, 'Invalid run id rejected' );
 } );

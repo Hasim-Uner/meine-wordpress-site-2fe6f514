@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Anfrage-Monitor Runner: sendet woechentlich (montags) eine echte Testanfrage ueber das Kontaktformular.
+"""Anfrage-Monitor Runner: sendet woechentlich (montags) je eine echte Testanfrage ueber alle Anfrageformulare.
 
 Ablauf:
-  1. Chromium (Playwright) oeffnet <site>/kontakt/ und fuellt das sichtbare Formular.
+  1. Chromium (Playwright) oeffnet nacheinander die Seiten aus FORMS und fuellt das Formular.
   2. Eine Route ergaenzt beim Absenden `monitor_token` und `monitor_run_id` im Request.
-     Das Geheimnis steht nie im DOM.
-  3. IMAP (nur lesend, EXAMINE + BODY.PEEK) sucht die beiden markierten Mails.
+     Das Geheimnis steht nie im DOM. Jedes Formular traegt die Lauf-ID mit eigenem Anhang.
+  3. IMAP (nur lesend, EXAMINE + BODY.PEEK) sucht je Formular die beiden markierten Mails.
   4. Das Ergebnis geht per Bearer an POST <site>/wp-json/nexus/v1/monitor/result.
 
 Exit-Code: 0 = WordPress meldet run.ok true, 1 = Lauf fehlgeschlagen, 2 = Konfiguration fehlt.
@@ -35,15 +35,37 @@ from urllib.parse import parse_qsl, urlencode
 
 CHECKS = ("pageLoad", "formSubmit", "uiSuccess", "mailAdmin", "mailConfirmation")
 BROWSER_CHECKS = CHECKS[:3]
-CONTACT_PATH = "/kontakt/"
-CONTACT_ENDPOINT = re.compile(r"/wp-json/nexus/v1/contact-request(\?.*)?$")
+INTAKE_ENDPOINT = re.compile(r"/wp-json/nexus/v1/(contact|whitelabel|audit)-request(\?.*)?$")
 RESULT_PATH = "/wp-json/nexus/v1/monitor/result"
 RUN_ID_PATTERN = re.compile(r"^[a-z0-9-]{8,40}$")  # gleiche Regel wie hu_monitor_is_valid_run_id()
 POLL_INTERVAL_S = 20
 UI_SUCCESS_TIMEOUT_MS = 15_000
 STEP_TIMEOUT_MS = 15_000
+SENDER_NAME = "Anfrage-Monitor"
 
-# Selektoren des Kontaktformulars (page-kontakt.php, assets/js/fahrplan.js).
+# Anfrageformulare: Schluessel wie HU_MONITOR_FORMS (inc/anfrage-monitor.php) => Seite.
+FORMS = {
+    "kontakt": "/kontakt/",
+    "whitelabel": "/whitelabel-retainer/",
+    "sst": "/server-side-tracking-b2b/",
+    "solar": "/solar-waermepumpen-leadgenerierung/",
+}
+
+# Gemeinsames Geruest aller vier Formulare (inc/fahrplan.php, assets/js/fahrplan.js).
+STEPS_FORM = "[data-fp-form]"
+STEP = STEPS_FORM + " [data-fp-schritt] >> visible=true"
+STEP_ADVANCE = STEPS_FORM + " :is([data-fp-weiter], [data-fp-senden]) >> visible=true"
+STEP_SUBMIT = STEPS_FORM + " [data-fp-senden] >> visible=true"
+STEPS_SUCCESS = "[data-fp-danke].is-success"
+MAX_STEPS = 12
+FIELD_VALUES = {  # Pflichtfelder nach Namen; alles andere bekommt den Hinweistext oder bleibt leer.
+    "name": SENDER_NAME,
+    "company": SENDER_NAME,
+    "postal_code": "30159",
+    "website_url": "https://hasimuener.de",
+}
+
+# Selektoren des Kontaktformulars (page-kontakt.php).
 FORM = "[data-contact-form]"
 TOPIC = FORM + " [data-contact-topic='website']"
 GUIDED_FORM = "[data-fp-form]" + FORM
@@ -158,6 +180,11 @@ def decode_subject(raw_header: bytes) -> str:
         return normalize(value)
 
 
+def failed_checks(outcomes: dict[str, dict]) -> list[str]:
+    """`formular: pruefung` fuer jede nicht bestandene Pruefung, in Reihenfolge des Weges."""
+    return [f"{form}: {name}" for form, data in outcomes.items() for name, ok in data["checks"].items() if not ok]
+
+
 def classify_subjects(subjects: list[str], run_id: str) -> dict[str, bool]:
     """mailAdmin: Betreff traegt `[MONITOR <lauf>]`; mailConfirmation: `[MONITOR <lauf> · Bestätigung]`."""
     admin_tag = normalize(f"[MONITOR {run_id}]")
@@ -169,13 +196,18 @@ def classify_subjects(subjects: list[str], run_id: str) -> dict[str, bool]:
     }
 
 
-def build_result(run_id: str, started_at: datetime, checks: dict[str, bool], durations: dict[str, int]) -> dict:
+def build_result(run_id: str, started_at: datetime, forms: dict[str, tuple[dict[str, bool], dict[str, int]]]) -> dict:
     """Body fuer POST /monitor/result. WordPress ergaenzt crmStored und eventRecorded selbst."""
     return {
         "runId": run_id,
         "startedAt": started_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "checks": {name: bool(checks.get(name, False)) for name in CHECKS},
-        "durationsMs": {name: int(ms) for name, ms in durations.items() if name in CHECKS},
+        "forms": {
+            form: {
+                "checks": {name: bool(checks.get(name, False)) for name in CHECKS},
+                "durationsMs": {name: int(ms) for name, ms in durations.items() if name in CHECKS},
+            }
+            for form, (checks, durations) in forms.items()
+        },
     }
 
 
@@ -198,6 +230,11 @@ def message_text(run_id: str) -> str:
         f"Automatische Testanfrage des Anfrage-Monitors ({run_id}). "
         "Sie wird wöchentlich ausgelöst und braucht keine Antwort."
     )
+
+
+def form_run_id(run_id: str, form: str) -> str:
+    """Lauf-ID eines Formulars, gleiche Regel wie hu_monitor_normalize_run()."""
+    return f"{run_id}-{form}"
 
 
 def fill_guided(page, run_id: str) -> None:
@@ -226,11 +263,58 @@ def fill_legacy(page, run_id: str) -> None:
     page.click(NEXT_BUTTON)
 
 
-def run_browser(cfg: Config, run_id: str) -> BrowserOutcome:
+def fill_steps(page, run_id: str, sender_email: str) -> None:
+    """Geht die Schritte bis zum Kontakt durch: je Frage die erste Antwort, danach die Pflichtfelder."""
+    done: set[str] = set()
+    for _ in range(MAX_STEPS):
+        step = page.locator(STEP).first
+        step.wait_for()
+        name = step.get_attribute("data-fp-schritt") or ""
+        if name in done:
+            raise RuntimeError(f"Schritt {name} schaltet nicht weiter")
+        done.add(name)
+        current = page.locator(f"{STEPS_FORM} [data-fp-schritt='{name}']")
+
+        for field in current.locator("input, textarea, select").all():
+            kind, key, required = field.evaluate("e => [e.type, e.name, e.required || e.getAttribute('aria-required') === 'true']")
+            if kind in ("radio", "hidden") or not field.is_visible():
+                continue
+            if kind == "checkbox":
+                if required:
+                    field.check()
+            elif kind == "select-one":
+                if required:
+                    field.select_option(index=1)  # 0 ist "Bitte wählen"
+            elif kind == "email":
+                field.fill(sender_email)
+            elif key in FIELD_VALUES:
+                field.fill(FIELD_VALUES[key])
+            elif kind == "textarea" or required:
+                field.fill(message_text(run_id))
+
+        if page.locator(STEP_SUBMIT).count():
+            return
+
+        groups = current.locator("input[type=radio]:not(:disabled)").evaluate_all("a => [...new Set(a.map(e => e.name))]")
+        for group in groups:  # Die letzte Antwort schaltet weiter, wenn der Schritt nur Antworten hat.
+            answer = current.locator(f"input[type=radio][name='{group}']:not(:disabled) >> visible=true").first
+            if answer.count():
+                answer.click()
+        page.wait_for_timeout(1_000)
+        if current.is_visible():
+            page.click(STEP_ADVANCE)
+            current.wait_for(state="hidden")
+    raise RuntimeError("Kontaktschritt nicht erreicht")
+
+
+def run_browser(cfg: Config, run_id: str, path: str = FORMS["kontakt"]) -> BrowserOutcome:
     """Fuellt das Formular wie eine Person und prueft Seite, Absenden und Erfolgsmeldung."""
     from playwright.sync_api import sync_playwright  # erst hier: Selbsttest braucht kein Playwright
 
     outcome = BrowserOutcome()
+    is_contact = path == FORMS["kontakt"]
+    success = FEEDBACK_SUCCESS if is_contact else STEPS_SUCCESS
+    submit = SUBMIT_BUTTON if is_contact else STEP_SUBMIT
     stage = "start"
 
     def inject_marker(route) -> None:
@@ -254,12 +338,12 @@ def run_browser(cfg: Config, run_id: str) -> BrowserOutcome:
         try:
             page = browser.new_context(locale="de-DE").new_page()
             page.set_default_timeout(STEP_TIMEOUT_MS)
-            page.route(CONTACT_ENDPOINT, inject_marker)
+            page.route(INTAKE_ENDPOINT, inject_marker)
 
             # 1. Seite laden: HTTP 2xx.
             stage = "pageLoad"
             started = time.monotonic()
-            response = page.goto(cfg.site_url + CONTACT_PATH, wait_until="load", timeout=30_000)
+            response = page.goto(cfg.site_url + path, wait_until="load", timeout=30_000)
             outcome.durations["pageLoad"] = ms_since(started)
             outcome.checks["pageLoad"] = bool(response and 200 <= response.status < 300)
             log_check("pageLoad", outcome.checks["pageLoad"], outcome.durations)
@@ -268,21 +352,24 @@ def run_browser(cfg: Config, run_id: str) -> BrowserOutcome:
 
             # 2. Formular ausfuellen und absenden. Der Text mit der Laufnummer steht in der Nachricht.
             stage = "formFill"
-            page.wait_for_selector(FORM, state="visible")
-            if page.query_selector(GUIDED_FORM):
-                fill_guided(page, run_id)
+            if is_contact:
+                page.wait_for_selector(FORM, state="visible")
+                if page.query_selector(GUIDED_FORM):
+                    fill_guided(page, run_id)
+                else:
+                    fill_legacy(page, run_id)
+                page.fill(NAME_FIELD, SENDER_NAME)
+                page.fill(EMAIL_FIELD, cfg.sender_email)
+                page.check(CONSENT_FIELD)
             else:
-                fill_legacy(page, run_id)
-            page.fill(NAME_FIELD, "Anfrage-Monitor")
-            page.fill(EMAIL_FIELD, cfg.sender_email)
-            page.check(CONSENT_FIELD)
+                fill_steps(page, run_id, cfg.sender_email)
 
             stage = "formSubmit"
             clicked = time.monotonic()
             with page.expect_response(
-                lambda r: bool(CONTACT_ENDPOINT.search(r.url)) and r.request.method == "POST", timeout=30_000
+                lambda r: bool(INTAKE_ENDPOINT.search(r.url)) and r.request.method == "POST", timeout=30_000
             ) as response_info:
-                page.click(SUBMIT_BUTTON)
+                page.click(submit)
             reply = response_info.value
             outcome.submitted_at = time.monotonic()
             outcome.durations["formSubmit"] = ms_since(clicked)
@@ -302,7 +389,7 @@ def run_browser(cfg: Config, run_id: str) -> BrowserOutcome:
             stage = "uiSuccess"
             waited = time.monotonic()
             try:
-                page.wait_for_selector(FEEDBACK_SUCCESS, state="visible", timeout=UI_SUCCESS_TIMEOUT_MS)
+                page.wait_for_selector(success, state="visible", timeout=UI_SUCCESS_TIMEOUT_MS)
                 outcome.checks["uiSuccess"] = True
             except Exception as error:  # Timeout oder Seitenfehler
                 print(f"uiSuccess: {type(error).__name__}")
@@ -310,7 +397,8 @@ def run_browser(cfg: Config, run_id: str) -> BrowserOutcome:
             log_check("uiSuccess", outcome.checks["uiSuccess"], outcome.durations)
         except Exception as error:
             # Nicht erreichte Schritte bleiben false. Nur der Fehlertyp wird ausgegeben.
-            print(f"Browserlauf abgebrochen bei {stage}: {type(error).__name__}")
+            detail = f" ({error})" if type(error) is RuntimeError else ""
+            print(f"Browserlauf abgebrochen bei {stage}: {type(error).__name__}{detail}")
         finally:
             browser.close()
     return outcome
@@ -342,7 +430,7 @@ class MailboxWatcher:
         self.conn = None
 
     def subjects(self, run_id: str) -> list[str]:
-        """Betreffzeilen aller Mails mit `MONITOR <lauf>` im Betreff, ueber alle Ordner."""
+        """Betreffzeilen aller Mails mit `MONITOR <lauf>` im Betreff (alle Formulare), ueber alle Ordner."""
         if self.conn is None:
             self.connect()
         assert self.conn is not None
@@ -362,34 +450,37 @@ class MailboxWatcher:
         return found
 
 
-def wait_for_mails(cfg: Config, run_id: str, since: float) -> tuple[dict[str, bool], dict[str, int]]:
-    """Fragt alle 20 Sekunden das Postfach ab, bis beide Mails da sind oder die Zeit ablaeuft."""
-    checks = {"mailAdmin": False, "mailConfirmation": False}
-    durations: dict[str, int] = {}
+def wait_for_mails(cfg: Config, run_id: str, submitted: dict[str, float]) -> dict[str, tuple[dict[str, bool], dict[str, int]]]:
+    """Fragt alle 20 Sekunden das Postfach ab, bis alle Mails der abgesendeten Formulare da sind oder die Zeit ablaeuft."""
+    results: dict[str, tuple[dict[str, bool], dict[str, int]]] = {
+        form: ({"mailAdmin": False, "mailConfirmation": False}, {}) for form in submitted
+    }
     deadline = time.monotonic() + cfg.mail_timeout_s
     watcher = MailboxWatcher(cfg)
     try:
         while True:
             try:
-                seen = classify_subjects(watcher.subjects(run_id), run_id)
+                subjects = watcher.subjects(run_id)
             except (imaplib.IMAP4.error, OSError) as error:
                 print(f"IMAP-Abfrage fehlgeschlagen: {type(error).__name__}")
                 watcher.close()  # naechste Runde meldet sich neu an
-                seen = {}
-            for name, present in seen.items():
-                if present and not checks[name]:
-                    checks[name] = True
-                    durations[name] = ms_since(since)
-                    log_check(name, True, durations)
-            if all(checks.values()) or time.monotonic() + POLL_INTERVAL_S > deadline:
+                subjects = []
+            for form, (checks, durations) in results.items():
+                for name, present in classify_subjects(subjects, form_run_id(run_id, form)).items():
+                    if present and not checks[name]:
+                        checks[name] = True
+                        durations[name] = ms_since(submitted[form])
+                        log_check(name, True, durations, form)
+            if all(all(checks.values()) for checks, _ in results.values()) or time.monotonic() + POLL_INTERVAL_S > deadline:
                 break
             time.sleep(POLL_INTERVAL_S)
     finally:
         watcher.close()
-    for name, present in checks.items():
-        if not present:
-            log_check(name, False, durations)
-    return checks, durations
+    for form, (checks, durations) in results.items():
+        for name, present in checks.items():
+            if not present:
+                log_check(name, False, durations, form)
+    return results
 
 
 # ── Ergebnis melden ─────────────────────────────────────────────────────────
@@ -426,9 +517,9 @@ def post_result(cfg: Config, result: dict) -> dict | None:
 # ── Ablauf ──────────────────────────────────────────────────────────────────
 
 
-def log_check(name: str, ok: bool, durations: dict[str, int]) -> None:
+def log_check(name: str, ok: bool, durations: dict[str, int], form: str = "") -> None:
     ms = durations.get(name)
-    print(f"{name}: {'true' if ok else 'false'}" + (f" ({ms} ms)" if ms is not None else ""))
+    print((f"{form} " if form else "") + f"{name}: {'true' if ok else 'false'}" + (f" ({ms} ms)" if ms is not None else ""))
 
 
 def main(argv: list[str]) -> int:
@@ -440,22 +531,29 @@ def main(argv: list[str]) -> int:
     started_at = datetime.now(timezone.utc)
     print(f"Lauf {run_id} gegen {cfg.site_url}")
 
-    outcome = run_browser(cfg, run_id)
-    checks = {name: False for name in CHECKS} | outcome.checks
-    durations = dict(outcome.durations)
+    forms: dict[str, tuple[dict[str, bool], dict[str, int]]] = {}
+    submitted: dict[str, float] = {}
+    for form, path in FORMS.items():
+        print(f"Formular {form} ({path})")
+        outcome = run_browser(cfg, form_run_id(run_id, form), path)
+        forms[form] = ({name: False for name in CHECKS} | outcome.checks, dict(outcome.durations))
+        # Postfach nur pruefen, wenn der Server die markierte Anfrage angenommen hat.
+        if outcome.checks.get("formSubmit") and outcome.submitted_at is not None:
+            submitted[form] = outcome.submitted_at
 
-    # Postfach nur pruefen, wenn der Server die markierte Anfrage angenommen hat.
-    if outcome.checks.get("formSubmit") and outcome.submitted_at is not None:
-        mail_checks, mail_durations = wait_for_mails(cfg, run_id, outcome.submitted_at)
-        checks |= mail_checks
-        durations |= mail_durations
+    if submitted:
+        for form, (mail_checks, mail_durations) in wait_for_mails(cfg, run_id, submitted).items():
+            forms[form][0].update(mail_checks)
+            forms[form][1].update(mail_durations)
 
-    result = build_result(run_id, started_at, checks, durations)
+    result = build_result(run_id, started_at, forms)
+    for line in failed_checks(result["forms"]):
+        print(f"Nicht bestanden: {line}")
 
     if cfg.dry_run:
         print("MONITOR_DRY_RUN=1: Ergebnis wird nicht gemeldet.")
         print(json.dumps(result, indent=2))
-        return 0 if all(result["checks"].values()) else 1
+        return 1 if failed_checks(result["forms"]) else 0
 
     reply = post_result(cfg, result)
     run = reply.get("run") if isinstance(reply, dict) else None
@@ -463,7 +561,7 @@ def main(argv: list[str]) -> int:
         print("run.ok: unbekannt (keine Antwort von WordPress)")
         return 1
     print(f"run.ok: {run.get('ok')}")
-    print(f"run.failedAt: {run.get('failedAt')}")
+    print(f"run.failedAt: {run.get('failedAt')} ({run.get('failedForm')})")
     return 0 if run.get("ok") is True else 1
 
 
@@ -517,6 +615,12 @@ def self_test() -> int:
     other = classify_subjects([admin.replace(run_id, "run-20200101-0000-zzzz"), "Neue Anfrage"], run_id)
     check(other == {"mailAdmin": False, "mailConfirmation": False}, "Fremder Lauf und normale Mails werden ignoriert")
 
+    form_id = form_run_id(run_id, "solar")
+    check(all(RUN_ID_PATTERN.match(form_run_id(run_id, form)) for form in FORMS), "Lauf-IDs aller Formulare erfuellen die Regel des Servers")
+    solar = [s.replace(run_id, form_id) for s in (admin, confirmation)]
+    check(classify_subjects(solar, form_id) == {"mailAdmin": True, "mailConfirmation": True}, "Mails eines Formulars erkannt")
+    check(classify_subjects(solar, form_run_id(run_id, "sst")) == {"mailAdmin": False, "mailConfirmation": False}, "Mails eines anderen Formulars zaehlen nicht")
+
     # Postfachabfrage mit Attrappe: nur lesend, fehlender Ordner wird uebersprungen
     class FakeConn:
         def __init__(self) -> None:
@@ -546,10 +650,12 @@ def self_test() -> int:
     watcher.conn = None
 
     # Ergebnis-JSON
-    result = build_result(run_id, now, {"pageLoad": True, "formSubmit": True}, {"pageLoad": 812, "other": 1})
+    result = build_result(run_id, now, {"sst": ({"pageLoad": True, "formSubmit": True}, {"pageLoad": 812, "other": 1})})
+    sst = result["forms"]["sst"]
     check(result["startedAt"] == "2026-10-25T04:17:00Z", "startedAt als ISO-Zeit in UTC")
-    check(list(result["checks"]) == list(CHECKS) and result["checks"]["uiSuccess"] is False, "Alle fünf Prüfungen, fehlende sind false")
-    check(result["durationsMs"] == {"pageLoad": 812}, "Nur bekannte Dauern, ganzzahlig")
+    check(list(sst["checks"]) == list(CHECKS) and sst["checks"]["uiSuccess"] is False, "Alle fünf Prüfungen, fehlende sind false")
+    check(failed_checks(result["forms"])[0] == "sst: uiSuccess", "Fehlerliste nennt Formular und Pruefung")
+    check(sst["durationsMs"] == {"pageLoad": 812}, "Nur bekannte Dauern, ganzzahlig")
     check("token" not in json.dumps(result).lower(), "Kein Geheimnis im Ergebnis")
 
     # Konfiguration
