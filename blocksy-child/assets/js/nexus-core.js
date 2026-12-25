@@ -320,7 +320,8 @@
          * konnte dort ein ausgeklapptes Feld zuklappen. Jetzt nur noch
          * innerhalb echter FAQ-Container.
          *
-         * Bedient beide Markup-Formen: natives <details> und Button + .is-open.
+         * Bedient nur noch Button + .is-open. Native <details> gruppiert
+         * initDetailsGroups auf jeder Seite, ohne Containerliste.
          * data-faq-multi haelt eine Gruppe bewusst mehrfach offen.
          */
         initFaqAccordion: function (scope) {
@@ -329,24 +330,85 @@
 
             roots.forEach(function (root) {
                 if (root.hasAttribute('data-faq-multi')) return;
-                self.bindFaqDetails(root);
                 self.bindFaqButtons(root);
             });
         },
 
-        /** Natives <details>. name= macht das schon ohne JS -- das hier ist der
-         *  Rueckfall fuer Browser ohne Unterstuetzung fuer exklusive Gruppen. */
-        bindFaqDetails: function (root) {
-            var items = root.querySelectorAll('details');
-            if (!items.length) return;
+        /**
+         * Aufklapplisten: Von benachbarten <details> ist immer nur eins offen,
+         * auf jeder Seite und auch in Artikeln aus der Datenbank. Fehlt der
+         * gemeinsame name=, bekommt die Liste hier einen; schliessen erledigt
+         * der Browser. Eine Zwischenueberschrift beginnt eine neue Liste.
+         * Navigation, Fusszeile und optionale Formularfelder bleiben aussen vor,
+         * data-faq-multi haelt eine Liste bewusst mehrfach offen.
+         */
+        initDetailsGroups: function () {
+            var lists = new Map();
+            var count = 0;
 
-            items.forEach(function (item) {
-                item.addEventListener('toggle', function () {
-                    if (!item.open) return;
-                    items.forEach(function (other) {
-                        if (other !== item) other.removeAttribute('open');
+            document.querySelectorAll('details').forEach(function (item) {
+                if (item.closest('nav, footer, form, [data-faq-multi]')) return;
+                var list = item.parentElement.matches('li') ? item.parentElement.parentElement : item.parentElement;
+                if (!lists.has(list)) lists.set(list, []);
+                lists.get(list).push(item);
+            });
+
+            lists.forEach(function (items, list) {
+                var groups = [[]];
+                Array.prototype.forEach.call(list.children, function (child) {
+                    if (child.matches('h1, h2, h3, h4')) groups.push([]);
+                    items.forEach(function (item) {
+                        if (item === child || item.parentElement === child) groups[groups.length - 1].push(item);
                     });
                 });
+                groups.forEach(function (group) {
+                    if (group.length < 2) return;
+                    if (group.some(function (item) { return !item.hasAttribute('name'); })) {
+                        count += 1;
+                        group.forEach(function (item) { item.setAttribute('name', 'hu-liste-' + count); });
+                    }
+                    if ('name' in HTMLDetailsElement.prototype) return;
+                    group.forEach(function (item) {
+                        item.addEventListener('toggle', function () {
+                            if (!item.open) return;
+                            group.forEach(function (other) { if (other !== item) other.open = false; });
+                        });
+                    });
+                });
+            });
+
+            document.addEventListener('click', function (event) {
+                var summary = event.target.closest && event.target.closest('summary');
+                var item = summary && summary.parentElement;
+                if (item && item.hasAttribute('name') && !item.open) NexusCore.holdInView(summary);
+            }, true);
+        },
+
+        /** Schliesst sich eine Antwort weiter oben, bleibt die gewaehlte Frage
+         *  an ihrer Stelle im Bild. Sobald jemand selbst scrollt oder ein Skript
+         *  woandershin springt, endet das. */
+        holdInView: function (el) {
+            var top = el.getBoundingClientRect().top;
+            var scrolled = window.scrollY;
+            var place = top + scrolled;
+            var end = performance.now() + 600;
+            var inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+            var stop = function () {
+                end = 0;
+                inputs.forEach(function (type) { window.removeEventListener(type, stop, true); });
+            };
+            inputs.forEach(function (type) { window.addEventListener(type, stop, { capture: true, passive: true }); });
+
+            window.requestAnimationFrame(function step() {
+                if (performance.now() > end) return stop();
+                var now = el.getBoundingClientRect().top;
+                var moved = Math.abs(now + window.scrollY - place) >= 1;
+                // Nur das Zuklappen verschiebt die Frage im Dokument, fremdes Scrollen nicht.
+                if (!moved && Math.abs(window.scrollY - scrolled) >= 1) return stop();
+                if (moved && Math.abs(now - top) >= 1) window.scrollBy({ top: now - top, behavior: 'instant' });
+                scrolled = window.scrollY;
+                place = el.getBoundingClientRect().top + scrolled;
+                window.requestAnimationFrame(step);
             });
         },
 
@@ -1045,6 +1107,7 @@
 
             runAfterNextPaint(function () {
                 self.initFaqAccordion();
+                self.initDetailsGroups();
                 self.initCounters();
                 self.initReveal();
             });

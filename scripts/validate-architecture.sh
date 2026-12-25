@@ -139,7 +139,8 @@ require_skill_discovery_links() {
 
   for link_path in "${discovery_entries[@]}"; do
     skill_name="${link_path##*/}"
-    if ! printf '%s\n' "${PRIMARY_SKILLS[@]}" | grep -Fxq "$skill_name"; then
+    # Ohne Pipe: grep -q schließt sie vorzeitig, und pipefail meldet das zufällig als Fehler.
+    if ! grep -Fxq -- "$skill_name" <<< "$(printf '%s\n' "${PRIMARY_SKILLS[@]}")"; then
       fail "$host_label exposes non-primary skill: $skill_name"
     fi
   done

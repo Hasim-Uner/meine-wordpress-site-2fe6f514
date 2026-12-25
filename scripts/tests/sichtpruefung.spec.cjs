@@ -39,11 +39,11 @@ for (const seite of Object.keys(seiten)) {
     test(`sichtprüfung ${seite} ${width}: lesbarer Text, nichts ragt aus seiner Karte`, async ({ page }) => {
       await open(page, seite, width);
       if (seite === 'artikel') {
-        // Artikel aus der Datenbank nutzen nackte <details> und das alte Dunkel-Theme.
+        // Artikel aus der Datenbank nutzen schlichte <details> und das alte Dunkel-Theme.
         await page.evaluate(() => {
           document.documentElement.dataset.theme = document.documentElement.dataset.nxTheme = 'dark';
           document.querySelector('.nexus-article-content').insertAdjacentHTML('beforeend',
-            '<details><summary>Frage aus der Datenbank</summary><p>Antwort mit <strong>Betonung</strong>.</p></details>');
+            '<details name="liste"><summary>Frage aus der Datenbank</summary><p>Antwort mit <strong>Betonung</strong>.</p></details>');
         });
       }
       expect(await page.evaluate(sichtpruefung)).toEqual([]);
@@ -51,11 +51,39 @@ for (const seite of Object.keys(seiten)) {
   }
 }
 
+for (const width of [390, 1440]) {
+  test(`fragenliste ${width}: nur eine Antwort offen, die gewählte Frage bleibt an ihrer Stelle`, async ({ page }) => {
+    const absatz = '<p>Eine längere Antwort, damit beim Schließen Höhe verloren geht.</p>'.repeat(8);
+    const frage = n => `<details><summary>Frage ${n}</summary>${absatz}</details>`;
+    await page.setViewportSize({ width, height: 844 });
+    await page.setContent(`<main><p style="height:900px">Text</p>${frage(1)}${frage(2)}${frage(3)}<h2>Zweite Liste</h2>${frage(4)}${frage(5)}
+      <form>${frage(6)}${frage(7)}</form><p style="height:1600px">Text</p></main>`);
+    await page.addScriptTag({ path: path.join(theme, 'assets/js/nexus-core.js') });
+    const offen = () => page.locator('details[open] > summary').allTextContents();
+
+    await page.getByText('Frage 1').click();
+    const zweite = page.getByText('Frage 2');
+    await zweite.evaluate(el => window.scrollBy(0, el.getBoundingClientRect().top - 400));
+    await zweite.focus();
+    await page.keyboard.press('Enter');
+    await expect.poll(offen).toEqual(['Frage 2']);
+    await page.waitForTimeout(300);
+    expect(Math.abs(await zweite.evaluate(el => el.getBoundingClientRect().top) - 400)).toBeLessThan(2);
+    await expect(zweite).toBeFocused();
+
+    // Listen sind unabhängig, optionale Formularfelder bleiben unberührt.
+    for (const n of [4, 6, 7]) await page.getByText(`Frage ${n}`).click();
+    expect(await offen()).toEqual(['Frage 2', 'Frage 4', 'Frage 6', 'Frage 7']);
+  });
+}
+
 test('sichtprüfung erkennt hellen Text auf hellem Grund und eine überstehende Auswahl', async ({ page }) => {
   await page.setContent(`<main style="background:#fff"><p style="color:#e7e6e4">Kaum lesbar</p>
     <form style="width:300px;border:1px solid #000;display:flex"><label style="flex:none;width:200px;height:44px;border:1px solid #000">Eins</label>
     <label style="flex:none;width:200px;height:51px;border:1px solid #000">Zwei</label></form></main>`);
+  await page.locator('main').evaluate(el => el.insertAdjacentHTML('beforeend', '<details><summary>A</summary></details><details><summary>B</summary></details>'));
   const befunde = (await page.evaluate(sichtpruefung)).join('\n');
+  expect(befunde).toMatch(/Mehrere Antworten bleiben offen: „A“/);
   expect(befunde).toMatch(/Kontrast 1\.\d+: p „Kaum lesbar“/);
   expect(befunde).toMatch(/Ragt \d+ px über den Innenraum der Karte: label aus form „Zwei“/);
   expect(befunde).toMatch(/Karten nebeneinander \d+ px ungleich hoch: form/);
