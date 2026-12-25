@@ -6,7 +6,7 @@ const theme = path.resolve(__dirname, '../../blocksy-child');
 const sheets = ['system', 'single', 'single-editorial', 'editorial-bausteine', 'wartung-rechner', 'article-reader-body', 'article-reader-toc', 'single-reader-unified', 'ratgeber'].map(s => `assets/css/${s}.css`).join(',');
 // Artikel mit Kopfbild und Werkzeug (inc/ratgeber.php).
 const ratgeber = ['agentic-coding', 'website-relaunch', 'wordpress-projekte-auslagern', 'wordpress-seo-keine-anfragen'];
-async function open(page, slug, width) {
+async function open(page, slug, width, change = html => html) {
   await page.setViewportSize({ width, height: 1000 });
   const base = ratgeber.includes(slug) ? sheets : sheets.replace(',assets/css/ratgeber.css', '');
   const articleSheets = slug === 'design-ist-mehr-als-aesthetik' ? `${base},assets/css/article-design-aesthetics.css` : base;
@@ -21,11 +21,23 @@ async function open(page, slug, width) {
       const types = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp4': 'video/mp4' };
       return fs.existsSync(file) ? route.fulfill({ path: file, contentType: types[path.extname(file)] }) : route.fulfill({ status: 404 });
     }
-    return route.request().isNavigationRequest() ? route.fulfill({ body: html, contentType: 'text/html' }) : route.fulfill({ status: 404 });
+    return route.request().isNavigationRequest() ? route.fulfill({ body: change(html), contentType: 'text/html' }) : route.fulfill({ status: 404 });
   });
   await page.goto(`https://hasimuener.de/${slug}/`);
   await page.evaluate(() => document.fonts.ready);
 }
+for (const width of [390, 1440]) {
+  test(`table of contents shows one number per chapter when headings carry their own ${width}`, async ({ page }) => {
+    let n = 0;
+    await open(page, 'website-relaunch', width, html => html.replace(/data-toc="[^"]*"/g, '').replace(/(<h2 id=[^>]*>)(?!\s*<)/g, (tag) => `${tag}${++n}. `));
+    expect(n).toBeGreaterThan(3);
+    const labels = await page.locator('.hu-toc__text').allTextContents();
+    expect(labels.length).toBeGreaterThan(3);
+    expect(labels.filter(label => /^\d+\. /.test(label))).toEqual([]);
+    expect(await page.locator('#article-content h2').filter({ hasText: /^1\. / }).count()).toBe(1);
+  });
+}
+
 test.describe('design essay masthead', () => {
   test.use({ javaScriptEnabled: false });
 

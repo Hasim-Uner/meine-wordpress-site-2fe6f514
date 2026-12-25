@@ -122,9 +122,9 @@ while ( have_posts() ) :
 				</aside>
 
 				<div class="imprint-sections" id="impressum-inhalt">
-					<section class="imprint-section" aria-labelledby="imprint-ddg">
+					<section class="imprint-section" data-legal-nr="01" aria-labelledby="imprint-ddg">
 						<span class="imprint-copy-chip">Angaben gemäß § 5 DDG</span>
-						<h2 id="imprint-ddg">1. Diensteanbieter</h2>
+						<h2 id="imprint-ddg">Diensteanbieter</h2>
 						<p>
 							Hasim Üner<br>
 							Warschauer Str. 5<br>
@@ -143,9 +143,9 @@ while ( have_posts() ) :
 						</div>
 					</section>
 
-					<section class="imprint-section" aria-labelledby="imprint-contact">
+					<section class="imprint-section" data-legal-nr="02" aria-labelledby="imprint-contact">
 						<span class="imprint-copy-chip">Direkte Kontaktaufnahme</span>
-						<h2 id="imprint-contact">2. Kontakt</h2>
+						<h2 id="imprint-contact">Kontakt</h2>
 						<p>
 							E-Mail: <a href="<?php echo esc_url( $mail_link ); ?>"><?php echo esc_html( $mail_address ); ?></a><br>
 							Telefon: <a href="<?php echo esc_url( $phone_link ); ?>"><?php echo esc_html( $phone_number ); ?></a>
@@ -156,9 +156,9 @@ while ( have_posts() ) :
 						</p>
 					</section>
 
-					<section class="imprint-section" aria-labelledby="imprint-editorial">
+					<section class="imprint-section" data-legal-nr="03" aria-labelledby="imprint-editorial">
 						<span class="imprint-copy-chip">Redaktionelle Verantwortung</span>
-						<h2 id="imprint-editorial">3. Verantwortlich i.S.d. § 18 Abs. 2 MStV</h2>
+						<h2 id="imprint-editorial">Verantwortlich i.S.d. § 18 Abs. 2 MStV</h2>
 						<p>
 							Hasim Üner<br>
 							Warschauer Str. 5<br>
@@ -167,9 +167,9 @@ while ( have_posts() ) :
 						</p>
 					</section>
 
-					<section class="imprint-section" aria-labelledby="imprint-legal-links">
+					<section class="imprint-section" data-legal-nr="04" aria-labelledby="imprint-legal-links">
 						<span class="imprint-copy-chip">Rechtliche Ergänzungen</span>
-						<h2 id="imprint-legal-links">4. Weitere rechtliche Hinweise</h2>
+						<h2 id="imprint-legal-links">Weitere rechtliche Hinweise</h2>
 						<p>
 							Die Informationen zum Umgang mit personenbezogenen Daten finden Sie in der
 							separaten <a href="<?php echo esc_url( $privacy_url ); ?>">Datenschutzerklärung</a>.
