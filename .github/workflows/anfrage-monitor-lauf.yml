@@ -5,6 +5,10 @@ name: Anfrage-Monitor (ein Rechner)
 on:
   workflow_call:
     inputs:
+      umfang:
+        description: kontakt, alle oder kalender (jede zweite Woche alle).
+        type: string
+        default: kalender
       letzter-rechner:
         description: Bei abgebrochenen Verbindungen fehlschlagen, statt an den naechsten Rechner abzugeben.
         type: boolean
@@ -65,6 +69,7 @@ jobs:
         if: steps.hoster.outputs.erreichbar == 'ja'
         env:
           HU_MONITOR_TOKEN: ${{ secrets.HU_MONITOR_TOKEN }}
+          MONITOR_UMFANG: ${{ inputs.umfang }}
           MONITOR_IMAP_USER: ${{ secrets.MONITOR_IMAP_USER }}
           MONITOR_IMAP_PASSWORD: ${{ secrets.MONITOR_IMAP_PASSWORD }}
           MONITOR_SITE_URL: ${{ vars.MONITOR_SITE_URL || 'https://hasimuener.de' }}

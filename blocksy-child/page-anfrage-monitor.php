@@ -63,7 +63,7 @@ if ( $hu_mon_enabled ) {
 		<header class="anfrage-monitor__kopf">
 			<p class="anfrage-monitor__kicker">Anfrage-Monitor · hasimuener.de</p>
 			<h1>Kommen Anfragen über diese Website an?</h1>
-			<p class="anfrage-monitor__lead">Jeden Montagmorgen läuft durch jedes der vier Anfrageformulare dieser Website eine echte Testanfrage. Geprüft wird, ob sie ankommt: im Postfach, im CRM und im Anfrageprotokoll.</p>
+			<p class="anfrage-monitor__lead">Jeden Montagmorgen läuft eine echte Testanfrage durch das Kontaktformular dieser Website, alle zwei Wochen durch jedes Anfrageformular. Geprüft wird, ob sie ankommt: im Postfach, im CRM und im Anfrageprotokoll.</p>
 		</header>
 
 		<?php if ( ! $hu_mon_enabled ) : ?>
@@ -116,7 +116,7 @@ if ( $hu_mon_enabled ) {
 					<li><?php echo esc_html( hu_monitor_check_label( $check ) ); ?></li>
 				<?php endforeach; ?>
 			</ol>
-			<p class="anfrage-monitor__hinweis">Das gilt für jedes Formular: <?php echo esc_html( implode( ', ', HU_MONITOR_FORMS ) ); ?>. Die Testanfragen sind markiert: Sie zählen in keiner Auswertung und landen archiviert im CRM. Die Stille-Ampel zählt nur echte Anfragen und meldet sich, wenn ungewöhnlich lange keine kommt.</p>
+			<p class="anfrage-monitor__hinweis">Das gilt jede Woche für das Kontaktformular und alle zwei Wochen für jedes Formular: <?php echo esc_html( implode( ', ', HU_MONITOR_FORMS ) ); ?>. Die Testanfragen sind markiert: Sie zählen in keiner Auswertung und landen archiviert im CRM. Die Stille-Ampel zählt nur echte Anfragen und meldet sich, wenn ungewöhnlich lange keine kommt.</p>
 		</section>
 
 		<section class="anfrage-monitor__kunden" aria-labelledby="anfrage-monitor-kunden">

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Anfrage-Monitor Runner: sendet woechentlich (montags) je eine echte Testanfrage ueber alle Anfrageformulare.
+"""Anfrage-Monitor Runner: sendet montags eine echte Testanfrage ueber das Kontaktformular, alle zwei Wochen ueber alle Anfrageformulare.
 
 Ablauf:
-  1. Chromium (Playwright) oeffnet nacheinander die Seiten aus FORMS und fuellt das Formular.
+  1. Chromium (Playwright) oeffnet nacheinander die Seiten des Laufs (planned_forms) und fuellt das Formular.
   2. Eine Route ergaenzt beim Absenden `monitor_token` und `monitor_run_id` im Request.
      Das Geheimnis steht nie im DOM. Jedes Formular traegt die Lauf-ID mit eigenem Anhang.
   3. IMAP (nur lesend, EXAMINE + BODY.PEEK) sucht je Formular die beiden markierten Mails.
@@ -33,7 +33,7 @@ import unicodedata
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from email import message_from_bytes
 from email.header import decode_header, make_header
 from urllib.parse import parse_qsl, urlencode
@@ -54,9 +54,12 @@ FORMS = {
     "whitelabel": "/whitelabel-retainer/",
     "sst": "/server-side-tracking-b2b/",
     "solar": "/solar-waermepumpen-leadgenerierung/",
+    "landingpage": "/landingpage-erstellen-lassen/",
 }
+WEEKLY_FORMS = ("kontakt",)  # kleiner Lauf: kommt ueberhaupt etwas an?
+FULL_RUN_START = date(2027, 1, 11)  # Montag des ersten grossen Laufs, danach alle zwei Wochen.
 
-# Gemeinsames Geruest aller vier Formulare (inc/fahrplan.php, assets/js/fahrplan.js).
+# Gemeinsames Geruest aller Formulare (inc/fahrplan.php, assets/js/fahrplan.js).
 STEPS_FORM = "[data-fp-form]"
 STEP = STEPS_FORM + " [data-fp-schritt] >> visible=true"
 STEP_ADVANCE = STEPS_FORM + " :is([data-fp-weiter], [data-fp-senden]) >> visible=true"
@@ -206,6 +209,7 @@ def build_result(run_id: str, started_at: datetime, forms: dict[str, tuple[dict[
     return {
         "runId": run_id,
         "startedAt": started_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "umfang": "alle" if set(forms) == set(FORMS) else "kontakt",
         "forms": {
             form: {
                 "checks": {name: bool(checks.get(name, False)) for name in CHECKS},
@@ -235,6 +239,14 @@ def message_text(run_id: str) -> str:
         f"Automatische Testanfrage des Anfrage-Monitors ({run_id}). "
         "Sie wird wöchentlich ausgelöst und braucht keine Antwort."
     )
+
+
+def planned_forms(scope: str, today: date) -> dict[str, str]:
+    """Formulare dieses Laufs. `alle` und `kontakt` gelten sofort, sonst entscheidet der Kalender."""
+    if scope not in ("alle", "kontakt"):
+        weeks = (today - FULL_RUN_START).days // 7
+        scope = "alle" if weeks >= 0 and weeks % 2 == 0 else "kontakt"
+    return dict(FORMS) if scope == "alle" else {form: FORMS[form] for form in WEEKLY_FORMS}
 
 
 def form_run_id(run_id: str, form: str) -> str:
@@ -573,11 +585,12 @@ def main(argv: list[str]) -> int:
     cfg = load_config(dict(os.environ))
     run_id = make_run_id()
     started_at = datetime.now(timezone.utc)
-    print(f"Lauf {run_id} gegen {cfg.site_url}")
+    planned = planned_forms(os.environ.get("MONITOR_UMFANG", ""), started_at.date())
+    print(f"Lauf {run_id} gegen {cfg.site_url}: {', '.join(planned)}")
 
     forms: dict[str, tuple[dict[str, bool], dict[str, int]]] = {}
     submitted: dict[str, float] = {}
-    for form, path in FORMS.items():
+    for form, path in planned.items():
         print(f"Formular {form} ({path})")
         outcome = run_browser(cfg, form_run_id(run_id, form), path)
         forms[form] = ({name: False for name in CHECKS} | outcome.checks, dict(outcome.durations))
@@ -701,6 +714,19 @@ def self_test() -> int:
     check(failed_checks(result["forms"])[0] == "sst: uiSuccess", "Fehlerliste nennt Formular und Pruefung")
     check(sst["durationsMs"] == {"pageLoad": 812}, "Nur bekannte Dauern, ganzzahlig")
     check("token" not in json.dumps(result).lower(), "Kein Geheimnis im Ergebnis")
+
+    # Umfang: montags klein, ab 11.01.2027 jede zweite Woche gross
+    for day, scope, expected, label in (
+        (date(2026, 12, 28), "", 1, "Vor dem Start nur das Kontaktformular"),
+        (date(2027, 1, 11), "", len(FORMS), "Erster grosser Lauf"),
+        (date(2027, 1, 12), "", len(FORMS), "Verspaeteter Lauf zaehlt zur selben Woche"),
+        (date(2027, 1, 18), "", 1, "Dazwischen klein"),
+        (date(2027, 1, 25), "", len(FORMS), "Zwei Wochen spaeter wieder gross"),
+        (date(2027, 1, 18), "alle", len(FORMS), "Von Hand: alle Formulare"),
+        (date(2027, 1, 25), "kontakt", 1, "Von Hand: nur Kontakt"),
+    ):
+        check(len(planned_forms(scope, day)) == expected, label)
+    check(result["umfang"] == "kontakt" and build_result(run_id, now, {form: ({}, {}) for form in FORMS})["umfang"] == "alle", "Umfang steht im Ergebnis")
 
     # Konfiguration
     try:

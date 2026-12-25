@@ -7,9 +7,9 @@ Voraussetzung: Stufe 1 (`stufe-1-wordpress.md`) ist live und `HU_MONITOR_TOKEN` 
 
 Ein geplanter GitHub-Actions-Workflow (`.github/workflows/anfrage-monitor.yml`, montags 04:17 UTC, also 06:17 Berlin im Sommer und 05:17 im Winter) startet `scripts/monitor/anfrage_monitor.py`:
 
-1. Headless-Chromium öffnet nacheinander die Seiten aus `FORMS` (`/kontakt/`, `/whitelabel-retainer/`, `/server-side-tracking-b2b/`, `/solar-waermepumpen-leadgenerierung/`) und füllt das Formular wie eine Person aus. Name „Anfrage-Monitor“, Absender `kontakt@hasimuener.de`, Nachricht mit dem Hinweis auf eine automatische Testanfrage, Einwilligung gesetzt.
+1. Headless-Chromium öffnet montags `/kontakt/`. Ab 11.01.2027 kommen jede zweite Woche die übrigen Seiten aus `FORMS` dazu (`/whitelabel-retainer/`, `/server-side-tracking-b2b/`, `/solar-waermepumpen-leadgenerierung/`, `/landingpage-erstellen-lassen/`). Er füllt das Formular wie eine Person aus. Name „Anfrage-Monitor“, Absender `kontakt@hasimuener.de`, Nachricht mit dem Hinweis auf eine automatische Testanfrage, Einwilligung gesetzt.
 2. Beim Absenden ergänzt eine Browser-Route `monitor_token` und `monitor_run_id` im Request. Das Geheimnis steht nie im DOM der Seite. Jedes Formular hängt seinen Schlüssel an die Lauf-ID an (`run-…-solar`).
-3. Der Runner sucht per IMAP im Postfach nach beiden Mails je Formular, zusammen acht: `[MONITOR <lauf>] …` (interne Mail) und `[MONITOR <lauf> · Bestätigung] …` (Bestätigung an den Absender). Beide landen im selben Postfach. Er fragt alle 20 Sekunden ab, höchstens 10 Minuten.
+3. Der Runner sucht per IMAP im Postfach nach beiden Mails je Formular, im kleinen Lauf zwei, im großen zehn: `[MONITOR <lauf>] …` (interne Mail) und `[MONITOR <lauf> · Bestätigung] …` (Bestätigung an den Absender). Beide landen im selben Postfach. Er fragt alle 20 Sekunden ab, höchstens 10 Minuten.
 4. Das Ergebnis geht an `POST /wp-json/nexus/v1/monitor/result` (Bearer). WordPress ergänzt `crmStored` und `eventRecorded` selbst und antwortet mit `run.ok`, `run.failedAt` und `run.failedForm`.
 
 Vorher prüft der Lauf, ob der Hoster Verbindungen annimmt (`--erreichbar`). Er bricht zeitweise alle Verbindungen einzelner GitHub-Rechner ab, obwohl die Website läuft (25.12.2026: zwei von drei Handläufen, dazu fünf von 30 Deploys). Dann wechselt der Workflow bis zu zweimal auf einen neuen Rechner (`anfrage-monitor-lauf.yml`). Abgeschickt ist zu diesem Zeitpunkt noch nichts.
@@ -25,7 +25,7 @@ Exit-Code 0, wenn WordPress `run.ok = true` meldet. Sonst Exit-Code 1, der Workf
 2. **Optional: Repository-Variable** `MONITOR_SITE_URL` (Variables, nicht Secrets). Ohne sie gilt `https://hasimuener.de`.
 3. **Optional: Filterregel bei Infomaniak.** Betreff enthält `MONITOR` → in den Ordner `Monitor` verschieben (Ordner vorher anlegen). Der Runner durchsucht `INBOX` und `Monitor`; ein fehlender Ordner wird übersprungen. Mit der Regel bleibt der Posteingang frei von Monitor-Mails, ohne sie ist alles auch im Posteingang zu finden.
 4. **Auf `main` bringen.** Zeitpläne laufen nur auf dem Standard-Branch, der Job selbst ist zusätzlich auf `refs/heads/main` begrenzt.
-5. **Einmal von Hand starten.** Actions → „Anfrage-Monitor“ → „Run workflow“ → Branch `main`. Der Lauf dauert etwa drei bis zehn Minuten (Mailzustellung). Danach zeigt `/anfrage-monitor/` den ersten Lauf, statt „Noch kein Testlauf“.
+5. **Einmal von Hand starten.** Actions → „Anfrage-Monitor“ → „Run workflow“ → Branch `main`, Umfang `kontakt` oder `alle`. Der Lauf dauert etwa drei bis zehn Minuten (Mailzustellung). Danach zeigt `/anfrage-monitor/` den ersten Lauf, statt „Noch kein Testlauf“.
 
 Lokal ohne Netz prüfen: `python3 scripts/monitor/anfrage_monitor.py --self-test`. Mit echten Zugangsdaten, aber ohne Meldung an die Website: `MONITOR_DRY_RUN=1` setzen, der Lauf gibt das Ergebnis aus.
 

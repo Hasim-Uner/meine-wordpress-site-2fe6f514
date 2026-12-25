@@ -3,8 +3,8 @@
  * Anfrage-Monitor: prueft woechentlich (montags), ob Anfragen ueber diese Website ankommen.
  *
  * Ein geplanter GitHub-Actions-Lauf (scripts/monitor/anfrage_monitor.py)
- * sendet je Anfrageformular (HU_MONITOR_FORMS) eine echte Testanfrage im
- * Browser, prueft das Postfach und meldet das Ergebnis an
+ * sendet eine echte Testanfrage ueber das Kontaktformular, alle zwei Wochen
+ * eine ueber jedes Anfrageformular (HU_MONITOR_FORMS). Er prueft das Postfach und meldet das Ergebnis an
  * `POST /nexus/v1/monitor/result`. Jede Testanfrage durchlaeuft den echten Weg
  * (CRM, interne Mail, Protokoll, Bestaetigung), traegt aber einen Marker:
  *
@@ -50,11 +50,15 @@ const HU_MONITOR_CHECKS = [ 'pageLoad', 'formSubmit', 'uiSuccess', 'mailAdmin', 
  * Lauf-ID mit dem Schluessel als Anhang, z. B. `run-20261228-0417-a1b2-solar`.
  */
 const HU_MONITOR_FORMS = [
-	'kontakt'    => 'Kontakt',
-	'whitelabel' => 'White-Label',
-	'sst'        => 'Server-Side-Tracking',
-	'solar'      => 'Marktcheck',
+	'kontakt'     => 'Kontakt',
+	'whitelabel'  => 'White-Label',
+	'sst'         => 'Server-Side-Tracking',
+	'solar'       => 'Marktcheck',
+	'landingpage' => 'Landingpage',
 ];
+
+/** Formulare des kleinen Laufs. Alle anderen laufen jede zweite Woche mit. */
+const HU_MONITOR_WEEKLY_FORMS = [ 'kontakt' ];
 
 /** Fehlerstellen, die WordPress selbst feststellt. */
 const HU_MONITOR_SERVER_CHECKS = [ 'crmStored', 'eventRecorded' ];
@@ -340,12 +344,15 @@ function hu_monitor_normalize_run( array $body ) {
 		return new WP_Error( 'hu_monitor_started_at', 'startedAt fehlt oder liegt in der Zukunft.' );
 	}
 
-	// Jedes Formular zaehlt: Fehlt eines in der Meldung, ist der Lauf nicht ok.
+	// Jedes geplante Formular zaehlt: Fehlt eines in der Meldung, ist der Lauf nicht ok.
+	// Nur ein ausdruecklich kleiner Lauf darf die uebrigen auslassen.
+	$scope       = isset( $body['umfang'] ) && 'kontakt' === $body['umfang'] ? 'kontakt' : 'alle';
+	$expected    = 'kontakt' === $scope ? HU_MONITOR_WEEKLY_FORMS : array_keys( HU_MONITOR_FORMS );
 	$reported    = isset( $body['forms'] ) && is_array( $body['forms'] ) ? $body['forms'] : [];
 	$forms       = [];
 	$failed_at   = null;
 	$failed_form = null;
-	foreach ( array_keys( HU_MONITOR_FORMS ) as $form ) {
+	foreach ( $expected as $form ) {
 		$forms[ $form ] = hu_monitor_normalize_form( $run_id . '-' . $form, isset( $reported[ $form ] ) && is_array( $reported[ $form ] ) ? $reported[ $form ] : [] );
 
 		if ( null === $failed_at && ! $forms[ $form ]['ok'] ) {
@@ -357,6 +364,7 @@ function hu_monitor_normalize_run( array $body ) {
 	return [
 		'runId'      => $run_id,
 		'startedAt'  => gmdate( 'c', $started ),
+		'umfang'     => $scope,
 		'ok'         => null === $failed_at,
 		'failedAt'   => $failed_at,
 		'failedForm' => $failed_form,
