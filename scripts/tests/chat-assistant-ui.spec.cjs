@@ -148,6 +148,23 @@ test('reduced motion leaves the chat readable without animation', async ({ page 
   await expect(page.getByRole('heading', { name: 'Wo hakt es gerade?' })).toBeVisible();
 });
 
+test('every greeting fits its launcher on phones without being cut off', async ({ page }) => {
+  const facade = readFileSync(path.join(theme, 'inc/chat-assistant/facade.php'), 'utf8');
+  const greetings = [...facade.matchAll(/'greeting' => '([^']+)'/g)].map(match => match[1]);
+  expect(greetings.length).toBeGreaterThan(5);
+  await setup(page);
+  const label = page.locator('.hu-chat__label strong');
+  await expect(label).toBeVisible();
+  for (const width of [360, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    const cut = await label.evaluate((el, texts) => texts.filter(text => {
+      el.textContent = text;
+      return el.scrollWidth > el.clientWidth;
+    }), greetings);
+    expect(cut, `${width}px`).toEqual([]);
+  }
+});
+
 test('without JavaScript the normal enquiry stays available and no inert launcher appears', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
