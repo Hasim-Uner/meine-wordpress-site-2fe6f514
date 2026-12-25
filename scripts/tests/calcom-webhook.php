@@ -53,7 +53,7 @@ run( 'booking creates contact, timeline, mail and event', static function () {
 	check( str_starts_with( $activity['subject'], 'Termin gebucht · 21.10.' ), 'timeline subject' );
 	check( str_contains( $activity['body'], 'Quelle: KI-Assistent' ) && str_contains( $activity['body'], 'Seite: /whitelabel-retainer/' ) && str_contains( $activity['body'], 'Relaunch geplant.' ), 'timeline body with source, page and note' );
 	$mail = $GLOBALS['intake_test']['mails'][0];
-	check( str_contains( $mail['subject'], '[Termin] Termin gebucht — Fixture Person' ), 'internal subject' );
+	check( str_contains( $mail['subject'], 'Termin gebucht: Fixture Person, 21.10.' ), 'internal subject' );
 	check( str_contains( $mail['body'], 'KI-Assistent' ) && str_contains( $mail['body'], 'Neuer Kontakt.' ), 'mail names source and history' );
 	check( in_array( 'Reply-To: fixture@example.test', $mail['headers'], true ), 'reply goes to the guest' );
 } );

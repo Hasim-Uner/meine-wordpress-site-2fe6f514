@@ -94,87 +94,6 @@ function nexus_send_audit_html_mail( $recipient, $subject, $html, $headers = [] 
 }
 
 /**
- * Wrap transactional emails in a consistent branded shell.
- *
- * @param array $args Email arguments.
- * @return string
- */
-function nexus_get_transactional_email_shell( $args = [] ) {
-	$args = wp_parse_args(
-		$args,
-		[
-			'preheader' => '',
-			'eyebrow'   => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
-			'headline'  => '',
-			'intro'     => '',
-			'content'   => '',
-			'footer'    => 'Antworten Sie bei Rückfragen einfach auf diese E-Mail.',
-		]
-	);
-
-	ob_start();
-	?>
-	<!doctype html>
-	<html lang="de">
-	<head>
-		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title><?php echo esc_html( $args['headline'] ); ?></title>
-	</head>
-	<body style="margin:0; padding:0; background:#f3ede6; color:#15181d;">
-		<div style="display:none; max-height:0; overflow:hidden; opacity:0; mso-hide:all;">
-			<?php echo esc_html( $args['preheader'] ); ?>
-		</div>
-		<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f3ede6; padding:24px 12px;">
-			<tr>
-				<td align="center">
-					<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;">
-						<tr>
-							<td style="padding:0 0 12px 0; text-align:left; font-family:Helvetica, Arial, sans-serif; font-size:12px; line-height:1.5; letter-spacing:0.12em; text-transform:uppercase; color:#7f756b;">
-								<?php echo esc_html( $args['eyebrow'] ); ?>
-							</td>
-						</tr>
-						<tr>
-							<td style="border:1px solid #ddd2c6; border-radius:24px; background:#14191f; padding:32px 28px; box-shadow:0 18px 50px rgba(20, 25, 31, 0.14);">
-								<div style="display:inline-block; margin:0 0 16px 0; padding:6px 12px; border-radius:999px; background:rgba(180,106,60,0.12); border:1px solid rgba(180,106,60,0.25); font-family:Helvetica, Arial, sans-serif; font-size:11px; line-height:1.4; letter-spacing:0.1em; text-transform:uppercase; color:#d3a98c;">
-									<?php echo esc_html( $args['eyebrow'] ); ?>
-								</div>
-								<h1 style="margin:0 0 12px 0; font-family:Helvetica, Arial, sans-serif; font-size:30px; line-height:1.12; font-weight:800; color:#f7f3ee;">
-									<?php echo esc_html( $args['headline'] ); ?>
-								</h1>
-								<p style="margin:0 0 24px 0; font-family:Helvetica, Arial, sans-serif; font-size:16px; line-height:1.7; color:#c5ced7;">
-									<?php echo esc_html( $args['intro'] ); ?>
-								</p>
-								<?php echo $args['content']; // raw-ok -- pre-sanitized HTML ?>
-							</td>
-						</tr>
-						<tr>
-							<td style="padding:14px 6px 0; font-family:Helvetica, Arial, sans-serif; font-size:12px; line-height:1.7; color:#7f756b; text-align:left;">
-								<?php echo esc_html( $args['footer'] ); ?>
-							</td>
-						</tr>
-					</table>
-				</td>
-			</tr>
-		</table>
-	</body>
-	</html>
-	<?php
-
-	return trim( ob_get_clean() );
-}
-
-/**
- * Backward-compatible wrapper for audit email shell rendering.
- *
- * @param array $args Email arguments.
- * @return string
- */
-function nexus_get_audit_email_shell( $args = [] ) {
-	return nexus_get_transactional_email_shell( $args );
-}
-
-/**
  * Return compact detail rows for notification and confirmation emails.
  *
  * @param array $payload Validated payload.
@@ -217,7 +136,7 @@ function nexus_get_review_request_detail_rows( $payload ) {
 		if ( 'b2b_system_intake' === (string) ( $payload['audit_type'] ?? '' ) ) {
 			$rows = [
 				[
-					'label' => 'Region (Firmen-PLZ)',
+					'label' => 'Firmen-PLZ',
 					'value' => (string) ( $payload['postal_code'] ?? '' ),
 				],
 				[
@@ -225,15 +144,15 @@ function nexus_get_review_request_detail_rows( $payload ) {
 					'value' => (string) ( $payload['solution_focus_label'] ?? '' ),
 				],
 				[
-					'label' => 'Wirtschaftlicher Fit',
+					'label' => 'Projekte',
 					'value' => (string) ( $payload['business_fit_label'] ?? '' ),
 				],
 				[
-					'label' => 'Vertriebsverantwortung',
+					'label' => 'Vertrieb',
 					'value' => (string) ( $payload['sales_team_size_label'] ?? '' ),
 				],
 				[
-					'label' => 'Projekt-Timing',
+					'label' => 'Start',
 					'value' => (string) ( $payload['project_timing_label'] ?? '' ),
 				],
 				[
@@ -255,7 +174,7 @@ function nexus_get_review_request_detail_rows( $payload ) {
 					'value' => (string) ( $payload['domain'] ?? '' ),
 				],
 				[
-					'label' => 'Freemail',
+					'label' => 'Private Adresse',
 					'value' => ! empty( $payload['email_freemail'] ) ? 'Ja' : '',
 				],
 				[
@@ -286,7 +205,7 @@ function nexus_get_review_request_detail_rows( $payload ) {
 					'value' => (string) ( $payload['solution_focus_label'] ?? '' ),
 				],
 				[
-					'label' => 'Wirtschaftlicher Fit',
+					'label' => 'Projekte',
 					'value' => (string) ( $payload['business_fit_label'] ?? '' ),
 				],
 				[
@@ -347,30 +266,36 @@ function nexus_get_review_request_detail_rows( $payload ) {
 }
 
 /**
- * Render compact email HTML rows for a validated request.
+ * Detail rows as label => value for the shared mail template.
  *
- * @param array $rows Detail rows.
- * @return string
+ * @param array         $payload Validated payload.
+ * @param string[]|null $only    Allowed labels; null returns every row.
+ * @return array<string, string>
  */
-function nexus_render_review_request_detail_rows_html( $rows ) {
-	$markup = [];
+function nexus_get_review_request_mail_rows( $payload, $only = null ) {
+	$rows = array_column( nexus_get_review_request_detail_rows( $payload ), 'value', 'label' );
 
-	foreach ( (array) $rows as $row ) {
-		$label = isset( $row['label'] ) ? trim( (string) $row['label'] ) : '';
-		$value = isset( $row['value'] ) ? trim( (string) $row['value'] ) : '';
+	return null === $only ? $rows : array_intersect_key( $rows, array_flip( $only ) );
+}
 
-		if ( '' === $label || '' === $value ) {
-			continue;
-		}
-
-		$markup[] = sprintf(
-			'<strong style="color:#f7f3ee;">%1$s:</strong> %2$s',
-			esc_html( $label ),
-			esc_html( $value )
-		);
+/**
+ * Interne Einordnung der Marktcheck-Angaben nach denselben Regeln wie der Status im CRM.
+ *
+ * @param array $payload Validated payload.
+ * @return string Leer ausserhalb des Marktchecks.
+ */
+function nexus_get_review_request_assessment( $payload ) {
+	if ( 'b2b_system_intake' !== ( $payload['audit_type'] ?? '' ) ) {
+		return '';
 	}
 
-	return implode( '<br>', $markup );
+	$texts = [
+		'sweet_spot'     => 'Projektgröße und Vertrieb passen. Vorschlag: Termin anbieten.',
+		'no_sales_owner' => 'Im Vertrieb ist noch niemand fest zuständig. Vorschlag: Das zuerst klären.',
+		'fit_mismatch'   => 'Sucht Vermittlung oder kurzfristig einzelne Leads. Vorschlag: Ehrlich absagen.',
+	];
+
+	return $texts[ nexus_compute_lead_qualification( $payload )['reason'] ] ?? '';
 }
 
 /**
@@ -387,19 +312,12 @@ function nexus_send_review_request_admin_notification( $post_id, $payload ) {
 	}
 
 	$lead_label = $payload['company'] ? $payload['company'] : ( $payload['domain'] ? $payload['domain'] : $payload['name'] );
-	$subject    = sprintf(
-		'[%s] Neue Anfrage - %s',
-		$payload['audit_type_label'],
-		$lead_label
-	);
+	$topic      = (string) ( $payload['solution_focus_label'] ?? '' );
+	$subject    = sprintf( '%1$s von %2$s', $payload['audit_type_label'], $lead_label ) . ( '' !== $topic ? ': ' . $topic : '' );
 	if ( ! empty( $payload['monitor_run_id'] ) ) {
 		$subject = hu_monitor_mark_subject( $subject, $payload['monitor_run_id'] );
 	}
-	$edit_url = admin_url( 'post.php?post=' . $post_id . '&action=edit' );
-	$page_url = $payload['page_url'];
-	$headers  = [];
-	$detail_rows = nexus_get_review_request_detail_rows( $payload );
-	$detail_html = nexus_render_review_request_detail_rows_html( $detail_rows );
+	$headers = [];
 
 	if ( ! empty( $payload['email'] ) && is_email( $payload['email'] ) ) {
 		$headers[] = 'Reply-To: ' . $payload['email'];
@@ -414,97 +332,34 @@ function nexus_send_review_request_admin_notification( $post_id, $payload ) {
 		]
 	);
 
-	$lead_meta_parts = [ esc_html( $payload['email'] ) ];
+	$rows     = nexus_get_review_request_mail_rows( $payload );
+	$position = (string) ( $rows['Position'] ?? '' );
+	unset( $rows['Position'] );
 
-	if ( ! empty( $payload['phone'] ) ) {
-		$lead_meta_parts[] = esc_html( (string) $payload['phone'] );
+	$rows += [
+		'Telefon'  => $payload['phone'] ?? '',
+		'E-Mail'   => [ $payload['email'], 'mailto:' . $payload['email'] ],
+		'LinkedIn' => [ $payload['linkedin'] ?? '', $payload['linkedin'] ?? '' ],
+	];
+
+	$blocks     = [ [ 'art' => 'daten', 'zeilen' => $rows ] ];
+	$assessment = nexus_get_review_request_assessment( $payload );
+	if ( '' !== $assessment ) {
+		$blocks[] = [ 'art' => 'hinweis', 'titel' => 'Einordnung', 'text' => $assessment ];
 	}
 
-	if ( ! empty( $payload['intake_variant_label'] ) ) {
-		$lead_meta_parts[] = esc_html( (string) $payload['intake_variant_label'] );
-	}
-
-	$lead_meta_html = implode( '<br>', array_filter( $lead_meta_parts ) );
-	if ( ! empty( $payload['linkedin'] ) ) {
-		$lead_meta_html .= '<br><a href="' . esc_url( $payload['linkedin'] ) . '" style="color:#d3a98c; text-decoration:none;">LinkedIn</a>';
-	}
-
-	$content = sprintf(
-		'<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 20px 0;">
-			<tr>
-				<td style="padding:0 0 12px 0;">
-					<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:separate; border-spacing:0 10px;">
-						<tr>
-							<td style="width:50%%; padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-								<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:6px;">Lead</div>
-								<div style="font-size:16px; line-height:1.5; color:#f7f3ee; font-weight:700;">%1$s</div>
-								<div style="font-size:14px; line-height:1.6; color:#c5ced7;">%2$s<br>%3$s</div>
-							</td>
-							<td style="width:50%%; padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-								<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:6px;">Audit</div>
-								<div style="font-size:16px; line-height:1.5; color:#f7f3ee; font-weight:700;">%4$s</div>
-								<div style="font-size:14px; line-height:1.6; color:#c5ced7;">%5$s</div>
-							</td>
-						</tr>
-					</table>
-				</td>
-			</tr>
-		</table>
-		<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px 0; border-collapse:collapse;">
-			<tr>
-				<td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-					<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">Intake</div>
-					<div style="font-size:14px; line-height:1.75; color:#c5ced7;">%6$s</div>
-				</td>
-			</tr>
-		</table>
-		<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0">
-			<tr>
-				<td style="padding:0 12px 0 0;">
-					<a href="%7$s" style="display:inline-block; padding:14px 18px; border-radius:14px; background:#b46a3c; color:#fff8f3; text-decoration:none; font-family:Helvetica, Arial, sans-serif; font-size:14px; font-weight:700;">Im CRM öffnen</a>
-				</td>
-				<td>
-					<a href="%8$s" style="display:inline-block; padding:14px 18px; border-radius:14px; border:1px solid rgba(255,255,255,0.12); color:#f7f3ee; text-decoration:none; font-family:Helvetica, Arial, sans-serif; font-size:14px; font-weight:700;">Seite ansehen</a>
-				</td>
-			</tr>
-		</table>',
-		esc_html( $lead_label ),
-		esc_html( $payload['name'] ),
-		$lead_meta_html,
-		esc_html( $payload['audit_type_label'] ),
-		esc_html( sprintf( 'Persönliche Rückmeldung %s', hu_response_promise( 'window' ) ) ),
-		$detail_html,
-		esc_url( $edit_url ),
-		esc_url( $page_url ? $page_url : admin_url( 'post.php?post=' . $post_id . '&action=edit' ) )
-	);
-
-	$ads_source_label  = ! empty( $payload['ads_source'] ) ? $payload['ads_source'] : 'Organisch/Direkt';
-	$ads_keyword_label = ! empty( $payload['ads_keyword'] ) ? $payload['ads_keyword'] : 'Keines';
-
-	$content .= sprintf(
-		'<table role="presentation" width="100%%%%" cellspacing="0" cellpadding="0" border="0" style="margin:18px 0 0 0; border-collapse:separate; border-spacing:0 10px;">
-			<tr>
-				<td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-					<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">Tracking Info</div>
-					<div style="font-size:14px; line-height:1.75; color:#c5ced7;">
-						<strong style="color:#f7f3ee;">Quelle:</strong> %1$s<br>
-						<strong style="color:#f7f3ee;">Keyword:</strong> %2$s
-					</div>
-				</td>
-			</tr>
-		</table>',
-		esc_html( $ads_source_label ),
-		esc_html( $ads_keyword_label )
-	);
-
-	$html = nexus_get_transactional_email_shell(
+	$html = hu_mail(
 		[
-			'preheader' => 'Neue Audit-Anfrage von ' . $lead_label,
-			'eyebrow'   => $payload['audit_type_label'],
-			'headline'  => 'Neue Audit-Anfrage',
-			'intro'     => 'Ein neuer Lead ist eingegangen. Seite und Intake sind unten kompakt zusammengefasst.',
-			'content'   => $content,
-			'footer'    => 'Sie können direkt auf diese E-Mail antworten. Reply-To zeigt bereits auf den Lead.',
+			'vorschau'   => implode( ', ', array_filter( [ $payload['name'], $payload['project_timing_label'] ?? '', $payload['business_fit_label'] ?? '' ] ) ),
+			'kopf'       => $payload['audit_type_label'],
+			'stand'      => 'Antwort ' . hu_mail_frist( true ),
+			'titel'      => $lead_label,
+			'einleitung' => implode( ', ', array_filter( [ $payload['name'], $position ] ) ),
+			'bausteine'  => array_merge(
+				$blocks,
+				hu_mail_wege( $payload['email'], 'Ihre Anfrage: ' . $payload['audit_type_label'], $post_id ),
+				[ hu_mail_herkunft( $payload ) ]
+			),
 		]
 	);
 
@@ -523,55 +378,44 @@ function nexus_send_review_request_confirmation( $payload ) {
 	}
 
 	$reply_to = nexus_get_audit_notification_email();
-	$subject  = sprintf( '[%s] %s angefragt', wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), $payload['audit_type_label'] );
+	$subject  = 'Ihre Anfrage ist angekommen';
 	if ( ! empty( $payload['monitor_run_id'] ) ) {
 		$subject = hu_monitor_mark_subject( $subject, $payload['monitor_run_id'], true );
 	}
-	$detail_rows = nexus_get_review_request_detail_rows( $payload );
-	$detail_html = nexus_render_review_request_detail_rows_html( $detail_rows );
-	$is_order = in_array( $payload['intake_variant'] ?? '', [ 'analyse', 'sofortkontakt' ], true );
+
 	// Der Marktcheck fragt weder Domain noch Seite ab.
-	$is_market = 'energy_systems' === ( $payload['intake_variant'] ?? '' );
-	$next_step = $is_market ? 'Ich ordne Ihr Angebot, Ihre Region und Ihren Vertrieb ein.' : 'Ich ordne Seite, Angebot und Anfragepfad gegen den nächsten sinnvollen Schritt ein.';
-	if ( $is_order ) {
-		$next_step = 'Sie bekommen ' . hu_response_promise( 'window' ) . ' einen Starttermin und die Liste der Zugänge, die ich brauche.';
+	if ( in_array( $payload['intake_variant'] ?? '', [ 'analyse', 'sofortkontakt' ], true ) ) {
+		$next_step = 'Sie bekommen einen Starttermin und die Liste der Zugänge, die ich brauche.';
+	} elseif ( 'energy_systems' === ( $payload['intake_variant'] ?? '' ) ) {
+		$next_step = 'Ich ordne Ihr Angebot, Ihre Region und Ihren Vertrieb ein. Lohnt sich ein eigener Anfrageweg für Sie nicht, sage ich Ihnen das.';
+	} else {
+		$next_step = 'Ich sehe mir Ihre Seite an und sage Ihnen, welcher Schritt als Nächstes sinnvoll ist.';
 	}
 
-	$content  = sprintf(
-		'<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 20px 0; border-collapse:separate; border-spacing:0 10px;">
-			<tr>
-				<td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-					<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:6px;">Was jetzt passiert</div>
-					<div style="font-size:14px; line-height:1.8; color:#c5ced7;">
-						<strong style="color:#f7f3ee;">1.</strong> Ihre Anfrage ist angekommen.<br>
-						<strong style="color:#f7f3ee;">2.</strong> %2$s<br>
-						<strong style="color:#f7f3ee;">3.</strong> Sie erhalten die Rückmeldung per E-Mail.
-					</div>
-				</td>
-			</tr>
-			<tr>
-				<td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-					<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">Ihre Anfrage</div>
-					<div style="font-size:14px; line-height:1.75; color:#c5ced7;">%1$s</div>
-				</td>
-			</tr>
-		</table>
-		<p style="margin:0; font-family:Helvetica, Arial, sans-serif; font-size:14px; line-height:1.8; color:#c5ced7;">
-			Sie müssen jetzt nichts weiter vorbereiten. Wenn es eine Frist oder laufende Kampagne gibt,
-			antworten Sie einfach kurz auf diese E-Mail.
-		</p>',
-		$detail_html,
-		esc_html( $next_step )
-	);
-
-	$html = nexus_get_audit_email_shell(
+	$html = hu_mail(
 		[
-			'preheader' => $is_order ? 'Ihre Anfrage für ' . $payload['audit_type_label'] . ' ist eingegangen.' : 'Ihre Anfrage für den ' . $payload['audit_type_label'] . ' ist eingegangen.',
-			'eyebrow'   => $payload['audit_type_label'],
-			'headline'  => $is_order ? 'Ihre Anfrage ist angekommen.' : 'Ihr ' . $payload['audit_type_label'] . ' ist angekommen.',
-			'intro'     => $is_order ? 'Danke. Ich melde mich ' . hu_response_promise( 'window' ) . '.' : 'Danke. Ich prüfe ' . ( $is_market ? 'Ihre Angaben selbst' : 'die Seite' ) . ' und melde mich ' . hu_response_promise( 'window' ) . ' per E-Mail.',
-			'content'   => $content,
-			'footer'    => 'Viele Grüße, Haşim Üner',
+			'art'        => 'kunde',
+			'vorschau'   => 'Meine Antwort bekommen Sie ' . hu_mail_frist() . '.',
+			'kopf'       => 'Ihre Anfrage',
+			'stand'      => 'Angekommen',
+			'titel'      => 'Angekommen.',
+			'einleitung' => 'Danke. Ich lese Ihre Angaben selbst und antworte Ihnen ' . hu_mail_frist() . ' per E-Mail.',
+			'bausteine'  => [
+				[ 'art' => 'text', 'titel' => 'So geht es weiter', 'text' => $next_step ],
+				[
+					'art'    => 'daten',
+					'titel'  => 'Ihre Angaben',
+					// Nur Auswahlfelder: Die Adresse ist ungeprueft, Freitext, Telefon
+					// und URLs gehoeren nicht in eine Mail an sie.
+					'zeilen' => [ 'Anfrage' => $payload['audit_type_label'] ] + nexus_get_review_request_mail_rows(
+						$payload,
+						[ 'Leistung', 'Projekte', 'Vertrieb', 'Start', 'Anfragequellen', 'Anfragen im Monat', 'Eingang heute', 'Wunschstart' ]
+					),
+				],
+				[ 'art' => 'text', 'text' => 'Etwas vergessen? Antworten Sie einfach auf diese E-Mail.' ],
+			],
+			'gruss'      => "Viele Grüße\nHaşim Üner",
+			'fuss'       => hu_mail_fuss_kunde(),
 		]
 	);
 

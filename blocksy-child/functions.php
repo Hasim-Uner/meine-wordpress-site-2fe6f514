@@ -42,6 +42,7 @@ $modules = [
 	'canon/reference-canon.php', // Kanonische, oeffentlich pruefbare Referenzprojekte
 	'canon/market-canon.php', // Fremde Marktzahlen mit Quelle — streng getrennt von eigenen Ergebnissen
 	'mail.php',           // Zentraler Brevo-Mail-Router für Transaktionsmails
+	'mail-vorlage.php',   // Gemeinsame Vorlage aller Mails: HTML, Textfassung, Absendername
 	'crm.php',            // Gemeinsame CRM-Grundlage für Kontakte, Blog-Abos und Projektanfragen
 	'intake-spam-guard.php', // Zeitsperre und Inhaltsfilter vor jedem Formular-Endpunkt
 	'glossary/glossary.php',       // Glossar-Hub + CPT für definitorische Begriffe

@@ -1,6 +1,6 @@
 # Mail Delivery
 
-Stand: 2026-03-13.
+Stand: 2026-12-25.
 
 Diese Doku beschreibt den versionierten Mail-Layer fuer die Website.
 
@@ -18,7 +18,32 @@ sollen ueber Brevo zugestellt werden.
 - `blocksy-child/inc/review-crm-mail.php`
 - `blocksy-child/inc/contact-page-mail.php`
 
+- `blocksy-child/inc/mail-vorlage.php`
+
 Die eigentlichen Fachmails werden weiter ueber `wp_mail` ausgelost.
+
+## Vorlage
+
+Jede Mail entsteht ueber `hu_mail()` in `inc/mail-vorlage.php`. Der Aufrufer
+beschreibt Bausteine (Daten, Text, Hinweis, Knoepfe) in Klartext, die Vorlage
+maskiert und baut HTML und Textfassung. Aufrufer bringen kein eigenes Mail-HTML mit.
+
+- `kunde`: Bestaetigung, fuehrt die Danke-Ansicht des Formulars weiter. Nur
+  Auswahlfelder, nie Freitext: Die Adresse ist ungeprueft.
+- `intern`: Meldung an kontakt@ mit Angaben, Einordnung, Antworten und CRM.
+- `blog`: Artikel-Hinweise mit Abmeldelink.
+
+Betreff: Kunde „Ihre Anfrage ist angekommen“, intern „<Anliegen> von <Name>:
+<Thema>“. Die Praefixe `[MONITOR …]` und `[Ersteinschätzung]` werden ausgewertet
+und stehen weiter vorn.
+
+`hu_mail_brevo_payload()` ergaenzt beim Versand Textfassung und Absendername
+(intern „Website Haşim Üner“) und setzt `contactPixelTrackingConsent` auf
+`false`. Brevo beachtet das nur, wenn die Einwilligungssteuerung im Konto aktiv
+ist. Ganz ohne Zählpixel geht es nur über die Kontoeinstellung für anonymes
+Tracking von Transaktionsmails.
+
+Prüfung: `php scripts/tests/mail-vorlage.php`.
 
 Der Unterschied:
 

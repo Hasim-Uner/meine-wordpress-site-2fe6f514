@@ -342,30 +342,6 @@ function hu_sync_analysis_to_crm( array $payload ) {
 }
 
 /**
- * Render the per-question table HTML used in admin + lead emails.
- */
-function hu_render_analysis_answers_table( array $answers ) {
-	$rows = '';
-	foreach ( HU_ANALYSIS_FIELD_LABELS as $field => $label ) {
-		$value = $answers[ $field ] ?? '';
-		if ( '' === $value ) {
-			continue;
-		}
-		$rows .= sprintf(
-			'<tr><td style="padding:6px 10px; border-bottom:1px solid rgba(255,255,255,0.06); color:#9ea8b2; font-size:12px; letter-spacing:.04em; text-transform:uppercase;">%1$s</td><td style="padding:6px 10px; border-bottom:1px solid rgba(255,255,255,0.06); color:#f7f3ee; font-size:14px;">%2$s</td></tr>',
-			esc_html( $label ),
-			esc_html( (string) $value )
-		);
-	}
-
-	if ( '' === $rows ) {
-		return '';
-	}
-
-	return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse; margin-top:8px;">' . $rows . '</table>';
-}
-
-/**
  * Send the internal admin notification for a new analysis lead.
  */
 function hu_send_analysis_admin_notification( array $payload, $contact_id ) {
@@ -377,13 +353,7 @@ function hu_send_analysis_admin_notification( array $payload, $contact_id ) {
 		return;
 	}
 
-	$subject = sprintf(
-		'[%s] Analyse · %s · %s/100 — %s',
-		wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
-		strtoupper( $payload['signal_label'] ),
-		(int) $payload['score'],
-		$payload['company']
-	);
+	$subject = sprintf( 'Analyse von %1$s: %2$s, %3$d von 100', $payload['company'], $payload['signal_label'], (int) $payload['score'] );
 
 	$headers = [];
 	if ( ! empty( $payload['email'] ) && is_email( $payload['email'] ) ) {
@@ -393,74 +363,36 @@ function hu_send_analysis_admin_notification( array $payload, $contact_id ) {
 		$headers = nexus_append_mail_tags_header( $headers, [ 'request_analysis', 'internal_notification', 'signal_' . $payload['signal'] ] );
 	}
 
-	$reasons_html = '';
-	if ( ! empty( $payload['reasons'] ) ) {
-		$reasons_html = '<ul style="margin:0; padding:0 0 0 18px; color:#c5ced7; font-size:14px; line-height:1.7;">';
-		foreach ( $payload['reasons'] as $reason ) {
-			$reasons_html .= '<li>' . esc_html( $reason ) . '</li>';
-		}
-		$reasons_html .= '</ul>';
+	$answers = [];
+	foreach ( HU_ANALYSIS_FIELD_LABELS as $field => $label ) {
+		$answers[ $label ] = (string) ( $payload['answers'][ $field ] ?? '' );
 	}
 
-	$crm_link = '';
-	if ( $contact_id > 0 ) {
-		$crm_url  = admin_url( 'post.php?post=' . $contact_id . '&action=edit' );
-		$crm_link = '<a href="' . esc_url( $crm_url ) . '" style="color:#f7f3ee;">CRM-Eintrag öffnen</a>';
-	}
-
-	$website_link = '';
-	if ( '' !== $payload['website_url'] ) {
-		$website_link = '<a href="' . esc_url( $payload['website_url'] ) . '" style="color:#f7f3ee;">' . esc_html( $payload['website_url'] ) . '</a>';
-	}
-
-	$content = sprintf(
-		'<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px 0; border-collapse:separate; border-spacing:0 10px;">
-			<tr><td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-				<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">Lead</div>
-				<div style="font-size:14px; line-height:1.75; color:#c5ced7;">
-					<strong style="color:#f7f3ee;">Name:</strong> %1$s<br>
-					<strong style="color:#f7f3ee;">Firma:</strong> %2$s<br>
-					<strong style="color:#f7f3ee;">E-Mail:</strong> %3$s<br>
-					%4$s%5$s
-				</div>
-			</td></tr>
-			<tr><td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-				<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">Ergebnis</div>
-				<div style="font-size:14px; line-height:1.85; color:#c5ced7;">
-					<strong style="color:#f7f3ee;">Signal:</strong> %6$s<br>
-					<strong style="color:#f7f3ee;">Score:</strong> %7$d / 100<br>
-					%8$s%9$s
-				</div>
-			</td></tr>
-			<tr><td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-				<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">Antworten</div>
-				%10$s
-			</td></tr>
-		</table>',
-		esc_html( $payload['name'] ),
-		esc_html( $payload['company'] ),
-		esc_html( $payload['email'] ),
-		'' !== $website_link ? '<strong style="color:#f7f3ee;">Website:</strong> ' . $website_link . '<br>' : '',
-		'' !== $crm_link ? '<br>' . $crm_link : '',
-		esc_html( $payload['signal_label'] ),
-		(int) $payload['score'],
-		'' !== $payload['action_plan_label'] ? '<strong style="color:#f7f3ee;">Empfehlung:</strong> ' . esc_html( $payload['action_plan_label'] ) . '<br>' : '',
-		'' !== $reasons_html ? '<div style="margin-top:8px;"><strong style="color:#f7f3ee;">Begründung:</strong></div>' . $reasons_html : '',
-		hu_render_analysis_answers_table( $payload['answers'] )
+	$html = hu_mail(
+		[
+			'vorschau'   => $payload['action_plan_label'],
+			'kopf'       => 'System-Diagnose',
+			'stand'      => 'Antwort ' . hu_mail_frist( true ),
+			'titel'      => $payload['company'],
+			'einleitung' => $payload['name'],
+			'bausteine'  => array_merge(
+				[
+					[
+						'art'    => 'daten',
+						'zeilen' => [
+							'Ergebnis'   => sprintf( '%1$s, %2$d von 100', $payload['signal_label'], (int) $payload['score'] ),
+							'Empfehlung' => $payload['action_plan_label'],
+							'Begründung' => implode( "\n", (array) $payload['reasons'] ),
+							'E-Mail'     => [ $payload['email'], 'mailto:' . $payload['email'] ],
+							'Website'    => [ $payload['website_url'], $payload['website_url'] ],
+						],
+					],
+				],
+				hu_mail_wege( $payload['email'], 'Ihre System-Diagnose', $contact_id ),
+				[ [ 'art' => 'daten', 'titel' => 'Antworten', 'zeilen' => $answers ] ]
+			),
+		]
 	);
-
-	$html = function_exists( 'nexus_get_contact_email_shell' )
-		? nexus_get_contact_email_shell(
-			[
-				'preheader' => sprintf( 'Analyse · %s · %d/100 · %s', $payload['signal_label'], (int) $payload['score'], $payload['company'] ),
-				'eyebrow'   => 'System-Diagnose',
-				'headline'  => 'Neuer qualifizierter Analyse-Lead',
-				'intro'     => 'Vorqualifiziert über alle 20 Funnel-Schritte. Reply-To geht direkt an die Person.',
-				'content'   => $content,
-				'footer'    => 'CRM-Eintrag und Antworten sind im Backend hinterlegt.',
-			]
-		)
-		: $content;
 
 	if ( function_exists( 'nexus_send_contact_html_mail' ) ) {
 		nexus_send_contact_html_mail( $recipient, $subject, $html, $headers );
@@ -477,59 +409,24 @@ function hu_send_analysis_lead_confirmation( array $payload ) {
 		return;
 	}
 
-	$subject = sprintf(
-		'[%s] Ihre System-Diagnose — %s / %d Punkte',
-		wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
-		$payload['signal_label'],
-		(int) $payload['score']
+	$subject = 'Ihre System-Diagnose ist angekommen';
+
+	$html = hu_mail(
+		[
+			'art'        => 'kunde',
+			'vorschau'   => 'Ihr Ergebnis und der Weg zum Gespräch.',
+			'kopf'       => 'Ihre System-Diagnose',
+			'stand'      => 'Angekommen',
+			'titel'      => 'Angekommen.',
+			'einleitung' => 'Danke für Ihre Antworten. Buchen Sie einen Termin, bereite ich das Gespräch mit Ihren Angaben vor. Sonst melde ich mich ' . hu_marketcheck_reply_label() . '.',
+			'bausteine'  => [
+				[ 'art' => 'daten', 'titel' => 'Ihr Ergebnis', 'zeilen' => [ 'Signal' => $payload['signal_label'], 'Punkte' => (int) $payload['score'] . ' von 100' ] ],
+				[ 'art' => 'knoepfe', 'knoepfe' => [ [ 'Termin buchen', hu_build_analysis_calcom_url( $payload ) ] ] ],
+			],
+			'gruss'      => "Viele Grüße\nHaşim Üner",
+			'fuss'       => hu_mail_fuss_kunde(),
+		]
 	);
-
-	$calcom_url = hu_build_analysis_calcom_url( $payload );
-
-	$content = sprintf(
-		'<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px 0; border-collapse:separate; border-spacing:0 10px;">
-			<tr><td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-				<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">Ihr Ergebnis</div>
-				<div style="font-size:14px; line-height:1.8; color:#c5ced7;">
-					<strong style="color:#f7f3ee;">Signal:</strong> %1$s<br>
-					<strong style="color:#f7f3ee;">Score:</strong> %2$d / 100<br>
-					%3$s
-				</div>
-			</td></tr>
-			<tr><td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-				<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">Was jetzt passiert</div>
-				<div style="font-size:14px; line-height:1.85; color:#c5ced7;">
-					<strong style="color:#f7f3ee;">1.</strong> Ihre Analyse ist gespeichert — ich sehe alle Antworten und das Signal.<br>
-					<strong style="color:#f7f3ee;">2.</strong> Sie können direkt einen 30-Min-Slot buchen — ich bereite das Gespräch mit Ihren Daten vor.<br>
-					<strong style="color:#f7f3ee;">3.</strong> Falls Sie nichts buchen, melde ich mich persönlich — %5$s.
-				</div>
-				<div style="margin-top:14px;">
-					<a href="%4$s" style="display:inline-block; background:#E08A3C; color:#1A0F05; padding:12px 22px; border-radius:999px; font-weight:600; text-decoration:none;">Termin buchen</a>
-				</div>
-			</td></tr>
-		</table>',
-		esc_html( $payload['signal_label'] ),
-		(int) $payload['score'],
-		'',
-		esc_url( $calcom_url ),
-		// Befundfrist aus dem Diagnose-Canon statt als Literal im Mailtext.
-		// Die Bestaetigungsmail ist die Stelle, an der die Zusage am teuersten
-		// ist, wenn sie von der Seite abweicht.
-		esc_html( hu_marketcheck_reply_label() )
-	);
-
-	$html = function_exists( 'nexus_get_contact_email_shell' )
-		? nexus_get_contact_email_shell(
-			[
-				'preheader' => 'Ihre Analyse ist eingegangen — nächster Schritt: Termin buchen.',
-				'eyebrow'   => 'System-Diagnose',
-				'headline'  => 'Danke für Ihre Antworten.',
-				'intro'     => 'Ihre 20 Antworten sind eingegangen. Hier ist das Ergebnis und der direkte Weg in ein 30-Minuten-Gespräch.',
-				'content'   => $content,
-				'footer'    => 'Viele Grüße, Haşim Üner',
-			]
-		)
-		: $content;
 
 	$headers = [];
 	$reply_to = function_exists( 'nexus_get_contact_notification_email' ) ? nexus_get_contact_notification_email() : '';
