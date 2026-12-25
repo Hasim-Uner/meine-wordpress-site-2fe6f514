@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
+const sichtpruefung = require('./sichtpruefung.cjs');
 const js = name => path.resolve(__dirname, '../../blocksy-child/assets/js', name);
 
 test('Solar counters send only daily aggregates, without cookies or form values', async ({ page, context }) => {
@@ -912,7 +913,7 @@ test('WooCommerce shop URL preselects the shop focus and submits', async ({ page
 });
 
 // Every question of every form, at phone, tablet and desktop widths: nothing
-// may stick out of the card or make the page scroll sideways.
+// may stick out of the card, be hard to read or make the page scroll sideways.
 for (const kind of ['contact', 'assessment', 'sst', 'whitelabel', 'marketcheck']) {
   test(`${kind} stays inside its card at every width`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -921,24 +922,20 @@ for (const kind of ['contact', 'assessment', 'sst', 'whitelabel', 'marketcheck']
     for (const file of ['system.css', 'fahrplan.css']) await page.addStyleTag({ path: css(file) });
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      expect(await page.evaluate(() => {
-        const card = document.querySelector('.fp-karte');
-        const parts = [...card.querySelectorAll('[data-fp-schritt], [data-fp-danke]')];
-        const before = parts.map(part => part.hidden);
-        const problems = [];
-        card.querySelectorAll('details').forEach(details => { details.open = true; });
-        for (const part of parts) {
-          parts.forEach(other => { other.hidden = other !== part; });
-          const frame = card.getBoundingClientRect();
-          for (const el of part.querySelectorAll('*')) {
-            const box = el.getBoundingClientRect();
-            if (box.width > 1 && (box.right > frame.right + 1 || box.left < frame.left - 1)) problems.push(`${part.dataset.fpSchritt}: ${el.tagName}.${el.className}`);
-          }
-          if (document.documentElement.scrollWidth > innerWidth) problems.push(`${part.dataset.fpSchritt}: page scrolls sideways`);
-        }
-        parts.forEach((part, index) => { part.hidden = before[index]; });
-        return problems;
-      }), `${width} px`).toEqual([]);
+      const parts = await page.locator('.fp-karte').locator('[data-fp-schritt], [data-fp-danke]').count();
+      for (let index = 0; index < parts; index += 1) {
+        const name = await page.evaluate(index => {
+          const parts = [...document.querySelectorAll('.fp-karte [data-fp-schritt], .fp-karte [data-fp-danke]')];
+          parts.forEach((part, other) => { part.hidden = other !== index; });
+          const radio = parts[index].querySelector('input[type="radio"]:not(:disabled)');
+          if (radio) radio.checked = true;
+          // Colours fade over; the check needs the final ones.
+          document.getAnimations().forEach(animation => animation.finish());
+          return parts[index].dataset.fpSchritt || 'danke';
+        }, index);
+        expect(await page.evaluate(sichtpruefung), `${name} ${width} px`).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} ${width} px sideways`).toBe(true);
+      }
     }
   });
 }

@@ -46,8 +46,6 @@ for (const seite of Object.keys(seiten)) {
             '<details><summary>Frage aus der Datenbank</summary><p>Antwort mit <strong>Betonung</strong>.</p></details>');
         });
       }
-      // Die Auswahl im Formular blendet erst das Skript ein, das hier nicht läuft.
-      if (seite === 'whitelabel') await page.locator('[data-wl-intent]').evaluate(el => { el.hidden = false; });
       expect(await page.evaluate(sichtpruefung)).toEqual([]);
     });
   }
