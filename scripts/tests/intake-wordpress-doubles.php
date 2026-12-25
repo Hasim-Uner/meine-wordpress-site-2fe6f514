@@ -59,6 +59,9 @@ function wp_specialchars_decode( $value, $flags ) { return htmlspecialchars_deco
 function wp_trim_words( $value, $count, $suffix = '...' ) { return implode( ' ', array_slice( explode( ' ', $value ), 0, $count ) ); }
 function get_bloginfo( $key ) { return 'Fixture site'; }
 function home_url( $path = '/' ) { return 'https://example.test' . $path; }
+if ( ! function_exists( 'get_stylesheet_directory_uri' ) ) {
+	function get_stylesheet_directory_uri() { return home_url( '/wp-content/themes/blocksy-child' ); }
+}
 function admin_url( $path ) { return home_url( '/wp-admin/' . $path ); }
 function trailingslashit( $value ) { return rtrim( $value, '/' ) . '/'; }
 function add_query_arg( $args, $url ) { return $url . '?' . http_build_query( $args ); }
@@ -116,3 +119,6 @@ function intake_reset( $overrides = [] ) {
 	], $overrides );
 	$_SERVER['REMOTE_ADDR'] = '192.0.2.1';
 }
+
+// Vorlage aller Mails: Die Formular-Module setzen sie voraus, functions.php laedt sie vor ihnen.
+require_once __DIR__ . '/../../blocksy-child/inc/mail-vorlage.php';

@@ -8,6 +8,9 @@ Ablauf:
   3. IMAP (nur lesend, EXAMINE + BODY.PEEK) sucht je Formular die beiden markierten Mails.
   4. Das Ergebnis geht per Bearer an POST <site>/wp-json/nexus/v1/monitor/result.
 
+Mit --erreichbar prueft das Skript nur, ob der Hoster Verbindungen dieses Rechners annimmt
+(GITHUB_OUTPUT `erreichbar=ja|nein`). Der Workflow wechselt bei `nein` den Rechner.
+
 Exit-Code: 0 = WordPress meldet run.ok true, 1 = Lauf fehlgeschlagen, 2 = Konfiguration fehlt.
 Ausgabe: nur Pruefnamen, Wahrheitswerte und Dauern. Keine Mail-Inhalte, keine Zugangsdaten.
 
@@ -16,6 +19,8 @@ Nur Standardbibliothek plus `playwright` (wird erst beim Browserlauf importiert)
 
 from __future__ import annotations
 
+import contextlib
+import http.client
 import imaplib
 import json
 import os
@@ -483,6 +488,43 @@ def wait_for_mails(cfg: Config, run_id: str, submitted: dict[str, float]) -> dic
     return results
 
 
+# ── Verbindung zum Hoster ───────────────────────────────────────────────────
+
+
+def site_reachable(url: str, attempts: int = 3, pause_s: float = 5) -> bool:
+    """False nur, wenn jede Verbindung abbricht. Eine HTTP-Antwort zaehlt immer, auch ein 5xx:
+    Dann laeuft der Monitor und meldet den Fehler der Website."""
+    request = urllib.request.Request(url, headers={"User-Agent": "anfrage-monitor/1.0"})
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=20):
+                return True
+        except urllib.error.HTTPError:
+            return True
+        except (urllib.error.URLError, OSError, http.client.HTTPException) as error:
+            print(f"Verbindung {attempt} von {attempts}: {type(error).__name__}")
+        if attempt < attempts:
+            time.sleep(pause_s)
+    return False
+
+
+def report_reachability(env: dict[str, str]) -> int:
+    """Schreibt das Ergebnis fuer den Workflow. Exit-Code 1 nur auf dem letzten Rechner."""
+    site_url = (env.get("MONITOR_SITE_URL") or "https://hasimuener.de").rstrip("/")
+    reachable = site_reachable(site_url + FORMS["kontakt"])
+    print(f"Hoster nimmt Verbindungen an: {'ja' if reachable else 'nein'}")
+    if env.get("GITHUB_OUTPUT"):
+        with open(env["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+            output.write(f"erreichbar={'ja' if reachable else 'nein'}\n")
+    if reachable:
+        return 0
+    if env.get("MONITOR_LETZTER_RECHNER") == "true":
+        print("::error::Kein Rechner kam durch. Website von Hand pruefen, danach den Lauf neu starten.")
+        return 1
+    print("::warning::Der Hoster bricht Verbindungen dieses Rechners ab. Der Lauf wechselt auf einen neuen.")
+    return 0
+
+
 # ── Ergebnis melden ─────────────────────────────────────────────────────────
 
 
@@ -525,6 +567,8 @@ def log_check(name: str, ok: bool, durations: dict[str, int], form: str = "") ->
 def main(argv: list[str]) -> int:
     if "--self-test" in argv:
         return self_test()
+    if "--erreichbar" in argv:
+        return report_reachability(dict(os.environ))
 
     cfg = load_config(dict(os.environ))
     run_id = make_run_id()
@@ -666,6 +710,32 @@ def self_test() -> int:
         check(stop.code == 2, "Fehlende Pflichtwerte beenden mit Exit-Code 2")
     cfg = load_config({"HU_MONITOR_TOKEN": "t", "MONITOR_IMAP_USER": "u", "MONITOR_IMAP_PASSWORD": "p", "MONITOR_SITE_URL": "https://example.test/"})
     check(cfg.site_url == "https://example.test" and cfg.imap_folders == ["INBOX", "Monitor"] and cfg.mail_timeout_s == 600, "Standardwerte")
+
+    # Erreichbarkeit: Nur abgebrochene Verbindungen zaehlen als nicht erreichbar.
+    original = urllib.request.urlopen
+    calls: list[int] = []
+
+    def fake_urlopen(outcomes: list):
+        def opener(*_args, **_kwargs):
+            calls.append(1)
+            outcome = outcomes.pop(0)
+            if isinstance(outcome, Exception):
+                raise outcome
+            return contextlib.nullcontext()
+        return opener
+
+    try:
+        dropped = http.client.RemoteDisconnected("weg")
+        for outcomes, expected, tries, label in (
+            ([dropped, dropped, dropped], False, 3, "Drei Abbrueche: nicht erreichbar"),
+            ([dropped, None], True, 2, "Antwort im zweiten Versuch: erreichbar"),
+            ([urllib.error.HTTPError("u", 503, "x", {}, None)], True, 1, "HTTP 503 ist ein Befund der Website, kein Abbruch"),
+        ):
+            calls.clear()
+            urllib.request.urlopen = fake_urlopen(list(outcomes))
+            check(site_reachable("https://example.test/", pause_s=0) is expected and len(calls) == tries, label)
+    finally:
+        urllib.request.urlopen = original
 
     print(f"{'FEHLER' if failures else 'OK'}: Selbsttest {'fehlgeschlagen' if failures else 'bestanden'}")
     return 1 if failures else 0

@@ -170,56 +170,38 @@ function nexus_get_crm_opportunities_awaiting_response( $now ) {
  */
 function nexus_build_crm_response_reminder_mail( $due, $now ) {
 	$source_labels = function_exists( 'nexus_get_crm_contact_source_labels' ) ? nexus_get_crm_contact_source_labels() : [];
-	$rows          = '';
+	$blocks        = [];
 
 	foreach ( $due as $opportunity ) {
-		$overdue = (int) $now > (int) $opportunity['deadline'];
-		$source  = (string) ( $source_labels[ $opportunity['source'] ] ?? $opportunity['source'] );
-		$details = array_filter(
-			[
-				'' !== $source ? $source : '',
-				(string) $opportunity['service'],
-				nexus_get_crm_sales_stage_label( (string) $opportunity['stage'] ),
-			]
-		);
+		$source = (string) ( $source_labels[ $opportunity['source'] ] ?? $opportunity['source'] );
 
-		$rows .= sprintf(
-			'<tr><td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-				<div style="font-size:15px; font-weight:600; color:#f7f3ee; margin-bottom:6px;">%1$s</div>
-				<div style="font-size:14px; line-height:1.8; color:#c5ced7;">%2$s<br><strong style="color:#f7f3ee;">Frist:</strong> %3$s%4$s<br><a href="%5$s" style="color:#f7f3ee;">In der Pipeline öffnen</a></div>
-			</td></tr>',
-			esc_html( (string) $opportunity['title'] ),
-			esc_html( implode( ' · ', $details ) ),
-			esc_html( (string) $opportunity['deadline_human'] ),
-			$overdue ? ' <strong style="color:#f0a071;">(abgelaufen)</strong>' : '',
-			esc_url( nexus_get_crm_sales_admin_url( [ 'opportunity' => (int) $opportunity['id'] ] ) )
-		);
+		$blocks[] = [
+			'art'    => 'daten',
+			'titel'  => (string) $opportunity['title'],
+			'zeilen' => [
+				'Frist'    => $opportunity['deadline_human'] . ( (int) $now > (int) $opportunity['deadline'] ? ' (abgelaufen)' : '' ),
+				'Quelle'   => $source,
+				'Leistung' => (string) $opportunity['service'],
+				'Stand'    => nexus_get_crm_sales_stage_label( (string) $opportunity['stage'] ),
+				'CRM'      => [ 'In der Pipeline öffnen', nexus_get_crm_sales_admin_url( [ 'opportunity' => (int) $opportunity['id'] ] ) ],
+			],
+		];
 	}
 
-	$count   = count( $due );
-	$subject = sprintf(
-		'[%s] Antwortfrist: %s',
-		wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
-		1 === $count ? '1 Anfrage wartet auf Rückmeldung' : $count . ' Anfragen warten auf Rückmeldung'
-	);
-	$content = '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px 0; border-collapse:separate; border-spacing:0 10px;">' . $rows . '</table>';
-	$intro   = sprintf(
-		'Zugesagt ist eine persönliche Antwort %s. Für diese Anfragen gibt es seit Eingang weder eine Mail aus dem CRM noch einen Statuswechsel.',
-		hu_response_promise( 'window' )
-	);
+	$count    = count( $due );
+	$subject  = 1 === $count ? 'Antwort fällig: 1 Anfrage wartet' : sprintf( 'Antwort fällig: %d Anfragen warten', $count );
+	$blocks[] = [ 'art' => 'klein', 'text' => 'Schon außerhalb des CRM beantwortet? Dann den Status in der Pipeline setzen. Jede Anfrage wird nur einmal gemeldet.' ];
 
-	$html = function_exists( 'nexus_get_contact_email_shell' )
-		? nexus_get_contact_email_shell(
-			[
-				'preheader' => 1 === $count ? 'Eine Anfrage wartet auf Rückmeldung.' : $count . ' Anfragen warten auf Rückmeldung.',
-				'eyebrow'   => 'Antwortfrist',
-				'headline'  => 1 === $count ? 'Eine Anfrage wartet auf Rückmeldung.' : $count . ' Anfragen warten auf Rückmeldung.',
-				'intro'     => $intro,
-				'content'   => $content,
-				'footer'    => 'Schon außerhalb des CRM beantwortet? Dann den Status in der Pipeline setzen; jede Anfrage wird nur einmal gemeldet.',
-			]
-		)
-		: $content;
+	$html = hu_mail(
+		[
+			'vorschau'   => implode( ', ', array_column( $due, 'title' ) ),
+			'kopf'       => 'Antwortfrist',
+			'stand'      => 'Antwort fällig',
+			'titel'      => 1 === $count ? 'Eine Anfrage wartet.' : $count . ' Anfragen warten.',
+			'einleitung' => 'Zugesagt ist eine Antwort ' . hu_response_promise( 'window' ) . '. Im CRM steht seit dem Eingang weder eine Mail noch ein neuer Status.',
+			'bausteine'  => $blocks,
+		]
+	);
 
 	return [
 		'subject' => $subject,

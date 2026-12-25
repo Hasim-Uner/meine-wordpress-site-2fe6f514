@@ -513,28 +513,6 @@ function nexus_get_inquiry_attribution_pairs( $attribution ) {
 }
 
 /**
- * Render attribution rows for an internal notification mail.
- *
- * @param array $attribution Sanitized attribution.
- * @return string Escaped HTML, or a plain "direct" note.
- */
-function nexus_get_inquiry_attribution_mail_rows( $attribution ) {
-	$pairs = nexus_get_inquiry_attribution_pairs( $attribution );
-
-	if ( empty( $pairs ) ) {
-		return esc_html( 'Keine Angaben (direkter Aufruf oder Browser ohne Sitzungsspeicher).' );
-	}
-
-	$rows = [];
-
-	foreach ( $pairs as $label => $value ) {
-		$rows[] = sprintf( '<strong style="color:#f7f3ee;">%1$s:</strong> %2$s', esc_html( $label ), esc_html( $value ) );
-	}
-
-	return implode( '<br>', $rows );
-}
-
-/**
  * Sync a public contact request into the shared CRM.
  *
  * @param array $payload Validated contact request payload.

@@ -101,7 +101,7 @@ const fixtures = {
   marketcheck: { ...fahrplan, scripts: ['fahrplan.js', 'fahrplan-marktcheck.js'], html: formOf(pageHtml('render-page.php', 'solar', 'page-solar-waermepumpen-leadgenerierung.php')) },
   blog: {
     scripts: ['blog-notify.js'], form: '[data-blog-notify-form]', feedback: '[data-blog-notify-feedback]', success: '[data-blog-notify-feedback]', button: 'button[type="submit"]',
-    html: `<form data-blog-notify-form><input name="email" type="email"><input name="nonce" value="fixture-nonce" hidden>
+    html: `<form data-blog-notify-form novalidate><input name="email" type="email" required><input name="nonce" value="fixture-nonce" hidden>
       <button type="submit">Neue Artikel erhalten</button><div data-blog-notify-feedback role="status"></div></form>`,
   },
 };
@@ -227,6 +227,20 @@ async function openContact(page, kind, url) {
 
 const gbpLandingPath = '/wordpress-agentur-hannover/?utm_source=google&utm_medium=organic&utm_campaign=google_business_profile';
 const contactUrl = 'https://example.test/kontakt/';
+
+test('blog sends nothing while the address is missing or malformed', async ({ page }) => {
+  const fixture = await setup(page, 'blog', { filled: false });
+  const email = page.locator('[name="email"]');
+  for (const value of ['', 'keine-adresse']) {
+    await email.fill(value);
+    await page.click(fixture.button);
+    await expect(email).toBeFocused();
+    await expect(page.locator(fixture.button)).toBeEnabled();
+    expect(await page.evaluate(() => window.requests.length)).toBe(0);
+  }
+  await email.fill('fixture@example.test');
+  await submit(page, fixture);
+});
 
 test('contact reads origin fields only on submit and keeps attribution out of storage', async ({ page, context }) => {
   const url = contactUrl + '?type=project&focus=tracking&utm_source=linkedin&utm_medium=organic&utm_campaign=hannover';
@@ -753,8 +767,8 @@ test('a budget below the fixed price gets honest advice instead of a rejection',
   expect(log.payloads[0].budget).toBe(klein[0]);
   expect(log.payloads[0].message).toContain('Wunsch: ' + plan[focus].statt.wunsch);
   // The internal reading aid stays in the notification, never in the confirmation.
-  expect(log.results[0].mails[0].body).toContain('Einordnung:');
-  expect(log.results[0].mails[1].body).not.toContain('Einordnung:');
+  expect(log.results[0].mails[0].body).toMatch(/>Einordnung</);
+  expect(log.results[0].mails[1].body).not.toContain('Einordnung');
 });
 
 test('advice accepted for one project never travels to another', async ({ page }) => {

@@ -198,38 +198,37 @@ function hu_calcom_send_notification( array $booking, int $contact_id, string $h
 	if ( ! $recipient || ! is_email( $recipient ) ) {
 		return false;
 	}
-	$box = static function ( string $label, string $html ): string {
-		return '<tr><td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">'
-			. '<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">' . esc_html( $label ) . '</div>'
-			. '<div style="font-size:14px; line-height:1.8; color:#c5ced7;">' . $html . '</div></td></tr>';
-	};
-	$who = esc_html( '' !== $booking['name'] ? $booking['name'] : '–' ) . '<br>' . esc_html( $booking['email'] );
-	$frame = esc_html( hu_calcom_when( $booking ) ) . ( '' !== $booking['title'] ? '<br>' . esc_html( $booking['title'] ) : '' )
-		. ( '' !== $booking['timezone'] ? '<br>' . esc_html( 'Zeitzone des Gastes: ' . $booking['timezone'] ) : '' );
-	$origin = esc_html( hu_calcom_source_label( $booking['source'] ) ) . ( '' !== $booking['page'] ? '<br>' . esc_html( home_url( $booking['page'] ) ) : '' );
-	$rows   = $box( 'Wer', $who ) . $box( 'Wann', $frame ) . $box( 'Woher', $origin ) . $box( 'Vorgeschichte', esc_html( $history ) );
-	if ( '' !== $booking['notes'] ) {
-		$rows .= $box( 'Notiz des Besuchers', nl2br( esc_html( $booking['notes'] ) ) );
-	}
-	if ( '' !== $booking['reason'] ) {
-		$rows .= $box( 'Absagegrund', nl2br( esc_html( $booking['reason'] ) ) );
-	}
-	$crm   = $contact_id > 0
-		? '<a href="' . esc_url( admin_url( 'post.php?post=' . $contact_id . '&action=edit' ) ) . '" style="color:#f7f3ee;">Im CRM öffnen</a>'
-		: 'Nicht im CRM gespeichert – bitte manuell anlegen.';
-	$rows .= $box( 'CRM', wp_kses( $crm, [ 'a' => [ 'href' => true, 'style' => true ] ] ) );
-	$content = '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px 0; border-collapse:separate; border-spacing:0 10px;">' . $rows . '</table>';
-
-	$args = [
-		'preheader' => $booking['label'] . ': ' . hu_calcom_when( $booking ),
-		'eyebrow'   => 'Termin',
-		'headline'  => $booking['label'] . '.',
-		'intro'     => ( '' !== $booking['name'] ? $booking['name'] : $booking['email'] ) . ' · ' . hu_calcom_when( $booking ),
-		'content'   => $content,
-		'footer'    => 'Antwort direkt auf diese Mail geht an den Gast.',
+	$who    = '' !== $booking['name'] ? $booking['name'] : $booking['email'];
+	$blocks = [
+		[
+			'art'    => 'daten',
+			'zeilen' => [
+				'Wann'          => hu_calcom_when( $booking ),
+				'Termin'        => $booking['title'],
+				'Zeitzone'      => 'Europe/Berlin' !== $booking['timezone'] ? $booking['timezone'] : '',
+				'E-Mail'        => [ $booking['email'], 'mailto:' . $booking['email'] ],
+				'Quelle'        => hu_calcom_source_label( $booking['source'] ),
+				'Seite'         => '' !== $booking['page'] ? [ $booking['page'], home_url( $booking['page'] ) ] : '',
+				'Vorgeschichte' => $history,
+			],
+		],
 	];
-	$html    = function_exists( 'nexus_get_transactional_email_shell' ) ? nexus_get_transactional_email_shell( $args ) : '<h1>' . esc_html( $args['headline'] ) . '</h1>' . $content;
-	$subject = sprintf( '[Termin] %s — %s · %s', $booking['label'], '' !== $booking['name'] ? $booking['name'] : $booking['email'], wp_date( 'd.m. H:i', $booking['start'] ) );
+	foreach ( [ 'Notiz des Besuchers' => $booking['notes'], 'Absagegrund' => $booking['reason'] ] as $title => $text ) {
+		if ( '' !== $text ) {
+			$blocks[] = [ 'art' => 'text', 'titel' => $title, 'text' => $text ];
+		}
+	}
+
+	$html    = hu_mail(
+		[
+			'vorschau'  => hu_calcom_when( $booking ),
+			'kopf'      => 'Termin',
+			'stand'     => $booking['label'],
+			'titel'     => $who,
+			'bausteine' => array_merge( $blocks, hu_mail_wege( $booking['email'], 'Unser Termin', $contact_id ) ),
+		]
+	);
+	$subject = sprintf( '%1$s: %2$s, %3$s Uhr', $booking['label'], $who, wp_date( 'd.m. H:i', $booking['start'] ) );
 	$headers = [ 'Reply-To: ' . $booking['email'] ];
 	if ( function_exists( 'nexus_append_mail_tags_header' ) ) {
 		$headers = nexus_append_mail_tags_header( $headers, [ HU_CALCOM_SOURCE, 'internal_notification' ] );
