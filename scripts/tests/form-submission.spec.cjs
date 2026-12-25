@@ -753,8 +753,8 @@ test('a budget below the fixed price gets honest advice instead of a rejection',
   expect(log.payloads[0].budget).toBe(klein[0]);
   expect(log.payloads[0].message).toContain('Wunsch: ' + plan[focus].statt.wunsch);
   // The internal reading aid stays in the notification, never in the confirmation.
-  expect(log.results[0].mails[0].body).toContain('Einordnung:');
-  expect(log.results[0].mails[1].body).not.toContain('Einordnung:');
+  expect(log.results[0].mails[0].body).toMatch(/>Einordnung</);
+  expect(log.results[0].mails[1].body).not.toContain('Einordnung');
 });
 
 test('advice accepted for one project never travels to another', async ({ page }) => {
