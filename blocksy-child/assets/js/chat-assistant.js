@@ -213,18 +213,20 @@ const renderMarkdown = (target, source) => {
 
 /**
  * Suggested replies travel as the last line of an answer:
- * "Antworten: Neubau | Relaunch". The visitor sees buttons, never the line.
+ * "Antworten: Neubau | Relaunch". The visitor sees buttons, never the line,
+ * also when the model wraps it in code or bold marks.
  */
 const REPLY_MARK = 'Antworten:';
 const splitReplies = (source) => {
 	const cut = source.lastIndexOf('\n') + 1;
-	const last = source.slice(cut).trim();
+	const raw = source.slice(cut).trim();
+	const last = raw.replace(/[`*]/g, '').trim();
 	if (last.startsWith(REPLY_MARK)) {
 		const replies = last.slice(REPLY_MARK.length).split('|').map((part) => part.trim()).filter((part) => part && part.length <= 48).slice(0, 3);
 		return { text: source.slice(0, cut).trimEnd(), replies: replies.length > 1 ? replies : [] };
 	}
 	// The mark is still arriving: hold the fragment back instead of flashing it.
-	if (cut && last && REPLY_MARK.startsWith(last)) return { text: source.slice(0, cut).trimEnd(), replies: [] };
+	if (cut && raw && REPLY_MARK.startsWith(last)) return { text: source.slice(0, cut).trimEnd(), replies: [] };
 	return { text: source, replies: [] };
 };
 

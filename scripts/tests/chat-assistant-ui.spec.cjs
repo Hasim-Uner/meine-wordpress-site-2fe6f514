@@ -222,6 +222,16 @@ test('suggested replies become buttons, never visible text, and send the tapped 
   await expect(answers.getByRole('button')).toHaveCount(2);
 });
 
+for (const line of ['`Antworten: Neubau | Relaunch`', '**Antworten:** Neubau | Relaunch']) {
+  test(`suggested replies survive markup: ${line}`, async ({ page }) => {
+    await setup(page, { body: reply('Geht es um einen Neubau?\n\n') + reply(line) });
+    await page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ }).click();
+    await page.getByRole('button', { name: 'Was kostet das?' }).click();
+    await expect(page.getByRole('group', { name: 'Antwortvorschläge' }).getByRole('button')).toHaveText(['Neubau', 'Relaunch']);
+    await expect(page.locator('.hu-chat__msg--assistant')).toHaveText('Geht es um einen Neubau?');
+  });
+}
+
 test('enquiry card starts at its first field, sends the edited text and ends in a confirmation', async ({ page }) => {
   const card = { name: 'anfrage_uebergeben', input: { name: 'Petra Muster', email: 'petra@example.invalid', firma: '', weg: 'projekt', zusammenfassung: 'Relaunch mit acht Seiten.' } };
   const { requests } = await setup(page, { body: `${reply('Bitte prüfen.\nAntworten: A | B')}event: tool\ndata: ${JSON.stringify(card)}\n\n` });
