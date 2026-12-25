@@ -206,6 +206,16 @@ Zuordnung und Live-Prüfung: `docs/decisions/asset-system-retirement.md`.
 **Intern:** Das Kundenportal (`template-portal.php`) zeigt hinterlegte Daten;
 `/startseite-wow/` ist eine `noindex`-Testroute.
 
+## Linkseite
+
+**Linkseite** `/links/` für das Instagram-Profil (Live-Prüfung ausstehend).
+Virtuelle Route aus `inc/links-page.php`, eigenständiges Dokument
+`template-links.php` ohne Theme-Rahmen, Messung und Cookies, `noindex, follow`,
+nicht im Menü und nicht in der Sitemap. Dokus (YouTube, TikTok) stehen vorn,
+die Websites abgesetzt darunter. Den neuesten Film und alle Ziele pflegt
+`hu_links_page_film()` und `hu_links_page_targets()`. Prüfung:
+`php scripts/tests/links-page.php`.
+
 ## Event-Vorschau
 
 **Event-Vorschau** (im Theme vorbereitet, Live-Prüfung ausstehend). Auf

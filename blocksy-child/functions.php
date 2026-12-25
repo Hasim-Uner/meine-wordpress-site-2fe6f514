@@ -82,6 +82,7 @@ $modules = [
 	'enqueue.php',        // CSS/JS Asset-Management
 	'weg.php',            // Streckenplan und Leselinie der Verkaufsseiten
 	'event-demo.php',     // Geschützte Event-Vorschau ohne Editor-Seite
+	'links-page.php',     // Verteilerseite /links/ für das Instagram-Profil
 	'homepage-wow.php',   // Noindex-Testseite fuer visuelle Homepage-Variante
 	'seo-meta.php',       // OG Tags, Canonical, Indexierungssteuerung
 	'sitemap.php',        // Native Sitemap: Legacy-Redirect, noindex-Ausschluss, keine Users-Sitemap
