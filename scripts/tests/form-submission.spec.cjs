@@ -918,7 +918,7 @@ for (const kind of ['contact', 'assessment', 'sst', 'whitelabel', 'marketcheck']
   test(`${kind} stays inside its card at every width`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await setup(page, kind, { filled: false });
-    await page.addStyleTag({ content: '*,*::before,*::after{box-sizing:border-box}body{margin:0;padding:0 16px}' });
+    await page.addStyleTag({ content: '*,*::before,*::after{box-sizing:border-box}body{margin:0;padding:0 16px}a{color:inherit}' }); // Links take their colour from the page.
     for (const file of ['system.css', 'fahrplan.css']) await page.addStyleTag({ path: css(file) });
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
