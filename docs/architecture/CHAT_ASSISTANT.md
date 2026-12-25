@@ -17,17 +17,22 @@ Alle übrigen Konstanten und Prüfungen gelten unverändert (Abschnitt
 
 ## Oberfläche
 
-- `facade.php` liefert wieder ein rundes schwarzes Chat-Symbol unten rechts,
-  ohne sichtbare Beschriftung und ohne kleine Hinweisbox. Es sitzt etwas tiefer
-  (`--s1` statt `--s2` Abstand unten), weiterhin über Sticky-CTA und Safe Area.
-  Ohne JavaScript bleibt es verborgen. Hover und Fokus können die Oberfläche
-  vorladen, lösen aber keine KI-Anfrage aus.
-- **Auslöser:** Der runde Knopf und der Einstieg „Argos fragen“ in der
+- `facade.php` liefert unten rechts den schwarzen Knopf mit Argos-Zeichen
+  (Sprechblase mit zwei Augen) und der Begrüßungsfrage der Seite, darunter
+  „Argos fragen, KI-Assistent“ (Haşims Wahl vom 25.12.2026, ersetzt den Knopf
+  ohne Beschriftung). Die Frage steht eine Bildschirmhöhe lang und noch einmal
+  im letzten Drittel, sonst bleibt das runde Zeichen (`.is-compact`). Liegt
+  unter der Frage etwas Tippbares, schrumpft der Knopf; liegt es auf dem Handy
+  unter dem Zeichen, tritt er ganz zurück (`.is-yielding`). Hover und
+  Tastaturfokus zeigen die Frage wieder. Die Augen blinzeln zweimal, bei
+  reduzierter Bewegung nie. Ohne JavaScript bleibt der Knopf verborgen. Hover
+  und Fokus laden die Oberfläche vor, lösen aber keine KI-Anfrage aus.
+- **Auslöser:** Der Knopf und der Einstieg „Argos fragen“ in der
   Kontaktzeile des Footers (`[data-hu-chat-open]`, ein echter Link aufs
   Kontaktformular, per Skript zum Chat erweitert) öffnen das Fenster. Es gibt
   kein automatisches Aufklappen mehr (seit 2026-10-31): Das Fenster verdeckte
   am Fuss die Verzeichnislinks. Solange der Footer sichtbar ist, tritt der
-  runde Knopf zurück (`.is-docked`, per IntersectionObserver); ohne Observer
+  Knopf zurück (`.is-docked`, per IntersectionObserver); ohne Observer
   bleibt er sichtbar. Beim Schließen kehrt der Fokus zum auslösenden Element
   zurück.
 - **Gestaltung:** ARGOS, neutrales Schwarz ohne Braunanteil (`.tafel--chat`),
@@ -107,8 +112,9 @@ Nach sichtbarem Text folgt nie ein zweites Modell. Der IAM-Benutzer braucht
 Foundation-Model-Ressourcen in den EU-Zielregionen. Abgelehnte Aufrufe (4xx)
 kosten nichts und werden nicht berechnet.
 
-Das Ereignis `done` nennt `modell` (`haupt` oder `basis`) und die Tokenzahlen
-der Antwort, damit sich Modell, Wartezeit und Kosten ohne Adminzugang prüfen
+Das Ereignis `done` nennt `modell` (`haupt` oder `basis`), den HTTP-Status einer
+laufenden Ablehnung durch AWS (`ablehnung`, sonst `0`) und die Tokenzahlen der
+Antwort, damit sich Modell, Wartezeit und Kosten ohne Adminzugang prüfen
 lassen. Gesprächsinhalte stehen nicht darin.
 
 ## Nachdenken vor der Antwort

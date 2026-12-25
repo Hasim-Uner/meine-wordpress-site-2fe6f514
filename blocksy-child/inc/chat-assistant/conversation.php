@@ -402,7 +402,7 @@ function hu_chat_conversation_serve( $served, $response, $request, $server ) {
 	try {
 		$model = hu_chat_conversation_run( $lead, $job['lead']['body'] ?? '', $client, $job['body'], $emit, [ $writer, 'tick' ] );
 		$used  = 'haupt' === $model ? $lead->attempts : $client->attempts;
-		$writer->emit( 'done', [ 'modell' => $model, 'tokens' => hu_chat_usage_summary( $used ) ] );
+		$writer->emit( 'done', [ 'modell' => $model, 'ablehnung' => (int) get_transient( HU_CHAT_LEAD_PAUSE ), 'tokens' => hu_chat_usage_summary( $used ) ] );
 	} catch ( Throwable $error ) {
 		hu_chat_conversation_log_failure();
 		$writer->emit( 'error', [ 'text' => hu_chat_unavailable_text() ] );
