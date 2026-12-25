@@ -282,7 +282,12 @@ function hu_chat_conversation_prepare( WP_REST_Request $request ) {
 	$thinking    = hu_chat_thinking_settings( hu_chat_thinking_value() );
 	$body        = hu_chat_conversation_body( $messages, hu_chat_normalize_page( $data['page'] ?? '/' ), $system, $thinking );
 	$config      = hu_chat_config();
-	$reservation = hu_chat_budget_reserve( $config, strlen( $body ), hu_chat_max_tokens( $thinking ) );
+	$lead        = hu_chat_lead_job( $config, $messages, hu_chat_normalize_page( $data['page'] ?? '/' ), $system );
+	$reservation = hu_chat_budget_reserve( $config, strlen( $body ), hu_chat_max_tokens( $thinking ), $lead );
+	if ( false === $reservation && null !== $lead ) {
+		$lead        = null;
+		$reservation = hu_chat_budget_reserve( $config, strlen( $body ), hu_chat_max_tokens( $thinking ) );
+	}
 	if ( false === $reservation ) {
 		return new WP_Error( 'chat_budget', 'Der Assistent macht für diesen Monat Pause. Schreiben Sie bitte direkt an ' . hu_get_contact_email() . '.', [ 'status' => 429 ] );
 	}
@@ -291,8 +296,60 @@ function hu_chat_conversation_prepare( WP_REST_Request $request ) {
 		return new WP_Error( 'chat_rate_limited', 'Das waren viele Nachrichten in kurzer Zeit. Bitte in einer Stunde weiterschreiben oder direkt an ' . hu_get_contact_email() . '.', [ 'status' => 429 ] );
 	}
 	// Body and reservation stay server-side; the REST object carries a marker only.
-	$GLOBALS['hu_chat_conversation'] = [ 'body' => $body, 'reservation' => $reservation ];
+	$GLOBALS['hu_chat_conversation'] = [ 'body' => $body, 'reservation' => $reservation, 'lead' => $lead ];
 	return new WP_REST_Response( [ 'hu_chat_conversation' => true ], 200 );
+}
+
+/**
+ * Request for the lead model, or null when only the base model answers.
+ *
+ * @return array{config: array<string, mixed>, body: string, bytes: int, max_tokens: int}|null
+ */
+function hu_chat_lead_job( array $config, array $messages, string $page, string $system ): ?array {
+	$lead = hu_chat_lead_config( $config );
+	if ( null === $lead ) {
+		return null;
+	}
+	$thinking = hu_chat_thinking_settings( HU_CHAT_LEAD_MODEL['effort'] );
+	$body     = hu_chat_conversation_body( $messages, $page, $system, $thinking );
+	return [ 'config' => $lead, 'body' => $body, 'bytes' => strlen( $body ), 'max_tokens' => hu_chat_max_tokens( $thinking ) ];
+}
+
+/**
+ * Lead model first, base model only while the visitor has not seen any text.
+ *
+ * @return string `haupt` or `basis`.
+ */
+function hu_chat_conversation_run( ?HU_Chat_Bedrock_Client $lead, string $lead_body, HU_Chat_Bedrock_Client $base, string $body, callable $emit, ?callable $tick = null ): string {
+	if ( null !== $lead ) {
+		try {
+			$lead->invoke_stream( $lead_body, $emit, $tick );
+			return 'haupt';
+		} catch ( HU_Chat_Bedrock_Rejected $error ) {
+			// Missing access or an unknown profile will not heal within the next message.
+			error_log( '[hu-chat] lead_model_rejected_' . (int) $error->getCode() );
+			set_transient( HU_CHAT_LEAD_PAUSE, (int) $error->getCode(), 429 === $error->getCode() ? MINUTE_IN_SECONDS : 15 * MINUTE_IN_SECONDS );
+		} catch ( RuntimeException $error ) {
+			if ( 'chat_partial_stream' === $error->getMessage() ) {
+				throw $error;
+			}
+			error_log( '[hu-chat] lead_model_failed' );
+		}
+	}
+	$base->invoke( $body, $emit, $tick );
+	return 'basis';
+}
+
+/** Token counts of the answered attempt, for checks from outside; no content. */
+function hu_chat_usage_summary( array $attempts ): array {
+	$usage = end( $attempts );
+	$usage = is_array( $usage ) ? $usage : [];
+	return [
+		'ein'           => (int) ( $usage['input_tokens'] ?? 0 ),
+		'aus'           => (int) ( $usage['output_tokens'] ?? 0 ),
+		'cache_neu'     => (int) ( $usage['cache_creation_input_tokens'] ?? 0 ),
+		'cache_gelesen' => (int) ( $usage['cache_read_input_tokens'] ?? 0 ),
+	];
 }
 
 /** Constant error category only; never the exception text or any message. */
@@ -341,15 +398,17 @@ function hu_chat_conversation_serve( $served, $response, $request, $server ) {
 	$writer = new HU_Chat_SSE_Writer( hu_chat_flush_pad() );
 	$emit   = hu_chat_conversation_emitter( $writer );
 	$client = new HU_Chat_Bedrock_Client( $config );
+	$lead   = isset( $job['lead'] ) ? new HU_Chat_Bedrock_Client( $job['lead']['config'] ) : null;
 	try {
-		$client->invoke( $job['body'], $emit, [ $writer, 'tick' ] );
-		$writer->emit( 'done', [] );
+		$model = hu_chat_conversation_run( $lead, $job['lead']['body'] ?? '', $client, $job['body'], $emit, [ $writer, 'tick' ] );
+		$used  = 'haupt' === $model ? $lead->attempts : $client->attempts;
+		$writer->emit( 'done', [ 'modell' => $model, 'tokens' => hu_chat_usage_summary( $used ) ] );
 	} catch ( Throwable $error ) {
 		hu_chat_conversation_log_failure();
 		$writer->emit( 'error', [ 'text' => hu_chat_unavailable_text() ] );
 	} finally {
 		$writer->finish();
-		hu_chat_spike_settle( $job['reservation'], $client->attempts, $config['prices'] );
+		hu_chat_spike_settle( $job['reservation'], $client->attempts, $config['prices'], $lead ? $lead->attempts : [], $lead ? HU_CHAT_LEAD_MODEL['prices'] : [] );
 	}
 	return true;
 }

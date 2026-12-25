@@ -2,6 +2,8 @@
 /** Hermetic tests for conversation, tool, handover and knowledge. No WordPress boot, no network. */
 define( 'ABSPATH', __DIR__ . '/' );
 define( 'HOUR_IN_SECONDS', 3600 );
+define( 'MINUTE_IN_SECONDS', 60 );
+define( 'DAY_IN_SECONDS', 86400 );
 $root = dirname( __DIR__, 2 );
 function add_action( ...$args ) {}
 function add_filter( ...$args ) {}
@@ -14,6 +16,25 @@ function home_url( $path = '/' ) { return 'https://example.test' . $path; }
 function wp_parse_url( $url, $component = -1 ) { return parse_url( $url, $component ); }
 function hu_get_contact_email() { return 'kontakt@example.test'; }
 function nexus_get_mail_runtime_value( $keys, $default = '' ) { return $default; }
+$store = [ 'options' => [], 'transients' => [] ];
+function get_option( $key, $default = false ) { return $GLOBALS['store']['options'][ $key ] ?? $default; }
+function add_option( $key, $value ) { $GLOBALS['store']['options'][ $key ] ??= $value; }
+function get_transient( $key ) { return $GLOBALS['store']['transients'][ $key ] ?? false; }
+function set_transient( $key, $value, $ttl ) { $GLOBALS['store']['transients'][ $key ] = $value; }
+function wp_cache_delete( ...$args ) {}
+class Chat_Conversation_DB {
+	public string $options = 'wp_options';
+	public array $args = [];
+	public function prepare( $sql, ...$args ) { $this->args = $args; return $sql; }
+	public function query( $sql ) {
+		[ $amount, $key ] = $this->args;
+		$value = (int) ( $GLOBALS['store']['options'][ $key ] ?? 0 );
+		if ( isset( $this->args[2] ) && $value > $this->args[2] ) return 0;
+		$GLOBALS['store']['options'][ $key ] = str_contains( $sql, 'GREATEST' ) ? max( 0, $value - $amount ) : $value + $amount;
+		return 1;
+	}
+}
+$wpdb = new Chat_Conversation_DB();
 class WP_Error {
 	public function __construct( public $code = '', public $message = '', public $data = [] ) {}
 	public function get_error_message() { return $this->message; }
@@ -187,5 +208,63 @@ $config = [ 'mode' => 'live', 'access_key' => 'AKID', 'secret_key' => 'SECRET', 
 check( hu_chat_public_config_valid( $config ) && ! hu_chat_config_valid( $config ), 'live valid for assistant, not for the probe' );
 check( ! hu_chat_public_config_valid( [ 'mode' => 'off' ] + $config ), 'off disables the assistant' );
 check( ! hu_chat_public_config_valid( [ 'region' => 'us-east-1' ] + $config ), 'region stays Frankfurt' );
+
+// Lead model: EU profile, medium effort, adaptive thinking; base model behind it.
+$lead = hu_chat_lead_config( $config );
+check( is_array( $lead ) && hu_chat_public_config_valid( $lead ) && str_starts_with( $lead['model'], 'eu.anthropic.' ), 'lead model is an EU profile with complete prices' );
+$job  = hu_chat_lead_job( $config, $ok, '/', 'SYSTEM' );
+$sent = json_decode( $job['body'], true );
+check( 'adaptive' === $sent['thinking']['type'] && 'medium' === $sent['output_config']['effort'] && ! isset( $sent['thinking']['budget_tokens'] ), 'lead model thinks at medium effort' );
+$cap = 20 * 1000000;
+$store['transients'][ hu_chat_lead_day_key() ] = (int) ( $cap * HU_CHAT_LEAD_DAY_SHARE );
+check( null === hu_chat_lead_config( $config ), 'daily share hands over to the base model' );
+$store['transients'] = [];
+$store['options'][ 'hu_chat_cost_' . gmdate( 'Ym' ) ] = (int) ( $cap * HU_CHAT_LEAD_MONTH_SHARE );
+check( null === hu_chat_lead_config( $config ), 'monthly share keeps the rest for the base model' );
+$store['options'] = [ HU_CHAT_LEAD_OPTION => '0' ];
+check( null === hu_chat_lead_config( $config ), 'switched off in the admin page' );
+$store['options'] = [];
+
+$answer = static fn( string $text ) => static function ( $body, $is_stream ) use ( $text ) {
+	if ( $is_stream ) throw new RuntimeException( 'no stream' );
+	return json_encode( [ 'usage' => [ 'input_tokens' => 1, 'output_tokens' => 1 ], 'content' => [ [ 'type' => 'text', 'text' => $text ] ] ] );
+};
+$refuses = new HU_Chat_Bedrock_Client( [], static function () { throw new HU_Chat_Bedrock_Rejected( 'x', 403 ); } );
+$base    = new HU_Chat_Bedrock_Client( [], $answer( 'Basis' ) );
+$events  = [];
+check( 'basis' === hu_chat_conversation_run( $refuses, '{}', $base, '{}', $emit ) && 'Basis' === end( $events )[1]['text'], 'base model answers when the lead model is refused' );
+check( [ [] ] === $refuses->attempts && null === hu_chat_lead_config( $config ), 'a refused call costs nothing and pauses the lead model' );
+$store['transients'] = [];
+
+$frame   = static function ( array $event ): string {
+	$payload = json_encode( [ 'bytes' => base64_encode( json_encode( $event ) ) ] );
+	$headers = '';
+	foreach ( [ ':message-type' => 'event', ':event-type' => 'chunk' ] as $name => $value ) {
+		$headers .= chr( strlen( $name ) ) . $name . chr( 7 ) . pack( 'n', strlen( $value ) ) . $value;
+	}
+	$prelude = pack( 'NN', 16 + strlen( $headers ) + strlen( $payload ), strlen( $headers ) );
+	$message = $prelude . pack( 'N', crc32( $prelude ) ) . $headers . $payload;
+	return $message . pack( 'N', crc32( $message ) );
+};
+$start   = $frame( [ 'type' => 'message_start', 'message' => [ 'usage' => [ 'input_tokens' => 10, 'cache_read_input_tokens' => 1000 ] ] ] );
+$text    = $frame( [ 'type' => 'content_block_delta', 'index' => 0, 'delta' => [ 'type' => 'text_delta', 'text' => 'Haupt' ] ] );
+$end     = $frame( [ 'type' => 'message_delta', 'usage' => [ 'output_tokens' => 5 ] ] ) . $frame( [ 'type' => 'message_stop' ] );
+$speaks  = new HU_Chat_Bedrock_Client( [], static function ( $body, $is_stream, $consume ) use ( $start, $text, $end ) { $consume( $start . $text . $end ); return ''; } );
+$unused  = new HU_Chat_Bedrock_Client( [], $answer( 'Basis' ) );
+check( 'haupt' === hu_chat_conversation_run( $speaks, '{}', $unused, '{}', $emit ) && [] === $unused->attempts, 'base model stays silent when the lead model answers' );
+check( [ 'ein' => 10, 'aus' => 5, 'cache_neu' => 0, 'cache_gelesen' => 1000 ] === hu_chat_usage_summary( $speaks->attempts ), 'usage summary carries counts only' );
+$silent  = new HU_Chat_Bedrock_Client( [], static function ( $body, $is_stream, $consume ) use ( $start, $end ) { $consume( $start . $end ); return ''; } );
+check( 'basis' === hu_chat_conversation_run( $silent, '{}', new HU_Chat_Bedrock_Client( [], $answer( 'Basis' ) ), '{}', $emit ) && 5 === $silent->attempts[0]['output_tokens'], 'an empty answer falls back and is billed exactly' );
+$breaks  = new HU_Chat_Bedrock_Client( [], static function ( $body, $is_stream, $consume ) use ( $start, $text ) { $consume( $start . $text ); throw new RuntimeException( 'cut' ); } );
+$unused  = new HU_Chat_Bedrock_Client( [], $answer( 'Basis' ) );
+$thrown  = false;
+try { hu_chat_conversation_run( $breaks, '{}', $unused, '{}', $emit ); } catch ( RuntimeException $e ) { $thrown = true; }
+check( $thrown && [] === $unused->attempts, 'no second answer after visible text' );
+
+$store = [ 'options' => [], 'transients' => [] ];
+$reservation = hu_chat_budget_reserve( $config, 1000, 450, [ 'config' => $lead, 'bytes' => 1000, 'max_tokens' => 4546 ] );
+check( $reservation['amount'] === 2 * $reservation['one'] + $reservation['lead'] && $reservation['lead'] === (int) ceil( 2024 * 22 + 4546 * 22 ), 'reservation covers lead and base attempts' );
+hu_chat_spike_settle( $reservation, [], $config['prices'], $speaks->attempts, HU_CHAT_LEAD_MODEL['prices'] );
+check( 374 === $store['options'][ $reservation['key'] ] && 374 === $store['transients'][ hu_chat_lead_day_key() ], 'lead answer billed at lead prices, month and day' );
 
 echo "Chat conversation: $checks checks passed; no network used.\n";

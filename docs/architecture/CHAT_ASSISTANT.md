@@ -83,7 +83,37 @@ Terminlinks rendert das Fenster als Schaltfläche („Termin mit Haşim wählen�
 auch wenn das Modell sie fett setzt oder als nackte Adresse schreibt.
 `cal-embed.js` öffnet sie als Overlay und gibt `metadata[quelle]=chat` mit.
 
+## Beratungsmodell und Basismodell
+
+Claude Opus 5.5 antwortet zuerst, mit mittlerer Denkstufe (Haşims Wahl vom
+25.12.2026). Profil, Denkstufe und Preise stehen in `HU_CHAT_LEAD_MODEL`
+(`config.php`), weil die EU-Zusage der Datenschutzerklärung daran hängt: nur
+`eu.`-Profile. Opus 5.6 und Sonnet 5.6 gibt es bei Bedrock nur mit weltweiter
+Verarbeitung, Opus 5.6 zusätzlich mit bis zu 30 Tagen Speicherung bei AWS
+(Modellkarten, Stand 25.12.2026).
+
+Das Basismodell aus `wp-config.php` (Haiku) antwortet, wenn das Beratungsmodell
+
+- im Admin unter Werkzeuge → KI-Assistent abgeschaltet ist,
+- von AWS abgelehnt wird: Pause von 15 Minuten, bei HTTP 429 eine Minute;
+  die Adminseite zeigt den Status,
+- ausfällt oder nichts Sichtbares liefert,
+- 15 % des Monatsbudgets an einem Tag verbraucht hat oder der Monat insgesamt
+  bei 75 % steht. So legt Missbrauch an einem Tag den Chat nicht für den Rest
+  des Monats lahm.
+
+Nach sichtbarem Text folgt nie ein zweites Modell. Der IAM-Benutzer braucht
+`bedrock:InvokeModelWithResponseStream` auf dem Opus-Profil und dessen
+Foundation-Model-Ressourcen in den EU-Zielregionen. Abgelehnte Aufrufe (4xx)
+kosten nichts und werden nicht berechnet.
+
+Das Ereignis `done` nennt `modell` (`haupt` oder `basis`) und die Tokenzahlen
+der Antwort, damit sich Modell, Wartezeit und Kosten ohne Adminzugang prüfen
+lassen. Gesprächsinhalte stehen nicht darin.
+
 ## Nachdenken vor der Antwort
+
+Dieser Abschnitt gilt für das Basismodell.
 
 Schalter unter Werkzeuge → KI-Assistent: Aus, Normal (Standard), Gründlich.
 Bis Claude 4.5 wird daraus ein festes Budget (2048 bzw. 4096 Tokens), bei
@@ -117,7 +147,8 @@ gemeinsam wechseln.
 - Reihenfolge: Payload (die Bytezahl bestimmt die Reservierung), Systemprompt,
   Budget, Stundenlimit (30 je gesalzenem IP-Hash). Die Reservierung zählt jedes
   Request-Byte als höchstens ein Token zum höchsten Preis plus 450
-  Ausgabetokens, für Stream und Fallback zusammen.
+  Ausgabetokens, für Stream und Fallback zusammen, dazu ein Versuch des
+  Beratungsmodells zu dessen Preisen.
 - Bedrock-Body: Systemprompt mit `cache_control: ephemeral`, ein zweiter
   Systemblock mit der aktuellen Seite, Tool `anfrage_uebergeben`,
   `max_tokens` 450.
