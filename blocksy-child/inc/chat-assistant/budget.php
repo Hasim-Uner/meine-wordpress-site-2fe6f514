@@ -27,9 +27,14 @@ function hu_chat_count_started(): void {
 	wp_cache_delete( $key, 'options' );
 }
 
-/** Worst case of one attempt: every byte one token at the highest price, plus the output cap. */
+/**
+ * Estimated ceiling of one attempt: one token per 1.5 request bytes, billed at
+ * the dearer input price, plus the output cap. Settlement books the real usage.
+ * One token per byte at the output price held back several dollars per message,
+ * so a few visitors at once locked the chat for everyone.
+ */
 function hu_chat_attempt_ceiling( array $prices, int $request_bytes, int $max_tokens ): int {
-	return (int) ceil( ( $request_bytes + 1024 ) * max( array_map( 'floatval', $prices ) ) + $max_tokens * (float) $prices['output'] );
+	return (int) ceil( ( $request_bytes + 1024 ) / 1.5 * max( (float) $prices['input'], (float) $prices['cache_write'] ) + $max_tokens * (float) $prices['output'] );
 }
 
 /** @return array<string, mixed>|false */
@@ -58,8 +63,7 @@ function hu_chat_spike_reserve( array $config ) {
 }
 
 /**
- * Conversation reservation: every request byte is counted as at most one token
- * at the highest configured price, plus the output cap. Stream and fallback
+ * Conversation reservation from hu_chat_attempt_ceiling(). Stream and fallback
  * are covered together; settlement refunds the difference. `$lead` adds the
  * single attempt of the lead model (keys: config, bytes, max_tokens).
  *
