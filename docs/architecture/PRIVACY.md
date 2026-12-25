@@ -103,6 +103,16 @@ gelesen, verschiebt und löscht nichts. Mail-Inhalte und Zugangsdaten gelangen
 nicht ins Log. Das IMAP-Passwort und das Monitor-Geheimnis liegen als
 GitHub-Secrets; der Job läuft nur auf `main`.
 
+## Nutzungszähler des KI-Assistenten
+
+`hu_chat_count()` (`inc/chat-assistant/budget.php`) erhöht je begonnenem
+Gespräch und je abgeschickter Anfrage eine Monatssumme in `wp_options`
+(`hu_chat_gefragt_JJJJMM`, `hu_chat_angefragt_JJJJMM`). Gespeichert ist nur die
+Zahl: keine Seite, kein Zeitpunkt, keine Kennung, kein Inhalt. Der Browser
+sendet dafür nichts; gezählt wird die Nachricht, die ohnehin ankommt. Das Öffnen
+des Fensters ohne Frage wird deshalb nicht gezählt. Anzeige unter
+Werkzeuge → KI-Assistent.
+
 ## Anfrage- und Besuchsprotokoll
 
 `inc/inquiry-events.php` schreibt je erfolgreich verarbeiteter Anfrage eine

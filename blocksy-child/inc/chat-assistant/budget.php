@@ -14,6 +14,20 @@ function hu_chat_usage_cost( array $usage, array $prices ): int {
 	);
 }
 
+/** Counter key for this month: `gefragt` or `angefragt`. */
+function hu_chat_count_key( string $step ): string {
+	return 'hu_chat_' . $step . '_' . gmdate( 'Ym' );
+}
+
+/** Adds one to a monthly total. A bare number: no visitor, page, time or content. */
+function hu_chat_count( string $step ): void {
+	global $wpdb;
+	$key = hu_chat_count_key( $step );
+	add_option( $key, '0', '', false );
+	$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = CAST(option_value AS UNSIGNED) + %d WHERE option_name = %s", 1, $key ) );
+	wp_cache_delete( $key, 'options' );
+}
+
 /** Worst case of one attempt: every byte one token at the highest price, plus the output cap. */
 function hu_chat_attempt_ceiling( array $prices, int $request_bytes, int $max_tokens ): int {
 	return (int) ceil( ( $request_bytes + 1024 ) * max( array_map( 'floatval', $prices ) ) + $max_tokens * (float) $prices['output'] );

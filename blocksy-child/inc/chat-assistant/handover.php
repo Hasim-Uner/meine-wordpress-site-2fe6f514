@@ -236,6 +236,7 @@ function hu_chat_handle_handover( WP_REST_Request $request ) {
 	if ( ! $notified && function_exists( 'nexus_record_lead_notification_failure' ) ) {
 		nexus_record_lead_notification_failure( $contact_id, HU_CHAT_HANDOVER_SOURCE );
 	}
+	hu_chat_count( 'angefragt' );
 	if ( function_exists( 'hu_record_inquiry_event' ) ) {
 		hu_record_inquiry_event( 'chat', [ 'landing_page_url' => home_url( $lead['page'] ) ] );
 	}
