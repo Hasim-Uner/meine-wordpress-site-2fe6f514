@@ -11,7 +11,7 @@ Quellen und gehen bei Widerspruch vor. Dieses Repo ist öffentlich: keine Intern
 | Zugangsdaten, Schlüssel oder Kundendaten im Repo | Regel in `AGENTS.md`, eigener Blick auf den Diff |
 | Änderung auf `main` ohne grüne Prüfungen | GitHub: `main` nur über PR mit grünem `validate` |
 | Verlauf von `main` überschreiben oder löschen | GitHub-Regel „Protect main“ |
-| Anfragen gehen verloren | Formulartests je PR, montags echte Testanfrage über das Kontaktformular (`anfrage-monitor.yml`) |
+| Anfragen gehen verloren | Formulartests je PR, montags echte Testanfragen (`anfrage-monitor.yml`) |
 | Cookies, fremde Skripte, Pixel oder Analytics ohne ausdrücklichen Auftrag | Regel in `AGENTS.md`, Teilprüfung in den Browsertests |
 | Falsche Preise, erfundene Zahlen, gesperrte Aussagen | `canon-guard`, `canon-drift` und Preistests für bekannte Werte, sonst Regel |
 | Rechtstexte durch Agenten geändert | Regel in `AGENTS.md` |
