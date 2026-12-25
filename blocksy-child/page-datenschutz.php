@@ -133,8 +133,8 @@ while ( have_posts() ) :
 				</aside>
 
 				<div class="privacy-sections" id="datenschutz-inhalt">
-					<section class="privacy-section" aria-labelledby="privacy-controller">
-						<h2 id="privacy-controller">1. Verantwortlicher</h2>
+					<section class="privacy-section" data-legal-nr="01" aria-labelledby="privacy-controller">
+						<h2 id="privacy-controller">Verantwortlicher</h2>
 						<p>
 							Verantwortlich für die Datenverarbeitung auf dieser Website ist Haşim Üner,
 							Warschauer Str. 5, 30982 Pattensen, Deutschland.
@@ -143,8 +143,8 @@ while ( have_posts() ) :
 						</p>
 					</section>
 
-					<section class="privacy-section" aria-labelledby="privacy-cookies">
-						<h2 id="privacy-cookies">2. Cookies, Tracking und Browser-Speicher</h2>
+					<section class="privacy-section" data-legal-nr="02" aria-labelledby="privacy-cookies">
+						<h2 id="privacy-cookies">Cookies, Tracking und Browser-Speicher</h2>
 						<p>
 							Bei der rein informatorischen Nutzung dieser öffentlich zugänglichen Website
 							setzen wir keine Cookies und speichern auch sonst nichts in Ihrem Browser,
@@ -217,8 +217,8 @@ while ( have_posts() ) :
 						</p>
 					</section>
 
-					<section class="privacy-section" aria-labelledby="privacy-logs">
-						<h2 id="privacy-logs">3. Hosting und Server-Logfiles</h2>
+					<section class="privacy-section" data-legal-nr="03" aria-labelledby="privacy-logs">
+						<h2 id="privacy-logs">Hosting und Server-Logfiles</h2>
 						<p>
 							Beim Aufruf der Website verarbeitet der Hosting-Dienstleister technisch
 							erforderliche Verbindungsdaten, damit die Seite ausgeliefert und vor Missbrauch
@@ -233,8 +233,8 @@ while ( have_posts() ) :
 						</p>
 					</section>
 
-					<section class="privacy-section" aria-labelledby="privacy-contact">
-						<h2 id="privacy-contact">4. Kontaktaufnahme und Formulare</h2>
+					<section class="privacy-section" data-legal-nr="04" aria-labelledby="privacy-contact">
+						<h2 id="privacy-contact">Kontaktaufnahme und Formulare</h2>
 						<p>
 							Wenn Sie uns per E-Mail kontaktieren oder ein Formular absenden, verarbeiten wir
 							die von Ihnen übermittelten Daten ausschließlich zur Bearbeitung Ihrer Anfrage.
@@ -371,8 +371,8 @@ while ( have_posts() ) :
 						</p>
 					</section>
 
-					<section class="privacy-section" id="ki-chat" aria-labelledby="privacy-ki">
-						<h2 id="privacy-ki">5. KI-Assistent</h2>
+					<section class="privacy-section" data-legal-nr="05" id="ki-chat" aria-labelledby="privacy-ki">
+						<h2 id="privacy-ki">KI-Assistent</h2>
 						<p>
 							Auf dieser Website können Sie Fragen an einen KI-Assistenten stellen. Er ist kein
 							Mensch und antwortet automatisch aus den Inhalten dieser Website und unseren
@@ -456,8 +456,8 @@ while ( have_posts() ) :
 						</p>
 					</section>
 
-					<section class="privacy-section" aria-labelledby="privacy-links">
-						<h2 id="privacy-links">6. Externe Links und Drittseiten</h2>
+					<section class="privacy-section" data-legal-nr="06" aria-labelledby="privacy-links">
+						<h2 id="privacy-links">Externe Links und Drittseiten</h2>
 						<p>
 							Diese Website verlinkt an einzelnen Stellen auf externe Angebote, zum Beispiel
 							auf Profile bei LinkedIn oder GitHub. Zur Terminbuchung über Cal.com siehe
@@ -472,8 +472,8 @@ while ( have_posts() ) :
 						</p>
 					</section>
 
-					<section class="privacy-section" aria-labelledby="privacy-security">
-						<h2 id="privacy-security">7. Sicherheit</h2>
+					<section class="privacy-section" data-legal-nr="07" aria-labelledby="privacy-security">
+						<h2 id="privacy-security">Sicherheit</h2>
 						<p>
 							Diese Website nutzt eine verschlüsselte Verbindung per HTTPS, damit übermittelte
 							Daten während der Übertragung geschützt sind. Vollständige Sicherheit kann
@@ -481,8 +481,8 @@ while ( have_posts() ) :
 						</p>
 					</section>
 
-					<section class="privacy-section" id="rechte" aria-labelledby="privacy-rights">
-						<h2 id="privacy-rights">8. Ihre Rechte</h2>
+					<section class="privacy-section" data-legal-nr="08" id="rechte" aria-labelledby="privacy-rights">
+						<h2 id="privacy-rights">Ihre Rechte</h2>
 						<p>
 							Sie haben nach Maßgabe der DSGVO insbesondere folgende Rechte:
 						</p>

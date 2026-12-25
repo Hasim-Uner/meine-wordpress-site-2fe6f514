@@ -127,6 +127,10 @@
                 }
             });
             if (!kapitel.length) return false;
+            // Traegt die Ueberschrift ihre Nummer selbst, genuegt die Nummer der Liste.
+            kapitel.forEach(function (k, i) {
+                k.titel = k.titel.replace(new RegExp('^0?' + (i + 1) + '[.)]\\s+'), '');
+            });
 
             woerter = text(content).split(' ').length;
 

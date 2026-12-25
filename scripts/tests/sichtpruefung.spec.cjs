@@ -13,14 +13,23 @@ const seiten = {
   whitelabel: ['render-whitelabel.php'],
   blog: ['render-blog-entry.php', 'home'],
   artikel: ['render-article.php', 'technisches-seo-performance-fundament', `${artikelCss},assets/css/seo-cornerstone.css`],
+  impressum: ['render-legal.php', 'impressum'],
+  datenschutz: ['render-legal.php', 'datenschutz'],
 };
 const html = {};
+// Rechtsseiten kommen ohne Kopf aus der Vorlage.
+const rechtsseite = inhalt => `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  ${['system', 'legal-pages'].map(s => `<link rel="stylesheet" href="/wp-content/themes/blocksy-child/assets/css/${s}.css">`).join('')}
+  <script src="/wp-content/themes/blocksy-child/assets/js/legal-pages.js" defer></script></head><body>${inhalt}</body></html>`;
 
 async function open(page, seite, width) {
   await page.setViewportSize({ width, height: 900 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const [skript, ...argumente] = seiten[seite];
-  html[seite] ??= execFileSync('php', [path.join(__dirname, skript), ...argumente], { encoding: 'utf8' });
+  if (!html[seite]) {
+    const inhalt = execFileSync('php', [path.join(__dirname, skript), ...argumente], { encoding: 'utf8' });
+    html[seite] = skript === 'render-legal.php' ? rechtsseite(inhalt) : inhalt;
+  }
   await page.route('https://hasimuener.de/**', route => {
     const url = new URL(route.request().url());
     const prefix = '/wp-content/themes/blocksy-child/';
@@ -81,8 +90,10 @@ test('sichtprüfung erkennt hellen Text auf hellem Grund und eine überstehende 
   await page.setContent(`<main style="background:#fff"><p style="color:#e7e6e4">Kaum lesbar</p>
     <form style="width:300px;border:1px solid #000;display:flex"><label style="flex:none;width:200px;height:44px;border:1px solid #000">Eins</label>
     <label style="flex:none;width:200px;height:51px;border:1px solid #000">Zwei</label></form></main>`);
-  await page.locator('main').evaluate(el => el.insertAdjacentHTML('beforeend', '<details><summary>A</summary></details><details><summary>B</summary></details>'));
+  await page.locator('main').evaluate(el => el.insertAdjacentHTML('beforeend', '<section><b>02</b><h2>2. Kontakt</h2></section><h2>3. Einzelne Nummer</h2><details><summary>A</summary></details><details><summary>B</summary></details>'));
   const befunde = (await page.evaluate(sichtpruefung)).join('\n');
+  expect(befunde).toMatch(/Nummer doppelt: h2 „2\. Kontakt“/);
+  expect(befunde).not.toMatch(/Einzelne Nummer/);
   expect(befunde).toMatch(/Mehrere Antworten bleiben offen: „A“/);
   expect(befunde).toMatch(/Kontrast 1\.\d+: p „Kaum lesbar“/);
   expect(befunde).toMatch(/Ragt \d+ px über den Innenraum der Karte: label aus form „Zwei“/);

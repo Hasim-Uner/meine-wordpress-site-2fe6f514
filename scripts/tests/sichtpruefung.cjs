@@ -1,7 +1,8 @@
 /**
  * Sichtprüfung für gerenderte Seiten: findet Text unter dem AA-Kontrast und
  * Elemente, die aus ihrer Karte ragen oder ungleich hoch nebeneinander stehen,
- * dazu Fragenlisten, in denen mehrere Antworten offen bleiben.
+ * dazu Fragenlisten, in denen mehrere Antworten offen bleiben, und Nummern,
+ * die im Text und noch einmal aus dem Design erscheinen („02“ neben „2. Kontakt“).
  *
  * Läuft als Ganzes im Browser: `await page.evaluate(sichtpruefung)`.
  * Klappt alle <details> auf. Text auf Bildern und absolut Positioniertes
@@ -112,13 +113,28 @@ module.exports = function sichtpruefung() {
     }
   }
 
+  /* ── Doppelte Nummern ── */
+  function pruefeNummer(el) {
+    const nr = el.textContent.trim().match(/^0?(\d{1,2})[.)]\s/)?.[1];
+    if (!nr) return;
+    const gleich = text => new RegExp(`^"?0?${nr}\\W*$`).test(text.trim());
+    for (let x = el, i = 0; x && i < 3 && !x.matches('body, main, article'); x = x.parentElement, i++) {
+      const design = ['::before', '::after'].map(p => getComputedStyle(x, p).content);
+      if (design.some(c => c.includes('counter(') || gleich(c)) || gleich(x.previousElementSibling?.textContent || '')
+        || (x.matches('li') && stil(x).listStyleType.startsWith('decimal'))) {
+        befunde.add(`Nummer doppelt: ${name(el)} ${zitat(el)}`);
+        return;
+      }
+    }
+  }
+
   for (const el of document.body.querySelectorAll('*')) {
     if (el.closest('script, style, noscript, [aria-hidden="true"]') || !sichtbar(el)) continue;
     const s = stil(el);
     const box = el.getBoundingClientRect();
     if (box.width < 4 || box.height < 4 || s.clipPath !== 'none') continue;
     const hatText = [...el.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.data.trim());
-    if (hatText) pruefeKontrast(el);
+    if (hatText) { pruefeKontrast(el); pruefeNummer(el); }
     if (el instanceof SVGElement) continue;
     if (s.display !== 'inline' && !losgeloest(s) && (hatText || el.matches('img, input, select, textarea, button') || istKarte(el))) pruefeUeberstand(el, box);
     if (/flex|grid/.test(s.display)) pruefeReihe(el);
