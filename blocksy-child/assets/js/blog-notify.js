@@ -57,6 +57,9 @@
 
                 setFeedback(form, '', '');
 
+                // novalidate steht im Markup, leere oder falsche Adressen fängt der Browser hier ab.
+                if (!form.reportValidity()) return;
+
                 var payload = serializeForm(form);
                 var nonce = payload.nonce || config.nonce || '';
                 isSubmitting = true;
