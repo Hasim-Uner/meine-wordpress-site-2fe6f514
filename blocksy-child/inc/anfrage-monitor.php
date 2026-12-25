@@ -3,12 +3,12 @@
  * Anfrage-Monitor: prueft woechentlich (montags), ob Anfragen ueber diese Website ankommen.
  *
  * Ein geplanter GitHub-Actions-Lauf (scripts/monitor/anfrage_monitor.py)
- * sendet einmal am Tag eine echte Testanfrage ueber das Kontaktformular im
+ * sendet je Anfrageformular (HU_MONITOR_FORMS) eine echte Testanfrage im
  * Browser, prueft das Postfach und meldet das Ergebnis an
- * `POST /nexus/v1/monitor/result`. Die Testanfrage durchlaeuft den echten Weg
+ * `POST /nexus/v1/monitor/result`. Jede Testanfrage durchlaeuft den echten Weg
  * (CRM, interne Mail, Protokoll, Bestaetigung), traegt aber einen Marker:
  *
- * - Der CRM-Kontakt wird archiviert und nie zur Verkaufschance.
+ * - Der CRM-Eintrag wird archiviert und nie zur Verkaufschance.
  * - Das Protokoll schreibt das Ereignis `monitor_test` statt
  *   `anfrage_gesendet`; keine Summe zaehlt es mit.
  * - Der Betreff der internen Mail beginnt mit `[MONITOR <lauf>]`, der der
@@ -44,6 +44,17 @@ const HU_MONITOR_EVENT_NAME = 'monitor_test';
 
 /** Prueffelder, die der Taktgeber melden darf, in Reihenfolge des Weges. */
 const HU_MONITOR_CHECKS = [ 'pageLoad', 'formSubmit', 'uiSuccess', 'mailAdmin', 'mailConfirmation' ];
+
+/**
+ * Anfrageformulare des Laufs mit Anzeigename. Jede Testanfrage traegt die
+ * Lauf-ID mit dem Schluessel als Anhang, z. B. `run-20261228-0417-a1b2-solar`.
+ */
+const HU_MONITOR_FORMS = [
+	'kontakt'    => 'Kontakt',
+	'whitelabel' => 'White-Label',
+	'sst'        => 'Server-Side-Tracking',
+	'solar'      => 'Marktcheck',
+];
 
 /** Fehlerstellen, die WordPress selbst feststellt. */
 const HU_MONITOR_SERVER_CHECKS = [ 'crmStored', 'eventRecorded' ];
@@ -161,7 +172,76 @@ function hu_monitor_record_intake( $run_id, array $facts ) {
 		}
 	);
 
-	update_option( 'hu_monitor_intake', array_slice( $intake, 0, 20, true ), false );
+	update_option( 'hu_monitor_intake', array_slice( $intake, 0, 40, true ), false );
+}
+
+/**
+ * Testanfrage abschliessen: festhalten, was angekommen ist, und den Lauf
+ * vergessen. Gemeinsamer Schluss aller Formular-Handler.
+ *
+ * @param string $run_id            Lauf-ID.
+ * @param bool   $stored            CRM-Eintrag angelegt.
+ * @param bool   $notified          Interne Mail angenommen.
+ * @param bool   $event_recorded    Protokollzeile geschrieben.
+ * @param bool   $confirmation_sent Bestaetigung angenommen.
+ * @return array{monitor:array} Block fuer die REST-Antwort.
+ */
+function hu_monitor_finish_intake( $run_id, $stored, $notified, $event_recorded, $confirmation_sent ) {
+	$facts = [
+		'runId'            => $run_id,
+		'contactStored'    => (bool) $stored,
+		'notified'         => (bool) $notified,
+		'eventRecorded'    => (bool) $event_recorded,
+		'confirmationSent' => (bool) $confirmation_sent,
+	];
+
+	hu_monitor_record_intake( $run_id, $facts );
+	hu_monitor_current_run( '' );
+
+	return [ 'monitor' => $facts ];
+}
+
+/**
+ * Betreff einer Testmail kennzeichnen. Der Runner sucht genau diese Klammer.
+ *
+ * @param string $subject      Betreff.
+ * @param string $run_id       Lauf-ID.
+ * @param bool   $confirmation Bestaetigung an den Absender statt interner Mail.
+ * @return string
+ */
+function hu_monitor_mark_subject( $subject, $run_id, $confirmation = false ) {
+	return '[MONITOR ' . $run_id . ( $confirmation ? ' · Bestätigung' : '' ) . '] ' . $subject;
+}
+
+/**
+ * Marktcheck-Testanfrage archivieren und die der Vorwochen in den Papierkorb
+ * legen. Anders als bei Kontakten entsteht je Anfrage ein eigener Eintrag.
+ *
+ * @param int    $post_id Eintrag der Testanfrage.
+ * @param string $run_id  Lauf-ID.
+ * @return void
+ */
+function hu_monitor_archive_review_request( $post_id, $run_id ) {
+	update_post_meta( $post_id, '_nexus_review_monitor_run', $run_id );
+	update_post_meta( $post_id, '_nexus_review_status', 'archived' );
+
+	$entries = get_posts(
+		[
+			'post_type'      => 'nexus_review_request',
+			'post_status'    => 'private',
+			'posts_per_page' => 20,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'meta_key'       => '_nexus_review_monitor_run',
+		]
+	);
+
+	foreach ( $entries as $entry_id ) {
+		// Nur Eintraege mit Lauf-Meta: echte Anfragen tragen sie nie.
+		if ( (int) $entry_id !== $post_id && '' !== (string) get_post_meta( $entry_id, '_nexus_review_monitor_run', true ) ) {
+			wp_trash_post( $entry_id );
+		}
+	}
 }
 
 /**
@@ -260,16 +340,55 @@ function hu_monitor_normalize_run( array $body ) {
 		return new WP_Error( 'hu_monitor_started_at', 'startedAt fehlt oder liegt in der Zukunft.' );
 	}
 
-	$raw_checks = isset( $body['checks'] ) && is_array( $body['checks'] ) ? $body['checks'] : [];
-	$checks     = [];
+	// Jedes Formular zaehlt: Fehlt eines in der Meldung, ist der Lauf nicht ok.
+	$reported    = isset( $body['forms'] ) && is_array( $body['forms'] ) ? $body['forms'] : [];
+	$forms       = [];
+	$failed_at   = null;
+	$failed_form = null;
+	foreach ( array_keys( HU_MONITOR_FORMS ) as $form ) {
+		$forms[ $form ] = hu_monitor_normalize_form( $run_id . '-' . $form, isset( $reported[ $form ] ) && is_array( $reported[ $form ] ) ? $reported[ $form ] : [] );
+
+		if ( null === $failed_at && ! $forms[ $form ]['ok'] ) {
+			$failed_at   = $forms[ $form ]['failedAt'];
+			$failed_form = $form;
+		}
+	}
+
+	return [
+		'runId'      => $run_id,
+		'startedAt'  => gmdate( 'c', $started ),
+		'ok'         => null === $failed_at,
+		'failedAt'   => $failed_at,
+		'failedForm' => $failed_form,
+		'forms'      => $forms,
+	];
+}
+
+/**
+ * Ergebnis eines Formulars pruefen.
+ *
+ * @param string $run_id   Lauf-ID der Testanfrage dieses Formulars.
+ * @param array  $reported Gemeldete `checks` und `durationsMs`.
+ * @return array{ok:bool,failedAt:string|null,checks:array,durationsMs:array}
+ */
+function hu_monitor_normalize_form( $run_id, array $reported ) {
+	$raw_checks    = isset( $reported['checks'] ) && is_array( $reported['checks'] ) ? $reported['checks'] : [];
+	$raw_durations = isset( $reported['durationsMs'] ) && is_array( $reported['durationsMs'] ) ? $reported['durationsMs'] : [];
+	$checks        = [];
+	$durations     = [];
+
 	foreach ( HU_MONITOR_CHECKS as $key ) {
 		$checks[ $key ] = isset( $raw_checks[ $key ] ) && true === $raw_checks[ $key ];
+
+		if ( isset( $raw_durations[ $key ] ) && is_numeric( $raw_durations[ $key ] ) ) {
+			$durations[ $key ] = max( 0, min( 3600000, (int) $raw_durations[ $key ] ) );
+		}
 	}
 
 	// Was der Server selbst gesehen hat, ersetzt jede Behauptung des Taktgebers.
-	$intake                    = hu_monitor_get_intake( $run_id );
-	$checks['crmStored']       = is_array( $intake ) && ! empty( $intake['crmStored'] );
-	$checks['eventRecorded']   = is_array( $intake ) && ! empty( $intake['eventRecorded'] );
+	$intake                  = hu_monitor_get_intake( $run_id );
+	$checks['crmStored']     = is_array( $intake ) && ! empty( $intake['crmStored'] );
+	$checks['eventRecorded'] = is_array( $intake ) && ! empty( $intake['eventRecorded'] );
 
 	$failed_at = null;
 	foreach ( array_merge( HU_MONITOR_CHECKS, HU_MONITOR_SERVER_CHECKS ) as $key ) {
@@ -279,18 +398,7 @@ function hu_monitor_normalize_run( array $body ) {
 		}
 	}
 
-	$durations = [];
-	if ( isset( $body['durationsMs'] ) && is_array( $body['durationsMs'] ) ) {
-		foreach ( HU_MONITOR_CHECKS as $key ) {
-			if ( isset( $body['durationsMs'][ $key ] ) && is_numeric( $body['durationsMs'][ $key ] ) ) {
-				$durations[ $key ] = max( 0, min( 3600000, (int) $body['durationsMs'][ $key ] ) );
-			}
-		}
-	}
-
 	return [
-		'runId'       => $run_id,
-		'startedAt'   => gmdate( 'c', $started ),
 		'ok'          => null === $failed_at,
 		'failedAt'    => $failed_at,
 		'checks'      => $checks,
@@ -377,9 +485,10 @@ function hu_monitor_status( $now = null ) {
 		'verlauf'     => array_map(
 			static function ( $run ) {
 				return [
-					'datum'    => (string) $run['startedAt'],
-					'ok'       => ! empty( $run['ok'] ),
-					'failedAt' => $run['failedAt'] ?? null,
+					'datum'      => (string) $run['startedAt'],
+					'ok'         => ! empty( $run['ok'] ),
+					'failedAt'   => $run['failedAt'] ?? null,
+					'failedForm' => $run['failedForm'] ?? null,
 				];
 			},
 			array_slice( $runs, 0, HU_MONITOR_HISTORY )
@@ -390,7 +499,7 @@ function hu_monitor_status( $now = null ) {
 /**
  * @param array $runs Laeufe, neuester zuerst.
  * @param int   $now  Zeitpunkt.
- * @return array{state:string,label:string,at:string|null,failedAt:string|null}
+ * @return array{state:string,label:string,at:string|null,failedAt:string|null,failedForm?:string|null}
  */
 function hu_monitor_status_inquiries( array $runs, $now ) {
 	if ( empty( $runs ) ) {
@@ -402,10 +511,11 @@ function hu_monitor_status_inquiries( array $runs, $now ) {
 
 	if ( empty( $last['ok'] ) ) {
 		return [
-			'state'    => 'fail',
-			'label'    => 'Testanfrage nicht vollständig angekommen',
-			'at'       => (string) $last['startedAt'],
-			'failedAt' => (string) $last['failedAt'],
+			'state'      => 'fail',
+			'label'      => 'Testanfrage nicht vollständig angekommen',
+			'at'         => (string) $last['startedAt'],
+			'failedAt'   => (string) $last['failedAt'],
+			'failedForm' => $last['failedForm'] ?? null,
 		];
 	}
 
@@ -643,12 +753,13 @@ function hu_monitor_human_time( $iso, $now = null ) {
 /**
  * Menschliche Bezeichnung einer Fehlerstelle.
  *
- * @param string|null $key Pruefschluessel.
+ * @param string|null $key  Pruefschluessel.
+ * @param string|null $form Formular (HU_MONITOR_FORMS), falls bekannt.
  * @return string
  */
-function hu_monitor_check_label( $key ) {
+function hu_monitor_check_label( $key, $form = null ) {
 	$labels = [
-		'pageLoad'         => 'Kontaktseite lädt',
+		'pageLoad'         => 'Seite mit dem Formular lädt',
 		'formSubmit'       => 'Formular lässt sich absenden',
 		'uiSuccess'        => 'Bestätigung erscheint',
 		'mailAdmin'        => 'Anfrage im Postfach',
@@ -657,5 +768,7 @@ function hu_monitor_check_label( $key ) {
 		'eventRecorded'    => 'Anfrage protokolliert',
 	];
 
-	return is_string( $key ) && isset( $labels[ $key ] ) ? $labels[ $key ] : '';
+	$label = is_string( $key ) && isset( $labels[ $key ] ) ? $labels[ $key ] : '';
+
+	return '' !== $label && is_string( $form ) && isset( HU_MONITOR_FORMS[ $form ] ) ? HU_MONITOR_FORMS[ $form ] . ', ' . $label : $label;
 }

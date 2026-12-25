@@ -7,10 +7,10 @@ Voraussetzung: Stufe 1 (`stufe-1-wordpress.md`) ist live und `HU_MONITOR_TOKEN` 
 
 Ein geplanter GitHub-Actions-Workflow (`.github/workflows/anfrage-monitor.yml`, montags 04:17 UTC, also 06:17 Berlin im Sommer und 05:17 im Winter) startet `scripts/monitor/anfrage_monitor.py`:
 
-1. Headless-Chromium öffnet `/kontakt/` und füllt das Formular wie eine Person aus. Name „Anfrage-Monitor“, Absender `kontakt@hasimuener.de`, Nachricht mit dem Hinweis auf eine automatische Testanfrage, Einwilligung gesetzt.
-2. Beim Absenden ergänzt eine Browser-Route `monitor_token` und `monitor_run_id` im Request. Das Geheimnis steht nie im DOM der Seite.
-3. Der Runner sucht per IMAP im Postfach nach beiden Mails: `[MONITOR <lauf>] …` (interne Mail) und `[MONITOR <lauf> · Bestätigung] …` (Bestätigung an den Absender). Beide landen im selben Postfach. Er fragt alle 20 Sekunden ab, höchstens 10 Minuten.
-4. Das Ergebnis geht an `POST /wp-json/nexus/v1/monitor/result` (Bearer). WordPress ergänzt `crmStored` und `eventRecorded` selbst und antwortet mit `run.ok` und `run.failedAt`.
+1. Headless-Chromium öffnet nacheinander die Seiten aus `FORMS` (`/kontakt/`, `/whitelabel-retainer/`, `/server-side-tracking-b2b/`, `/solar-waermepumpen-leadgenerierung/`) und füllt das Formular wie eine Person aus. Name „Anfrage-Monitor“, Absender `kontakt@hasimuener.de`, Nachricht mit dem Hinweis auf eine automatische Testanfrage, Einwilligung gesetzt.
+2. Beim Absenden ergänzt eine Browser-Route `monitor_token` und `monitor_run_id` im Request. Das Geheimnis steht nie im DOM der Seite. Jedes Formular hängt seinen Schlüssel an die Lauf-ID an (`run-…-solar`).
+3. Der Runner sucht per IMAP im Postfach nach beiden Mails je Formular, zusammen acht: `[MONITOR <lauf>] …` (interne Mail) und `[MONITOR <lauf> · Bestätigung] …` (Bestätigung an den Absender). Beide landen im selben Postfach. Er fragt alle 20 Sekunden ab, höchstens 10 Minuten.
+4. Das Ergebnis geht an `POST /wp-json/nexus/v1/monitor/result` (Bearer). WordPress ergänzt `crmStored` und `eventRecorded` selbst und antwortet mit `run.ok`, `run.failedAt` und `run.failedForm`.
 
 Exit-Code 0, wenn WordPress `run.ok = true` meldet. Sonst Exit-Code 1, der Workflow gilt als fehlgeschlagen und GitHub schickt die übliche Mail an den Repo-Eigentümer. Fehlende Einstellungen ergeben Exit-Code 2.
 
@@ -46,7 +46,7 @@ GitHub meldet „Run failed: Anfrage-Monitor“. Im Log stehen nur Prüfnamen, W
 
 | `failedAt` | Bedeutung, wahrscheinliche Ursache |
 |---|---|
-| `pageLoad` | `/kontakt/` antwortet nicht mit 2xx: Seite, Hosting oder Cache. |
+| `pageLoad` | Die Seite des Formulars antwortet nicht mit 2xx: Seite, Hosting oder Cache. |
 | `formSubmit` | Der Server hat die markierte Anfrage nicht mit 201 angenommen. Häufig: Token in `wp-config.php` und Secret weichen ab, das Modul ist aus, oder das Formular hat sich geändert. |
 | `uiSuccess` | Die Anfrage kam an, das Formular zeigt aber keine Erfolgsmeldung. Fehler in `fahrplan.js`. |
 | `mailAdmin` | Die interne Mail ist nach zehn Minuten nicht im Postfach: Mailversand, Spam- oder Filterregel, falscher Ordner. |

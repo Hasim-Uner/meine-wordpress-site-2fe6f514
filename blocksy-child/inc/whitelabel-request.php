@@ -188,10 +188,13 @@ function hu_handle_whitelabel_request_submission( WP_REST_Request $request ) {
 		$payload = [];
 	}
 
+	// Testanfrage des Anfrage-Monitors: gleicher Weg ohne Spam-Guard und Rate-Limit.
+	$monitor_run = function_exists( 'hu_monitor_request_run_id' ) ? hu_monitor_request_run_id( $payload ) : '';
+
 	// Honeypot: fuer Bots sichtbar, fuer Menschen nicht. Eine gefuellte
 	// Zeile beantwortet 200, damit der Absender keinen Treffer erkennt.
 	$honeypot = isset( $payload['company_website'] ) ? trim( (string) $payload['company_website'] ) : '';
-	if ( '' !== $honeypot || ( function_exists( 'nexus_intake_is_spam' ) && nexus_intake_is_spam( $payload, 'whitelabel' ) ) ) {
+	if ( '' !== $honeypot || ( '' === $monitor_run && function_exists( 'nexus_intake_is_spam' ) && nexus_intake_is_spam( $payload, 'whitelabel' ) ) ) {
 		return new WP_REST_Response(
 			[
 				'ok'      => true,
@@ -201,7 +204,7 @@ function hu_handle_whitelabel_request_submission( WP_REST_Request $request ) {
 		);
 	}
 
-	if ( function_exists( 'nexus_validate_contact_request_rate_limit' ) ) {
+	if ( '' === $monitor_run && function_exists( 'nexus_validate_contact_request_rate_limit' ) ) {
 		$rate_limit = nexus_validate_contact_request_rate_limit();
 
 		if ( is_wp_error( $rate_limit ) ) {
@@ -226,6 +229,11 @@ function hu_handle_whitelabel_request_submission( WP_REST_Request $request ) {
 			],
 			400
 		);
+	}
+
+	if ( '' !== $monitor_run ) {
+		$validated['monitor_run_id'] = $monitor_run;
+		hu_monitor_current_run( $monitor_run );
 	}
 
 	$contact_id = function_exists( 'nexus_sync_whitelabel_request_to_crm' )
@@ -265,17 +273,21 @@ function hu_handle_whitelabel_request_submission( WP_REST_Request $request ) {
 		nexus_record_lead_notification_failure( $contact_id, 'whitelabel_request' );
 	}
 
-	if ( function_exists( 'hu_record_inquiry_event' ) ) {
-		hu_record_inquiry_event( 'whitelabel', $payload );
-	}
+	$event_recorded = function_exists( 'hu_record_inquiry_event' )
+		? hu_record_inquiry_event( 'whitelabel', $payload )
+		: false;
 
-	hu_send_whitelabel_request_confirmation( $validated );
+	$confirmation_sent = hu_send_whitelabel_request_confirmation( $validated );
+
+	$monitor = '' !== $monitor_run
+		? hu_monitor_finish_intake( $monitor_run, $contact_id > 0, $notified, $event_recorded, $confirmation_sent )
+		: [];
 
 	$response_promise = hu_response_promise( 'window' );
 	$cases            = hu_whitelabel_request_cases();
 
 	return new WP_REST_Response(
-		[
+		$monitor + [
 			'ok'      => true,
 			'case'    => $validated['case'],
 			'message' => sprintf( $cases[ $validated['case'] ]['reply'], $response_promise ),
@@ -411,6 +423,9 @@ function hu_send_whitelabel_request_notification( $payload, $contact_id = 0 ) {
 
 	$cases   = hu_whitelabel_request_cases();
 	$subject = sprintf( '[White-Label] %s — %s', $cases[ $payload['case'] ]['label'], $payload['email'] );
+	if ( ! empty( $payload['monitor_run_id'] ) ) {
+		$subject = hu_monitor_mark_subject( $subject, $payload['monitor_run_id'] );
+	}
 	$headers = [ 'Reply-To: ' . $payload['email'] ];
 
 	if ( function_exists( 'nexus_append_mail_tags_header' ) ) {
@@ -468,7 +483,7 @@ function hu_send_whitelabel_request_notification( $payload, $contact_id = 0 ) {
  * Bestaetigung an die anfragende Agentur.
  *
  * @param array $payload Geprüfter Payload.
- * @return void
+ * @return bool Ob die Mail angenommen wurde.
  */
 function hu_send_whitelabel_request_confirmation( $payload ) {
 	$cases            = hu_whitelabel_request_cases();
@@ -518,10 +533,10 @@ function hu_send_whitelabel_request_confirmation( $payload ) {
 		]
 	);
 
-	hu_whitelabel_request_send_mail(
-		$payload['email'],
-		'Eure White-Label-Anfrage ist eingegangen',
-		$html,
-		$headers
-	);
+	$subject = 'Eure White-Label-Anfrage ist eingegangen';
+	if ( ! empty( $payload['monitor_run_id'] ) ) {
+		$subject = hu_monitor_mark_subject( $subject, $payload['monitor_run_id'], true );
+	}
+
+	return hu_whitelabel_request_send_mail( $payload['email'], $subject, $html, $headers );
 }
