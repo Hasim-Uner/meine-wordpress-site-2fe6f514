@@ -136,7 +136,7 @@ Kontakt mit großer Mailadresse, Verzeichnis als Linie mit vier Stationen,
 Schlusszeile. Seiten in laufender SEO-Messung zeigen bis zu ihrem Stichtag
 `template-parts/site-footer-bisher.php`; Routen und Daten stehen in
 `hu_footer_bisher_bis()` (`inc/footer-uebergang.php`), der Wechsel geschieht am
-Folgetag von selbst. Sind alle Daten vorbei, Modul und Datei entfernen.
+Folgetag von selbst. Sind alle Daten vorbei, beide Dateien entfernen.
 
 Quelle: `hu_get_site_footer_navigation_contract()` in
 `blocksy-child/inc/commercial-routing.php` (Wege, Selbstauskunftssätze,
