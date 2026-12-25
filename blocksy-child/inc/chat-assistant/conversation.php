@@ -296,7 +296,7 @@ function hu_chat_conversation_prepare( WP_REST_Request $request ) {
 		return new WP_Error( 'chat_rate_limited', 'Das waren viele Nachrichten in kurzer Zeit. Bitte in einer Stunde weiterschreiben oder direkt an ' . hu_get_contact_email() . '.', [ 'status' => 429 ] );
 	}
 	if ( 1 === count( $messages ) ) {
-		hu_chat_count( 'gefragt' );
+		hu_chat_count_started();
 	}
 	// Body and reservation stay server-side; the REST object carries a marker only.
 	$GLOBALS['hu_chat_conversation'] = [ 'body' => $body, 'reservation' => $reservation, 'lead' => $lead ];

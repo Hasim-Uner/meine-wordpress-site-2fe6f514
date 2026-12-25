@@ -268,8 +268,8 @@ hu_chat_spike_settle( $reservation, [], $config['prices'], $speaks->attempts, HU
 check( 374 === $store['options'][ $reservation['key'] ] && 374 === $store['transients'][ hu_chat_lead_day_key() ], 'lead answer billed at lead prices, month and day' );
 
 $store = [ 'options' => [], 'transients' => [] ];
-hu_chat_count( 'gefragt' );
-hu_chat_count( 'gefragt' );
-check( [ hu_chat_count_key( 'gefragt' ) => 2 ] === $store['options'], 'usage counter stores one bare monthly number' );
+hu_chat_count_started();
+hu_chat_count_started();
+check( [ hu_chat_started_key() => 2 ] === $store['options'], 'usage counter stores one bare monthly number' );
 
 echo "Chat conversation: $checks checks passed; no network used.\n";

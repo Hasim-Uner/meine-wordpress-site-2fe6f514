@@ -14,15 +14,14 @@ function hu_chat_usage_cost( array $usage, array $prices ): int {
 	);
 }
 
-/** Counter key for this month: `gefragt` or `angefragt`. */
-function hu_chat_count_key( string $step ): string {
-	return 'hu_chat_' . $step . '_' . gmdate( 'Ym' );
+function hu_chat_started_key(): string {
+	return 'hu_chat_gefragt_' . gmdate( 'Ym' );
 }
 
-/** Adds one to a monthly total. A bare number: no visitor, page, time or content. */
-function hu_chat_count( string $step ): void {
+/** Counts a started conversation. A bare monthly number: no visitor, page, time or content. */
+function hu_chat_count_started(): void {
 	global $wpdb;
-	$key = hu_chat_count_key( $step );
+	$key = hu_chat_started_key();
 	add_option( $key, '0', '', false );
 	$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = CAST(option_value AS UNSIGNED) + %d WHERE option_name = %s", 1, $key ) );
 	wp_cache_delete( $key, 'options' );

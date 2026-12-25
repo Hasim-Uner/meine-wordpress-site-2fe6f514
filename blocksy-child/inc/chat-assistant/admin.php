@@ -110,7 +110,7 @@ function hu_chat_admin_page(): void {
 						</form>
 					<?php endif; ?>
 				</td></tr>
-				<tr><th>Nutzung diesen Monat</th><td><?php echo esc_html( number_format_i18n( (int) get_option( hu_chat_count_key( 'gefragt' ), 0 ) ) . ' Gespräche begonnen, ' . number_format_i18n( (int) get_option( hu_chat_count_key( 'angefragt' ), 0 ) ) . ' Anfragen abgeschickt' ); ?></td></tr>
+				<tr><th>Nutzung diesen Monat</th><td><?php echo esc_html( number_format_i18n( (int) get_option( hu_chat_started_key(), 0 ) ) . ' Gespräche begonnen. Abgeschickte Anfragen: CRM → Anfrage-Eingänge, Zeile „KI-Assistent“.' ); ?></td></tr>
 				<tr><th>Kosten diesen Monat</th><td><?php echo esc_html( number_format_i18n( $cost, 2 ) . ' USD von ' . number_format_i18n( (float) $config['budget'], 2 ) . ' USD (inkl. offener Reservierungen)' ); ?></td></tr>
 				<tr><th>Wissensdatei</th><td>
 					<?php if ( ! empty( $meta['built_at'] ) ) : ?>
