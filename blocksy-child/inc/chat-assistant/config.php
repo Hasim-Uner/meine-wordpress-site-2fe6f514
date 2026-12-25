@@ -58,6 +58,57 @@ function hu_chat_public_config_valid( array $config ): bool {
 	return hu_chat_config_valid( $config );
 }
 
+/**
+ * Beratungsmodell. Es antwortet zuerst; das Basismodell aus wp-config springt
+ * ein, wenn es ablehnt, ausfällt oder seine Kostengrenze erreicht ist.
+ * EU-Profil (Verarbeitung nur in EU-Regionen), Freigabe Haşim 25.12.2026.
+ * Preise in USD je Million Tokens für das EU-Profil, Stand 25.12.2026 laut
+ * pi.dev-Preisliste; die Tabelle auf der AWS-Preisseite war nicht auslesbar.
+ * Nach der ersten AWS-Rechnung abgleichen, vor jedem Modellwechsel neu prüfen.
+ */
+const HU_CHAT_LEAD_MODEL = [
+	'label'  => 'Claude Opus 5.5',
+	'model'  => 'eu.anthropic.claude-opus-5-5',
+	'effort' => 'medium',
+	'prices' => [ 'input' => '4.40', 'output' => '22', 'cache_write' => '5.50', 'cache_read' => '0.22' ],
+];
+const HU_CHAT_LEAD_OPTION      = 'hu_chat_lead_enabled';
+const HU_CHAT_LEAD_PAUSE       = 'hu_chat_lead_pause';
+/** Anteile am Monatsbudget, ab denen nur noch das Basismodell antwortet. */
+const HU_CHAT_LEAD_MONTH_SHARE = 0.75;
+const HU_CHAT_LEAD_DAY_SHARE   = 0.15;
+
+function hu_chat_lead_day_key(): string {
+	return 'hu_chat_lead_cost_' . gmdate( 'Ymd' );
+}
+
+/** Warum das Beratungsmodell gerade nicht antwortet; leer, wenn es antwortet. */
+function hu_chat_lead_block( array $config ): string {
+	if ( '1' !== (string) get_option( HU_CHAT_LEAD_OPTION, '1' ) || HU_CHAT_LEAD_MODEL['model'] === $config['model'] ) {
+		return 'aus';
+	}
+	$status = get_transient( HU_CHAT_LEAD_PAUSE );
+	if ( false !== $status ) {
+		return 'abgelehnt (HTTP ' . (int) $status . ')';
+	}
+	$cap = (float) $config['budget'] * 1000000;
+	if ( (int) get_transient( hu_chat_lead_day_key() ) >= $cap * HU_CHAT_LEAD_DAY_SHARE ) {
+		return 'Tagesgrenze erreicht';
+	}
+	if ( (int) get_option( 'hu_chat_cost_' . gmdate( 'Ym' ), 0 ) >= $cap * HU_CHAT_LEAD_MONTH_SHARE ) {
+		return 'Monatsanteil erreicht';
+	}
+	return '';
+}
+
+/** Konfiguration des Beratungsmodells oder null, wenn das Basismodell antwortet. */
+function hu_chat_lead_config( array $config ): ?array {
+	if ( '' !== hu_chat_lead_block( $config ) ) {
+		return null;
+	}
+	return array_merge( $config, [ 'model' => HU_CHAT_LEAD_MODEL['model'], 'prices' => HU_CHAT_LEAD_MODEL['prices'] ] );
+}
+
 function hu_chat_assistant_enabled(): bool {
 	return function_exists( 'curl_init' ) && hu_chat_public_config_valid( hu_chat_config() );
 }

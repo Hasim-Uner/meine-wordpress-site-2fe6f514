@@ -53,6 +53,9 @@ final class HU_Chat_Anthropic_Stream {
 	}
 }
 
+/** AWS answered with a 4xx status: nothing was generated, nothing is billed. */
+final class HU_Chat_Bedrock_Rejected extends RuntimeException {}
+
 final class HU_Chat_Bedrock_Client {
 	/** @var array<string, mixed> */
 	private array $config;
@@ -64,6 +67,24 @@ final class HU_Chat_Bedrock_Client {
 	public function __construct( array $config, ?callable $transport = null ) {
 		$this->config = $config;
 		$this->transport = $transport;
+	}
+
+	/** Single streamed attempt without retry; the caller decides about the next model. */
+	public function invoke_stream( string $body, callable $emit, ?callable $tick = null ): void {
+		$stream           = new HU_Chat_Anthropic_Stream();
+		$this->attempts[] = null;
+		try {
+			$this->stream( $body, $stream, $emit, $tick );
+		} catch ( HU_Chat_Bedrock_Rejected $error ) {
+			$this->attempts[0] = [];
+			throw $error;
+		} catch ( Throwable $error ) {
+			if ( $stream->complete ) {
+				$this->attempts[0] = $stream->usage;
+			}
+			throw new RuntimeException( $stream->visible ? 'chat_partial_stream' : 'chat_lead_unanswered' );
+		}
+		$this->attempts[0] = $stream->usage;
 	}
 
 	/**
@@ -78,6 +99,9 @@ final class HU_Chat_Bedrock_Client {
 			$this->attempts[0] = $stream->usage;
 			return 'stream';
 		} catch ( Throwable $error ) {
+			if ( $error instanceof HU_Chat_Bedrock_Rejected ) {
+				$this->attempts[0] = [];
+			}
 			if ( $stream->visible ) {
 				throw new RuntimeException( 'chat_partial_stream' );
 			}
@@ -212,6 +236,9 @@ final class HU_Chat_Bedrock_Client {
 		] );
 		$ok = curl_exec( $handle );
 		curl_close( $handle );
+		if ( false !== $ok && ! $failed && $status >= 400 && $status < 500 ) {
+			throw new HU_Chat_Bedrock_Rejected( 'chat_bedrock_rejected', $status );
+		}
 		if ( false === $ok || $failed || 200 !== $status ) {
 			throw new RuntimeException( 'chat_bedrock_transport' );
 		}

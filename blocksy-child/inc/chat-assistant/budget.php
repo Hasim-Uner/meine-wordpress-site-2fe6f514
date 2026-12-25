@@ -14,6 +14,11 @@ function hu_chat_usage_cost( array $usage, array $prices ): int {
 	);
 }
 
+/** Worst case of one attempt: every byte one token at the highest price, plus the output cap. */
+function hu_chat_attempt_ceiling( array $prices, int $request_bytes, int $max_tokens ): int {
+	return (int) ceil( ( $request_bytes + 1024 ) * max( array_map( 'floatval', $prices ) ) + $max_tokens * (float) $prices['output'] );
+}
+
 /** @return array<string, mixed>|false */
 function hu_chat_spike_reserve( array $config ) {
 	global $wpdb;
@@ -42,16 +47,18 @@ function hu_chat_spike_reserve( array $config ) {
 /**
  * Conversation reservation: every request byte is counted as at most one token
  * at the highest configured price, plus the output cap. Stream and fallback
- * are covered together; settlement refunds the difference.
+ * are covered together; settlement refunds the difference. `$lead` adds the
+ * single attempt of the lead model (keys: config, bytes, max_tokens).
  *
  * @return array<string, mixed>|false
  */
-function hu_chat_budget_reserve( array $config, int $request_bytes, int $max_tokens ) {
+function hu_chat_budget_reserve( array $config, int $request_bytes, int $max_tokens, ?array $lead = null ) {
 	global $wpdb;
 	$key   = 'hu_chat_cost_' . gmdate( 'Ym' );
 	$cap   = (int) floor( (float) $config['budget'] * 1000000 );
-	$one   = (int) ceil( ( $request_bytes + 1024 ) * max( array_map( 'floatval', $config['prices'] ) ) + $max_tokens * (float) $config['prices']['output'] );
-	$total = 2 * $one;
+	$one   = hu_chat_attempt_ceiling( $config['prices'], $request_bytes, $max_tokens );
+	$first = null === $lead ? 0 : hu_chat_attempt_ceiling( $lead['config']['prices'], $lead['bytes'], $lead['max_tokens'] );
+	$total = 2 * $one + $first;
 	if ( $total > $cap ) {
 		return false;
 	}
@@ -64,16 +71,31 @@ function hu_chat_budget_reserve( array $config, int $request_bytes, int $max_tok
 		return false;
 	}
 	wp_cache_delete( $key, 'options' );
-	return [ 'key' => $key, 'amount' => $total, 'one' => $one ];
+	return [ 'key' => $key, 'amount' => $total, 'one' => $one, 'lead' => $first ];
 }
 
-/** Unknown or interrupted attempts retain their full reservation. */
-function hu_chat_spike_settle( array $reservation, array $attempts, array $prices ): void {
+/**
+ * Unknown or interrupted attempts retain their full reservation.
+ *
+ * @param array<int, array<string, int>|null> $attempts      Attempts of the base model.
+ * @param array<int, array<string, int>|null> $lead_attempts Attempts of the lead model.
+ */
+function hu_chat_spike_settle( array $reservation, array $attempts, array $prices, array $lead_attempts = [], array $lead_prices = [] ): void {
 	global $wpdb;
 	$cost = 0;
 	foreach ( $attempts as $usage ) {
 		$cost += is_array( $usage ) ? hu_chat_usage_cost( $usage, $prices ) : $reservation['one'];
 	}
+	$lead_cost = 0;
+	foreach ( $lead_attempts as $usage ) {
+		$lead_cost += is_array( $usage ) ? hu_chat_usage_cost( $usage, $lead_prices ) : $reservation['lead'];
+	}
+	if ( $lead_cost ) {
+		$day = hu_chat_lead_day_key();
+		set_transient( $day, (int) get_transient( $day ) + $lead_cost, 2 * DAY_IN_SECONDS );
+	}
+	$cost    += $lead_cost;
+	$attempts = array_merge( $attempts, $lead_attempts );
 	$refund = max( 0, $reservation['amount'] - $cost );
 	if ( $refund ) {
 		$wpdb->query( $wpdb->prepare(

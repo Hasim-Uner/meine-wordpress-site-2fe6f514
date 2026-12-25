@@ -44,6 +44,18 @@ function hu_chat_admin_save_thinking(): void {
 }
 add_action( 'admin_post_hu_chat_thinking', 'hu_chat_admin_save_thinking' );
 
+function hu_chat_admin_save_lead(): void {
+	if ( ! current_user_can( 'manage_options' ) || ! hu_chat_assistant_enabled() ) {
+		wp_die( 'Nicht erlaubt.', 403 );
+	}
+	check_admin_referer( 'hu_chat_lead' );
+	update_option( HU_CHAT_LEAD_OPTION, isset( $_POST['hu_chat_lead'] ) && '1' === $_POST['hu_chat_lead'] ? '1' : '0', false );
+	delete_transient( HU_CHAT_LEAD_PAUSE );
+	wp_safe_redirect( add_query_arg( [ 'page' => 'hu-chat-assistant', 'thinking' => 'saved' ], admin_url( 'tools.php' ) ) );
+	exit;
+}
+add_action( 'admin_post_hu_chat_lead', 'hu_chat_admin_save_lead' );
+
 function hu_chat_admin_page(): void {
 	if ( ! current_user_can( 'manage_options' ) || ! hu_chat_assistant_enabled() ) {
 		return;
@@ -69,8 +81,19 @@ function hu_chat_admin_page(): void {
 		<table class="widefat striped" style="max-width:760px">
 			<tbody>
 				<tr><th>Modus</th><td><?php echo esc_html( 'live' === $config['mode'] ? 'live (alle Besucher)' : 'preview (nur eingeloggte Admins)' ); ?></td></tr>
-				<tr><th>Modell</th><td><code><?php echo esc_html( $config['model'] ); ?></code></td></tr>
-				<tr><th>Nachdenken vor der Antwort</th><td>
+				<tr><th>Beratungsmodell</th><td>
+					<?php $hu_lead_on = '1' === (string) get_option( HU_CHAT_LEAD_OPTION, '1' ); ?>
+					<?php $hu_lead_block = hu_chat_lead_block( $config ); ?>
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+						<input type="hidden" name="action" value="hu_chat_lead">
+						<?php wp_nonce_field( 'hu_chat_lead' ); ?>
+						<label><input type="checkbox" name="hu_chat_lead" value="1" <?php checked( $hu_lead_on ); ?>> <?php echo esc_html( HU_CHAT_LEAD_MODEL['label'] . ' antwortet zuerst' ); ?></label>
+						<?php submit_button( 'Speichern', 'secondary', 'submit', false ); ?>
+					</form>
+					<p class="description"><?php echo esc_html( '' === $hu_lead_block ? 'Aktiv.' : 'Zurzeit antwortet das Basismodell: ' . $hu_lead_block . '.' ); ?></p>
+				</td></tr>
+				<tr><th>Basismodell</th><td><code><?php echo esc_html( $config['model'] ); ?></code></td></tr>
+				<tr><th>Nachdenken (Basismodell)</th><td>
 					<?php $hu_thinking_config = (string) nexus_get_mail_runtime_value( [ 'HU_CHAT_THINKING' ] ); ?>
 					<?php if ( '' !== trim( $hu_thinking_config ) ) : ?>
 						Fest aus <code>wp-config.php</code>: <code><?php echo esc_html( $hu_thinking_config ); ?></code>
