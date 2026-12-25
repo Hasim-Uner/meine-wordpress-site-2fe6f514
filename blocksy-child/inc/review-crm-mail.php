@@ -14,10 +14,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Resolve the internal notification recipient for audit requests.
  *
+ * Die öffentliche Kontaktadresse aus dem Kanon, wie beim Kontaktformular: Die
+ * WordPress-Admin-Adresse ist privat und stünde sonst als Antwortadresse in der
+ * Bestätigung an den Absender.
+ *
  * @return string
  */
 function nexus_get_audit_notification_email() {
-	$default = (string) apply_filters( 'nexus_review_notification_email', get_option( 'admin_email' ) );
+	$address = function_exists( 'hu_get_contact_email' ) && is_email( hu_get_contact_email() )
+		? hu_get_contact_email()
+		: get_option( 'admin_email' );
+	$default = (string) apply_filters( 'nexus_review_notification_email', $address );
 
 	return (string) apply_filters( 'nexus_audit_notification_email', $default );
 }
@@ -517,9 +524,12 @@ function nexus_send_review_request_confirmation( $payload ) {
 	$detail_rows = nexus_get_review_request_detail_rows( $payload );
 	$detail_html = nexus_render_review_request_detail_rows_html( $detail_rows );
 	$is_order = in_array( $payload['intake_variant'] ?? '', [ 'analyse', 'sofortkontakt' ], true );
-	$next_step = $is_order
-		? 'Sie bekommen ' . hu_response_promise( 'window' ) . ' einen Starttermin und die Liste der Zugänge, die ich brauche.'
-		: 'Ich ordne Seite, Angebot und Anfragepfad gegen den nächsten sinnvollen Schritt ein.';
+	// Der Marktcheck fragt weder Domain noch Seite ab.
+	$is_market = 'energy_systems' === ( $payload['intake_variant'] ?? '' );
+	$next_step = $is_market ? 'Ich ordne Ihr Angebot, Ihre Region und Ihren Vertrieb ein.' : 'Ich ordne Seite, Angebot und Anfragepfad gegen den nächsten sinnvollen Schritt ein.';
+	if ( $is_order ) {
+		$next_step = 'Sie bekommen ' . hu_response_promise( 'window' ) . ' einen Starttermin und die Liste der Zugänge, die ich brauche.';
+	}
 
 	$content  = sprintf(
 		'<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 20px 0; border-collapse:separate; border-spacing:0 10px;">
@@ -553,7 +563,7 @@ function nexus_send_review_request_confirmation( $payload ) {
 			'preheader' => $is_order ? 'Ihre Anfrage für ' . $payload['audit_type_label'] . ' ist eingegangen.' : 'Ihre Anfrage für den ' . $payload['audit_type_label'] . ' ist eingegangen.',
 			'eyebrow'   => $payload['audit_type_label'],
 			'headline'  => $is_order ? 'Ihre Anfrage ist im System.' : 'Ihr ' . $payload['audit_type_label'] . ' ist im System.',
-			'intro'     => $is_order ? 'Angekommen. Ich melde mich ' . hu_response_promise( 'window' ) . '.' : 'Danke. Ich prüfe die Seite und melde mich ' . hu_response_promise( 'window' ) . ' per E-Mail.',
+			'intro'     => $is_order ? 'Angekommen. Ich melde mich ' . hu_response_promise( 'window' ) . '.' : 'Danke. Ich prüfe ' . ( $is_market ? 'Ihre Angaben selbst' : 'die Seite' ) . ' und melde mich ' . hu_response_promise( 'window' ) . ' per E-Mail.',
 			'content'   => $content,
 			'footer'    => 'Viele Grüße, Haşim Üner',
 		]
