@@ -102,7 +102,7 @@ function nexus_get_contact_confirmation_step_three( $request_type ) {
 		return hu_first_assessment_text( 'promise' );
 	}
 
-	if ( 'general' === $request_type ) {
+	if ( in_array( $request_type, [ 'general', 'client' ], true ) ) {
 		return 'Brauche ich mehr Angaben, frage ich per E-Mail nach.';
 	}
 
@@ -180,10 +180,13 @@ function nexus_send_contact_request_admin_notification( $payload, $contact_id = 
 		return false;
 	}
 
-	$subject = sprintf( '%1$s von %2$s: %3$s', $payload['request_type_label'], $payload['name'], $payload['focus_label'] );
+	$label   = nexus_is_first_assessment_request( $payload['request_type'] )
+		? $payload['request_type_label']
+		: nexus_get_contact_request_response_label( $payload['request_type'] );
+	$subject = sprintf( '%1$s von %2$s: %3$s', $label, $payload['name'], $payload['focus_label'] );
 	if ( nexus_is_first_assessment_request( $payload['request_type'] ) ) {
 		// Praefix und „Neue Ersteinschätzung“ sind die Zaehlstelle in docs/experimente/ersteinschaetzung.md.
-		$subject = nexus_prefix_contact_mail_subject( sprintf( 'Neue %1$s von %2$s', $payload['request_type_label'], $payload['name'] ), $payload['request_type'] );
+		$subject = nexus_prefix_contact_mail_subject( sprintf( 'Neue %1$s von %2$s', $label, $payload['name'] ), $payload['request_type'] );
 	}
 	if ( ! empty( $payload['monitor_run_id'] ) ) {
 		$subject = hu_monitor_mark_subject( $subject, $payload['monitor_run_id'] );
@@ -230,7 +233,7 @@ function nexus_send_contact_request_admin_notification( $payload, $contact_id = 
 	$html = hu_mail(
 		[
 			'vorschau'   => implode( ', ', array_filter( [ $rows['Zeitfenster'], $rows['Budget'], $payload['company'] ?? '' ] ) ) ?: 'Antwort ' . hu_mail_frist( true ),
-			'kopf'       => $payload['request_type_label'],
+			'kopf'       => $label,
 			'stand'      => 'Antwort ' . hu_mail_frist( true ),
 			'titel'      => $payload['name'],
 			'einleitung' => (string) ( $payload['company'] ?? '' ),
@@ -257,7 +260,8 @@ function nexus_send_contact_request_confirmation( $payload ) {
 	}
 
 	$reply_to = nexus_get_contact_notification_email();
-	$subject  = nexus_prefix_contact_mail_subject( 'Ihre Anfrage ist angekommen', $payload['request_type'] );
+	$ihre     = 'question' === $payload['focus'] ? 'Ihre Frage' : 'Ihre Anfrage';
+	$subject  = nexus_prefix_contact_mail_subject( $ihre . ' ist angekommen', $payload['request_type'] );
 	if ( ! empty( $payload['monitor_run_id'] ) ) {
 		$subject = hu_monitor_mark_subject( $subject, $payload['monitor_run_id'], true );
 	}
@@ -266,10 +270,10 @@ function nexus_send_contact_request_confirmation( $payload ) {
 		[
 			'art'        => 'kunde',
 			'vorschau'   => 'Meine Antwort bekommen Sie ' . hu_mail_frist() . '.',
-			'kopf'       => 'Ihre Anfrage',
+			'kopf'       => $ihre,
 			'stand'      => 'Angekommen',
 			'titel'      => 'Angekommen.',
-			'einleitung' => 'Danke. Ich lese Ihre Anfrage selbst und antworte Ihnen ' . hu_mail_frist() . '.',
+			'einleitung' => 'Danke. Ich lese ' . $ihre . ' selbst und antworte Ihnen ' . hu_mail_frist() . '.',
 			'bausteine'  => [
 				[ 'art' => 'text', 'titel' => 'So geht es weiter', 'text' => nexus_get_contact_confirmation_step_three( $payload['request_type'] ) ],
 				[ 'art' => 'daten', 'titel' => 'Ihre Angaben', 'zeilen' => nexus_get_contact_mail_rows( $payload ) ],

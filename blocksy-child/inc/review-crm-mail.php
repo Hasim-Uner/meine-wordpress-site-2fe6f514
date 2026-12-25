@@ -383,11 +383,13 @@ function nexus_send_review_request_confirmation( $payload ) {
 		$subject = hu_monitor_mark_subject( $subject, $payload['monitor_run_id'], true );
 	}
 
-	// Der Marktcheck fragt weder Domain noch Seite ab.
+	$intro = 'Danke. Ich lese Ihre Angaben selbst und antworte Ihnen ' . hu_mail_frist() . ' per E-Mail.';
 	if ( in_array( $payload['intake_variant'] ?? '', [ 'analyse', 'sofortkontakt' ], true ) ) {
 		$next_step = 'Sie bekommen einen Starttermin und die Liste der Zugänge, die ich brauche.';
 	} elseif ( 'energy_systems' === ( $payload['intake_variant'] ?? '' ) ) {
-		$next_step = 'Ich ordne Ihr Angebot, Ihre Region und Ihren Vertrieb ein. Lohnt sich ein eigener Anfrageweg für Sie nicht, sage ich Ihnen das.';
+		// Die Seite verspricht einen Befund. Domain und Seite fragt der Marktcheck nicht ab.
+		$intro     = 'Danke. Ich lese Ihre Angaben selbst und schicke Ihnen den Befund ' . hu_mail_frist() . '.';
+		$next_step = 'Der Befund enthält drei Ansatzpunkte und eine klare Empfehlung. Lohnt sich ein eigener Anfrageweg für Sie nicht, sage ich Ihnen das.';
 	} else {
 		$next_step = 'Ich sehe mir Ihre Seite an und sage Ihnen, welcher Schritt als Nächstes sinnvoll ist.';
 	}
@@ -399,7 +401,7 @@ function nexus_send_review_request_confirmation( $payload ) {
 			'kopf'       => 'Ihre Anfrage',
 			'stand'      => 'Angekommen',
 			'titel'      => 'Angekommen.',
-			'einleitung' => 'Danke. Ich lese Ihre Angaben selbst und antworte Ihnen ' . hu_mail_frist() . ' per E-Mail.',
+			'einleitung' => $intro,
 			'bausteine'  => [
 				[ 'art' => 'text', 'titel' => 'So geht es weiter', 'text' => $next_step ],
 				[

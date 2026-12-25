@@ -721,7 +721,7 @@ function nexus_send_blog_notify_double_opt_in_email( $intent_id ) {
 			'einleitung' => 'Bitte bestätigen Sie Ihre Anmeldung. Danach bekommen Sie eine kurze E-Mail, sobald ein neuer Fachartikel online ist. Sonst nichts.',
 			'bausteine'  => [
 				[ 'art' => 'knoepfe', 'knoepfe' => [ [ 'Anmeldung bestätigen', $confirm_url ] ] ],
-				[ 'art' => 'klein', 'text' => 'Sie haben sich nicht angemeldet? Dann können Sie diese E-Mail löschen.', 'link' => [ 'Anmeldung abbrechen', $unsubscribe_url ] ],
+				[ 'art' => 'klein', 'text' => 'Sie haben sich nicht angemeldet? Dann ignorieren Sie diese E-Mail. Ohne Ihren Klick bekommen Sie nichts von mir.', 'link' => [ 'Anmeldung löschen', $unsubscribe_url ] ],
 			],
 			'fuss'       => 'Sie bekommen diese E-Mail, weil Ihre Adresse auf hasimuener.de für neue Artikel eingetragen wurde.',
 		]

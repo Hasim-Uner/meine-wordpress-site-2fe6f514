@@ -129,8 +129,8 @@ function hu_mail_frist( $mit_uhrzeit = false ) {
  */
 function hu_mail_fuss_kunde( $ihr = false ) {
 	return $ihr
-		? 'Ihr bekommt diese E-Mail, weil mit eurer Adresse eine Anfrage auf hasimuener.de abgeschickt wurde. Wart ihr das nicht, könnt ihr sie löschen.'
-		: 'Sie bekommen diese E-Mail, weil mit Ihrer Adresse eine Anfrage auf hasimuener.de abgeschickt wurde. Waren Sie das nicht, können Sie sie löschen.';
+		? 'Ihr bekommt diese E-Mail, weil mit eurer Adresse eine Anfrage auf hasimuener.de abgeschickt wurde. Wart ihr das nicht, löscht diese E-Mail einfach.'
+		: 'Sie bekommen diese E-Mail, weil mit Ihrer Adresse eine Anfrage auf hasimuener.de abgeschickt wurde. Waren Sie das nicht, löschen Sie diese E-Mail einfach.';
 }
 
 /**
