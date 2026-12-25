@@ -6,6 +6,7 @@ description: "Check a finished change before release: run checks locally, explai
 # Deploy QA
 
 Resources by task:
+- Change a visitor can see or operate → [click check](references/click-check.md)
 - General pre-deploy checks → `pre-deploy-smoke`
 - Glossary/service-registry release → `registry-release-qa`
 - Header/menu/navigation migration → `navigation-migration`

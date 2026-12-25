@@ -94,6 +94,8 @@ Exact wording and route behavior live in the canonical sources.
 Run `npm run check` once on the final diff (`-- --plan` previews, `-- --full` runs all).
 Unknown paths select all checks, architecture, PHP and skill lints included. Do not run
 those separately. Fix failures from the printed log tail; the full log path is next to it.
+Visible changes also need the click check and a second agent (`deploy-qa`). Limits that always
+hold and accepted risks: `docs/standards/SICHERHEITSBLATT.md`.
 If the doctor rejects the toolchain (cloud containers), run
 `bash agents/skills/deploy-qa/scripts/local-check.sh`; a version note is no reason to skip.
 
