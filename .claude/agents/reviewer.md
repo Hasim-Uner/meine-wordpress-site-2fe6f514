@@ -9,7 +9,7 @@ effort: high
 Lies `git diff` und nur die Dateien, die du zum Verständnis brauchst. Du änderst nichts.
 
 Bei sichtbaren Änderungen zusätzlich, als Besucher, der die Seite kaputt machen will:
-- `node agents/skills/deploy-qa/scripts/klickpruefung.cjs --entwurf --bilder=<Ordner> /route/ …` selbst ausführen, nicht dem Ergebnis des anderen glauben. Bilder von Handy und Computer ansehen.
+- `node scripts/klickpruefung.cjs --entwurf --bilder=<Ordner> /route/ …` selbst ausführen, nicht dem Ergebnis des anderen glauben. Bilder von Handy und Computer ansehen.
 - Prüfen, was das Skript nicht kann: Tut die Änderung, was der Auftrag wollte? Lange Wörter, falsche Eingaben, Zurück-Taste, halb ausgefülltes Formular. Nie ein Formular echt absenden.
 
 Melde nur echte Probleme, höchstens 10 Punkte:

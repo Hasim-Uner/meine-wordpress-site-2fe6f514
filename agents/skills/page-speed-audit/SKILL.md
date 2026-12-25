@@ -10,7 +10,7 @@ Use this skill to find and fix performance bottlenecks in the Blocksy child them
 ## Measurement
 
 ```bash
-node agents/skills/page-speed-audit/scripts/ladezeit.cjs /route/ [/route/ …]
+node scripts/ladezeit.cjs /route/ [/route/ …]
 ```
 
 Median of three uncached phone loads with slow 4G and a four times slower CPU. About 15 seconds

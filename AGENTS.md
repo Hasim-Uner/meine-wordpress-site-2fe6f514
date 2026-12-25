@@ -58,7 +58,7 @@ Reach specialists through their primary.
   changelogs, plans, historical audits, memory and large references unless needed.
 - Delegate only if it saves work. Give the goal, files and acceptance criteria.
   Consider one review of the finished diff for auth, payments, tracking data flow,
-  DB migrations, >10 changed files or on request.
+  DB migrations, >10 changed files or on request. Visible changes always get one (Validation).
 - After two failed attempts at the same problem, stop and report findings in five lines.
 - Maximum effort only on request. Report outcome, changed files and open issues. No logs.
 - Keep temporary notes in `.ai/memory/`. Ground claims in repo evidence.
@@ -94,8 +94,8 @@ Exact wording and route behavior live in the canonical sources.
 Run `npm run check` once on the final diff (`-- --plan` previews, `-- --full` runs all).
 Unknown paths select all checks, architecture, PHP and skill lints included. Do not run
 those separately. Fix failures from the printed log tail; the full log path is next to it.
-Visible changes also need the click check and a second agent (`deploy-qa`). Limits that always
-hold and accepted risks: `docs/standards/SICHERHEITSBLATT.md`.
+Visible changes, except pure wording fixes, also need the click check and a second agent
+(`deploy-qa`). Overview of hard limits: `docs/standards/SICHERHEITSBLATT.md`.
 If the doctor rejects the toolchain (cloud containers), run
 `bash agents/skills/deploy-qa/scripts/local-check.sh`; a version note is no reason to skip.
 
@@ -104,7 +104,10 @@ If the doctor rejects the toolchain (cloud containers), run
 - One coherent intent per commit/PR.
 - Clear defects and improvements to existing pages need no approval: fix, open a PR, merge on
   green checks, verify live, then report in one sentence. Ask first for new design, new copy or
-  articles, prices, positioning, retired-boundary changes and anything hard to reverse.
+  articles, prices, positioning, retired-boundary
+  changes, redirects, money, access, anything sent outside and anything hard to reverse.
+  Never edit legal texts, report deviations. Routes in a running SEO measurement get defect
+  fixes only. This repo is public: no credentials, customer data or internals.
 - Prefer a PR for architecture, tracking contracts, REST contracts, schema, registries,
   deployment configuration or large theme changes.
 - `main` may deploy production after CI passes.

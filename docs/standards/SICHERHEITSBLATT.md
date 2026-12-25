@@ -8,22 +8,21 @@ Quellen und gehen bei Widerspruch vor. Dieses Repo ist öffentlich: keine Intern
 
 | Was | Was es verhindert |
 | --- | --- |
-| Zugangsdaten, Schlüssel oder Kundendaten im Repo | Regel in `site-operations`, eigener Blick auf den Diff |
-| Änderung live ohne grüne Prüfungen | GitHub: `main` nur über PR mit grünem `validate` |
+| Zugangsdaten, Schlüssel oder Kundendaten im Repo | Regel in `AGENTS.md`, eigener Blick auf den Diff |
+| Änderung auf `main` ohne grüne Prüfungen | GitHub: `main` nur über PR mit grünem `validate` |
 | Verlauf von `main` überschreiben oder löschen | GitHub-Regel „Protect main“ |
-| Anfragen gehen verloren | Formulartests je PR, montags echte Testanfrage (`anfrage-monitor.yml`) |
+| Anfragen gehen verloren | Formulartests je PR, montags echte Testanfrage über das Kontaktformular (`anfrage-monitor.yml`) |
 | Cookies, fremde Skripte, Pixel oder Analytics ohne ausdrücklichen Auftrag | Regel in `AGENTS.md`, Teilprüfung in den Browsertests |
-| Falsche Preise, erfundene Zahlen, gesperrte Aussagen | `canon-guard`, `canon-drift`, Preistests |
-| Rechtstexte durch Agenten geändert | Regel, Abweichungen nur melden |
+| Falsche Preise, erfundene Zahlen, gesperrte Aussagen | `canon-guard`, `canon-drift` und Preistests für bekannte Werte, sonst Regel |
+| Rechtstexte durch Agenten geändert | Regel in `AGENTS.md` |
 | Echte Formularanfrage zum Testen ohne Ansage | Klickprüfung fängt alles Ausgehende ab |
 
 ## Ist in Ordnung, ohne Rückfrage
 
-Von Haşim festgelegt, soweit nicht anders genannt am 25.12.2026:
+Von Haşim am 25.12.2026 festgelegt:
 
 - Klare Fehler beheben und Bestehendes verbessern: PR, grüne Prüfungen, Merge, live nachsehen,
   danach ein Satz.
-- Kurzfristige Schwankungen bei Google durch den Umbau vom 24.12.2026 (Haşim, 24.12.2026).
 
 ## Vorher fragen
 

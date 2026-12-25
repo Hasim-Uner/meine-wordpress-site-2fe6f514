@@ -11,9 +11,12 @@
  * Die Headless-Kennung bleibt, Seiten laufen nacheinander: Der Server antwortet
  * vielen schnellen Abrufen sonst mit 429.
  */
+const fs = require('node:fs');
 const { chromium } = (() => {
   try { return require('@playwright/test'); } catch { return require('playwright'); }
 })();
+const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (fs.existsSync(chrome) ? chrome : undefined);
 // Grenzwerte: agents/skills/page-speed-audit/SKILL.md, Abschnitt „Budget“.
 const GRENZEN = { lcp: 2000, cls: 0.1, kb: 500 };
 
@@ -36,8 +39,9 @@ async function messen(browser, pfad) {
       new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) w.cls += e.value; })).observe({ type: 'layout-shift', buffered: true });
       new PerformanceObserver(l => l.getEntries().forEach(e => { w.block += Math.max(0, e.duration - 50); })).observe({ type: 'longtask', buffered: true });
     });
-    // Die eigene Messung soll nicht als Besuch zählen.
-    await seite.route(/koko-analytics/, route => route.abort());
+    // Nichts absenden, auch keine Besucherzählung.
+    await seite.addInitScript(() => { navigator.sendBeacon = () => true; });
+    await seite.route('**/*', route => (['GET', 'HEAD'].includes(route.request().method()) ? route.continue() : route.abort()));
     const cdp = await kontext.newCDPSession(seite);
     let bytes = 0, anfragen = 0;
     cdp.on('Network.loadingFinished', e => { bytes += e.encodedDataLength; anfragen++; });
@@ -46,6 +50,7 @@ async function messen(browser, pfad) {
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     const antwort = await seite.goto('https://hasimuener.de' + pfad, { waitUntil: 'load', timeout: 60000 });
     if (antwort.status() !== 200) throw new Error(`HTTP ${antwort.status()}`);
+    if (new URL(seite.url()).pathname !== pfad) throw new Error(`leitet weiter auf ${new URL(seite.url()).pathname}`);
     await seite.waitForTimeout(2500);
     const werte = await seite.evaluate(() => ({ ...window.__ladezeit, ttfb: performance.getEntriesByType('navigation')[0].responseStart }));
     if (!werte.lcp) throw new Error('kein LCP gemessen');
@@ -56,7 +61,7 @@ async function messen(browser, pfad) {
 }
 
 (async () => {
-  const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
+  const browser = await chromium.launch(executablePath ? { executablePath } : {});
   const ergebnis = [];
   let ausgang = 0;
   for (const pfad of pfade) {
@@ -79,4 +84,4 @@ async function messen(browser, pfad) {
   else ergebnis.forEach(r => console.log(r.fehler ? `NICHT GEMESSEN ${r.pfad}: ${r.fehler}`
     : `${r.gerissen.length ? 'ÜBER ' : 'OK   '} ${r.pfad} · LCP ${(r.lcp / 1000).toFixed(2)} s (${(r.lcpVon / 1000).toFixed(2)}–${(r.lcpBis / 1000).toFixed(2)}, ${r.element}) · CLS ${r.cls} · ${r.kb} KB in ${r.anfragen} Anfragen · Serverantwort ${r.ttfb} ms · blockiert ${r.block} ms${r.gerissen.length ? ` · gerissen: ${r.gerissen.join(', ')}` : ''}`));
   process.exitCode = ausgang;
-})();
+})().catch(e => { console.error(`NICHT GEMESSEN: ${e.message}`); process.exitCode = 2; });
