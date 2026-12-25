@@ -493,7 +493,7 @@ def wait_for_mails(cfg: Config, run_id: str, submitted: dict[str, float]) -> dic
 
 def site_reachable(url: str, attempts: int = 3, pause_s: float = 5) -> bool:
     """False nur, wenn jede Verbindung abbricht. Eine HTTP-Antwort zaehlt immer, auch ein 5xx:
-    Dann laeuft der Test und meldet den Fehler der Website."""
+    Dann laeuft der Monitor und meldet den Fehler der Website."""
     request = urllib.request.Request(url, headers={"User-Agent": "anfrage-monitor/1.0"})
     for attempt in range(1, attempts + 1):
         try:
@@ -519,9 +519,9 @@ def report_reachability(env: dict[str, str]) -> int:
     if reachable:
         return 0
     if env.get("MONITOR_LETZTER_RECHNER") == "true":
-        print("::error::Kein Rechner kam durch. Website von Hand pruefen, danach den Test neu starten.")
+        print("::error::Kein Rechner kam durch. Website von Hand pruefen, danach den Lauf neu starten.")
         return 1
-    print("::warning::Der Hoster bricht Verbindungen dieses Rechners ab. Der Test wechselt auf einen neuen.")
+    print("::warning::Der Hoster bricht Verbindungen dieses Rechners ab. Der Lauf wechselt auf einen neuen.")
     return 0
 
 
