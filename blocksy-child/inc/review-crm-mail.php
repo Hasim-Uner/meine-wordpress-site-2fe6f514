@@ -537,7 +537,7 @@ function nexus_send_review_request_confirmation( $payload ) {
 				<td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
 					<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:6px;">Was jetzt passiert</div>
 					<div style="font-size:14px; line-height:1.8; color:#c5ced7;">
-						<strong style="color:#f7f3ee;">1.</strong> Ihre Anfrage ist sauber im System.<br>
+						<strong style="color:#f7f3ee;">1.</strong> Ihre Anfrage ist angekommen.<br>
 						<strong style="color:#f7f3ee;">2.</strong> %2$s<br>
 						<strong style="color:#f7f3ee;">3.</strong> Sie erhalten die Rückmeldung per E-Mail.
 					</div>
@@ -551,7 +551,7 @@ function nexus_send_review_request_confirmation( $payload ) {
 			</tr>
 		</table>
 		<p style="margin:0; font-family:Helvetica, Arial, sans-serif; font-size:14px; line-height:1.8; color:#c5ced7;">
-			Sie müssen jetzt nichts weiter vorbereiten. Wenn es eine Frist, Kampagne oder interne Deadline gibt,
+			Sie müssen jetzt nichts weiter vorbereiten. Wenn es eine Frist oder laufende Kampagne gibt,
 			antworten Sie einfach kurz auf diese E-Mail.
 		</p>',
 		$detail_html,
@@ -562,8 +562,8 @@ function nexus_send_review_request_confirmation( $payload ) {
 		[
 			'preheader' => $is_order ? 'Ihre Anfrage für ' . $payload['audit_type_label'] . ' ist eingegangen.' : 'Ihre Anfrage für den ' . $payload['audit_type_label'] . ' ist eingegangen.',
 			'eyebrow'   => $payload['audit_type_label'],
-			'headline'  => $is_order ? 'Ihre Anfrage ist im System.' : 'Ihr ' . $payload['audit_type_label'] . ' ist im System.',
-			'intro'     => $is_order ? 'Angekommen. Ich melde mich ' . hu_response_promise( 'window' ) . '.' : 'Danke. Ich prüfe ' . ( $is_market ? 'Ihre Angaben selbst' : 'die Seite' ) . ' und melde mich ' . hu_response_promise( 'window' ) . ' per E-Mail.',
+			'headline'  => $is_order ? 'Ihre Anfrage ist angekommen.' : 'Ihr ' . $payload['audit_type_label'] . ' ist angekommen.',
+			'intro'     => $is_order ? 'Danke. Ich melde mich ' . hu_response_promise( 'window' ) . '.' : 'Danke. Ich prüfe ' . ( $is_market ? 'Ihre Angaben selbst' : 'die Seite' ) . ' und melde mich ' . hu_response_promise( 'window' ) . ' per E-Mail.',
 			'content'   => $content,
 			'footer'    => 'Viele Grüße, Haşim Üner',
 		]

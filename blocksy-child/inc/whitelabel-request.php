@@ -50,7 +50,7 @@ function hu_whitelabel_request_cases() {
 			'label'   => 'Konkrete Aufgabe',
 			'subject' => 'White-Label: konkrete Aufgabe',
 			'reply'   => $task_reply,
-			'next'    => 'Ihr bekommt Einschätzung, Aufwand und Preis — und danach entscheidet ihr.',
+			'next'    => 'Ihr bekommt Einschätzung, Aufwand und Preis. Danach entscheidet ihr.',
 		],
 		'angebotsphase' => [
 			'label'   => 'Angebotsphase',
@@ -148,7 +148,7 @@ function hu_validate_whitelabel_request_payload( $payload ) {
 	$task = trim( $task );
 
 	if ( mb_strlen( $task ) < 12 ) {
-		return new WP_Error( 'missing_task', 'Bitte die Aufgabe kurz beschreiben. Vier Zeilen genügen.' );
+		return new WP_Error( 'missing_task', 'Bitte die Aufgabe kurz beschreiben. Ein bis zwei Sätze genügen.' );
 	}
 
 	if ( '' === $email || ! is_email( $email ) ) {
@@ -512,7 +512,7 @@ function hu_send_whitelabel_request_confirmation( $payload ) {
 			'preheader' => 'Eure White-Label-Anfrage ist eingegangen.',
 			'eyebrow'   => $cases[ $payload['case'] ]['label'],
 			'headline'  => 'Eure Anfrage ist eingegangen.',
-			'intro'     => 'Danke. Ich lese das persönlich — kein Vertriebsteam, kein Ticketsystem.',
+			'intro'     => 'Danke. Ich lese das persönlich, ohne Vertriebsteam und Ticketsystem.',
 			'content'   => $content,
 			'footer'    => 'Viele Grüße, Haşim Üner',
 		]

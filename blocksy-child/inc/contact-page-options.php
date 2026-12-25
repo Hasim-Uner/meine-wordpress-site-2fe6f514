@@ -340,14 +340,14 @@ function nexus_get_contact_project_focus_copy() {
 		],
 		'website' => [
 			'messageLabel'       => 'Ihr Angebot und gewünschter Starttermin',
-			'messageHelp'        => 'Welche Leistungen zeigen Sie, und bis wann soll die Website stehen?',
-			'messagePlaceholder' => 'Wir bieten … an. Die Website soll … live gehen.',
+			'messageHelp'        => 'Welche Leistungen soll die Website zeigen?',
+			'messagePlaceholder' => 'Wir bieten … an. Wichtig ist uns …',
 			'submitLabel'        => 'Website-Projekt anfragen',
 		],
 		'landingpage' => [
 			'messageLabel'       => 'Angebot, Besucherquelle und Termin',
-			'messageHelp'        => 'Was bieten Sie an, woher kommen die Besucher und wann soll die Seite live gehen?',
-			'messagePlaceholder' => 'Angebot: … · Besucherquelle: … · Gewünschter Termin: …',
+			'messageHelp'        => 'Was bieten Sie an, und woher kommen die Besucher?',
+			'messagePlaceholder' => 'Angebot: … · Besucherquelle: …',
 			'submitLabel'        => 'Landingpage anfragen',
 		],
 		'anfragestrecke' => [
@@ -358,8 +358,8 @@ function nexus_get_contact_project_focus_copy() {
 		],
 		'energy' => [
 			'messageLabel'       => 'Zielgebiet, Anfragequellen und Start',
-			'messageHelp'        => 'In welcher Region möchten Sie Anfragen gewinnen, woher kommen sie heute und wann möchten Sie starten?',
-			'messagePlaceholder' => 'Zielgebiet: … · Bisherige Anfragequellen: … · Gewünschter Start: …',
+			'messageHelp'        => 'In welcher Region möchten Sie Anfragen gewinnen, und woher kommen sie heute?',
+			'messagePlaceholder' => 'Zielgebiet: … · Bisherige Anfragequellen: …',
 			'submitLabel'        => 'Anfragesystem anfragen',
 		],
 		'sofortkontakt' => [
