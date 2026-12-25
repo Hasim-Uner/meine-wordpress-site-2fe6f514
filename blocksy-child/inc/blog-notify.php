@@ -677,28 +677,6 @@ function nexus_sync_contact_primary_status_for_blog( $contact_id, $blog_status )
 }
 
 /**
- * Wrap blog notification emails in the shared branded shell.
- *
- * @param array $args Mail shell arguments.
- * @return string
- */
-function nexus_get_blog_notify_email_shell( $args = [] ) {
-	if ( function_exists( 'nexus_get_transactional_email_shell' ) ) {
-		return nexus_get_transactional_email_shell( $args );
-	}
-
-	if ( function_exists( 'nexus_get_audit_email_shell' ) ) {
-		return nexus_get_audit_email_shell( $args );
-	}
-
-	if ( function_exists( 'nexus_get_contact_email_shell' ) ) {
-		return nexus_get_contact_email_shell( $args );
-	}
-
-	return (string) ( $args['content'] ?? '' );
-}
-
-/**
  * Send blog notification mail via the shared mail transport.
  *
  * @param string $recipient Recipient email.
@@ -729,42 +707,23 @@ function nexus_send_blog_notify_double_opt_in_email( $intent_id ) {
 		return new WP_Error( 'missing_tokens', nexus_get_blog_notify_copy()['error'] );
 	}
 
-	$subject         = sprintf( '[%s] Bitte Blog-Abo bestätigen', wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) );
+	$subject         = 'Bitte bestätigen: neue Artikel per E-Mail';
 	$confirm_url     = nexus_get_blog_notify_url( [ 'action' => 'confirm', 'token' => $confirm_token ] );
 	$unsubscribe_url = nexus_get_blog_notify_url( [ 'action' => 'unsubscribe', 'token' => $unsubscribe_token ] );
-	$content         = sprintf(
-		'<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 20px 0; border-collapse:separate; border-spacing:0 10px;">
-			<tr>
-				<td style="padding:16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-					<div style="font-size:14px; line-height:1.8; color:#c5ced7;">
-						Bitte bestätigen Sie Ihre Anmeldung mit einem Klick. Danach erhalten Sie nur dann eine kurze E-Mail, wenn ein neuer Fachartikel online geht.
-					</div>
-				</td>
-			</tr>
-		</table>
-		<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 20px 0;">
-			<tr>
-				<td style="padding:0 12px 0 0;">
-					<a href="%1$s" style="display:inline-block; padding:14px 18px; border-radius:14px; background:#b46a3c; color:#fff8f3; text-decoration:none; font-family:Helvetica, Arial, sans-serif; font-size:14px; font-weight:700;">Anmeldung bestätigen</a>
-				</td>
-			</tr>
-		</table>
-		<p style="margin:0; font-family:Helvetica, Arial, sans-serif; font-size:13px; line-height:1.8; color:#c5ced7;">
-			Wenn Sie das nicht möchten, können Sie die Anfrage direkt ignorieren oder hier abbrechen:
-			<a href="%2$s" style="color:#d3a98c; text-decoration:none;">Abmelden</a>
-		</p>',
-		esc_url( $confirm_url ),
-		esc_url( $unsubscribe_url )
-	);
 
-	$html = nexus_get_blog_notify_email_shell(
+	$html = hu_mail(
 		[
-			'preheader' => 'Bitte bestätigen Sie Ihre Anmeldung für neue Artikel per E-Mail.',
-			'eyebrow'   => 'Neue Artikel per E-Mail',
-			'headline'  => 'Fast geschafft',
-			'intro'     => 'Ein Klick fehlt noch, damit die Anmeldung sauber bestätigt ist.',
-			'content'   => $content,
-			'footer'    => 'Sie erhalten ausschließlich kurze Hinweise auf neue Artikel. Keine Sales-Mails.',
+			'art'        => 'blog',
+			'vorschau'   => 'Ein Klick fehlt noch, dann bekommen Sie neue Artikel per E-Mail.',
+			'kopf'       => 'Neue Artikel per E-Mail',
+			'stand'      => 'Bestätigen',
+			'titel'      => 'Ein Klick fehlt noch.',
+			'einleitung' => 'Bitte bestätigen Sie Ihre Anmeldung. Danach bekommen Sie eine kurze E-Mail, sobald ein neuer Fachartikel online ist. Sonst nichts.',
+			'bausteine'  => [
+				[ 'art' => 'knoepfe', 'knoepfe' => [ [ 'Anmeldung bestätigen', $confirm_url ] ] ],
+				[ 'art' => 'klein', 'text' => 'Sie haben sich nicht angemeldet? Dann ignorieren Sie diese E-Mail. Ohne Ihren Klick bekommen Sie nichts von mir.', 'link' => [ 'Anmeldung löschen', $unsubscribe_url ] ],
+			],
+			'fuss'       => 'Sie bekommen diese E-Mail, weil Ihre Adresse auf hasimuener.de für neue Artikel eingetragen wurde.',
 		]
 	);
 
@@ -1311,42 +1270,21 @@ function nexus_send_blog_post_notification_email( $contact_id, $post_id ) {
 	$post_title       = get_the_title( $post_id );
 	$post_excerpt     = trim( (string) $post->post_excerpt );
 	$post_description = '' !== $post_excerpt ? $post_excerpt : wp_trim_words( wp_strip_all_tags( $post->post_content ), 34 );
-	$subject          = sprintf( '[%s] Neuer Artikel: %s', wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), $post_title );
-	$content          = sprintf(
-		'<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 20px 0; border-collapse:separate; border-spacing:0 10px;">
-			<tr>
-				<td style="padding:16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-					<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">Neu online</div>
-					<div style="font-size:22px; line-height:1.35; color:#f7f3ee; font-weight:700; margin-bottom:10px;">%1$s</div>
-					<div style="font-size:14px; line-height:1.8; color:#c5ced7;">%2$s</div>
-				</td>
-			</tr>
-		</table>
-		<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px 0;">
-			<tr>
-				<td>
-					<a href="%3$s" style="display:inline-block; padding:14px 18px; border-radius:14px; background:#b46a3c; color:#fff8f3; text-decoration:none; font-family:Helvetica, Arial, sans-serif; font-size:14px; font-weight:700;">Artikel lesen</a>
-				</td>
-			</tr>
-		</table>
-		<p style="margin:0; font-family:Helvetica, Arial, sans-serif; font-size:13px; line-height:1.8; color:#c5ced7;">
-			Wenn Sie diese Hinweise nicht mehr erhalten möchten, können Sie sich hier direkt abmelden:
-			<a href="%4$s" style="color:#d3a98c; text-decoration:none;">Abmelden</a>
-		</p>',
-		esc_html( $post_title ),
-		esc_html( $post_description ),
-		esc_url( $post_url ),
-		esc_url( $unsubscribe_url )
-	);
+	$subject          = wp_specialchars_decode( $post_title, ENT_QUOTES );
 
-	$html = nexus_get_blog_notify_email_shell(
+	$html = hu_mail(
 		[
-			'preheader' => $post_description,
-			'eyebrow'   => 'Neue Artikel per E-Mail',
-			'headline'  => $post_title,
-			'intro'     => 'Ein neuer Beitrag ist online. Kurz, ohne Sales-Rauschen, nur der direkte Link zum Artikel.',
-			'content'   => $content,
-			'footer'    => 'Sie erhalten diese Mail, weil Sie neue Artikel per E-Mail bestätigt haben.',
+			'art'        => 'blog',
+			'vorschau'   => $post_description,
+			'kopf'       => 'Neue Artikel per E-Mail',
+			'stand'      => 'Neu',
+			'titel'      => $subject,
+			'einleitung' => $post_description,
+			'bausteine'  => [
+				[ 'art' => 'knoepfe', 'knoepfe' => [ [ 'Artikel lesen', $post_url ] ] ],
+				[ 'art' => 'klein', 'text' => 'Keine neuen Artikel mehr?', 'link' => [ 'Hier abmelden', $unsubscribe_url ] ],
+			],
+			'fuss'       => 'Sie bekommen diese E-Mail, weil Sie neue Artikel per E-Mail bestätigt haben.',
 		]
 	);
 

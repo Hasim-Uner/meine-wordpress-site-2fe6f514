@@ -159,37 +159,36 @@ function hu_chat_send_handover_notification( array $lead, int $contact_id ): boo
 	if ( ! $recipient || ! is_email( $recipient ) ) {
 		return false;
 	}
-	$crm = $contact_id > 0
-		? '<a href="' . esc_url( admin_url( 'post.php?post=' . $contact_id . '&action=edit' ) ) . '" style="color:#f7f3ee;">Im CRM öffnen</a>'
-		: 'Nicht im CRM gespeichert – bitte manuell anlegen.';
-	$box = static function ( string $label, string $html ): string {
-		return '<tr><td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">'
-			. '<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">' . esc_html( $label ) . '</div>'
-			. '<div style="font-size:14px; line-height:1.8; color:#c5ced7;">' . $html . '</div></td></tr>';
-	};
-	$frame = esc_html( 'Weg: ' . $lead['weg_label'] ) . '<br>' . esc_html( 'Name: ' . $lead['name'] )
-		. ( '' !== $lead['firma'] ? '<br>' . esc_html( 'Firma: ' . $lead['firma'] ) : '' )
-		. '<br>' . esc_html( 'E-Mail: ' . $lead['email'] )
-		. '<br>' . esc_html( 'Seite: ' . home_url( $lead['page'] ) )
-		. '<br>' . esc_html( 'Zeit: ' . wp_date( 'd.m.Y H:i' ) );
-	$rows = $box( 'Rahmen', $frame ) . $box( 'Zusammenfassung des Assistenten', nl2br( esc_html( $lead['zusammenfassung'] ) ) );
-	if ( '' !== $lead['naechster_schritt'] ) {
-		$rows .= $box( 'Nächster Schritt', esc_html( $lead['naechster_schritt'] ) );
-	}
-	$rows .= $box( 'Gesprächsverlauf', '' !== $lead['verlauf'] ? nl2br( esc_html( $lead['verlauf'] ) ) : 'Nicht mitgesendet.' );
-	$rows .= $box( 'CRM', wp_kses( $crm, [ 'a' => [ 'href' => true, 'style' => true ] ] ) );
-	$content = '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px 0; border-collapse:separate; border-spacing:0 10px;">' . $rows . '</table>';
-
-	$args = [
-		'preheader' => 'Neue Anfrage aus dem Chat.',
-		'eyebrow'   => 'KI-Assistent',
-		'headline'  => 'Neue Anfrage aus dem Chat.',
-		'intro'     => 'Von ' . $lead['name'] . ' (' . $lead['email'] . '). Die Zusammenfassung stammt vom Assistenten und wurde vom Besucher geprüft.',
-		'content'   => $content,
-		'footer'    => 'Antwort direkt auf diese Mail geht an den Besucher.',
+	$blocks = [
+		[
+			'art'    => 'daten',
+			'zeilen' => [
+				'Anliegen' => $lead['weg_label'],
+				'E-Mail'   => [ $lead['email'], 'mailto:' . $lead['email'] ],
+				'Seite'    => [ $lead['page'], home_url( $lead['page'] ) ],
+			],
+		],
+		[ 'art' => 'text', 'titel' => 'Zusammenfassung des Assistenten, vom Besucher geprüft', 'text' => $lead['zusammenfassung'] ],
 	];
-	$html    = function_exists( 'nexus_get_transactional_email_shell' ) ? nexus_get_transactional_email_shell( $args ) : '<h1>' . esc_html( $args['headline'] ) . '</h1>' . $content;
-	$subject = sprintf( '[Chat] %s — %s', $lead['weg_label'], $lead['email'] );
+	if ( '' !== $lead['naechster_schritt'] ) {
+		$blocks[] = [ 'art' => 'hinweis', 'titel' => 'Nächster Schritt', 'text' => $lead['naechster_schritt'] ];
+	}
+
+	$html    = hu_mail(
+		[
+			'vorschau'   => $lead['zusammenfassung'],
+			'kopf'       => 'Anfrage aus dem Chat',
+			'stand'      => 'Antwort ' . hu_mail_frist( true ),
+			'titel'      => $lead['name'],
+			'einleitung' => $lead['firma'],
+			'bausteine'  => array_merge(
+				$blocks,
+				hu_mail_wege( $lead['email'], 'Ihre Anfrage aus dem Chat', $contact_id ),
+				[ [ 'art' => 'text', 'titel' => 'Gesprächsverlauf', 'text' => '' !== $lead['verlauf'] ? $lead['verlauf'] : 'Nicht mitgesendet.' ] ]
+			),
+		]
+	);
+	$subject = sprintf( 'Chat-Anfrage von %1$s: %2$s', $lead['name'], $lead['weg_label'] );
 	$headers = [ 'Reply-To: ' . $lead['email'] ];
 	if ( function_exists( 'nexus_append_mail_tags_header' ) ) {
 		$headers = nexus_append_mail_tags_header( $headers, [ HU_CHAT_HANDOVER_SOURCE, 'internal_notification' ] );

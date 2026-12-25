@@ -297,36 +297,6 @@ function hu_handle_whitelabel_request_submission( WP_REST_Request $request ) {
 }
 
 /**
- * Baue die Angaben-Tabelle beider Mails.
- *
- * @param array $payload Geprüfter Payload.
- * @return string
- */
-function hu_whitelabel_request_detail_rows( $payload ) {
-	$cases = hu_whitelabel_request_cases();
-	$rows  = sprintf(
-		'<strong style="color:#f7f3ee;">Weg:</strong> %s',
-		esc_html( $cases[ $payload['case'] ]['label'] )
-	);
-
-	if ( '' !== $payload['timeframe'] ) {
-		$rows .= sprintf(
-			'<br><strong style="color:#f7f3ee;">Gewünschter Zeitraum:</strong> %s',
-			esc_html( $payload['timeframe'] )
-		);
-	}
-
-	if ( '' !== $payload['access_label'] ) {
-		$rows .= sprintf(
-			'<br><strong style="color:#f7f3ee;">Zugänge (WordPress, GA4, GTM):</strong> %s',
-			esc_html( $payload['access_label'] )
-		);
-	}
-
-	return $rows;
-}
-
-/**
  * Klartext-Zusammenfassung fuer die CRM-Timeline.
  *
  * @param array $payload Geprüfter Payload.
@@ -363,25 +333,6 @@ function hu_whitelabel_request_activity_summary( $payload ) {
 }
 
 /**
- * Baue eine Mail im gemeinsamen Transaktions-Layout.
- *
- * @param array $args Shell-Argumente.
- * @return string
- */
-function hu_whitelabel_request_mail_shell( $args ) {
-	if ( function_exists( 'nexus_get_transactional_email_shell' ) ) {
-		return nexus_get_transactional_email_shell( $args );
-	}
-
-	return sprintf(
-		'<h1>%1$s</h1><p>%2$s</p>%3$s',
-		esc_html( (string) ( $args['headline'] ?? '' ) ),
-		esc_html( (string) ( $args['intro'] ?? '' ) ),
-		(string) ( $args['content'] ?? '' )
-	);
-}
-
-/**
  * Verschicke eine HTML-Mail ueber den gemeinsamen Router.
  *
  * @param string   $recipient Empfaenger.
@@ -414,15 +365,12 @@ function hu_send_whitelabel_request_notification( $payload, $contact_id = 0 ) {
 		return false;
 	}
 
-	$crm_note = (int) $contact_id > 0
-		? sprintf(
-			'<a href="%s" style="color:#f7f3ee;">Im CRM öffnen</a>',
-			esc_url( admin_url( 'post.php?post=' . (int) $contact_id . '&action=edit' ) )
-		)
-		: 'Nicht im CRM gespeichert – bitte manuell anlegen.';
-
 	$cases   = hu_whitelabel_request_cases();
-	$subject = sprintf( '[White-Label] %s — %s', $cases[ $payload['case'] ]['label'], $payload['email'] );
+	$label   = $cases[ $payload['case'] ]['label'];
+	// Das Formular fragt keinen Namen ab; die Firmen-Domain sagt mehr als das Postfach.
+	$agency  = function_exists( 'nexus_get_review_request_domain_from_email' ) ? nexus_get_review_request_domain_from_email( $payload['email'] ) : '';
+	$agency  = '' !== $agency ? $agency : $payload['email'];
+	$subject = sprintf( 'White-Label-Anfrage von %1$s: %2$s', $agency, $label );
 	if ( ! empty( $payload['monitor_run_id'] ) ) {
 		$subject = hu_monitor_mark_subject( $subject, $payload['monitor_run_id'] );
 	}
@@ -432,47 +380,28 @@ function hu_send_whitelabel_request_notification( $payload, $contact_id = 0 ) {
 		$headers = nexus_append_mail_tags_header( $headers, [ 'whitelabel_request', 'internal_notification' ] );
 	}
 
-	$content = sprintf(
-		'<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px 0; border-collapse:separate; border-spacing:0 10px;">
-			<tr>
-				<td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-					<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">Rahmen</div>
-					<div style="font-size:14px; line-height:1.8; color:#c5ced7;">%1$s</div>
-				</td>
-			</tr>
-			<tr>
-				<td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-					<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">Aufgabe</div>
-					<div style="font-size:14px; line-height:1.8; color:#c5ced7;">%2$s</div>
-				</td>
-			</tr>
-			<tr>
-				<td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-					<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">Herkunft</div>
-					<div style="font-size:14px; line-height:1.8; color:#c5ced7;">%4$s</div>
-				</td>
-			</tr>
-			<tr>
-				<td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-					<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">CRM</div>
-					<div style="font-size:14px; line-height:1.8; color:#c5ced7;">%3$s</div>
-				</td>
-			</tr>
-		</table>',
-		hu_whitelabel_request_detail_rows( $payload ),
-		nl2br( esc_html( $payload['task'] ) ),
-		wp_kses( $crm_note, [ 'a' => [ 'href' => true, 'style' => true ] ] ),
-		function_exists( 'nexus_get_inquiry_attribution_mail_rows' ) ? nexus_get_inquiry_attribution_mail_rows( $payload ) : ''
-	);
-
-	$html = hu_whitelabel_request_mail_shell(
+	$html = hu_mail(
 		[
-			'preheader' => 'Neue White-Label-Anfrage.',
-			'eyebrow'   => 'White-Label',
-			'headline'  => 'Neue White-Label-Anfrage.',
-			'intro'     => 'Von ' . $payload['email'] . '.',
-			'content'   => $content,
-			'footer'    => 'Antwort direkt auf diese Mail geht an die Agentur.',
+			'vorschau'   => '' !== $payload['timeframe'] ? 'Zeitraum: ' . $payload['timeframe'] : 'Antwort ' . hu_mail_frist( true ),
+			'kopf'       => 'White-Label',
+			'stand'      => 'Antwort ' . hu_mail_frist( true ),
+			'titel'      => $agency,
+			'bausteine'  => array_merge(
+				[
+					[
+						'art'    => 'daten',
+						'zeilen' => [
+							'Anliegen' => $label,
+							'Zeitraum' => $payload['timeframe'],
+							'Zugänge'  => $payload['access_label'],
+							'E-Mail'   => [ $payload['email'], 'mailto:' . $payload['email'] ],
+						],
+					],
+					[ 'art' => 'text', 'titel' => 'Aufgabe', 'text' => $payload['task'] ],
+				],
+				hu_mail_wege( $payload['email'], 'Eure White-Label-Anfrage', $contact_id ),
+				[ hu_mail_herkunft( $payload ) ]
+			),
 		]
 	);
 
@@ -486,9 +415,8 @@ function hu_send_whitelabel_request_notification( $payload, $contact_id = 0 ) {
  * @return bool Ob die Mail angenommen wurde.
  */
 function hu_send_whitelabel_request_confirmation( $payload ) {
-	$cases            = hu_whitelabel_request_cases();
-	$contact_email    = function_exists( 'hu_get_contact_email' ) ? hu_get_contact_email() : '';
-	$response_promise = hu_response_promise( 'window' );
+	$case          = hu_whitelabel_request_cases()[ $payload['case'] ];
+	$contact_email = function_exists( 'hu_get_contact_email' ) ? hu_get_contact_email() : '';
 
 	$headers = [];
 
@@ -500,40 +428,35 @@ function hu_send_whitelabel_request_confirmation( $payload ) {
 		$headers = nexus_append_mail_tags_header( $headers, [ 'whitelabel_request', 'lead_confirmation' ] );
 	}
 
-	$next_step = hu_whitelabel_request_cases()[ $payload['case'] ]['next'];
-
 	// Keine Eingaben zurueckspiegeln: Die Bestaetigung geht an eine ungepruefte
-	// Adresse und darf kein Relay fuer fremde Inhalte sein.
-
-	$content = sprintf(
-		'<table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px 0; border-collapse:separate; border-spacing:0 10px;">
-			<tr>
-				<td style="padding:14px 16px; border:1px solid rgba(255,255,255,0.08); border-radius:18px; background:rgba(255,255,255,0.03); font-family:Helvetica, Arial, sans-serif;">
-					<div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ea8b2; margin-bottom:8px;">Was jetzt passiert</div>
-					<div style="font-size:14px; line-height:1.8; color:#c5ced7;">
-						<strong style="color:#f7f3ee;">1.</strong> Eure Anfrage ist eingegangen.<br>
-						<strong style="color:#f7f3ee;">2.</strong> Antwort %1$s, von mir persönlich.<br>
-						<strong style="color:#f7f3ee;">3.</strong> %2$s
-					</div>
-				</td>
-			</tr>
-		</table>',
-		esc_html( $response_promise ),
-		esc_html( $next_step )
-	);
-
-	$html = hu_whitelabel_request_mail_shell(
+	// Adresse und darf kein Relay fuer fremde Inhalte sein. Anliegen und
+	// Zugaenge sind Auswahlfelder.
+	$html = hu_mail(
 		[
-			'preheader' => 'Eure White-Label-Anfrage ist eingegangen.',
-			'eyebrow'   => $cases[ $payload['case'] ]['label'],
-			'headline'  => 'Eure Anfrage ist eingegangen.',
-			'intro'     => 'Danke. Ich lese das persönlich, ohne Vertriebsteam und Ticketsystem.',
-			'content'   => $content,
-			'footer'    => 'Viele Grüße, Haşim Üner',
+			'art'        => 'kunde',
+			'vorschau'   => 'Meine Antwort bekommt ihr ' . hu_mail_frist() . '.',
+			'kopf'       => 'Eure Anfrage',
+			'stand'      => 'Angekommen',
+			'titel'      => 'Angekommen.',
+			'einleitung' => 'Danke. Ich lese eure Anfrage selbst und antworte euch ' . hu_mail_frist() . '.',
+			'bausteine'  => [
+				[ 'art' => 'text', 'titel' => 'So geht es weiter', 'text' => $case['next'] ],
+				[
+					'art'    => 'daten',
+					'titel'  => 'Eure Angaben',
+					'zeilen' => [
+						'Anliegen' => $case['label'],
+						'Zugänge'  => $payload['access_label'],
+					],
+				],
+				[ 'art' => 'text', 'text' => 'Etwas vergessen? Antwortet einfach auf diese E-Mail.' ],
+			],
+			'gruss'      => "Viele Grüße\nHaşim Üner",
+			'fuss'       => hu_mail_fuss_kunde( true ),
 		]
 	);
 
-	$subject = 'Eure White-Label-Anfrage ist eingegangen';
+	$subject = 'Eure Anfrage ist angekommen';
 	if ( ! empty( $payload['monitor_run_id'] ) ) {
 		$subject = hu_monitor_mark_subject( $subject, $payload['monitor_run_id'], true );
 	}

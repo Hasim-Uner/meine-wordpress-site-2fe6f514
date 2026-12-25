@@ -434,7 +434,7 @@ function hu_fahrplan_einordnung( $payload ) {
 		$naechster = 'Umfang bestätigen und Festpreis schicken';
 	} elseif ( true === $reicht ) {
 		$teile[]   = 'Budget reicht für den Einstieg';
-		$naechster = 'Termin vorschlagen';
+		$naechster = 'Termin anbieten';
 	} elseif ( false === $reicht ) {
 		$teile[]   = 'Budget liegt unter dem Einstieg';
 		$naechster = 'Kleineren Einstieg nennen oder ehrlich absagen';
@@ -445,7 +445,7 @@ function hu_fahrplan_einordnung( $payload ) {
 		$teile[]   = sprintf( 'Werbebudget klären, laufende Betreuung lohnt ab %s im Monat', hu_format_eur( HU_CAMPAIGN_MIN_BUDGET ) );
 	} elseif ( in_array( $werbung, [ '5000_15000', '15000_plus' ], true ) ) {
 		$teile[]   = 'Werbebudget reicht für laufende Betreuung';
-		$naechster = 'Termin vorschlagen';
+		$naechster = 'Termin anbieten';
 	} else {
 		$teile[] = 'Budget offen';
 	}

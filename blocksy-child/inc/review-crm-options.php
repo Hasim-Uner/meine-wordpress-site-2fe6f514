@@ -199,29 +199,29 @@ function nexus_get_energy_intake_field_options() {
 		],
 		'business_fit' => [
 			'b2c_high_value_own_sales' => [
-				'label'       => 'B2C ab ca. 15k € mit eigenem Vertrieb',
+				'label'       => 'Privat ab ca. 15.000 €, mit eigenem Vertrieb',
 				'description' => 'Privatkundenprojekte mit tragfähigem Projektwert und eigenem Verkaufsprozess.',
 			],
 			'b2b_high_value_own_sales' => [
-				'label'       => 'B2B ab ca. 50k € mit eigenem Vertrieb',
+				'label'       => 'Gewerbe ab ca. 50.000 €, mit eigenem Vertrieb',
 				'description' => 'Gewerbeprojekte mit definiertem Zielgebiet, höherem Beratungsbedarf und Abschlusswert.',
 			],
 			'founder_led_regional' => [
-				'label'       => 'Klein, aber vertriebsstark',
+				'label'       => 'Kleiner Betrieb, die Geschäftsführung verkauft',
 				'description' => 'Geschäftsführung verkauft selbst; Region, Marge und Abschlusskraft stimmen.',
 			],
 			'resale_or_short_term' => [
-				'label'       => 'Eher Vermittlung oder kurzfristiger Lead-Bedarf',
+				'label'       => 'Vermittlung oder schnell einzelne Leads',
 				'description' => 'Hinweis auf möglichen Nicht-Fit für ein eigenes Anfrage-Asset über 12–24 Monate.',
 			],
 		],
 		'sales_team_size' => [
 			'none' => [
-				'label'       => 'Geschäftsführung verkauft selbst',
+				'label'       => 'Die Geschäftsführung',
 				'description' => 'Der Vertrieb ist inhabergeführt; eine feste Vertriebsverantwortung ist vorhanden.',
 			],
 			'one' => [
-				'label'       => '1 Person',
+				'label'       => 'Eine Person',
 				'description' => 'Eine Person übernimmt den Vertrieb verbindlich.',
 			],
 			'two_to_five' => [
@@ -233,7 +233,7 @@ function nexus_get_energy_intake_field_options() {
 				'description' => 'Ein größeres Vertriebsteam braucht einen belastbaren Anfrage- und Übergabeprozess.',
 			],
 			'no_owner' => [
-				'label'       => 'Aktuell keine feste Vertriebsverantwortung',
+				'label'       => 'Noch niemand fest',
 				'description' => 'Noch ist niemand verbindlich für Bearbeitung und Abschluss neuer Anfragen zuständig.',
 			],
 		],
@@ -377,15 +377,15 @@ function nexus_get_energy_intake_field_options() {
 				'description' => 'Es besteht akuter Handlungsdruck oder laufender Vertriebsbedarf.',
 			],
 			'naechste_4_wochen' => [
-				'label'       => 'In den nächsten 4 Wochen',
+				'label'       => 'Binnen 4 Wochen',
 				'description' => 'Das Thema ist konkret, aber muss noch sauber priorisiert werden.',
 			],
 			'eins_bis_drei_monate' => [
-				'label'       => 'In 1-3 Monaten',
+				'label'       => 'In 1 bis 3 Monaten',
 				'description' => 'Die Entscheidung steht bevor, braucht aber noch etwas Vorbereitung.',
 			],
 			'erstmal_orientierung' => [
-				'label'       => 'Erstmal Orientierung',
+				'label'       => 'Erst mal orientieren',
 				'description' => 'Zuerst soll klar werden, wo Nachfrage und Conversion heute verloren gehen.',
 			],
 		],
