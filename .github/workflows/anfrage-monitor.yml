@@ -1,12 +1,19 @@
 name: Anfrage-Monitor
 
-# Woechentlich (montags) je eine echte Testanfrage ueber alle Anfrageformulare, Postfachpruefung per IMAP,
+# Montags eine echte Testanfrage ueber das Kontaktformular, ab 11.01.2027 jede zweite Woche ueber
+# alle Anfrageformulare (planned_forms im Skript), Postfachpruefung per IMAP,
 # Meldung an /wp-json/nexus/v1/monitor/result. Schlaegt der Lauf fehl, schickt GitHub
 # die uebliche Mail zu fehlgeschlagenen Workflows. Einrichtung: docs/briefings/anfrage-monitor/stufe-1b-runner.md
 on:
   schedule:
     - cron: '17 4 * * 1' # montags 06:17 Berlin im Sommer, 05:17 im Winter
   workflow_dispatch:
+    inputs:
+      umfang:
+        description: Welche Formulare? Jedes schickt zwei Mails ins Postfach.
+        type: choice
+        options: [kontakt, alle]
+        default: kontakt
 
 concurrency:
   group: anfrage-monitor
@@ -23,6 +30,8 @@ jobs:
     # Geheimnisse nur fuer main: kein Zugriff aus Branches oder Pull Requests.
     if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/anfrage-monitor-lauf.yml
+    with:
+      umfang: ${{ inputs.umfang || 'kalender' }}
     secrets:
       HU_MONITOR_TOKEN: ${{ secrets.HU_MONITOR_TOKEN }}
       MONITOR_IMAP_USER: ${{ secrets.MONITOR_IMAP_USER }}
@@ -32,6 +41,8 @@ jobs:
     needs: rechner-1
     if: github.ref == 'refs/heads/main' && needs.rechner-1.outputs.erreichbar == 'nein'
     uses: ./.github/workflows/anfrage-monitor-lauf.yml
+    with:
+      umfang: ${{ inputs.umfang || 'kalender' }}
     secrets:
       HU_MONITOR_TOKEN: ${{ secrets.HU_MONITOR_TOKEN }}
       MONITOR_IMAP_USER: ${{ secrets.MONITOR_IMAP_USER }}
@@ -42,6 +53,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && needs.rechner-2.outputs.erreichbar == 'nein'
     uses: ./.github/workflows/anfrage-monitor-lauf.yml
     with:
+      umfang: ${{ inputs.umfang || 'kalender' }}
       letzter-rechner: true
     secrets:
       HU_MONITOR_TOKEN: ${{ secrets.HU_MONITOR_TOKEN }}

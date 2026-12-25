@@ -139,7 +139,7 @@ run_case( 'result endpoint: auth, normalisation, server facts win', static funct
 	check( is_wp_error( hu_monitor_authorize( new MonitorRequest( [], 'Bearer nope' ) ) ), 'Wrong bearer: 401' );
 	check( true === hu_monitor_authorize( new MonitorRequest( [], 'Bearer ' . HU_MONITOR_TOKEN ) ), 'Valid bearer' );
 
-	foreach ( [ 'kontakt' => 'contact', 'whitelabel' => 'whitelabel', 'sst' => 'contact', 'solar' => 'marktcheck' ] as $form => $send ) {
+	foreach ( [ 'kontakt' => 'contact', 'whitelabel' => 'whitelabel', 'sst' => 'contact', 'solar' => 'marktcheck', 'landingpage' => 'contact' ] as $form => $send ) {
 		$send( marker( 'run-20261025-' . $form ) );
 	}
 	$all   = [ 'checks' => array_fill_keys( HU_MONITOR_CHECKS, true ) ];
@@ -158,6 +158,11 @@ run_case( 'result endpoint: auth, normalisation, server facts win', static funct
 
 	unset( $forms['solar'] );
 	check( 'solar' === $post( 'run-20261025', $forms )->data['run']['failedForm'], 'A form missing from the report fails the run' );
+
+	$small = static fn( $forms ) => hu_monitor_handle_result( new MonitorRequest( [ 'runId' => 'run-20261025', 'startedAt' => gmdate( 'c' ), 'umfang' => 'kontakt', 'forms' => $forms ] ) )->data['run'];
+	$run   = $small( [ 'kontakt' => $all ] );
+	check( true === $run['ok'] && [ 'kontakt' ] === array_keys( $run['forms'] ), 'Small weekly run needs the contact form only' );
+	check( 'kontakt' === $small( [] )['failedForm'], 'Small run without the contact form fails' );
 
 	check( 400 === hu_monitor_handle_result( new MonitorRequest( [ 'runId' => 'BAD ID', 'startedAt' => gmdate( 'c' ) ] ) )->status, 'Invalid run id rejected' );
 } );
