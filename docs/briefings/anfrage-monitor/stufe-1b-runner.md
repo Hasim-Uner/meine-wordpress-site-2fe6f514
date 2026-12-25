@@ -12,6 +12,8 @@ Ein geplanter GitHub-Actions-Workflow (`.github/workflows/anfrage-monitor.yml`, 
 3. Der Runner sucht per IMAP im Postfach nach beiden Mails je Formular, zusammen acht: `[MONITOR <lauf>] …` (interne Mail) und `[MONITOR <lauf> · Bestätigung] …` (Bestätigung an den Absender). Beide landen im selben Postfach. Er fragt alle 20 Sekunden ab, höchstens 10 Minuten.
 4. Das Ergebnis geht an `POST /wp-json/nexus/v1/monitor/result` (Bearer). WordPress ergänzt `crmStored` und `eventRecorded` selbst und antwortet mit `run.ok`, `run.failedAt` und `run.failedForm`.
 
+Vorher prüft der Lauf, ob der Hoster Verbindungen annimmt (`--erreichbar`). Er bricht zeitweise alle Verbindungen einzelner GitHub-Rechner ab, obwohl die Website läuft (25.12.2026: zwei von drei Handläufen, dazu fünf von 30 Deploys). Dann wechselt der Workflow bis zu zweimal auf einen neuen Rechner (`anfrage-monitor-lauf.yml`). Abgeschickt ist zu diesem Zeitpunkt noch nichts.
+
 Exit-Code 0, wenn WordPress `run.ok = true` meldet. Sonst Exit-Code 1, der Workflow gilt als fehlgeschlagen und GitHub schickt die übliche Mail an den Repo-Eigentümer. Fehlende Einstellungen ergeben Exit-Code 2.
 
 ## Einrichtung (einmalig)
@@ -54,6 +56,8 @@ GitHub meldet „Run failed: Anfrage-Monitor“. Im Log stehen nur Prüfnamen, W
 | `crmStored` / `eventRecorded` | WordPress hat Kontakt oder Protokollzeile nicht geschrieben: CRM oder Anfrage-Protokoll prüfen. |
 
 Läuft der Monitor selbst nicht mehr, springt die Ampel nach 170 Stunden (eine Woche plus zwei Stunden) auf Gelb („Letzter Testlauf ist älter als eine Woche“). Dann Actions öffnen: Bei öffentlichen Repositories deaktiviert GitHub Zeitpläne nach 60 Tagen ohne Aktivität, der Workflow lässt sich dort wieder einschalten.
+
+Meldet das Log „Kein Rechner kam durch“, kamen alle drei Rechner nicht zur Website. Website im Browser öffnen: Lädt sie, den Workflow später neu starten. Lädt sie nicht, ist sie wirklich ausgefallen.
 
 Meldet das Log „Ergebnis abgelehnt: HTTP 401“, stimmt das Secret `HU_MONITOR_TOKEN` nicht mit der Konstante überein. Bei „IMAP-Abfrage fehlgeschlagen“ sind Benutzer, Passwort oder Host falsch.
 

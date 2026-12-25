@@ -1,0 +1,71 @@
+name: Anfrage-Monitor (ein Rechner)
+
+# Wird nur von anfrage-monitor.yml aufgerufen. Meldet `erreichbar=nein`, wenn der Hoster
+# die Verbindungen dieses Rechners abbricht; dann ist noch nichts abgeschickt.
+on:
+  workflow_call:
+    inputs:
+      letzter-rechner:
+        description: Bei abgebrochenen Verbindungen fehlschlagen, statt an den naechsten Rechner abzugeben.
+        type: boolean
+        default: false
+    outputs:
+      erreichbar:
+        description: ja oder nein
+        value: ${{ jobs.monitor.outputs.erreichbar }}
+    secrets:
+      HU_MONITOR_TOKEN:
+        required: true
+      MONITOR_IMAP_USER:
+        required: true
+      MONITOR_IMAP_PASSWORD:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-24.04
+    # Erster Lauf am 2026-10-26: Browser-Installation 11 Minuten, dazu bis zu
+    # 10 Minuten Postfachabfrage. 20 Minuten brachen den Lauf mitten im Test ab.
+    timeout-minutes: 35
+    outputs:
+      erreichbar: ${{ steps.hoster.outputs.erreichbar }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Hoster erreichbar
+        id: hoster
+        env:
+          MONITOR_SITE_URL: ${{ vars.MONITOR_SITE_URL || 'https://hasimuener.de' }}
+          MONITOR_LETZTER_RECHNER: ${{ inputs.letzter-rechner }}
+        run: python scripts/monitor/anfrage_monitor.py --erreichbar
+
+      - name: Cache Playwright-Browser
+        if: steps.hoster.outputs.erreichbar == 'ja'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-1.63.0-${{ runner.os }}
+
+      - name: Install Playwright
+        if: steps.hoster.outputs.erreichbar == 'ja'
+        run: |
+          python -m pip install playwright==1.63.0
+          python -m playwright install --with-deps chromium
+
+      - name: Run Anfrage-Monitor
+        if: steps.hoster.outputs.erreichbar == 'ja'
+        env:
+          HU_MONITOR_TOKEN: ${{ secrets.HU_MONITOR_TOKEN }}
+          MONITOR_IMAP_USER: ${{ secrets.MONITOR_IMAP_USER }}
+          MONITOR_IMAP_PASSWORD: ${{ secrets.MONITOR_IMAP_PASSWORD }}
+          MONITOR_SITE_URL: ${{ vars.MONITOR_SITE_URL || 'https://hasimuener.de' }}
+        run: python scripts/monitor/anfrage_monitor.py
