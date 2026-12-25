@@ -14,6 +14,19 @@ function hu_chat_usage_cost( array $usage, array $prices ): int {
 	);
 }
 
+function hu_chat_started_key(): string {
+	return 'hu_chat_gefragt_' . gmdate( 'Ym' );
+}
+
+/** Counts a started conversation. A bare monthly number: no visitor, page, time or content. */
+function hu_chat_count_started(): void {
+	global $wpdb;
+	$key = hu_chat_started_key();
+	add_option( $key, '0', '', false );
+	$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = CAST(option_value AS UNSIGNED) + %d WHERE option_name = %s", 1, $key ) );
+	wp_cache_delete( $key, 'options' );
+}
+
 /** Worst case of one attempt: every byte one token at the highest price, plus the output cap. */
 function hu_chat_attempt_ceiling( array $prices, int $request_bytes, int $max_tokens ): int {
 	return (int) ceil( ( $request_bytes + 1024 ) * max( array_map( 'floatval', $prices ) ) + $max_tokens * (float) $prices['output'] );

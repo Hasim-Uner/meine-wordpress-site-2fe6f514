@@ -54,7 +54,8 @@ Alle übrigen Konstanten und Prüfungen gelten unverändert (Abschnitt
 - **Strecke:** Gespräch als Linie mit Halten wie auf den Verkaufsseiten
   (`weg.css`), gefüllte Endstation an der Anfragekarte.
 - **Antwortvorschläge:** Letzte Zeile `Antworten: A | B | C` einer Antwort wird
-  zu zwei oder drei Schaltflächen; die Zeile selbst ist nie sichtbar und fehlt
+  zu zwei oder drei Schaltflächen; die Zeile selbst ist nie sichtbar (auch
+  nicht mit Code- oder Fettzeichen) und fehlt
   im mitgesendeten Verlauf.
 - **Touch:** Beim Öffnen und nach einem Tipp bleibt die Bildschirmtastatur zu.
 - KI-Hinweis und Datenschutz-Link (`/datenschutz/#ki-chat`) stehen dauerhaft
@@ -97,7 +98,7 @@ Claude Opus 5.5 antwortet zuerst, mit mittlerer Denkstufe (Haşims Wahl vom
 Verarbeitung, Opus 5.6 zusätzlich mit bis zu 30 Tagen Speicherung bei AWS
 (Modellkarten, Stand 25.12.2026).
 
-Das Basismodell aus `wp-config.php` (Haiku) antwortet, wenn das Beratungsmodell
+Das Basismodell aus `wp-config.php` antwortet, wenn das Beratungsmodell
 
 - im Admin unter Werkzeuge → KI-Assistent abgeschaltet ist,
 - von AWS abgelehnt wird: Pause von 15 Minuten, bei HTTP 429 eine Minute;

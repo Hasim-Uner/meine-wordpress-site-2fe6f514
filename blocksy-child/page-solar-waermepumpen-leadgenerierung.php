@@ -820,7 +820,7 @@ get_header();
 									?>
 								</div>
 								<div class="fp-schritt" data-fp-schritt="projekte" hidden>
-									<h3 class="fp-frage" id="fp-frage-projekte" tabindex="-1">Welche Projekte?</h3>
+									<h3 class="fp-frage" id="fp-frage-projekte" tabindex="-1">Welche Projekte verkaufen Sie?</h3>
 									<?php
 									hu_fahrplan_antworten( 'business_fit', [
 										'b2c_high_value_own_sales' => [ 'titel' => 'Privat ab ca. 15.000 €', 'text' => 'mit eigenem Vertrieb', 'zeichen' => 'haus' ],
@@ -868,7 +868,7 @@ get_header();
 									?>
 								</div>
 								<div class="fp-schritt" data-fp-schritt="kontakt" hidden>
-									<h3 class="fp-frage" id="fp-frage-kontakt" tabindex="-1">Wohin darf der Befund?</h3>
+									<h3 class="fp-frage" id="fp-frage-kontakt" tabindex="-1">Wohin darf ich den Befund schicken?</h3>
 									<?php
 									$marketcheck_roles = [ 'Geschäftsführung / Inhaber', 'Vertriebsleitung', 'Marketing / Web-Verantwortung', 'Andere' ];
 									hu_fahrplan_feld( 'email', 'E-Mail', [ 'id' => 'mc-email', 'typ' => 'email', 'pflicht' => 'Bitte eine gültige E-Mail-Adresse angeben.', 'attr' => [ 'autocomplete' => 'email', 'inputmode' => 'email', 'data-fp-zeige' => '' ] ] );

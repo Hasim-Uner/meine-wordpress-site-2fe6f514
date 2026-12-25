@@ -266,7 +266,7 @@ $form_quick_chips = [
 	],
 	[
 		'key'    => 'meta_capi',
-		'short'  => 'Pixel und Conversion API sauber nebeneinander',
+		'short'  => 'Pixel und Conversion API melden dieselbe Anfrage zweimal',
 		'label'  => 'Meta zählt doppelt',
 		'action' => 'sst_form_chip_meta',
 		'text'   => 'Meta Pixel und Conversion API sollen mit sauberer event_id-Deduplizierung parallel laufen.',
