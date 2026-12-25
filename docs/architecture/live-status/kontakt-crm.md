@@ -80,6 +80,9 @@ Cal.com-Buchungen. Buchungen über direkte Links ohne Embed erscheinen als
   - Blog-Abo (`inc/blog-notify.php`) mit Double-Opt-in.
   - `analysis-submit` ist standardmäßig aus (`HU_FEATURE_READINESS_SUBMIT`),
     kein Formular sendet dorthin.
+- Interne Mails aller Formulare gehen an die Kontaktadresse aus dem Kanon
+  (`hu_get_contact_email()`), die auch als Antwortadresse in den Bestätigungen
+  steht. Die WordPress-Admin-Adresse ist nur der Rückfall.
 - Reihenfolge bei Kontakt und White-Label: CRM → interne Mail → Bestätigung.
   Ein Fehler 500 kommt nur, wenn CRM und interne Mail beide scheitern.
   Scheitert nur die Mail, erscheint ein Hinweis im Dashboard und in den
