@@ -158,11 +158,12 @@ und das alte `cluster-pillar.css` ist entfernt.
 ### Landingpage erstellen lassen
 
 `/landingpage-erstellen-lassen/` läuft auf `system.css`. `landingpage-offer.css`
-ist ein Delta für das Angebotsblatt im Abschnitt „Umfang“ (Preiskarte,
-Leistungsraster, Grenze „Nicht dazu“). Es definiert keinen Farbwert und keine
-Abstandsskala und hängt an `nexus-system-css`; das Layout reagiert per
-Container Query auf die Breite der `.tafel`, nicht auf das Fenster. Das
-Template lädt die Datei selbst, wie `navigation-ecosystem.css`.
+ist ein Delta mit dem Präfix `lp-`: Musterseite, Reiter, Umfang mit Preis,
+Abnahmeprotokoll, Balken und Tabellen. Es definiert keinen Farbwert und keine
+Abstandsskala und hängt an `nexus-system-css` und `hu-fahrplan`. Vollflächig
+dunkle Abschnitte tragen `.tafel` für die lokalen Tokens. Die Musterseite
+skaliert per Container Query mit ihrem Fenster. Das Template lädt CSS und
+`landingpage-offer.js` (Reiter) selbst.
 
 ## 4. Bewusste lokale Systeme
 

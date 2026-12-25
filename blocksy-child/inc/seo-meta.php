@@ -346,8 +346,8 @@ function hu_get_forced_singular_seo_map() {
 			// Query-Owner "landingpage erstellen lassen" (docs/seo/query-ownership.csv).
 			// Preis aus dem Kanon, damit Snippet und Seite denselben Betrag nennen.
 			'landingpage-erstellen-lassen' => [
-				'title'       => 'Landingpage erstellen lassen: Festpreis mit Text & Messung',
-				'description' => sprintf( 'Landingpage erstellen lassen für %s: Konzept, Text, WordPress und Formular. Seiten-Conversion, Einstiegsseite und verfügbare Kampagnenparameter.', hu_landingpage_price( true ) ),
+				'title'       => 'Landingpage erstellen lassen: Festpreis mit Text und Abnahme',
+				'description' => sprintf( 'Landingpage erstellen lassen für %s: Konzept, Text, WordPress, Formular und Messung. Fertig ist sie, wenn die Testanfrage in Ihrem Postfach liegt.', hu_landingpage_price( true ) ),
 			],
 			// Query-Owner "wordpress website erstellen lassen" (docs/seo/query-ownership.csv).
 			// Preis und Seitenzahl aus dem Kanon, damit Snippet und Seite denselben

@@ -97,7 +97,7 @@ function hu_get_template_content_dates(): array {
 		'hasim-uener'                        => '2026-12-20',
 		'whitelabel-retainer'                => '2026-12-24',
 		'performance-marketing'              => '2026-12-24',
-		'landingpage-erstellen-lassen'       => '2026-12-24',
+		'landingpage-erstellen-lassen'       => '2026-12-25',
 		'ga4-tracking-setup'                 => '2026-12-24',
 		'server-side-tracking-b2b'           => '2026-12-24',
 		'wordpress-website-erstellen-lassen'  => '2026-12-24',

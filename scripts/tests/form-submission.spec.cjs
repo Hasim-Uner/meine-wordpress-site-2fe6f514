@@ -97,6 +97,7 @@ const fixtures = {
   contact: { ...fahrplan, scripts: ['fahrplan.js', 'fahrplan-kontakt.js'], html: contactHtml('contact') },
   assessment: { ...fahrplan, scripts: ['fahrplan.js', 'fahrplan-kontakt.js'], html: contactHtml('assessment') },
   sst: { ...fahrplan, scripts: ['fahrplan.js', 'fahrplan-kontakt.js'], html: formOf(pageHtml('render-page.php', 'server_side', 'page-server-side-tracking-b2b.php')) },
+  landingpage: { ...fahrplan, scripts: ['fahrplan.js', 'fahrplan-kontakt.js'], html: formOf(pageHtml('render-page.php', 'conversion', 'page-landingpage-erstellen-lassen.php')) },
   whitelabel: { ...fahrplan, scripts: ['fahrplan.js', 'fahrplan-whitelabel.js'], html: formOf(pageHtml('render-whitelabel.php')) },
   marketcheck: { ...fahrplan, scripts: ['fahrplan.js', 'fahrplan-marktcheck.js'], html: formOf(pageHtml('render-page.php', 'solar', 'page-solar-waermepumpen-leadgenerierung.php')) },
   blog: {
@@ -130,6 +131,11 @@ const walk = {
     await page.check('[name="ad_platform_meta"]');
     await next(page);
     await answer(page, 'ad_budget', '1000_5000');
+    await page.check('[name="consent"]');
+  },
+  async landingpage(page) {
+    await page.fill('[name="fp_text"]', 'Einbauküchen für Altbauwohnungen');
+    await answer(page, 'fp_notiz', 'Besucher kommen über Anzeigen.');
     await page.check('[name="consent"]');
   },
   async whitelabel(page) {
@@ -403,6 +409,7 @@ for (const kind of Object.keys(fixtures)) {
 
 for (const [kind, expected] of Object.entries({
   sst: { request_type: 'project', focus: 'tracking', form_origin: 'sst', contact_variant: 'guided', ad_platform_google_ads: '1', ad_platform_meta: '1', ad_budget: '1000_5000', message: 'Was stimmt bei Ihrer Messung nicht? Bitte das bestehende Tracking prüfen.', consent: '1' },
+  landingpage: { request_type: 'project', focus: 'landingpage', contact_variant: 'guided', message: 'Welches Angebot soll die Seite verkaufen? Einbauküchen für Altbauwohnungen\nBesucher kommen über Anzeigen.', consent: '1' },
   whitelabel: { case: 'aufgabe', task: 'Bitte das bestehende Tracking prüfen.', timeframe: 'Noch offen' },
   marketcheck: {
     contract_version: '2026-05-26.audit-request.v1', intake_variant: 'energy_systems', audit_type: 'b2b_system_intake',
@@ -455,7 +462,7 @@ test('whitelabel takes utm_source and utm_campaign from the URL, like the contac
   expect(await sent(page)).toMatchObject({ ads_source: 'linkedin', utm_campaign: 'agentur-herbst', email: 'fixture@example.test' });
 });
 
-for (const kind of ['contact', 'assessment', 'sst', 'whitelabel', 'marketcheck']) {
+for (const kind of ['contact', 'assessment', 'sst', 'landingpage', 'whitelabel', 'marketcheck']) {
   test(`${kind} server validation marks the field and preserves inputs`, async ({ page }) => {
     const f = await setup(page, kind);
     const before = await values(page, f);
@@ -956,7 +963,7 @@ test('WooCommerce shop URL preselects the shop focus and submits', async ({ page
 
 // Every question of every form, at phone, tablet and desktop widths: nothing
 // may stick out of the card, be hard to read or make the page scroll sideways.
-for (const kind of ['contact', 'assessment', 'sst', 'whitelabel', 'marketcheck']) {
+for (const kind of ['contact', 'assessment', 'sst', 'landingpage', 'whitelabel', 'marketcheck']) {
   test(`${kind} stays inside its card at every width`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await setup(page, kind, { filled: false });

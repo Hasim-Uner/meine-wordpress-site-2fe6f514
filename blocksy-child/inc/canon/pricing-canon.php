@@ -708,6 +708,10 @@ function hu_website_quote( $pages, $kind = 'neubau', $tracking = false, $options
 // Anfrage-Website erklärt sich durch den spezialisierten Angebotsumfang und die Messung.
 define( 'HU_LANDINGPAGE_PRICE', 2490 );
 
+// Lieferzeit der Landingpage bis zur Testanfrage (Entscheidung 25.12.2026).
+// Die Frist läuft, sobald Angaben, Bilder und Zugangsdaten vollständig sind.
+define( 'HU_LANDINGPAGE_DELIVERY_DAYS', 10 );
+
 // Anfragestrecke (Entscheidung 22.10.2026): das Produkt zum dokumentierten Fall.
 // Eine Landingpage für ein Angebot plus alles danach. Zwei Stufen, beide aus
 // den bestehenden Bausteinen hergeleitet, damit kein Preis frei schwebt:
@@ -819,6 +823,15 @@ function hu_landingpage_price( $with_net = false ) {
 	$price = hu_format_eur( HU_LANDINGPAGE_PRICE );
 
 	return $with_net ? $price . ' netto' : $price;
+}
+
+/**
+ * Delivery time of a landing page from complete material to the test inquiry.
+ *
+ * @return string
+ */
+function hu_landingpage_delivery() {
+	return HU_LANDINGPAGE_DELIVERY_DAYS . ' Werktage';
 }
 
 /**

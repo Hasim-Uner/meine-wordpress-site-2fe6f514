@@ -1,534 +1,322 @@
-/* Landingpage-Angebot: Delta auf system.css.
-   Zweispaltige Hero-Bühne mit Festpreis-Tafel, Produktvergleich und fünf
-   Liefergruppen bleiben sichtbar. Native Details enthalten Leistungsgrenzen,
-   Ablauf und technische Vertiefungen. Farben, Schriften und Abstände kommen
-   ausschließlich aus dem Gutachten-System. */
+/* /landingpage-erstellen-lassen/: Delta auf system.css.
+   1 Grundlagen  2 Kopf und Musterseite  3 Beispiel mit Reitern
+   4 Zwei Wege  5 Umfang  6 Abnahme  7 Beleg  8 Tabellen  9 Fragen, Anfrage */
 
-/* ══ Hero-Bühne ═══════════════════════════════════════════════ */
+/* ══ 1 Grundlagen ═════════════════════════════════════════════ */
 
-.lp-offer-page .lp-hero-grid {
+.lp-offer-page {
+  --lp-marke: color-mix(in srgb, var(--weg-glut) 34%, var(--papier));
+  overflow-wrap: break-word;
+  overflow-x: clip;
+}
+
+.lp-offer-page section { padding-block: var(--s6); }
+.lp-offer-page section + section { border-top: 0; }
+:where(.lp-offer-page) :where(ul, dl, dd, figure) { margin: 0; padding: 0; }
+.lp-offer-page ul { list-style: none; }
+.lp-offer-page :is(h2, h3) { letter-spacing: -0.03em; }
+.lp-offer-page h2 { max-width: 19ch; font-size: var(--grad-h2); line-height: 1.06; }
+.lp-offer-page h3 { font-size: 1.25rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.015em; }
+.lp-offer-page b { font-weight: 600; }
+.lp-offer-page .lp-zone { background: var(--zone); }
+.lp-offer-page .lp-lead { max-width: 58ch; color: var(--grau); font-size: clamp(1.06rem, 1rem + 0.3vw, 1.2rem); }
+.lp-offer-page .lp-klein { color: var(--matt); font-size: var(--grad-klein); line-height: 1.5; }
+.lp-offer-page .lp-dunkel { padding-inline: 0; border-radius: var(--r0); }
+
+.lp-offer-page mark {
+  margin-inline: -0.16em;
+  padding: 0.04em 0.16em;
+  background: var(--lp-marke);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.lp-zwei {
   display: grid;
-  gap: clamp(2rem, 4vw, 3.75rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--s2) var(--s5);
+  align-items: end;
 }
 
-@media (min-width: 1024px) {
-  .lp-offer-page .lp-hero-grid {
-    grid-template-columns: minmax(0, 1.12fr) minmax(21rem, 0.88fr);
-  }
-}
-
-.lp-offer-page .lp-hero-main {
-  min-width: 0;
-}
-
-.lp-offer-page .lp-hero-main h1 {
-  max-width: 16ch;
-}
-
-.lp-offer-page .lp-hero-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s1);
-  max-width: 23rem;
-  list-style: none;
-  margin: var(--s3) 0 0;
-  padding: 0;
-}
-
-.lp-offer-page .lp-hero-main .ausgang {
-  margin-top: var(--s3);
-}
-
-.lp-offer-page .lp-hero-meta {
-  margin-top: var(--s2);
-}
-
-/* ══ Hero-Tafel rechts ════════════════════════════════════════ */
-
-.lp-offer-page .lp-hero-panel {
-  min-width: 0;
+.lp-paar {
   display: grid;
-  gap: var(--s2);
-  padding: var(--s3);
-  border: 1px solid color-mix(in srgb, var(--stempel) 32%, var(--haar));
-  border-top: 3px solid var(--stempel);
-  border-radius: var(--r1);
-  background-image: radial-gradient(65% 75% at 92% 0%, color-mix(in srgb, var(--stempel) 16%, transparent), transparent 70%);
-  box-shadow: 0 20px 44px -26px color-mix(in srgb, var(--papier) 45%, transparent);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--s4) var(--s6);
+  align-items: end;
 }
 
-.lp-offer-page .lp-hero-panel__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--s1);
-}
+.lp-paar--mittig { align-items: center; }
+.lp-paar--person { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); align-items: start; }
+.lp-paar h2 + .lp-lead { margin-top: var(--s2); }
 
-.lp-offer-page .lp-hero-panel__kicker {
-  color: var(--stempel);
-  letter-spacing: 0.12em;
-}
-
-.lp-offer-page .lp-hero-panel__price {
-  padding-bottom: var(--s2);
-  border-bottom: 1px solid var(--haar);
-}
-
-.lp-offer-page .lp-hero-panel__amount {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s0);
-  margin: 0;
-  font-family: var(--serif-display);
-  font-size: clamp(2.8rem, 2.2rem + 1.8vw, 3.8rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: var(--tinte);
-}
-
-.lp-offer-page .lp-hero-panel__amount strong {
-  font-weight: 500;
-}
-
-.lp-offer-page .lp-hero-panel__amount span {
-  font-size: 0.5em;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--stempel);
-}
-
-.lp-offer-page .lp-hero-panel__sub {
-  margin-top: var(--s0);
-  font-size: var(--grad-klein);
-  line-height: 1.45;
-  color: var(--grau);
-}
-
-.lp-offer-page .lp-hero-panel__facts {
+.lp-ok {
+  flex: none;
   display: grid;
-  gap: var(--s1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--stempel);
 }
 
-.lp-offer-page .lp-hero-panel__facts li {
-  position: relative;
-  margin: 0;
-  padding: 0 0 0 var(--s3);
-  font-size: var(--grad-klein);
-  line-height: 1.45;
-  color: var(--tinte);
-}
-
-.lp-offer-page .lp-hero-panel__facts li::before {
+.lp-ok::after {
   content: "";
-  position: absolute;
-  top: 0.28em;
-  left: 0.15rem;
-  width: 0.4rem;
-  height: 0.72rem;
-  border-right: 1.5px solid var(--stempel);
-  border-bottom: 1.5px solid var(--stempel);
-  transform: rotate(45deg);
+  width: 9px;
+  height: 5px;
+  border: solid var(--papier);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg) translate(1px, -1px);
 }
 
-.lp-offer-page .lp-hero-panel__flow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s0);
-  list-style: none;
-  margin: 0;
-  padding: var(--s2) 0 0;
-  border-top: 1px solid var(--haar);
-}
+/* ══ 2 Kopf und Musterseite ═══════════════════════════════════ */
 
-@media (min-width: 1024px) and (max-width: 1180px) {
-  .lp-offer-page .lp-hero-panel__flow {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, max-content));
-    gap: var(--s0) var(--s1);
-  }
-}
-
-.lp-offer-page .lp-hero-panel__person {
+.lp-kopf .blatt {
   display: grid;
-  grid-template-columns: 3.25rem minmax(0, 1fr);
-  gap: var(--s2);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--s4) var(--s5);
   align-items: center;
-  padding-top: var(--s2);
-  border-top: 1px solid var(--haar);
 }
 
-.lp-offer-page .lp-hero-panel__person img {
-  display: block;
-  width: 3.25rem;
-  height: 4rem;
-  object-fit: cover;
-  object-position: center 20%;
+.lp-offer-page h1 { max-width: none; font-size: min(clamp(2.2rem, 1.3rem + 2.8vw, 3.7rem), 11vw); line-height: 1.03; letter-spacing: -0.04em; }
+.lp-kopf .lp-lead { margin-block: var(--s2) var(--s3); }
+.lp-eckdaten { display: flex; flex-wrap: wrap; gap: var(--s0) var(--s3); padding-top: var(--s2); color: var(--grau); font-size: 0.95rem; }
+.lp-eckdaten b { color: var(--tinte); }
+
+.lp-bild { position: relative; }
+
+.lp-fenster {
+  width: 100%;
+  overflow: hidden;
   border: 1px solid var(--haar);
   border-radius: var(--r1);
-}
-
-.lp-offer-page .lp-hero-panel__person strong {
-  display: block;
-  font-size: var(--grad-klein);
-  font-weight: 600;
-  color: var(--tinte);
-}
-
-.lp-offer-page .lp-hero-panel__person span {
-  display: block;
-  margin-top: 0.15rem;
-  font-size: var(--grad-klein);
-  line-height: 1.4;
-  color: var(--grau);
-}
-
-.lp-offer-page .lp-hero-panel__note {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: var(--mono-m);
-  line-height: 1.5;
-  letter-spacing: 0.04em;
-  color: var(--matt);
-}
-
-/* ══ Produktvergleich & Fußzeile im Hero ══════════════════════ */
-
-.lp-offer-page .lp-produktvergleich {
-  display: grid;
-  gap: var(--s2);
-  max-inline-size: none;
-  margin-block-start: var(--s4);
-  padding: 0;
-  border: 0;
-}
-
-.lp-offer-page .lp-produktvergleich__item,
-.lp-offer-page .lp-produktvergleich p {
-  margin: 0;
-  padding: var(--s2) var(--s3);
-  border: 1px solid var(--haar);
-  border-radius: var(--r1);
-  background: var(--zone);
-  font-size: var(--grad-text);
-  line-height: 1.55;
-  color: var(--grau);
-}
-
-.lp-offer-page .lp-produktvergleich__item--aktiv {
-  border-top: 2px solid var(--stempel);
   background: var(--papier);
+  box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--strich) 40%, transparent);
 }
 
-.lp-offer-page .lp-produktvergleich b { color: var(--tinte); }
+.lp-adresse { display: flex; align-items: center; gap: var(--s0); padding: var(--s1); background: var(--zone2); color: var(--grau); font-size: 0.8rem; line-height: 1.5; }
+.lp-adresse i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--matt) 40%, var(--zone2)); }
+.lp-adresse span { flex: 1; max-width: 21rem; margin-left: var(--s0); padding-inline: var(--s1); overflow: hidden; border-radius: var(--r1); background: var(--papier); text-overflow: ellipsis; white-space: nowrap; }
 
-@media (min-width: 640px) {
-  .lp-offer-page .lp-produktvergleich { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+/* Die Musterseite waechst mit ihrem Fenster, nicht mit dem Bildschirm. */
+.lp-muster { container-type: inline-size; background: var(--weg-nacht); color: var(--papier); }
 
-.lp-offer-page .lp-hero-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--s1) var(--s3);
-  margin-block-start: var(--s2);
-}
-
-.lp-offer-page .lp-kurzinfo {
-  max-inline-size: var(--satz);
-  margin-block-start: var(--s2);
-  font-size: var(--grad-text);
-  line-height: 1.6;
-  color: var(--grau);
-}
-
-.lp-offer-page .lp-nebenweg {
-  margin-block-start: var(--s1);
-  font-size: var(--grad-text);
-  color: var(--grau);
-}
-
-.lp-offer-page .lp-hero-foot .lp-kurzinfo,
-.lp-offer-page .lp-hero-foot .lp-nebenweg {
-  margin-block-start: 0;
-}
-
-/* ══ Tafel: Umfang & Preis ════════════════════════════════════ */
-
-.lp-offer-page .angebot {
-  container: angebot / inline-size;
-  padding: var(--s3);
-  border: 1px solid color-mix(in srgb, var(--stempel) 26%, var(--haar));
-  border-top: 3px solid var(--stempel);
-  background-image: radial-gradient(55% 45% at 95% 0%, color-mix(in srgb, var(--stempel) 12%, transparent), transparent 72%);
-}
-
-@media (min-width: 640px) {
-  .lp-offer-page .angebot { padding: var(--s5); }
-}
-
-.lp-offer-page .abschluss .tafel {
-  border-top: 3px solid var(--stempel);
-}
-
-/* ══ Kopf: Titel links, Preiskarte rechts ═════════════════════ */
-
-.lp-offer-page .angebot-kopf {
-  display: grid;
-  gap: var(--s4);
-}
-
-.lp-offer-page .angebot-titel .kopf { margin-top: var(--s2); }
-
-.lp-offer-page .angebot-titel .vorspann {
-  margin-top: var(--s3);
-  max-width: 44ch;
-}
-
-@container angebot (min-width: 44rem) {
-  .lp-offer-page .angebot-kopf {
-    grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem);
-    gap: var(--s5);
-    align-items: start;
-  }
-
-  .lp-offer-page .angebot-preis { max-width: none; }
-}
-
-/* ══ Preiskarte ═══════════════════════════════════════════════ */
-
-.lp-offer-page .angebot-preis {
+.lp-muster__bild {
+  position: relative;
   display: flex;
   flex-direction: column;
-  max-width: 26rem;
-  padding: var(--s3);
-  background: var(--zone);
-  border: 1px solid var(--haar);
-  border-top: 2px solid var(--stempel);
-  border-radius: var(--r1);
+  justify-content: space-between;
+  aspect-ratio: 16 / 11.4;
+  padding: 3.4cqw 4cqw 9cqw; /* lint-css-spacing: allow -- skaliert mit dem Musterfenster */
 }
 
-.lp-offer-page .angebot-preis .betrag {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s0);
-  margin-top: var(--s1);
-  font-family: var(--serif-display);
-  font-size: clamp(3.4rem, 2.6rem + 2.6vw, 4.6rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  color: var(--tinte);
-}
+.lp-muster__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
 
-.lp-offer-page .angebot-preis .einheit {
-  font-size: 0.5em;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--grau);
-}
-
-.lp-offer-page .angebot-preis .netto {
-  margin-top: var(--s1);
-  font-size: var(--grad-text);
-  color: var(--grau);
-}
-
-.lp-offer-page .angebot-preis .haken {
-  display: grid;
-  gap: var(--s1);
-  margin: var(--s3) 0 0;
-  padding: var(--s3) 0 0;
-  list-style: none;
-  border-top: 1px solid var(--haar);
-}
-
-.lp-offer-page .angebot-preis .haken li {
-  position: relative;
-  margin: 0;
-  padding: 0 0 0 var(--s3);
-  font-size: var(--grad-text);
-  line-height: 1.4;
-}
-
-.lp-offer-page .angebot-preis .haken li::before {
+.lp-muster__bild::before {
   content: "";
   position: absolute;
-  top: 0.3em;
-  left: 0.15rem;
-  width: 0.4rem;
-  height: 0.72rem;
-  border-right: 1.5px solid var(--stempel);
-  border-bottom: 1.5px solid var(--stempel);
-  transform: rotate(45deg);
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--weg-nacht) 90%, transparent), color-mix(in srgb, var(--weg-nacht) 72%, transparent) 40%, color-mix(in srgb, var(--weg-nacht) 15%, transparent) 74%);
 }
 
-.lp-offer-page .angebot-preis .tun {
-  width: 100%;
-  justify-content: space-between;
-  margin-top: var(--s3);
-}
+.lp-muster__bild > :not(img) { position: relative; z-index: 1; }
+.lp-muster__name { font-size: max(1.9cqw, 0.65rem); font-weight: 600; }
+.lp-offer-page .lp-muster__titel { max-width: 10.4em; font-family: var(--serif-display); font-size: 5.7cqw; font-weight: 500; line-height: 1.14; letter-spacing: -0.035em; }
+.lp-offer-page .lp-muster__titel mark { padding-block: 0; background: linear-gradient(var(--stempel), var(--stempel)) 0 58% / 100% 76% no-repeat; }
+.lp-offer-page .lp-muster__text { max-width: 26em; margin-top: 2cqw; font-size: max(2cqw, 0.65rem); line-height: 1.45; }
+.lp-muster__knopf { display: inline-block; margin-top: 2.4cqw; padding: 1.25cqw 2.2cqw; border-radius: var(--r1); background: var(--papier); color: var(--weg-nacht); font-size: max(1.9cqw, 0.65rem); font-weight: 600; }
+.lp-muster__fuss { display: flex; gap: 4cqw; padding-top: 1.7cqw; border-top: 1px solid color-mix(in srgb, var(--papier) 30%, transparent); font-size: max(1.7cqw, 0.65rem); line-height: 1.35; }
 
-.lp-offer-page .angebot-preis .antwort {
-  margin-top: var(--s2);
-  font-family: var(--serif);
-  font-size: var(--grad-klein);
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--matt);
-}
+.lp-post.tafel { position: relative; z-index: 1; width: min(23.5rem, 82%); margin: calc(var(--s3) * -1) 0 0 calc(var(--s3) * -1); padding: var(--s2); font-size: 0.95rem; line-height: 1.45; }
+.lp-post__titel { display: flex; gap: var(--s1); align-items: center; font-weight: 600; }
+.lp-post dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--s2); padding-top: var(--s0); }
+.lp-post dt { color: var(--grau); }
+.lp-post dd { overflow-wrap: anywhere; }
+.lp-offer-page .lp-bild figcaption { padding-top: var(--s1); color: var(--matt); text-align: right; }
 
-/* ══ Raster: fünf Liefergruppen ══════════════════════════════ */
+/* ══ 3 Beispiel mit Reitern ═══════════════════════════════════ */
 
-.lp-offer-page .angebot-posten {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  margin: var(--s5) 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--strich);
-}
+.lp-weg { margin-top: var(--s4); }
+.lp-weg:not(.ist-bereit) .lp-reiter { display: none; }
+.lp-reiter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
-.lp-offer-page .angebot-posten > li {
-  display: grid;
-  grid-template-columns: var(--s4) minmax(0, 1fr);
-  align-content: start;
-  margin: 0;
-  padding: var(--s3) 0;
-  border-bottom: 1px solid var(--haar);
-}
-
-.lp-offer-page .angebot-posten .nr {
-  grid-column: 1;
-  grid-row: 1;
-  padding-top: 0.25em;
-  font-family: var(--mono);
-  font-size: var(--mono-l);
-  letter-spacing: 0.04em;
-  color: var(--matt);
-  font-variant-numeric: tabular-nums;
-}
-
-.lp-offer-page .angebot-posten__head {
-  grid-column: 2;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s0) var(--s1);
-}
-
-.lp-offer-page .angebot-posten h3 {
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-}
-
-.lp-offer-page .angebot-posten li > p {
-  grid-column: 1 / -1;
-  max-width: 52ch;
-  margin-top: var(--s1);
-  font-size: var(--grad-text);
-  line-height: 1.55;
+.lp-offer-page .lp-reiter button {
+  position: relative;
+  min-height: 48px;
+  padding: var(--s2) var(--s1) var(--s2) 0;
+  border: 0;
+  border-top: 3px solid var(--haar);
+  border-radius: var(--r0);
+  background: none;
   color: var(--grau);
-}
-
-@container angebot (min-width: 30rem) {
-  .lp-offer-page .angebot-posten > li { grid-template-columns: var(--s5) minmax(0, 1fr); }
-  .lp-offer-page .angebot-posten li > p { grid-column: 2; }
-}
-
-@container angebot (min-width: 46rem) {
-  .lp-offer-page .angebot-posten {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--s5);
-  }
-}
-
-/* Die letzte Liefergruppe schließt das Produkt über die ganze Breite ab. */
-@container angebot (min-width: 46rem) {
-  .lp-offer-page .angebot-posten > li:last-child { grid-column: 1 / -1; }
-}
-
-/* Native Details brauchen weder JavaScript noch eine eigene Motion-Schicht. */
-.lp-offer-page .lp-details {
-  border-block-start: 1px solid var(--haar);
-}
-
-.lp-offer-page .lp-details > summary {
-  min-block-size: var(--s4);
-  padding-block: var(--s1);
+  font: inherit;
+  text-align: left;
   cursor: pointer;
-  list-style-position: inside;
-  font-size: var(--grad-text);
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--tinte);
-  transition: color var(--t-mikro) var(--ease-weich);
+  transition: color var(--t-norm) var(--ease-weich);
 }
 
-.lp-offer-page .lp-details > summary:focus-visible {
-  outline: 2px solid var(--stempel);
-  outline-offset: var(--s0);
+.lp-reiter button::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--stempel);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-gross) var(--ease-aus);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .lp-offer-page .lp-details > summary:hover { color: var(--stempel); }
+.lp-reiter button.ist-da::before { transform: none; }
+.lp-offer-page .lp-reiter b { display: block; font-family: var(--serif-display); font-size: clamp(1.05rem, 0.9rem + 0.7vw, 1.45rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.lp-reiter small { display: block; padding-top: var(--s0); font-size: 0.92rem; line-height: 1.35; }
+.lp-offer-page .lp-reiter [aria-selected="true"] { color: var(--stempel); }
+@media (hover: hover) { .lp-offer-page .lp-reiter button:hover { color: var(--stempel); } }
+
+.lp-buehne { display: grid; gap: var(--s2); }
+.lp-feld { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); border: 1px solid var(--haar); background: var(--papier); }
+.ist-bereit .lp-buehne { gap: 0; }
+.ist-bereit .lp-feld { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(10px); }
+.ist-bereit .lp-feld.ist-an { visibility: visible; opacity: 1; transform: none; transition: opacity var(--t-norm) var(--ease-aus), transform var(--t-norm) var(--ease-aus); }
+
+.lp-was { display: grid; align-items: center; min-height: 22rem; padding: clamp(1.2rem, 3.6vw, 3.2rem); }
+.lp-warum { display: grid; gap: var(--s1); align-content: start; padding: clamp(1.3rem, 2.6vw, 2.4rem); border-left: 1px solid var(--haar); }
+.lp-warum p { color: var(--grau); font-size: 1rem; }
+
+.lp-bogen div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--s2); align-items: baseline; padding-block: var(--s2); border-bottom: 1px solid var(--haar); }
+.lp-bogen div:last-child { border-bottom: 0; }
+.lp-bogen dt { color: var(--matt); }
+.lp-bogen dd { overflow-wrap: anywhere; font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem); line-height: 1.4; }
+
+.lp-text { display: grid; gap: var(--s1); }
+.lp-text p { max-width: 46ch; font-size: clamp(1.06rem, 1rem + 0.3vw, 1.2rem); }
+.lp-offer-page .lp-text .lp-text__titel { max-width: none; font-family: var(--serif-display); font-size: clamp(1.9rem, 1.1rem + 2.7vw, 3.4rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.035em; }
+.lp-text__titel mark { padding-block: 0; background: linear-gradient(var(--lp-marke), var(--lp-marke)) 0 58% / 100% 74% no-repeat; }
+
+.lp-was--seite .lp-muster__bild { aspect-ratio: 16 / 9.8; padding-bottom: 3cqw; }
+
+.lp-mail { min-width: 0; overflow-wrap: anywhere; font-size: clamp(1.06rem, 1rem + 0.3vw, 1.2rem); }
+.lp-mail__titel { font-family: var(--serif-display); font-size: var(--grad-h2-leise); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.lp-mail dl { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--s0) var(--s2); margin-block: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--haar); }
+.lp-mail dt { color: var(--matt); }
+.lp-mail__stand { display: flex; gap: var(--s1); align-items: center; font-weight: 600; }
+.lp-hinweis { padding-top: var(--s2); }
+
+/* ══ 4 Zwei Wege ══════════════════════════════════════════════ */
+
+.lp-bahnen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s4); }
+.lp-bahnen h3 { padding-bottom: var(--s2); }
+.lp-bahnen p:last-child { padding-top: var(--s2); color: var(--grau); }
+.lp-anzeige { padding: var(--s1) var(--s2); border: 1px solid var(--haar); border-radius: var(--r1); font-weight: 600; }
+.lp-anzeige small { display: block; color: var(--matt); font-size: var(--grad-klein); font-weight: 400; }
+.lp-bahnen svg { display: block; width: 100%; height: 92px; }
+.lp-bahnen path { fill: none; stroke: var(--matt); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.lp-bahnen .lp-direkt path { stroke: var(--stempel); stroke-width: 3; }
+.lp-ziele { display: grid; grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr)); gap: var(--s0); }
+.lp-ziele span { padding: var(--s1) 0; border-radius: var(--r1); background: var(--zone2); color: var(--grau); font-size: 0.88rem; text-align: center; }
+.lp-ziel { padding: var(--s1) var(--s2); border-radius: var(--r1); background: var(--aktion); color: var(--aktion-text); font-size: 0.95rem; font-weight: 600; text-align: center; }
+
+/* ══ 5 Umfang ═════════════════════════════════════════════════ */
+
+.lp-angebot { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 0.85fr); gap: var(--s4) var(--s6); align-items: start; margin-top: var(--s4); }
+.lp-umfang { border-bottom: 1px solid var(--haar); }
+.lp-umfang li { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s0) var(--s3); padding-block: var(--s2); border-top: 1px solid var(--haar); }
+.lp-umfang p, .lp-preis p { color: var(--grau); }
+.lp-preis { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); position: sticky; top: calc(var(--leiste-h) + var(--s3)); }
+.lp-offer-page .lp-preis .lp-preis__betrag { color: var(--tinte); font-family: var(--serif-display); font-size: min(clamp(4rem, 2.6rem + 4vw, 6rem), 22vw); font-weight: 500; line-height: 0.9; letter-spacing: -0.055em; white-space: nowrap; }
+.lp-preis__betrag small { padding-left: 0.12em; color: var(--stempel); font-size: 0.42em; letter-spacing: 0; }
+.lp-preis b { color: var(--tinte); }
+.lp-preis .tun { justify-content: space-between; border-color: var(--stempel); background: var(--stempel); color: var(--papier); }
+
+/* ══ 6 Abnahme ════════════════════════════════════════════════ */
+
+.lp-protokoll { padding: clamp(1.2rem, 3vw, 2.4rem); border: 1px solid var(--haar); box-shadow: 0 24px 60px -34px color-mix(in srgb, var(--strich) 45%, transparent); }
+.lp-protokoll__kopf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); align-items: baseline; padding-bottom: var(--s1); border-bottom: 2px solid var(--strich); }
+.lp-protokoll li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: var(--s2); padding-block: var(--s1); border-bottom: 1px solid var(--haar); line-height: 1.4; }
+.lp-protokoll__fuss { display: flex; gap: var(--s2); padding-top: var(--s4); color: var(--matt); font-size: var(--grad-klein); }
+.lp-protokoll__fuss span { flex: 1; padding-top: var(--s0); border-top: 1px solid var(--strich); }
+
+/* ══ 7 Beleg ══════════════════════════════════════════════════ */
+
+.lp-paar .lp-lead + .lp-klein { padding-top: var(--s2); }
+.lp-mehr { padding-top: var(--s2); }
+.lp-balken { display: grid; gap: var(--s2); }
+.lp-balken p:not(.lp-klein) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s2); align-items: baseline; }
+.lp-offer-page .lp-balken b { font-family: var(--serif-display); font-size: clamp(2rem, 1.4rem + 2.2vw, 3.4rem); font-weight: 500; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+.lp-balken i { grid-column: 1 / -1; height: 26px; background: color-mix(in srgb, var(--matt) 50%, var(--zone)); }
+.lp-balken p:last-child i { width: var(--anteil); background: var(--stempel); }
+
+/* ══ 8 Tabellen ═══════════════════════════════════════════════ */
+
+.lp-offer-page .lp-tabelle { margin: var(--s4) 0 0; border: 0; }
+.lp-offer-page .lp-tabelle :is(th, td) { padding: var(--s2) var(--s3) var(--s2) 0; border: 0; border-top: 1px solid var(--haar); background: none; text-align: left; vertical-align: top; }
+.lp-offer-page .lp-tabelle thead th { padding-block: 0 var(--s1); border-top: 0; color: var(--matt); font-size: 0.95rem; font-weight: 500; white-space: nowrap; }
+.lp-offer-page .lp-tabelle :is(tbody th, .lp-tabelle__preis) { font-family: var(--serif-display); font-size: 1.35rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.lp-offer-page .lp-tabelle tbody tr:last-child > * { border-bottom: 1px solid var(--haar); }
+.lp-offer-page .lp-tabelle--stufen th:first-child { padding-left: var(--s2); }
+.lp-offer-page .lp-tabelle--stufen .ist-hier { background: var(--papier); }
+.lp-offer-page .lp-tabelle--stufen .ist-hier th { box-shadow: inset 4px 0 var(--stempel); }
+.lp-tabelle__preis { white-space: nowrap; }
+.lp-grenze { max-width: 66ch; padding-top: var(--s3); }
+.lp-agentur { padding-top: var(--s2); }
+
+/* ══ 9 Fragen, Anfrage ════════════════════════════════════════ */
+
+.lp-paar--person img { display: block; width: 100%; height: auto; border-radius: var(--r1); }
+.lp-offer-page .lp-paar--person figcaption { padding-top: var(--s1); color: var(--matt); }
+.lp-paar--person figcaption b { color: var(--tinte); }
+
+.lp-offer-page .lp-anfrage { background: var(--weg-nacht); }
+.lp-anfrage .lp-paar { align-items: start; }
+.lp-offer-page .lp-anfrage .lp-dunkel { padding: 0; }
+.lp-danach { padding-top: var(--s3); }
+.lp-danach div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--s2); padding-block: var(--s1); border-top: 1px solid var(--haar); }
+.lp-danach dt { font-weight: 600; }
+.lp-danach dd { color: var(--grau); }
+.lp-offer-page .lp-formfrage { margin-block: var(--s2) var(--s1); font-weight: 600; }
+.lp-offer-page .lp-anfrage .fp-antwort { min-height: 3.25rem; }
+.lp-anfrage .fp-gruppe { margin-bottom: var(--s2); }
+
+/* ══ Schmal ═══════════════════════════════════════════════════ */
+
+@media (max-width: 960px) {
+  .lp-kopf .blatt, .lp-zwei, .lp-paar, .lp-angebot, .lp-feld { grid-template-columns: minmax(0, 1fr); }
+  .lp-post.tafel { margin-left: var(--s1); }
+  .lp-warum { border-top: 1px solid var(--haar); border-left: 0; }
+  .lp-preis { position: static; order: -1; }
+  .lp-paar--person figure { max-width: 22rem; }
 }
 
-.lp-offer-page .lp-details > p {
-  max-inline-size: var(--satz);
-  margin-block-end: var(--s2);
-  font-size: var(--grad-text);
-  line-height: 1.6;
-  color: var(--grau);
+@media (max-width: 640px) {
+  .lp-post.tafel { width: auto; margin-inline: var(--s1); }
+  .lp-offer-page .lp-bild figcaption { text-align: left; }
+  .lp-reiter { grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr)); gap: var(--s0); }
+  .lp-reiter small { display: none; }
+  .lp-was { min-height: 19rem; }
+  .lp-was--seite { padding: 0; }
+  .lp-was--seite .lp-fenster { border: 0; border-radius: var(--r0); box-shadow: none; }
+  .lp-was--seite .lp-muster__bild { aspect-ratio: 4 / 4.6; padding: 5cqw; }
+  .lp-was--seite .lp-muster__titel { font-size: 9.2cqw; }
+  .lp-was--seite :is(.lp-muster__text, .lp-muster__knopf) { font-size: 3.7cqw; }
+  .lp-was--seite :is(.lp-muster__name, .lp-muster__fuss) { font-size: 3.2cqw; }
+  .lp-was--seite .lp-muster__knopf { padding: 2.6cqw 4.4cqw; }
+  .lp-bogen div, .lp-mail dl, .lp-danach div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .lp-mail dd { padding-bottom: var(--s1); }
+  .lp-bahnen, .lp-umfang li { grid-template-columns: minmax(0, 1fr); }
+  .lp-ziele span { font-size: 0.8rem; }
+
+  .lp-tabelle, .lp-tabelle :is(tbody, tr, th, td) { display: block; }
+  .lp-tabelle thead { display: none; }
+  .lp-tabelle tr { padding-block: var(--s2); border-top: 1px solid var(--haar); }
+  .lp-offer-page .lp-tabelle :is(tbody th, td), .lp-offer-page .lp-tabelle tbody tr:last-child > * { padding: 0 0 var(--s1); border: 0; }
+  .lp-tabelle td::before { content: attr(data-l); display: block; color: var(--matt); font-family: var(--serif); font-size: var(--grad-klein); letter-spacing: 0; }
+  .lp-offer-page .lp-tabelle--stufen th:first-child { padding-left: 0; }
+  .lp-tabelle--stufen .ist-hier { padding-inline: var(--s2); }
+  .lp-offer-page .lp-tabelle--stufen .ist-hier th { box-shadow: none; color: var(--stempel); }
 }
-
-.lp-offer-page .lp-lieferdetail {
-  grid-column: 1 / -1;
-  margin-block-start: var(--s2);
-}
-
-@container angebot (min-width: 30rem) {
-  .lp-offer-page .lp-lieferdetail { grid-column: 2; }
-}
-
-.lp-offer-page .lp-weitere-belege {
-  margin-block-start: var(--s3);
-}
-
-.lp-offer-page .lp-vertiefungen {
-  margin-block-start: var(--s3);
-  padding-inline: var(--s3);
-  border: 1px solid var(--haar);
-  border-radius: var(--r1);
-  background: var(--papier);
-}
-
-.lp-offer-page .lp-vertiefungen > .lp-details:first-child {
-  border-block-start: 0;
-}
-
-.lp-offer-page .lp-weitere-belege > .protokoll,
-.lp-offer-page .lp-details > .protokoll { margin-block-end: var(--s3); }
-
-.lp-offer-page .lp-grenzen {
-  margin: 0 0 var(--s2);
-  padding-inline-start: var(--s3);
-  font-size: var(--grad-text);
-  line-height: 1.6;
-  color: var(--grau);
-}
-
-.lp-offer-page .lp-grenzen li { margin-block: var(--s0); }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-offer-page .lp-details > summary {
-    transition: none;
-  }
+  .lp-reiter button::before, .ist-bereit .lp-feld.ist-an { transition: none; }
 }

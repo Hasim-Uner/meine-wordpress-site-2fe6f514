@@ -520,8 +520,8 @@ function hu_offer_header() {
 		],
 		'landingpage-erstellen-lassen' => [
 			'short' => 'Landingpage',
-			'focus' => 'landingpage',
-			'links' => [ 'beleg' => 'Beispiel', 'umfang' => 'Umfang', 'zusaetze' => 'Extras', 'fragen' => 'FAQ' ],
+			'focus' => '#anfrage',
+			'links' => [ 'beispiel' => 'Beispiel', 'umfang' => 'Umfang', 'abnahme' => 'Abnahme', 'ablauf' => 'Ablauf', 'fragen' => 'FAQ' ],
 		],
 		'conversion-optimierung' => [
 			'short' => 'Analyse',
