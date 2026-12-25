@@ -26,6 +26,8 @@
 #   SMOKE_MAX_TIME=8         maximale Dauer pro Curl-Versuch
 #   SMOKE_RETRIES=1          zusaetzliche Versuche bei transienten Fehlern
 #   SMOKE_RETRY_MAX_TIME=18  Obergrenze inkl. Retry pro Route
+#   SMOKE_SECOND_PASS_DELAY=20  Pause vor dem zweiten Durchgang, wenn keine
+#                               einzige Route erreichbar war
 #
 # Exit 0 = alle Routen gesund, 1 = mindestens ein Befund, 2 = Aufrufproblem.
 
@@ -37,6 +39,7 @@ CONNECT_TIMEOUT="${SMOKE_CONNECT_TIMEOUT:-4}"
 MAX_TIME="${SMOKE_MAX_TIME:-8}"
 RETRIES="${SMOKE_RETRIES:-1}"
 RETRY_MAX_TIME="${SMOKE_RETRY_MAX_TIME:-18}"
+SECOND_PASS_DELAY="${SMOKE_SECOND_PASS_DELAY:-20}"
 
 # Die Money-Pages und der Anfragepfad. Bewusst kurz: ein Smoke prueft die
 # Seiten, deren Ausfall wehtut, nicht den ganzen Bestand.
@@ -124,14 +127,27 @@ for index in "${!ROUTE_LIST[@]}"; do
 done
 wait
 
-FAILED=0
-TRANSPORT_FAILED=0
 CHECKED=${#ROUTE_LIST[@]}
+count_marks() { find "$TMP_DIR" -name "*.$1" | wc -l | tr -d ' '; }
+
+# Direkt nach dem Upload bricht der Hoster manchmal alle parallelen Abrufe ab
+# (curl-Fehler 92), obwohl die Seite laeuft. Nur wenn wirklich jede Route schon
+# an der Verbindung scheitert, einmal warten und nacheinander wiederholen. Ein
+# echter Ausfall bleibt auch im zweiten Durchgang rot.
+if [[ "$(count_marks transport)" -eq $CHECKED ]]; then
+  printf 'Keine Route erreichbar. Zweiter Durchgang nacheinander in %s s.\n\n' "$SECOND_PASS_DELAY"
+  sleep "$SECOND_PASS_DELAY"
+  rm -f "$TMP_DIR"/*.result "$TMP_DIR"/*.fail "$TMP_DIR"/*.transport
+  for index in "${!ROUTE_LIST[@]}"; do
+    check_route "${ROUTE_LIST[$index]}" "$index"
+  done
+fi
+
 for index in "${!ROUTE_LIST[@]}"; do
   cat "$TMP_DIR/${index}.result"
-  [[ -f "$TMP_DIR/${index}.fail" ]] && FAILED=$((FAILED + 1))
-  [[ -f "$TMP_DIR/${index}.transport" ]] && TRANSPORT_FAILED=$((TRANSPORT_FAILED + 1))
 done
+FAILED="$(count_marks fail)"
+TRANSPORT_FAILED="$(count_marks transport)"
 
 printf '\n%s Routen geprueft, %s mit Befund.\n' "$CHECKED" "$FAILED"
 
