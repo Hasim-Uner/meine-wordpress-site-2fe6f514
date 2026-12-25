@@ -427,6 +427,11 @@ for (const [kind, expected] of Object.entries({
   });
 }
 
+test('landingpage shows the offer, not the visitor source, on its route line', async ({ page }) => {
+  await setup(page, 'landingpage');
+  await expect(page.locator('[data-fp-wert]')).toHaveText('Einbauküchen für Altbauwohnungen');
+});
+
 test('assessment short form: three fields, canonical copy, request_type, no browser event sink', async ({ page }) => {
   const f = await setup(page, 'assessment');
   await expect(page.locator('h1')).toHaveText('Welche Website soll ich mir ansehen?');

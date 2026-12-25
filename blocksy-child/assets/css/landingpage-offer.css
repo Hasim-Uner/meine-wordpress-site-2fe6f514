@@ -131,6 +131,8 @@
 .lp-post.tafel { position: relative; z-index: 1; width: min(23.5rem, 82%); margin: calc(var(--s3) * -1) 0 0 calc(var(--s3) * -1); padding: var(--s2); font-size: 0.95rem; line-height: 1.45; }
 .lp-post__titel { display: flex; gap: var(--s1); align-items: center; font-weight: 600; }
 .lp-post dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--s2); padding-top: var(--s0); }
+.lp-post { container-type: inline-size; }
+@container (max-width: 15rem) { .lp-post dl { grid-template-columns: minmax(0, 1fr); } }
 .lp-post dt { color: var(--grau); }
 .lp-post dd { overflow-wrap: anywhere; }
 .lp-offer-page .lp-bild figcaption { padding-top: var(--s1); color: var(--matt); text-align: right; }
@@ -278,6 +280,7 @@
 .lp-offer-page .lp-formfrage { margin-block: var(--s2) var(--s1); font-weight: 600; }
 .lp-offer-page .lp-anfrage .fp-antwort { min-height: 3.25rem; }
 .lp-anfrage .fp-gruppe { margin-bottom: var(--s2); }
+.lp-offer-page .lp-anfrage [data-fp-senden] { max-width: 100%; white-space: normal; }
 
 /* ══ Schmal ═══════════════════════════════════════════════════ */
 

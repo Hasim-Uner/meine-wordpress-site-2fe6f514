@@ -387,7 +387,7 @@ get_header();
 							<input type="hidden" name="<?php echo esc_attr( $hidden_field ); ?>" value="">
 							<?php endforeach; ?>
 
-							<div class="fp-schritt" data-fp-schritt="lage">
+							<div class="fp-schritt" data-fp-schritt="lage" data-fp-text-gilt>
 								<h3 class="fp-frage" id="lp-frage-angebot" tabindex="-1">Welches Angebot soll die Seite verkaufen?</h3>
 								<?php hu_fahrplan_feld( 'fp_text', 'Ihr Angebot', [ 'typ' => 'textarea', 'pflicht' => 'Ein kurzer Satz reicht: Was bieten Sie an?', 'attr' => [ 'rows' => '3', 'placeholder' => 'Zum Beispiel: Einbauküchen für Altbauwohnungen' ] ] ); ?>
 								<p class="lp-formfrage" id="lp-frage-quelle">Wie kommen Besucher auf die Seite?</p>
