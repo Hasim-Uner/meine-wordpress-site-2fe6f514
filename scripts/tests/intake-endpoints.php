@@ -561,3 +561,12 @@ run_case( 'priced extensions and unpriced dashboard persist through intake', sta
 		check( str_contains( $mail['body'], '5.860' ) && str_contains( $mail['body'], 'Texterstellung 440' ) && str_contains( $mail['body'], 'CRM-Anbindung Standard' ) && str_contains( $mail['body'], 'Zusätzlich: individuelles Daten-Dashboard nach Angebot' ), 'Both mails distinguish copy, fixed extras and dashboard' );
 	}
 } );
+
+run_case( 'marketcheck mails use the public contact address, never the admin address', static function () use ( $marketcheck ) {
+	nexus_get_audit_notification_email();
+	check( hu_get_contact_email() === $GLOBALS['intake_test']['unfiltered']['nexus_audit_notification_email'], 'Canon address is the default recipient' );
+	$r = call_intake( 'marketcheck', $marketcheck );
+	check( 201 === $r->status, 'Marketcheck accepted' );
+	$body = end( $GLOBALS['intake_test']['mails'] )['body'];
+	check( ! str_contains( $body, 'prüfe die Seite' ) && ! str_contains( $r->data['qualification']['message'], 'Domain' ), 'No page or domain is promised, the form asks for neither' );
+} );
