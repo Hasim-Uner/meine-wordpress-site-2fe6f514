@@ -1869,6 +1869,251 @@ body.nx-custom-header-active {
   .fuss .verzeichnis { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ── Fuss als Strecke ───────────────────────────────────────────
+   Dunkler Abschluss, Gegenstueck zur Kopfleiste. Eigene Form: das
+   Verzeichnis haengt an einer Linie mit vier Stationen, ab Tablet
+   waagerecht, auf dem Telefon als Linie am linken Rand. Laut ist nur
+   die Mailadresse. Die Regeln darueber traegt der Fuss mit; was nur
+   der bisherige Fuss braucht, faellt mit inc/footer-uebergang.php. */
+
+.fuss--strecke.tafel {
+  background: var(--papier);
+  --fuss-linie: 2px;
+  --fuss-halt: 14px;
+  padding: var(--s5) 0 var(--s4);
+  border-top: 1px solid var(--haar);
+  border-radius: var(--r0);
+}
+
+.fuss--strecke .register { border-top: 0; margin-bottom: 0; }
+
+.fuss--strecke .direkt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--s3) var(--s4);
+  padding-block: var(--s2) var(--s5);
+  border-top: 0;
+}
+
+.fuss--strecke .register + .direkt {
+  padding-top: var(--s4);
+  border-top: 1px solid var(--haar);
+}
+
+.fuss--strecke .direkt .was { display: block; }
+
+.fuss--strecke .direkt .mail {
+  display: inline-block;
+  margin-top: var(--s0);
+  font-family: var(--serif-display);
+  font-size: clamp(1.4rem, 7.6vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-decoration-color: var(--stempel);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.fuss--strecke .direkt .antwort {
+  margin: var(--s1) 0 0;
+  font-family: var(--serif);
+  font-size: var(--grad-text);
+  color: var(--grau);
+}
+
+.fuss--strecke .direkt .wege {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: space-between;
+  gap: var(--s1) var(--s3);
+}
+
+.fuss--strecke .direkt .tun {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  padding: var(--s1) var(--s2);
+  background: var(--stempel);
+  border-color: var(--stempel);
+  color: var(--papier);
+  text-decoration: none;
+}
+
+.fuss--strecke .direkt .tun.still {
+  background: transparent;
+  border-color: var(--matt);
+  color: var(--tinte);
+}
+
+.fuss--strecke .direkt .leise {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration-color: var(--matt);
+}
+
+.fuss--strecke .verzeichnis {
+  position: relative;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s3);
+  padding-block: 0 var(--s4);
+  border-top: 0;
+}
+
+.fuss--strecke .verzeichnis::before {
+  content: "";
+  position: absolute;
+  top: calc((var(--fuss-halt) - var(--fuss-linie)) / 2);
+  left: 0;
+  right: 0;
+  height: var(--fuss-linie);
+  background: var(--stempel);
+  transform-origin: left;
+}
+
+.fuss--strecke .gruppe { position: relative; padding-top: calc(var(--fuss-halt) + var(--s2)); }
+
+.fuss--strecke .gruppe::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--fuss-halt);
+  height: var(--fuss-halt);
+  border: var(--fuss-linie) solid var(--stempel);
+  border-radius: 50%;
+  background: var(--papier);
+  transition: background-color var(--t-norm) var(--ease-weich);
+}
+
+.fuss--strecke .gruppe:focus-within::before,
+.fuss--strecke .gruppe:has([aria-current="page"])::before { background: var(--stempel); }
+
+.fuss--strecke .verzeichnis .was {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tinte);
+}
+
+.fuss--strecke .schluss {
+  gap: var(--s1) var(--s3);
+  margin-top: 0;
+  padding-top: var(--s2);
+  border-top: 1px solid var(--haar);
+  font-family: var(--serif);
+  font-size: var(--grad-klein);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.fuss--strecke .schluss address { display: inline; font-style: normal; }
+
+.fuss--strecke .schluss .region { white-space: nowrap; }
+.fuss--strecke .schluss .recht a { color: var(--tinte); }
+
+/* Neben dem Inhalt ist kein Platz fuer den Chat-Knopf: die Schlusszeile
+   laesst ihm rechts seine Ecke. */
+@media (max-width: 1280px) {
+  .fuss--strecke .schluss { padding-right: 5.5rem; }
+}
+
+@media (max-width: 1024px) {
+  .fuss--strecke .direkt { grid-template-columns: minmax(0, 1fr); }
+  .fuss--strecke .direkt .wege { justify-content: start; }
+
+  /* Rechtliches zuerst und links, der Chat-Knopf steht rechts unten. */
+  .fuss--strecke .schluss { display: grid; justify-items: start; padding-right: 5rem; }
+  .fuss--strecke .schluss .recht { order: -1; margin-left: 0; font-size: 0.94rem; }
+  .fuss--strecke .schluss .recht a { padding-block: 0.7rem; margin-block: 0; }
+}
+
+@media (width < 960px) and (width >= 640px) {
+  .fuss--strecke .verzeichnis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Zweite Reihe: eigene Linie, sonst haengen ihre Stationen in der Luft. */
+  .fuss--strecke .gruppe:nth-child(3)::after {
+    content: "";
+    position: absolute;
+    top: calc((var(--fuss-halt) - var(--fuss-linie)) / 2);
+    left: var(--fuss-halt);
+    width: calc(200% + var(--s3) - var(--fuss-halt));
+    height: var(--fuss-linie);
+    background: var(--stempel);
+  }
+
+  .fuss--strecke .gruppe:nth-child(4)::before { z-index: 1; }
+}
+
+@media (width < 640px) {
+  .fuss--strecke .direkt { padding-block: var(--s1) var(--s4); }
+  .fuss--strecke .direkt .wege { grid-template-columns: repeat(2, auto); justify-content: stretch; }
+
+  .fuss--strecke .verzeichnis {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    padding-bottom: var(--s3);
+  }
+
+  .fuss--strecke .verzeichnis::before {
+    top: 24px;
+    bottom: auto;
+    left: calc((var(--fuss-halt) - var(--fuss-linie)) / 2);
+    right: auto;
+    width: var(--fuss-linie);
+    height: calc(100% - 48px - var(--s3));
+    transform-origin: top;
+  }
+
+  .fuss--strecke .verzeichnis { --fuss-von: 1 0; }
+  .fuss--strecke .gruppe { padding: 0 0 0 calc(var(--fuss-halt) + var(--s2)); }
+  .fuss--strecke .gruppe::before { top: calc(24px - var(--fuss-halt) / 2); }
+  .fuss--strecke .gruppe:has(details[open])::before { background: var(--stempel); }
+
+  .fuss--strecke .verzeichnis summary.was {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding-block: 0;
+    list-style: none;
+  }
+
+  .fuss--strecke .verzeichnis summary::-webkit-details-marker { display: none; }
+
+  .fuss--strecke .verzeichnis summary::after {
+    content: "+";
+    color: var(--stempel);
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1;
+    transition: transform var(--t-norm) var(--ease-aus);
+  }
+
+  .fuss--strecke .verzeichnis details[open] summary::after { transform: rotate(45deg); }
+  .fuss--strecke .verzeichnis ul { padding-bottom: var(--s2); }
+  .fuss--strecke .verzeichnis a { padding-block: 0.55rem; }
+}
+
+/* Die Linie zeichnet sich beim Heranscrollen, wo der Browser das kann. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fuss--strecke .verzeichnis::before {
+      animation: fuss-linie linear both;
+      animation-timeline: view();
+      animation-range: cover 0 cover 240px;
+    }
+  }
+}
+
+@keyframes fuss-linie {
+  from { scale: var(--fuss-von, 0 1); }
+  to { scale: 1 1; }
+}
+
 /* ══ Schmale Schirme: Randspalten aufloesen ═══════════════════ */
 
 @media (max-width: 1080px) {
@@ -1973,6 +2218,14 @@ body.nx-custom-header-active {
   .fuss .verzeichnis a:hover { color: var(--stempel); }
 
   .fuss .schluss a:hover { color: var(--stempel); }
+
+  .fuss--strecke .gruppe:hover::before { background: var(--stempel); }
+
+  .fuss--strecke .direkt .tun:hover {
+    background: var(--tinte);
+    border-color: var(--tinte);
+    color: var(--papier);
+  }
 }
 
 @media (max-width: 560px) and (hover: hover) and (pointer: fine) {

@@ -364,8 +364,8 @@ test('reader: the article path hides below 560 px, the door stays', async ({ pag
   await expect(rowDoor(page)).toBeVisible();
 });
 
-// Phones get one column: two 160-px columns broke nearly every label and offset the right column.
-for (const [width, columns] of [[390, 1], [600, 2], [1280, 4]]) {
+// Below 640 px the groups are one column of disclosures along the vertical line.
+for (const [width, columns] of [[390, 1], [600, 1], [820, 2], [1280, 4]]) {
   test(`footer ${width}: grouped directory in ${columns} columns`, async ({ page }) => {
     await open(page, 'imprint', { width, height: 900 });
     const directory = page.getByRole('navigation', { name: 'Weitere Seiten' });
@@ -374,9 +374,9 @@ for (const [width, columns] of [[390, 1], [600, 2], [1280, 4]]) {
     }
     await expect(directory.getByRole('list')).toHaveCount(4);
     await expect(directory.getByRole('list', { name: 'Profil & Belege' }).getByRole('link')).toHaveText(['Über mich', 'Referenzen', 'PV-Fallstudie', 'Blog', 'Glossar']);
-    await expect(directory.getByRole('list', { name: 'Solar & Wärmepumpe' }).getByRole('link')).toHaveText(['Eigenes Anfragesystem', 'Meta Ads für PV-Betriebe']);
-    await expect(directory.getByRole('list', { name: 'Website & WordPress' }).getByRole('link')).toHaveText(['WordPress-Website', 'WooCommerce-Shop', 'Landingpage', 'Übernahme & Weiterentwicklung', 'WordPress-Wartung', 'Technisches SEO', 'Webdesign Hannover', 'WordPress Agentur Hannover']);
-    await expect(directory.getByRole('list', { name: 'Messung & Conversion' }).getByRole('link')).toHaveText(['Conversion-Tracking', 'Server-Side Tracking', 'Conversion-Optimierung', 'Performance Marketing']);
+    await expect(directory.getByRole('list', { name: 'Hannover & Solar' }).getByRole('link')).toHaveText(['Webdesign Hannover', 'WordPress Agentur Hannover', 'Eigenes Anfragesystem', 'Meta Ads für PV-Betriebe']);
+    await expect(directory.getByRole('list', { name: 'Website & WordPress' }).getByRole('link')).toHaveText(['WordPress-Website', 'WooCommerce-Shop', 'Landingpage', 'Übernahme & Weiterentwicklung', 'WordPress-Wartung']);
+    await expect(directory.getByRole('list', { name: 'Marketing & Messung' }).getByRole('link')).toHaveText(['Technisches SEO', 'Performance Marketing', 'Conversion-Tracking', 'Server-Side Tracking', 'Conversion-Optimierung']);
     await expect(directory.getByRole('link', { name: 'Impressum' })).toHaveCount(0);
     await expect(page.getByRole('navigation', { name: 'Rechtliches' }).getByRole('link', { name: 'Impressum' })).toHaveAttribute('aria-current', 'page');
     const tracks = await directory.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
@@ -392,7 +392,7 @@ test.describe('footer without JavaScript', () => {
     await open(page, 'home', { width: 639, height: 900 });
     const directory = page.getByRole('navigation', { name: 'Weitere Seiten' });
     const controls = directory.locator('summary:visible');
-    await expect(controls).toHaveText(['Website & WordPress', 'Messung & Conversion', 'Profil & Belege', 'Solar & Wärmepumpe']);
+    await expect(controls).toHaveText(['Website & WordPress', 'Marketing & Messung', 'Hannover & Solar', 'Profil & Belege']);
     await expect(directory.locator('a')).toHaveCount(19);
     await expect(directory.getByRole('link')).toHaveCount(0);
     await page.locator('.fuss .direkt a').last().focus();
@@ -412,10 +412,10 @@ test.describe('footer without JavaScript', () => {
     await page.keyboard.press('Enter');
     await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
-    const meta = directory.getByRole('link', { name: 'Meta Ads für PV-Betriebe' });
-    await expect(meta).toBeFocused();
-    await expect(meta).toHaveCSS('outline-style', 'solid');
-    await expect(meta).toHaveAttribute('href', 'https://hasimuener.de/meta-ads-solar-betreuung/');
+    const references = directory.getByRole('link', { name: 'Referenzen' });
+    await expect(references).toBeFocused();
+    await expect(references).toHaveCSS('outline-style', 'solid');
+    await expect(references).toHaveAttribute('href', 'https://hasimuener.de/referenzen/');
     expect(await noHorizontalScroll(page)).toBe(true);
     await page.setViewportSize({ width: 640, height: 900 });
     await expect(controls).toHaveCount(0);
@@ -425,9 +425,9 @@ test.describe('footer without JavaScript', () => {
     await expect(directory.getByRole('link').first()).toBeFocused();
     expect(await noHorizontalScroll(page)).toBe(true);
     await page.setViewportSize({ width: 639, height: 900 });
-    await expect(directory.getByRole('link')).toHaveCount(2);
-    await meta.press('Enter');
-    await expect(page).toHaveURL('https://hasimuener.de/meta-ads-solar-betreuung/');
+    await expect(directory.getByRole('link')).toHaveCount(5);
+    await references.press('Enter');
+    await expect(page).toHaveURL('https://hasimuener.de/referenzen/');
   });
 });
 

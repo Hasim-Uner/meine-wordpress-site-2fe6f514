@@ -956,7 +956,7 @@
    ausserhalb des Seitenblocks steht. Das Tuerregister zeigt der Fuss auf
    /kontakt/ nicht; die Breite entspricht .contact-page--scoped .contact-page__shell. */
 
-body:has(.contact-page--scoped) .fuss {
+body:has(.contact-page--scoped) .fuss:not(.fuss--strecke) {
     padding-top: 0;
     border-top: 0;
 }

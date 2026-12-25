@@ -2,9 +2,11 @@
 /**
  * Global site footer.
  *
- * Ein Fuss fuer alle Seitentypen. Seit 2026-09 steht er auf dem
- * Designsystem (`assets/css/system.css`) statt auf einem eigenen
- * Farbsystem — `site-footer.css` ist damit abgeloest, nicht ergaenzt.
+ * Ein dunkler Abschluss fuer alle Seitentypen, Gegenstueck zur Kopfleiste:
+ * Tuerregister (wo die Seite es zeigt), Kontakt mit grosser Mailadresse,
+ * Verzeichnis als Strecke mit vier Stationen, Schlusszeile. Gestaltung in
+ * `assets/css/system.css` unter `.fuss--strecke`. Seiten in laufender Messung
+ * zeigen bis zum Stichtag site-footer-bisher.php (inc/footer-uebergang.php).
  *
  * hu_get_site_footer_navigation_contract() liefert Wege, Verzeichnis und
  * Rechtliches. Das optionale Register nutzt die Anfrageziele aus
@@ -18,6 +20,11 @@
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
+}
+
+if ( hu_footer_ist_bisher( function_exists( 'nexus_get_current_request_path' ) ? nexus_get_current_request_path() : '' ) ) {
+	get_template_part( 'template-parts/site-footer-bisher' );
+	return;
 }
 
 $current_year    = wp_date( 'Y' );
@@ -47,8 +54,7 @@ if ( function_exists( 'hu_footer_register_routes' ) ) {
 }
 $current_route  = (string) $funnel_context['route'];
 
-$contact_url = $routes['contact'] ?? ( $primary_urls['contact'] ?? nexus_get_contact_url() );
-$form_url    = $contact_url;
+$form_url = $routes['contact'] ?? ( $primary_urls['contact'] ?? nexus_get_contact_url() );
 
 $contact_email = function_exists( 'hu_get_contact_email' ) ? hu_get_contact_email() : 'kontakt@hasimuener.de';
 $phone_link    = function_exists( 'hu_get_contact_phone' ) ? hu_get_contact_phone( 'link' ) : '';
@@ -66,52 +72,17 @@ $is_here      = static function ( $url ) use ( $request_path ) {
 };
 
 /*
- * Kontaktzeile: drei Wege, kein Formularzwang. Das Etikett heisst
- * "Kontakt", nicht "Lieber direkt": Auf Startseite, Kontaktseite und den
- * Money Pages ohne Register fehlte dem "lieber" der Bezug, und ein Formular
- * ist kein direkter Weg. "Kontakt" ist zugleich das Wort, nach dem im Fuss
- * gesucht wird.
+ * Kontakt: Die Mailadresse steht gross, weil sie der kuerzeste Weg ist, das
+ * Formular daneben als einzige Schaltflaeche. Der Chat hat hier keinen
+ * eigenen Einstieg; sein Knopf bleibt am Fuss sichtbar (chat-assistant/facade.php).
  */
-$direct = [
-	[
-		'label' => $contact_email,
-		'url'   => 'mailto:' . $contact_email,
-		'track' => 'cta_footer_mail',
-	],
-];
-
-if ( '' !== $phone_link && '' !== $phone_display ) {
-	$direct[] = [
-		'label' => $phone_display,
-		'url'   => $phone_link,
-		'track' => 'cta_footer_tel',
-	];
-}
-
-$direct[] = [
-	'label' => 'Kontaktformular',
-	'url'   => $form_url,
-	'track' => 'cta_footer_form',
-];
-
-/*
- * LinkedIn steht als Kontaktweg in derselben Zeile, nicht als Zeichen in der
- * Schlusszeile: Das Profil ist Beleg und Kanal zugleich. Der KI-Assistent
- * bekommt hier seinen festen Einstieg; der runde Schwebeknopf blendet aus,
- * solange der Fuss sichtbar ist, damit nichts die Links verdeckt. Ohne
- * freigegebenen Assistenten (Modus, Route) erscheint der Einstieg nicht.
- */
-$linkedin_url = 'https://www.linkedin.com/in/hasim-uener/';
-$chat_ready   = function_exists( 'hu_chat_visitor_allowed' )
-	&& function_exists( 'hu_chat_facade_allowed_here' )
-	&& hu_chat_visitor_allowed()
-	&& hu_chat_facade_allowed_here();
+$linkedin_url   = 'https://www.linkedin.com/in/hasim-uener/';
+$response_value = function_exists( 'hu_response_promise' ) ? hu_response_promise() : '';
 
 /*
  * Verzeichnis: breit genug fuer Crawl- und Orientierungswege, aber deutlich
- * leiser als die drei kommerziellen Entscheidungen. Vier Gruppen: die
- * Fachseiten getrennt nach Kaufanlass (Website & WordPress, Messung &
- * Conversion), Belege & Person, Spezialisierung & Wissen. Rechtliches steht
+ * leiser als Tueren und Kontakt. Vier Gruppen von aehnlicher Laenge: Bauen,
+ * Marketing und Messung, Region und Branche, Belege und Person. Rechtliches steht
  * nicht hier, sondern in der Schlusszeile neben dem Copyright. Die lokale
  * Agentur-Seite bleibt bewusst hier statt im Header: Sie besitzt lokale
  * WordPress-Queries, ist aber kein globaler Geschaeftspfad.
@@ -140,64 +111,23 @@ $door_href = static function ( $url ) use ( $request_path ) {
 };
 
 /*
- * Absenderzeile, zwei Spalten, eine Zeile je Angabe. Links der Ort (Sitz,
- * Vor-Ort-Radius, Arbeitsweise), rechts das Verfahren (Antwort, Messung).
- * "Vor Ort" statt "Region": Das Label wiederholte den Wert ("Region Region
- * Hannover"), und es entspricht dem Vor-Ort-Radius im Schema
- * (inc/org-schema.php), waehrend "remote in DACH" direkt darunter steht.
- * Die Antwortzeit kommt
- * aus dem Messaging-Canon, damit sie nicht ein weiteres Mal irgendwo hart
- * steht und beim naechsten Wechsel gegen /kontakt/ auseinanderlaeuft.
- *
  * Die Anschrift ist bewusst zeichengleich mit 'streetAddress' +
  * 'postalCode' + 'addressLocality' aus hu_output_schema()
  * (inc/org-schema.php), damit sichtbare Angabe, JSON-LD und Google
  * Business Profile dieselbe Zeichenkette tragen. Wer sie hier aendert,
- * aendert sie dort mit. Der regionale Zusatz bleibt eine eigene Zeile:
- * 'Region Hannover' ist kein Bestandteil der postalischen Anschrift und
- * wuerde den Abgleich verwaessern.
+ * aendert sie dort mit. 'Region Hannover' ist kein Bestandteil der
+ * postalischen Anschrift und steht deshalb ausserhalb von <address>.
  */
-$response_value = function_exists( 'hu_response_promise' ) ? hu_response_promise( 'value' ) : '';
-
-$sender_left = [
-	[
-		'label'   => 'Sitz',
-		'value'   => 'Warschauer Str. 5, 30982 Pattensen',
-		'address' => true,
-	],
-	[
-		'label' => 'Vor Ort',
-		'value' => 'Region Hannover',
-	],
-	[
-		'label' => 'Arbeitsweise',
-		'value' => 'remote in DACH, 1:1',
-	],
-];
-
-$sender_right = [];
-
-if ( '' !== $response_value ) {
-	$sender_right[] = [
-		'label' => 'Antwort',
-		'value' => $response_value,
-	];
-}
-
-$sender_right[] = [
-	'label' => 'Messung',
-	'value' => 'ohne Cookie-Banner',
-];
+$sender_address = 'Warschauer Str. 5, 30982 Pattensen';
 
 ?>
 
-<footer id="footer" class="fuss" role="contentinfo">
+<footer id="footer" class="fuss fuss--strecke tafel" role="contentinfo">
 	<div class="blatt">
 		<?php if ( $shows_register && ! empty( $register ) ) : ?>
 			<nav class="register" aria-labelledby="fuss-wahl">
 				<div class="register-kopf">
 					<span id="fuss-wahl">Welcher Weg passt?</span>
-					<span><?php echo esc_html( function_exists( 'hu_response_promise' ) ? hu_response_promise() : '' ); ?></span>
 				</div>
 
 				<?php foreach ( $register as $way ) : ?>
@@ -238,37 +168,49 @@ $sender_right[] = [
 			</nav>
 		<?php endif; ?>
 
-		<p class="direkt">
-			<span class="was">Kontakt</span>
-			<?php foreach ( $direct as $entry ) : ?>
+		<div class="direkt">
+			<div class="schreiben">
+				<span class="was">Kontakt</span>
 				<a
-					href="<?php echo esc_url( (string) $entry['url'], [ 'http', 'https', 'mailto', 'tel' ] ); ?>"
-					<?php echo $is_here( $entry['url'] ) ? ' aria-current="page"' : ''; // raw-ok -- static attribute. ?>
-					data-track-action="<?php echo esc_attr( (string) $entry['track'] ); ?>"
+					class="mail"
+					href="<?php echo esc_url( 'mailto:' . $contact_email, [ 'mailto' ] ); ?>"
+					data-track-action="cta_footer_mail"
 					data-track-category="lead_gen"
 					data-track-section="footer"
-				><?php echo esc_html( (string) $entry['label'] ); ?></a>
-			<?php endforeach; ?>
-			<a
-				class="profil"
-				href="<?php echo esc_url( $linkedin_url ); ?>"
-				rel="me noopener noreferrer"
-				target="_blank"
-				data-track-action="cta_footer_linkedin"
-				data-track-category="trust"
-				data-track-section="footer"
-			><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>LinkedIn</a>
-			<?php if ( $chat_ready ) : ?>
+				><?php echo str_replace( '@', '<wbr>@', esc_html( $contact_email ) ); // raw-ok -- escaped address plus a static break point. ?></a>
+				<?php if ( '' !== $response_value ) : ?>
+					<p class="antwort"><?php echo esc_html( $response_value ); ?></p>
+				<?php endif; ?>
+			</div>
+			<div class="wege">
 				<a
-					class="frag"
+					class="tun<?php echo $is_here( $form_url ) ? ' still' : ''; // raw-ok -- static class. ?>"
 					href="<?php echo esc_url( $form_url ); ?>"
-					data-hu-chat-open
-					data-track-action="chat_open"
-					data-track-category="engagement"
+					<?php echo $is_here( $form_url ) ? ' aria-current="page"' : ''; // raw-ok -- static attribute. ?>
+					data-track-action="cta_footer_form"
+					data-track-category="lead_gen"
 					data-track-section="footer"
-				><span class="punkt" aria-hidden="true"></span>Argos fragen</a>
-			<?php endif; ?>
-		</p>
+				>Kontaktformular <span class="pf" aria-hidden="true">&rarr;</span></a>
+				<?php if ( '' !== $phone_link && '' !== $phone_display ) : ?>
+					<a
+						class="leise"
+						href="<?php echo esc_url( $phone_link, [ 'tel' ] ); ?>"
+						data-track-action="cta_footer_tel"
+						data-track-category="lead_gen"
+						data-track-section="footer"
+					><?php echo esc_html( $phone_display ); ?></a>
+				<?php endif; ?>
+				<a
+					class="leise profil"
+					href="<?php echo esc_url( $linkedin_url ); ?>"
+					rel="me noopener noreferrer"
+					target="_blank"
+					data-track-action="cta_footer_linkedin"
+					data-track-category="trust"
+					data-track-section="footer"
+				><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>LinkedIn</a>
+			</div>
+		</div>
 
 		<nav class="verzeichnis" aria-label="Weitere Seiten">
 			<?php foreach ( $directory as $group ) : ?>
@@ -298,23 +240,6 @@ $sender_right[] = [
 			<?php endforeach; ?>
 		</nav>
 
-		<div class="absender">
-			<?php foreach ( [ $sender_left, $sender_right ] as $sender_column ) : ?>
-				<div class="protokoll">
-					<?php foreach ( $sender_column as $entry ) : ?>
-						<div class="z">
-							<span><?php echo esc_html( (string) $entry['label'] ); ?></span>
-							<?php if ( ! empty( $entry['address'] ) ) : ?>
-								<address><?php echo esc_html( (string) $entry['value'] ); ?></address>
-							<?php else : ?>
-								<b><?php echo esc_html( (string) $entry['value'] ); ?></b>
-							<?php endif; ?>
-						</div>
-					<?php endforeach; ?>
-				</div>
-			<?php endforeach; ?>
-		</div>
-
 		<?php
 		/*
 		 * Schlusszeile: Name mit Rolle (dieselbe Rolle wie in Titel und Schema
@@ -325,6 +250,7 @@ $sender_right[] = [
 		?>
 		<div class="schluss">
 			<span><?php echo esc_html( sprintf( '© %s Haşim Üner · WordPress-Entwickler', $current_year ) ); ?></span>
+			<span class="ort"><address><?php echo esc_html( $sender_address ); ?></address> · <span class="region">Region Hannover</span></span>
 
 			<?php if ( ! empty( $legal ) ) : ?>
 				<nav class="recht" aria-label="Rechtliches">

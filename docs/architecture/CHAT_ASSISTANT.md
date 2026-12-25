@@ -27,14 +27,12 @@ Alle übrigen Konstanten und Prüfungen gelten unverändert (Abschnitt
   Tastaturfokus zeigen die Frage wieder. Die Augen blinzeln zweimal, bei
   reduzierter Bewegung nie. Ohne JavaScript bleibt der Knopf verborgen. Hover
   und Fokus laden die Oberfläche vor, lösen aber keine KI-Anfrage aus.
-- **Auslöser:** Der Knopf und der Einstieg „Argos fragen“ in der
-  Kontaktzeile des Footers (`[data-hu-chat-open]`, ein echter Link aufs
-  Kontaktformular, per Skript zum Chat erweitert) öffnen das Fenster. Es gibt
-  kein automatisches Aufklappen mehr (seit 2026-10-31): Das Fenster verdeckte
-  am Fuss die Verzeichnislinks. Solange der Footer sichtbar ist, tritt der
-  Knopf zurück (`.is-docked`, per IntersectionObserver); ohne Observer
-  bleibt er sichtbar. Beim Schließen kehrt der Fokus zum auslösenden Element
-  zurück.
+- **Auslöser:** Der Knopf öffnet das Fenster; kein automatisches Aufklappen.
+  Am Fuss bleibt er sichtbar, aber rund und ohne Frage; die Schlusszeile hält
+  ihm rechts Platz frei. Trägt ein Fuss einen eigenen Einstieg
+  (`[data-hu-chat-open]`, nur der bisherige Fuss gemessener Seiten), tritt der
+  Knopf dort zurück (`.is-docked`). Beim Schließen kehrt der
+  Fokus zum auslösenden Element zurück.
 - **Gestaltung:** ARGOS, neutrales Schwarz ohne Braunanteil (`.tafel--chat`),
   dezente graue Konturen und Orange für Aktionen. Hochformat rechts unten,
   maximal 380 px breit, in der Unterhaltung maximal 600 px hoch. Die verfügbare
