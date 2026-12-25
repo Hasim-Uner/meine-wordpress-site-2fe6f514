@@ -441,6 +441,8 @@ function hu_fahrplan_einordnung( $payload ) {
 	} elseif ( 'under_1000' === $werbung ) {
 		$teile[]   = sprintf( 'Werbebudget liegt unter %s im Monat', hu_format_eur( HU_CAMPAIGN_MIN_BUDGET ) );
 		$naechster = 'Alternative zur laufenden Betreuung nennen';
+	} elseif ( '1000_5000' === $werbung ) {
+		$teile[]   = sprintf( 'Werbebudget klären, laufende Betreuung lohnt ab %s im Monat', hu_format_eur( HU_CAMPAIGN_MIN_BUDGET ) );
 	} elseif ( in_array( $werbung, [ '5000_15000', '15000_plus' ], true ) ) {
 		$teile[]   = 'Werbebudget reicht für laufende Betreuung';
 		$naechster = 'Termin vorschlagen';

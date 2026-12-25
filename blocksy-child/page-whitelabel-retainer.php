@@ -135,7 +135,7 @@ $task_texts    = [
 	'field'       => 'Was soll umgesetzt oder geklärt werden?',
 	'placeholder' => 'Zum Beispiel: Unser Kunde braucht ein Anfrageformular in WordPress. Die Anfragen sollen ins vorhandene CRM gelangen …',
 	'hint'        => 'Aufgabe, vorhandenes Setup und gewünschtes Ergebnis. Bitte keine Passwörter oder Kundendaten senden.',
-	'error'       => 'Bitte die Aufgabe kurz beschreiben. Vier Zeilen genügen.',
+	'error'       => 'Bitte die Aufgabe kurz beschreiben. Ein bis zwei Sätze genügen.',
 	'submit'      => 'Aufgabe senden',
 ];
 $wl_case_texts = [

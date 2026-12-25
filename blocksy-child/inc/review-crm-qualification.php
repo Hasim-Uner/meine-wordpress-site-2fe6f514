@@ -268,19 +268,19 @@ function nexus_build_qualification_screen( $qualification, $validated, $post_id 
 		];
 	}
 
-	$reason_phrase = 'die aktuellen Angaben weisen auf einen wahrscheinlichen Nicht-Fit hin';
+	$reason_phrase = '';
 	switch ( $qualification['reason'] ) {
 		case 'no_sales_owner':
-			$reason_phrase = 'aktuell fehlt eine feste Vertriebsverantwortung, die neue Anfragen verbindlich übernimmt';
+			$reason_phrase = 'Es gibt noch niemanden, der neue Anfragen fest übernimmt.';
 			break;
 		case 'no_sales_infrastructure':
-			$reason_phrase = 'aktuell fehlt eine Vertriebsstruktur, die das System tragen würde';
+			$reason_phrase = 'Es fehlt noch ein fester Ablauf, der neue Anfragen bis zum Angebot bringt.';
 			break;
 		case 'no_urgency':
-			$reason_phrase = 'der wirtschaftliche Druck durch Portal-Leads ist aktuell zu gering, damit ein eigenes Anfrage-Asset wirtschaftlich wird';
+			$reason_phrase = 'Gekaufte Leads kosten Sie dafür noch zu wenig.';
 			break;
 		case 'fit_mismatch':
-			$reason_phrase = 'die aktuelle Geschäftsausrichtung deutet eher auf Vermittlung oder kurzfristigen Lead-Bedarf hin';
+			$reason_phrase = 'Sie suchen eher einzelne Leads oder vermitteln Aufträge.';
 			break;
 	}
 
@@ -288,7 +288,7 @@ function nexus_build_qualification_screen( $qualification, $validated, $post_id 
 		'status'                  => 'nurture',
 		'reason'                  => $qualification['reason'],
 		'headline'                => $headline,
-		'message'                 => 'Ihr Marktcheck ist eingegangen. Ihre Auswahl deutet auf einen wahrscheinlichen Nicht-Fit für ein eigenes Anfrage-Asset über 12–24 Monate hin — ' . $reason_phrase . '. Ich prüfe das persönlich und sende Ihnen trotzdem eine schriftliche Einordnung mit einer konkreten, ehrlichen Alternative. Wenn sich Ihre Situation ändert, können Sie den Marktcheck erneut starten.',
+		'message'                 => 'Ihr Marktcheck ist da. Nach Ihren Angaben passt ein eigener Anfrageweg im Moment wahrscheinlich nicht. ' . ( '' !== $reason_phrase ? $reason_phrase . ' ' : '' ) . 'Ich sehe es mir trotzdem an und schreibe Ihnen, was ich stattdessen empfehle.',
 		'ticket_id'               => $ticket,
 		'response_deadline_iso'   => $deadline['iso'],
 		'response_deadline_human' => $deadline['human'],
