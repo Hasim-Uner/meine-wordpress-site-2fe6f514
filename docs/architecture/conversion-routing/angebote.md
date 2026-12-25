@@ -46,11 +46,11 @@ Herkunft/Conversion sowie Prüfung/Übergabe. Einstiegsseite und verfügbare
 Kampagnenparameter werden mit der Anfrage übergeben; die vereinbarte
 Seiten-Conversion wird in bestehenden GA4- oder Google-Ads-Konten eingerichtet.
 Ein vollständiges GA4-/GTM-/Consent-Setup und CRM-Anbindungen sind separat.
-Arbeitsbeleg und Einzelfallgrenzen stehen früh; Technik, Ablauf und weitere
-Referenzen sind freiwillige Vertiefungen. Preis und wesentliche Grenzen
-bleiben sichtbar.
+Ein fiktives Musterbeispiel führt vom Stichpunkt bis zur Anfrage. Preis,
+Lieferzeit, Abnahmepunkte, Mitwirkung und Grenzen stehen sichtbar auf der Seite.
 
-Alle direkten Landingpage-Anfragen, einschließlich der Angebotszeilen auf
+Die Angebotsseite selbst fragt seit 2026-12-25 über ihr eigenes Formular an
+(`#anfrage`). Alle direkten Landingpage-Anfragen, einschließlich der Angebotszeilen auf
 Homepage, Website- und Conversion-Seite, verwenden `type=project` und
 `focus=landingpage`. Der Kontaktablauf übernimmt „WordPress-Landingpage für
 ein Angebot“ als eigenes Thema; die bisherigen Action-Namen bleiben erhalten.

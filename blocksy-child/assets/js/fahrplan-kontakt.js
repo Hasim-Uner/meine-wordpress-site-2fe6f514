@@ -34,6 +34,7 @@
       var p = plan[api.wert('focus')];
       if (!p) { // Festes Vorhaben (Server-Side Tracking): nur das eigene Textfeld umschalten.
         var frei = q('[data-fp-feld="fp_text"]');
+        if (!form.elements.namedItem('fp_lage')) return; // Landingpage: Das Textfeld ist selbst die Frage.
         frei.hidden = api.wert('fp_lage') !== 'eigene';
         frei.querySelector('textarea').required = !frei.hidden;
         return;

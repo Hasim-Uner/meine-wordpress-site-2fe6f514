@@ -16,26 +16,28 @@ zweites Mal auf die Fallstudie.
 ## `/landingpage-erstellen-lassen/`
 
 **`/landingpage-erstellen-lassen/`** (`page-landingpage-erstellen-lassen.php`,
-Gutachten-Layout wie `/performance-marketing/`, seit 2026-09-26): Festpreis-
-Angebot Landingpage für Direktkunden. Preis aus `hu_landingpage_price()`,
-unverändert. Fünf Liefergruppen: Text, WordPress-Umsetzung mit technischer
-SEO-Basis, Formular mit Bestätigung, Herkunft/Conversion und Prüfung/Übergabe
-mit zwei Korrekturschleifen. Einstiegsseite und verfügbare Kampagnenparameter
-kommen mit der Anfrage an; die vereinbarte Seiten-Conversion wird in
-vorhandenen GA4- oder Google-Ads-Konten eingerichtet. Ein vollständiges
-Tracking-System, CRM, Anzeigenbetreuung und externe Dienste sind separat.
-Arbeitsbeleg mit Projektgrenzen steht vor dem Lieferumfang; weitere Arbeiten,
-Ablauf und Technik liegen in nativen `details`. Preis, Mitwirkung und
-Kernabgrenzung bleiben sichtbar. Der Vergleich zur Website erklärt deren
-Grundsystem und optionalen Text gegenüber dem Landingpage-Produkt mit Text.
-FAQ und FAQPage-Schema aus `nexus_get_landingpage_faq_items()`, Service mit
-Offer in `inc/org-schema.php`, Title/Description in `inc/seo-meta.php`.
-CTAs auf `/kontakt/?type=project&focus=landingpage`. Route `landingpage`,
-Seitenanlage über `nexus_get_provisioned_pages()`. Query-Owner für
-`landingpage erstellen lassen`. Eingehende Links: Fuß (Gruppe Leistungen),
-`/performance-marketing/` (Vorgehen) und `/glossar/landingpage/`
-(Hauptziel des Begriffs). Die Startseite verlinkt die Seite seit 2026-10-01
-aus der Preisliste (`home_offer_landingpage_detail`).
+Gutachten-Layout auf `system.css`, Neufassung 2026-12-25): Festpreis-Angebot
+Landingpage für Direktkunden. Preis aus `hu_landingpage_price()`, Lieferzeit
+aus `hu_landingpage_delivery()`: zehn Werktage bis zur Testanfrage, sobald
+Angaben, Bilder und Zugangsdaten vollständig sind. Die Zusage gilt nur für die
+Landingpage, nicht für die größeren Ausbaustufen.
+
+Reihenfolge: Kopf mit Musterseite, `#beispiel` (vier Reiter mit einem fiktiven,
+so gekennzeichneten Küchenstudio; ohne JavaScript stehen alle Felder
+untereinander), `#anlass`, `#umfang` (fünf Liefergruppen, Preis, Grenzen),
+`#abnahme` (Protokoll), `#beleg` (PV-Fall aus `hu_e3_canon()`), `#ablauf`,
+`#stufen` (Landingpage, Anfragestrecke, mit CRM), `#fragen`, `#anfrage`.
+
+Primärer CTA ist seit der Neufassung das Formular auf der Seite (`#anfrage`,
+Fahrplan-System, ein Schritt). Es sendet an `nexus/v1/contact-request` mit
+`request_type=project` und `focus=landingpage`; der Besucherweg steht als
+eigene Zeile in der Nachricht. FAQ und FAQPage-Schema aus
+`nexus_get_landingpage_faq_items()`, Service mit Offer in
+`inc/org-schema.php`, Title/Description in `inc/seo-meta.php`. Route
+`landingpage`, Seitenanlage über `nexus_get_provisioned_pages()`. Query-Owner
+für `landingpage erstellen lassen`. Eingehende Links: Fuß (Gruppe Leistungen),
+`/performance-marketing/` (Vorgehen), `/glossar/landingpage/` und die Preisliste
+der Startseite (`home_offer_landingpage_detail`).
 
 ## `/conversion-optimierung/`
 

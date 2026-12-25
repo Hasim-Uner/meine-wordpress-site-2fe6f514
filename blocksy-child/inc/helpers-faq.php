@@ -67,55 +67,38 @@ function nexus_get_agentur_faq_items() {
  * Return the FAQ set for the landing page offer /landingpage-erstellen-lassen/.
  *
  * Shared between the page template and the FAQPage node in inc/org-schema.php.
- * Preise kommen aus dem Kanon; Lieferzeit und Voraussetzungen werden bewusst
- * nicht pauschal zugesagt, sondern vor dem Start schriftlich festgelegt.
+ * Preis und Lieferzeit kommen aus dem Kanon.
  *
  * @return array<int, array{key: string, question: string, answer: string}>
  */
 function nexus_get_landingpage_faq_items() {
-	$price         = hu_landingpage_price( true );
-	$website_price = hu_freelancer_website_price( true );
+	$tracking = hu_tracking_product_ladder()['measurement'];
 
 	return [
 		[
-			'key'      => 'kosten',
-			'question' => 'Was kostet es, eine Landingpage erstellen zu lassen?',
-			'answer'   => sprintf( '%s als Festpreis für eine WordPress-Seite und ein Angebot: Konzept, Text, Anfrageformular mit Bestätigung, seitenbezogene Herkunfts- und Conversion-Erfassung sowie Prüfung und Übergabe mit zwei Korrekturschleifen. Anzeigenbetreuung, Foto- und Videoproduktion und mehrere Seitenvarianten werden gesondert vereinbart.', $price ),
-		],
-		[
-			'key'      => 'text',
-			'question' => 'Wer schreibt die Texte?',
-			'answer'   => 'Ich. Sie liefern im Auftaktgespräch und im Fragebogen die Fakten: Angebot, Zielgruppe, Preise und die Einwände, die Sie aus Gesprächen kennen. Daraus schreibe ich den Text, und Sie geben ihn frei, bevor die Seite gebaut wird.',
-		],
-		[
 			'key'      => 'dauer',
 			'question' => 'Wie lange dauert es?',
-			'answer'   => 'Den Termin lege ich vor dem Start schriftlich fest. Er hängt vor allem daran, wie schnell Fakten, Bilder und Freigaben bei mir sind. Live geht die Seite erst nach Ihrer Abnahme.',
+			'answer'   => sprintf( '%s, gerechnet ab dem Tag, an dem alle Angaben, Bilder und Zugangsdaten bei mir sind. Dann liegt die Testanfrage in Ihrem Postfach. Wartet die Seite auf Ihre Freigabe, verschiebt sich der Termin um diese Tage. Die Zusage gilt für die Landingpage. Für die größeren Ausbaustufen steht der Termin im Angebot.', hu_landingpage_delivery() ),
 		],
 		[
 			'key'      => 'wordpress',
 			'question' => 'Muss meine Website mit WordPress laufen?',
-			'answer'   => 'Die Landingpage baue ich in WordPress. Läuft Ihre Website mit einem anderen System, klären wir vor dem Festpreis, wo die Seite liegen kann. Domain, Hosting und Zugänge bleiben bei Ihnen.',
-		],
-		[
-			'key'      => 'cookies',
-			'question' => 'Braucht die Landingpage einen Cookie-Banner?',
-			'answer'   => 'Seite und Formular setzen keine eigenen Tracking-Cookies. Für GA4 oder Google Ads berücksichtige ich Ihr bestehendes Consent-Setup und die jeweiligen Einwilligungszustände. Ein neues vollständiges GA4-, GTM- oder Consent-Setup wird als separates Tracking-Projekt vereinbart.',
-		],
-		[
-			'key'      => 'messung',
-			'question' => 'Welche Herkunft und Conversion werden erfasst?',
-			'answer'   => 'Einstiegsseite und verfügbare Kampagnenparameter werden mit der Anfrage übergeben. Die vereinbarte Conversion dieser Seite richte ich in Ihren vorhandenen GA4- oder Google-Ads-Konten ein. Welche Herkunft erfassbar ist und wie eine Conversion zählt, klären wir anhand von Linkparametern, Einwilligungszuständen und dem bestehenden Setup.',
-		],
-		[
-			'key'      => 'website',
-			'question' => 'Wann ist eine Website die bessere Wahl?',
-			'answer'   => sprintf( 'Wenn Sie mehrere Leistungen zeigen wollen oder noch keine Website haben. Die Anfrage-Website startet bei %s für Grundsystem und erste Hauptseite; weitere Seiten werden nach Aufgabe kalkuliert. Die Landingpage ist für ein einzelnes Angebot gedacht, auf das Sie Besucher gezielt schicken.', $website_price ),
+			'answer'   => 'Die Landingpage baue ich in WordPress. Nutzen Sie ein anderes System, klären wir vor dem Festpreis, wo die Seite liegen kann.',
 		],
 		[
 			'key'      => 'pflege',
-			'question' => 'Kann ich die Seite danach selbst ändern?',
-			'answer'   => 'Ja. Texte und Bilder pflegen Sie im WordPress-Editor, und bei der Übergabe zeige ich Ihnen, wie. Größere Änderungen übernehme ich auf Wunsch im Monatskontingent.',
+			'question' => 'Kann ich die Seite später selbst ändern?',
+			'answer'   => 'Ja. Texte und Bilder pflegen Sie im WordPress-Editor. Bei der Übergabe zeige ich Ihnen, wie das geht.',
+		],
+		[
+			'key'      => 'messung',
+			'question' => 'Was ist, wenn bei uns noch nichts gemessen wird?',
+			'answer'   => sprintf( 'Die Landingpage nutzt Ihre vorhandenen Konten. Ein vollständiges Setup mit GA4, Tag Manager und Consent Mode ist ein eigenes Produkt für %s netto.', $tracking['price'] ),
+		],
+		[
+			'key'      => 'cookies',
+			'question' => 'Braucht die Seite einen Cookie-Banner?',
+			'answer'   => 'Seite und Formular setzen keine eigenen Tracking-Cookies. Für GA4 oder Google Ads richte ich mich nach Ihrem bestehenden Consent-Setup.',
 		],
 	];
 }

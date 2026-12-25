@@ -298,7 +298,7 @@ $offer_headers = [
 	'wordpress-website-erstellen-lassen' => [ 'Website', '/kontakt/?type=project&focus=website', '#unterschied #beleg #angebot #zeit #fragen' ],
 	'wordpress-website-uebernehmen' => [ 'Übernahme', '/kontakt/?type=project&focus=takeover', '#beleg #uebernahme-check #weiterentwicklung #voraussetzungen' ],
 	'woocommerce-agentur-hannover' => [ 'Shop', '/kontakt/?type=project&focus=woocommerce', '#ausgangslagen #strecke #beweis #angebot #fragen' ],
-	'landingpage-erstellen-lassen' => [ 'Landingpage', '/kontakt/?type=project&focus=landingpage', '#beleg #umfang #zusaetze #fragen' ],
+	'landingpage-erstellen-lassen' => [ 'Landingpage', '#anfrage', '#beispiel #umfang #abnahme #ablauf #fragen' ],
 	'conversion-optimierung' => [ 'Analyse', '/kontakt/?type=analysis&focus=conversion', '#anlass #strecke #analyse #beleg #fragen' ],
 	'technisches-seo-wordpress' => [ 'SEO', '/kontakt/?type=project&focus=seo', '#pruefumfang #abnahme #arbeitsbeispiel #abgrenzung' ],
 	'wordpress-agentur-hannover' => [ 'Projekt', '/kontakt/?type=project', '#belege #vergleich #zusammenarbeit #woocommerce #hannover #faq' ],

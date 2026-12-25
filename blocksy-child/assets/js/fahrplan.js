@@ -118,7 +118,8 @@
     /* ── Werte an der Strecke ─────────────────────────────────── */
 
     function wertVon(schritt) {
-      var radio = gewaehlt(schritt);
+      // Stehen Textfeld und Auswahl in einem Schritt, kann der Text die Antwort sein.
+      var radio = schritt.hasAttribute('data-fp-text-gilt') ? null : gewaehlt(schritt);
       var text = '';
       if (radio && !radio.hasAttribute('data-fp-offen')) {
         var titel = radio.closest('label').querySelector('[data-fp-titel]');
