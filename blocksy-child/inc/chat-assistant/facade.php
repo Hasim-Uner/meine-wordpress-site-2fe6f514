@@ -1,7 +1,8 @@
 <?php
 /**
- * Chat facade: a round launcher plus the footer entry ([data-hu-chat-open]),
- * no network request before the first click. While the footer is visible the
+ * Chat facade: the launcher plus the footer entry ([data-hu-chat-open]), no
+ * AI request before the first message. The launcher shows the page's opening
+ * question and shrinks to its round symbol once the visitor reads on. While the footer is visible the
  * launcher steps aside so it never covers footer links; on phones it also yields to
  * links, buttons and form fields underneath. Hover/focus can preload chat-assistant.css
  * and the chat-assistant.js module. Visitors in `preview` mode: administrators
@@ -164,20 +165,32 @@ function hu_chat_render_facade(): void {
 	];
 	?>
 <div class="hu-chat" hidden data-hu-chat="<?php echo esc_attr( wp_json_encode( $config, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ); ?>">
-	<button type="button" class="hu-chat__orb tafel tafel--chat" aria-label="KI-Assistent Argos öffnen" aria-expanded="false" aria-controls="hu-chat-bar" data-track-action="chat_open" data-track-category="engagement" data-track-section="chat_orb">
-		<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4.5 6.5A2 2 0 0 1 6.5 4.5h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5h0a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 9.5h7M8.5 12.5h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+	<button type="button" class="hu-chat__orb tafel tafel--chat" aria-label="<?php echo esc_attr( $config['intro']['greeting'] . ' Argos fragen, KI-Assistent öffnen' ); ?>" aria-expanded="false" aria-controls="hu-chat-bar" data-track-action="chat_open" data-track-category="engagement" data-track-section="chat_orb">
+		<span class="hu-chat__face"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><path d="M9 5h14a6 6 0 0 1 6 6v7a6 6 0 0 1-6 6h-6.2L10.6 29a.9.9 0 0 1-1.5-.7V24A6 6 0 0 1 3 18v-7a6 6 0 0 1 6-6z" fill="currentColor"/><g class="hu-chat__eyes"><rect x="10.4" y="11" width="3.2" height="7" rx="1.6"/><rect x="18.4" y="11" width="3.2" height="7" rx="1.6"/></g></svg></span>
+		<span class="hu-chat__label"><strong><?php echo esc_html( $config['intro']['greeting'] ); ?></strong><small>Argos fragen, KI-Assistent</small></span>
 	</button>
 </div>
 <style>
-.hu-chat{position:fixed;right:max(var(--s2),env(safe-area-inset-right));bottom:calc(max(var(--s1),env(safe-area-inset-bottom)) + max(var(--hu-sticky-cta-h,0px),var(--hu-chat-keyboard,0px)));z-index:9001;font-family:var(--serif)}
-.hu-chat__orb.tafel{position:relative;display:grid;place-items:center;width:56px;height:56px;padding:0;border:1px solid var(--haar);border-radius:50%;color:var(--tinte);cursor:pointer;box-shadow:0 12px 28px -12px color-mix(in srgb,var(--papier) 80%,transparent);transition:transform var(--t-norm,.2s) var(--ease-aus,ease),border-color var(--t-norm,.2s) ease,opacity var(--t-norm,.2s) ease,visibility var(--t-norm,.2s)}
+.hu-chat{--knopf:64px;position:fixed;right:max(var(--s2),env(safe-area-inset-right));bottom:calc(max(var(--s1),env(safe-area-inset-bottom)) + max(var(--hu-sticky-cta-h,0px),var(--hu-chat-keyboard,0px)));z-index:9001;font-family:var(--serif)}
+.hu-chat__orb.tafel{display:flex;align-items:center;min-width:var(--knopf);height:var(--knopf);padding:0 5px;border:1px solid var(--haar);border-radius:calc(var(--knopf)/2);color:var(--tinte);font:inherit;text-align:left;cursor:pointer;box-shadow:0 14px 34px -12px color-mix(in srgb,var(--papier) 70%,transparent);transition:transform var(--t-norm,.2s) var(--ease-aus,ease),border-color var(--t-norm,.2s) ease,opacity var(--t-norm,.2s) ease,visibility var(--t-norm,.2s)}
+.hu-chat__face{flex:none;display:grid;place-items:center;width:calc(var(--knopf) - 12px);height:calc(var(--knopf) - 12px);border-radius:50%;background:var(--stempel);color:var(--papier)}
+.hu-chat__eyes{fill:var(--stempel);transform-box:fill-box;transform-origin:center;animation:hu-chat-blink 3.2s ease-in-out 1s 2}
+.hu-chat__orb:hover .hu-chat__eyes{animation:hu-chat-blink .9s ease-in-out}
+.hu-chat__label{display:grid;gap:2px;max-height:100%;max-width:min(20rem,calc(100vw - var(--knopf) - 2.5rem));padding:0 17px 0 12px;overflow:hidden;line-height:1.2;white-space:nowrap;transition:max-width var(--t-norm,.2s) var(--ease-aus,ease),padding var(--t-norm,.2s) var(--ease-aus,ease),opacity var(--t-norm,.2s) ease}
+.hu-chat__label strong,.hu-chat__label small{overflow:hidden;text-overflow:ellipsis}
+.hu-chat__label strong{color:var(--tinte);font-size:1rem;font-weight:600}
+.hu-chat__label small{font-size:.8rem;color:var(--grau)}
+.hu-chat.is-compact .hu-chat__orb:not(:focus-visible) .hu-chat__label{max-width:0;padding-inline:0;opacity:0}
+@media (hover:hover){.hu-chat.is-compact .hu-chat__orb:hover .hu-chat__label{max-width:min(20rem,calc(100vw - var(--knopf) - 2.5rem));padding:0 17px 0 12px;opacity:1}}
+@media (max-width:767px){.hu-chat{--knopf:56px}}
+@media (max-width:359px){.hu-chat__label strong{font-size:.8125rem;white-space:normal}}
+@keyframes hu-chat-blink{0%,86%,100%{transform:scaleY(1)}93%{transform:scaleY(.1)}}
 .hu-chat.is-docked:not(.is-open) .hu-chat__orb{opacity:0;visibility:hidden;transform:translateY(8px)}
 .hu-chat.is-yielding:not(.is-open) .hu-chat__orb:not(:focus-visible){opacity:0;pointer-events:none;transform:translateY(8px)}
-.hu-chat__orb svg{flex:none;color:var(--stempel)}
 .hu-chat__orb:hover{transform:translateY(-2px);border-color:var(--grau)}
 .hu-chat button:focus-visible{outline:2px solid var(--stempel);outline-offset:4px}
 .hu-chat.is-open .hu-chat__orb,.hu-chat [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){.hu-chat__orb.tafel{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.hu-chat__orb.tafel,.hu-chat__label{transition:none}.hu-chat__orb .hu-chat__eyes,.hu-chat__orb:hover .hu-chat__eyes{animation:none}}
 @media print{.hu-chat{display:none}}
 </style>
 <script>
@@ -194,7 +207,16 @@ const footer=document.querySelector('footer.fuss, #colophon, footer[role="conten
 const hero=document.querySelector('[data-st-home] [data-st-hero]');
 const compact=matchMedia('(max-width: 767px)');
 const visible=new Set();
-const dock=()=>root.classList.toggle('is-docked',visible.has(footer)||(compact.matches&&visible.has(hero)));
+// The question shows for one screen of reading, and once more in the last third.
+let from=null,tick=0;const wide=new Set();
+const size=()=>{tick=0;
+  if(from===null&&!root.classList.contains('is-docked'))from=scrollY;
+  const late=(document.documentElement.scrollHeight-innerHeight)*.66;
+  const reading=(from===null||scrollY-from<innerHeight*.9)||(scrollY>late&&scrollY<late+innerHeight*.9);
+  root.classList.toggle('is-compact',!reading||wide.size>0);
+};
+addEventListener('scroll',()=>{tick||=requestAnimationFrame(size)},{passive:true});
+const dock=()=>{root.classList.toggle('is-docked',visible.has(footer)||(compact.matches&&visible.has(hero)));size()};
 const observer=new IntersectionObserver(entries=>{
   for(const entry of entries){
     if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target);
@@ -208,24 +230,27 @@ if(hero){
   observer.observe(hero);
   compact.addEventListener('change',dock);
 }
-// Phones: yield to whatever can be tapped or typed into underneath. Stays in the
-// tab order; keyboard focus brings it back.
-const under=new Set();let zone='',zoneObserver;
-const give=()=>{const a=document.activeElement;root.classList.toggle('is-yielding',compact.matches&&(under.size>0||(!root.contains(a)&&!!a?.matches('input,textarea,select'))))};
+// Whatever can be tapped or typed into comes first: under the question the launcher
+// shrinks, under the round symbol it yields on phones. It stays in the tab order;
+// keyboard focus brings it back.
+const orbLabel=orb.querySelector('.hu-chat__label');
+const under=new Set();let zone='',zones=[];
+const give=()=>{const a=document.activeElement;root.classList.toggle('is-yielding',compact.matches&&(under.size>0||(!root.contains(a)&&!!a?.matches('input,textarea,select'))));size()};
 const watch=()=>{
-  // The observer root is shrunk to the 56px launcher box.
-  const box=root.getBoundingClientRect();
-  const margin=compact.matches?[56-box.bottom,box.right-document.documentElement.clientWidth,box.bottom-innerHeight,56-box.right].map(v=>Math.round(v)+'px').join(' '):'';
-  if(margin===zone)return;
-  zone=margin;zoneObserver?.disconnect();under.clear();
-  if(!margin){give();return}
-  zoneObserver=new IntersectionObserver(entries=>{
+  const box=root.getBoundingClientRect(),d=compact.matches?56:64;
+  // Each observer root is shrunk to the box the launcher takes up.
+  const margin=w=>[d-box.bottom,box.right-document.documentElement.clientWidth,box.bottom-innerHeight,w-box.right].map(v=>Math.round(v)+'px').join(' ');
+  const next=margin(d)+'|'+margin(d+Math.max(orbLabel.scrollWidth,180));
+  if(next===zone)return;
+  zone=next;zones.forEach(o=>o.disconnect());zones=[];under.clear();wide.clear();
+  zones=next.split('|').map((rootMargin,i)=>new IntersectionObserver(entries=>{
+    const set=i?wide:under;
     for(const entry of entries){
-      if(entry.isIntersecting)under.add(entry.target);else under.delete(entry.target);
+      if(entry.isIntersecting)set.add(entry.target);else set.delete(entry.target);
     }
     give();
-  },{rootMargin:margin});
-  document.querySelectorAll('a[href],button,input,select,textarea,summary,label').forEach(el=>{if(!root.contains(el))zoneObserver.observe(el)});
+  },{rootMargin}));
+  document.querySelectorAll('a[href],button,input,select,textarea,summary,label').forEach(el=>{if(!root.contains(el))zones.forEach(o=>o.observe(el))});
 };
 watch();
 addEventListener('resize',watch,{passive:true});

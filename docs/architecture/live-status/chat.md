@@ -2,9 +2,9 @@
 
 ## KI-Chat-Assistent
 
-`inc/chat-assistant/` liefert ARGOS unten rechts: rundes schwarzes Symbol und
-neutrales schwarzes Hochformat (maximal 380 px breit). Es öffnet nur auf Klick
-(Symbol oder „Argos fragen“ im Footer), nie von selbst. Einstiege je
+`inc/chat-assistant/` liefert ARGOS unten rechts: schwarzer Knopf mit der Frage
+der Seite, beim Weiterlesen rundes Symbol, und neutrales schwarzes Hochformat
+(maximal 380 px breit). Es öffnet nur auf Klick (Knopf oder „Argos fragen“ im Footer), nie von selbst. Einstiege je
 Seitenfamilie, Gespräch als Strecke, Antwortvorschläge und Anfragekarte
 beschreibt `CHAT_ASSISTANT.md`. Hover/Fokus laden nur die Oberfläche vor, ohne
 KI-Anfrage. Gespräche laufen über

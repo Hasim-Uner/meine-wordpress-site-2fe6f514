@@ -46,12 +46,9 @@ async function setup(page, { fail = false, delayed = false, home = false, body =
 
 test('footer never auto-opens the chat; the launcher steps aside and the footer entry opens it', async ({ page }) => {
   const { requests } = await setup(page);
-  const launcher = page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true });
-  await expect(launcher).toHaveCSS('border-radius', '50%');
-  await expect(launcher).toHaveText('');
-  const circle = await launcher.boundingBox();
-  expect(circle.width).toBe(56);
-  expect(circle.height).toBe(56);
+  const launcher = page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ });
+  await expect(launcher).toHaveText(/Wo hakt es gerade\?\s*Argos fragen, KI-Assistent/);
+  expect((await launcher.boundingBox()).height).toBe(64);
   await page.locator('footer').scrollIntoViewIfNeeded();
   await expect(launcher).toBeHidden();
   await expect(page.locator('#hu-chat-bar')).toHaveCount(0);
@@ -74,7 +71,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   test(`black chat fits ${viewport.width}×${viewport.height}, preserves KI identity and keyboard access`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await setup(page);
-    const launcher = page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true });
+    const launcher = page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ });
     await launcher.click();
     const panel = page.locator('#hu-chat-bar');
     await expect(panel).toBeVisible();
@@ -115,7 +112,7 @@ test('failed response remains visible and keeps the message for retry', async ({
   await page.evaluate(() => sessionStorage.setItem('hu-chat-v1', JSON.stringify({ messages: [
     { role: 'user', text: 'Eine frühere Frage' }, { role: 'assistant', text: 'Eine frühere Antwort' },
   ] })));
-  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).click();
+  await page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ }).click();
   const input = page.locator('.hu-chat__input');
   await input.fill('Meine Frage');
   await input.press('Enter');
@@ -131,7 +128,7 @@ test('failed response remains visible and keeps the message for retry', async ({
 
 test('late answer preserves collapse and focus in another form', async ({ page }) => {
   const { requests, release } = await setup(page, { delayed: true });
-  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).click();
+  await page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ }).click();
   await page.locator('.hu-chat__input').fill('Meine Frage');
   await page.locator('.hu-chat__input').press('Enter');
   await expect.poll(() => requests.some(url => url.includes('/wp-json/'))).toBe(true);
@@ -146,7 +143,7 @@ test('late answer preserves collapse and focus in another form', async ({ page }
 test('reduced motion leaves the chat readable without animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await setup(page);
-  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).click();
+  await page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ }).click();
   await expect(page.locator('#hu-chat-bar')).toHaveCSS('animation-name', 'none');
   await expect(page.getByRole('heading', { name: 'Wo hakt es gerade?' })).toBeVisible();
 });
@@ -175,11 +172,44 @@ test('mobile homepage keeps project proof clear and restores the launcher after 
   await expect(button).toBeHidden();
 });
 
+test('the launcher asks first, shrinks while reading and yields to what lies underneath', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setup(page, { home: true });
+  const button = page.getByRole('button', { name: 'Wo hakt es gerade? Argos fragen, KI-Assistent öffnen' });
+  const width = async () => (await button.boundingBox())?.width ?? 0;
+  await page.evaluate(() => {
+    const quiet = document.createElement('div');
+    quiet.style.height = '9000px';
+    document.querySelector('[data-st-hero]').after(quiet);
+    document.documentElement.style.scrollBehavior = 'auto';
+    scrollTo(0, 2000);
+  });
+  await expect(button).toBeVisible();
+  await expect.poll(width).toBeGreaterThan(200);
+  // Global `strong` styles must not tint the question.
+  await expect(button.locator('strong')).toHaveCSS('color', 'rgb(245, 245, 245)');
+  await page.evaluate(() => scrollTo(0, 3200));
+  await expect.poll(width).toBeLessThan(60);
+  // A link under the question shrinks the launcher; a link under the symbol hides it.
+  await page.evaluate(() => {
+    scrollTo(0, 2000);
+    const link = Object.assign(document.createElement('a'), { href: '#x', textContent: 'Link', id: 'probe' });
+    link.style.cssText = `position:absolute;left:180px;width:40px;top:${2000 + innerHeight - 40}px`;
+    document.body.append(link);
+    dispatchEvent(new Event('resize'));
+  });
+  await page.setViewportSize({ width: 389, height: 844 });
+  await expect.poll(width).toBeLessThan(60);
+  await expect(button).toHaveCSS('opacity', '1');
+  await page.evaluate(() => { document.querySelector('#probe').style.left = '340px'; });
+  await expect(button).toHaveCSS('opacity', '0');
+});
+
 const reply = text => `event: text\ndata: ${JSON.stringify({ text })}\n\n`;
 
 test('suggested replies become buttons, never visible text, and send the tapped answer', async ({ page }) => {
   await setup(page, { body: reply('Geht es um einen Neubau?\nAntwor') + reply('ten: Neubau | Relaunch') });
-  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).click();
+  await page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ }).click();
   await page.getByRole('button', { name: 'Was kostet das?' }).click();
   const answers = page.getByRole('group', { name: 'Antwortvorschläge' });
   await expect(answers.getByRole('button')).toHaveText(['Neubau', 'Relaunch']);
@@ -188,14 +218,14 @@ test('suggested replies become buttons, never visible text, and send the tapped 
   await expect(page.locator('.hu-chat__msg--user').last()).toHaveText('Relaunch');
   await expect(page.locator('.hu-chat__msg--assistant')).toHaveCount(2);
   await page.reload();
-  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).click();
+  await page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ }).click();
   await expect(answers.getByRole('button')).toHaveCount(2);
 });
 
 test('enquiry card starts at its first field, sends the edited text and ends in a confirmation', async ({ page }) => {
   const card = { name: 'anfrage_uebergeben', input: { name: 'Petra Muster', email: 'petra@example.invalid', firma: '', weg: 'projekt', zusammenfassung: 'Relaunch mit acht Seiten.' } };
   const { requests } = await setup(page, { body: `${reply('Bitte prüfen.\nAntworten: A | B')}event: tool\ndata: ${JSON.stringify(card)}\n\n` });
-  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).click();
+  await page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ }).click();
   await page.locator('.hu-chat__input').fill('Bitte anfragen');
   await page.locator('.hu-chat__input').press('Enter');
   await expect(page.getByLabel('Name', { exact: true })).toBeInViewport();
@@ -216,14 +246,14 @@ test('touch devices open without raising the keyboard', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = await context.newPage();
   await setup(page);
-  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).tap();
+  await page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ }).tap();
   await expect(page.locator('#hu-chat-bar')).toBeFocused();
   await context.close();
 });
 
 test('entries follow the page family and agencies are addressed informally', async ({ page }) => {
   await setup(page, { start: '/whitelabel-retainer/' });
-  await page.getByRole('button', { name: 'KI-Assistent Argos öffnen', exact: true }).click();
+  await page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ }).click();
   await expect(page.getByRole('heading', { name: 'Was liegt bei euch auf dem Tisch?' })).toBeVisible();
   await expect(page.locator('.hu-chat__description')).toContainText('fragt frei');
   await expect(page.locator('.hu-chat__direct')).toHaveCount(0);
