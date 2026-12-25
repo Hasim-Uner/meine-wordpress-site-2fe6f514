@@ -12,7 +12,7 @@
 
 .lp-offer-page section { padding-block: var(--s6); }
 .lp-offer-page section + section { border-top: 0; }
-:where(.lp-offer-page) :where(ul, dl, dd, figure) { margin: 0; padding: 0; }
+.lp-offer-page :where(ul, dl, dt, dd, figure) { margin: 0; padding: 0; }
 .lp-offer-page ul { list-style: none; }
 .lp-offer-page :is(h2, h3) { letter-spacing: -0.03em; }
 .lp-offer-page h2 { max-width: 19ch; font-size: var(--grad-h2); line-height: 1.06; }
