@@ -151,6 +151,9 @@ Glossar-Synchronisierung steht aus.
   Varnish-Eintrag; danach normale URL mit `age: 0` / `MISS` und neuen Modulen.
   Ein zusätzlicher Query-Parameter umgeht den Cache, leert die normale URL
   aber nicht.
+  Altes HTML nennt deshalb noch Stunden später gelöschte Dateinamen. Wer
+  Theme-Bilder umbenennt, ergänzt `hu_get_renamed_asset()` in
+  `inc/helpers-redirects.php`; so geschehen am 2026-12-26 für `*-butter.*`.
 - Mediathek: `Featured_CaseStudy_E3_1200x627.webp` (Anhang 14765) ist noch
   Beitragsbild der Fallstudie (Seite 12092) und öffentlich abrufbar; der
   Seitentitel im Editor lautet „Case Studies- e3-new-energy“. Das Theme
