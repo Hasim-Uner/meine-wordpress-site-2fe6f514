@@ -204,7 +204,7 @@ function hu_maybe_seed_agentic_coding_article() : void {
 	$image_id = function_exists( 'hu_blog_pillar_ensure_featured_image' )
 		? (int) hu_blog_pillar_ensure_featured_image(
 			$post_id,
-			'assets/img/blog/agentic-coding-hero.png',
+			'assets/img/blog/agentic-coding-hero-butter.png',
 			'Agentic Coding: Was es bedeutet und warum es Softwareentwicklung verändert',
 			'Titelbild: Der Agent baut. Sie geben frei. Darunter sechs Schritte vom Auftrag bis zur Freigabe. Zwischen Ändern und Testen läuft die Schleife des Agenten, Auftrag und Freigabe liegen beim Menschen.'
 		)

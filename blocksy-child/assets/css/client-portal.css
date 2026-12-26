@@ -3,7 +3,7 @@
     --portal-bg: var(--bg, #090909);
     --portal-fg: var(--fg, #f5f5f5);
     --portal-line: var(--line, rgba(255, 255, 255, 0.1));
-    --portal-accent: var(--cta, var(--hasim-audit-orange, #b46a3c));
+    --portal-accent: var(--cta, var(--marker));
 }
 
 .nexus-dashboard {
@@ -259,7 +259,7 @@
 
 .nexus-dashboard .nd-progress-bar {
     height: 100%;
-    background: linear-gradient(90deg, var(--portal-accent) 0%, var(--hasim-audit-orange-hover) 100%);
+    background: linear-gradient(90deg, var(--portal-accent) 0%, color-mix(in srgb, var(--marker) 70%, white) 100%);
     border-radius: 6px;
     box-shadow: 0 0 15px color-mix(in srgb, var(--portal-accent) 40%, transparent);
 }
@@ -340,8 +340,8 @@
     gap: 8px;
     padding: 6px 14px;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--cta, #ffb020) 18%, transparent);
-    color: var(--cta, #ffb020);
+    background: color-mix(in srgb, var(--cta, var(--marker)) 18%, transparent);
+    color: var(--cta, var(--marker));
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -382,8 +382,8 @@
 .nexus-login-card #nexus-login-form input[type="text"]:focus,
 .nexus-login-card #nexus-login-form input[type="password"]:focus {
     outline: none;
-    border-color: color-mix(in srgb, var(--cta, #ffb020) 60%, transparent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--cta, #ffb020) 25%, transparent);
+    border-color: color-mix(in srgb, var(--cta, var(--marker)) 60%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--cta, var(--marker)) 25%, transparent);
 }
 
 .nexus-login-card #nexus-login-form .login-remember {
@@ -393,7 +393,7 @@
 }
 
 .nexus-login-card #nexus-login-form input[type="submit"] {
-    background: var(--cta, #ffb020);
+    background: var(--cta, var(--marker));
     color: #000;
     border: 0;
     border-radius: 12px;
@@ -405,7 +405,7 @@
 
 .nexus-login-card #nexus-login-form input[type="submit"]:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 40px color-mix(in srgb, var(--cta, #ffb020) 35%, transparent);
+    box-shadow: 0 16px 40px color-mix(in srgb, var(--cta, var(--marker)) 35%, transparent);
 }
 
 @media (max-width: 700px) {

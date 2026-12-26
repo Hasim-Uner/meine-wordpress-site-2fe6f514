@@ -5,7 +5,7 @@
 /* ══ 1 Grundlagen ═════════════════════════════════════════════ */
 
 .lp-offer-page {
-  --lp-marke: color-mix(in srgb, var(--weg-glut) 34%, var(--papier));
+  --lp-marke: var(--marker);
   overflow-wrap: break-word;
   overflow-x: clip;
 }
@@ -27,7 +27,7 @@
   margin-inline: -0.16em;
   padding: 0.04em 0.16em;
   background: var(--lp-marke);
-  color: inherit;
+  color: var(--marker-tinte);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -123,7 +123,7 @@
 .lp-muster__bild > :not(img) { position: relative; z-index: 1; }
 .lp-muster__name { font-size: max(1.9cqw, 0.65rem); font-weight: 600; }
 .lp-offer-page .lp-muster__titel { max-width: 10.4em; font-family: var(--serif-display); font-size: 5.7cqw; font-weight: 500; line-height: 1.14; letter-spacing: -0.035em; }
-.lp-offer-page .lp-muster__titel mark { padding-block: 0; background: linear-gradient(var(--stempel), var(--stempel)) 0 58% / 100% 76% no-repeat; }
+.lp-offer-page .lp-muster__titel mark { padding-block: 0; background: linear-gradient(var(--marker), var(--marker)) 0 58% / 100% 76% no-repeat; color: var(--marker-tinte); }
 .lp-offer-page .lp-muster__text { max-width: 26em; margin-top: 2cqw; font-size: max(2cqw, 0.65rem); line-height: 1.45; }
 .lp-muster__knopf { display: inline-block; margin-top: 2.4cqw; padding: 1.25cqw 2.2cqw; border-radius: var(--r1); background: var(--papier); color: var(--weg-nacht); font-size: max(1.9cqw, 0.65rem); font-weight: 600; }
 .lp-muster__fuss { display: flex; gap: 4cqw; padding-top: 1.7cqw; border-top: 1px solid color-mix(in srgb, var(--papier) 30%, transparent); font-size: max(1.7cqw, 0.65rem); line-height: 1.35; }

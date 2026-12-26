@@ -3,7 +3,7 @@
 Complete token definitions for the B2B Premium Design System.
 Import these as CSS custom properties in your project root.
 
-Project override for this repo: use the logo copper `#b46a3c` (`hsl(23 50% 47%)`) as the accent instead of the generic reference red.
+Project override for this repo: the accent is ink `#171412` and butter `#f3df8b`, never the generic reference red. Rules: `docs/standards/BRAND_AND_COPY.md`, Brand Colors.
 
 ---
 

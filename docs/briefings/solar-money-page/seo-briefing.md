@@ -130,7 +130,7 @@ die Abschnitte — eine neue Sektion taucht dort automatisch auf.
 
 ## 6 og:image
 
-`blocksy-child/assets/img/anfragestrecke-og.png`, 1200 × 630, eingehängt über
+`blocksy-child/assets/img/anfragestrecke-butter-og.png`, 1200 × 630, eingehängt über
 `hu_get_route_social_image()` in `inc/seo-meta.php:1601` — eine Routen-Tabelle, die derzeit
 genau diesen einen Eintrag hat.
 

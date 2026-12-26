@@ -191,7 +191,7 @@
 @media (hover: hover) and (pointer: fine) {
   .hu-aroundhome__button--secondary:hover {
 	  border-color: var(--stempel);
-	  background: color-mix(in srgb, var(--stempel) 12%, transparent);
+	  background: color-mix(in srgb, var(--marker) var(--hauch), transparent);
 	  color: var(--tinte);
   }
 }
@@ -567,7 +567,7 @@
 	margin: 0;
 }
 
-.hu-aroundhome .hu-cpo-calculator__portal-next .hu-cpo-calculator__cta {
+.hu-aroundhome .hu-cpo-calculator__portal-next :where(.hu-cpo-calculator__cta) {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -709,7 +709,7 @@
 
 .hu-aroundhome__contract-list input:checked + label {
 	border-color: var(--stempel);
-	background: color-mix(in srgb, var(--stempel) 12%, transparent);
+	background: color-mix(in srgb, var(--marker) var(--hauch), transparent);
 }
 
 .hu-aroundhome__contract-list input:checked + label > span {

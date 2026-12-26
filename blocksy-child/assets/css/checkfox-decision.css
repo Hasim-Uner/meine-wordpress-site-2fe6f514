@@ -105,8 +105,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .hu-checkfox__button--primary:hover {
-	  background: var(--tinte);
-	  color: var(--papier);
+	  background: var(--aktion-hover);
+	  color: var(--aktion-hover-text);
   }
 }
 
@@ -400,7 +400,7 @@ html:has(.nexus-blog-header.is-open) .hu-checkfox__bar {
 
 .hu-cpo-calculator__portal-results .hu-cpo-calculator__portal-result-main {
 	border-color: var(--stempel);
-	background: color-mix(in srgb, var(--stempel) 10%, transparent);
+	background: color-mix(in srgb, var(--marker) var(--hauch), transparent);
 }
 
 .hu-cpo-calculator__portal-result-main strong {
@@ -835,6 +835,6 @@ html:has(.nexus-blog-header.is-open) .hu-checkfox__bar {
 }
 @media (hover: hover) and (pointer: fine) {
   .single-post .nexus-article-content.nexus-article-content--decision a.hu-checkfox__button--primary:hover {
-	  color: var(--papier);
+	  color: var(--aktion-hover-text);
   }
 }

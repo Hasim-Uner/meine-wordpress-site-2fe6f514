@@ -13,7 +13,7 @@
 .mc-befund { display: grid; gap: var(--s1) var(--s4); margin-top: var(--s4); padding-top: var(--s2); border-top: 1px solid var(--strich); }
 .mc-befund h3 { margin: 0; font-size: 1.15rem; }
 .mc-befund ul { display: grid; gap: var(--s0) var(--s3); margin: 0; padding: 0; list-style: none; }
-.mc-befund li { padding-left: 1.4rem; background: radial-gradient(circle at 5px 0.75em, var(--stempel) 4px, transparent 4.5px) no-repeat; }
+.mc-befund li { padding-left: 1.4rem; background: radial-gradient(circle at 5px 0.75em, var(--marker) 4px, transparent 4.5px) no-repeat; }
 .mc-befund p { margin: 0; color: var(--grau); font-size: 0.98rem; }
 
 @media (min-width: 768px) {

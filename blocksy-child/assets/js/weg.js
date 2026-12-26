@@ -55,9 +55,23 @@
     if (tafel) lagen[lagen.length - 1] = tafel.getBoundingClientRect().top - m.top - 20;
     hoehe = lagen.length ? lagen[lagen.length - 1] : m.height;
     linie.style.height = hoehe + 'px';
-    // Auf einer dunklen Kopftafel uebernimmt die Linie das hellere Orange des Plans.
-    const kopf = document.body.classList.contains('hu-weg-fahrt') && plan.classList.contains('tafel') && main.querySelector('.tafel');
-    if (kopf) linie.style.setProperty('--weg-kopftafel', kopf.getBoundingClientRect().bottom - m.top + 'px');
+    // Auf dunklen Flaechen traegt die Linie Butter, auf Papier Tinte.
+    const x = linie.getBoundingClientRect().left;
+    // Manche Tafeln fuellen die Seite nur per Schatten; ihr Kasten ist schmaler.
+    const randlos = e => (getComputedStyle(e).boxShadow.match(/[\d.]+px/g) || []).some(wert => parseFloat(wert) >= document.documentElement.clientWidth);
+    const dunkel = [...main.querySelectorAll('.tafel, .agentur-dunkel')]
+      .map(e => ({ r: e.getBoundingClientRect(), randlos: randlos(e) }))
+      .filter(({ r, randlos }) => r.height && (randlos || (r.left <= x && r.right > x)))
+      .map(({ r }) => r)
+      .map(r => [r.top - m.top, r.bottom - m.top]);
+    const teile = dunkel.flatMap(([von, bis]) => [
+      'var(--stempel) ' + von + 'px', 'var(--marker) ' + von + 'px', 'var(--marker) ' + bis + 'px', 'var(--stempel) ' + bis + 'px'
+    ]);
+    if (teile.length) linie.style.setProperty('--weg-verlauf', 'linear-gradient(' + teile.join(', ') + ')');
+    else linie.style.removeProperty('--weg-verlauf');
+    const aufDunkel = y => dunkel.some(([von, bis]) => y >= von && y <= bis);
+    halte.forEach((halt, i) => { halt.classList.toggle('ist-dunkel', aufDunkel(lagen[i])); });
+    ziel.classList.toggle('ist-dunkel', aufDunkel(hoehe));
     halte.forEach((halt, i) => { halt.style.top = lagen[i] + 'px'; });
     if (letzte) {
       const am = tafel || letzte.closest('section').querySelector('.st-marke__nr, img') || letzte;

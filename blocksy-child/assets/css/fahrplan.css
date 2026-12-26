@@ -462,7 +462,7 @@ button.fp-halt__knopf:disabled { color: inherit; opacity: 1; }
 .fp .fp-weiter:disabled { opacity: 0.75; cursor: progress; }
 
 @media (hover: hover) {
-  .fp .fp-weiter:not(:disabled):hover { background: var(--weg-nacht); box-shadow: none; color: var(--papier); transform: none; }
+  .fp .fp-weiter:not(:disabled):hover { background: var(--aktion-hover); box-shadow: none; color: var(--aktion-hover-text); transform: none; }
   .fp .fp-zurueck:hover { border-color: var(--strich); }
 }
 

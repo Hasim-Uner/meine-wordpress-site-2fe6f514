@@ -24,10 +24,10 @@ $hu_titel = 'Haşim Üner: Dokus und Websites';
 <title><?php echo esc_html( $hu_titel ); ?></title>
 <meta name="description" content="Alle Wege zu Haşim Üner: die Dokus von Freiheitsgrad auf YouTube und TikTok und die Arbeit als Webentwickler.">
 <link rel="preload" href="<?php echo esc_url( $hu_base . '/fonts/Satoshi-Variable.woff2' ); ?>" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="<?php echo esc_url( $hu_bild . 'grad-ring.webp' ); ?>" as="image" fetchpriority="high">
+<link rel="preload" href="<?php echo esc_url( $hu_bild . 'grad-ring-butter.webp' ); ?>" as="image" fetchpriority="high">
 <style>
 @font-face{font-family:Satoshi;src:url(<?php echo esc_url( $hu_base . '/fonts/Satoshi-Variable.woff2' ); ?>) format("woff2");font-weight:300 900;font-display:swap}
-:root{--stein:#a7a39d;--papier:#faf8ef;--tinte:#141414;--ring:#f04e1f;--tisch:#262422;--nacht:#0c0b0a;--rand:max(20px,5vw);--aus:cubic-bezier(.22,1,.36,1)}
+:root{--stein:#a7a39d;--papier:#faf8ef;--tinte:#141414;--ring:#f3df8b;--tisch:#262422;--nacht:#0c0b0a;--rand:max(20px,5vw);--aus:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{color-scheme:light;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--nacht);color:var(--tinte);font:500 1.0625rem/1.4 Satoshi,system-ui,sans-serif;overflow-x:clip}
@@ -71,19 +71,19 @@ h2+p{margin-top:10px;max-width:32em;color:#ddd6cb}
 .klein:first-child{rotate:1.3deg}.klein:last-child{rotate:-1.6deg}
 .klein b{font-size:clamp(1.35rem,6.2vw,1.8rem);display:block}
 /* Der Stempel fällt beim Antippen */
-.papier::after{content:"GESEHEN";position:absolute;right:12px;bottom:12px;padding:.14em .4em .18em;border:4px solid var(--ring);color:var(--ring);font-weight:900;font-size:1.7rem;line-height:1;letter-spacing:.01em;rotate:-9deg;background:#faf8efe6;opacity:0;scale:2.2;pointer-events:none}
+.papier::after{content:"GESEHEN";position:absolute;right:12px;bottom:12px;padding:.14em .4em .18em;border:4px solid var(--tinte);color:var(--tinte);font-weight:900;font-size:1.7rem;line-height:1;letter-spacing:.01em;rotate:-9deg;background:var(--ring);opacity:0;scale:2.2;pointer-events:none}
 .papier.zu::after{opacity:1;scale:1;transition:scale .16s ease-in,opacity .08s}
 
 /* Beruf */
 .beruf{background:var(--nacht);color:var(--papier);padding:52px var(--rand) 48px}
 .strecke{font-size:min(1.0625rem,5vw);position:relative;display:flex;justify-content:space-between;margin:34px 0 30px;padding:30px 0 0;color:#ddd6cb;list-style:none}
-.strecke::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:#6b4027}
-.strecke::after{content:"";position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;background:#ef8b4d;animation:fahrt 4.5s var(--aus) infinite}
+.strecke::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:#5a5133}
+.strecke::after{content:"";position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;background:#f3df8b;animation:fahrt 4.5s var(--aus) infinite}
 @keyframes fahrt{0%,8%{left:0}40%,52%{left:calc(50% - 10px)}86%,100%{left:calc(100% - 21px)}}
 .strecke li:nth-child(2){position:absolute;left:50%;translate:-50%}
 .knopf{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:12px 20px;font-weight:900;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none;border:2px solid #6b625a}
 .knopf+.knopf{margin-top:12px}
-.knopf.an{background:#ef8b4d;border-color:#ef8b4d;color:var(--nacht)}
+.knopf.an{background:#f3df8b;border-color:#f3df8b;color:var(--nacht)}
 .knopf::after{content:"→";transition:translate .25s var(--aus)}
 footer{background:var(--nacht);color:#cdc5ba;padding:0 var(--rand) 30px;display:flex;flex-wrap:wrap;gap:0 24px}
 footer a{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:.25em}
@@ -110,8 +110,8 @@ footer a{display:inline-flex;align-items:center;min-height:48px;text-underline-o
 	<div class="grad" id="grad">
 		<img class="k" src="<?php echo esc_url( $hu_bild . 'grad-koerper.webp' ); ?>" alt="" width="800" height="800">
 		<div class="kopf">
-			<img class="r" src="<?php echo esc_url( $hu_bild . 'grad-ring.webp' ); ?>" alt="Grad, eine Knetfigur mit orangem Ring als Kopf und einem Auge in der Mitte" width="800" height="800" fetchpriority="high">
-			<div class="auge" id="auge"><img src="<?php echo esc_url( $hu_bild . 'grad-auge.webp' ); ?>" alt="" width="172" height="172"></div>
+			<img class="r" src="<?php echo esc_url( $hu_bild . 'grad-ring-butter.webp' ); ?>" alt="Grad, eine Knetfigur mit buttergelbem Ring als Kopf und einem Auge in der Mitte" width="800" height="800" fetchpriority="high">
+			<div class="auge" id="auge"><img src="<?php echo esc_url( $hu_bild . 'grad-auge-butter.webp' ); ?>" alt="" width="172" height="172"></div>
 		</div>
 	</div>
 	<ul class="wahl">
@@ -124,8 +124,8 @@ footer a{display:inline-flex;align-items:center;min-height:48px;text-underline-o
 		<h2>Wie frei sind wir wirklich?</h2>
 		<p>Darum geht es in meinen Dokus. Der Kanal heißt Freiheitsgrad.</p>
 		<a class="papier film" href="<?php echo esc_url( $hu_film['url'] ); ?>">
-			<img src="<?php echo esc_url( $hu_bild . 'film.webp' ); ?>" alt="Grad hält einen Stempel über einen Eimer. Schrift: Bis mittags ersetzt." width="960" height="540">
-			<span class="unter"><svg width="48" height="48" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#f04e1f"/><path d="M17 13.5v17l14-8.5z" fill="#faf8ef"/></svg><span><b><?php echo esc_html( $hu_film['titel'] ); ?></b><i><?php echo esc_html( $hu_film['hinweis'] ); ?></i></span></span>
+			<img src="<?php echo esc_url( $hu_bild . 'film-butter.webp' ); ?>" alt="Grad hält einen Stempel über einen Eimer. Schrift: Bis mittags ersetzt." width="960" height="540">
+			<span class="unter"><svg width="48" height="48" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#f3df8b"/><path d="M17 13.5v17l14-8.5z" fill="#171412"/></svg><span><b><?php echo esc_html( $hu_film['titel'] ); ?></b><i><?php echo esc_html( $hu_film['hinweis'] ); ?></i></span></span>
 		</a>
 		<div class="paar">
 			<a class="papier klein" href="<?php echo esc_url( $hu_ziel['youtube'] ); ?>"><b>YouTube</b><i>Alle Dokus</i></a>

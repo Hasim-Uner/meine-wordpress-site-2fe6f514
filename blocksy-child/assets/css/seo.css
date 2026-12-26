@@ -4,8 +4,8 @@
 
 /* --- Scoped Variables --- */
 .cs-page-seo {
-  --gold: #ffb020;
-  --gold-hover: #f59e0b;
+  --gold: #f3df8b;
+  --gold-hover: #e3c966;
   --silver-light: #e6e6e6;
   --muted: #a1a1aa;
   --glass-bg: rgba(255, 255, 255, 0.03);
@@ -127,12 +127,12 @@
   display: inline-block;
   padding: 0.4rem 1rem;
   border-radius: 99px;
-  background: rgba(255, 176, 32, 0.1);
+  background: rgba(243, 223, 139, 0.1);
   color: var(--gold);
   font-weight: 700;
   font-size: 0.85rem;
   margin-bottom: 1.5rem;
-  border: 1px solid rgba(255, 176, 32, 0.2);
+  border: 1px solid rgba(243, 223, 139, 0.2);
 }
 
 .hero-title {
@@ -143,7 +143,7 @@
 }
 
 .hero-title span {
-  background: linear-gradient(135deg, var(--gold), #ff8a00);
+  background: linear-gradient(135deg, var(--gold), #e3c966);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -331,8 +331,8 @@
 }
 
 .highlight-card {
-  border-color: rgba(255, 176, 32, 0.3);
-  background: linear-gradient(135deg, rgba(255, 176, 32, 0.05), transparent);
+  border-color: rgba(243, 223, 139, 0.3);
+  background: linear-gradient(135deg, rgba(243, 223, 139, 0.05), transparent);
 }
 
 /* WordPress Section Gradient BG */
@@ -453,7 +453,7 @@
 
 .pricing-card.popular {
   border-color: var(--gold);
-  background: linear-gradient(180deg, rgba(255, 176, 32, 0.05), transparent);
+  background: linear-gradient(180deg, rgba(243, 223, 139, 0.05), transparent);
   transform: scale(1.05);
   z-index: 2;
 }
@@ -579,14 +579,14 @@
 }
 
 .cs-page-seo .btn-primary {
-  background: linear-gradient(135deg, var(--gold), #ff8a00);
+  background: linear-gradient(135deg, var(--gold), #e3c966);
   color: #000;
-  box-shadow: 0 4px 15px rgba(255, 176, 32, 0.3);
+  box-shadow: 0 4px 15px rgba(243, 223, 139, 0.3);
 }
 
 .cs-page-seo .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(255, 176, 32, 0.4);
+  box-shadow: 0 8px 25px rgba(243, 223, 139, 0.4);
 }
 
 .cs-page-seo .btn-ghost {
@@ -606,8 +606,8 @@
 .audit-card-premium {
   text-align: center;
   padding: 3rem;
-  background: linear-gradient(135deg, rgba(255, 176, 32, 0.1), transparent);
-  border: 1px solid rgba(255, 176, 32, 0.2);
+  background: linear-gradient(135deg, rgba(243, 223, 139, 0.1), transparent);
+  border: 1px solid rgba(243, 223, 139, 0.2);
   border-radius: var(--radius-lg);
 }
 

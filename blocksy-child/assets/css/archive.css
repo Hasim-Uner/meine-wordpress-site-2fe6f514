@@ -151,3 +151,9 @@
 @media (prefers-reduced-motion: reduce) {
     .nexus-card { transition: none; }
 }
+
+/* Dunkler Grund: der Fokusrahmen in Tinte waere unsichtbar. */
+.nexus-archive-container :is(a, button, input):focus-visible {
+    outline: 2px solid var(--marker);
+    outline-offset: 3px;
+}

@@ -18,6 +18,7 @@ Die Schichten sind verbindlich:
 `system.css` ist die einzige dauerhafte Quelle für die Gutachten-Tokens:
 
 - Farbe: `--papier`, `--zone`, `--zone2`, `--tinte`, `--grau`, `--matt`, `--stempel`, `--haar`, `--strich`
+- Akzent: `--marker` (Butter), `--marker-tinte`, `--hauch` (Anteil von Butter in leichten Flächen); Aktionen über `--aktion`, `--aktion-text`, `--aktion-feld`, `--aktion-pfeil`, `--aktion-hover`, `--aktion-hover-text`. Regeln: `docs/standards/BRAND_AND_COPY.md`, Brand Colors
 - Typografie: `--serif`, `--serif-display`, `--mono`
 - Layout: `--rand`, `--marg`, `--satz`
 - Abstand: `--s0` bis `--s6`
@@ -68,7 +69,7 @@ Das unmittelbare Ziel ist daher nicht, `design-system.css` mit `system.css` zu v
 
 `/server-side-tracking-b2b/` lädt `system.css`, `fahrplan.css`, `sticky-cta.css` und `server-side-tracking.css` — weder `design-system.css` noch `solar-leads-kaufen-alternative.css`. Die Datei ersetzt die fünf früheren Schichten (`-base`, `-cro`, `-funnel`, `-protocol`, `-contrast`), die per `@import` zusammengesetzt wurden und eigene Token-Familien (`--sst-*`, `--vp-*`) mitbrachten. Die Reihenfolge der Abschnitte ist die alte Kaskadenreihenfolge, damit die Spezifität-Verhältnisse unverändert bleiben. Der Deployment-Build bündelt nichts mehr; er minifiziert die Datei wie jede andere und bricht ab, wenn sie ein `@import` enthält.
 
-Farben stehen nur noch als Token: Kupferstufen sind `--stempel`, Flächen `--papier`/`--zone`/`--zone2`, Text `--tinte`/`--grau`/`--matt`, Linien `--haar`, Transparenzen `color-mix(in srgb, <Token> N%, transparent)`. Radien sind `--r0` (Formularfelder `--r1`), Schatten und Verläufe als Fläche entfallen. Die Autorenzeile (`.hu-intercept__byline`) trägt die Route selbst, weil ihre Grundregeln auf dunklem Grund gesetzt waren.
+Farben stehen nur noch als Token: Akzente sind `--stempel` und `--marker`, Flächen `--papier`/`--zone`/`--zone2`, Text `--tinte`/`--grau`/`--matt`, Linien `--haar`, Transparenzen `color-mix(in srgb, <Token> N%, transparent)`. Radien sind `--r0` (Formularfelder `--r1`), Schatten und Verläufe als Fläche entfallen. Die Autorenzeile (`.hu-intercept__byline`) trägt die Route selbst, weil ihre Grundregeln auf dunklem Grund gesetzt waren.
 
 Die gemeinsame Sticky-CTA-Leiste (`sticky-cta.css`, `template-parts/seo-subpage-sticky-cta.php`) trägt die Klasse `.tafel` und steht damit auf der dunklen Fläche für Handlung. Die Money-Page-Hülle (`.hu-money-*`, Rail und mobiles Inhaltsverzeichnis) lag bis dahin in `sticky-cta.css` und gehört jetzt zur SST-Datei, weil nur diese Route sie nutzt.
 

@@ -33,7 +33,7 @@ Stand: 2026-07-01 (Rewrite auf Handwerker-Klartext, neue Überschrift, Slug-Wech
 | BlogPosting-Schema (headline, Autor, datePublished, Bild, publisher) | ✓ | `org-schema.php` (zentral, ab Z. 1255) |
 | Autoren-E-E-A-T (Byline, Bio, Rolle, Avatar) | ✓ | `single.php` (ab Z. 383) |
 | CPO-Rechner-Shortcode `[hu_cpo_calculator]` registriert | ✓ | `inc/cpo-calculator.php` |
-| Hero-Bild vorhanden | ✓ | `assets/img/blog/photovoltaik-leads-kaufen-alternative-hero.png` |
+| Hero-Bild vorhanden | ✓ | `assets/img/blog/photovoltaik-leads-kaufen-alternative-hero-butter.png` |
 | Inline-CTA-Asides rendern (Konverter erkennt „**Stopp." / „**Marktcheck-Filter:") | ✓ | `blog-pillar-posts.php` (Z. 108) |
 
 **Repo-Fixes in diesem Durchgang** (Publish-Pack-Header an den real laufenden Seed angeglichen):
@@ -46,7 +46,7 @@ Stand: 2026-07-01 (Rewrite auf Handwerker-Klartext, neue Überschrift, Slug-Wech
 1. **Live-Status prüfen.** Ist der Beitrag bereits aus dem Pillar-Seed (`blog-pillar-posts.php`,
    Seed-Version `2026-05-25-2`) veröffentlicht? Falls ja → Schritt 2–4 als Kontrolle. Falls Entwurf
    → auf **Veröffentlicht** setzen.
-2. **Beitragsbild** setzen: `photovoltaik-leads-kaufen-alternative-hero.png`, Alt-Text exakt wie im
+2. **Beitragsbild** setzen: `photovoltaik-leads-kaufen-alternative-hero-butter.png`, Alt-Text exakt wie im
    Seed (`featured_alt_text`).
 3. **Kategorien & Tags** gegen den Seed gegenprüfen (2 Kategorien, 6 Tags).
 4. **Autor = Haşim Üner** zuweisen (E-E-A-T-Schema zieht den Beitragsautor). Autor-Bio im

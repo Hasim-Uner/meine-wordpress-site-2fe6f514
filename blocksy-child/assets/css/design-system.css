@@ -35,11 +35,11 @@
     --brown-medium: hsl(25 14% 25%);
     --brown-text: hsl(28 12% 50%);
 
-    --accent-hsl: 23 50% 47%;
-    --accent: #b46a3c;
-    --accent-hover: hsl(23 50% 54%);
-    --accent-muted: hsl(23 35% 18%);
-    --accent-subtle: hsl(23 50% 47% / 0.1);
+    --accent-hsl: 48 81% 75%;
+    --accent: #f3df8b;
+    --accent-hover: hsl(48 84% 83%);
+    --accent-muted: hsl(48 20% 18%);
+    --accent-subtle: hsl(48 81% 75% / 0.1);
     --border-accent: var(--accent);
     --focus-ring: hsl(var(--accent-hsl) / 0.5);
     --hover-overlay: hsl(30 10% 100% / 0.04);
@@ -51,7 +51,7 @@
 
     --success: hsl(145 40% 45%);
     --warning: hsl(38 70% 50%);
-    --error: var(--accent);
+    --error: #d5736f;
     --info: hsl(210 40% 55%);
 
     --gradient-surface: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-base) 100%);
@@ -201,7 +201,6 @@
     --nx-font: var(--font-body);
     --nx-font-heading: var(--font-display);
     --nx-font-mono: var(--font-mono);
-    --brand-copper: var(--accent);
 
     --nx-text-xs: var(--text-xs);
     --nx-text-sm: var(--text-sm);
@@ -285,11 +284,11 @@
     --brown-medium: hsl(25 12% 70%);
     --brown-text: hsl(25 18% 38%);
 
-    --accent-hsl: 23 50% 47%;
-    --accent: #b46a3c;
-    --accent-hover: hsl(23 50% 40%);
-    --accent-muted: hsl(23 35% 92%);
-    --accent-subtle: hsl(23 50% 47% / 0.08);
+    --accent-hsl: 24 12% 8%;
+    --accent: #171412;
+    --accent-hover: #5b554d;
+    --accent-muted: hsl(48 81% 88%);
+    --accent-subtle: hsl(48 81% 75% / 0.34);
     --focus-ring: hsl(var(--accent-hsl) / 0.3);
 
     --silver-low: hsl(30 4% 65%);

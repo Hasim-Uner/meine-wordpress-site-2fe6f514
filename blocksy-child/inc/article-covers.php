@@ -16,43 +16,44 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function hu_get_article_covers() : array {
 	$solar_cover = [
-		'asset' => 'assets/img/blog/solar-leads-vom-lead-zum-auftrag.webp',
+		'asset' => 'assets/img/blog/solar-leads-vom-lead-zum-auftrag-butter.webp',
 		'title' => 'Solar-Leads: Vom Lead zum Auftrag',
-		'alt'   => 'Vom Lead zum Auftrag. Ein kupferfarbener Weg führt von einer Kontaktkarte zu einem Dachmodell mit Solarmodulen.',
+		'alt'   => 'Vom Lead zum Auftrag. Ein butterfarbener Weg führt von einer Kontaktkarte zu einem Dachmodell mit Solarmodulen.',
 	];
 	$tracking_cover = [
-		'asset' => 'assets/img/blog/server-side-gtm-paralleltest.webp',
+		'asset' => 'assets/img/blog/server-side-gtm-paralleltest-butter.webp',
 		'title' => 'Server-Side GTM: Was kommt wirklich an?',
-		'alt'   => 'Was kommt wirklich an? Zwei kupferfarbene Marken liegen am Ende paralleler Testbahnen.',
+		'alt'   => 'Was kommt wirklich an? Zwei butterfarbene Marken liegen am Ende paralleler Testbahnen.',
 	];
 
 	return [
 		'wordpress-ttfb-google-ads-ladezeit' => [
-			'asset' => 'assets/img/blog/wordpress-ttfb-server-antwortzeit.webp',
+			'asset' => 'assets/img/blog/wordpress-ttfb-server-antwortzeit-butter.webp',
 			'title' => 'WordPress TTFB: Wann antwortet der Server?',
-			'alt'   => 'Wann antwortet der Server? Eine kupferfarbene Platte tritt aus einer dunklen Öffnung.',
+			'alt'   => 'Wann antwortet der Server? Eine butterfarbene Platte tritt aus einer dunklen Öffnung.',
 		],
 		'server-side-tracking-gtm' => $tracking_cover,
 		'server-side-tracking-kosten' => $tracking_cover + [ 'allow_draft' => true ],
 		'core-web-vitals-wachstum-seo-und-roas' => [
-			'asset' => 'assets/img/blog/core-web-vitals-wordpress.webp',
+			'asset' => 'assets/img/blog/core-web-vitals-wordpress-butter.webp',
 			'title' => 'Core Web Vitals: Was Nutzer wirklich spüren',
-			'alt'   => 'Was Nutzer wirklich spüren: Helle Flächen und eine kupferfarbene Schaltfläche bilden ein Seitenlayout.',
+			'alt'   => 'Was Nutzer wirklich spüren: Helle Flächen und eine butterfarbene Schaltfläche bilden ein Seitenlayout.',
 		],
 		'aroundhome-solar-einordnung' => [
-			'asset' => 'assets/img/blog/aroundhome-kosten-handwerker.webp',
+			'asset' => 'assets/img/blog/aroundhome-kosten-handwerker-butter.webp',
 			'title' => 'Aroundhome: Was kostet ein Auftrag?',
 			'alt'   => 'Aroundhome: Was kostet ein Auftrag? Neben gestapelten Auftragskarten liegen Münzen.',
 		],
 		'checkfox-solar-waermepumpe-einordnung' => [
-			'asset' => 'assets/img/blog/checkfox-vertragscheck-solar.webp',
+			'asset' => 'assets/img/blog/checkfox-vertragscheck-solar-butter.webp',
 			'title' => 'Checkfox: Was steht im Vertrag?',
-			'alt'   => 'Checkfox: Was steht im Vertrag? Eine kupferfarbene Lasche markiert eine Zeile auf einem Vertragsblatt.',
+			'alt'   => 'Checkfox: Was steht im Vertrag? Eine butterfarbene Lasche markiert eine Zeile auf einem Vertragsblatt.',
 		],
 		'wattfox-solar-leads-einordnung' => [
-			'asset' => 'assets/img/blog/wattfox-leads-solarteure.webp',
+			'asset' => 'assets/img/blog/wattfox-leads-solarteure-butter.webp',
 			'title' => 'Wattfox: Wer bekommt die Anfrage?',
-			'alt'   => 'Wattfox: Wer bekommt die Anfrage? Hinter einem geöffneten kupferfarbenen Umschlag fächern sich helle Umschläge auf.',
+			'alt'   => 'Wattfox: Wer bekommt die Anfrage? Hinter einem geöffneten butterfarbenen Umschlag fächern sich helle Umschläge auf.',
+			'allow_draft' => true,
 		],
 		'design-ist-mehr-als-aesthetik' => [
 			'asset' => 'assets/img/blog/design-aesthetik-lichtspur.webp',
@@ -60,51 +61,63 @@ function hu_get_article_covers() : array {
 			'alt'   => 'Ein Lichtstreifen verschwindet hinter einer schwarzen Wand und führt durch einen kobaltblauen Raum zu einer hellen Öffnung.',
 		],
 		'daa-photovoltaik-leads-einordnung' => [
-			'asset' => 'assets/img/blog/daa-photovoltaik-leads.webp',
+			'asset' => 'assets/img/blog/daa-photovoltaik-leads-butter.webp',
 			'title' => 'DAA: Was bringt der PV-Fokus?',
-			'alt'   => 'DAA: Was bringt der PV-Fokus? Eine kupferfarbene Karte steckt unter einem Dachmodell mit Photovoltaikmodulen.',
+			'alt'   => 'DAA: Was bringt der PV-Fokus? Eine butterfarbene Karte steckt unter einem Dachmodell mit Photovoltaikmodulen.',
+			'allow_draft' => true,
 		],
 		'leadfluss-pv-leads-einordnung' => [
-			'asset' => 'assets/img/blog/leadfluss-videomarketing-solar.webp',
+			'asset' => 'assets/img/blog/leadfluss-videomarketing-solar-butter.webp',
 			'title' => 'Leadfluss: Was bleibt nach dem Video?',
-			'alt'   => 'Leadfluss: Was bleibt nach dem Video? Ein gewellter kupferfarbener Filmstreifen endet in einer hellen Kontaktkarte.',
+			'alt'   => 'Leadfluss: Was bleibt nach dem Video? Ein gewellter butterfarbener Filmstreifen endet in einer hellen Kontaktkarte.',
+			'allow_draft' => true,
 		],
 		'wordpress-seo-keine-anfragen' => [
-			'asset' => 'assets/img/blog/website-keine-anfragen-rinne.webp',
+			'asset' => 'assets/img/blog/website-keine-anfragen-rinne-butter.webp',
 			'title' => 'Website: Wo gehen Ihre Anfragen verloren?',
-			'alt'   => 'Wo gehen Ihre Anfragen verloren? Kupferfarbene Kugeln fallen durch die Lücken einer unterbrochenen Rinne, die Schale am Ende bleibt fast leer.',
+			'alt'   => 'Wo gehen Ihre Anfragen verloren? Butterfarbene Kugeln fallen durch die Lücken einer unterbrochenen Rinne, die Schale am Ende bleibt fast leer.',
 		],
 		'agentic-coding' => [
-			'asset' => 'assets/img/blog/agentic-coding-schlussstein.webp',
+			'asset' => 'assets/img/blog/agentic-coding-schlussstein-butter.webp',
 			'title' => 'Agentic Coding: Der Agent baut. Sie geben frei.',
-			'alt'   => 'Der Agent baut. Sie geben frei. Über einem hellen Steinbogen schwebt der kupferfarbene Schlussstein.',
+			'alt'   => 'Der Agent baut. Sie geben frei. Über einem hellen Steinbogen schwebt der butterfarbene Schlussstein.',
 		],
 		'website-relaunch' => [
-			'asset' => 'assets/img/blog/website-relaunch-tragende-steine.webp',
+			'asset' => 'assets/img/blog/website-relaunch-tragende-steine-butter.webp',
 			'title' => 'Website-Relaunch: Was trägt, bleibt.',
-			'alt'   => 'Was trägt, bleibt. Aus einem Turm mit kupferfarbenen, tragenden Steinen wird ein heller Stein gezogen.',
+			'alt'   => 'Was trägt, bleibt. Aus einem Turm mit butterfarbenen, tragenden Steinen wird ein heller Stein gezogen.',
 		],
 		'wordpress-projekte-auslagern' => [
-			'asset' => 'assets/img/blog/wordpress-projekte-auslagern-passstueck.webp',
+			'asset' => 'assets/img/blog/wordpress-projekte-auslagern-passstueck-butter.webp',
 			'title' => 'WordPress-Projekte auslagern: Abgeben, was passt.',
-			'alt'   => 'Abgeben, was passt. Eine kupferfarbene Kachel nähert sich dem freien Feld einer Platte mit neun Feldern.',
+			'alt'   => 'Abgeben, was passt. Eine butterfarbene Kachel nähert sich dem freien Feld einer Platte mit neun Feldern.',
 		],
 		'technisches-seo-performance-fundament' => [
-			'asset' => 'assets/img/blog/technisches-seo-website-fundament.webp',
+			'asset' => 'assets/img/blog/technisches-seo-website-fundament-butter.webp',
 			'title' => 'Technisches SEO: Was trägt Ihre Website?',
-			'alt'   => 'Was trägt Ihre Website? Ein Hausmodell aus Schiefer und hellem Papier steht auf einem breiten kupferfarbenen Fundament.',
+			'alt'   => 'Was trägt Ihre Website? Ein Hausmodell aus Schiefer und hellem Papier steht auf einem breiten butterfarbenen Fundament.',
 		],
 		'meta-ads-fuer-b2b' => [
-			'asset' => 'assets/img/blog/meta-ads-b2b-fuenf-kampagnen.webp',
+			'asset' => 'assets/img/blog/meta-ads-b2b-fuenf-kampagnen-butter.webp',
 			'title' => 'Meta Ads für B2B: Fünf Wege zur Anfrage',
-			'alt'   => 'Fünf Wege zur Anfrage. Fünf Keramikplatten mit unterschiedlichen Rillen führen zu einer kupferfarbenen Kartenöffnung.',
+			'alt'   => 'Fünf Wege zur Anfrage. Fünf Keramikplatten mit unterschiedlichen Rillen führen zu einer butterfarbenen Kartenöffnung.',
 		],
-		'solar-leads-kaufen-lohnt-sich' => $solar_cover,
+		'wordpress-wartung-kosten' => [
+			'asset' => 'assets/img/blog/wordpress-wartung-kosten-hero-butter.png',
+			'title' => 'WordPress-Wartung: Was sie kostet und was es kostet, wenn sie fehlt',
+			'alt'   => 'Titelbild: ein Monatstest mit vier grünen Prüfpunkten für Updates, Backup und Erreichbarkeit, darunter zwei rote: Die Anfrage kommt nicht im Postfach an und wird nicht gezählt.',
+		],
+		'b2b-landingpage-optimieren' => [
+			'asset' => 'assets/img/blog/b2b-landingpage-anfrageweg-butter.webp',
+			'title' => 'B2B-Landingpage: Der Anfrageweg',
+			'alt'   => 'Ein butterfarbenes Band verläuft über drei helle Papierflächen. An der ersten Kante setzt es versetzt wieder an.',
+		],
+		'solar-leads-kaufen-lohnt-sich' => $solar_cover + [ 'allow_draft' => true ],
 		'solar-leads-kaufen-alternative' => $solar_cover + [ 'post_type' => 'page' ],
 		'owned-leads-statt-ad-miete' => [
-			'asset' => 'assets/img/blog/owned-leads-eigener-anfrageweg.webp',
+			'asset' => 'assets/img/blog/owned-leads-eigener-anfrageweg-butter.webp',
 			'title' => 'Ad-Miete und Owned Leads: Wem gehört der Anfrageweg?',
-			'alt'   => 'Wem gehört der Anfrageweg? Ein heller Weg führt durch ein dunkles Tor, ein kupferfarbener Weg endet in einer eigenen Kartenöffnung.',
+			'alt'   => 'Wem gehört der Anfrageweg? Ein heller Weg führt durch ein dunkles Tor, ein butterfarbener Weg endet in einer eigenen Kartenöffnung.',
 		],
 	];
 }
@@ -113,7 +126,7 @@ function hu_get_article_covers() : array {
  * Update only cover metadata on the existing posts, keeping editor-owned copy.
  */
 function hu_maybe_import_article_covers() : void {
-	$version = '2026-12-24-1';
+	$version = '2026-12-26-1';
 
 	// Retain the first import's stored keys so previously assigned covers are not replayed.
 	$option_key = 'hu_article_technical_covers_version';

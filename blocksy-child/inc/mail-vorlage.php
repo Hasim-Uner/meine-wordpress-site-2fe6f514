@@ -34,9 +34,9 @@ const HU_MAIL_FARBEN = [
 	'tinte'   => '#171412',
 	'grau'    => '#5b554d',
 	'haar'    => '#dedad3',
-	'stempel' => '#b8420f',
+	'stempel' => '#171412',
 	'nacht'   => '#17140f',
-	'glut'    => '#ef8b4d',
+	'glut'    => '#f3df8b',
 	'hell'    => '#ffffff',
 	'leise'   => '#a89f93',
 ];
@@ -234,8 +234,10 @@ function hu_mail_html( array $args ) {
 	.m-text { color: #f3eee7 !important; }
 	.m-grau { color: #bdb4a8 !important; }
 	.m-linie { border-color: #3a342c !important; }
-	.m-link { color: #ef8b4d !important; }
-	.m-hinweis { background: #2b251e !important; }
+	.m-link { color: #f3df8b !important; }
+	.m-hinweis { background: #2b251e !important; border-left-color: #f3df8b !important; }
+	.m-haupt { background: #f3df8b !important; border-color: #f3df8b !important; }
+	.m-haupt a { color: #171412 !important; }
 }
 </style>
 </head>
@@ -294,7 +296,7 @@ function hu_mail_kopf( array $args, $kunde ) {
 
 	$punkt  = '<td width="13" style="width:13px;"><table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td width="13" height="13" bgcolor="' . $f['glut'] . '" style="width:13px; height:13px; border-radius:50%; background:' . $f['glut'] . '; font-size:0; line-height:0;">&nbsp;</td></tr></table></td>';
 	$gleis  = '<td><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td height="3" bgcolor="' . $f['glut'] . '" style="height:3px; background:' . $f['glut'] . '; font-size:0; line-height:0; mso-line-height-rule:exactly;">&nbsp;</td></tr></table></td>';
-	$ziel   = '<td width="72" style="width:72px;"><img src="' . esc_url( get_stylesheet_directory_uri() . '/assets/img/mail-angekommen-144.png' ) . '" width="72" height="72" alt="" style="display:block; width:72px; height:72px; border:0;"></td>';
+	$ziel   = '<td width="72" style="width:72px;"><img src="' . esc_url( get_stylesheet_directory_uri() . '/assets/img/mail-angekommen-144.png?v=2' ) . '" width="72" height="72" alt="" style="display:block; width:72px; height:72px; border:0;"></td>';
 
 	return $zeile . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:12px;"><tr>'
 		. str_repeat( $punkt . $gleis, 4 ) . $ziel . '</tr></table>';
@@ -340,7 +342,7 @@ function hu_mail_baustein( array $baustein ) {
 			$html = '';
 			foreach ( $baustein['knoepfe'] as $nummer => $knopf ) {
 				$haupt = 0 === $nummer;
-				$html .= '<td class="m-knopfzelle" style="padding:0 10px 0 0;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td' . ( $haupt ? ' bgcolor="' . $f['stempel'] . '"' : ' class="m-linie"' ) . ' style="mso-padding-alt:13px 22px; border-radius:3px; border:1px solid ' . ( $haupt ? $f['stempel'] . '; background:' . $f['stempel'] : $f['haar'] ) . ';">'
+				$html .= '<td class="m-knopfzelle" style="padding:0 10px 0 0;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td' . ( $haupt ? ' class="m-haupt" bgcolor="' . $f['stempel'] . '"' : ' class="m-linie"' ) . ' style="mso-padding-alt:13px 22px; border-radius:3px; border:1px solid ' . ( $haupt ? $f['stempel'] . '; background:' . $f['stempel'] : $f['haar'] ) . ';">'
 					. '<a class="m-knopf' . ( $haupt ? '' : ' m-text' ) . '" href="' . esc_url( $knopf[1] ) . '" style="display:inline-block; padding:13px 22px; ' . hu_mail_stil( $haupt ? 'hell' : 'tinte', 16, 1.3 ) . ' font-weight:600; text-decoration:none;">' . esc_html( $knopf[0] ) . '</a></td></tr></table></td>';
 			}
 

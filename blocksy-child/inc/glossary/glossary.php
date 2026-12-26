@@ -29,7 +29,7 @@ function nexus_get_glossary_area_catalog() {
 		'Strategie' => [
 			'id'          => 'strategy',
 			'label'       => 'Anfragen',
-			'accent'      => '#d4af37',
+			'accent'      => '#f3df8b',
 			'summary'     => 'Begriffe, die Angebot, Priorisierung und Differenzierung sauber einordnen.',
 			'description' => 'Diese Begriffe schaffen Orientierung, bevor Teams in Seitenbau, Kampagnen oder Tools springen.',
 			'aliases'     => [ 'strategie', 'positionierung', 'angebot', 'owned-leads' ],
@@ -61,7 +61,7 @@ function nexus_get_glossary_area_catalog() {
 		'Conversion' => [
 			'id'          => 'conversion',
 			'label'       => 'Conversion',
-			'accent'      => '#f2c15f',
+			'accent'      => '#f3df8b',
 			'summary'     => 'Mikrokonzepte aus CRO und Angebotslogik, die kaufnahe Reibung sichtbarer machen.',
 			'description' => 'Statt CRO als Head Term zu wiederholen, erklärt das Glossar die kleinen Hebel darunter.',
 			'aliases'     => [ 'conversion', 'cro', 'message-match', 'cta', 'proof' ],

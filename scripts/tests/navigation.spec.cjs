@@ -115,7 +115,9 @@ test('desktop: hover turns the door around and moves the arrow by 3 px', async (
   await page.waitForTimeout(400);
   const after = await door.evaluate(el => ({ bg: getComputedStyle(el).backgroundColor, arrow: new DOMMatrix(getComputedStyle(el.querySelector('.pf')).transform).m41 }));
   expect(after.bg).not.toBe(before.bg);
-  expect(after.bg).toBe('rgba(0, 0, 0, 0)');
+  // Butterflaeche mit Tinte, docs/standards/BRAND_AND_COPY.md, Brand Colors.
+  expect(after.bg).toBe('rgb(243, 223, 139)');
+  await expect(door).toHaveCSS('color', 'rgb(23, 20, 18)');
   expect(after.arrow - before.arrow).toBeCloseTo(3, 0);
 });
 
@@ -575,7 +577,7 @@ for (const width of [320, 360, 370, 390, 414, 560]) {
       const css = getComputedStyle(el);
       return { background: css.backgroundColor, color: css.color, height: el.getBoundingClientRect().height };
     });
-    expect(style.background).toBe('rgb(184, 66, 15)');
+    expect(style.background).toBe('rgb(23, 20, 18)');
     expect(style.color).toBe('rgb(255, 255, 255)');
     expect(style.height).toBeGreaterThanOrEqual(44);
     const [sig, link] = await Promise.all([page.locator('.leiste .sig'), main].map(l => l.evaluate(el => {

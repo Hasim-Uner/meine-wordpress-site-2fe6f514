@@ -115,7 +115,7 @@ function hu_enqueue_assets() {
 	$is_monitor_route          = function_exists( 'hu_monitor_is_route' ) && hu_monitor_is_route();
 	$is_maintenance            = function_exists( 'hu_is_maintenance_page' ) && hu_is_maintenance_page();
 	$is_meta_ads_solar         = function_exists( 'hu_is_meta_ads_solar_page' ) && hu_is_meta_ads_solar_page();
-	$uses_legacy_design_system = ! ( is_front_page() || hu_is_person_page() || $is_results_hub || $is_references || $is_webdesign || $is_shop_page || $is_takeover || $is_technical_seo || $is_glossary || $is_whitelabel || $is_contact_route || $is_monitor_route || $is_maintenance || $is_meta_ads_solar || is_page( 'wordpress-website-erstellen-lassen' ) || is_page_template( 'page-wordpress-website-erstellen-lassen.php' ) || $is_sst_route || $is_ga4_route || $is_case_study_route );
+	$uses_legacy_design_system = ! ( is_404() || is_search() || is_front_page() || hu_is_person_page() || $is_results_hub || $is_references || $is_webdesign || $is_shop_page || $is_takeover || $is_technical_seo || $is_glossary || $is_whitelabel || $is_contact_route || $is_monitor_route || $is_maintenance || $is_meta_ads_solar || is_page( 'wordpress-website-erstellen-lassen' ) || is_page_template( 'page-wordpress-website-erstellen-lassen.php' ) || $is_sst_route || $is_ga4_route || $is_case_study_route );
 	if ( $uses_legacy_design_system ) {
 		hu_enqueue_css( 'nexus-design-system', 'design-system.css', [ 'blocksy-child-style' ] );
 	}
@@ -131,6 +131,10 @@ function hu_enqueue_assets() {
 	if ( nexus_glossary_has_link_context() ) {
 		hu_enqueue_css( 'nexus-glossary-links-css', 'glossary-links.css', [ 'nexus-system-css' ] );
 		hu_enqueue_js( 'nexus-glossary-links-js', 'glossary-links.js', [] );
+	}
+
+	if ( is_404() || is_search() ) {
+		hu_enqueue_css( 'hu-fehlerseite-css', 'fehlerseite.css', [ 'nexus-system-css' ] );
 	}
 
 	// ── Client Portal only ─────────────────────────────────────────

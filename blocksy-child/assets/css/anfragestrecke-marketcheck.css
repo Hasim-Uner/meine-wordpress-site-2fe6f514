@@ -178,7 +178,7 @@
 }
 
 .strecke-doc #marktcheck .sol-quiz-progress-fill {
-  box-shadow: 0 0 0 1px rgb(239 139 77 / 0.08);
+  box-shadow: 0 0 0 1px rgb(243 223 139 / 0.08);
 }
 
 .strecke-doc #marktcheck .sol-quiz-title {
@@ -215,7 +215,7 @@
   margin-bottom: 0.55rem;
   padding: 0.9rem 1rem;
   border-left: 2px solid var(--stempel);
-  background: rgb(239 139 77 / 0.055);
+  background: rgb(243 223 139 / 0.055);
 }
 
 .strecke-doc #marktcheck .sol-quiz-submit {

@@ -125,7 +125,7 @@
   border-color:var(--stempel);
   color:var(--stempel);
   font-weight:600;
-  background:color-mix(in srgb,var(--stempel) 6%,var(--papier));
+  background:color-mix(in srgb, var(--marker) var(--hauch), var(--papier));
 }
 
 .anfrage-website .aw-projekt-flow li + li::before {
@@ -261,7 +261,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .anfrage-website .btn:hover {
-    background:var(--tinte)
+    background:var(--aktion-hover);
+    color:var(--aktion-hover-text)
   }
   .anfrage-website .btn:hover span {
     transform:translateX(3px)
@@ -1210,8 +1211,7 @@
   height:7px;
   flex:0 0 7px;
   border-radius:50%;
-  background:var(--stempel);
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--stempel) 14%,transparent);
+  background:var(--marker);
 }
 .anfrage-website .aw-preis-lockup {
   padding-block:0 var(--s1);
@@ -1311,9 +1311,9 @@
 .anfrage-website .aw-pruefung p { max-width: 58ch; font-size: var(--grad-klein); color: var(--grau); }
 .anfrage-website .aw-pruefung-lokal { margin-top: var(--s1); opacity: .88; }
 .anfrage-website .aw-pruefung strong { color: var(--tinte); }
-.anfrage-website #unterschied .aw-pruefung a { color: var(--tinte); text-decoration-color: color-mix(in srgb, var(--stempel) 55%, transparent); }
+.anfrage-website #unterschied .aw-pruefung a:not(.btn) { color: var(--tinte); text-decoration-color: color-mix(in srgb, var(--stempel) 55%, transparent); }
 @media (hover: hover) and (pointer: fine) {
-  .anfrage-website #unterschied .aw-pruefung a:hover { color: var(--stempel); }
+  .anfrage-website #unterschied .aw-pruefung a:not(.btn):hover { color: var(--stempel); }
 }
 /* CRO cut: one proof, one calculator, three differentiators. */
 .anfrage-website .aw-projekte--fokus { grid-template-columns: minmax(0, 1fr); }
@@ -1641,7 +1641,7 @@
 }
 .anfrage-website .aw-buehne-nav button[aria-pressed="true"] {
   border-color:var(--stempel);
-  background:color-mix(in srgb,var(--stempel) 16%,transparent);
+  background:color-mix(in srgb, var(--marker) var(--hauch), transparent);
   color:var(--tinte);
 }
 
@@ -1663,7 +1663,7 @@
   --aw-seite2:color-mix(in srgb,var(--stempel) 46%,var(--papier));
 }
 .anfrage-website :is([data-aktiv="1"] .aw-schicht:nth-child(1),[data-aktiv="2"] .aw-schicht:nth-child(2),[data-aktiv="3"] .aw-schicht:nth-child(3),[data-aktiv="4"] .aw-schicht:nth-child(4),[data-aktiv="5"] .aw-schicht:nth-child(5)) .f {
-  background:color-mix(in srgb,var(--stempel) 17%,var(--papier));
+  background:color-mix(in srgb, var(--marker) var(--hauch), var(--papier));
   border-color:var(--stempel);
   box-shadow:0 0 calc(var(--a) * .3) color-mix(in srgb,var(--stempel) 50%,transparent);
 }
@@ -1750,7 +1750,7 @@
 @media (min-width:980px) {
   .anfrage-website #unterschied {
     background:
-      radial-gradient(60rem 34rem at 18% 46%,color-mix(in srgb,var(--stempel) 11%,transparent),transparent 70%),
+      radial-gradient(60rem 34rem at 18% 46%,color-mix(in srgb,var(--marker) 11%,transparent),transparent 70%),
       var(--papier);
   }
   .anfrage-website .aw-anatomie-raster {
@@ -1892,7 +1892,7 @@
 .anfrage-website .aw-erweiterungen-grid p { margin-top: var(--s1); font-size: var(--grad-klein); line-height: 1.6; color: var(--grau); }
 .anfrage-website .aw-bahn-kompakt { counter-reset: aw-phase; }
 .anfrage-website .aw-bahn-kompakt .phase { min-height: 104px; counter-increment: aw-phase; border-top: 2px solid var(--tinte); }
-.anfrage-website .aw-bahn-kompakt .phase .mono::before { content: "0" counter(aw-phase) " · "; color: var(--stempel); font-variant-numeric: tabular-nums; }
+.anfrage-website .aw-bahn-kompakt .phase .mono::before { content: "0" counter(aw-phase) " · "; color: inherit; font-variant-numeric: tabular-nums; }
 .anfrage-website .aw-bahn-kompakt .phase:nth-child(2) { background: var(--zone); border-top-color: var(--stempel); }
 .anfrage-website .aw-zeit-komponenten { margin-top: var(--s3); }
 .anfrage-website .aw-zeit-komponenten .aw-zeit-details { margin: 0; padding: 0 0 var(--s3); border-bottom: 0; }
@@ -1946,7 +1946,7 @@
 .anfrage-website .groessen button { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: var(--s1); min-width: 0; min-height: 44px; padding: var(--s2); background: var(--papier); color: var(--tinte); border: 1px solid var(--haar); border-radius: var(--r1); cursor: pointer; transition: border-color var(--t-mikro) var(--ease-aus), background-color var(--t-mikro) var(--ease-aus), transform var(--t-mikro) var(--ease-aus), box-shadow var(--t-mikro) var(--ease-aus); }
 .anfrage-website .aw-szenario-kopf { display: flex; flex-direction:column; align-items:flex-start; gap: var(--s0); width: 100%; }
 .anfrage-website .aw-szenario-titel { font-size: var(--grad-text); font-weight: 600; }
-.anfrage-website .aw-szenario-tag { font: 500 var(--mono-s)/1.1 var(--mono); letter-spacing: .06em; text-transform: uppercase; font-style: normal; color: var(--stempel); border: 1px solid color-mix(in srgb, var(--stempel) 40%, transparent); background: color-mix(in srgb, var(--stempel) 8%, var(--papier)); padding: 3px 6px; border-radius: var(--r1); }
+.anfrage-website .aw-szenario-tag { font: 500 var(--mono-s)/1.1 var(--mono); letter-spacing: .06em; text-transform: uppercase; font-style: normal; color: var(--stempel); border: 1px solid color-mix(in srgb, var(--stempel) 40%, transparent); background: color-mix(in srgb, var(--marker) var(--hauch), var(--papier)); padding: 3px 6px; border-radius: var(--r1); }
 .anfrage-website .aw-szenario-bars { display: flex; align-items: center; gap: 3px; width: 100%; }
 .anfrage-website .aw-szenario-bars i { display: block; height: 5px; border-radius: var(--r1); transition: background-color var(--t-mikro) var(--ease-weich); }
 .anfrage-website .aw-szenario-bars .is-basis { flex: 1.4 1 0; max-width: 22px; background: var(--tinte); }
@@ -1956,7 +1956,7 @@
 .anfrage-website .groessen button small { font-size: var(--grad-klein); line-height: 1.4; color: var(--grau); flex: 1; }
 .anfrage-website .groessen button b { font: 600 var(--grad-text) var(--serif); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .anfrage-website .groessen button:active { transform: scale(0.985); }
-.anfrage-website .groessen button[aria-pressed="true"] { background: color-mix(in srgb, var(--stempel) 5%, var(--papier)); border-color: var(--stempel); box-shadow: inset 0 0 0 1px var(--stempel); }
+.anfrage-website .groessen button[aria-pressed="true"] { background: color-mix(in srgb, var(--marker) var(--hauch), var(--papier)); border-color: var(--stempel); box-shadow: inset 0 0 0 1px var(--stempel); }
 .anfrage-website .groessen button[aria-pressed="true"] .aw-szenario-bars::after {
   content:"✓";
   margin-left:auto;
@@ -1967,7 +1967,7 @@
 .anfrage-website .aw-seitentypen { display: grid; margin-top: var(--s2); overflow: hidden; border: 1px solid var(--haar); border-radius: var(--r1); background: var(--papier); }
 .anfrage-website .aw-seitentypen .aw-seitenzeile { margin-top: 0; padding: var(--s2); transition: background-color var(--t-mikro) var(--ease-weich); }
 .anfrage-website .aw-seitentypen .aw-seitenzeile + .aw-seitenzeile { border-top: 1px solid var(--haar); }
-.anfrage-website .aw-seitentypen .aw-seitenzeile.ist-aktiv { background: color-mix(in srgb, var(--stempel) 3%, var(--papier)); }
+.anfrage-website .aw-seitentypen .aw-seitenzeile.ist-aktiv { background: color-mix(in srgb, var(--marker) var(--hauch), var(--papier)); }
 .anfrage-website .aw-seitentypen .aw-seitenzeile p { min-width: min(100%, 18rem); }
 .anfrage-website .aw-seitenzeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); margin-top: var(--s2); }
 .anfrage-website .aw-seitenzeile p { font-size: var(--grad-klein); font-weight: 600; }
@@ -2004,7 +2004,7 @@
 .anfrage-website .aw-unsicher a { color: inherit; font-weight: 600; text-decoration: underline; overflow-wrap: anywhere; }
 .anfrage-website .aw-extras { display: grid; gap: var(--s1); }
 .anfrage-website .aw-option { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: start; gap: var(--s1); padding: var(--s2); border: 1px solid var(--haar); border-radius: var(--r1); cursor: pointer; transition: background-color var(--t-mikro) var(--ease-aus), border-color var(--t-mikro) var(--ease-aus); }
-.anfrage-website .aw-option:has(input:checked) { border-color: var(--stempel); background: color-mix(in srgb, var(--stempel) 5%, var(--papier)); }
+.anfrage-website .aw-option:has(input:checked) { border-color: var(--stempel); background: color-mix(in srgb, var(--marker) var(--hauch), var(--papier)); }
 .anfrage-website .aw-option:focus-within { outline: 2px solid var(--stempel); outline-offset: 3px; }
 .anfrage-website .aw-option input { margin: var(--s0) 0 0; width: 20px; height: 20px; accent-color: var(--stempel); cursor: pointer; }
 .anfrage-website .aw-option-inhalt strong, .anfrage-website .aw-option-inhalt small { display: block; }
@@ -2029,7 +2029,7 @@
 .anfrage-website .aw-extras-panel summary::after { content: "+"; font: var(--grad-text) var(--mono); color: var(--stempel); }
 .anfrage-website .aw-extras-panel[open] > summary::after { content: "−"; transform: none; }
 .anfrage-website .aw-extras-count { margin-left: auto; font-size: var(--grad-klein); color: var(--grau); }
-.anfrage-website .aw-extras-count.ist-gewaehlt { padding: 3px 8px; border: 1px solid color-mix(in srgb, var(--stempel) 40%, transparent); border-radius: var(--r1); background: color-mix(in srgb, var(--stempel) 8%, var(--papier)); color: var(--stempel); font-family: var(--mono); font-size: var(--mono-s); }
+.anfrage-website .aw-extras-count.ist-gewaehlt { padding: 3px 8px; border: 1px solid color-mix(in srgb, var(--stempel) 40%, transparent); border-radius: var(--r1); background: color-mix(in srgb, var(--marker) var(--hauch), var(--papier)); color: var(--stempel); font-family: var(--mono); font-size: var(--mono-s); }
 .anfrage-website .aw-extras-panel .aw-feld { border: 0; padding-top: 0; }
 .anfrage-website .aw-zusammenfassung {
   position: sticky;
@@ -2059,10 +2059,10 @@
 .anfrage-website .aw-bauplan-seiten { display: flex; flex-wrap: wrap; gap: 4px; }
 .anfrage-website .aw-bp-tile { font: 500 var(--mono-s)/1.2 var(--mono); padding: 3px 7px; border-radius: var(--r1); border: 1px solid var(--haar); background: var(--papier); color: var(--tinte); }
 .anfrage-website .aw-bp-tile--basis { background: var(--tinte); border-color: var(--tinte); color: var(--papier); font-weight: 600; }
-.anfrage-website .aw-bp-tile--leistung { border-color: color-mix(in srgb, var(--stempel) 55%, var(--haar)); color: var(--stempel); background: color-mix(in srgb, var(--stempel) 7%, var(--papier)); }
+.anfrage-website .aw-bp-tile--leistung { border-color: color-mix(in srgb, var(--stempel) 55%, var(--haar)); color: var(--stempel); background: color-mix(in srgb, var(--marker) var(--hauch), var(--papier)); }
 .anfrage-website .aw-bauplan-module { display: flex; flex-wrap: wrap; gap: 4px; padding-top: var(--s0); border-top: 1px dashed var(--haar); }
 .anfrage-website .aw-bp-mod { font: 500 var(--mono-s)/1.1 var(--mono); padding: 2px 6px; border-radius: var(--r1); color: var(--grau); background: var(--zone2); }
-.anfrage-website .aw-bp-mod.is-aktiv { color: var(--stempel); background: color-mix(in srgb, var(--stempel) 11%, var(--papier)); }
+.anfrage-website .aw-bp-mod.is-aktiv { color: var(--stempel); background: color-mix(in srgb, var(--marker) var(--hauch), var(--papier)); }
 .anfrage-website .aw-preispositionen { margin: var(--s1) 0 0; font-size: var(--grad-klein); }
 .anfrage-website .aw-preispositionen > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s1); padding-block: var(--s0); }
 .anfrage-website .aw-preispositionen dd { margin: 0; flex-shrink: 0; font-family: var(--mono); }
@@ -2071,7 +2071,7 @@
 .anfrage-website .summe .gesamt small { font: var(--grad-klein) var(--mono); color: var(--grau); }
 .anfrage-website .aw-preis-delta { font: 600 var(--mono-m)/1 var(--mono); padding: 3px 7px; border-radius: var(--r1); opacity: 0; transform: translateY(3px); transition: opacity var(--t-norm) var(--ease-weich), transform var(--t-norm) var(--ease-aus); pointer-events: none; }
 .anfrage-website .aw-preis-delta.is-sichtbar { opacity: 1; transform: none; }
-.anfrage-website .aw-preis-delta.is-plus { color: var(--stempel); background: color-mix(in srgb, var(--stempel) 12%, var(--papier)); }
+.anfrage-website .aw-preis-delta.is-plus { color: var(--stempel); background: color-mix(in srgb, var(--marker) var(--hauch), var(--papier)); }
 .anfrage-website .aw-preis-delta.is-minus { color: var(--tinte); background: var(--zone2); }
 .anfrage-website .rechnung { display: none; }
 .anfrage-website .aw-angebot-hinweis { font-size: var(--grad-klein); color: var(--stempel); line-height: 1.5; }
@@ -2250,7 +2250,7 @@
 .anfrage-website .aw-option input:checked { background:var(--stempel); border-color:var(--stempel); }
 .anfrage-website .aw-option input:checked::before { transform:scale(1); }
 .anfrage-website .aw-option input:focus-visible { outline:2px solid var(--tinte); outline-offset:3px; }
-.anfrage-website .aw-option:has(input:checked) { background:color-mix(in srgb,var(--stempel) 5%,var(--papier)); border-color:var(--stempel); box-shadow:inset 0 0 0 1px var(--stempel); }
+.anfrage-website .aw-option:has(input:checked) { background:color-mix(in srgb, var(--marker) var(--hauch), var(--papier)); border-color:var(--stempel); box-shadow:inset 0 0 0 1px var(--stempel); }
 @media (forced-colors:active) {
   .anfrage-website .aw-option input { appearance:auto; }
   .anfrage-website .aw-option input::before { display:none; }

@@ -252,7 +252,7 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 
 .ga4-page .ga4-m-step[data-tone="warn"] {
   border-top-color: var(--grau);
-  background: color-mix(in srgb, var(--stempel) 10%, var(--zone));
+  background: color-mix(in srgb, var(--marker) var(--hauch), var(--zone));
 }
 
 .ga4-page .ga4-m-step[data-tone="muted"] {
@@ -1002,9 +1002,9 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
 
 @media (hover: hover) and (pointer: fine) {
   .ga4-page .ga4-qa-btn:hover {
-    background: var(--stempel);
-    border-color: var(--stempel);
-    color: var(--papier);
+    background: var(--aktion-hover);
+    border-color: var(--aktion);
+    color: var(--aktion-hover-text);
   }
 }
 

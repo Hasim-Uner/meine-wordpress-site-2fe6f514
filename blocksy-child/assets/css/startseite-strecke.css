@@ -13,7 +13,7 @@
    --serif-display fuer Ueberschriften, --serif fuer Text, --mono nur fuer
    Zahlen, Labels und das Protokoll.
 
-   Orange (--stempel) steht ausschliesslich fuer Messwerte und den
+   Der Stempel (--stempel) steht ausschliesslich fuer Messwerte und den
    primaeren Button. Der Fokusring ist deshalb hier --tinte statt
    --stempel; Kopf- und Fussleiste behalten ihren.
 
@@ -55,7 +55,7 @@
   }
 }
 
-/* Fokus: sichtbar, aber nicht orange. Auf der Tafel kehrt --tinte sich
+/* Fokus: sichtbar in Tinte. Auf der Tafel kehrt --tinte sich
    ueber die lokalen Tokens von selbst um. */
 .doku.st :focus-visible {
   outline: 2px solid var(--tinte);
@@ -317,8 +317,8 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .st .st-angebot__wege .st-link--stark:hover {
-    background: var(--tinte);
-    color: var(--papier);
+    background: var(--aktion-hover);
+    color: var(--aktion-hover-text);
   }
 }
 
@@ -505,7 +505,7 @@
 
 .st .st-tafel {
   padding: clamp(1.5rem, 5vw, 3.5rem);
-  background-image: radial-gradient(60% 75% at 92% 0%, color-mix(in srgb, var(--stempel) 20%, transparent), transparent 70%);
+  background-image: radial-gradient(60% 75% at 92% 0%, color-mix(in srgb, var(--marker) 20%, transparent), transparent 70%);
 }
 
 /* Auf der Tafel eine Stufe groesser als die uebrigen H2, aber unter der
@@ -1364,7 +1364,7 @@
   inset-inline: calc(50% - 50vw);
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(45% 45% at 78% 72%, color-mix(in srgb, var(--stempel) 10%, transparent), transparent 70%), linear-gradient(color-mix(in srgb, var(--tinte) 5.5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--tinte) 5.5%, transparent) 1px, transparent 1px);
+  background-image: radial-gradient(45% 45% at 78% 72%, color-mix(in srgb, var(--marker) 10%, transparent), transparent 70%), linear-gradient(color-mix(in srgb, var(--tinte) 5.5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--tinte) 5.5%, transparent) 1px, transparent 1px);
   background-size: auto, 56px 56px, 56px 56px;
   mask-image: radial-gradient(120% 90% at 35% 40%, currentColor 35%, transparent 85%);
 }
@@ -2199,7 +2199,7 @@
 
 .st[data-st-home] .st-messtafel {
   border-color: color-mix(in srgb, var(--stempel) 28%, var(--haar));
-  background-image: radial-gradient(60% 70% at 92% 0%, color-mix(in srgb, var(--stempel) 16%, transparent), transparent 70%);
+  background-image: radial-gradient(60% 70% at 92% 0%, color-mix(in srgb, var(--marker) 16%, transparent), transparent 70%);
   box-shadow: 0 20px 44px -26px color-mix(in srgb, var(--papier) 45%, transparent);
 }
 
@@ -2366,7 +2366,7 @@
 
 .st[data-st-home] .st-station__detail > div:nth-child(2) {
   padding: var(--s2);
-  background: color-mix(in srgb, var(--stempel) 4%, var(--papier));
+  background: color-mix(in srgb, var(--marker) var(--hauch), var(--papier));
   border: 1px solid color-mix(in srgb, var(--stempel) 35%, var(--haar));
   border-left: 2px solid var(--stempel);
   border-radius: var(--r1);

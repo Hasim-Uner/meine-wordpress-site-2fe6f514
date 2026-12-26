@@ -34,7 +34,7 @@ Alle übrigen Konstanten und Prüfungen gelten unverändert (Abschnitt
   Knopf dort zurück (`.is-docked`). Beim Schließen kehrt der
   Fokus zum auslösenden Element zurück.
 - **Gestaltung:** ARGOS, neutrales Schwarz ohne Braunanteil (`.tafel--chat`),
-  dezente graue Konturen und Orange für Aktionen. Hochformat rechts unten,
+  dezente graue Konturen und Butter für Aktionen. Hochformat rechts unten,
   maximal 380 px breit, in der Unterhaltung maximal 600 px hoch. Die verfügbare
   Fensterhöhe, mobile Tastatur (VisualViewport), Safe Areas und die Sticky-CTA
   begrenzen Größe und Position. Verlauf beziehungsweise Begrüßung scrollen bei

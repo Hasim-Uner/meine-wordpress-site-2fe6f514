@@ -192,7 +192,7 @@ function hu_maybe_seed_wartung_kosten_article() : void {
 	$image_id = function_exists( 'hu_blog_pillar_ensure_featured_image' )
 		? (int) hu_blog_pillar_ensure_featured_image(
 			$post_id,
-			'assets/img/blog/wordpress-wartung-kosten-hero.png',
+			'assets/img/blog/wordpress-wartung-kosten-hero-butter.png',
 			$post_data['post_title'],
 			'Titelbild: ein Monatstest mit vier grünen Prüfpunkten für Updates, Backup und Erreichbarkeit, darunter zwei rote: Die Anfrage kommt nicht im Postfach an und wird nicht gezählt.'
 		)

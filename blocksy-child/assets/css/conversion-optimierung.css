@@ -14,7 +14,7 @@
    der Stationen hinter dem Formular mischt --stempel in --papier, statt
    einen Wert zu führen; dunkle Flächen nutzen .tafel aus system.css.
 
-   Orange (--stempel) steht ausschließlich für Messwerte (7×, 22 €), die
+   Der Stempel (--stempel) steht ausschließlich für Messwerte (7×, 22 €), die
    Stationen hinter dem Formular samt Formularkante und den primären
    Button. Kennzeichnungen, Marginalien-Labels, Hover und Fokusring bleiben
    deshalb neutral (--grau, --tinte); die Kopf- und Fußleiste behalten
@@ -26,7 +26,7 @@
    Unterstützung steht alles einspaltig, vollständig und lesbar.
    ══════════════════════════════════════════════════════════════ */
 
-/* ══ Orange nur für Messwerte, Stationen hinten und den Button ═ */
+/* ══ Stempel nur für Messwerte, Stationen hinten und den Button ═ */
 
 .cro-offer-page :focus-visible {
   outline-color: var(--tinte);
@@ -316,14 +316,14 @@
 }
 
 .cro-offer-page .station.hinten {
-  background: color-mix(in srgb, var(--stempel) 7%, var(--papier));
+  background: color-mix(in srgb, var(--marker) var(--hauch), var(--papier));
 }
 
 .cro-offer-page .station.hinten .n { color: var(--stempel); }
 
 .cro-offer-page .station.hinten .station-icon {
   border-color: color-mix(in srgb, var(--stempel) 35%, var(--haar));
-  background: color-mix(in srgb, var(--stempel) 12%, var(--papier));
+  background: color-mix(in srgb, var(--marker) var(--hauch), var(--papier));
   color: var(--stempel);
 }
 

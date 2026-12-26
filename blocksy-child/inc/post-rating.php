@@ -231,7 +231,7 @@ function nexus_render_post_rating_metabox( $post ) {
 	echo '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-bottom:0.8rem;">';
 	echo '<div style="padding:8px 6px;border:1px solid #ddd;border-radius:8px;"><div style="font-size:11px;color:#666;text-transform:uppercase;letter-spacing:0.08em;">Hilfreich</div><div style="font-size:18px;font-weight:700;color:#1e7a3f;">' . esc_html( (string) $totals['yes'] ) . '</div></div>';
 	echo '<div style="padding:8px 6px;border:1px solid #ddd;border-radius:8px;"><div style="font-size:11px;color:#666;text-transform:uppercase;letter-spacing:0.08em;">Nicht</div><div style="font-size:18px;font-weight:700;color:#a83434;">' . esc_html( (string) $totals['no'] ) . '</div></div>';
-	echo '<div style="padding:8px 6px;border:1px solid #ddd;border-radius:8px;"><div style="font-size:11px;color:#666;text-transform:uppercase;letter-spacing:0.08em;">Ratio</div><div style="font-size:18px;font-weight:700;color:#b46a3c;">' . esc_html( (string) $totals['ratio'] ) . '%</div></div>';
+	echo '<div style="padding:8px 6px;border:1px solid #ddd;border-radius:8px;"><div style="font-size:11px;color:#666;text-transform:uppercase;letter-spacing:0.08em;">Ratio</div><div style="font-size:18px;font-weight:700;color:#171412;">' . esc_html( (string) $totals['ratio'] ) . '%</div></div>';
 	echo '</div>';
 
 	if ( empty( $entries ) ) {

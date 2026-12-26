@@ -245,7 +245,7 @@
 }
 
 .weg-linie__stand {
-  background: linear-gradient(var(--weg-glut) var(--weg-kopftafel, 0), var(--stempel) 0);
+  background: var(--weg-verlauf, var(--stempel));
   clip-path: inset(0 0 100% 0);
 }
 
@@ -265,7 +265,12 @@
 }
 
 .weg-linie__halt.ist-da { border-color: var(--stempel); }
-.weg-linie__halt.ist-aktiv { background: var(--stempel); transform: scale(1.25); }
+
+/* Ueber einer Tafel gelten die Tafelfarben (Klasse aus weg.js). */
+.weg-linie__halt.ist-dunkel { background: var(--weg-nacht); }
+.weg-linie :is(.weg-linie__halt, .weg-linie__ziel).ist-dunkel.ist-da { border-color: var(--marker); color: var(--marker); }
+
+.weg-linie__halt.ist-aktiv { background: var(--marker); transform: scale(1.25); }
 
 /* Der letzte Halt: Die Linie biegt nach rechts zur Anfrage ab. */
 .weg-linie__ziel {

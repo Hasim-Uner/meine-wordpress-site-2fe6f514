@@ -184,8 +184,9 @@
 
 .hu-buy a:focus-visible,
 .hu-buy summary:focus-visible {
-	outline: 0.18rem solid currentColor;
-	outline-offset: 0.3rem;
+	outline: 3px solid var(--weg-nacht);
+	outline-offset: 3px;
+	box-shadow: 0 0 0 3px var(--marker);
 	border-radius: var(--r1);
 }
 
@@ -272,9 +273,9 @@
 
 @media (hover: hover) and (pointer: fine) {
 	.hu-buy .hu-buy__button--primary:hover {
-		background: var(--grau);
-		border-color: var(--grau);
-		color: var(--papier);
+		background: var(--aktion-hover);
+		color: var(--aktion-hover-text);
+		border-color: var(--aktion);
 	}
 
 	.hu-buy .hu-buy__button--secondary:hover {
@@ -565,7 +566,7 @@
 	padding: 1.25rem;
 	border: 1px solid color-mix(in srgb, var(--stempel) 38%, transparent);
 	border-radius: var(--r1);
-	background: color-mix(in srgb, var(--stempel) 7%, transparent);
+	background: color-mix(in srgb, var(--marker) var(--hauch), transparent);
 }
 
 .hu-buy .hu-buy__equation span,
@@ -578,7 +579,7 @@
 }
 
 .hu-buy .hu-buy__equation b {
-	color: var(--geraet-stempel);
+	color: var(--tinte);
 }
 
 .hu-buy .hu-buy__equation strong {
@@ -1239,4 +1240,3 @@
 	font: inherit;
 	color: var(--tinte);
 }
-.hu-buy .hu-buy__band--hero :focus-visible { outline: 3px solid var(--stempel); outline-offset: 3px; }

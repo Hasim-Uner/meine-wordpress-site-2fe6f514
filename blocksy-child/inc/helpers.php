@@ -149,7 +149,7 @@ function nexus_get_public_primary_term() {
  *
  * ↗ (U+2197) has Emoji_Presentation fallbacks in the system font stacks of
  * macOS and iOS: statt eines Pfeils erscheint ein blau-weisser Kasten, im
- * orangenen Header-CTA besonders auffaellig. Ein Variation Selector wuerde das
+ * Header-CTA besonders auffaellig. Ein Variation Selector wuerde das
  * fuer die meisten, aber nicht fuer alle Kombinationen aus Schrift und
  * Systemversion loesen. Inline-SVG nimmt die Schrift ganz aus der Gleichung,
  * erbt currentColor und traegt damit Hover-, Fokus- und Theme-Zustaende

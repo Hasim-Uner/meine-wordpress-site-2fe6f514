@@ -101,8 +101,8 @@ body {
 
 @media (hover: hover) and (pointer: fine) {
   .hu-sticky-cta__primary:hover {
-	  background: var(--tinte);
-	  color: var(--papier);
+	  background: var(--aktion-hover);
+	  color: var(--aktion-hover-text);
   }
 }
 

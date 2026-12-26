@@ -31,9 +31,9 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 3px;
-  color: #ffb020;
-  background: rgba(255, 176, 32, 0.08);
-  border: 1px solid rgba(255, 176, 32, 0.2);
+  color: #f3df8b;
+  background: rgba(243, 223, 139, 0.08);
+  border: 1px solid rgba(243, 223, 139, 0.2);
   padding: 4px 14px;
   border-radius: 100px;
   margin-bottom: 0.75rem;
@@ -301,7 +301,7 @@
 /* ─── REVENUE GAP ────────────────────────────────────────── */
 .result-revenue {
   background: linear-gradient(145deg, #0e0e0e, #050505);
-  border: 1px solid rgba(255, 176, 32, 0.15);
+  border: 1px solid rgba(243, 223, 139, 0.15);
   border-radius: 16px;
   padding: 1.5rem;
   margin-bottom: 2rem;
@@ -312,7 +312,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: #ffb020;
+  color: #f3df8b;
   margin-bottom: 1rem;
 }
 
@@ -344,7 +344,7 @@
 
 .result-revenue-divider {
   height: 1px;
-  background: rgba(255, 176, 32, 0.1);
+  background: rgba(243, 223, 139, 0.1);
   margin: 1rem 0;
 }
 
@@ -374,7 +374,7 @@
   font-family: var(--nx-font, 'Figtree', sans-serif);
   font-size: clamp(1.4rem, 3vw, 1.8rem);
   font-weight: 900;
-  color: #ffb020;
+  color: #f3df8b;
 }
 
 .rev-amount-year {
@@ -412,8 +412,8 @@
 .result-cta {
   text-align: center;
   padding: 2rem;
-  background: rgba(255, 176, 32, 0.04);
-  border: 1px solid rgba(255, 176, 32, 0.12);
+  background: rgba(243, 223, 139, 0.04);
+  border: 1px solid rgba(243, 223, 139, 0.12);
   border-radius: 16px;
   margin-bottom: 2rem;
 }
@@ -436,7 +436,7 @@
 
 .result-cta-btn {
   display: inline-block;
-  background: linear-gradient(135deg, #ffb020, #ff8a00);
+  background: linear-gradient(135deg, #f3df8b, #e3c966);
   color: #000 !important;
   font-weight: 900;
   font-size: 1rem;
@@ -452,7 +452,7 @@
 
 .result-cta-btn:hover {
   transform: scale(1.02);
-  box-shadow: 0 8px 30px rgba(255, 176, 32, 0.25);
+  box-shadow: 0 8px 30px rgba(243, 223, 139, 0.25);
 }
 
 .result-cta-sub {
@@ -500,13 +500,13 @@
 }
 
 .email-capture-input:focus {
-  border-color: rgba(255, 176, 32, 0.4);
+  border-color: rgba(243, 223, 139, 0.4);
 }
 
 .email-capture-input::placeholder { color: #475569; }
 
 .email-capture-btn {
-  background: linear-gradient(135deg, #ffb020, #ff8a00);
+  background: linear-gradient(135deg, #f3df8b, #e3c966);
   color: #000;
   font-weight: 800;
   font-size: 0.88rem;
@@ -583,7 +583,7 @@
 .loader-progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #ffb020, #ff8a00);
+  background: linear-gradient(90deg, #f3df8b, #e3c966);
   border-radius: 100px;
   transition: width 1s ease-out;
 }
@@ -642,7 +642,7 @@
 }
 
 .result-cta-alt a {
-  color: #ffb020;
+  color: #f3df8b;
   text-decoration: none;
   font-weight: 700;
   transition: color 0.2s;
@@ -658,7 +658,7 @@
   margin-top: 2.5rem;
   padding: 3rem 2rem;
   background: linear-gradient(145deg, #0e0e0e 0%, #050505 100%);
-  border: 1px solid rgba(255, 176, 32, 0.15);
+  border: 1px solid rgba(243, 223, 139, 0.15);
   border-radius: 24px;
   position: relative;
   overflow: hidden;
@@ -671,7 +671,7 @@
   left: 20%;
   right: 20%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #ffb020, transparent);
+  background: linear-gradient(90deg, transparent, #f3df8b, transparent);
   opacity: 0.5;
 }
 
@@ -686,9 +686,9 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 3px;
-  color: #ffb020;
-  background: rgba(255, 176, 32, 0.08);
-  border: 1px solid rgba(255, 176, 32, 0.2);
+  color: #f3df8b;
+  background: rgba(243, 223, 139, 0.08);
+  border: 1px solid rgba(243, 223, 139, 0.2);
   padding: 4px 14px;
   border-radius: 100px;
   margin-bottom: 1rem;
@@ -747,8 +747,8 @@
 }
 
 .deepdive-form-wrap .ff-el-form-control:focus {
-  border-color: rgba(255, 176, 32, 0.5) !important;
-  box-shadow: 0 0 0 3px rgba(255, 176, 32, 0.08) !important;
+  border-color: rgba(243, 223, 139, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(243, 223, 139, 0.08) !important;
 }
 
 .deepdive-form-wrap .ff-el-form-control::placeholder {
@@ -763,7 +763,7 @@
 .deepdive-form-wrap .ff_upload_btn,
 .deepdive-form-wrap .ff-btn-submit {
   width: 100% !important;
-  background: linear-gradient(135deg, #ffb020, #ff8a00) !important;
+  background: linear-gradient(135deg, #f3df8b, #e3c966) !important;
   color: #000 !important;
   font-weight: 900 !important;
   text-transform: uppercase !important;
@@ -778,7 +778,7 @@
 
 .deepdive-form-wrap .ff-btn-submit:hover {
   transform: scale(1.02);
-  box-shadow: 0 8px 30px rgba(255, 176, 32, 0.25);
+  box-shadow: 0 8px 30px rgba(243, 223, 139, 0.25);
 }
 
 /* Step Progress Bar in dark theme */
@@ -787,11 +787,11 @@
 }
 
 .deepdive-form-wrap .ff-el-progress-bar {
-  background: rgba(255, 176, 32, 0.2) !important;
+  background: rgba(243, 223, 139, 0.2) !important;
 }
 
 .deepdive-form-wrap .ff-el-progress-bar .ff-el-progress-fill {
-  background: linear-gradient(135deg, #ffb020, #ff8a00) !important;
+  background: linear-gradient(135deg, #f3df8b, #e3c966) !important;
 }
 
 .deepdive-form-wrap .ff-step-titles li {
@@ -800,7 +800,7 @@
 
 .deepdive-form-wrap .ff-step-titles li.ff_active,
 .deepdive-form-wrap .ff-step-titles li.ff_completed {
-  color: #ffb020 !important;
+  color: #f3df8b !important;
 }
 
 /* Section break text */
@@ -816,7 +816,7 @@
 /* Next/Prev buttons */
 .deepdive-form-wrap .ff-btn-next,
 .deepdive-form-wrap .step-nav .ff-btn {
-  background: linear-gradient(135deg, #ffb020, #ff8a00) !important;
+  background: linear-gradient(135deg, #f3df8b, #e3c966) !important;
   color: #000 !important;
   font-weight: 800 !important;
   border: none !important;
@@ -901,7 +901,7 @@
 
 .deepdive-form-wrap .ff-el-form-check:hover {
   background: rgba(255, 255, 255, 0.06) !important;
-  border-color: rgba(255, 176, 32, 0.25) !important;
+  border-color: rgba(243, 223, 139, 0.25) !important;
 }
 
 .deepdive-form-wrap .ff-el-form-check input[type="radio"],
@@ -931,8 +931,8 @@
 
 .deepdive-form-wrap .ff-el-form-check input[type="radio"]:checked,
 .deepdive-form-wrap .ff-el-form-check input[type="checkbox"]:checked {
-  border-color: #ffb020 !important;
-  background: #ffb020 !important;
+  border-color: #f3df8b !important;
+  background: #f3df8b !important;
 }
 
 .deepdive-form-wrap .ff-el-form-check input[type="radio"]:checked::after {
@@ -961,8 +961,8 @@
 
 /* Selected radio/checkbox row highlight */
 .deepdive-form-wrap .ff-el-form-check:has(input:checked) {
-  background: rgba(255, 176, 32, 0.06) !important;
-  border-color: rgba(255, 176, 32, 0.3) !important;
+  background: rgba(243, 223, 139, 0.06) !important;
+  border-color: rgba(243, 223, 139, 0.3) !important;
 }
 
 .deepdive-form-wrap .ff-el-form-check-label {
@@ -1009,7 +1009,7 @@
 .deepdive-form-wrap .ff-btn-next:hover,
 .deepdive-form-wrap .step-nav .ff-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(255, 176, 32, 0.2);
+  box-shadow: 0 6px 20px rgba(243, 223, 139, 0.2);
 }
 
 /* Prev button — hover state */
@@ -1046,7 +1046,7 @@
 }
 
 .deepdive-form-wrap .ff_t_c a {
-  color: #ffb020 !important;
+  color: #f3df8b !important;
   text-decoration: none !important;
 }
 
@@ -1159,7 +1159,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 1.6px;
-  color: #ffb020;
+  color: #f3df8b;
 }
 
 .finding-tone {
@@ -1223,7 +1223,7 @@
 
 .result-opportunity {
   background: linear-gradient(145deg, #0d0d0d, #050505);
-  border: 1px solid rgba(255, 176, 32, 0.18);
+  border: 1px solid rgba(243, 223, 139, 0.18);
   border-radius: 18px;
   padding: 1.5rem;
   margin-bottom: 2rem;
@@ -1337,8 +1337,8 @@
 
 .consultation-field input:focus,
 .consultation-field textarea:focus {
-  border-color: rgba(255, 176, 32, 0.5);
-  box-shadow: 0 0 0 3px rgba(255, 176, 32, 0.08);
+  border-color: rgba(243, 223, 139, 0.5);
+  box-shadow: 0 0 0 3px rgba(243, 223, 139, 0.08);
 }
 
 .consultation-field textarea {

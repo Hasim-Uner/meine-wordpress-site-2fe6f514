@@ -29,7 +29,7 @@
     height: 3px;
     width: 0;
     z-index: 1100;
-    background: linear-gradient(90deg, var(--hu-accent, #E08A3C) 0%, #F5A668 100%);
+    background: linear-gradient(90deg, var(--hu-accent, #f3df8b) 0%, #f8eab0 100%);
     box-shadow: 0 0 12px hsl(var(--accent-hsl) / 0.55);
     transition: width 100ms linear;
     pointer-events: none;
@@ -105,9 +105,10 @@
 .nexus-share-rail__btn:hover,
 .nexus-share-rail__btn:focus-visible {
     background: hsl(var(--accent-hsl) / 0.14);
-    color: var(--hu-accent, #E08A3C);
+    color: var(--hu-accent, #f3df8b);
     transform: translateY(-1px);
-    outline: none;
+    outline: 2px solid var(--stempel);
+    outline-offset: 2px;
 }
 
 .nexus-share-rail__btn svg {
@@ -145,10 +146,12 @@
 
 .nexus-back-to-top:hover,
 .nexus-back-to-top:focus-visible {
-    background: hsl(var(--accent-hsl) / 0.16);
-    color: var(--hu-accent, #E08A3C);
+    background: var(--marker);
+    color: var(--marker-tinte);
     transform: translateY(-2px);
-    outline: none;
+    outline: 2px solid var(--stempel);
+    outline-offset: 0;
+    box-shadow: 0 0 0 5px var(--marker);
 }
 
 .nexus-back-to-top svg {
@@ -194,7 +197,7 @@
     font-weight: 800;
     line-height: 0.9;
     letter-spacing: -0.05em;
-    color: var(--hu-accent, #E08A3C);
+    color: var(--hu-accent, #f3df8b);
     opacity: 0.10;
     pointer-events: none;
     z-index: 0;
@@ -256,7 +259,7 @@
     line-height: 0.85;
     font-weight: 800;
     margin: 6px 14px 0 0;
-    color: var(--hu-accent, #E08A3C);
+    color: var(--hu-accent, #f3df8b);
     letter-spacing: -0.04em;
 }
 
@@ -287,7 +290,7 @@
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.04em;
-    color: var(--hu-accent, #E08A3C);
+    color: var(--hu-accent, #f3df8b);
     opacity: 0.5;
 }
 
@@ -323,7 +326,7 @@
 .nexus-article-content blockquote.pull-quote {
     margin: 3rem 0;
     padding: 2.25rem 2.5rem;
-    border-left: 3px solid var(--hu-accent, #E08A3C);
+    border-left: 3px solid var(--hu-accent, #f3df8b);
     border-right: none;
     border-top: none;
     border-bottom: none;
@@ -348,7 +351,7 @@
     font-family: var(--font-display, 'Satoshi', sans-serif);
     font-size: 6rem;
     line-height: 1;
-    color: var(--hu-accent, #E08A3C);
+    color: var(--hu-accent, #f3df8b);
     opacity: 0.18;
     pointer-events: none;
 }
@@ -387,7 +390,7 @@
          <span class="comment"># comment</span>
          <span class="accent">Formula</span> = ...
        </div>
-       Inline color helpers: .accent (copper), .good, .bad,
+       Inline color helpers: .accent, .good, .bad,
        .warn, .comment.
 ------------------------------------------------------------- */
 .nexus-article-content .formula-block {
@@ -405,10 +408,10 @@
     text-shadow: none;
 }
 
-.nexus-article-content .formula-block .accent  { color: var(--hu-accent, #E08A3C); }
+.nexus-article-content .formula-block .accent  { color: var(--hu-accent, #f3df8b); }
 .nexus-article-content .formula-block .good    { color: var(--hu-good, #6BA17A); }
-.nexus-article-content .formula-block .bad     { color: var(--hu-bad,  #C7705F); }
-.nexus-article-content .formula-block .warn    { color: var(--hu-warn, #D9B25A); }
+.nexus-article-content .formula-block .bad     { color: var(--hu-bad,  #c4605c); }
+.nexus-article-content .formula-block .warn    { color: var(--hu-warn, #f3df8b); }
 .nexus-article-content .formula-block .comment { color: var(--hu-fg-4, #5C5A52); }
 
 /* -------------------------------------------------------------
@@ -440,7 +443,7 @@
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1;
-    color: var(--hu-accent, #E08A3C);
+    color: var(--hu-accent, #f3df8b);
     margin-bottom: 0.5rem;
 }
 
@@ -484,7 +487,7 @@
     font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--hu-accent, #E08A3C);
+    color: var(--hu-accent, #f3df8b);
     margin-bottom: 0.75rem;
 }
 
@@ -510,7 +513,7 @@
     align-items: center;
     gap: 8px;
     padding: 12px 22px;
-    background: var(--hu-accent, #E08A3C);
+    background: var(--hu-accent, #f3df8b);
     color: #1A0F05 !important;
     font-weight: 700;
     font-size: 0.9rem;
@@ -521,7 +524,7 @@
 
 .nexus-article-content .callout-cta:hover,
 .nexus-article-content .callout-cta:focus-visible {
-    background: #F09A4C;
+    background: #f8eab0;
     transform: translateY(-1px);
 }
 
@@ -568,7 +571,7 @@
 
 .nexus-article-content .comparison-row.header > div:nth-child(1) { color: var(--hu-fg-3, #8A8478); }
 .nexus-article-content .comparison-row.header > div:nth-child(2) {
-    color: var(--hu-bad, #C7705F);
+    color: var(--hu-bad, #c4605c);
     border-left: 1px solid var(--nx-border, #232A30);
 }
 .nexus-article-content .comparison-row.header > div:nth-child(3) {
@@ -645,7 +648,7 @@
     font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--hu-accent, #E08A3C);
+    color: var(--hu-accent, #f3df8b);
     margin-bottom: 0.5rem;
 }
 
@@ -688,7 +691,7 @@
     font-weight: 800;
     letter-spacing: -0.04em;
     line-height: 1;
-    color: var(--hu-accent, #E08A3C);
+    color: var(--hu-accent, #f3df8b);
 }
 
 .nexus-article-content .casestudy-stat-from {
@@ -713,7 +716,7 @@
     font-style: italic;
     letter-spacing: -0.01em;
     padding-left: 1.5rem;
-    border-left: 2px solid var(--hu-accent, #E08A3C);
+    border-left: 2px solid var(--hu-accent, #f3df8b);
     border-right: none;
     border-top: none;
     border-bottom: none;
@@ -730,7 +733,7 @@
 }
 
 /* -------------------------------------------------------------
-   15. Highlight marker — yellow/copper "marker" on key phrase
+   15. Highlight marker — Butter-Marker on key phrase
        Usage: <span class="highlight">key sentence</span>
 ------------------------------------------------------------- */
 .nexus-article-content .highlight {
@@ -800,7 +803,7 @@
 
 .nexus-article-content .faq-question:hover,
 .nexus-article-content .faq-question:focus-visible {
-    color: var(--hu-accent, #E08A3C);
+    color: var(--hu-accent, #f3df8b);
     outline: none;
 }
 
@@ -819,7 +822,7 @@
 }
 
 .nexus-article-content .faq-question:hover .faq-toggle {
-    border-color: var(--hu-accent, #E08A3C);
+    border-color: var(--hu-accent, #f3df8b);
     background: hsl(var(--accent-hsl) / 0.12);
 }
 
@@ -847,8 +850,8 @@
 }
 
 .nexus-article-content .faq-item.is-open .faq-toggle {
-    border-color: var(--hu-accent, #E08A3C);
-    color: var(--hu-accent, #E08A3C);
+    border-color: var(--hu-accent, #f3df8b);
+    color: var(--hu-accent, #f3df8b);
 }
 
 .nexus-article-content .faq-answer {
@@ -948,7 +951,7 @@
     margin-bottom: 12px;
 }
 
-.nexus-article-content .cover-pane.bad  .cover-pane-label { color: var(--hu-bad,  #C7705F); }
+.nexus-article-content .cover-pane.bad  .cover-pane-label { color: var(--hu-bad,  #c4605c); }
 .nexus-article-content .cover-pane.good .cover-pane-label { color: var(--hu-good, #6BA17A); }
 
 .nexus-article-content .cover-pane-title {
@@ -988,7 +991,7 @@
     flex-shrink: 0;
 }
 
-.nexus-article-content .cover-pane.bad  .cover-node .dot { background: var(--hu-bad, #C7705F); }
+.nexus-article-content .cover-pane.bad  .cover-node .dot { background: var(--hu-bad, #c4605c); }
 .nexus-article-content .cover-pane.good .cover-node .dot { background: var(--hu-good, #6BA17A); box-shadow: 0 0 6px hsl(140 25% 45% / 0.5); }
 
 .nexus-article-content .cover-node-meta {
@@ -1046,7 +1049,7 @@
     line-height: 1;
 }
 
-.nexus-article-content .cover-pane.bad  .cover-cpo-value { color: var(--hu-bad,  #C7705F); }
+.nexus-article-content .cover-pane.bad  .cover-cpo-value { color: var(--hu-bad,  #c4605c); }
 .nexus-article-content .cover-pane.good .cover-cpo-value { color: var(--hu-good, #6BA17A); }
 
 @media (max-width: 768px) {
@@ -1082,7 +1085,7 @@
     font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--hu-accent, #E08A3C);
+    color: var(--hu-accent, #f3df8b);
     margin-bottom: 0.75rem;
 }
 
@@ -1127,7 +1130,7 @@
 
 .nexus-rating__btn:hover,
 .nexus-rating__btn:focus-visible {
-    border-color: var(--hu-accent, #E08A3C);
+    border-color: var(--hu-accent, #f3df8b);
     background: hsl(var(--accent-hsl) / 0.1);
     color: var(--nx-text);
     transform: translateY(-1px);
@@ -1135,8 +1138,8 @@
 }
 
 .nexus-rating__btn.is-selected {
-    border-color: var(--hu-accent, #E08A3C);
-    background: var(--hu-accent, #E08A3C);
+    border-color: var(--hu-accent, #f3df8b);
+    background: var(--hu-accent, #f3df8b);
     color: #1A0F05;
 }
 
@@ -1171,7 +1174,7 @@
 
 .nexus-rating__feedback textarea:focus {
     outline: none;
-    border-color: var(--hu-accent, #E08A3C);
+    border-color: var(--hu-accent, #f3df8b);
     box-shadow: 0 0 0 3px hsl(var(--accent-hsl) / 0.2);
 }
 
@@ -1207,7 +1210,7 @@
     padding: 10px 22px;
     border-radius: 9999px;
     border: none;
-    background: linear-gradient(135deg, var(--hu-accent, #E08A3C) 0%, #F5A668 100%);
+    background: linear-gradient(135deg, var(--hu-accent, #f3df8b) 0%, #f8eab0 100%);
     color: #1A0F05;
     font-size: 0.9rem;
     font-weight: 700;
@@ -1240,7 +1243,7 @@
     display: none;
     margin-top: 1rem;
     font-size: 0.9rem;
-    color: var(--hu-bad, #C7705F);
+    color: var(--hu-bad, #c4605c);
 }
 
 .nexus-rating__error.is-shown { display: block; }
@@ -1265,7 +1268,7 @@
     width: 96px;
     height: 96px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--hu-accent, #E08A3C) 0%, var(--hu-accent-2, #C0701F) 100%);
+    background: linear-gradient(135deg, var(--hu-accent, #f3df8b) 0%, var(--hu-accent-2, #e3c966) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1341,8 +1344,8 @@
 
 .nexus-author-bio__link:hover,
 .nexus-author-bio__link:focus-visible {
-    border-color: var(--hu-accent, #E08A3C);
-    color: var(--hu-accent, #E08A3C);
+    border-color: var(--hu-accent, #f3df8b);
+    color: var(--hu-accent, #f3df8b);
     background: hsl(var(--accent-hsl) / 0.1);
     outline: none;
 }
@@ -1369,7 +1372,7 @@
 
 /* Improve list bullets in editor lists when not in a special block */
 .nexus-article-content > ul:not(.faq-list) > li::marker {
-    color: var(--hu-accent, #E08A3C);
+    color: var(--hu-accent, #f3df8b);
 }
 
 /* =============================================================
@@ -1386,11 +1389,11 @@
     --hu-fg-2: #C8C0B0;
     --hu-fg-3: #8A8478;
     --hu-fg-4: #5C5A52;
-    --hu-accent: #E08A3C;
-    --hu-accent-soft: rgba(224, 138, 60, 0.12);
+    --hu-accent: #f3df8b;
+    --hu-accent-soft: rgba(243, 223, 139, 0.12);
     --hu-good: #6BA17A;
-    --hu-warn: #D9B25A;
-    --hu-bad: #C7705F;
+    --hu-warn: #f3df8b;
+    --hu-bad: #c4605c;
 
     background: var(--hu-bg);
     color: var(--hu-fg);
@@ -1432,7 +1435,7 @@
 
 .nexus-article-hero--editorial .nexus-hero-category {
     color: var(--hu-accent);
-    border: 1px solid hsl(28 72% 56% / 0.42);
+    border: 1px solid hsl(48 81% 75% / 0.42);
     border-radius: 999px;
     padding: 6px 12px;
     line-height: 1;
@@ -1477,8 +1480,8 @@
 .nexus-article-hero--editorial .nexus-author-row img {
     width: 44px;
     height: 44px;
-    border-color: hsl(28 72% 56% / 0.32);
-    box-shadow: 0 0 0 4px hsl(28 72% 56% / 0.1);
+    border-color: hsl(48 81% 75% / 0.32);
+    box-shadow: 0 0 0 4px hsl(48 81% 75% / 0.1);
 }
 
 .nexus-article-cover {
@@ -1490,9 +1493,9 @@
     min-height: 0;
     aspect-ratio: 16 / 8.2;
     border-radius: 22px;
-    border-color: hsl(28 72% 56% / 0.18);
+    border-color: hsl(48 81% 75% / 0.18);
     background:
-        radial-gradient(ellipse 60% 90% at 82% 0%, hsl(28 72% 56% / 0.14), transparent 68%),
+        radial-gradient(ellipse 60% 90% at 82% 0%, hsl(48 81% 75% / 0.14), transparent 68%),
         linear-gradient(135deg, var(--hu-bg-2), hsl(216 16% 8%));
     box-shadow: 0 24px 70px hsl(30 25% 2% / 0.42);
 }
@@ -1538,10 +1541,10 @@
 }
 
 .nexus-article-context__link--primary {
-    background: linear-gradient(135deg, var(--hu-accent), #D97757);
+    background: var(--hu-accent);
     border-color: var(--hu-accent);
     color: #1A0F05 !important;
-    box-shadow: 0 10px 26px hsl(28 72% 56% / 0.28);
+    box-shadow: 0 10px 26px hsl(48 81% 75% / 0.28);
 }
 
 /* Anbieter-Variante: der Titel ist ein Satz, keine Schlagzeile — die
@@ -1554,7 +1557,7 @@
 }
 
 .nexus-article-context--provider .nexus-article-context__answer {
-    border-left-color: hsl(28 72% 56% / 0.45);
+    border-left-color: hsl(48 81% 75% / 0.45);
 }
 
 .nexus-article-context--provider .nexus-article-context__answer dt,
@@ -1583,7 +1586,7 @@
     background:
         linear-gradient(180deg, hsl(216 16% 8% / 0.92), hsl(216 16% 7% / 0.92)),
         var(--hu-bg-2);
-    border-color: hsl(28 72% 56% / 0.18);
+    border-color: hsl(48 81% 75% / 0.18);
     box-shadow: 0 18px 48px hsl(30 25% 2% / 0.28);
 }
 
@@ -1619,7 +1622,7 @@
     max-width: 860px;
     padding: 58px 64px;
     border-radius: 18px;
-    border-color: hsl(28 72% 56% / 0.14);
+    border-color: hsl(48 81% 75% / 0.14);
     background:
         linear-gradient(180deg, hsl(216 16% 8% / 0.98), hsl(216 16% 7% / 0.98)),
         var(--hu-bg-2);

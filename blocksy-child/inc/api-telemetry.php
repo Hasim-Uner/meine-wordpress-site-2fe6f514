@@ -197,7 +197,7 @@ function nexus_api_telemetry_admin_page() {
 							<td><?php echo esc_html( wp_date( 'Y-m-d H:i:s', $log['timestamp'] ) ); ?></td>
 							<td><code><?php echo esc_html( $log['route'] ); ?></code></td>
 							<td>
-								<span style="display:inline-block; padding:3px 8px; border-radius:3px; font-weight:bold; color:#fff; background: <?php echo $log['http_status'] >= 500 ? '#d63638' : '#e27730'; ?>;">
+								<span style="display:inline-block; padding:3px 8px; border-radius:3px; font-weight:bold; color:#fff; background: <?php echo $log['http_status'] >= 500 ? '#d63638' : '#171412'; ?>;">
 									<?php echo esc_html( $log['http_status'] ); ?>
 								</span>
 							</td>

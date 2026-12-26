@@ -201,8 +201,8 @@ function hu_get_brand_logo_url() {
 		}
 	}
 
-	$logo_path = get_stylesheet_directory() . '/assets/brand/hasim-uener-light-copper.svg';
-	$logo_url  = get_stylesheet_directory_uri() . '/assets/brand/hasim-uener-light-copper.svg';
+	$logo_path = get_stylesheet_directory() . '/assets/brand/hasim-uener-light.svg';
+	$logo_url  = get_stylesheet_directory_uri() . '/assets/brand/hasim-uener-light.svg';
 
 	if ( file_exists( $logo_path ) ) {
 		return (string) apply_filters( 'hu_brand_logo_url', add_query_arg( 'v', (string) filemtime( $logo_path ), $logo_url ) );
@@ -263,8 +263,8 @@ function hu_get_brand_favicon_assets() {
 	$assets   = [];
 
 	$variants = [
-		'light' => 'favicon-copper.svg',
-		'dark'  => 'favicon-dark.svg',
+		'icon'  => 'favicon-butter.svg',
+		'apple' => 'favicon-butter-180.png',
 	];
 
 	foreach ( $variants as $variant => $file_name ) {
@@ -299,44 +299,36 @@ function hu_output_brand_favicon_meta() {
 	$wp_favicons    = hu_get_wp_site_icon_assets();
 	$theme_favicons = hu_get_brand_favicon_assets();
 
-	if ( [] === $wp_favicons && [] === $theme_favicons ) {
-		return;
-	}
+	// Das Icon des Themes geht vor, das Website-Icon aus WordPress ist der Rueckfall.
+	$icon  = $theme_favicons['icon'] ?? $wp_favicons['icon'] ?? [];
+	$apple = $theme_favicons['apple'] ?? $wp_favicons['apple'] ?? [];
 
-	if ( ! empty( $wp_favicons['icon']['url'] ) ) :
+	if ( ! empty( $icon['url'] ) ) :
 		?>
-	<link rel="icon" type="<?php echo esc_attr( $wp_favicons['icon']['type'] ?? 'image/png' ); ?>" sizes="<?php echo esc_attr( $wp_favicons['icon']['sizes'] ?? '48x48' ); ?>" href="<?php echo esc_url( $wp_favicons['icon']['url'] ); ?>">
-	<link rel="shortcut icon" href="<?php echo esc_url( $wp_favicons['icon']['url'] ); ?>">
-		<?php
-	elseif ( ! empty( $theme_favicons['light']['url'] ) ) :
-		?>
-	<link rel="icon" type="<?php echo esc_attr( $theme_favicons['light']['type'] ?? 'image/svg+xml' ); ?>" sizes="any" href="<?php echo esc_url( $theme_favicons['light']['url'] ); ?>">
-	<link rel="shortcut icon" href="<?php echo esc_url( $theme_favicons['light']['url'] ); ?>">
+	<link rel="icon" type="<?php echo esc_attr( $icon['type'] ); ?>" sizes="<?php echo esc_attr( $icon['sizes'] ?? 'any' ); ?>" href="<?php echo esc_url( $icon['url'] ); ?>">
+	<link rel="shortcut icon" href="<?php echo esc_url( $icon['url'] ); ?>">
 		<?php
 	endif;
 
-	if ( ! empty( $wp_favicons['icon_large']['url'] ) ) :
+	if ( ! empty( $apple['url'] ) ) :
 		?>
-	<link rel="icon" type="<?php echo esc_attr( $wp_favicons['icon_large']['type'] ?? 'image/png' ); ?>" sizes="<?php echo esc_attr( $wp_favicons['icon_large']['sizes'] ?? '192x192' ); ?>" href="<?php echo esc_url( $wp_favicons['icon_large']['url'] ); ?>">
-		<?php
-	endif;
-
-	if ( ! empty( $wp_favicons['apple']['url'] ) ) :
-		?>
-	<link rel="apple-touch-icon" sizes="<?php echo esc_attr( $wp_favicons['apple']['sizes'] ?? '180x180' ); ?>" href="<?php echo esc_url( $wp_favicons['apple']['url'] ); ?>">
-		<?php
-	elseif ( ! empty( $theme_favicons['light']['url'] ) ) :
-		?>
-	<link rel="apple-touch-icon" href="<?php echo esc_url( $theme_favicons['light']['url'] ); ?>">
-		<?php
-	endif;
-
-	if ( empty( $wp_favicons['icon']['url'] ) && ! empty( $theme_favicons['dark']['url'] ) ) :
-		?>
-	<link rel="icon" type="<?php echo esc_attr( $theme_favicons['dark']['type'] ?? 'image/svg+xml' ); ?>" sizes="any" media="(prefers-color-scheme: dark)" href="<?php echo esc_url( $theme_favicons['dark']['url'] ); ?>">
+	<link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url( $apple['url'] ); ?>">
 		<?php
 	endif;
 }
+
+/**
+ * Serve the theme icon wherever WordPress asks for the site icon (Schema-Logo, Login, Einbettungen).
+ *
+ * @param string $url Uploaded site icon URL.
+ * @return string
+ */
+function hu_use_theme_site_icon( $url ) {
+	$icons = hu_get_brand_favicon_assets();
+
+	return '' !== (string) $url && ! empty( $icons['icon']['url'] ) ? $icons['icon']['url'] : $url;
+}
+add_filter( 'get_site_icon_url', 'hu_use_theme_site_icon' );
 
 add_action( 'wp_head', 'hu_output_brand_favicon_meta', 5 );
 add_action( 'admin_head', 'hu_output_brand_favicon_meta', 5 );

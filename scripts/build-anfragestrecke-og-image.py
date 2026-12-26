@@ -33,7 +33,7 @@ except ImportError:  # pragma: no cover
 
 WURZEL = pathlib.Path(__file__).resolve().parent.parent
 FONTS = WURZEL / "blocksy-child" / "fonts"
-ZIEL = WURZEL / "blocksy-child" / "assets" / "img" / "anfragestrecke-og.png"
+ZIEL = WURZEL / "blocksy-child" / "assets" / "img" / "anfragestrecke-butter-og.png"
 
 BREITE, HOEHE = 1200, 630
 
@@ -42,7 +42,8 @@ PAPIER = (255, 255, 255)
 TINTE = (23, 20, 18)
 GRAU = (91, 85, 77)
 MATT = (115, 107, 98)
-STEMPEL = (184, 66, 15)
+STEMPEL = TINTE
+MARKER = (243, 223, 139)
 HAAR = (222, 218, 211)
 
 # Werte aus canon/e3-proof-canon.php.
@@ -66,25 +67,14 @@ def entpacke(name: str, ordner: pathlib.Path) -> pathlib.Path:
 def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         ordner = pathlib.Path(tmp)
-        serif_pfad = entpacke("Newsreader-Variable-latin.woff2", ordner)
+        satoshi_pfad = entpacke("Satoshi-Medium.woff", ordner)
         mono500_pfad = entpacke("IBMPlexMono-500-latin.woff2", ordner)
         # Das s-Cedille in "Haşim" liegt im latin-ext-Schnitt. Ohne ihn
         # steht im Absender ein leeres Kaestchen.
         mono_ext_pfad = entpacke("IBMPlexMono-500-latin-ext.woff2", ordner)
 
-        # Newsreader hat die Achsen in der Reihenfolge (Weight, Optical Size).
-        # Sie andersherum zu setzen ist kein Fehler, den Pillow meldet: die
-        # Werte werden stillschweigend in die jeweilige Achse geklemmt, und
-        # heraus kommt eine Haarlinie in Displaygroesse.
-        def serif(groesse: int, gewicht: int = 400, optisch: int | None = None):
-            schrift = ImageFont.truetype(str(serif_pfad), groesse)
-            if optisch is None:
-                optisch = min(48, max(8, round(groesse * 0.62)))
-            try:
-                schrift.set_variation_by_axes([gewicht, optisch])
-            except Exception:  # noqa: BLE001 - statische Fallback-Instanz
-                pass
-            return schrift
+        def satoshi(groesse: int):
+            return ImageFont.truetype(str(satoshi_pfad), groesse)
 
         def mono(groesse: int):
             return ImageFont.truetype(str(mono500_pfad), groesse)
@@ -152,14 +142,14 @@ def main() -> None:
         zeichne.line([(rand, 142), (BREITE - rand, 142)], fill=TINTE, width=1)
 
         # Schlagzeile
-        zeichne.text((rand, 186), "Anfragen, die auf", font=serif(74, 400), fill=TINTE)
-        zeichne.text((rand, 272), "Ihrer Domain entstehen.", font=serif(74, 400), fill=TINTE)
+        zeichne.text((rand, 186), "Anfragen, die auf", font=satoshi(74), fill=TINTE)
+        zeichne.text((rand, 272), "Ihrer Domain entstehen.", font=satoshi(74), fill=TINTE)
 
         # Unterzeile
         zeichne.text(
             (rand, 382),
             "Eigenes Anfragesystem statt gekaufter Portal-Leads.",
-            font=serif(30, 400),
+            font=satoshi(30),
             fill=GRAU,
         )
 
@@ -173,7 +163,7 @@ def main() -> None:
         )
 
         gross = mono(52)
-        klein = serif(26, 400)
+        klein = satoshi(26)
 
         y_wert = 516
         x = rand
@@ -181,7 +171,9 @@ def main() -> None:
         x += zeichne.textlength(CPL_VORHER, font=gross) + 30
         pfeil_nach_rechts(zeichne, x, y_wert + 36, 44, STEMPEL)
         x += 44 + 30
-        zeichne.text((x, y_wert), CPL_NACHHER, font=gross, fill=STEMPEL)
+        band = zeichne.textlength(CPL_NACHHER, font=gross)
+        zeichne.rectangle([x - 8, y_wert + 6, x + band + 8, y_wert + 62], fill=MARKER)
+        zeichne.text((x, y_wert), CPL_NACHHER, font=gross, fill=TINTE)
         x += zeichne.textlength(CPL_NACHHER, font=gross) + 26
         zeichne.text((x, y_wert + 24), "je qualifizierter Anfrage", font=klein, fill=GRAU)
 

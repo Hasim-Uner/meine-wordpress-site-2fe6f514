@@ -197,7 +197,7 @@
 	padding: 0.15rem var(--s1);
 	border: 1px solid color-mix(in srgb, var(--stempel) 35%, transparent);
 	border-radius: var(--r1);
-	background: color-mix(in srgb, var(--stempel) 10%, var(--papier));
+	background: color-mix(in srgb, var(--marker) var(--hauch), var(--papier));
 	font-family: var(--mono);
 	font-size: var(--mono-l);
 	font-weight: 500;

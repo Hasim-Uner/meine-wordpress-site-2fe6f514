@@ -18,6 +18,13 @@
 
 /* ── Dokumentfläche ─────────────────────────────────────────── */
 
+.single-post {
+	--accent: var(--stempel);
+	--accent-hsl: 24 12% 8%;
+	--nx-accent-text: var(--stempel);
+	--nx-accent-text-hover: var(--stempel);
+}
+
 .nexus-article-reader-header ~ .nexus-single-container {
 	inline-size: 100%;
 	min-block-size: 100vh;
@@ -64,6 +71,8 @@
 }
 
 .nexus-article-reader-header ~ .nexus-share-rail .nexus-share-rail__btn:focus-visible {
+	outline: 2px solid var(--stempel);
+	outline-offset: 2px;
 	border-color: var(--haar);
 	background: var(--zone);
 	color: var(--stempel);
@@ -73,8 +82,8 @@
 @media (hover: hover) and (pointer: fine) {
   .nexus-article-reader-header ~ .nexus-share-rail .nexus-share-rail__btn:hover {
 	  border-color: var(--haar);
-	  background: var(--zone);
-	  color: var(--stempel);
+	  background: var(--marker);
+	  color: var(--marker-tinte);
 	  transform: none;
   }
 }
@@ -88,15 +97,18 @@
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-back-to-top:focus-visible {
-	background: var(--zone);
-	color: var(--stempel);
+	outline: 2px solid var(--stempel);
+	outline-offset: 0;
+	box-shadow: 0 0 0 5px var(--marker);
+	background: var(--marker);
+	color: var(--marker-tinte);
 	transform: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .nexus-article-reader-header ~ .nexus-single-container .nexus-back-to-top:hover {
-	  background: var(--zone);
-	  color: var(--stempel);
+	  background: var(--marker);
+	  color: var(--marker-tinte);
 	  transform: none;
   }
 }
@@ -359,8 +371,8 @@
 @media (hover: hover) and (pointer: fine) {
   .nexus-article-reader-header ~ .nexus-single-container .nexus-article-context__link:hover {
 	  border-color: var(--stempel);
-	  background: var(--zone);
-	  color: var(--stempel);
+	  background: var(--marker);
+	  color: var(--marker-tinte);
 	  transform: none;
   }
 }
@@ -573,6 +585,11 @@
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-content li + li {
 	margin-top: var(--s1);
+}
+
+.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content summary:focus-visible {
+	outline: 2px solid var(--stempel);
+	outline-offset: 2px;
 }
 
 .nexus-article-reader-header ~ .nexus-single-container .nexus-article-content li::marker {
@@ -856,9 +873,9 @@
 
 @media (hover: hover) and (pointer: fine) {
 	.nexus-article-reader-header ~ .nexus-single-container .nexus-article-content .agency-outsourcing-cta .callout-cta:hover {
-		border-color: var(--stempel);
-		background: var(--stempel);
-		color: var(--papier);
+		border-color: var(--aktion);
+		background: var(--aktion-hover);
+		color: var(--aktion-hover-text);
 	}
 }
 
