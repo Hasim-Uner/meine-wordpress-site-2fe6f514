@@ -5,7 +5,7 @@ Fachartikel `/agentic-coding/` auf den Artikel-Bausteinen, entstanden am
 
 | Datei | Stand im Repo |
 |---|---|
-| `titelbild.html`, `render-titelbild.cjs` | Quelle des Titelbilds. `node docs/briefings/blog-agentic-coding/render-titelbild.cjs` schreibt `blocksy-child/assets/img/blog/agentic-coding-hero.png` (2400 × 1260, Farben aus `.tafel`, Schriften aus `blocksy-child/fonts/`) |
+| `titelbild.html`, `render-titelbild.cjs` | Quelle des Titelbilds. `node docs/briefings/blog-agentic-coding/render-titelbild.cjs` schreibt `blocksy-child/assets/img/blog/agentic-coding-hero-butter.png` (2400 × 1260, Farben aus `.tafel`, Schriften aus `blocksy-child/fonts/`) |
 | Artikel | `blocksy-child/assets/content/blog/agentic-coding.html`, Seed in `blocksy-child/inc/article-agentic-coding.php` |
 | Abb. 1 | `blocksy-child/template-parts/editorial/abb-agent-schleife.php` |
 

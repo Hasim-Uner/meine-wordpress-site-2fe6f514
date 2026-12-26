@@ -1,0 +1,103 @@
+/* Seite nicht gefunden: nur das Delta zu system.css. */
+
+.nexus-404 .blatt {
+  padding-block: var(--s5) var(--s6);
+}
+
+.nexus-404 .nexus-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s1);
+  margin: 0 0 var(--s4);
+  padding: 0;
+  list-style: none;
+  color: var(--grau);
+  font-size: var(--grad-klein);
+}
+
+.nexus-404 .nexus-breadcrumb a {
+  padding-block: 4px;
+}
+
+.doku .nexus-404__marke {
+  display: inline-block;
+  padding: 0.3em 0.6em;
+  background: var(--marker);
+  color: var(--marker-tinte);
+  font-size: var(--mono-l);
+}
+
+.doku .nexus-404__title {
+  margin: var(--s2) 0;
+  font-size: var(--grad-h1);
+}
+
+.doku .nexus-404__text {
+  max-width: 38em;
+  color: var(--grau);
+}
+
+.nexus-404__search {
+  max-width: 34rem;
+  margin-top: var(--s4);
+}
+
+.nexus-404__search label {
+  display: block;
+  margin-bottom: var(--s1);
+  font-weight: 500;
+}
+
+.nexus-404__suchzeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+}
+
+.nexus-404__suchzeile input[type="search"] {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 var(--s2);
+  background: var(--papier);
+  border: 1px solid var(--matt);
+  border-radius: var(--r1);
+  color: var(--tinte);
+  font: inherit;
+}
+
+.doku .nexus-404__links h2 {
+  margin: var(--s5) 0 var(--s2);
+}
+
+.nexus-404__link-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0 var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nexus-404__link-list a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: var(--s1);
+  border-bottom: 1px solid var(--haar);
+  color: var(--tinte);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .doku .nexus-404__suchzeile .tun:hover {
+    background: var(--aktion-hover);
+    color: var(--aktion-hover-text);
+  }
+
+  .doku .nexus-404__link-list a:hover {
+    background: var(--marker);
+    color: var(--marker-tinte);
+  }
+}

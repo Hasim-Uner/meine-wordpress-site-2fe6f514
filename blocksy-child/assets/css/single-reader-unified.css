@@ -51,8 +51,8 @@
 	--checkfox-line: var(--haar);
 	--checkfox-text: var(--tinte);
 	--checkfox-muted: var(--grau);
-	--checkfox-copper: var(--stempel);
-	--checkfox-copper-light: var(--stempel);
+	--checkfox-akzent: var(--stempel);
+	--checkfox-akzent-hell: var(--stempel);
 }
 
 .single-post .nexus-article-content--decision .hu-checkfox__hero,

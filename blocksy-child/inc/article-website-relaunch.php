@@ -312,7 +312,7 @@ function hu_maybe_seed_website_relaunch_article() : void {
 	$image_id = function_exists( 'hu_blog_pillar_ensure_featured_image' )
 		? (int) hu_blog_pillar_ensure_featured_image(
 			$post_id,
-			'assets/img/blog/website-relaunch-hero-v2.png',
+			'assets/img/blog/website-relaunch-hero-v2-butter.png',
 			'Website-Relaunch: Wann die neue Website wirklich besser ist',
 			'Titelbild: Wann die neue Website wirklich besser ist. Darunter zwei Bänder von der Suche bis zum Auftrag: An vier Übergängen kommt nachher jeweils ein Fünftel mehr weiter, am Ende rund doppelt so viele.'
 		)

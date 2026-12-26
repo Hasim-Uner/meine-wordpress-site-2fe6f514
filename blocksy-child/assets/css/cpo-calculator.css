@@ -41,7 +41,7 @@
 	padding: 12px 14px;
 	border: 1px dashed color-mix(in srgb, var(--stempel) 40%, transparent);
 	border-radius: var(--r0);
-	background: color-mix(in srgb, var(--stempel) 6%, transparent);
+	background: color-mix(in srgb, var(--marker) var(--hauch), transparent);
 }
 
 .hu-cpo-calculator__scenarios {
@@ -279,15 +279,15 @@
 	white-space: normal;
 }
 
-.hu-cpo-calculator__cta:focus {
-	background: var(--tinte);
-	color: var(--papier);
+.hu-cpo-calculator__cta:focus-visible {
+	outline: 2px solid var(--stempel);
+	outline-offset: 3px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .hu-cpo-calculator__cta:hover {
-	  background: var(--tinte);
-	  color: var(--papier);
+	  background: var(--aktion-hover);
+	  color: var(--aktion-hover-text);
   }
 }
 
@@ -323,6 +323,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .nexus-article-content.nexus-article-content .hu-cpo-calculator a.hu-cpo-calculator__cta:hover {
-	  color: var(--papier);
+	  background: var(--aktion-hover);
+	  color: var(--aktion-hover-text);
   }
 }

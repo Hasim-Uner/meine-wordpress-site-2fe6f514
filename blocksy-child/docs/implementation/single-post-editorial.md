@@ -10,7 +10,7 @@ This template turns every blog post (`single.php`) into a world-class editorial 
 
 | Element | Where it appears |
 |---|---|
-| Reading progress bar | Fixed top, 3px copper gradient |
+| Reading progress bar | Fixed top, 3px in der Akzentfarbe |
 | Sticky share rail (LinkedIn / X / Mail / Copy) | Fixed left, only ≥ 1280px |
 | Hero (Category · Date · Reading time · Title · Author) | `nexus-article-hero` |
 | Article context bridge | `nexus-article-context` (category-aware) |
@@ -59,7 +59,7 @@ Drop into the Gutenberg **Custom HTML** block (or via `wp_kses` allowed markup).
 
 ### Formula / code-style block
 
-Inline color helpers inside: `.accent` (copper), `.good`, `.bad`, `.warn`, `.comment`.
+Inline color helpers inside: `.accent`, `.good`, `.bad`, `.warn`, `.comment`.
 
 ```html
 <div class="formula-block"><span class="comment"># Cost per Order</span>

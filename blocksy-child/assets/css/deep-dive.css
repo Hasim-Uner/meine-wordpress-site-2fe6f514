@@ -36,9 +36,9 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 3px;
-  color: #ffb020;
-  background: rgba(255, 176, 32, 0.08);
-  border: 1px solid rgba(255, 176, 32, 0.2);
+  color: #f3df8b;
+  background: rgba(243, 223, 139, 0.08);
+  border: 1px solid rgba(243, 223, 139, 0.2);
   padding: 4px 14px;
   border-radius: 100px;
   margin-bottom: 1.25rem;
@@ -104,10 +104,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 176, 32, 0.1);
-  border: 1px solid rgba(255, 176, 32, 0.25);
+  background: rgba(243, 223, 139, 0.1);
+  border: 1px solid rgba(243, 223, 139, 0.25);
   border-radius: 50%;
-  color: #ffb020;
+  color: #f3df8b;
   font-weight: 800;
   font-size: 0.9rem;
 }
@@ -161,7 +161,7 @@
 }
 
 .deepdive-alt-link {
-  color: #ffb020;
+  color: #f3df8b;
   font-weight: 700;
   font-size: 0.95rem;
   text-decoration: none;
@@ -187,7 +187,7 @@
 }
 
 .deepdive-cja-btn {
-  color: #ffb020;
+  color: #f3df8b;
   font-weight: 700;
   font-size: 0.9rem;
   text-decoration: none;

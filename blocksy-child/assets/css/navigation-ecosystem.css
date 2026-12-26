@@ -3,7 +3,6 @@
 :root {
 	--hu-wayfinding-offset: 76px;
 	--hu-wayfinding-max: 1240px;
-	--hu-wayfinding-focus: #b94f2f;
 }
 
 .hu-skip-link {
@@ -158,7 +157,7 @@
 .hu-next-step a:focus-visible,
 .hu-toc-toggle:focus-visible,
 body.hu-wayfinding-active :is(.about-index, .wl-site-header__nav, .hu-sst__toc-band, #nav) a:focus-visible {
-	outline: 3px solid var(--hu-wayfinding-focus);
+	outline: 3px solid var(--stempel);
 	outline-offset: 3px;
 }
 
@@ -258,7 +257,7 @@ body.hu-wayfinding-results .hu-page-toc.hu-results-register {
 	--hu-results-ink: #171412;
 	--hu-results-gray: #5b554d;
 	--hu-results-muted: #736b62;
-	--hu-results-accent: #b8420f;
+	--hu-results-accent: var(--stempel);
 	--hu-results-hair: #dedad3;
 	--hu-results-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
 	position: sticky;

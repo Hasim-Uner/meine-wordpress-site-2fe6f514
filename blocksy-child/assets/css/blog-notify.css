@@ -115,13 +115,27 @@
   box-shadow: 0 0 0 4px hsl(var(--accent-hsl) / 0.14);
 }
 
+/* Die eigene Anmeldeseite steht auf dunklem Grund. Blocksy setzt dort weisse
+   Felder und einen Fokusrahmen in Tinte. */
+.nexus-blog-notify-page input.nexus-blog-notify__input[type="email"] {
+  background: transparent;
+  border-color: var(--matt);
+  color: var(--text-primary);
+}
+
+.nexus-blog-notify-page :is(a, button, input):focus-visible,
+.nexus-blog-notify-page input.nexus-blog-notify__input[type="email"]:focus {
+  outline: 2px solid var(--marker);
+  outline-offset: 3px;
+}
+
 .nexus-blog-notify__button {
   min-height: 58px;
   padding: 0 1.2rem;
   border: 0;
   border-radius: 16px;
-  background: linear-gradient(135deg, hsl(var(--accent-hsl) / 1), hsl(20 42% 53%));
-  color: #fffaf6;
+  background: var(--marker);
+  color: var(--marker-tinte);
   font-size: 0.98rem;
   font-weight: var(--weight-semibold);
   line-height: 1;
@@ -132,7 +146,7 @@
 
 .nexus-blog-notify__button:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 20px 36px hsl(var(--accent-hsl) / 0.24);
+  background: color-mix(in srgb, var(--marker) 70%, white);
 }
 
 .nexus-blog-notify__button:disabled {

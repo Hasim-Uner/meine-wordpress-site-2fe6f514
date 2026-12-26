@@ -4,8 +4,8 @@
    ============================================================= */
 
 .hu-wow {
-  --accent: #b46a3c;
-  --accent-2: #e08a3c;
+  --accent: #f3df8b;
+  --accent-2: #f3df8b;
   --bg: #0b0f12;
   --bg-2: #11161a;
   --bg-3: #161c21;
@@ -17,7 +17,7 @@
   --cream: #f4eddd;
   --cream-2: #ede4cf;
   --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(180, 106, 60, 0.42);
+  --line-strong: rgba(243, 223, 139, 0.42);
   --panel: rgba(17, 22, 26, 0.86);
   --radius: 8px;
   --shadow: 0 34px 76px rgba(0, 0, 0, 0.34);
@@ -88,8 +88,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(180, 106, 60, 0.11) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(180, 106, 60, 0.11) 1px, transparent 1px),
+    linear-gradient(rgba(243, 223, 139, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 223, 139, 0.11) 1px, transparent 1px),
     linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 10rem 10rem, 10rem 10rem, 2rem 2rem, 2rem 2rem;
@@ -99,7 +99,7 @@
 .hu-wow-circuit,
 .hu-wow-rail {
   position: absolute;
-  border: 1px solid rgba(180, 106, 60, 0.28);
+  border: 1px solid rgba(243, 223, 139, 0.28);
 }
 
 .hu-wow-circuit--a {
@@ -117,7 +117,7 @@
   block-size: 1px;
   inline-size: min(34rem, 44vw);
   border-width: 0;
-  background: linear-gradient(90deg, transparent, rgba(180, 106, 60, 0.66), transparent);
+  background: linear-gradient(90deg, transparent, rgba(243, 223, 139, 0.66), transparent);
 }
 
 .hu-wow-rail--top {
@@ -293,7 +293,7 @@
   min-block-size: 38rem;
   border: 1px solid var(--line-strong);
   background:
-    linear-gradient(135deg, rgba(180, 106, 60, 0.12), transparent 34%),
+    linear-gradient(135deg, rgba(243, 223, 139, 0.12), transparent 34%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01)),
     var(--bg-2);
   box-shadow: var(--shadow);
@@ -313,7 +313,7 @@
   inline-size: 1px;
   block-size: 72%;
   inset-block-start: 14%;
-  background: linear-gradient(180deg, transparent, rgba(180, 106, 60, 0.72), transparent);
+  background: linear-gradient(180deg, transparent, rgba(243, 223, 139, 0.72), transparent);
 }
 
 .hu-wow-engine__lane--one {
@@ -419,7 +419,7 @@
 .hu-wow-step.is-active {
   transform: translateY(-0.18rem);
   border-color: var(--line-strong);
-  background: rgba(180, 106, 60, 0.08);
+  background: rgba(243, 223, 139, 0.08);
 }
 
 .hu-wow-step__num {
@@ -470,7 +470,7 @@
 .hu-wow-loss__label {
   display: inline-flex;
   margin-block-end: 2.25rem;
-  color: #9b4f37;
+  color: #e3c966;
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0;
@@ -542,7 +542,7 @@
 }
 
 .hu-wow-proof__row--active {
-  background: rgba(180, 106, 60, 0.11);
+  background: rgba(243, 223, 139, 0.11);
 }
 
 .hu-wow-proof__row--active strong {
@@ -642,7 +642,7 @@
 .hu-wow-deep-links a:hover,
 .hu-wow-deep-links a:focus-visible {
   transform: translateY(-0.18rem);
-  border-color: rgba(180, 106, 60, 0.48);
+  border-color: rgba(243, 223, 139, 0.48);
   background: #fff;
 }
 

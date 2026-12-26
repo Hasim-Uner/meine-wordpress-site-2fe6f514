@@ -428,13 +428,13 @@
 
 .contact-page .contact-choice[aria-pressed="true"] {
     border-color: var(--stempel);
-    background: color-mix(in srgb, var(--stempel) 6%, var(--papier));
+    background: color-mix(in srgb, var(--marker) var(--hauch), var(--papier));
 }
 
 @media (hover: hover) and (pointer: fine) {
   .contact-page .contact-choice:hover {
       border-color: var(--stempel);
-      background: color-mix(in srgb, var(--stempel) 6%, var(--papier));
+      background: color-mix(in srgb, var(--marker) var(--hauch), var(--papier));
       transform: translateY(-1px);
   }
 
@@ -704,9 +704,9 @@
 @media (hover: hover) and (pointer: fine) {
   .contact-page .contact-btn:hover,
   .contact-page .contact-submit:hover {
-      background: var(--tinte);
-      border-color: var(--tinte);
-      color: var(--papier);
+      background: var(--aktion-hover);
+      border-color: var(--aktion);
+      color: var(--aktion-hover-text);
   }
 }
 

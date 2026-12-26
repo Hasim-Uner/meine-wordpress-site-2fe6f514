@@ -56,7 +56,7 @@
   border: 1px solid color-mix(in srgb, var(--stempel) 32%, var(--haar));
   border-top: 3px solid var(--stempel);
   border-radius: var(--r1);
-  background-image: radial-gradient(65% 75% at 92% 0%, color-mix(in srgb, var(--stempel) 16%, transparent), transparent 70%);
+  background-image: radial-gradient(65% 75% at 92% 0%, color-mix(in srgb, var(--marker) 16%, transparent), transparent 70%);
   box-shadow: 0 20px 44px -26px color-mix(in srgb, var(--papier) 45%, transparent);
 }
 
@@ -261,7 +261,7 @@
 }
 
 .perf-page #reihenfolge .tafel {
-  background-image: radial-gradient(55% 45% at 95% 0%, color-mix(in srgb, var(--stempel) 12%, transparent), transparent 72%);
+  background-image: radial-gradient(55% 45% at 95% 0%, color-mix(in srgb, var(--marker) 12%, transparent), transparent 72%);
 }
 
 .perf-page .tafel .ausgang {

@@ -122,8 +122,10 @@
 .skip-to-content[data-skip-link]:focus,
 .skip-to-content[data-skip-link]:focus-visible {
 	transform: translateY(0);
-	outline: 3px solid var(--stempel);
+	/* Zwei Ringe, damit der Fokus auf hellem und dunklem Kopf sichtbar ist. */
+	outline: 3px solid var(--weg-nacht);
 	outline-offset: 3px;
+	box-shadow: 0 0 0 3px var(--marker);
 }
 
 /* Practical target sizes: WCAG 2.2 AA requires 24px minimum in many cases;

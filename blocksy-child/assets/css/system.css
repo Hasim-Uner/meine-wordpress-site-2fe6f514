@@ -3,7 +3,7 @@
 
    Eine Datei, ein Farbsystem, eine Abstandsskala. Bis hierher trug
    jede Seite ihr eigenes Kleid mit: site-header-premium.css und
-   site-footer.css hatten zwei verschiedene Orangetoene und zusammen
+   site-footer.css hatten zwei verschiedene Akzenttoene und zusammen
    sieben Eckradien, /solar-waermepumpen-leadgenerierung/ definierte
    dasselbe System noch einmal unter .strecke-doc. Das hier ist die
    gemeinsame Quelle, aus der beide kuenftig lesen.
@@ -37,9 +37,11 @@
 :root {
   color-scheme: light;
 
-  /* ── Farbe. 60 Papier / 30 Tinte und Grau / 10 Stempel ─────────
-     Der Stempel ist der einzige Akzent und traegt nie eine Flaeche
-     groesser als eine Schaltflaeche. */
+  /* ── Farbe. Papier und Tinte, dazu Butter als Textmarker ───────
+     --stempel ist die Akzentrolle: auf Papier Tinte, auf der Tafel Butter.
+     --marker (Butter) liegt auf Papier nur als Flaeche hinter Tinte. Als
+     Schrift, Linie oder Zeichen haelt sie auf Weiss keinen Kontrast
+     (1,3:1); auf der Tafel schon (13,8:1). */
   --papier: #ffffff;
   --zone: #f7f6f3;
   --zone2: #efece6;
@@ -50,16 +52,24 @@
      in Kleinschrift. #736b62 bringt 5,24:1 auf Papier und 4,85:1 auf
      --zone und bleibt sichtbar leichter als --grau (7,36:1). */
   --matt: #736b62;
-  --stempel: #b8420f;
-  /* Hier auflösen, bevor .tafel die Farben für Text und Fläche tauscht. */
+  --marker: #f3df8b;
+  --marker-tinte: #171412;
+  /* Anteil Butter in getoenten Flaechen; die Tafel braucht weniger. */
+  --hauch: 34%;
+  --stempel: #171412;
+  /* Schaltflaeche: auf Papier Tinte mit Butterfeld, auf der Tafel Butter. */
   --aktion: var(--stempel);
   --aktion-text: var(--papier);
+  --aktion-feld: var(--marker);
+  --aktion-pfeil: var(--marker);
+  --aktion-hover: var(--marker);
+  --aktion-hover-text: var(--marker-tinte);
   --haar: #dedad3;
   --strich: #171412;
 
   /* ── Gewerk-Mineraltoene (leise Kategorien fuer Chips & Marken) ─
      Vier gedaempfte mineralische Pigmente innerhalb der Gutachten-Ruhe:
-     Bau (Stempel-Kupfer), Messung (Schieferblau), Vertrieb (Salbei),
+     Bau (Stempel), Messung (Schieferblau), Vertrieb (Salbei),
      Qualitaet (warmes Graphit). Nie grossflaechig, nur Punkt + Hauch. */
   --ton-bau: var(--stempel);
   --ton-messung: #2e5968;
@@ -73,13 +83,13 @@
   --agentur-tinte-2: #4a4038;
   --agentur-holz: #2a221c;
   --agentur-linie: #d9cfc2;
-  --agentur-akzent: #b5461a;
-  --agentur-akzent-hell: #e8834f;
+  --agentur-akzent: var(--agentur-tinte);
+  --agentur-akzent-hell: var(--marker);
   --agentur-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* Dunkler Grund und Akzent der .tafel fuer Seiten mit Streckenplan. */
   --weg-nacht: #17140f;
-  --weg-glut: #ef8b4d;
+  --weg-glut: var(--marker);
 
   /* ── Messgeraet (Fallstudie). Graphit statt der warmen Tafel:
      neutral, damit der Stempel als einziges Signal leuchtet. Wird in
@@ -91,7 +101,7 @@
   --geraet-grau: #a3a8ac;
   --geraet-matt: #868c91;
   --geraet-haar: #2f3438;
-  --geraet-stempel: #ef8b4d;
+  --geraet-stempel: var(--marker);
 
   /* KI-Chat: bewusst neutrales Schwarz, ohne die warme Tafel zu ändern. */
   --chat-papier: #080808;
@@ -189,7 +199,15 @@ body.nx-custom-header-active {
   --tinte: #f4f1ec;
   --grau: #a9a199;
   --matt: #9c948a;
-  --stempel: #ef8b4d;
+  --stempel: var(--marker);
+  --hauch: 12%;
+  --textlink-marke: transparent;
+  --aktion: var(--marker);
+  --aktion-text: var(--marker-tinte);
+  --aktion-feld: transparent;
+  --aktion-pfeil: currentColor;
+  --aktion-hover: var(--tinte);
+  --aktion-hover-text: var(--papier);
   --haar: #332e28;
   --strich: #f4f1ec;
   --ton-bau: var(--stempel);
@@ -564,6 +582,9 @@ body.nx-custom-header-active {
   scroll-margin-block-end: var(--s5);
 }
 
+/* Der Fokusrahmen des Elternthemes ist Tinte und auf der Tafel unsichtbar. */
+.tafel :is(a, button):focus-visible { outline-color: var(--marker); }
+
 .doku h2.kopf {
   font-size: var(--grad-h2);
   letter-spacing: -0.022em;
@@ -634,18 +655,23 @@ body.nx-custom-header-active {
   border-color: var(--strich);
 }
 
-/* Der Pfeil sitzt optisch tief, wenn er mathematisch mittig steht. */
-.doku .tun .pf,
-.leiste .tun .pf,
-.fuss .tun .pf {
-  transform: translateY(-0.5px);
-  transition: transform var(--t-norm) var(--ease-aus);
+/* Der Pfeil steht auf einem Butterfeld in der Schaltflaeche. Das Feld ist
+   breiter als hoch und bleibt innerhalb der Polsterung, damit Routen ihre
+   Polsterung aendern koennen. */
+.doku .tun:not(.still) .pf,
+.leiste .tun:not(.still) .pf,
+.fuss .tun:not(.still) .pf {
+  padding: 0.16em 0.5em;
+  background: var(--aktion-feld);
+  color: var(--marker-tinte);
+  transition: background-color var(--t-mikro) var(--ease-weich);
 }
 
 .doku .textlink,
 .fuss .textlink {
   position: relative;
   display: inline-block;
+  background: linear-gradient(var(--textlink-marke, var(--marker)), var(--textlink-marke, var(--marker))) 0 100% / 100% 42% no-repeat;
   color: var(--stempel);
   text-decoration: none;
   font-family: var(--mono);
@@ -1209,7 +1235,11 @@ body.nx-custom-header-active {
    Punkts (Server-Side-Fachseite unter Tracking, Fallstudie unter Ergebnisse). */
 .leiste[data-offer-nav] nav a[aria-current="location"],
 .leiste nav a[aria-current="page"],
-.leiste nav a[aria-current="true"] { color: var(--stempel); }
+.leiste nav a[aria-current="true"] {
+  background: linear-gradient(var(--marker), var(--marker)) 0 50% / 100% 1.6em no-repeat;
+  box-shadow: none;
+  color: var(--marker-tinte);
+}
 .leiste[data-offer-nav] nav a[aria-current="location"]::after,
 .leiste nav a[aria-current="page"]::after,
 .leiste nav a[aria-current="true"]::after { transform: scaleX(1); }
@@ -1308,6 +1338,10 @@ body.nx-custom-header-active {
 
 @media (min-width: 1081px) {
   .leiste .blatt-klapp { display: none; }
+
+  /* Bei stark vergroesserter Schrift bricht der Kopf um, statt ueber den Rand zu laufen. */
+  .leiste:not(.leiste--leser) :is(.in, .rechts) { flex-wrap: wrap; }
+  .leiste:not(.leiste--leser) .rechts { justify-content: flex-end; }
 }
 
 @media (max-width: 1080px) {
@@ -1381,6 +1415,7 @@ body.nx-custom-header-active {
 .leiste .tuer .pf {
   display: inline-block;
   margin-left: 0.45rem;
+  color: var(--aktion-pfeil);
   transform: translateY(-0.5px);
   transition: transform var(--t-norm) var(--ease-aus);
 }
@@ -1736,7 +1771,7 @@ body.nx-custom-header-active {
   width: 0.45em;
   height: 0.45em;
   border-radius: 50%;
-  background: var(--stempel);
+  background: var(--marker);
 }
 
 /* Verzeichnis: mehr Breite fuer die langen WordPress-Bezeichnungen. */
@@ -2153,9 +2188,9 @@ body.nx-custom-header-active {
   .leiste .tun:hover,
   .leiste .tuer:hover,
   .fuss .tun:hover {
-    background: transparent;
-    border-color: var(--stempel);
-    color: var(--stempel);
+    background: var(--aktion-hover);
+    border-color: var(--aktion);
+    color: var(--aktion-hover-text);
   }
 
   .doku .tun.still:hover,
@@ -2165,10 +2200,7 @@ body.nx-custom-header-active {
     color: var(--papier);
   }
 
-  .doku .tun:hover .pf,
-  .leiste .tun:hover .pf,
-  .leiste .tuer:hover .pf,
-  .fuss .tun:hover .pf { transform: translate(3px, -0.5px); }
+  .leiste .tuer:hover .pf { color: inherit; transform: translate(3px, -0.5px); }
 
   .doku .textlink:hover,
   .fuss .textlink:hover { color: var(--tinte); }
@@ -2209,11 +2241,11 @@ body.nx-custom-header-active {
   }
 
   .fuss .direkt .frag:hover {
-    background: var(--stempel);
-    color: var(--papier);
+    background: var(--marker);
+    color: var(--marker-tinte);
   }
 
-  .fuss .direkt .frag:hover .punkt { background: var(--papier); }
+  .fuss .direkt .frag:hover .punkt { background: currentColor; }
 
   .fuss .verzeichnis a:hover { color: var(--stempel); }
 

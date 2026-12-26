@@ -1,6 +1,6 @@
 /* =========================================
    NEXUS SINGLE POST CSS
-   Warm-neutral article shell with copper accent
+   Warm-neutral article shell with ink and butter accent
    ========================================= */
 
 /* STYLE-SINGLE-LIGHT-BRIDGE
@@ -660,7 +660,7 @@ button.nexus-share-btn {
 
 /* Doubled class beats the generic editorial link rule
    (.nexus-article-content a:not(...)x3, specificity 0,4,1) that otherwise
-   paints the button text accent-orange on the accent background. */
+   paints the button text accent-colored on the accent background. */
 .nexus-article-content .hu-pillar-cta.hu-pillar-cta p:last-child a {
     display: inline-flex;
     align-items: center;
@@ -669,7 +669,7 @@ button.nexus-share-btn {
     margin-top: 0.2rem;
     padding: 0.72rem 1.1rem;
     border-radius: 0.55rem;
-    background: var(--accent, #cf7c49);
+    background: var(--accent, #f3df8b);
     color: var(--text-inverse, hsl(30 6% 5%));
     font-weight: 800;
     text-decoration: none;
@@ -1270,7 +1270,7 @@ button.nexus-share-btn {
 
 .nexus-article-content .nexus-content-cta__btn {
     display: inline-block;
-    background: linear-gradient(180deg, var(--accent-hover, #ffc040), var(--accent, #ffb020));
+    background: linear-gradient(180deg, var(--accent-hover, #f8eab0), var(--accent, #f3df8b));
     color: var(--text-inverse, #1a1a1a) !important;
     font-weight: 700;
     padding: 0.9rem 2.25rem;

@@ -293,8 +293,8 @@
   gap: 0.6rem;
   min-height: 46px;
   padding: 0.65rem 1.15rem;
-  background: var(--stempel);
-  color: var(--papier);
+  background: var(--aktion);
+  color: var(--aktion-text);
   text-decoration: none;
   font-family: var(--mono);
   font-size: 0.78rem;
@@ -310,8 +310,8 @@
 }
 
 .strecke-doc .tun:hover {
-  background: transparent;
-  color: var(--stempel);
+  background: var(--aktion-hover);
+  color: var(--aktion-hover-text);
 }
 
 .strecke-doc .tun.still {
@@ -325,13 +325,11 @@
   color: var(--papier);
 }
 
-/* Der Pfeil sitzt optisch tief, wenn er mathematisch mittig steht. */
-.strecke-doc .tun .pf {
-  transform: translateY(-0.5px);
-  transition: transform 180ms var(--ease-aus);
+.strecke-doc .tun:not(.still) .pf {
+  padding: 0.16em 0.5em;
+  background: var(--aktion-feld);
+  color: var(--marker-tinte);
 }
-
-.strecke-doc .tun:hover .pf { transform: translate(3px, -0.5px); }
 
 .strecke-doc .textlink {
   position: relative;
@@ -3121,7 +3119,7 @@
   border: 1px solid color-mix(in srgb, var(--stempel) 32%, var(--haar));
   border-top: 3px solid var(--stempel);
   border-radius: var(--r1);
-  background-image: radial-gradient(65% 75% at 92% 0%, color-mix(in srgb, var(--stempel) 16%, transparent), transparent 70%);
+  background-image: radial-gradient(65% 75% at 92% 0%, color-mix(in srgb, var(--marker) 16%, transparent), transparent 70%);
   box-shadow: 0 20px 44px -26px color-mix(in srgb, var(--papier) 45%, transparent);
 }
 
@@ -3297,11 +3295,11 @@
 .strecke-doc .system-konfigurator {
   border: 1px solid color-mix(in srgb, var(--stempel) 30%, var(--haar));
   border-top: 2px solid var(--stempel);
-  background-image: radial-gradient(60% 70% at 92% 0%, color-mix(in srgb, var(--stempel) 14%, transparent), transparent 70%);
+  background-image: radial-gradient(60% 70% at 92% 0%, color-mix(in srgb, var(--marker) 14%, transparent), transparent 70%);
 }
 
 .strecke-doc .system-produkt.is-active {
-  background: color-mix(in srgb, var(--stempel) 10%, var(--zone));
+  background: color-mix(in srgb, var(--marker) var(--hauch), var(--zone));
   box-shadow: inset 3px 0 0 var(--stempel);
 }
 

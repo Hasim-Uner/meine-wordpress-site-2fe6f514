@@ -258,7 +258,7 @@
 }
 
 .hu-dv-matrix__cell--ideal {
-	background: color-mix(in srgb, var(--stempel) 8%, var(--papier));
+	background: color-mix(in srgb, var(--marker) var(--hauch), var(--papier));
 	box-shadow: inset 0 0 0 1px var(--stempel);
 }
 
@@ -330,7 +330,7 @@
 	left: 39%;
 	top: 14%;
 	border-radius: 50%;
-	background: var(--stempel);
+	background: var(--marker);
 }
 
 .hu-dv-mock--decorative em {
@@ -499,7 +499,7 @@
 	top: 8%;
 	width: 53%;
 	height: 30%;
-	background: var(--stempel);
+	background: var(--marker);
 }
 
 .hu-dv-history__motif--destijl b {

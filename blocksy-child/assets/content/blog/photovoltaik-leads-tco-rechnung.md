@@ -8,7 +8,7 @@
 - SEO-Titel (max. 60): Solar-Leads kaufen: Lohnt sich das für Ihren Betrieb?
 - Meta-Description (max. 155): Gekaufte Solar-Leads wirken günstig. Warum die billigen Anfragen am Ende die teuersten sind – und wie Solar- und Heizungsbetriebe an bessere Anfragen kommen.
 - Excerpt: Gekaufte Portal-Anfragen wirken günstig, bringen aber selten Aufträge. Warum nicht der Preis pro Anfrage zählt, sondern was ein fertiger Auftrag kostet – und wie Sie eigene Anfragen gewinnen.
-- Hero-Bild: `assets/img/blog/photovoltaik-leads-kaufen-alternative-hero.png`
+- Hero-Bild: `assets/img/blog/photovoltaik-leads-kaufen-alternative-hero-butter.png`
 - Hero-Bild Alt-Text: Vergleich von gekauften Solar-Leads und eigenen Anfragen mit ehrlicher Kosten-pro-Auftrag-Rechnung.
 - Primärer CTA: `Regionalen Marktcheck starten`
 - Primäre CTA-URL: `/solar-waermepumpen-leadgenerierung/#marktcheck`

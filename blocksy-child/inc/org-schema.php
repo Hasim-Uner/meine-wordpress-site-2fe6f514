@@ -972,6 +972,11 @@ function hu_build_generic_webpage_schema( $post_id, $slug ) {
         }
     }
 
+    // Die Startseite nennt dieselbe Kachel wie ihr og:image.
+    if ( $image && is_front_page() && function_exists( 'hu_get_theme_social_image_url' ) ) {
+        $image = hu_get_theme_social_image_url( 'standard-og.jpg' ) ?: $image;
+    }
+
     if ( $image ) {
         $webpage['primaryImageOfPage'] = [
             '@type' => 'ImageObject',

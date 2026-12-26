@@ -13,7 +13,7 @@
 .solara-landing {
   /* Rollen-Tokens. --accent bleibt die Flaechenfarbe (Buttons, Balken),
      --accent-ink die Textrolle. Im Ink-Theme sind beide identisch; im hellen
-     Oberteil wird --accent-ink dunkler, weil Kupfer auf Weiss als Text
+     Oberteil wird --accent-ink dunkler, weil Akzent auf Weiss als Text
      nur ~2,4:1 erreicht und damit durch WCAG AA fiele. */
   --accent-ink:  var(--accent);
   --bar-idle:    rgba(242, 235, 221, .13);
@@ -23,7 +23,7 @@
   background: var(--bg);
   overflow-x: clip;
 }
-.solara-landing ::selection { background: #E08A3C; color: #1A0F05; }
+.solara-landing ::selection { background: #f3df8b; color: #1A0F05; }
 .solara-landing .sol-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; }
 
 /* Headings: Satoshi-Display + korrekte Farben je Sektionstyp.
@@ -70,9 +70,9 @@
   text-underline-offset: 3px;
   margin-left: 6px;
 }
-.solara-landing .sol-hero-callink a:hover { color: #EA9A4F; }
+.solara-landing .sol-hero-callink a:hover { color: #f8eab0; }
 
-/* Kupfer-Sonne (ruhig rotierende Strahlen, rein dekorativ) */
+/* Sonne (ruhig rotierende Strahlen, rein dekorativ) */
 .solara-landing .sol-sun {
   position: absolute;
   top: -190px;
@@ -127,10 +127,10 @@
 .solara-landing .sol-cta-card {
   position: relative;
   padding: 28px;
-  border: 1px solid rgba(224, 138, 60, .35);
+  border: 1px solid rgba(243, 223, 139, .35);
   border-radius: 20px;
   background:
-    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(224, 138, 60, .10), transparent 65%),
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(243, 223, 139, .10), transparent 65%),
     var(--bg-2);
   box-shadow: 0 30px 90px -60px rgba(0, 0, 0, .85);
   scroll-margin-top: 96px;
@@ -247,10 +247,10 @@
   color: #1A0F05;
   font-weight: 600;
   font-size: 16px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .18) inset, 0 8px 24px -12px rgba(224, 138, 60, .6);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .18) inset, 0 8px 24px -12px rgba(243, 223, 139, .6);
   transition: transform .15s, background .2s;
 }
-.solara-landing .sol-cta-submit:hover { background: #EA9A4F; transform: translateY(-1px); }
+.solara-landing .sol-cta-submit:hover { background: #f8eab0; transform: translateY(-1px); }
 .solara-landing .sol-cta-submit-arrow,
 .solara-landing .sol-quiz-submit-arrow {
   display: inline-flex;
@@ -383,7 +383,7 @@
 .solara-landing .sol-quiz-opt:hover,
 .solara-landing .sol-quiz-opt.is-sel {
   border-color: var(--accent);
-  background: rgba(224, 138, 60, .06);
+  background: rgba(243, 223, 139, .06);
 }
 .solara-landing .sol-quiz-opt.is-sel .sol-quiz-opt-t { color: var(--accent); }
 .solara-landing .sol-quiz-opt-bullet {
@@ -495,7 +495,7 @@
   outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(224, 138, 60, .18);
+  box-shadow: 0 0 0 3px rgba(243, 223, 139, .18);
 }
 .solara-landing .sol-quiz-field.is-err input,
 .solara-landing .sol-quiz-field.is-err select { border-color: #8f3f2c; }
@@ -549,8 +549,8 @@
 .solara-landing .sol-quiz-error {
   padding: 10px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(224, 138, 60, .4);
-  background: rgba(224, 138, 60, .08);
+  border: 1px solid rgba(243, 223, 139, .4);
+  background: rgba(243, 223, 139, .08);
   color: var(--accent);
   font-size: 13.5px;
   line-height: 1.5;
@@ -568,10 +568,10 @@
   font-weight: 600;
   font-size: 16px;
   cursor: pointer;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .18) inset, 0 8px 24px -12px rgba(224, 138, 60, .6);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .18) inset, 0 8px 24px -12px rgba(243, 223, 139, .6);
   transition: transform .15s, background .2s, opacity .2s;
 }
-.solara-landing .sol-quiz-submit:hover { background: #EA9A4F; transform: translateY(-1px); }
+.solara-landing .sol-quiz-submit:hover { background: #f8eab0; transform: translateY(-1px); }
 .solara-landing .sol-quiz-submit:disabled,
 .solara-landing .sol-quiz-submit.is-loading { opacity: .75; cursor: progress; }
 .solara-landing .sol-quiz-submit:disabled:hover { background: var(--accent); transform: none; }
@@ -599,7 +599,7 @@
 .solara-landing .sol-quiz-back:hover,
 .solara-landing .sol-quiz-next:hover { color: var(--fg); }
 .solara-landing .sol-quiz-next { color: var(--accent); font-weight: 600; }
-.solara-landing .sol-quiz-next:hover { color: #EA9A4F; }
+.solara-landing .sol-quiz-next:hover { color: #f8eab0; }
 .solara-landing .sol-quiz-back.is-dis,
 .solara-landing .sol-quiz-next.is-dis {
   opacity: .35;
@@ -646,9 +646,9 @@
 .solara-landing .sol-quiz-success-deadline strong { color: var(--fg); }
 .solara-landing .sol-quiz-success-proof {
   padding: 14px 16px;
-  border: 1px solid rgba(224, 138, 60, .35);
+  border: 1px solid rgba(243, 223, 139, .35);
   border-radius: 12px;
-  background: rgba(224, 138, 60, .06);
+  background: rgba(243, 223, 139, .06);
 }
 .solara-landing .sol-quiz-success-proof-label {
   display: block;
@@ -684,9 +684,9 @@
 .solara-landing .sol-quiz-success-row a.is-primary {
   background: var(--accent);
   color: #1A0F05;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .18) inset, 0 8px 24px -12px rgba(224, 138, 60, .6);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .18) inset, 0 8px 24px -12px rgba(243, 223, 139, .6);
 }
-.solara-landing .sol-quiz-success-row a.is-primary:hover { background: #EA9A4F; transform: translateY(-1px); }
+.solara-landing .sol-quiz-success-row a.is-primary:hover { background: #f8eab0; transform: translateY(-1px); }
 .solara-landing .sol-quiz-success-row a.is-ghost {
   border: 1px solid var(--line-2);
   color: var(--fg);
@@ -830,7 +830,7 @@
 }
 .solara-landing .sol-section-nav-list a:hover {
   color: var(--accent);
-  background: rgba(224, 138, 60, .08);
+  background: rgba(243, 223, 139, .08);
 }
 .solara-landing .sol-section-nav-cta {
   flex-shrink: 0;
@@ -843,7 +843,7 @@
   letter-spacing: .04em;
   transition: background .15s, transform .15s;
 }
-.solara-landing .sol-section-nav-cta:hover { background: #EA9A4F; transform: translateY(-1px); }
+.solara-landing .sol-section-nav-cta:hover { background: #f8eab0; transform: translateY(-1px); }
 @media (max-width: 820px) {
   .solara-landing .sol-section-nav-label { display: none; }
 }
@@ -889,7 +889,7 @@
   border: 1px solid var(--line);
   border-radius: 18px;
   background:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(224, 138, 60, .06), transparent 68%),
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(243, 223, 139, .06), transparent 68%),
     var(--bg-2);
 }
 @media (max-width: 640px) { .solara-landing .sol-calc { padding: 22px 18px; } }
@@ -938,7 +938,7 @@
 }
 
 /* Slider: eigener Track/Thumb, damit er nicht als Fremdkoerper im
-   Kupfer/Ink-System sitzt. Fokusring bleibt sichtbar. */
+   Akzent/Ink-System sitzt. Fokusring bleibt sichtbar. */
 .solara-landing .sol-calc-range {
   -webkit-appearance: none;
   appearance: none;
@@ -1010,7 +1010,7 @@
   padding: 12px 14px;
   border-radius: 10px;
   border-left: 2px solid var(--accent);
-  background: rgba(224, 138, 60, .07);
+  background: rgba(243, 223, 139, .07);
   color: var(--fg);
   font-size: 14.5px;
   line-height: 1.55;
@@ -1350,7 +1350,7 @@
    Vier Stufen Anzeige → Landingpage → Qualifizierung → CRM als
    Inline-SVG in zwei Layout-Varianten (horizontal/vertikal), per
    Breakpoint umgeschaltet. Feste aspect-ratio je Variante → kein CLS.
-   Farben laufen über die Kit-Tokens (Ink + Kupfer). */
+   Farben laufen über die Kit-Tokens (Ink + Akzent). */
 .solara-landing .sol-chain { padding: 6px 0 clamp(30px, 5vw, 54px); }
 .solara-landing .sol-chain-fig { margin: 14px 0 0; }
 .solara-landing .sol-chain-svg { display: block; width: 100%; height: auto; }
@@ -1372,8 +1372,8 @@
   stroke-width: 1;
 }
 .solara-landing .sol-chain-node--final .sol-chain-rect {
-  fill: rgba(224, 138, 60, .07);
-  stroke: rgba(224, 138, 60, .55);
+  fill: rgba(243, 223, 139, .07);
+  stroke: rgba(243, 223, 139, .55);
 }
 .solara-landing .sol-chain-k {
   fill: var(--accent);
@@ -1389,7 +1389,7 @@
   font: 500 10.5px 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
 }
 .solara-landing .sol-chain-line {
-  stroke: rgba(224, 138, 60, .6);
+  stroke: rgba(243, 223, 139, .6);
   stroke-width: 1.5;
   stroke-linecap: round;
 }
@@ -1517,12 +1517,12 @@ html.sol-anim .solara-landing .sol-chain.is-live .sol-chain-line { stroke-dashof
   --fg-3:    hsl(28  9% 36%);
   --fg-4:    hsl(28  9% 41%);
 
-  /* Kupfer in zwei Rollen: Flaeche dunkler als im Ink-Theme
-     (#E08A3C waere auf Papier zu grell), Text noch dunkler,
+  /* Akzent in zwei Rollen: Flaeche dunkler als im Ink-Theme
+     (#f3df8b waere auf Papier zu grell), Text noch dunkler,
      damit auch Fliesstext AA haelt. */
-  --accent:      #b46a3c;
-  --accent-ink:  #8f4f24;
-  --accent-soft: rgba(180, 106, 60, .10);
+  --accent:      #171412;
+  --accent-ink:  #171412;
+  --accent-soft: rgba(243, 223, 139, .10);
 
   --bar-idle:          hsl(33 20% 84%);
   --chain-rect-fill:   hsl(42 45% 99%);
@@ -1542,9 +1542,9 @@ html.sol-anim .solara-landing .sol-chain.is-live .sol-chain-line { stroke-dashof
   color: var(--fg);
 }
 
-/* ─── Kupfer als Textrolle (AA) ──────────────────────────────
+/* ─── Akzent als Textrolle (AA) ──────────────────────────────
    Ueberall dort, wo --accent als color/fill statt als Flaeche
-   dient. Ohne diese Liste faellt Kupfer-auf-Papier auf ~3,7:1. */
+   dient. Ohne diese Liste faellt Butter-auf-Papier auf ~3,7:1. */
 .solara-landing :is(.sol-hero, .sol-chain, .sol-trust) :is(
   .hu-hero__title-2,
   .sol-hero-callink a,
@@ -1561,8 +1561,8 @@ html.sol-anim .solara-landing .sol-chain.is-live .sol-chain-line { stroke-dashof
 ) {
   color: var(--accent-ink);
 }
-/* Hover: nur eine Stufe heller, nicht bis --accent — #b46a3c faellt auf
-   Papier auf 3,75:1. #a05a2a haelt 4,77:1 und bleibt sichtbar anders. */
+/* Hover: nur eine Stufe heller, nicht bis --accent — #171412 faellt auf
+   Papier auf 3,75:1. #5b554d haelt 4,77:1 und bleibt sichtbar anders. */
 .solara-landing .sol-hero :is(
   .sol-hero-callink a:hover,
   .sol-hero-callink a:focus-visible,
@@ -1570,7 +1570,7 @@ html.sol-anim .solara-landing .sol-chain.is-live .sol-chain-line { stroke-dashof
   .sol-cta-person a:hover,
   .sol-cta-person a:focus-visible
 ) {
-  color: #a05a2a;
+  color: #5b554d;
 }
 
 /* ─── Hartkodierte Dark-Werte ────────────────────────────────
@@ -1602,14 +1602,14 @@ html.sol-anim .solara-landing .sol-chain.is-live .sol-chain-line { stroke-dashof
 /* Marktcheck-Karte: auf Weiss traegt der Kontrast allein nicht
    mehr — sichtbare Kante + Hebung statt Leuchten gegen Dunkel. */
 .solara-landing .sol-hero .sol-cta-card {
-  border-color: hsl(28 55% 78%);
+  border-color: var(--strich);
   background:
     radial-gradient(ellipse 90% 60% at 50% 0%, var(--accent-soft), transparent 65%),
     var(--surface);
   box-shadow: var(--card-shadow);
 }
 
-/* Kupfer-Sonne: bei voller Deckkraft auf Papier zu laut. */
+/* Sonne: bei voller Deckkraft auf Papier zu laut. */
 .solara-landing .sol-hero .sol-sun { opacity: .62; }
 .solara-landing .sol-hero .sol-sun line,
 .solara-landing .sol-hero .sol-sun circle { stroke: var(--accent); }

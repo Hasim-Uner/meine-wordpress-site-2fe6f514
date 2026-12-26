@@ -79,7 +79,7 @@ Originaltext erhält Seed-Version `2026-12-05-website-relaunch-v5`.
 Redaktionell geänderte oder nicht gemanagte Fassungen erhalten dieselben
 Änderungen per gezielter Migration (`inc/article-website-relaunch.php`). Zwei
 Abbildungen (Kette, schematisches Vorher/Nachher), FAQ-Schema mit sechs
-Fragen, Titelbild und og:image `website-relaunch-hero-v2.png` in voller
+Fragen, Titelbild und og:image `website-relaunch-hero-v2-butter.png` in voller
 Größe über das Feld „Open Graph Bild“. Kontextbrücke und Abschluss führen in
 die Projektanfrage mit Fokus `relaunch` bzw. in die Ersteinschätzung
 (`docs/architecture/conversion-routing/artikel.md`).
@@ -96,7 +96,7 @@ Rechner `[hu_wartung_rechner]` (`inc/wartung-rechner.php`, eigenes CSS/JS,
 nur auf Beiträgen mit dem Shortcode), Ergebnis nach Eingabe der eigenen Werte,
 Prüfliste `wartung-selbst`,
 FAQ-Schema mit fünf Fragen, Marktpreise über `hu_markt`, eigene Preise über
-`hu_price`. Titelbild `wordpress-wartung-kosten-hero.png`. Abschluss führt in
+`hu_price`. Titelbild `wordpress-wartung-kosten-hero-butter.png`. Abschluss führt in
 die Projektanfrage mit Fokus `wartung`, Fließtext auf `/wordpress-wartung/`
 und `/anfrage-monitor/`. Besitzt „wordpress wartung kosten“.
 
@@ -110,7 +110,7 @@ Seed-Version `2026-10-18-agentic-coding-v1` angelegt
 `abb-agent-schleife` (sechs Schritte, Schleife 04 → 03), Prüfliste
 `agent-auftrag`, FAQ-Schema mit 14 Fragen, Studien- und Umfragezahlen über
 `[hu_markt]` aus `inc/canon/market-canon.php`, Titelbild und og:image
-`agentic-coding-hero.png` (Quelle `docs/briefings/blog-agentic-coding/`).
+`agentic-coding-hero-butter.png` (Quelle `docs/briefings/blog-agentic-coding/`).
 Kontextbrücke: Projektanfrage mit Fokus `website`, sekundär White-Label;
 Abschluss: Ersteinschätzung, Hooks `blog_agentic_close_*`.
 

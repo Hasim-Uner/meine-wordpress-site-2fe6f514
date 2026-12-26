@@ -1544,12 +1544,12 @@ function hu_seo_price_display( $key, $fallback ) {
  */
 function hu_get_route_social_image( $post_id = 0 ) {
 	$routes = [
-		'solar-waermepumpen-leadgenerierung' => 'anfragestrecke-og.png',
+		'solar-waermepumpen-leadgenerierung' => 'anfragestrecke-butter-og.png',
 		// JPG, weil die halbe Kachel ein Foto ist; als PNG waere sie ein
 		// Vielfaches groesser.
 		'whitelabel-retainer'                => 'whitelabel-retainer-og.jpg',
 		// Nur Werte aus inc/canon/e3-proof-canon.php, kein Firmenname.
-		'case-study-solar-leadgenerierung'   => 'fallstudie-og.jpg',
+		'case-study-solar-leadgenerierung'   => 'fallstudie-butter-og.jpg',
 	];
 
 	$slug    = '';

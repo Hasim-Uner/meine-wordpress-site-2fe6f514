@@ -34,9 +34,9 @@ const HU_MAIL_FARBEN = [
 	'tinte'   => '#171412',
 	'grau'    => '#5b554d',
 	'haar'    => '#dedad3',
-	'stempel' => '#b8420f',
+	'stempel' => '#171412',
 	'nacht'   => '#17140f',
-	'glut'    => '#ef8b4d',
+	'glut'    => '#f3df8b',
 	'hell'    => '#ffffff',
 	'leise'   => '#a89f93',
 ];
@@ -234,7 +234,7 @@ function hu_mail_html( array $args ) {
 	.m-text { color: #f3eee7 !important; }
 	.m-grau { color: #bdb4a8 !important; }
 	.m-linie { border-color: #3a342c !important; }
-	.m-link { color: #ef8b4d !important; }
+	.m-link { color: #f3df8b !important; }
 	.m-hinweis { background: #2b251e !important; }
 }
 </style>
@@ -294,7 +294,7 @@ function hu_mail_kopf( array $args, $kunde ) {
 
 	$punkt  = '<td width="13" style="width:13px;"><table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td width="13" height="13" bgcolor="' . $f['glut'] . '" style="width:13px; height:13px; border-radius:50%; background:' . $f['glut'] . '; font-size:0; line-height:0;">&nbsp;</td></tr></table></td>';
 	$gleis  = '<td><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td height="3" bgcolor="' . $f['glut'] . '" style="height:3px; background:' . $f['glut'] . '; font-size:0; line-height:0; mso-line-height-rule:exactly;">&nbsp;</td></tr></table></td>';
-	$ziel   = '<td width="72" style="width:72px;"><img src="' . esc_url( get_stylesheet_directory_uri() . '/assets/img/mail-angekommen-144.png' ) . '" width="72" height="72" alt="" style="display:block; width:72px; height:72px; border:0;"></td>';
+	$ziel   = '<td width="72" style="width:72px;"><img src="' . esc_url( get_stylesheet_directory_uri() . '/assets/img/mail-angekommen-144.png?v=2' ) . '" width="72" height="72" alt="" style="display:block; width:72px; height:72px; border:0;"></td>';
 
 	return $zeile . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:12px;"><tr>'
 		. str_repeat( $punkt . $gleis, 4 ) . $ziel . '</tr></table>';

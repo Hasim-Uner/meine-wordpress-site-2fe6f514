@@ -376,9 +376,22 @@ Vorher/Nachher; 15 % nur für vorqualifizierte CRM-Leads.
 
 ## Brand Colors (Project Override)
 
-- Primary brand accent: `#b46a3c` (copper)
-- HSL reference: `23 50% 47%`
-- Red accent in design system maps to this copper tone for this project
+Schwarz und Butter, seit 2026-12-26. Orange und Kupfer sind retired. Tokens: `assets/css/system.css`.
+
+| Rolle | Wert | Token |
+|---|---|---|
+| Tinte: Text, Linien und Knöpfe auf Hell | `#171412` | `--tinte`, `--stempel` |
+| Butter: der einzige Farbakzent | `#f3df8b` (`48 81% 75%`) | `--marker` |
+| Butter hell: Hover auf Dunkel | `#f8eab0` | – |
+| Dunkler Grund | `#17140f` | `.tafel` |
+| Papier, Zone | `#ffffff`, `#f7f6f3` | `--papier`, `--zone` |
+
+- Auf Hell ist Butter immer Fläche hinter Tinte (Textmarker), nie Schrift, Linie oder Symbol: Auf Weiß hat sie nur 1,3:1 Kontrast.
+- Auf Dunkel darf Butter Schrift, Linie und Knopf sein. Schrift auf Butter ist immer Tinte.
+- Knopf auf Hell: Tinte mit weißer Schrift und Pfeil auf Butterfeld, Hover Butter mit Tinte. Knopf auf Dunkel: Butter mit Tinte.
+- Helle und dunkle Abschnitte wechseln sich ab.
+- Rot, Grün und Gelb bleiben Statusfarben. Kundenmotive behalten ihre eigenen Farben.
+- Bilder: neutrales Grau, Weiß und Butter. Neue Titelbilder folgen `assets/img/blog/*-butter.*`.
 
 ## Hybrid Model
 

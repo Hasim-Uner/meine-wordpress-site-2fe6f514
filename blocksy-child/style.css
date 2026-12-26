@@ -5,11 +5,11 @@ Version: 7.5.2-anfrage-premium-ui
 */
 
 :root {
-	--hu-selection-bg: var(--accent, #b46a3c);
+	--hu-selection-bg: #f3df8b;
 	--hu-selection-ink: #1A0F05;
 }
 
-/* ─── Global selection (brand copper, dark ink) ────────────
+/* ─── Global selection (Butter, dunkle Schrift) ────────────
    Standardisiert die Markierung-Farbe seitenweit. Verhindert,
    dass Texte mit Gradient-/transparentem Fill beim Markieren
    unsichtbar werden, und ersetzt das Browser-Default-Highlight. */
@@ -148,16 +148,15 @@ Version: 7.5.2-anfrage-premium-ui
 :root {
     --theme-font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --theme-font-heading: 'Satoshi', 'Figtree', sans-serif;
-    --hasim-audit-orange: #b46a3c;
-    --hasim-audit-orange-hover: hsl(23 50% 54%);
-    --theme-palette-color-1: var(--hasim-audit-orange);
-    --nx-gold: var(--hasim-audit-orange);
-    --nx-gold-hover: var(--hasim-audit-orange-hover);
-    --gold: var(--hasim-audit-orange);
-    --cta: var(--hasim-audit-orange);
+    --hu-akzent: #171412;
+    --hu-akzent-hover: #5b554d;
+    --theme-palette-color-1: var(--hu-akzent);
+    --nx-gold: var(--hu-akzent);
+    --nx-gold-hover: var(--hu-akzent-hover);
+    --gold: var(--hu-akzent);
+    --cta: var(--hu-akzent);
     --font-body: var(--theme-font-family);
     --font-display: var(--theme-font-heading);
-    --brand-copper: var(--hasim-audit-orange);
     --text-primary: hsl(30 4% 90%);
     --nx-font-heading: var(--theme-font-heading);
 }
@@ -315,9 +314,9 @@ p.hero-stack,
 
    Der tote Block war nicht folgenlos: `.ft` setzte hier weiterhin einen
    linear-gradient als Flaeche, eine border-top ueber die volle Breite, ein
-   zweites `--cta`-Orange und `.ft a { opacity: .72 }` — und `.ft` rendert
+   zweiter `--cta`-Akzent und `.ft a { opacity: .72 }` — und `.ft` rendert
    ja noch. Die Verlaufsflaeche gewann site-footer.css zurueck (spaeter im
-   Dokument), Linie, Orange und Deckkraft nicht. Deshalb faellt er hier ganz.
+   Dokument), Linie, Akzent und Deckkraft nicht. Deshalb faellt er hier ganz.
 
    Uebrig bleibt der Inline-Pfeil, weil hu_arrow_up_right_svg() in
    inc/helpers.php ihn weiterhin ausgibt. */
@@ -482,7 +481,7 @@ body:not(.single-post) .nexus-article-content {
 
 /* Zustand: Eingeloggt (Active / Stempel) */
 .nexus-nav-btn.active {
-    background: color-mix(in srgb, var(--stempel) 15%, transparent);
+    background: color-mix(in srgb, var(--marker) var(--hauch), transparent);
     border: 1px solid color-mix(in srgb, var(--stempel) 30%, transparent);
     color: var(--stempel) !important;
 }
@@ -602,7 +601,7 @@ button:focus-visible {
 .eyebrow-text,
 [class*="label"],
 [class*="badge"] {
-    color: #E8C84A;
+    color: #f3df8b;
 }
 
 /* === Tabellen mobil horizontal scrollbar machen === */

@@ -4,7 +4,7 @@
    Delta auf system.css. Keine eigenen Farben, Radien oder Schriften:
    alles kommt aus den Gutachten-Tokens. Das Signaturelement ist der
    Monatsbericht in #bericht: ein Arbeitsblatt mit Leitfrage, Strang
-   Motiv → Vertrieb → Entscheidung und einer Kupfermarke am Massstab.
+   Motiv → Vertrieb → Entscheidung und einer Marke am Massstab.
    Die Lesereihenfolge funktioniert einspaltig; die Randspalte des
    Berichts ist nur ab 761 px eine Spalte.
    ══════════════════════════════════════════════════════════════ */
@@ -241,19 +241,17 @@
   line-height: 1.55;
 }
 
-/* Die eine Kupfermarke: der Massstab, an dem der Test gemessen wird. */
+/* Die eine Marke: der Massstab, an dem der Test gemessen wird. */
 .mas .mas-befund .mas-befund__massstab { border-top-color: var(--stempel); }
 .mas .mas-befund__massstab dt { color: var(--stempel); }
 
 .mas .mas-befund mark {
-  background: none;
-  color: var(--tinte);
+  padding-inline: 0.12em;
+  background: var(--marker);
+  color: var(--marker-tinte);
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--stempel);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
-  text-decoration-skip-ink: auto;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .mas .mas-entscheid {

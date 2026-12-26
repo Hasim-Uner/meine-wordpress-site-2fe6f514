@@ -71,7 +71,7 @@ Ersetze das aktuelle Bild-Logo durch die CSS-basierte Wortmarke.
 
 ## Schritt 5: Favicon
 
-Nutze `favicon-copper.svg` aus `/assets/brand/` als Favicon.
+Nutze `favicon-butter.svg` aus `/assets/brand/` als Favicon.
 
 ## Schritt 6: Validierung
 

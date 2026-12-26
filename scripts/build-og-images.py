@@ -6,7 +6,7 @@
 Drei Kacheln, alle 1200 x 630 als JPG:
 
 - whitelabel-retainer-og.jpg   /whitelabel-retainer/
-- fallstudie-og.jpg   /case-study-solar-leadgenerierung/
+- fallstudie-butter-og.jpg   /case-study-solar-leadgenerierung/
 - standard-og.jpg   Standard fuer jede Seite ohne eigenes Bild
 
 Welche Seite welche Kachel bekommt, entscheidet inc/seo-meta.php
@@ -66,7 +66,8 @@ PAPIER = (255, 255, 255)
 TINTE = (23, 20, 18)
 GRAU = (91, 85, 77)
 MATT = (115, 107, 98)
-STEMPEL = (184, 66, 15)
+STEMPEL = TINTE
+MARKER = (243, 223, 139)
 HAAR = (222, 218, 211)
 
 
@@ -235,6 +236,11 @@ def kachel_mit_portraet(schriften, name, titel, unterzeile, absender=None, grund
     titel_font = schriften["medium"](88)
     zeilenabstand = round(titel_font.size * 0.95)
     for zeile in titel:
+        if zeile == titel[-1]:
+            # Textmarker unter der letzten Titelzeile, wie bei Links auf der Seite.
+            probe = ImageDraw.Draw(Image.new("RGB", (BREITE, HOEHE)))
+            band = setze(probe, (RAND, grundlinie), zeile, titel_font, TINTE, -0.045)
+            zeichne.rectangle([RAND - 8, grundlinie - 24, RAND + band + 8, grundlinie + 10], fill=MARKER)
         breite = setze(zeichne, (RAND, grundlinie), zeile, titel_font, TINTE, -0.045)
         pruefe_breite(RAND, breite, SPALTE_X - 40, zeile)
         grundlinie += zeilenabstand
@@ -274,7 +280,7 @@ def kachel_fallstudie(schriften, name):
     """Fall, Hauptwert, dann zwei Kennzahlen wie im Proof-Band der Startseite.
 
     Nur Werte aus dem Fall-Kanon. Mono fuer die Werte, der neue Kostenwert in
-    Stempel: Orange steht auf der Seite ausschliesslich fuer Messwerte.
+    Tinte auf dem Textmarker-Band in Butter, wie die Kennzahlen der Seite.
     """
     vorher = f"{kanon_wert('HU_E3_CPL_BEFORE')} €"
     nachher = f"{kanon_wert('HU_E3_CPL_AFTER')} €"
@@ -301,7 +307,11 @@ def kachel_fallstudie(schriften, name):
     x += 44
     pfeil(zeichne, x, grundlinie - 46, 104, STEMPEL)
     x += 104 + 44
-    x += setze_kennzahl(zeichne, (x, grundlinie), nachher, schriften, groesse, STEMPEL)
+    # Erst messen, dann das Band, dann die Zahl darueber.
+    probe = ImageDraw.Draw(Image.new("RGB", (BREITE, HOEHE)))
+    band = setze_kennzahl(probe, (x, grundlinie), nachher, schriften, groesse, TINTE)
+    zeichne.rectangle([x - 14, grundlinie - 104, x + band + 14, grundlinie + 14], fill=MARKER)
+    x += setze_kennzahl(zeichne, (x, grundlinie), nachher, schriften, groesse, TINTE)
     pruefe_breite(0, x, grenze, f"{vorher} → {nachher}")
 
     breite = setze(zeichne, (RAND, grundlinie + 84), kosten, schriften["medium"](52), TINTE, -0.03)
@@ -317,7 +327,12 @@ def kachel_fallstudie(schriften, name):
     ):
         breite = setze_kennzahl(zeichne, (links, 506), wert, schriften, 64, TINTE)
         pruefe_breite(links, breite, rechts, wert)
-        breite = setze(zeichne, (links, 556), text, schriften["medium"](28), GRAU, -0.01)
+        # Lange Bezeichnungen aus dem Kanon werden kleiner gesetzt, nicht gekuerzt.
+        for stufe in (28, 26, 24, 22, 20):
+            klein = schriften["medium"](stufe)
+            if links + zeichne.textlength(text, font=klein) <= rechts:
+                break
+        breite = setze(zeichne, (links, 556), text, klein, GRAU, -0.01)
         pruefe_breite(links, breite, rechts, text)
 
     speichere(bild, name)
@@ -366,7 +381,7 @@ def main() -> None:
             unterzeile="WordPress · Tracking · Conversion",
             grundlinie=292,
         )
-        kachel_fallstudie(schriften, "fallstudie-og.jpg")
+        kachel_fallstudie(schriften, "fallstudie-butter-og.jpg")
 
 
 if __name__ == "__main__":

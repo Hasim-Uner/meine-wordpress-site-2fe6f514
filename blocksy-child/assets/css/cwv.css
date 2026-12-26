@@ -86,7 +86,7 @@
 }
 
 .cwv-page h1 .highlight {
-  background: linear-gradient(135deg, var(--nx-gold), #ff8a00);
+  background: linear-gradient(135deg, var(--nx-gold), #e3c966);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -120,15 +120,15 @@
 }
 
 .cwv-page .btn-primary {
-  background: linear-gradient(135deg, var(--nx-gold), #ff8a00);
+  background: linear-gradient(135deg, var(--nx-gold), #e3c966);
   color: #111;
-  box-shadow: 0 8px 24px rgba(255, 176, 32, 0.25);
+  box-shadow: 0 8px 24px rgba(243, 223, 139, 0.25);
   font-weight: 800;
 }
 
 .cwv-page .btn-primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 40px rgba(255, 176, 32, 0.35);
+  box-shadow: 0 12px 40px rgba(243, 223, 139, 0.35);
 }
 
 .cwv-hero-cta {
@@ -238,7 +238,7 @@
 .result-card {
   padding: 2rem;
   border-radius: var(--nx-radius-lg);
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(255, 176, 32, 0.05));
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(243, 223, 139, 0.05));
   border: 1px solid rgba(16, 185, 129, 0.2);
   text-align: center;
   transition: var(--nx-duration) var(--nx-ease);
@@ -317,10 +317,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--nx-gold), #ff8a00);
+  background: linear-gradient(135deg, var(--nx-gold), #e3c966);
   font-weight: 800;
   color: #1a1a1a;
-  box-shadow: 0 8px 24px rgba(255, 176, 32, 0.3);
+  box-shadow: 0 8px 24px rgba(243, 223, 139, 0.3);
   font-size: 1.3rem;
 }
 
@@ -358,7 +358,7 @@
   font-size: 1.8rem;
   font-weight: 800;
   margin: 0 0 1rem;
-  background: linear-gradient(135deg, var(--nx-gold), #ff8a00);
+  background: linear-gradient(135deg, var(--nx-gold), #e3c966);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -398,7 +398,7 @@
 .cwv-price-tag {
   font-size: clamp(2.5rem, 6vw, 4rem);
   font-weight: 800;
-  background: linear-gradient(135deg, var(--nx-gold), #ff8a00);
+  background: linear-gradient(135deg, var(--nx-gold), #e3c966);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -413,9 +413,9 @@
 /* --- CTA Section --- */
 .cwv-cta-card {
   padding: 4rem;
-  background: linear-gradient(135deg, rgba(255, 176, 32, 0.08), rgba(255, 138, 0, 0.04));
+  background: linear-gradient(135deg, rgba(243, 223, 139, 0.08), rgba(243, 223, 139, 0.04));
   border-radius: var(--nx-radius-xl);
-  border: 1px solid rgba(255, 176, 32, 0.2);
+  border: 1px solid rgba(243, 223, 139, 0.2);
   text-align: center;
   margin: 3rem 0;
 }
@@ -424,7 +424,7 @@
   font-size: clamp(1.8rem, 4vw, 2.5rem);
   font-weight: 800;
   margin: 0 0 1rem;
-  background: linear-gradient(135deg, var(--nx-gold), #ff8a00);
+  background: linear-gradient(135deg, var(--nx-gold), #e3c966);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

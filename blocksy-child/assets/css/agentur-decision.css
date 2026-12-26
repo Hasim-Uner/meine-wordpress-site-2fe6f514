@@ -109,8 +109,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .agentur-decision .tun:hover {
-    background: var(--tinte);
-    color: var(--aktion-text);
+    background: var(--aktion-hover);
+    color: var(--aktion-hover-text);
   }
 
   .agentur-decision .agentur-dunkel .tun:hover {

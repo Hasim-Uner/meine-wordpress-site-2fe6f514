@@ -28,8 +28,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 function hu_ratgeber_registry() : array {
 	return [
 		'agentic-coding'               => [
-			'motiv'           => 'agentic-coding-schlussstein',
-			'alt'             => 'Ein Steinbogen, in den zuletzt ein kupferfarbener Schlussstein gesetzt wird.',
+			'motiv'           => 'agentic-coding-schlussstein-butter',
+			'alt'             => 'Ein Steinbogen, in den zuletzt ein butterfarbener Schlussstein gesetzt wird.',
 			'title'           => 'Agentic Coding: Was es ist und wo der Mensch entscheidet',
 			'excerpt'         => 'Ein Coding-Agent schreibt Code, testet ihn und bessert nach. Was Sie davon haben, wo es schiefgeht und wie Sie einen Auftrag schreiben, den man abnehmen kann.',
 			'seo_title'       => 'Agentic Coding: Bedeutung, Beispiel, Vibe-Coding-Vergleich',
@@ -37,8 +37,8 @@ function hu_ratgeber_registry() : array {
 			'vorher'          => 'c3cc42d2053027b8749e7006c4e949fa1f094748b24d8e4e169d1869d451d965',
 		],
 		'website-relaunch'             => [
-			'motiv'           => 'website-relaunch-tragende-steine',
-			'alt'             => 'Ein Turm aus hellen Steinen mit einigen kupferfarbenen, tragenden Steinen. Ein heller Stein wird herausgezogen, der Turm bleibt stehen.',
+			'motiv'           => 'website-relaunch-tragende-steine-butter',
+			'alt'             => 'Ein Turm aus hellen Steinen mit einigen butterfarbenen, tragenden Steinen. Ein heller Stein wird herausgezogen, der Turm bleibt stehen.',
 			'title'           => 'Website-Relaunch im B2B: Planung, SEO-Absicherung und Checkliste',
 			'excerpt'         => 'Welche Seiten tragen, welche dürfen weg? So planen Sie den Relaunch, ohne Anfragen und Rankings zu verlieren. Mit Rechner und Checkliste für den Livegang.',
 			'seo_title'       => 'Website-Relaunch planen: SEO, Checkliste & Kosten für B2B',
@@ -46,8 +46,8 @@ function hu_ratgeber_registry() : array {
 			'vorher'          => '343cc7c5fc9a395ab02b1f7d34d9b77240daae76ba7824076799f4e38a5a1898',
 		],
 		'wordpress-projekte-auslagern' => [
-			'motiv'           => 'wordpress-projekte-auslagern-passstueck',
-			'alt'             => 'Eine Platte mit neun Feldern. Eine kupferfarbene Kachel gleitet passgenau in das letzte freie Feld.',
+			'motiv'           => 'wordpress-projekte-auslagern-passstueck-butter',
+			'alt'             => 'Eine Platte mit neun Feldern. Eine butterfarbene Kachel gleitet passgenau in das letzte freie Feld.',
 			'title'           => 'WordPress-Projekte auslagern: Was Ihre Agentur vorher klären sollte',
 			'excerpt'         => 'Auslagern spart nur dann Zeit, wenn die Aufgabe passt. Mit Rechner, Ticketvorlage und Checkliste für Agenturen, die WordPress-Arbeit abgeben wollen.',
 			'seo_title'       => 'WordPress-Projekte auslagern: Leitfaden für Agenturen',
@@ -55,8 +55,8 @@ function hu_ratgeber_registry() : array {
 			'vorher'          => 'fce7a686d49343f06d9b2b35f93e1e462b0747e438a8fccda0457060d1b6b74f',
 		],
 		'wordpress-seo-keine-anfragen' => [
-			'motiv'           => 'website-keine-anfragen-rinne',
-			'alt'             => 'Kupferfarbene Kugeln rollen durch eine unterbrochene Rinne. Die meisten fallen durch die Lücken, nur eine erreicht die Schale am Ende.',
+			'motiv'           => 'website-keine-anfragen-rinne-butter',
+			'alt'             => 'Butterfarbene Kugeln rollen durch eine unterbrochene Rinne. Die meisten fallen durch die Lücken, nur eine erreicht die Schale am Ende.',
 			'title'           => 'Website bringt keine Anfragen? So finden Sie die undichte Stelle',
 			'excerpt'         => 'Besucher kommen, das Postfach bleibt leer. Sieben Gründe, ein Selbsttest und was Sie heute ohne Agentur selbst prüfen können.',
 			'seo_title'       => 'Website bringt keine Anfragen? 7 Gründe und ein Selbsttest',

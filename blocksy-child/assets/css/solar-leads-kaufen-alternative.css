@@ -24,7 +24,7 @@
 	font-size: 0.82rem;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
-	color: var(--nx-accent, #c9974a);
+	color: var(--nx-accent, var(--marker));
 	margin: 0 0 18px;
 	font-weight: 600;
 }
@@ -39,7 +39,7 @@
 }
 
 .hu-intercept__title strong {
-	color: var(--nx-accent, #c9974a);
+	color: var(--nx-accent, var(--marker));
 }
 
 .hu-intercept__lead {
@@ -84,12 +84,12 @@
 
 .hu-intercept__byline-author-link:hover,
 .hu-intercept__byline-author-link:focus-visible {
-	color: var(--nx-accent, #c9974a);
-	border-color: var(--nx-accent, #c9974a);
+	color: var(--nx-accent, var(--marker));
+	border-color: var(--nx-accent, var(--marker));
 }
 
 .hu-intercept__byline-author-link:focus-visible {
-	outline: 2px solid var(--nx-accent, #c9974a);
+	outline: 2px solid var(--nx-accent, var(--marker));
 	outline-offset: 4px;
 	border-radius: 2px;
 }
@@ -139,8 +139,8 @@
 .hu-intercept__hero {
 	border-top: 0;
 	background:
-		radial-gradient(circle at 18% 12%, rgba(201, 151, 74, 0.12), transparent 55%),
-		radial-gradient(circle at 92% 88%, rgba(201, 151, 74, 0.05), transparent 60%),
+		radial-gradient(circle at 18% 12%, rgba(243, 223, 139, 0.12), transparent 55%),
+		radial-gradient(circle at 92% 88%, rgba(243, 223, 139, 0.05), transparent 60%),
 		var(--nx-bg, #0a0a0a);
 }
 
@@ -166,13 +166,13 @@
 }
 
 .hu-intercept__cta-primary {
-	background: var(--nx-accent, #c9974a);
+	background: var(--nx-accent, var(--marker));
 	color: #0a0a0a;
 }
 
 .hu-intercept__cta-primary:hover,
 .hu-intercept__cta-primary:focus-visible {
-	background: #e0ad5e;
+	background: #f8eab0;
 	transform: translateY(-1px);
 	color: #0a0a0a;
 }
@@ -185,8 +185,8 @@
 
 .hu-intercept__cta-secondary:hover,
 .hu-intercept__cta-secondary:focus-visible {
-	border-color: var(--nx-accent, #c9974a);
-	color: var(--nx-accent, #c9974a);
+	border-color: var(--nx-accent, var(--marker));
+	color: var(--nx-accent, var(--marker));
 }
 
 /* Branchen-Abzweig unter dem primaeren CTA: haelt den Solar-/SHK-Pfad
@@ -199,14 +199,14 @@
 }
 
 .hu-intercept__cta-note a {
-	color: var(--nx-accent, #c9974a);
+	color: var(--nx-accent, var(--marker));
 	text-decoration: underline;
 	text-underline-offset: 3px;
 }
 
 .hu-intercept__cta-note a:hover,
 .hu-intercept__cta-note a:focus-visible {
-	color: #e0ad5e;
+	color: #f8eab0;
 }
 
 /* ── Compare-Grid ───────────────────────────────────────── */
@@ -237,8 +237,8 @@
 }
 
 .hu-intercept__panel--positive {
-	border-color: rgba(201, 151, 74, 0.32);
-	background: rgba(201, 151, 74, 0.05);
+	border-color: rgba(243, 223, 139, 0.32);
+	background: rgba(243, 223, 139, 0.05);
 }
 
 .hu-intercept__panel-title {
@@ -253,7 +253,7 @@
 }
 
 .hu-intercept__panel--positive .hu-intercept__panel-title {
-	color: var(--nx-accent, #c9974a);
+	color: var(--nx-accent, var(--marker));
 }
 
 .hu-intercept__facts {
@@ -292,7 +292,7 @@
 }
 
 .hu-intercept__panel--positive .hu-intercept__fact-key {
-	color: var(--nx-accent, #c9974a);
+	color: var(--nx-accent, var(--marker));
 }
 
 .hu-intercept__fact-label {
@@ -308,7 +308,7 @@
 }
 
 .hu-intercept__compare-note a {
-	color: var(--nx-accent, #c9974a);
+	color: var(--nx-accent, var(--marker));
 }
 
 /* ── Why-Cards ──────────────────────────────────────────── */
@@ -340,12 +340,12 @@
 
 .hu-intercept__card-title a:hover,
 .hu-intercept__card-title a:focus-visible {
-	color: var(--nx-accent, #c9974a);
+	color: var(--nx-accent, var(--marker));
 	background-size: 100% 1px;
 }
 
 .hu-intercept__card-title a:focus-visible {
-	outline: 2px solid var(--nx-accent, #c9974a);
+	outline: 2px solid var(--nx-accent, var(--marker));
 	outline-offset: 4px;
 	border-radius: 2px;
 }
@@ -358,9 +358,9 @@
 
 .hu-intercept__card:hover {
 	transform: translateY(-2px);
-	border-color: rgba(201, 151, 74, 0.28);
+	border-color: rgba(243, 223, 139, 0.28);
 	box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.4),
-	            0 0 0 1px rgba(201, 151, 74, 0.14);
+	            0 0 0 1px rgba(243, 223, 139, 0.14);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -406,7 +406,7 @@
 .hu-intercept__layer-index {
 	font-size: 1.3rem;
 	font-weight: 700;
-	color: var(--nx-accent, #c9974a);
+	color: var(--nx-accent, var(--marker));
 	letter-spacing: -0.01em;
 }
 
@@ -442,7 +442,7 @@
 }
 
 .hu-intercept__faq-item[open] {
-	border-color: rgba(201, 151, 74, 0.32);
+	border-color: rgba(243, 223, 139, 0.32);
 }
 
 .hu-intercept__faq-q {
@@ -465,7 +465,7 @@
 	right: 0;
 	top: -2px;
 	font-size: 1.4rem;
-	color: var(--nx-accent, #c9974a);
+	color: var(--nx-accent, var(--marker));
 	line-height: 1;
 }
 
@@ -484,9 +484,9 @@
 
 .hu-intercept__final {
 	background:
-		radial-gradient(circle at 50% 0%, rgba(201, 151, 74, 0.1), transparent 55%),
+		radial-gradient(circle at 50% 0%, rgba(243, 223, 139, 0.1), transparent 55%),
 		var(--nx-bg, #0a0a0a);
-	border-top: 1px solid rgba(201, 151, 74, 0.2);
+	border-top: 1px solid rgba(243, 223, 139, 0.2);
 }
 
 .hu-intercept__final .hu-intercept__h2 {
@@ -525,7 +525,7 @@
 
 .hu-intercept__matrix-head > [role="columnheader"] {
 	padding: 16px 20px;
-	background: rgba(201, 151, 74, 0.1);
+	background: rgba(243, 223, 139, 0.1);
 	color: #fff;
 	font-weight: 700;
 	font-size: 0.92rem;
@@ -557,7 +557,7 @@
 }
 
 .hu-intercept__matrix-own {
-	color: rgba(224, 173, 94, 0.95);
+	color: rgba(243, 223, 139, 0.95);
 	font-weight: 500;
 }
 
@@ -622,9 +622,9 @@
 	max-width: 72ch;
 	margin: 3.5rem auto 1rem;
 	padding: 1.75rem clamp(1rem, 4vw, 2rem);
-	border: 1px solid rgba(201, 151, 74, 0.28);
+	border: 1px solid rgba(243, 223, 139, 0.28);
 	border-radius: 14px;
-	background: rgba(201, 151, 74, 0.05);
+	background: rgba(243, 223, 139, 0.05);
 }
 
 .seo-cluster-links .related-content__eyebrow {
@@ -632,7 +632,7 @@
 	font-size: 0.78rem;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
-	color: var(--nx-accent, #c9974a);
+	color: var(--nx-accent, var(--marker));
 	margin-bottom: 0.35rem;
 }
 
@@ -659,18 +659,23 @@
 	font-weight: 600;
 	color: var(--nx-text, #f5f1ea);
 	text-decoration: none;
-	border-bottom: 1px solid rgba(201, 151, 74, 0.4);
+	border-bottom: 1px solid rgba(243, 223, 139, 0.4);
 	padding-bottom: 2px;
 	transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 .seo-cluster-links__link::before {
 	content: "→";
-	color: var(--nx-accent, #c9974a);
+	color: var(--nx-accent, var(--marker));
 }
 
 .seo-cluster-links__link:hover,
 .seo-cluster-links__link:focus-visible {
-	color: var(--nx-accent, #c9974a);
-	border-color: var(--nx-accent, #c9974a);
+	color: var(--nx-accent, var(--marker));
+	border-color: var(--nx-accent, var(--marker));
+}
+
+.seo-cluster-links__link:focus-visible {
+	outline: 2px solid var(--marker);
+	outline-offset: 4px;
 }

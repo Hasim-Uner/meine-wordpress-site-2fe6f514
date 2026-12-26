@@ -51,14 +51,14 @@ $recovery_links[] = [
 ];
 ?>
 
-<div class="site-main nexus-404-container">
-
-	<?php get_template_part( 'template-parts/breadcrumb' ); ?>
+<div class="site-main doku nexus-404-container">
 
 	<section class="nexus-404" data-track-section="error_404">
-		<div class="nexus-container">
+		<div class="blatt">
 
-			<span class="nexus-badge"><?php esc_html_e( '404 – Seite nicht gefunden', 'blocksy-child' ); ?></span>
+			<?php get_template_part( 'template-parts/breadcrumb' ); ?>
+
+			<p class="nexus-404__marke mono"><?php esc_html_e( '404 – Seite nicht gefunden', 'blocksy-child' ); ?></p>
 
 			<h1 class="nexus-404__title">
 				<?php esc_html_e( 'Diese Seite existiert nicht.', 'blocksy-child' ); ?>
@@ -68,10 +68,13 @@ $recovery_links[] = [
 				<?php esc_html_e( 'Die angeforderte Seite wurde verschoben, umbenannt oder existierte nie. Nutzen Sie die Suche oder einen der Wege darunter.', 'blocksy-child' ); ?>
 			</p>
 
-			<!-- Suche -->
-			<div class="nexus-404__search">
-				<?php get_search_form(); ?>
-			</div>
+			<form class="nexus-404__search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<label for="nexus-404-suche"><?php esc_html_e( 'Suchbegriff', 'blocksy-child' ); ?></label>
+				<div class="nexus-404__suchzeile">
+					<input id="nexus-404-suche" type="search" name="s" required>
+					<button class="tun" type="submit"><?php esc_html_e( 'Suchen', 'blocksy-child' ); ?></button>
+				</div>
+			</form>
 
 			<!-- Wege zurueck: dieselben Ziele wie der Kopf -->
 			<div class="nexus-404__links">

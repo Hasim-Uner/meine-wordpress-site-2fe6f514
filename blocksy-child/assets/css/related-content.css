@@ -17,7 +17,7 @@
 }
 
 .related-content__eyebrow {
-  color: var(--nx-accent-text, #d9bd82);
+  color: var(--nx-accent-text, #f3df8b);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -45,7 +45,7 @@
 }
 
 .related-content__primary-link a {
-  color: var(--nx-accent-text, #d9bd82);
+  color: var(--nx-accent-text, #f3df8b);
   font-weight: 800;
   text-decoration: none;
 }
@@ -70,7 +70,7 @@
 }
 
 .related-content__category {
-  color: var(--nx-accent-text, #d9bd82);
+  color: var(--nx-accent-text, #f3df8b);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -96,7 +96,7 @@
 
 .related-content__title a:hover,
 .related-content__title a:focus-visible {
-  color: var(--nx-accent-text, #d9bd82);
+  color: var(--nx-accent-text, #f3df8b);
 }
 
 .related-content__excerpt {

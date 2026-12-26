@@ -61,7 +61,7 @@ a.wp-block-button__link[href*="case-studies"]:hover {
 [class*="modell-b"],
 .model-b {
   border-left: 3px solid var(--nx-gold) !important;
-  box-shadow: 0 0 30px rgba(212,175,55,0.06) !important;
+  box-shadow: 0 0 30px rgba(243, 223, 139,0.06) !important;
 }
 
 
@@ -1301,7 +1301,7 @@ section.blog-preview,
 }
 
 :root[data-nx-theme='light'] .price-box {
-  color: #7b5b2f;
+  color: #171412;
 }
 
 :root[data-nx-theme='light'] .highlight-step {
