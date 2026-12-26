@@ -53,6 +53,7 @@ function hu_get_article_covers() : array {
 			'asset' => 'assets/img/blog/wattfox-leads-solarteure-butter.webp',
 			'title' => 'Wattfox: Wer bekommt die Anfrage?',
 			'alt'   => 'Wattfox: Wer bekommt die Anfrage? Hinter einem geöffneten butterfarbenen Umschlag fächern sich helle Umschläge auf.',
+			'allow_draft' => true,
 		],
 		'design-ist-mehr-als-aesthetik' => [
 			'asset' => 'assets/img/blog/design-aesthetik-lichtspur.webp',
@@ -63,11 +64,13 @@ function hu_get_article_covers() : array {
 			'asset' => 'assets/img/blog/daa-photovoltaik-leads-butter.webp',
 			'title' => 'DAA: Was bringt der PV-Fokus?',
 			'alt'   => 'DAA: Was bringt der PV-Fokus? Eine butterfarbene Karte steckt unter einem Dachmodell mit Photovoltaikmodulen.',
+			'allow_draft' => true,
 		],
 		'leadfluss-pv-leads-einordnung' => [
 			'asset' => 'assets/img/blog/leadfluss-videomarketing-solar-butter.webp',
 			'title' => 'Leadfluss: Was bleibt nach dem Video?',
 			'alt'   => 'Leadfluss: Was bleibt nach dem Video? Ein gewellter butterfarbener Filmstreifen endet in einer hellen Kontaktkarte.',
+			'allow_draft' => true,
 		],
 		'wordpress-seo-keine-anfragen' => [
 			'asset' => 'assets/img/blog/website-keine-anfragen-rinne-butter.webp',
@@ -109,7 +112,7 @@ function hu_get_article_covers() : array {
 			'title' => 'B2B-Landingpage: Der Anfrageweg',
 			'alt'   => 'Ein butterfarbenes Band verläuft über drei helle Papierflächen. An der ersten Kante setzt es versetzt wieder an.',
 		],
-		'solar-leads-kaufen-lohnt-sich' => $solar_cover,
+		'solar-leads-kaufen-lohnt-sich' => $solar_cover + [ 'allow_draft' => true ],
 		'solar-leads-kaufen-alternative' => $solar_cover + [ 'post_type' => 'page' ],
 		'owned-leads-statt-ad-miete' => [
 			'asset' => 'assets/img/blog/owned-leads-eigener-anfrageweg-butter.webp',

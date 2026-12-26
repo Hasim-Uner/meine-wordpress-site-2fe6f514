@@ -1544,7 +1544,7 @@ html.sol-anim .solara-landing .sol-chain.is-live .sol-chain-line { stroke-dashof
 
 /* ─── Akzent als Textrolle (AA) ──────────────────────────────
    Ueberall dort, wo --accent als color/fill statt als Flaeche
-   dient. Ohne diese Liste faellt Butter-auf-Papier auf ~3,7:1. */
+   dient. Ohne diese Liste stuende Butter auf Papier mit 1,3:1. */
 .solara-landing :is(.sol-hero, .sol-chain, .sol-trust) :is(
   .hu-hero__title-2,
   .sol-hero-callink a,
@@ -1561,8 +1561,7 @@ html.sol-anim .solara-landing .sol-chain.is-live .sol-chain-line { stroke-dashof
 ) {
   color: var(--accent-ink);
 }
-/* Hover: nur eine Stufe heller, nicht bis --accent — #171412 faellt auf
-   Papier auf 3,75:1. #5b554d haelt 4,77:1 und bleibt sichtbar anders. */
+/* Hover: eine Stufe heller als die Tinte, auf Papier weiter gut lesbar. */
 .solara-landing .sol-hero :is(
   .sol-hero-callink a:hover,
   .sol-hero-callink a:focus-visible,

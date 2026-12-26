@@ -1,4 +1,4 @@
-/* Seite nicht gefunden: nur das Delta zu system.css. */
+/* Seite nicht gefunden und Suchergebnisse: nur das Delta zu system.css. */
 
 .nexus-404 .blatt {
   padding-block: var(--s5) var(--s6);
@@ -97,6 +97,76 @@
   }
 
   .doku .nexus-404__link-list a:hover {
+    background: var(--marker);
+    color: var(--marker-tinte);
+  }
+}
+
+/* ══ Suchergebnisse ═══════════════════════════════════════════ */
+
+.nexus-suche__liste {
+  max-width: 46rem;
+  margin: var(--s4) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--strich);
+  list-style: none;
+}
+
+.nexus-suche__liste li {
+  padding-block: var(--s3);
+  border-bottom: 1px solid var(--haar);
+}
+
+.doku .nexus-suche__liste h2 {
+  margin: 0;
+  font-size: var(--grad-text);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.nexus-suche__liste a {
+  display: inline-block;
+  padding-block: 4px;
+  color: var(--tinte);
+  text-underline-offset: 3px;
+}
+
+.nexus-suche__liste p {
+  margin: var(--s0) 0 0;
+  color: var(--grau);
+  font-size: var(--grad-klein);
+}
+
+.doku .nexus-suche__leer { margin-top: var(--s4); }
+
+.nexus-suche .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin-top: var(--s3);
+}
+
+.doku .nexus-suche .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: var(--s1);
+  border: 1px solid var(--haar);
+  color: var(--tinte);
+  text-decoration: none;
+}
+
+.doku .nexus-suche .page-numbers.current {
+  border-color: var(--strich);
+  background: var(--marker);
+  color: var(--marker-tinte);
+}
+
+@media (hover: hover) {
+  .doku .nexus-suche__liste a:hover,
+  .doku .nexus-suche a.page-numbers:hover {
     background: var(--marker);
     color: var(--marker-tinte);
   }
