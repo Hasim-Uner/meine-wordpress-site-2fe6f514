@@ -298,6 +298,50 @@ function nexus_redirect_legacy_offer_paths() {
 	exit;
 }
 
+/**
+ * Neuer Name eines Theme-Bildes, das 2026-12-26 mit der Akzentfarbe umbenannt wurde.
+ *
+ * Der Seitencache liefert altes HTML noch Stunden nach einem Deploy aus, und
+ * Vorschauen in anderen Diensten kennen nur die alten Adressen.
+ *
+ * @param string $datei Pfad unter assets/, ohne fuehrenden Schraegstrich.
+ * @return string Neuer Pfad unter assets/ oder leer.
+ */
+function hu_get_renamed_asset( $datei ) {
+	if ( ! preg_match( '#^(brand|img|img/blog|img/blog/ratgeber|img/links|video/blog)/([a-z0-9-]+)\.(svg|png|jpg|webp|mp4)$#', $datei, $teile ) || str_contains( $teile[2], '-butter' ) ) {
+		return '';
+	}
+
+	$name = in_array( $teile[2], [ 'favicon-copper', 'favicon-dark' ], true )
+		? 'favicon-butter'
+		: preg_replace( '/(?=-og$|-(?:640|960)$)|$/', '-butter', $teile[2], 1 );
+	$neu  = $teile[1] . '/' . $name . '.' . $teile[3];
+
+	return is_file( get_stylesheet_directory() . '/assets/' . $neu ) ? $neu : '';
+}
+
+add_action( 'template_redirect', 'hu_redirect_renamed_assets', 1 );
+/**
+ * Alte Bildadressen auf die neuen Dateien leiten. Vorhandene Dateien beantwortet
+ * der Webserver, hier kommen nur fehlende an.
+ *
+ * @return void
+ */
+function hu_redirect_renamed_assets() {
+	if ( ! is_404() ) {
+		return;
+	}
+
+	$pfad  = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', PHP_URL_PATH );
+	$basis = (string) wp_parse_url( get_stylesheet_directory_uri(), PHP_URL_PATH ) . '/assets/';
+	$neu   = str_starts_with( $pfad, $basis ) ? hu_get_renamed_asset( substr( $pfad, strlen( $basis ) ) ) : '';
+
+	if ( '' !== $neu ) {
+		wp_safe_redirect( get_stylesheet_directory_uri() . '/assets/' . $neu, 301 );
+		exit;
+	}
+}
+
 add_action( 'template_redirect', 'nexus_redirect_legacy_results_path', 1 );
 /**
  * Redirect legacy proof overview paths to the case study.
