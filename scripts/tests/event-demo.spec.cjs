@@ -384,8 +384,12 @@ for (const [width, date, day, week] of [
     await expect(field('venue-title')).toBeFocused();
     await expect(field('week')).toContainText(week);
     await expect(berlin).toHaveText('50 %');
-    await expect(slot(0, day)).toBeDisabled();
-    await expect(slot(0, day)).toHaveAttribute('aria-pressed', 'false');
+    await expect(slot(0, day)).toHaveAccessibleName(/Frei, Firmenabend für 24 Gäste, Auftrag öffnen/);
+    await expect(slot(0, day)).not.toHaveAttribute('aria-pressed', /.*/);
+    await slot(0, day).press('Space');
+    await expect(field('question')).toBeFocused();
+    await expect(field('result')).toHaveText('B-042 · 0 Aufträge');
+    await press('compare');
     await expect(field('consequence')).toContainText('8 von 16');
     await slot(1, 1).press('Space');
     await expect(row(1).locator('.load b')).toHaveText('100 %');
@@ -393,7 +397,10 @@ for (const [width, date, day, week] of [
     await slot(1, 1).press('Space');
     for (const action of ['back-to-story', 'online', 'team', 'compare']) await press(action);
     await expect(berlin).toHaveText('75 %');
-    await expect(slot(0, day)).toHaveAttribute('aria-pressed', 'true');
+    await expect(slot(0, day)).toHaveAccessibleName(/Belegt, Firmenabend für 24 Gäste, Zahlung öffnen/);
+    await expect(page.locator('.company-night')).toHaveCount(1);
+    const background = (el) => el.evaluate((node) => getComputedStyle(node).backgroundColor);
+    expect(await background(slot(0, day))).not.toEqual(await background(slot(0, 0)));
     await expect(field('deals')).toHaveText('1');
     await expect(field('consequence')).toContainText('7 von 16');
     await press('plan-ads');
@@ -459,6 +466,9 @@ for (const width of [320, 1120]) {
     await expect(field('brief-note')).toContainText('je 150 €');
     await expect(field('used')).toHaveText('600 €');
     await expect(field('planned')).toHaveText('300 €');
+    await expect(field('committed')).toHaveCSS('stroke', /hu-ed-reserve/);
+    await expect(field('committed')).toHaveAttribute('d', 'M0 5H180');
+    await expect(field('spent')).toHaveAttribute('d', 'M0 5H120');
     await expect(field('left')).toHaveText('600 €');
     await page.locator('.allocation summary').press('Enter');
     await expect(field('invest')).toHaveAttribute('aria-pressed', 'true');
@@ -608,3 +618,54 @@ test('Tischkarte · direkter Einstieg im Dashboard mit Absage und Neustart', asy
   await press('close-route');
   await expect(page.locator('#hu-ed-card')).toBeFocused();
 });
+
+for (const width of [320, 390, 1440]) {
+  test('Gedeck · Rückweg, Terminwechsel und doppelte Schriftgröße bei ' + width, async ({ page }) => {
+    await openDemo(page, width);
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%';
+    });
+    const field = (key) => page.locator('#hu-ed-' + key);
+    const press = (key) => field(key).press('Enter');
+    const marker = page.locator('.company-night');
+    const fits = async () =>
+      expect(
+        await page.evaluate(() =>
+          [
+            ...document.querySelectorAll(
+              'html, #hu-event-demo, .week-row, .evening, .allocation-key, .rowlabel',
+            ),
+          ].every((el) => el.scrollWidth <= el.clientWidth + 1),
+        ),
+      ).toBe(true);
+    await page.locator('[data-v="4"]').press('Enter');
+    await expect(marker).toHaveAccessibleName(/Donnerstag, 18. März, Frei.*Anfrage öffnen/);
+    await fits();
+    await marker.press('Enter');
+    await expect(field('question')).toBeFocused();
+    await fits();
+    await field('date').selectOption('Freitag im April');
+    await press('compare');
+    await expect(marker).toHaveAccessibleName(/Freitag, 9. April, Frei.*Anfrage öffnen/);
+    await expect(page.locator('.week-row').first().locator('[aria-pressed]')).toHaveCount(3);
+    await marker.press('Space');
+    await expect(field('attempts')).toHaveText('0 Versuche');
+    for (const key of ['forward', 'forward', 'decide', 'decide', 'online', 'compare']) await press(key);
+    await expect(marker).toHaveAccessibleName(/Freitag, 9. April, Belegt.*Zahlung öffnen/);
+    await marker.press('Enter');
+    await expect(field('bill')).toBeVisible();
+    await press('bill');
+    await press('deposit');
+    await press('compare');
+    await marker.press('Space');
+    await expect(field('berlin-due')).toHaveText('800 €');
+    await expect(field('deals')).toHaveText('1');
+    await press('compare');
+    await press('plan-ads');
+    await field('proof').check();
+    await field('slots').check();
+    await press('invest');
+    await expect(field('planned')).toHaveText('300 €');
+    await fits();
+  });
+}

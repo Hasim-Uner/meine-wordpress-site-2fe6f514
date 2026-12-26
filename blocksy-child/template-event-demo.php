@@ -434,7 +434,7 @@ get_header();
           </div>
           <h1 id="hu-ed-venue-title" tabindex="-1">Wo ist noch <em>ein Abend frei?</em></h1>
           <p id="hu-ed-booking-note"></p>
-          <p class="week-guide">Klicke auf einen anderen Abend, um ihn zu belegen oder wieder freizugeben.</p>
+          <p class="week-guide" id="hu-ed-week-guide"></p>
           <div class="week-grid">
             <div class="week-head" aria-hidden="true">
               <span>Standort</span>
@@ -457,6 +457,7 @@ get_header();
                 </h2>
                 <?php for ( $evening = 0; $evening < 4; $evening++ ) : ?>
                   <button type="button" class="evening">
+                    <small aria-hidden="true"></small>
                     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
                     <span></span>
                   </button>
@@ -466,7 +467,8 @@ get_header();
             <?php endforeach; ?>
           </div>
           <div class="week-key">
-            <span>＋ Frei</span><span>✓ Belegt</span><span>Orange · Berliner Firmenabend</span>
+            <span>＋ Frei</span><span>✓ Belegt</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path id="hu-ed-setting" d="M12 6a5 6 0 1 1 0 12 5 6 0 1 1 0-12ZM2 3v5q2 3 4 0V3M4 3v18M21 21V3q-3 2-2 10h2"/></svg>Firmenabend für 24</span>
           </div>
           <div class="week-feedback" role="status" aria-atomic="true">
             <strong id="hu-ed-free"></strong>
@@ -532,6 +534,12 @@ get_header();
               </div>
             </div>
             <svg class="budget-line" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <pattern id="hu-ed-reserve" patternUnits="userSpaceOnUse" width="5" height="5">
+                  <rect width="5" height="5"/>
+                  <path d="M-1 1l2-2M0 5l5-5M4 6l2-2"/>
+                </pattern>
+              </defs>
               <path d="M0 5H300"/>
               <path id="hu-ed-committed"/>
               <path id="hu-ed-spent"/>
