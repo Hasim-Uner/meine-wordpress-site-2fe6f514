@@ -21,6 +21,7 @@ $hu_titel = 'Haşim Üner: Dokus und Websites';
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#a7a39d">
+<?php hu_output_brand_favicon_meta(); ?>
 <title><?php echo esc_html( $hu_titel ); ?></title>
 <meta name="description" content="Alle Wege zu Haşim Üner: die Dokus von Freiheitsgrad auf YouTube und TikTok und die Arbeit als Webentwickler.">
 <link rel="preload" href="<?php echo esc_url( $hu_base . '/fonts/Satoshi-Variable.woff2' ); ?>" as="font" type="font/woff2" crossorigin>

@@ -15,6 +15,7 @@ function nexus_get_current_request_path() { return $GLOBALS['path']; }
 function get_page_by_path( $slug ) { return $GLOBALS['existing']; }
 function status_header( $code ) { $GLOBALS['status'] = $code; }
 function nocache_headers() {}
+function hu_output_brand_favicon_meta() { echo '<link rel="icon" href="favicon-butter.svg">'; }
 class LinksQuery {
 	public $posts = [], $query = [], $query_vars = [], $is_404 = true, $is_home = false, $is_page = false, $is_singular = false;
 	public function set( $name, $value ) { $this->query_vars[ $name ] = $value; }
@@ -49,6 +50,7 @@ foreach ( hu_links_page_targets() as $name => $url ) {
 	check_links( str_contains( $html, 'href="' . esc_url( $url ) . '"' ), "Link $name" );
 }
 check_links( 1 === substr_count( $html, '<h1' ) && str_contains( $html, 'noindex, follow' ), 'One h1 and noindex' );
+check_links( str_contains( $html, 'rel="icon"' ), 'Favicon' );
 check_links( ! preg_match( '#<(script|link|img)[^>]+(src|href)="https?://(?!hasimuener\.de)#', $html ) || isset( $argv[2] ), 'No third-party resources' );
 if ( isset( $argv[1] ) ) {
 	file_put_contents( $argv[1], $html );
