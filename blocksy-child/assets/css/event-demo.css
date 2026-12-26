@@ -783,9 +783,15 @@
   color: var(--papier);
 }
 #hu-event-demo .journey-steps [aria-pressed='true'] {
-  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: var(--s0);
 }
-#hu-event-demo :is(.journey-steps [aria-pressed='true'] span, .journey .next) {
+#hu-event-demo .journey-steps [aria-pressed='true'] span {
+  background: var(--marker);
+  color: var(--marker-tinte);
+  border-color: currentColor;
+}
+#hu-event-demo .journey .next {
   background: var(--red);
   color: var(--papier);
   border-color: var(--red);
@@ -1390,16 +1396,34 @@
   border-color: var(--ink);
   color: var(--papier);
 }
-#hu-event-demo .evening:disabled {
-  opacity: 1;
-  border: 2px solid var(--stempel);
-  color: var(--stempel);
-  text-decoration: none;
-  cursor: default;
+#hu-event-demo .evening small {
+  display: none;
 }
-#hu-event-demo .evening:disabled[aria-pressed='true'] {
-  background: var(--stempel);
-  color: var(--papier);
+#hu-event-demo .company-night,
+#hu-event-demo .week-key svg {
+  background: var(--marker);
+  color: var(--marker-tinte);
+  border: 1px solid currentColor;
+}
+#hu-event-demo .company-night {
+  text-decoration: underline;
+  text-underline-offset: var(--s0);
+}
+#hu-event-demo .week-key span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s0);
+}
+#hu-event-demo .week-key svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: var(--s0);
+  border-radius: var(--r1);
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 #hu-event-demo .load b {
   display: block;
@@ -1410,12 +1434,10 @@
 }
 #hu-event-demo .week-key {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: var(--s1);
   margin-block: var(--s1) var(--s2);
-}
-#hu-event-demo .week-key span:last-child {
-  color: var(--stempel);
 }
 #hu-event-demo .week-feedback {
   background: var(--papier);
@@ -1445,7 +1467,7 @@
       color var(--t-norm) var(--ease-weich);
   }
 }
-@container (max-width: 790px) {
+@container (max-width: 50rem) {
   #hu-event-demo .week-row h2 svg {
     display: none;
   }
@@ -1459,7 +1481,7 @@
     font-size: var(--mono-m);
   }
 }
-@container (max-width: 570px) {
+@container (max-width: 36rem) {
   #hu-event-demo :is(.week-head, .week-row) {
     grid-template-columns: minmax(5.25rem, 1.6fr) repeat(4, minmax(0, 1fr));
   }
@@ -1487,12 +1509,79 @@
   #hu-event-demo .load b {
     font-size: inherit;
   }
+}
+@container (max-width: 570px) {
   #hu-event-demo .tabs {
     grid-template-columns: repeat(2, 1fr);
   }
   #hu-event-demo .tabs button:first-child {
     grid-column: 1 / -1;
   }
+}
+
+/* Bei vergrößerter Schrift steht der Wochentag direkt am Termin. */
+@container (max-width: 19.5rem) {
+  #hu-event-demo .week-head {
+    display: none;
+  }
+  #hu-event-demo .week-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+  #hu-event-demo .week-row h2 {
+    font-size: 1rem;
+    grid-column: 1/-1;
+  }
+  #hu-event-demo .load {
+    grid-area: 2 / 1 / auto / -1;
+  }
+  #hu-event-demo .evening {
+    grid-row: auto;
+    padding: var(--s0);
+  }
+  #hu-event-demo .evening small {
+    display: block;
+    font: inherit;
+  }
+  #hu-event-demo .week-key,
+  #hu-event-demo .planning .rowlabel {
+    flex-wrap: wrap;
+  }
+  #hu-event-demo .planning .allocation-key {
+    grid-template-columns: 1fr;
+  }
+  #hu-event-demo .allocation-key span {
+    display: flex;
+    align-items: center;
+    text-align: left;
+  }
+  #hu-event-demo .allocation-key b {
+    margin-left: auto;
+    font-size: var(--mono-m);
+  }
+  #hu-event-demo .planning .side .big {
+    font-size: min(2rem, 13cqw);
+  }
+  #hu-event-demo .journey .placecard {
+    min-width: 0;
+    max-width: 92%;
+  }
+  #hu-event-demo .journey-steps span {
+    width: min(2rem, 14cqw);
+    height: min(2rem, 14cqw);
+  }
+  #hu-event-demo .journey-steps::before {
+    top: min(1rem, 7cqw);
+  }
+  #hu-event-demo .request-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#hu-event-demo :is(.venues, .journey, .planning) {
+  overflow-wrap: anywhere;
+}
+#hu-event-demo .scene > * {
+  min-width: 0;
 }
 
 /* Berlin: Rückblick, freie Termine und die nächste Werberunde. */
@@ -1553,11 +1642,20 @@
 #hu-event-demo #hu-ed-spent {
   stroke: var(--ink);
 }
+#hu-event-demo #hu-ed-reserve rect {
+  fill: var(--marker);
+  stroke: none;
+}
+#hu-event-demo #hu-ed-reserve path {
+  stroke: var(--marker-tinte);
+  stroke-width: 1;
+  stroke-dasharray: none;
+}
 #hu-event-demo #hu-ed-committed {
-  stroke: var(--red);
+  stroke: url(#hu-ed-reserve);
 }
 @media (prefers-reduced-motion: no-preference) {
-  #hu-event-demo .budget-line path {
+  #hu-event-demo .budget-line > path {
     transition: d var(--t-norm) var(--ease-weich);
   }
 }
@@ -1566,9 +1664,22 @@
   grid-template-columns: repeat(3, 1fr);
   font: var(--mono-m) / 1.5 var(--mono);
 }
+#hu-event-demo .allocation-key span::before {
+  content: '';
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: var(--s0);
+  background: var(--ink);
+}
 #hu-event-demo .allocation-key span:nth-child(2) {
   text-align: center;
-  color: var(--red);
+}
+#hu-event-demo .allocation-key span:nth-child(2)::before {
+  background: repeating-linear-gradient(45deg, var(--marker) 0 3px, var(--marker-tinte) 3px 4px);
+}
+#hu-event-demo .allocation-key span:last-child::before {
+  background: var(--line);
 }
 #hu-event-demo .allocation-key span:last-child {
   text-align: right;

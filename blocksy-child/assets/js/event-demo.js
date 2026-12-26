@@ -934,7 +934,10 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     buttons.forEach((button, day) => {
       button.onclick = () => {
         const { index, target, rows } = schedule();
-        if (!city && day === target) return;
+        if (city === 0 && day === target) {
+          // The marker opens the case. Only a confirmation in the case can take this evening.
+          return visit(state.acceptedVia ? 4 : state.origin ? 3 : 2);
+        }
         const calendars = state.calendars.slice();
         const updated = calendars[index].slice();
         updated[city] = updated[city].slice();
@@ -950,27 +953,33 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     const date = (day) => weekdays[day] + ', ' + (start + day) + '. ' + month;
     const berlinFree = rows[0].filter((taken) => !taken).length;
     const occupied = rows[0].length - berlinFree;
-    id('compare').hidden = state.step < 3;
+    id('compare').hidden = state.step < 2;
     id('slots').disabled = berlinFull;
     storyText('check-week', berlinFree + ' von 4 Abenden frei · Termine ansehen →');
     if (state.v !== 4) return;
     storyText('week', 'Beispielwoche · ' + start + '. bis ' + (start + 3) + '. ' + month + ' 2027');
+    const destination = state.acceptedVia ? 'Zahlung' : state.origin ? 'Auftrag' : 'Anfrage';
     const note = !state.date
-      ? 'Ohne Terminwunsch zeigen wir die Märzwoche als Beispiel. Der Donnerstag ist noch frei.'
+      ? 'Der Donnerstag ist ein Beispiel. In der Anfrage kannst du den Termin wählen.'
       : state.acceptedVia
-        ? 'Am ' +
-          weekdays[target] +
-          ' kommen 24 Gäste. Berlins Auslastung steigt von ' +
+        ? '24 Gäste am ' +
+          date(target) +
+          '. Der Auftrag hebt die Auslastung in Berlin von ' +
           (occupied - 1) * 25 +
           '\u00a0% auf ' +
           occupied * 25 +
           '\u00a0%.'
         : state.stage === 'lost'
           ? 'Die Firma hat abgesagt. Der ' + weekdays[target] + ' bleibt in Berlin frei.'
-          : 'Der ' +
-            weekdays[target] +
-            ' ist in Berlin noch frei. Erst die Zusage für 24 Gäste belegt den Abend.';
+          : 'Für 24 Gäste ist am ' + date(target) + ' noch Platz. Erst die Zusage belegt den Abend.';
     storyText('booking-note', note);
+    storyText(
+      'week-guide',
+      'Das Gedeck öffnet ' +
+        (destination === 'Auftrag' ? 'den ' : 'die ') +
+        destination +
+        '. Die anderen Abende kannst du belegen oder freigeben.',
+    );
     all('.week-head b').forEach((el, i) => (el.textContent = start + i + '.'));
     let totalFree = 0;
     venueRows.forEach(({ name, buttons, rate, free }, city) => {
@@ -981,18 +990,27 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       buttons.forEach((button, day) => {
         const reserved = rows[city][day];
         const special = city === 0 && day === target;
-        button.disabled = special;
-        button.setAttribute('aria-pressed', reserved);
+        const status = reserved ? 'Belegt' : 'Frei';
+        button.classList.toggle('company-night', special);
+        if (special) button.removeAttribute('aria-pressed');
+        else button.setAttribute('aria-pressed', reserved);
         button.setAttribute(
           'aria-label',
           name +
             ', ' +
             date(day) +
-            (special ? ', Firmenabend für 24 Gäste' : '') +
-            (reserved ? ', belegt' : ', frei'),
+            ', ' +
+            status +
+            (special ? ', Firmenabend für 24 Gäste, ' + destination + ' öffnen' : ''),
         );
-        button.querySelector('span').textContent = reserved ? 'Belegt' : 'Frei';
-        button.querySelector('path').setAttribute('d', reserved ? 'M4 12l5 5L20 6' : 'M5 12h14M12 5v14');
+        button.querySelector('small').textContent = weekdays[day].slice(0, 2) + ' ' + (start + day) + '.';
+        button.querySelector('span').textContent = status;
+        button
+          .querySelector('path')
+          .setAttribute(
+            'd',
+            special ? id('setting').getAttribute('d') : reserved ? 'M4 12l5 5L20 6' : 'M5 12h14M12 5v14',
+          );
       });
     });
     const { city, day } = state.changed || { city: 0, day: target };
