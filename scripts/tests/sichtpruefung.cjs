@@ -158,7 +158,7 @@ module.exports = function sichtpruefung() {
     if (box.width < 4 || box.height < 4 || s.clipPath !== 'none') continue;
     const hatText = [...el.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.data.trim());
     if (hatText) { pruefeKontrast(el); pruefeNummer(el); }
-    if (el.matches('input:is([type="text"], [type="email"], [type="url"], [type="tel"], [type="number"], [type="search"], [type="password"], :not([type])), select, textarea') && !losgeloest(s)) pruefeFeld(el);
+    if (el.matches('input:is([type="text"], [type="email"], [type="url"], [type="tel"], [type="number"], [type="search"], [type="password"], [type="date"], :not([type])), select, textarea') && !el.matches(':disabled') && !losgeloest(s)) pruefeFeld(el);
     if (el instanceof SVGElement) continue;
     if (s.display !== 'inline' && !losgeloest(s) && (hatText || el.matches('img, input, select, textarea, button') || istKarte(el))) pruefeUeberstand(el, box);
     if (/flex|grid/.test(s.display)) pruefeReihe(el);
