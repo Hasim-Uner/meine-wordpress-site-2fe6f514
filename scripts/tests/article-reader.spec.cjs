@@ -314,6 +314,18 @@ test('ratgeber: self-test names the first gap and resets', async ({ page }) => {
   await expect(tool.locator('input:checked')).toHaveCount(0);
 });
 
+// Geplante LinkedIn-Beiträge kündigen genau diese Anzahlen an.
+test('ratgeber: promised checklists keep their number of items', async ({ page }) => {
+  await open(page, 'wordpress-seo-keine-anfragen', 390);
+  await expect(page.locator('#gruende')).toContainText('Sieben Lecks');
+  await expect(page.locator('#article-content h3').filter({ hasText: /^[1-7]\. / })).toHaveCount(7);
+  await expect(page.locator('#selbst-pruefen')).toContainText('Zehn Fragen');
+  await expect(page.locator('.hu-pruef li')).toHaveCount(10);
+  await page.unrouteAll();
+  await open(page, 'wordpress-projekte-auslagern', 390);
+  await expect(page.locator('.hu-pruef li')).toHaveCount(10);
+});
+
 test('ratgeber: calculators use the entered numbers', async ({ page }) => {
   await open(page, 'website-relaunch', 390);
   const relaunch = page.locator('.hu-rechner');

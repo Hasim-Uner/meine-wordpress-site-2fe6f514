@@ -20,10 +20,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Editorial identity, artwork and source fingerprint per article.
  *
- * `vorher` ist der Fingerabdruck der zuletzt veroeffentlichten Fassung, siehe
- * hu_ratgeber_fingerprint(). Nur dieser Stand wird einmalig ersetzt.
+ * `vorher` nennt den Fingerabdruck der zuletzt veroeffentlichten Fassung (oder
+ * mehrere), siehe hu_ratgeber_fingerprint(). Nur ein solcher Stand wird ersetzt.
+ * Fuer eine neue Fassung den bisherigen Stand ergaenzen und den Optionsnamen in
+ * hu_maybe_refresh_ratgeber() weiterzaehlen.
  *
- * @return array<string, array<string, string>>
+ * @return array<string, array<string, string|array<int, string>>>
  */
 function hu_ratgeber_registry() : array {
 	return [
@@ -58,10 +60,13 @@ function hu_ratgeber_registry() : array {
 			'motiv'           => 'website-keine-anfragen-rinne-butter',
 			'alt'             => 'Butterfarbene Kugeln rollen durch eine unterbrochene Rinne. Die meisten fallen durch die Lücken, nur eine erreicht die Schale am Ende.',
 			'title'           => 'Website bringt keine Anfragen? So finden Sie die undichte Stelle',
-			'excerpt'         => 'Besucher kommen, das Postfach bleibt leer. Sieben Gründe, ein Selbsttest und was Sie heute ohne Agentur selbst prüfen können.',
+			'excerpt'         => 'Besucher kommen, das Postfach bleibt leer. Sieben Lecks, ein Selbsttest und zehn Fragen, mit denen Sie Ihre Website heute selbst prüfen.',
 			'seo_title'       => 'Website bringt keine Anfragen? 7 Gründe und ein Selbsttest',
 			'seo_description' => 'Ihre Website hat Besucher, aber keine Anfragen? Finden Sie mit sieben Fragen die Stelle, an der es hakt, und prüfen Sie das Wichtigste gleich selbst.',
-			'vorher'          => '211216796dbd70712073c6658040854a2ac944517e0cee9686a2ba104a08c230',
+			'vorher'          => [
+				'211216796dbd70712073c6658040854a2ac944517e0cee9686a2ba104a08c230',
+				'd76aa43536e7ce97bcbae96e08d5b733a3d000cf4becc5de2264973d3adf1855',
+			],
 		],
 	];
 }
@@ -70,7 +75,7 @@ function hu_ratgeber_registry() : array {
  * Return the registry entry of one article.
  *
  * @param string $slug Post slug.
- * @return array<string, string>|null
+ * @return array<string, string|array<int, string>>|null
  */
 function hu_ratgeber( string $slug ) : ?array {
 	return hu_ratgeber_registry()[ $slug ] ?? null;
@@ -108,7 +113,7 @@ add_action( 'wp_enqueue_scripts', 'hu_enqueue_ratgeber_assets', 110 );
  * nach dem Seitenaufbau und nur, wenn weder Datensparen noch reduzierte
  * Bewegung gewuenscht ist.
  *
- * @param array<string, string> $ratgeber Registry entry.
+ * @param array<string, string|array<int, string>> $ratgeber Registry entry.
  * @return void
  */
 function hu_ratgeber_hero( array $ratgeber ) : void {
@@ -202,7 +207,7 @@ function hu_ratgeber_source( string $slug ) : string {
  * @return void
  */
 function hu_maybe_refresh_ratgeber() : void {
-	$option_key = 'hu_ratgeber_refreshed_2026_12';
+	$option_key = 'hu_ratgeber_refreshed_2026_12_28';
 
 	if ( wp_installing() || wp_doing_ajax() || wp_doing_cron() || get_option( $option_key ) ) {
 		return;
@@ -220,7 +225,7 @@ function hu_maybe_refresh_ratgeber() : void {
 		if ( $stored === hu_ratgeber_fingerprint( $content ) ) {
 			continue;
 		}
-		if ( $stored !== $ratgeber['vorher'] ) {
+		if ( ! in_array( $stored, (array) $ratgeber['vorher'], true ) ) {
 			error_log( '[HU Ratgeber] Im Editor geändert, nicht ersetzt: ' . $slug );
 			continue;
 		}
