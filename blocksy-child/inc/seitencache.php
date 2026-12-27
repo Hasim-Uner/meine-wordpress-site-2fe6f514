@@ -15,23 +15,60 @@ if ( ! defined( 'ABSPATH' ) ) {
 const HU_SEITENCACHE_OPTION = 'hu_seitencache_geleert';
 
 /**
- * Den ganzen Seitencache leeren, mit der Funktion aus dem Raidboxes-Plugin.
+ * Das Objekt finden, das beim Speichern einer Seite den Varnish leert.
  *
- * @return string `geleert`, `funktion_fehlt` oder `fehler`.
+ * Raidboxes liefert als Must-Use-Plugin einen Ableger von "Varnish HTTP Purge".
+ * Gesucht wird ueber dessen shutdown-Hook, weil der Klassenname nicht
+ * zugesichert ist.
+ *
+ * @return callable|null Die Funktion purge_url( $url ).
+ */
+function hu_seitencache_funktion() {
+	$hook = $GLOBALS['wp_filter']['shutdown'] ?? null;
+
+	foreach ( (array) ( $hook->callbacks ?? [] ) as $gruppe ) {
+		foreach ( (array) $gruppe as $eintrag ) {
+			$ziel = $eintrag['function'] ?? null;
+			if ( is_array( $ziel ) && isset( $ziel[0] ) && is_callable( [ $ziel[0], 'purge_url' ] ) ) {
+				return [ $ziel[0], 'purge_url' ];
+			}
+		}
+	}
+
+	return null;
+}
+
+/**
+ * Den ganzen Seitencache leeren, wie der Knopf "Purge Cache" in der Kopfleiste.
+ *
+ * @return string `geleert`, `funktion_fehlt`, `unbestaetigt`, `fehler` oder `antwort_<HTTP-Status>`.
  */
 function hu_seitencache_leeren() {
-	$klasse = 'RaidboxesNginxCacheFunctions';
-	if ( ! class_exists( $klasse ) ) {
+	$leeren = hu_seitencache_funktion();
+	if ( null === $leeren ) {
 		return 'funktion_fehlt';
 	}
 
+	$status  = null;
+	$pruefen = static function ( $url, $ziel, $antwort ) use ( &$status ) {
+		$status = (int) wp_remote_retrieve_response_code( $antwort );
+	};
+
+	add_action( 'after_purge_url', $pruefen, 10, 3 );
 	try {
-		( new $klasse() )->purge_cache();
+		// Der Zusatz steht im Plugin fuer "alle Adressen".
+		$leeren( home_url( '/?vhp-regex' ) );
 	} catch ( \Throwable $fehler ) {
 		return 'fehler';
+	} finally {
+		remove_action( 'after_purge_url', $pruefen, 10 );
 	}
 
-	return 'geleert';
+	if ( null === $status ) {
+		return 'unbestaetigt';
+	}
+
+	return 200 === $status ? 'geleert' : 'antwort_' . $status;
 }
 
 /**
