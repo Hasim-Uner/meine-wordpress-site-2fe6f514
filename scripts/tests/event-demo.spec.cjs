@@ -669,3 +669,83 @@ for (const width of [320, 390, 1440]) {
     await fits();
   });
 }
+
+for (const [width, request, target, date, other] of [
+  [320, 'Donnerstag im März', 2, 'Donnerstag, 18. März', 'Freitag, 19. März'],
+  [1120, 'Freitag im April', 3, 'Freitag, 9. April', 'Donnerstag, 8. April'],
+]) {
+  test('Absage · freien Abend neu planen und Angebot wieder öffnen bei ' + width, async ({ page }) => {
+    const requests = [];
+    page.on('request', (request) => requests.push(request.url()));
+    await openDemo(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const press = (name) => field(name).press('Enter');
+    const days = field('replan').getByRole('radio');
+    const checkBudget = async (planned, left) => {
+      await expect(field('used')).toHaveText('600 €');
+      await expect(field('planned')).toHaveText(planned);
+      await expect(field('left')).toHaveText(left);
+      await expect(field('won')).toHaveText('2');
+      await expect(field('val')).toHaveText('12');
+    };
+    await page.locator('[data-step="2"]').press('Enter');
+    await field('date').selectOption(request);
+    for (const action of ['forward', 'forward', 'decide', 'decide', 'compare', 'plan-ads'])
+      await press(action);
+    await field('proof').check();
+    await field('slots').check();
+    await press('invest');
+    await expect(field('brief-title')).toContainText(other);
+    for (const action of ['resume', 'alternative', 'compare']) await press(action);
+    await expect(page.locator('.company-night')).toHaveAccessibleName(/Absage öffnen/);
+    await press('plan-ads');
+    await expect(field('review-title')).toBeFocused();
+    await expect(days.nth(0)).toBeDisabled();
+    await expect(days.nth(1)).toBeDisabled();
+    await expect(days.nth(target)).toBeChecked();
+    await expect(field('selection')).toContainText(date);
+    await expect(field('slots')).not.toBeChecked();
+    await expect(field('invest')).toBeDisabled();
+    await checkBudget('0 €', '900 €');
+    await field('slots').press('Space');
+    await press('invest');
+    await expect(field('brief-title')).toContainText(date);
+    await expect(field('copy-b')).toContainText(date.split(', ')[1]);
+    await checkBudget('300 €', '600 €');
+    await days.nth(target).press(target === 2 ? 'ArrowRight' : 'ArrowLeft');
+    await expect(days.nth(5 - target)).toBeFocused();
+    await expect(field('selection')).toContainText(other);
+    await expect(field('slots')).not.toBeChecked();
+    await expect(field('variants')).toBeHidden();
+    await checkBudget('0 €', '900 €');
+    await field('slots').check();
+    await press('invest');
+    await expect(field('brief-title')).toContainText(other);
+    await press('check-week');
+    await page
+      .locator('.week-row')
+      .first()
+      .locator('button')
+      .nth(5 - target)
+      .press('Space');
+    await press('plan-ads');
+    await expect(days.nth(5 - target)).toBeDisabled();
+    await expect(days.nth(target)).toBeChecked();
+    await checkBudget('0 €', '900 €');
+    await field('slots').check();
+    await press('invest');
+    await press('resume');
+    await expect(field('deals')).toHaveText('0');
+    await expect(field('seats')).toHaveText('24 Plätze bleiben frei');
+    await press('decide');
+    await press('online');
+    await expect(field('deals')).toHaveText('1');
+    await press('compare');
+    await press('plan-ads');
+    await expect(field('replan')).toBeHidden();
+    await expect(field('invest')).toBeDisabled();
+    await expect(field('status')).toHaveText('Keine freien Abende');
+    await checkBudget('0 €', '900 €');
+    expect(requests).toEqual([]);
+  });
+}

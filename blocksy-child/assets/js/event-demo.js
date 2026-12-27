@@ -371,7 +371,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       ],
       lost: [
         'Was bleibt nach der Absage?',
-        'Die Anfrage bleibt für die Auswertung erhalten. Das Team kann den Termin wieder anbieten.',
+        'Die Anfrage zählt weiter. Unter „Freie Abende ansehen“ kannst du den Termin für eine neue Anzeige auswählen.',
         'Absage · kein Auftrag',
       ],
     };
@@ -950,15 +950,24 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
 
   function renderSchedule(week) {
     const { rows, start, target, month, berlinFull } = week;
-    const date = (day) => weekdays[day] + ', ' + (start + day) + '. ' + month;
+    const date = (day) => eveningDate(week, day);
     const berlinFree = rows[0].filter((taken) => !taken).length;
     const occupied = rows[0].length - berlinFree;
     id('compare').hidden = state.step < 2;
+    const lost = state.stage === 'lost';
+    storyText('compare', lost ? 'Freie Abende ansehen' : 'Standorte vergleichen');
+    storyText('plan-ads', lost ? 'Abend für Werbung wählen →' : 'Zum Berlin-Test →');
     id('slots').disabled = berlinFull;
     storyText('check-week', berlinFree + ' von 4 Abenden frei · Termine ansehen →');
     if (state.v !== 4) return;
     storyText('week', 'Beispielwoche · ' + start + '. bis ' + (start + 3) + '. ' + month + ' 2027');
-    const destination = state.acceptedVia ? 'Zahlung' : state.origin ? 'Auftrag' : 'Anfrage';
+    const destination = lost
+      ? 'Absage'
+      : state.acceptedVia
+        ? 'Zahlung'
+        : state.origin
+          ? 'Auftrag'
+          : 'Anfrage';
     const note = !state.date
       ? 'Der Donnerstag ist ein Beispiel. In der Anfrage kannst du den Termin wählen.'
       : state.acceptedVia
@@ -969,7 +978,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
           '\u00a0% auf ' +
           occupied * 25 +
           '\u00a0%.'
-        : state.stage === 'lost'
+        : lost
           ? 'Die Firma hat abgesagt. Der ' + weekdays[target] + ' bleibt in Berlin frei.'
           : 'Für 24 Gäste ist am ' + date(target) + ' noch Platz. Erst die Zusage belegt den Abend.';
     storyText('booking-note', note);
@@ -1067,21 +1076,61 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     ];
   }
 
+  const adDates = all('.ad-dates input');
+  adDates.forEach((radio, index) => {
+    radio.onchange = () => {
+      if (radio.checked) set({ adDay: index, slots: false });
+    };
+  });
+
+  function eveningDate(week, day) {
+    return weekdays[day] + ', ' + (week.start + day) + '. ' + week.month;
+  }
+
   function renderPlanning(week) {
     const { count, orders, budget, decision, acceptedVia, stage, origin } = state;
     const free = week.rows[0].filter((occupied) => !occupied).length;
     const pending = origin && !acceptedVia && stage !== 'lost';
-    const day = week.rows[0].findIndex((taken, index) => !taken && !(pending && index === week.target));
+    const lost = stage === 'lost';
+    const day = lost
+      ? (state.adDay ?? week.target)
+      : week.rows[0].findIndex((taken, index) => !taken && !(pending && index === week.target));
     const cost = orders
       ? (budget / orders).toLocaleString('de-DE', { maximumFractionDigits: 2 }) + ' €'
       : '–';
     const [title, action, limit = 0] = recommendation(week, day, cost);
     const planned = decision === 'invest' ? limit : 0;
-    const date = day < 0 ? '' : weekdays[day] + ', ' + (week.start + day) + '. ' + week.month;
+    const date = day < 0 ? '' : eveningDate(week, day);
+    id('replan').hidden = !lost;
+    if (lost) {
+      adDates.forEach((radio, index) => {
+        radio.disabled = week.rows[0][index];
+        radio.checked = day === index;
+        const label = radio.nextElementSibling;
+        label.querySelector('b').textContent = eveningDate(week, index).replace('. ', '.\u00a0');
+        label.querySelector('small').textContent = radio.disabled
+          ? 'Belegt'
+          : index === week.target
+            ? 'Frei nach Absage'
+            : 'Frei';
+      });
+      storyText(
+        'selection',
+        date +
+          ' · ' +
+          (planned
+            ? 'Zwei Anzeigen mit je ' + euro(planned / 2) + ' sind eingeplant.'
+            : decision === 'hold'
+              ? 'Die Werbung pausiert.'
+              : !state.slots
+                ? 'Prüfe unten den Termin und die Zuständigkeit.'
+                : 'Der Abend bleibt bis zur Buchung frei.'),
+      );
+    }
     const booking = acceptedVia
       ? 'Der Firmenabend für 24 Gäste ist gebucht.'
-      : stage === 'lost'
-        ? 'Die Firma hat abgesagt.'
+      : lost
+        ? 'Die Firma hat abgesagt. Die Anfrage kam erst nach den zwei Wochen im Rückblick.'
         : pending
           ? 'Die Zusage für 24 Gäste steht aus.'
           : 'Der Firmenabend für 24 Gäste ist noch in Planung.';
@@ -1153,7 +1202,9 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         hold
           ? 'Für neue Anzeigen sind 0 € eingeplant. Das Team kann jetzt die bisherigen Anfragen auswerten.'
           : limit
-            ? 'Nächster freier Termin für die Werbung ist ' + date + '.'
+            ? (lost ? 'Ausgewählt für die Werbung ist ' : 'Nächster freier Termin für die Werbung ist ') +
+              date +
+              '.'
             : 'Du kannst die Werbung pausieren oder die Annahmen oben ändern.',
       );
     }
@@ -1169,6 +1220,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     n: 0,
     proof: false,
     slots: false,
+    adDay: null,
     count: 12,
     orders: 2,
     decision: '',
@@ -1295,18 +1347,23 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   }
   function set(patch) {
     if (!route.hidden) showRoute(false);
-    if ('date' in patch && patch.date !== state.date) {
-      state.changed = null;
+    const dateChanged = 'date' in patch && patch.date !== state.date;
+    if (dateChanged || 'acceptedVia' in patch) state.changed = null;
+    // A changed offer or Berlin calendar needs a fresh check of the advertised evening.
+    const berlinChanged =
+      patch.calendars && patch.calendars[schedule().index][0] !== state.calendars[schedule().index][0];
+    const declineChanged = 'stage' in patch && (patch.stage === 'lost') !== (state.stage === 'lost');
+    if (declineChanged || berlinChanged || dateChanged) {
+      state.adDay = null;
       state.slots = false;
     }
-    if ('acceptedVia' in patch) state.changed = null;
     // Never carry an earlier budget choice over to a different result or availability.
     if (
-      ['budget', 'count', 'orders', 'proof', 'slots', 'date', 'origin', 'acceptedVia'].some(
+      ['budget', 'count', 'orders', 'proof', 'slots', 'date', 'origin', 'acceptedVia', 'adDay'].some(
         (key) => key in patch && patch[key] !== state[key],
       ) ||
-      (patch.calendars && patch.calendars[schedule().index][0] !== state.calendars[schedule().index][0]) ||
-      ('stage' in patch && (patch.stage === 'lost') !== (state.stage === 'lost'))
+      berlinChanged ||
+      declineChanged
     )
       state.decision = '';
     Object.assign(state, patch);

@@ -488,6 +488,18 @@ get_header();
           <div class="eyebrow">Berlin · Geschäftsführung · Beispieldaten</div>
           <h1 id="hu-ed-review-title" tabindex="-1">Reicht es für <em>die nächste Runde?</em></h1>
           <p id="hu-ed-capacity"></p>
+          <fieldset id="hu-ed-replan" hidden>
+            <legend>Welchen freien Abend wollen wir bewerben?</legend>
+            <div class="ad-dates">
+              <?php for ( $hu_day = 0; $hu_day < 4; $hu_day++ ) : ?>
+                <label>
+                  <input type="radio" name="hu-ed-ad-date" />
+                  <span><b></b><small></small></span>
+                </label>
+              <?php endfor; ?>
+            </div>
+            <p id="hu-ed-selection" role="status"></p>
+          </fieldset>
           <div class="boards">
             <div class="panel">
               <div class="eyebrow">Werbung · Zwei Wochen Rückblick</div>
