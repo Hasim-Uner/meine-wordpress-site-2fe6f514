@@ -125,7 +125,9 @@ Vorspänne und Suchtexte. Quelle je Slug: `hu_ratgeber_registry()`, sie geht
 den Angaben oben vor. Der Text wird einmalig aus `assets/content/blog/`
 übernommen, aber nur, wenn der veröffentlichte Stand dem erwarteten
 Vorgänger entspricht; im Editor geänderte Beiträge bleiben unberührt (Eintrag
-im Fehlerprotokoll). Titelbilder: `inc/article-covers.php`.
+im Fehlerprotokoll). LinkedIn-Beiträge kündigen daraus „sieben Lecks und zehn
+Fragen“ (Keine Anfragen) und „zehn Punkte“ (Projekte auslagern) an; der
+Browsertest hält diese Anzahlen fest. Titelbilder: `inc/article-covers.php`.
 
 ## Inhaltsverzeichnis (alle Beiträge mit `#article-content`)
 
