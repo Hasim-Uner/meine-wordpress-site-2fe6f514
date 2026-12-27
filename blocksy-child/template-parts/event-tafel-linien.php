@@ -124,7 +124,6 @@ dl{display:grid;grid-template-columns:auto 1fr;margin:0}dt,dd{margin:0;padding:1
 .was{font-weight:600;text-wrap:balance}.was .nb{white-space:nowrap!important}.fuenf{font-size:var(--g1)}.anf+.vor{margin-bottom:56px}.schluss{margin-top:48px}@media(max-width:860px){.schluss{display:none}.anf+.vor{margin-bottom:40px}}
 .held .was{margin-bottom:min(16px,1.6svh)}.held .fuenf{margin-top:12px;text-align:center;text-wrap:balance}@media(max-width:350px){.held h1{font-size:46px}}@media(max-width:860px) and (max-height:700px){.held .karte{margin-top:-34px;padding:24px 24px 22px}.held .karte .knopf{margin-top:14px;min-height:50px}}@media(max-width:860px) and (max-height:600px){.held{padding-top:26px}.held h1{font-size:42px;margin-bottom:18px}.held .karte{margin-top:-44px}}
 @media(min-width:861px){.held .voll{height:min(74vh,700px);overflow:hidden}.held .voll img{position:absolute;left:0;bottom:0;height:128%;object-position:30% 100%}}
-.fliesst .voll:not(.wurf){background:none}
 /* Einstieg: Überschrift, Foto und Karte passen zusammen auf jeden Bildschirm */
 @media(min-width:861px){.held{padding-top:min(52px,5.4svh)}.held h1{font-size:clamp(64px,min(7.9vw,11.4svh),118px);margin-bottom:min(40px,4svh)}.held .karte{top:min(44px,2.8svh)}}
 .herdb+.vor{margin-top:34px}.held .karte label{text-align:center}.held .karte input{text-align:center;font-size:clamp(30px,2.7vw,38px)}
@@ -156,7 +155,7 @@ dl{display:grid;grid-template-columns:auto 1fr;margin:0}dt,dd{margin:0;padding:1
  <p class="vor">Dann wird getauscht. Und wer sonst die Meetings leitet, fragt nach dem Salz.</p>
  <ul class="rollen" data-rollen aria-live="polite"><li><b>Geschäftsführung</b><span></span></li><li><b>Azubi</b><span></span></li><li><b>Vertrieb</b><span></span></li><li><b>Buchhaltung</b><span></span></li></ul>
  <button class="knopf leer" type="button" data-misch>Aufgaben neu verteilen</button></section>
-<figure class="voll dazw"><img src="<?php echo esc_url( $hu_img . 'schuerzen.webp' ); ?>" alt="Gäste in La-Cocina-Schürzen mit Namensschildern stehen gemeinsam am Tisch" width="1800" height="1283" loading="lazy" style="object-position:50% 30%"></figure>
+<figure class="voll dazw"><img src="<?php echo esc_url( $hu_img . 'schuerzen-2.webp' ); ?>" alt="Gäste in La-Cocina-Schürzen mit Namensschildern stehen gemeinsam am Tisch" width="1800" height="1283" loading="lazy" style="object-position:50% 30%"></figure>
 
 <section class="inn abs buch" data-tisch="satt"><h2>Was Gäste danach schreiben.</h2>
  <div class="stimmen"><figure><blockquote>„Wir waren mit 30 Kollegen da und waren vom ersten Moment an begeistert. Toller Empfang, viel Spaß beim Kochen, gute Gespräche, vor allem aber leckeres Essen in einer tollen Atmosphäre.“</blockquote><figcaption>Jürgen Brandt, Bremen, Dezember&nbsp;2026</figcaption></figure>

@@ -993,6 +993,7 @@
 	flex-direction: column;
 	gap: 0;
 	margin: 0;
+	border: 0;
 	padding: 0 0 var(--s2);
 }
 
@@ -1008,8 +1009,8 @@
 .nexus-article-reader-header ~ .nexus-single-container--design-essay .hu-design-toc #toc-list > li > a {
 	position: relative;
 	display: grid;
-	grid-template-columns: 2rem minmax(0, 1fr);
-	gap: .45rem;
+	grid-template-columns: 1.3rem minmax(0, 1fr);
+	gap: .35rem;
 	align-items: start;
 	padding: .48rem 0;
 	border: 0;

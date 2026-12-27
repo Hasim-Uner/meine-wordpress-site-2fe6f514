@@ -475,7 +475,7 @@
 .hu-aroundhome .hu-cpo-calculator input[type='number'] {
 	min-block-size: 48px;
 	padding: var(--s1) var(--s2);
-	border: 1px solid var(--haar);
+	border: 1px solid var(--matt);
 	border-radius: var(--r1);
 	background: var(--papier);
 	color: var(--tinte);

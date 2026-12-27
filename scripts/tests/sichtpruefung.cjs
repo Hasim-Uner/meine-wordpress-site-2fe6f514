@@ -1,5 +1,6 @@
 /**
- * Sichtprüfung für gerenderte Seiten: findet Text unter dem AA-Kontrast und
+ * Sichtprüfung für gerenderte Seiten: findet Text unter dem AA-Kontrast,
+ * Eingabefelder, deren Rand und Fläche unter 3:1 bleiben, und
  * Elemente, die aus ihrer Karte ragen oder ungleich hoch nebeneinander stehen,
  * dazu Fragenlisten, in denen mehrere Antworten offen bleiben, und Nummern,
  * die im Text und noch einmal aus dem Design erscheinen („02“ neben „2. Kontakt“).
@@ -50,6 +51,29 @@ module.exports = function sichtpruefung() {
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   };
 
+  const verhaeltnis = (a, b) => {
+    const [hell, dunkel] = [helligkeit(a), helligkeit(b)].sort((x, y) => y - x);
+    return (hell + 0.05) / (dunkel + 0.05);
+  };
+
+  // Ein Feld muss sich über Rand oder Fläche vom Grund abheben (WCAG 1.4.11).
+  function pruefeFeld(el) {
+    const flaechen = [];
+    for (let x = el.parentElement; x; x = x.parentElement) {
+      if (stil(x).backgroundImage !== 'none') return;
+      const f = rgba(stil(x).backgroundColor);
+      if (f[3] > 0) flaechen.push(f);
+      if (f[3] > 0.99) break;
+    }
+    const grund = flaechen.reverse().reduce((unten, oben) => ueber(oben, unten), [255, 255, 255, 1]);
+    const s = stil(el);
+    const raender = ['Top', 'Right', 'Bottom', 'Left']
+      .filter(k => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== 'none')
+      .map(k => rgba(s[`border${k}Color`]));
+    const wert = Math.max(...[...raender, rgba(s.backgroundColor)].map(f => verhaeltnis(ueber(f, grund), grund)));
+    if (wert < 2.99) befunde.add(`Feldrand ${wert.toFixed(2)}: ${name(el)}`);
+  }
+
   function pruefeKontrast(el) {
     const s = stil(el);
     const flaechen = [];
@@ -66,8 +90,7 @@ module.exports = function sichtpruefung() {
     const grund = flaechen.reverse().reduce((unten, oben) => ueber(oben, unten), [255, 255, 255, 1]);
     const schrift = rgba(el instanceof SVGElement ? s.fill : s.color).slice();
     schrift[3] *= deckkraft;
-    const [hell, dunkel] = [helligkeit(ueber(schrift, grund)), helligkeit(grund)].sort((a, b) => b - a);
-    const wert = (hell + 0.05) / (dunkel + 0.05);
+    const wert = verhaeltnis(ueber(schrift, grund), grund);
     const px = parseFloat(s.fontSize);
     const gross = px >= 24 || (px >= 18.66 && Number(s.fontWeight) >= 700);
     if (wert < (gross ? 3 : 4.5) - 0.01) befunde.add(`Kontrast ${wert.toFixed(2)}: ${name(el)} ${zitat(el)}`);
@@ -135,6 +158,7 @@ module.exports = function sichtpruefung() {
     if (box.width < 4 || box.height < 4 || s.clipPath !== 'none') continue;
     const hatText = [...el.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.data.trim());
     if (hatText) { pruefeKontrast(el); pruefeNummer(el); }
+    if (el.matches('input:is([type="text"], [type="email"], [type="url"], [type="tel"], [type="number"], [type="search"], [type="password"], [type="date"], :not([type])), select, textarea') && !el.matches(':disabled') && !losgeloest(s)) pruefeFeld(el);
     if (el instanceof SVGElement) continue;
     if (s.display !== 'inline' && !losgeloest(s) && (hatText || el.matches('img, input, select, textarea, button') || istKarte(el))) pruefeUeberstand(el, box);
     if (/flex|grid/.test(s.display)) pruefeReihe(el);

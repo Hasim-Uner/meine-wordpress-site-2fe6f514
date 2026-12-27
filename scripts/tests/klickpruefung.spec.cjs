@@ -7,5 +7,5 @@ test('klickprüfung findet jeden absichtlich eingebauten Fehler', () => {
   test.setTimeout(90000);
   const skript = path.resolve(__dirname, '../klickpruefung.cjs');
   const ausgabe = execFileSync(process.execPath, [skript, '--selbsttest'], { encoding: 'utf8' });
-  expect(ausgabe.match(/alle 11 Fehler gefunden/g)).toHaveLength(2);
+  expect(ausgabe.match(/alle 12 Fehler gefunden/g)).toHaveLength(2);
 });
