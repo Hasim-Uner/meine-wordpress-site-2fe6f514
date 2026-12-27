@@ -145,8 +145,9 @@ Glossar-Synchronisierung steht aus.
   Die 301 greift auch ohne diesen Schritt.
 - Seitencache: Vor PHP liegt der Varnish von Raidboxes (`x-cacheable: YES`).
   Er lieferte nach Deploys bis zu 40 Stunden altes HTML aus. Seit 2026-12-27
-  leert ihn `inc/seitencache.php` einmal je Deploy über das Raidboxes-Plugin
-  und zwei Minuten später noch einmal. Ergebnis:
+  leert ihn `inc/seitencache.php` einmal je Deploy über das Must-Use-Plugin von
+  Raidboxes (Ableger von „Varnish HTTP Purge“) und zwei Minuten später noch
+  einmal. Ergebnis:
   `/wp-json/nexus/v1/seitencache`, auch in `live-state.py`. Von Hand:
   WordPress-Kopfleiste, Raidboxes, „Purge Cache“. Ein zusätzlicher
   Query-Parameter umgeht den Cache, leert die normale URL aber nicht.
