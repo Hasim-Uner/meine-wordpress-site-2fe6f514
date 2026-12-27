@@ -14,9 +14,10 @@ defined( 'ABSPATH' ) || exit;
  */
 function hu_event_demo_routes() {
 	return [
-		'la-cocina'        => 'template-event-demo.php',
-		'la-cocina/berlin' => 'template-event-berlin.php',
-		'la-cocina/tafel'  => 'template-event-berlin.php',
+		'la-cocina'       => 'template-event-demo.php',
+		// Seit 27.12.2026 abgeschaltet (404). Zeile wieder aufnehmen, um den Entwurf zu zeigen:
+		// 'la-cocina/berlin' => 'template-event-berlin.php',
+		'la-cocina/tafel' => 'template-event-berlin.php',
 	];
 }
 

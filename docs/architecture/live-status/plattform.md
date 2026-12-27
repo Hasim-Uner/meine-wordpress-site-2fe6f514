@@ -227,7 +227,9 @@ Seitenanlage, kein Menüeintrag. Administratoren sehen dort „Gästepasswort
 anzeigen“. Gäste geben das Passwort pro Aufruf ein. Die Simulation nutzt
 Beispieldaten. Nach dem Deployment ausgeloggt mit und ohne Passwort prüfen,
 insbesondere bei vorgeschaltetem Cache.
-`/la-cocina/berlin/` zeigt hinter einem eigenen Passwortfenster
+`/la-cocina/berlin/` ist seit 27.12.2026 vorläufig abgeschaltet und antwortet mit 404
+(Eintrag in `hu_event_demo_routes()`). Der Code bleibt im Theme. Freigeschaltet zeigt
+die Adresse hinter einem eigenen Passwortfenster
 (`template-parts/event-berlin-gate.php`, Prüfwert in `inc/event-demo.php`,
 Zugang 14 Tage per Cookie nur auf diesem Pfad) den Entwurf der Berliner
 Event-Landingpage als eigenständiges Dokument ohne Theme-Rahmen
