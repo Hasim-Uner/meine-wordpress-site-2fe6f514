@@ -58,3 +58,13 @@ class PHPMailer {
 	 */
 	public function setFrom( $address, $name = '', $auto = true ) {}
 }
+
+/**
+ * Cache helper from the Raidboxes must-use plugin, present only on the live host.
+ */
+class RaidboxesNginxCacheFunctions {
+	/**
+	 * @return mixed
+	 */
+	public function purge_cache() {}
+}

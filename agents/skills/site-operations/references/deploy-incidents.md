@@ -23,7 +23,8 @@ request catches up; check it only if the merge depended on a sync.
 1. Compare the live revision with `main`. It is the 12-digit suffix of `Version:`
    in the live `style.css`; the `.nexus-deploy-*` files answer 403 on purpose.
 2. Revision current, content old: request the page with a throwaway query string.
-   New content there means page cache. Purging is an admin step.
+   New content there means page cache. `inc/seitencache.php` purges it once per
+   deploy; `live-state.py` shows the result. Otherwise purging is an admin step.
 3. Still old: the text lives in the WordPress editor, or an article seed skipped
    an already published post. One-time migrations do not run twice; raise the
    version in the owning `inc/article-*.php` module or change the post in the editor.

@@ -75,6 +75,7 @@ $modules = [
 	'blog-provider-posts.php', // Einmalige Live-Anlage der Lead-Anbieter-Markteinordnungen
 	'article-covers.php',    // Beitragsbilder für Fachartikel
 	'blog-pillar-posts.php', // Einmalige Live-Anlage strategischer Pillar-Beiträge
+	'seitencache.php',    // Varnish des Hosters nach jedem Deploy leeren
 	'robots-txt.php',     // Dynamische /robots.txt-Route für Search- und KI-Crawler
 	'llms-txt.php',       // Dynamische /llms.txt-Route für KI-Agenten und Entitätskontext
 	'seo-cockpit/seo-cockpit-indexnow.php', // IndexNow-Schlüsseldatei und automatische Meldungen

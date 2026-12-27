@@ -12,6 +12,11 @@ HEAD = 'f0ad12e27c68' + '0' * 28
 class LiveStateTests(unittest.TestCase):
     """Offline: only the judgement is tested, never the network."""
 
+    def test_cache_line(self):
+        self.assertTrue(live.cache_line({'ergebnis': 'geleert', 'stand': HEAD, 'zeit': 1})[0])
+        self.assertFalse(live.cache_line({'ergebnis': 'funktion_fehlt', 'stand': HEAD, 'zeit': 1})[0])
+        self.assertFalse(live.cache_line({'ergebnis': 'noch_nie'})[0])
+
     def test_revision_comes_from_the_theme_version_suffix(self):
         self.assertEqual(live.deployed_revision('/*\nVersion: 7.5.2-anfrage-ui-f0ad12e27c68\n*/'), HEAD[:12])
         self.assertEqual(live.deployed_revision('/*\nVersion: 7.5.2\n*/'), '')

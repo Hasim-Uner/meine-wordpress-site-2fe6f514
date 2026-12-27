@@ -6,6 +6,7 @@ Scope: `blocksy-child/inc/*.php`
 
 - Bootstrap and helpers: `enqueue.php`, `menu-setup.php`, `helpers.php` (utilities) with `helpers-{faq,public-urls,provisioning,redirects}.php`
 - Streckenplan und Leselinie der Verkaufsseiten (Routenliste): `weg.php`
+- Page cache of the host, purged once per deploy: `seitencache.php`
 - SEO and schema: `seo-meta.php`, `org-schema.php`, `llms-txt.php`, `seo-cockpit/seo-cockpit-indexnow.php`
 - Contact form: `contact-page.php` (modules `contact-page-{route,options,rest,mail}.php`)
 - Funnel and CRM: `review-crm.php` (Marktcheck intake; modules `review-crm-{options,calendar,storage,qualification,validation,rest,mail,admin,dashboard}.php`), `crm.php`, `crm-sales/`, `blog-notify.php`, `mail.php`
