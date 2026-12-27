@@ -70,7 +70,8 @@ check_demo( str_contains( $admin, $key ) && str_contains( $admin, 'hu-event-demo
 
 $path = '/la-cocina/berlin/';
 $berlin_query = new EventDemoQuery();
-check_demo( hu_prepare_event_demo( false, $berlin_query ) && 'la-cocina/berlin' === $berlin_query->query_vars['pagename'], 'Berlin route' );
+check_demo( ! hu_prepare_event_demo( false, $berlin_query ) && $berlin_query->is_404, 'Berlin route is switched off' );
+// Das Template bleibt für eine spätere Freigabe geprüft.
 foreach ( [ null, 'wrong', '', [ $key ] ] as $invalid ) {
 	$html = render_demo( false, $invalid, 'hu_event_berlin_template' );
 	check_demo( str_contains( $html, 'name="event_password" type="password"' ) && ! str_contains( $html, 'id="planer"' ) && ! str_contains( $html, $key )
