@@ -51,10 +51,11 @@ const KAPUTT = `<!doctype html><title>Kaputt</title><body style="margin:0"><main
   <p style="color:#ddd">Kaum lesbar</p><a href="#" style="opacity:0">Unsichtbar</a>
   <form action="/weg/"><button type="submit">Wechselt die Seite</button></form>
   <form onsubmit="event.preventDefault();fetch('/senden/',{method:'POST'}).catch(()=>{})"><button type="submit">Absenden</button></form>
+  <input aria-label="Blass" style="border:1px solid #ddd;background:#fff">
   <input aria-label="Falle" onkeydown="if(event.key==='Tab')event.preventDefault()">
   </main><script>throw new Error('Absicht')</script>`;
 const ERWARTET = ['px zu breit', 'Sprungmarke ohne Ziel', 'Knopf öffnet nichts', 'nicht wieder schließen', 'Frage reagiert nicht',
-  'Kontrast', 'unsichtbarem Element', 'Leeres Formular wird abgeschickt', 'Tastatur hängt fest', 'Skriptfehler: Absicht', 'Hängt nach schnellem Klicken'];
+  'Kontrast', 'Feldrand', 'unsichtbarem Element', 'Leeres Formular wird abgeschickt', 'Tastatur hängt fest', 'Skriptfehler: Absicht', 'Hängt nach schnellem Klicken'];
 
 const quer = seite => seite.evaluate(() => {
   const mehr = document.documentElement.scrollWidth - innerWidth;

@@ -1497,7 +1497,7 @@
   font: inherit;
   color: inherit;
   background: color-mix(in srgb, currentColor 6%, transparent);
-  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  border: 1px solid var(--matt);
   border-radius: var(--r1);
 }
 .st[data-st-final] .st-urlform__feld::placeholder { color: color-mix(in srgb, currentColor 55%, transparent); }
@@ -2605,7 +2605,6 @@
 
 .st[data-st-home] .st-urlform__feld {
   background: var(--papier);
-  border-color: color-mix(in srgb, var(--tinte) 32%, transparent);
   transition:
     border-color var(--t-mikro) var(--ease-weich),
     box-shadow var(--t-mikro) var(--ease-weich);
