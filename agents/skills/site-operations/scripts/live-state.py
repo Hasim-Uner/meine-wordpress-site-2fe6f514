@@ -74,6 +74,11 @@ def mail_line(data):
                      f"last {event.get('event', 'none')} {str(event.get('timestamp', ''))[:16]}")
 
 
+def cache_line(data):
+    done = time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(data['zeit'])) if data.get('zeit') else 'never'
+    return data.get('ergebnis') == 'geleert', f"{data.get('ergebnis', '?')} for {str(data.get('stand', ''))[:8]} at {done}"
+
+
 def json_check(path, interpret):
     code, body = fetch(path)
     if code:
@@ -144,6 +149,7 @@ def main():
         ('llms.txt', check_llms),
         ('mail', lambda: json_check('/wp-json/nexus/v1/mail-diagnostics-public', mail_line)),
         ('monitor', lambda: json_check('/wp-json/nexus/v1/monitor/status', monitor_line)),
+        ('cache', lambda: json_check('/wp-json/nexus/v1/seitencache', cache_line)),
     ]
     run(['git', 'fetch', '-q', 'origin', 'main'])
     with ThreadPoolExecutor(len(jobs)) as pool:

@@ -143,15 +143,14 @@ Glossar-Synchronisierung steht aus.
   falls noch vorhanden (sonst Sitemap-Einträge trotz 301).
 - WordPress-Admin: die Seite `/ergebnisse/` auf Entwurf setzen, nicht löschen.
   Die 301 greift auch ohne diesen Schritt.
-- Seitencache: Der Server-Cache (`x-cacheable: YES`) wird beim Deploy nicht
-  geleert und lieferte `/whitelabel-retainer/` am 2026-09-25 rund 18 Stunden
-  nach dem Deploy noch im alten Stand aus. Nach jedem Deploy mit sichtbarer
-  Änderung invalidieren. Am 2026-10-01 nach PR 3/4 verifiziert: erneutes
-  Speichern der Solar-Seite (15048) mit unverändertem Titel invalidiert ihren
-  Varnish-Eintrag; danach normale URL mit `age: 0` / `MISS` und neuen Modulen.
-  Ein zusätzlicher Query-Parameter umgeht den Cache, leert die normale URL
-  aber nicht.
-  Altes HTML nennt deshalb noch Stunden später gelöschte Dateinamen. Wer
+- Seitencache: Vor PHP liegt der Varnish von Raidboxes (`x-cacheable: YES`).
+  Er lieferte nach Deploys bis zu 40 Stunden altes HTML aus. Seit 2026-12-27
+  leert ihn `inc/seitencache.php` einmal je Deploy über das Raidboxes-Plugin
+  und zwei Minuten später noch einmal. Ergebnis:
+  `/wp-json/nexus/v1/seitencache`, auch in `live-state.py`. Von Hand:
+  WordPress-Kopfleiste, Raidboxes, „Purge Cache“. Ein zusätzlicher
+  Query-Parameter umgeht den Cache, leert die normale URL aber nicht.
+  Browser und fremde Vorschauen nennen gelöschte Dateinamen noch länger. Wer
   Theme-Bilder umbenennt, ergänzt `hu_get_renamed_asset()` in
   `inc/helpers-redirects.php`; so geschehen am 2026-12-26 für `*-butter.*`.
 - Mediathek: `Featured_CaseStudy_E3_1200x627.webp` (Anhang 14765) ist noch
