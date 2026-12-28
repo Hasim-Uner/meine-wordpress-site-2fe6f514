@@ -12,7 +12,7 @@ FAIL=0
 
 check() {
 	local label="$1" haystack="$2" needle="$3"
-	if printf '%s' "$haystack" | grep -qF -- "$needle"; then
+	if grep -qF -- "$needle" <<<"$haystack"; then
 		printf '  ok    %s\n' "$label"
 		PASS=$((PASS + 1))
 	else

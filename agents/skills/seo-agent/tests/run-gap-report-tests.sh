@@ -32,7 +32,7 @@ run_fixture() {
 
 check() {
   local label="$1" haystack="$2" needle="$3"
-  if printf '%s' "$haystack" | grep -qF -- "$needle"; then
+  if grep -qF -- "$needle" <<<"$haystack"; then
     printf '  ok    %s\n' "$label"
     PASS=$((PASS + 1))
   else
@@ -43,7 +43,7 @@ check() {
 
 check_absent() {
   local label="$1" haystack="$2" needle="$3"
-  if printf '%s' "$haystack" | grep -qF -- "$needle"; then
+  if grep -qF -- "$needle" <<<"$haystack"; then
     printf '  FAIL  %s\n         unerwartet gefunden: %s\n' "$label" "$needle"
     FAIL=$((FAIL + 1))
   else
