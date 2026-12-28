@@ -23,105 +23,6 @@
 	border-top: 0 !important;
 }
 
-.hu-design-essay__principles,
-.hu-design-essay__history,
-.hu-design-essay__questions {
-	display: grid;
-	gap: var(--s2);
-	margin: var(--s4) 0;
-}
-
-.hu-design-essay__principles {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.hu-design-essay__history,
-.hu-design-essay__questions {
-	grid-template-columns: minmax(0, 1fr);
-}
-
-.hu-design-essay__principles article {
-	padding: var(--s3) 0 0;
-	border-top: 1px solid var(--hu-design-strong-rule);
-}
-
-.hu-design-essay__history article,
-.hu-design-essay__questions article {
-	display: grid;
-	grid-template-columns: minmax(6.5rem, 8.5rem) minmax(0, 1fr);
-	gap: var(--s1) var(--s3);
-	align-items: baseline;
-	padding: var(--s2) var(--s3);
-	background: var(--zone);
-	border-top: 1px solid var(--hu-design-rule);
-	border-left: 2px solid var(--tinte);
-}
-
-.hu-design-essay__history article > :not(.hu-design-essay__period),
-.hu-design-essay__questions article > :not(.hu-design-essay__question) {
-	grid-column: 2;
-}
-
-.hu-design-essay__principles h3,
-.hu-design-essay__history h3,
-.hu-design-essay__questions h3 {
-	margin-top: var(--s1) !important;
-}
-
-.hu-design-essay__history h3,
-.hu-design-essay__questions h3 {
-	margin: 0 !important;
-}
-
-.hu-design-essay__history article p:last-child,
-.hu-design-essay__questions article p:last-child {
-	margin-bottom: 0;
-}
-
-@media (max-width: 560px) {
-	.hu-design-essay__history article,
-	.hu-design-essay__questions article {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.hu-design-essay__history article > :not(.hu-design-essay__period),
-	.hu-design-essay__questions article > :not(.hu-design-essay__question) {
-		grid-column: 1;
-	}
-}
-
-.hu-design-essay__index,
-.hu-design-essay__period,
-.hu-design-essay__question,
-.hu-design-essay__ethics-label {
-	display: inline-block;
-	font-family: var(--mono);
-	font-size: var(--mono-s);
-	font-weight: 600;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--stempel);
-}
-
-.hu-design-essay__ethics {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--s4);
-	margin: var(--s4) 0;
-	padding: var(--s3) 0;
-	border-top: 1px solid var(--hu-design-strong-rule);
-	border-bottom: 1px solid var(--hu-design-rule);
-}
-
-.hu-design-essay__ethics > div + div {
-	padding-left: var(--s3);
-	border-left: 1px solid var(--hu-design-rule);
-}
-
-.hu-design-essay__ethics ul {
-	margin: var(--s2) 0 0 !important;
-}
-
 .hu-design-essay__table-wrap {
 	margin: var(--s4) 0;
 	overflow-x: auto;
@@ -177,26 +78,7 @@
 	.hu-design-essay__answer {
 		padding-left: var(--s2);
 	}
-
-	.hu-design-essay__principles,
-	.hu-design-essay__history,
-	.hu-design-essay__questions,
-	.hu-design-essay__ethics {
-		grid-template-columns: 1fr;
-	}
-
-	.hu-design-essay__ethics {
-		gap: var(--s3);
-	}
-
-	.hu-design-essay__ethics > div + div {
-		padding-top: var(--s3);
-		padding-left: 0;
-		border-top: 1px solid var(--hu-design-rule);
-		border-left: 0;
-	}
 }
-
 
 /* Editorial visual system */
 
@@ -398,147 +280,6 @@
 	box-shadow: 0 27px 0 color-mix(in srgb, var(--strich) 10%, var(--papier)), 0 54px 0 color-mix(in srgb, var(--strich) 10%, var(--papier));
 }
 
-.hu-dv-history {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	margin-top: 1.7rem;
-}
-
-.hu-dv-history__step {
-	position: relative;
-	min-height: 250px;
-	padding: .4rem 1rem 1rem;
-	border-right: 1px solid var(--haar);
-}
-
-.hu-dv-history__step:last-child {
-	border-right: 0;
-}
-
-.hu-dv-history__step:not(:last-child)::after {
-	content: "→";
-	position: absolute;
-	right: -.48rem;
-	top: 47%;
-	z-index: 2;
-	font-family: var(--mono);
-	font-size: 1.25rem;
-	background: var(--papier);
-	color: var(--tinte);
-}
-
-.hu-dv-history__step > span,
-.hu-dv-history__step > small {
-	display: block;
-	font-family: var(--mono);
-	font-size: .7rem;
-	letter-spacing: .06em;
-	text-transform: uppercase;
-	color: var(--matt);
-}
-
-.hu-dv-history__step > strong {
-	display: block;
-	margin-top: .35rem;
-	font-size: 1.05rem;
-	color: var(--tinte);
-}
-
-.hu-dv-history__motif {
-	position: relative;
-	height: 125px;
-	margin: 1rem 0;
-	border: 1px solid var(--haar);
-	background: var(--papier);
-	overflow: hidden;
-}
-
-.hu-dv-history__motif i,
-.hu-dv-history__motif b,
-.hu-dv-history__motif em {
-	position: absolute;
-	display: block;
-}
-
-.hu-dv-history__motif--bauhaus i {
-	width: 46%;
-	aspect-ratio: 1;
-	left: 10%;
-	top: 12%;
-	border-radius: 50%;
-	background: var(--stempel);
-}
-
-.hu-dv-history__motif--bauhaus b {
-	left: 7%;
-	bottom: 8%;
-	width: 32%;
-	height: 50%;
-	background: var(--tinte);
-}
-
-.hu-dv-history__motif--bauhaus em {
-	right: 11%;
-	top: 22%;
-	width: 3px;
-	height: 58%;
-	background: var(--strich);
-}
-
-.hu-dv-history__motif--destijl {
-	background:
-		linear-gradient(var(--strich), var(--strich)) 28% 0 / 2px 100% no-repeat,
-		linear-gradient(var(--strich), var(--strich)) 70% 0 / 2px 100% no-repeat,
-		linear-gradient(var(--strich), var(--strich)) 0 42% / 100% 2px no-repeat,
-		linear-gradient(var(--strich), var(--strich)) 0 78% / 100% 2px no-repeat,
-		var(--papier);
-}
-
-.hu-dv-history__motif--destijl i {
-	left: 7%;
-	top: 8%;
-	width: 53%;
-	height: 30%;
-	background: var(--marker);
-}
-
-.hu-dv-history__motif--destijl b {
-	right: 8%;
-	bottom: 8%;
-	width: 23%;
-	height: 28%;
-	background: var(--tinte);
-}
-
-.hu-dv-history__motif--swiss {
-	background:
-		linear-gradient(var(--haar), var(--haar)) 10% 64% / 29% 2px no-repeat,
-		linear-gradient(var(--haar), var(--haar)) 10% 74% / 35% 2px no-repeat,
-		linear-gradient(var(--haar), var(--haar)) 57% 19% / 31% 62% no-repeat,
-		var(--papier);
-}
-
-.hu-dv-history__motif--swiss::before {
-	content: "Aa";
-	position: absolute;
-	left: 9%;
-	top: 11%;
-	font-weight: 800;
-	font-size: 2.25rem;
-	letter-spacing: -.08em;
-	color: var(--tinte);
-}
-
-.hu-dv-history__motif--ui {
-	background:
-		linear-gradient(var(--tinte), var(--tinte)) 8% 20% / 53% 36% no-repeat,
-		linear-gradient(var(--haar), var(--haar)) 67% 20% / 22% 2px no-repeat,
-		linear-gradient(var(--haar), var(--haar)) 67% 32% / 17% 2px no-repeat,
-		linear-gradient(var(--stempel), var(--stempel)) 67% 47% / 19% 12% no-repeat,
-		linear-gradient(var(--haar), var(--haar)) 8% 68% / 81% 24% no-repeat,
-		var(--papier);
-}
-
 .hu-dv-flow {
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -636,18 +377,6 @@
 		top: 27%;
 	}
 
-	.hu-dv-history {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.hu-dv-history__step:nth-child(2) {
-		border-right: 0;
-	}
-
-	.hu-dv-history__step:nth-child(2)::after {
-		display: none;
-	}
-
 	.hu-dv-flow {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
@@ -699,28 +428,23 @@
 		min-height: 175px;
 	}
 
-	.hu-dv-history,
 	.hu-dv-flow {
 		grid-template-columns: 1fr;
 	}
 
-	.hu-dv-history__step,
 	.hu-dv-flow__step {
 		border-right: 0;
 		border-bottom: 1px solid var(--haar);
 	}
 
-	.hu-dv-history__step::after,
 	.hu-dv-flow__step::after {
 		display: none !important;
 	}
 
-	.hu-dv-history__step:last-child,
 	.hu-dv-flow__step:last-child {
 		border-bottom: 0;
 	}
 }
-
 
 .hu-design-essay__related-note {
 	margin: var(--s3) 0 var(--s5) !important;
@@ -731,35 +455,6 @@
 	color: var(--matt) !important;
 }
 
-.hu-design-essay__future {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--s4);
-	margin: var(--s4) 0;
-	padding: var(--s3) 0;
-	border-top: 1px solid var(--strich);
-	border-bottom: 1px solid var(--haar);
-}
-
-.hu-design-essay__future > div + div {
-	padding-left: var(--s3);
-	border-left: 1px solid var(--haar);
-}
-
-.hu-design-essay__future-label {
-	display: inline-block;
-	font-family: var(--mono);
-	font-size: var(--mono-s);
-	font-weight: 600;
-	letter-spacing: .1em;
-	text-transform: uppercase;
-	color: var(--stempel);
-}
-
-.hu-design-essay__future ul {
-	margin: var(--s2) 0 0 !important;
-}
-
 .hu-design-essay__sources ul {
 	margin: var(--s2) 0 0 !important;
 	padding-left: 1.15rem !important;
@@ -767,22 +462,10 @@
 
 .hu-design-essay__sources li {
 	margin-bottom: .45rem;
+	overflow-wrap: anywhere;
 	font-size: .92em;
 	line-height: 1.45;
 	color: var(--matt);
-}
-
-@media (max-width: 760px) {
-	.hu-design-essay__future {
-		grid-template-columns: 1fr;
-	}
-
-	.hu-design-essay__future > div + div {
-		padding-top: var(--s3);
-		padding-left: 0;
-		border-top: 1px solid var(--haar);
-		border-left: 0;
-	}
 }
 
 /* ── Essay-Auftakt und Bildmotiv ──────────────────────────── */
@@ -1207,15 +890,13 @@
 /* ── Motion: nur Hierarchie, Verlauf und Zusammenhang ───────── */
 
 .hu-design-essay.has-design-motion .hu-dv-flow__step,
-.hu-design-essay.has-design-motion .hu-dv-matrix__cell,
-.hu-design-essay.has-design-motion .hu-dv-history__step {
+.hu-design-essay.has-design-motion .hu-dv-matrix__cell {
 	opacity: 0;
 	transform: translateY(.65rem);
 }
 
 .hu-design-essay.has-design-motion .hu-dv.is-visible .hu-dv-flow__step,
-.hu-design-essay.has-design-motion .hu-dv.is-visible .hu-dv-matrix__cell,
-.hu-design-essay.has-design-motion .hu-dv.is-visible .hu-dv-history__step {
+.hu-design-essay.has-design-motion .hu-dv.is-visible .hu-dv-matrix__cell {
 	opacity: 1;
 	transform: translateY(0);
 	transition:
@@ -1223,26 +904,20 @@
 		transform 640ms var(--ease-aus);
 }
 
-.hu-design-essay.has-design-motion .hu-dv.is-visible :is(.hu-dv-flow__step, .hu-dv-history__step):nth-child(2),
+.hu-design-essay.has-design-motion .hu-dv.is-visible .hu-dv-flow__step:nth-child(2),
 .hu-design-essay.has-design-motion .hu-dv.is-visible .hu-dv-matrix__cell:nth-of-type(2) { transition-delay: 70ms; }
-.hu-design-essay.has-design-motion .hu-dv.is-visible :is(.hu-dv-flow__step, .hu-dv-history__step):nth-child(3),
+.hu-design-essay.has-design-motion .hu-dv.is-visible .hu-dv-flow__step:nth-child(3),
 .hu-design-essay.has-design-motion .hu-dv.is-visible .hu-dv-matrix__cell:nth-of-type(3) { transition-delay: 140ms; }
-.hu-design-essay.has-design-motion .hu-dv.is-visible :is(.hu-dv-flow__step, .hu-dv-history__step):nth-child(4),
+.hu-design-essay.has-design-motion .hu-dv.is-visible .hu-dv-flow__step:nth-child(4),
 .hu-design-essay.has-design-motion .hu-dv.is-visible .hu-dv-matrix__cell:nth-of-type(4) { transition-delay: 210ms; }
 .hu-design-essay.has-design-motion .hu-dv.is-visible .hu-dv-flow__step:nth-child(5) { transition-delay: 280ms; }
 
-.hu-design-essay.has-design-motion > h2,
-.hu-design-essay.has-design-motion > .hu-design-essay__questions,
-.hu-design-essay.has-design-motion > .hu-design-essay__ethics,
-.hu-design-essay.has-design-motion > .hu-design-essay__future {
+.hu-design-essay.has-design-motion > h2 {
 	opacity: 0;
 	transform: translateY(.7rem);
 }
 
-.hu-design-essay.has-design-motion > h2.is-visible,
-.hu-design-essay.has-design-motion > .hu-design-essay__questions.is-visible,
-.hu-design-essay.has-design-motion > .hu-design-essay__ethics.is-visible,
-.hu-design-essay.has-design-motion > .hu-design-essay__future.is-visible {
+.hu-design-essay.has-design-motion > h2.is-visible {
 	opacity: 1;
 	transform: translateY(0);
 	transition:
@@ -1250,7 +925,6 @@
 		transform 700ms var(--ease-aus);
 }
 
-.hu-dv-history__motif,
 .hu-dv-mock,
 .hu-dv-flow__step > i {
 	transition:
@@ -1259,7 +933,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-	.hu-dv-history__step:hover .hu-dv-history__motif,
 	.hu-dv-matrix__cell:hover .hu-dv-mock,
 	.hu-dv-flow__step:hover > i {
 		transform: translateY(-2px);
@@ -1330,11 +1003,7 @@
 @media (prefers-reduced-motion: reduce) {
 	.hu-dv-flow__step,
 	.hu-dv-matrix__cell,
-	.hu-dv-history__step,
 	.hu-design-essay > h2,
-	.hu-design-essay > .hu-design-essay__questions,
-	.hu-design-essay > .hu-design-essay__ethics,
-	.hu-design-essay > .hu-design-essay__future,
 	.hu-design-toc__rail > span {
 		opacity: 1 !important;
 		transform: none !important;
