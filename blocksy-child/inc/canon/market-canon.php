@@ -530,6 +530,34 @@ function hu_b2b_market_figures() {
 			'source' => 'Coviello, Gneezy, Goette (2017), Arbeitspapier, doi.org/10.2139/ssrn.3061698; Zusammenfassung gelesen',
 		],
 
+		// Ausgelagerte Softwareprojekte (Fachartikel /wordpress-projekte-auslagern/).
+		// Angaben aus den Zusammenfassungen; keine der Arbeiten untersucht Agenturen
+		// und Freelancer im selben Land, das steht im Artikel.
+		[
+			'key'    => 'dibbern_2008_projects',
+			'value'  => 'sechs',
+			'body'   => 'nach Indien vergebene Softwareprojekte einer großen deutschen Bank beschreibt die Fallstudie zum Zusatzaufwand des Auftraggebers.',
+			'source' => 'Dibbern, Winkler, Heinzl (2008), doi.org/10.2307/25148843; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'rai_2009_projects',
+			'value'  => '155',
+			'body'   => 'ins Ausland vergebene IT-Projekte von 22 Projektleitern gingen in die Feldstudie zu Austausch, Vertrauen und Kostenüberschreitung ein; Zusammenhänge.',
+			'source' => 'Rai, Maruping, Venkatesh (2009), doi.org/10.2307/20650313; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'joergensen_2017_studies',
+			'value'  => 'zwei',
+			'body'   => 'Auswertungen verbinden Festpreisverträge mit einem höheren Risiko des Scheiterns als die Abrechnung nach Aufwand; Zusammenhänge.',
+			'source' => 'Jørgensen, Mohagheghi, Grimstad (2017), doi.org/10.1016/j.ijproman.2017.09.003; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'gopal_2010_projects',
+			'value'  => '100',
+			'body'   => 'Softwareprojekte eines indischen Anbieters liegen der Auswertung zu Vertragsart und Qualität zugrunde.',
+			'source' => 'Gopal, Koka (2010), doi.org/10.1111/j.1540-5915.2010.00278.x; Zusammenfassung gelesen',
+		],
+
 		// KI in der Softwareentwicklung (Fachartikel /agentic-coding/).
 		// Studien und Umfragen mit eigener Methodik; im Artikel steht jede
 		// Zahl neben ihrer Quelle, die Einschraenkungen stehen im Text.
