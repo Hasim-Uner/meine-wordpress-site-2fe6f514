@@ -389,6 +389,68 @@ function hu_b2b_market_figures() {
 			'source' => 'Chernev, Böckenholt, Goodman (2015), doi.org/10.1016/j.jcps.2014.08.002; Zusammenfassung gelesen',
 		],
 
+		// Formulare und A/B-Tests (Fachartikel /b2b-landingpage-optimieren/).
+		// Stichproben und Ergebnisse aus den Zusammenfassungen der Studien;
+		// die Einschraenkungen stehen im Artikel neben der Zahl.
+		[
+			'key'    => 'miltgen_2009_n',
+			'value'  => '252',
+			'body'   => 'Mitglieder eines französischen Online-Panels füllten im Experiment ein Formular mit mehr oder weniger heiklen Angaben aus.',
+			'source' => 'Lancelot Miltgen (2009), doi.org/10.3917/sim.093.0009; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'berman_2022_experiments',
+			'value'  => '2.766',
+			'body'   => 'Experimente einer kommerziellen A/B-Test-Plattform wertete die Studie aus.',
+			'source' => 'Berman, Van den Bulte (2022), doi.org/10.1287/mnsc.2021.4207; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'berman_2022_false_share',
+			'value'  => 'jedes fünfte',
+			'body'   => 'an der 5-Prozent-Schwelle signifikante Ergebnis war nach Schätzung der Autoren in Wahrheit wirkungslos.',
+			'source' => 'Berman, Van den Bulte (2022), doi.org/10.1287/mnsc.2021.4207; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'kohavi_2026_patterns',
+			'value'  => 'vier',
+			'body'   => 'Gestaltungsmuster, für die große Steigerungen berichtet worden waren, testeten die Autoren nach.',
+			'source' => 'Kohavi u. a. (2026), doi.org/10.1145/3770855.3818498; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'kohavi_2026_experiments',
+			'value'  => 'acht',
+			'body'   => 'Experimente umfasste die Nachprüfung; alle Effekte fielen deutlich kleiner aus als berichtet.',
+			'source' => 'Kohavi u. a. (2026), doi.org/10.1145/3770855.3818498; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'kohavi_2026_median_users',
+			'value'  => "2,4\u{00A0}Millionen",
+			'body'   => 'Nutzer hatten die Experimente im Median.',
+			'source' => 'Kohavi u. a. (2026), doi.org/10.1145/3770855.3818498; Zusammenfassung gelesen',
+		],
+
+		// Anzeigenmessung (Fachartikel /meta-ads-fuer-b2b/). Stichproben und
+		// Ergebnisse aus den Zusammenfassungen; an beiden Arbeiten haben
+		// Forscher von Meta mitgeschrieben, das steht im Artikel.
+		[
+			'key'    => 'gordon_2026_experiments',
+			'value'  => '2.226',
+			'body'   => 'Experimente auf Meta verglichen die Zuordnung nach dem letzten Klick mit einer Kontrollgruppe ohne Anzeigen.',
+			'source' => 'Gordon, Moakler, Zettelmeyer (2026), doi.org/10.1287/mnsc.2023.01108; Zusammenfassung gelesen, Mitautor von Meta',
+		],
+		[
+			'key'    => 'gordon_2026_disagreement',
+			'value'  => "12 bis 20\u{00A0}%",
+			'body'   => 'der Kampagnen: So oft führte die Zuordnung nach dem letzten Klick zu einer anderen Entscheidung als das Experiment.',
+			'source' => 'Gordon, Moakler, Zettelmeyer (2026), doi.org/10.1287/mnsc.2023.01108; Zusammenfassung gelesen, Mitautor von Meta',
+		],
+		[
+			'key'    => 'wernerfelt_2024_cost_increase',
+			'value'  => "31\u{00A0}%",
+			'body'   => 'höher lägen die Kosten je zusätzlichen Kunden im Median ohne Daten von außerhalb der Plattform; Experiment mit mehr als 70.000 Werbekunden.',
+			'source' => 'Wernerfelt u. a. (2024), NBER Working Paper 32765, doi.org/10.3386/w32765; Zusammenfassung gelesen, Mitautoren von Meta',
+		],
+
 		// KI in der Softwareentwicklung (Fachartikel /agentic-coding/).
 		// Studien und Umfragen mit eigener Methodik; im Artikel steht jede
 		// Zahl neben ihrer Quelle, die Einschraenkungen stehen im Text.

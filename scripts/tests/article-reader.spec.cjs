@@ -441,3 +441,37 @@ for (const width of [390, 1440]) {
     expect(errors).toEqual([]);
   });
 }
+
+for (const width of [390, 940, 1440]) {
+  test(`reader landingpage reviewed body ${width}: building blocks, stacked table, one Hannover sentence`, async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    // The default fixture is the November snapshot that carries .kpi-table and .faq-item.
+    process.env.HU_ARTICLE_BODY = 'aktuell';
+    try {
+      await open(page, 'b2b-landingpage-optimieren', width);
+    } finally {
+      delete process.env.HU_ARTICLE_BODY;
+    }
+    await expect(page.locator('h1')).toHaveText('B2B-Landingpage optimieren: Wo gehen passende Anfragen verloren?');
+    await expect(page.locator('.hu-kurz li')).toHaveCount(3);
+    await expect(page.locator('.hu-quellen')).toHaveCount(1);
+    await expect(page.locator('#article-content')).not.toContainText('[hu_');
+    // Observations are whole sentences: stacked, the first cell has to wrap instead of being clipped.
+    expect(await page.locator('.hu-tabelle td').evaluateAll(cells => cells.filter(td => td.scrollWidth > td.clientWidth + 1).length)).toBe(0);
+    // Side by side, the sentence column must not squeeze the answer column.
+    const [first, second] = await page.locator('.hu-tabelle tbody tr:first-child td').evaluateAll(cells => cells.map(td => td.getBoundingClientRect()).map(r => ({ w: r.width, top: r.top })));
+    if (first.top === second.top) expect(second.w).toBeGreaterThanOrEqual(first.w);
+    for (const id of ['psychologie', 'skalierung', 'fazit']) {
+      await expect(page.locator(`p#${id}`)).toHaveCount(1);
+    }
+    for (const id of ['fundament', 'message-match', 'architektur', 'praxis', 'testing', 'checkliste', 'faq']) {
+      await expect(page.locator(`h2#${id}`)).toHaveCount(1);
+    }
+    // The reader appends its sentence to the first paragraph of the last chapter, exactly once.
+    await expect(page.locator('#faq + p a[href="/wordpress-agentur-hannover/"]')).toHaveCount(1);
+    await expect(page.locator('#article-content a[href="/wordpress-agentur-hannover/"]')).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(errors).toEqual([]);
+  });
+}

@@ -29,9 +29,12 @@ run_fixture() {
   RESEARCH_DIR="$FIXTURES" bash "$DRIFT" "$@" 2>&1
 }
 
+# Ohne Pipe: Unter pipefail bricht `printf | grep -q` gelegentlich mit SIGPIPE
+# ab, wenn grep frueh trifft. Dann scheitert check() trotz Treffer, und
+# check_absent() besteht trotz Treffer.
 check() {
   local label="$1" haystack="$2" needle="$3"
-  if printf '%s' "$haystack" | grep -qF -- "$needle"; then
+  if grep -qF -- "$needle" <<<"$haystack"; then
     printf '  ok    %s\n' "$label"
     PASS=$((PASS + 1))
   else
@@ -42,7 +45,7 @@ check() {
 
 check_absent() {
   local label="$1" haystack="$2" needle="$3"
-  if printf '%s' "$haystack" | grep -qF -- "$needle"; then
+  if grep -qF -- "$needle" <<<"$haystack"; then
     printf '  FAIL  %s\n         unerwartet gefunden: %s\n' "$label" "$needle"
     FAIL=$((FAIL + 1))
   else

@@ -190,6 +190,7 @@ Nummerierte, kleine Quellenliste am Artikelende.
 | `.hu-liste` | `<ul>` | Liste mit Strich und Haarlinien |
 | `.hu-tabelle` | `<div>` um die Tabelle | Tabellenhülle; `--breit` reicht ab 1280 px in die Marginalspalte |
 | `.hu-tabelle--stapel` | `<table>` | Zeilen stapeln unter 700 px Tabellenbreite; jede `<td>` außer der ersten trägt `data-l` mit der Spaltenüberschrift |
+| `.hu-tabelle--saetze` | `<table>` | erste Spalte enthält ganze Sätze statt kurzer Etiketten: Sie darf umbrechen und bekommt 40 % der Breite |
 | `.hu-tabelle--risse` | `<table>` | letzte Spalte als Bruchstelle mit Stempelpunkt |
 | `.hu-tabelle--gruppen` | `<table>` | erste Spalte trägt Gruppenmarken |
 | `.hu-tabelle--ziel` | `<table>` | erste Spalte fest 14rem breit, damit die Übergänge bündig stehen; gestapelt volle Breite |

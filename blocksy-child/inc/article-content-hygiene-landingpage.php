@@ -7,6 +7,11 @@
  * aligns the post with the canonical Conversion dossier. A separately guarded
  * migration supplies the reader excerpt only when no editor excerpt exists.
  *
+ * Seit 28.12.2026 uebernimmt eine dritte, eigens gesicherte Funktion einmalig
+ * den ueberarbeiteten Text aus assets/content/blog/b2b-landingpage-optimieren.html,
+ * und nur, solange der Beitrag noch der Fassung vom 24.11.2026 entspricht.
+ * Danach gehoert er wieder dem Editor. Titel, Vorspann und SEO-Felder bleiben.
+ *
  * @package Blocksy_Child
  */
 
@@ -179,3 +184,110 @@ function hu_maybe_set_landingpage_article_reader_excerpt() : void {
 	update_option( $option_key, $version, false );
 }
 add_action( 'init', 'hu_maybe_set_landingpage_article_reader_excerpt', 45 );
+
+/**
+ * Read the reviewed article body from the theme.
+ *
+ * Unvollstaendig ist die Quelle, wenn ein Baustein fehlt oder der Absatz,
+ * an den template-parts/single-reader.php den Hannover-Verweis haengt, nicht
+ * genau einmal vorkommt.
+ *
+ * @return string Empty string when the source is missing or incomplete.
+ */
+function hu_landingpage_article_source() : string {
+	$path = get_stylesheet_directory() . '/assets/content/blog/b2b-landingpage-optimieren.html';
+
+	if ( ! is_readable( $path ) ) {
+		return '';
+	}
+
+	$content = trim( (string) preg_replace( '/^\s*<!--.*?-->\s*/s', '', (string) file_get_contents( $path ) ) );
+
+	foreach ( [ '[hu_kurz]', '[/hu_quellen]', 'id="praxis"' ] as $needle ) {
+		if ( false === strpos( $content, $needle ) ) {
+			return '';
+		}
+	}
+
+	return 1 === substr_count( $content, 'ob sich diese Absichten schon im Einstieg unterscheiden lassen.</p>' ) ? $content : '';
+}
+
+/**
+ * Whether the stored post is still the body published on 24.11.2026.
+ *
+ * @param string $content      Raw post content.
+ * @param string $modified_gmt Stored post_modified_gmt.
+ * @return bool
+ */
+function hu_landingpage_article_is_previous_body( string $content, string $modified_gmt ) : bool {
+	if ( '2026-11-24 02:10:26' !== $modified_gmt || false !== strpos( $content, '[hu_kurz]' ) ) {
+		return false;
+	}
+
+	// Zwei Saetze der Fassung vom 24.11.2026. Die neue Fassung fuehrt sie weiter
+	// und unterscheidet sich durch den Baustein [hu_kurz], der oben geprueft ist.
+	$markers = [
+		'Ein Formular kann technisch funktionieren und die falsche Frage stellen.',
+		'Ein noch unbewerteter Kontakt zählt weder als Erfolg noch als Absage.',
+	];
+
+	foreach ( $markers as $marker ) {
+		if ( false === strpos( $content, $marker ) ) {
+			return false;
+		}
+	}
+
+	return true;
+}
+
+/**
+ * Replace the known previous body once. Title, excerpt and SEO fields stay.
+ *
+ * Die Option wird auch gesetzt, wenn der Beitrag im Editor geaendert wurde:
+ * Dieser Zustand aendert sich nicht von selbst. Fehlt der Beitrag oder ist die
+ * Quelle unvollstaendig (etwa waehrend eines Deploys), bleibt die Option offen
+ * und der naechste Aufruf versucht es erneut.
+ *
+ * @return void
+ */
+function hu_maybe_refresh_landingpage_article_body() : void {
+	if ( wp_installing() || wp_doing_ajax() || wp_doing_cron() || ! function_exists( 'hu_article_content_hygiene_find_post_id' ) ) {
+		return;
+	}
+
+	$version    = '2026-12-28-1';
+	$option_key = 'hu_landingpage_article_body_version';
+
+	if ( (string) get_option( $option_key, '' ) === $version ) {
+		return;
+	}
+
+	$post_id = hu_article_content_hygiene_find_post_id( 'b2b-landingpage-optimieren' );
+	$source  = hu_landingpage_article_source();
+
+	if ( $post_id <= 0 || '' === $source ) {
+		return;
+	}
+
+	$stored = (string) get_post_field( 'post_content', $post_id, 'raw' );
+
+	if ( false !== strpos( $stored, '[hu_kurz]' ) && false !== strpos( $stored, 'id="praxis"' ) ) {
+		update_option( $option_key, $version, false );
+		return;
+	}
+
+	if ( ! hu_landingpage_article_is_previous_body( $stored, (string) get_post_field( 'post_modified_gmt', $post_id, 'raw' ) ) ) {
+		error_log( '[HU Landingpage-Artikel] Im Editor geändert, nicht ersetzt.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- einmaliger Hinweis fuer den Betrieb.
+		update_option( $option_key, $version, false );
+		return;
+	}
+
+	$result = wp_update_post( wp_slash( [ 'ID' => $post_id, 'post_content' => $source ] ), true );
+
+	if ( is_wp_error( $result ) || ! $result ) {
+		return;
+	}
+
+	update_option( $option_key, $version, false );
+}
+add_action( 'init', 'hu_maybe_refresh_landingpage_article_body', 46 );
