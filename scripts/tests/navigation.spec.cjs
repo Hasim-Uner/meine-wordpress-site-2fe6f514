@@ -178,6 +178,9 @@ test('mobile menu: open, keyboard order, Escape returns focus, link closes', asy
   await klappe(page).click();
   await expect(klappe(page)).toHaveAttribute('aria-expanded', 'true');
   await expect(klappe(page)).toHaveAccessibleName('Schließen');
+  // Links, Tür und Ort stehen untereinander, jeder in voller Breite.
+  const stack = await page.locator('.leiste .blatt-klapp > *').evaluateAll(els => els.filter(el => el.checkVisibility()).map(el => el.getBoundingClientRect()).map(r => [r.top, r.bottom]));
+  stack.slice(1).forEach(([top], i) => expect(top).toBeGreaterThanOrEqual(stack[i][1]));
   await expect(sheet(page)).toBeVisible();
   await expect(sheet(page).getByRole('link')).toHaveText(['Leistungen', 'Für Agenturen', 'Referenzen', 'Über mich', /Projekt anfragen/]);
   // The sheet carries the full-width door; the row door steps back.
