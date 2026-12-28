@@ -8,10 +8,10 @@
  * old text are still present. Afterwards the posts are editor-owned again.
  * WordPress keeps the previous body as a revision.
  *
- * Seit 28.12.2026 uebernimmt hu_maybe_refresh_meta_ads_guide() einmalig die
- * mit Studien ueberarbeitete Fassung des Meta-Ads-Ratgebers, und nur, solange
- * der Beitrag noch der Fassung vom 24.12.2026 entspricht. Titel, Vorspann und
- * SEO-Felder bleiben.
+ * Seit 28.12.2026 uebernimmt hu_refresh_b2b_campaign_guide_body() je Ratgeber
+ * einmalig die mit Studien ueberarbeitete Fassung (Meta Ads am 28.12.,
+ * Owned Leads am 29.12.2026), und nur, solange der Beitrag noch der Fassung
+ * vom 24.12.2026 entspricht. Titel, Vorspann und SEO-Felder bleiben.
  *
  * @package Blocksy_Child
  */
@@ -129,68 +129,106 @@ function hu_maybe_refresh_b2b_campaign_guides() : void {
 add_action( 'init', 'hu_maybe_refresh_b2b_campaign_guides', 45 );
 
 /**
- * Whether the stored Meta Ads guide is still the body rolled out on 24.12.2026.
+ * Reviewed bodies that replace the guides rolled out on 24.12.2026 once.
  *
- * Erkannt wird sie am Text (Fingerabdruck ohne Markup und Leerraum) oder, wenn
- * seither niemand gespeichert hat, am Aenderungsdatum zusammen mit zwei
- * Stellen, die nur diese Fassung fuehrt.
+ * `marker` steht nur in der neuen Fassung. `previous` ist der Fingerabdruck
+ * der abgeloesten Fassung (Text ohne Markup und Leerraum). `phrases` erkennen
+ * sie zusammen mit dem Aenderungsdatum, wenn seither niemand gespeichert hat.
  *
+ * @return array<string, array<string, mixed>>
+ */
+function hu_b2b_campaign_guide_updates() : array {
+	return [
+		'meta-ads-fuer-b2b'          => [
+			'option'   => 'hu_meta_ads_guide_version',
+			'version'  => '2026-12-28-1',
+			'marker'   => 'gordon_2026_experiments',
+			'previous' => 'd21786f06b204ffe1a2aca82b2fdab5ba09a9bd9550ae0806840b4302e6c5585',
+			'modified' => '2026-12-24 17:27:46',
+			'phrases'  => [ 'rund 50 Optimierungsereignisse je Anzeigengruppe', '<h3>Brauche ich die Conversions API?</h3>' ],
+		],
+		'owned-leads-statt-ad-miete' => [
+			'option'   => 'hu_owned_leads_guide_version',
+			'version'  => '2026-12-29-1',
+			'marker'   => 'beknazarova_2026_brands',
+			'previous' => '88c08f5558c84a831bb24a0e17db02cd42e25f01378c37b21360f957c403ca8f',
+			'modified' => '2026-12-24 17:27:46',
+			'phrases'  => [ 'Die dritte Frage steht in keinem Kampagnenbericht', '<h3>Wem gehören die Leads nach einem Agenturwechsel?</h3>' ],
+		],
+	];
+}
+
+/**
+ * Whether stored content is still the body rolled out on 24.12.2026.
+ *
+ * @param string $slug         Post slug.
  * @param string $content      Raw post content.
  * @param string $modified_gmt Stored post_modified_gmt.
  * @return bool
  */
-function hu_meta_ads_guide_is_previous_body( string $content, string $modified_gmt ) : bool {
-	if ( function_exists( 'hu_ratgeber_fingerprint' ) && 'd21786f06b204ffe1a2aca82b2fdab5ba09a9bd9550ae0806840b4302e6c5585' === hu_ratgeber_fingerprint( $content ) ) {
+function hu_b2b_campaign_guide_is_previous_body( string $slug, string $content, string $modified_gmt ) : bool {
+	$update = hu_b2b_campaign_guide_updates()[ $slug ] ?? null;
+
+	if ( null === $update ) {
+		return false;
+	}
+
+	if ( function_exists( 'hu_ratgeber_fingerprint' ) && $update['previous'] === hu_ratgeber_fingerprint( $content ) ) {
 		return true;
 	}
 
-	return '2026-12-24 17:27:46' === $modified_gmt
-		&& false !== strpos( $content, 'rund 50 Optimierungsereignisse je Anzeigengruppe' )
-		&& false !== strpos( $content, '<h3>Brauche ich die Conversions API?</h3>' );
+	if ( $update['modified'] !== $modified_gmt ) {
+		return false;
+	}
+
+	foreach ( $update['phrases'] as $phrase ) {
+		if ( false === strpos( $content, $phrase ) ) {
+			return false;
+		}
+	}
+
+	return true;
 }
 
 /**
- * Replace the Meta Ads guide of 24.12.2026 once with the reviewed body.
+ * Replace one guide of 24.12.2026 once with its reviewed body.
  *
  * Die Option wird auch gesetzt, wenn der Beitrag im Editor geaendert wurde:
  * Dieser Zustand aendert sich nicht von selbst. Fehlt der Beitrag oder ist die
  * Quelle unvollstaendig (etwa waehrend eines Deploys), bleibt die Option offen
- * und der naechste Aufruf versucht es erneut.
+ * und der naechste Aufruf versucht es erneut. Titel und Vorspann bleiben.
  *
+ * @param string $slug Post slug.
  * @return void
  */
-function hu_maybe_refresh_meta_ads_guide() : void {
-	if ( wp_installing() || wp_doing_ajax() || wp_doing_cron() ) {
+function hu_refresh_b2b_campaign_guide_body( string $slug ) : void {
+	$update = hu_b2b_campaign_guide_updates()[ $slug ] ?? null;
+
+	if ( null === $update || (string) get_option( $update['option'], '' ) === $update['version'] ) {
 		return;
 	}
 
-	$version    = '2026-12-28-1';
-	$option_key = 'hu_meta_ads_guide_version';
-
-	if ( (string) get_option( $option_key, '' ) === $version ) {
-		return;
-	}
-
-	$post_id = hu_article_content_hygiene_find_post_id( 'meta-ads-fuer-b2b' );
-	$source  = hu_b2b_campaign_guide_source( 'meta-ads-fuer-b2b' );
+	$post_id = hu_article_content_hygiene_find_post_id( $slug );
+	$source  = hu_b2b_campaign_guide_source( $slug );
 
 	// Waehrend eines Deploys kann neues PHP kurz auf die alte oder eine halbe
 	// Quelldatei treffen. Dann nichts schreiben und die Option offen lassen.
-	if ( $post_id <= 0 || false === strpos( $source, 'gordon_2026_experiments' ) || ! str_ends_with( $source, '[/hu_quellen]' ) || 2 !== substr_count( $source, '[/hu_quellen]' ) ) {
+	// Beide Fassungen enden mit zwei Quellenlisten.
+	if ( $post_id <= 0 || false === strpos( $source, $update['marker'] ) || ! str_ends_with( $source, '[/hu_quellen]' ) || 2 !== substr_count( $source, '[/hu_quellen]' ) ) {
 		return;
 	}
 
 	$stored = (string) get_post_field( 'post_content', $post_id, 'raw' );
 
 	// Schon die neue Fassung, etwa nach der ersten Erneuerung auf einer frischen Installation.
-	if ( false !== strpos( $stored, 'gordon_2026_experiments' ) ) {
-		update_option( $option_key, $version, false );
+	if ( false !== strpos( $stored, $update['marker'] ) ) {
+		update_option( $update['option'], $update['version'], false );
 		return;
 	}
 
-	if ( ! hu_meta_ads_guide_is_previous_body( $stored, (string) get_post_field( 'post_modified_gmt', $post_id, 'raw' ) ) ) {
-		error_log( '[HU B2B-Ratgeber] Im Editor geändert, nicht ersetzt: meta-ads-fuer-b2b' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- einmaliger Hinweis fuer den Betrieb.
-		update_option( $option_key, $version, false );
+	if ( ! hu_b2b_campaign_guide_is_previous_body( $slug, $stored, (string) get_post_field( 'post_modified_gmt', $post_id, 'raw' ) ) ) {
+		error_log( '[HU B2B-Ratgeber] Im Editor geändert, nicht ersetzt: ' . $slug ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- einmaliger Hinweis fuer den Betrieb.
+		update_option( $update['option'], $update['version'], false );
 		return;
 	}
 
@@ -200,9 +238,24 @@ function hu_maybe_refresh_meta_ads_guide() : void {
 		return;
 	}
 
-	update_option( $option_key, $version, false );
+	update_option( $update['option'], $update['version'], false );
 }
-add_action( 'init', 'hu_maybe_refresh_meta_ads_guide', 46 );
+
+/**
+ * Run the one-time body replacement for every guide that has one.
+ *
+ * @return void
+ */
+function hu_maybe_refresh_b2b_campaign_guide_bodies() : void {
+	if ( wp_installing() || wp_doing_ajax() || wp_doing_cron() ) {
+		return;
+	}
+
+	foreach ( array_keys( hu_b2b_campaign_guide_updates() ) as $slug ) {
+		hu_refresh_b2b_campaign_guide_body( $slug );
+	}
+}
+add_action( 'init', 'hu_maybe_refresh_b2b_campaign_guide_bodies', 46 );
 
 /**
  * Give the server-side tracking guide a written lead.

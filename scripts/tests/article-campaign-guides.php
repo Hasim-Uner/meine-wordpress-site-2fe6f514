@@ -61,65 +61,84 @@ foreach ( hu_b2b_campaign_guides() as $slug => $guide ) {
 	guides_check( mb_strlen( $guide['seo_title'] ) <= 60, 'SEO title fits: ' . $slug );
 }
 
-// Meta Ads: zweite, eigens gesicherte Übernahme der Fassung vom 28.12.2026.
-$meta_source = hu_b2b_campaign_guide_source( 'meta-ads-fuer-b2b' );
-$meta_option = 'hu_meta_ads_guide_version';
-$previous    = '<p>rund 50 Optimierungsereignisse je Anzeigengruppe</p><h3>Brauche ich die Conversions API?</h3>';
-preg_match_all( '/\[hu_markt key="([a-z0-9_]+)"\]/', $meta_source, $used );
-guides_check( [] !== $used[1] && [] === array_diff( array_unique( $used[1] ), array_column( hu_b2b_market_figures(), 'key' ) ), 'Every market figure in the Meta Ads body exists in the canon' );
-guides_check( ! hu_meta_ads_guide_is_previous_body( $meta_source, '2026-12-24 17:27:46' ), 'Reviewed Meta Ads body is not mistaken for the previous one' );
+// Zweite, eigens gesicherte Übernahme je Ratgeber: Meta Ads (28.12.2026), Owned Leads (29.12.2026).
+$figure_keys = array_column( hu_b2b_market_figures(), 'key' );
+$was         = '2026-12-24 17:27:46';
 
-$reset = static function ( array $post ) : void {
-	$GLOBALS['guides_test'] = [ 'options' => [], 'updates' => [], 'posts' => [ 1 => $post + [ 'ID' => 1, 'post_name' => 'meta-ads-fuer-b2b', 'post_title' => 'Titel', 'post_excerpt' => 'Vorspann' ] ] ];
-};
+foreach ( hu_b2b_campaign_guide_updates() as $slug => $update ) {
+	$source   = hu_b2b_campaign_guide_source( $slug );
+	$option   = $update['option'];
+	$previous = implode( '', $update['phrases'] );
+	$refresh  = 'hu_maybe_refresh_b2b_campaign_guide_bodies';
+	$reset    = static function ( array $post ) use ( $slug ) : void {
+		$GLOBALS['guides_test'] = [ 'options' => [], 'updates' => [], 'posts' => [ 1 => $post + [ 'ID' => 1, 'post_name' => $slug, 'post_title' => 'Titel', 'post_excerpt' => 'Vorspann' ] ] ];
+	};
 
-$reset( [ 'post_content' => $previous, 'post_modified_gmt' => '2026-12-24 17:27:46' ] );
-hu_maybe_refresh_meta_ads_guide();
-$post = $GLOBALS['guides_test']['posts'][1];
-guides_check( $meta_source === $post['post_content'] && 'Titel' === $post['post_title'] && 'Vorspann' === $post['post_excerpt'], 'Previous Meta Ads body is replaced, title and excerpt stay' );
-hu_maybe_refresh_meta_ads_guide();
-guides_check( 1 === count( $GLOBALS['guides_test']['updates'] ), 'Second Meta Ads request writes nothing' );
+	preg_match_all( '/\[hu_markt key="([a-z0-9_]+)"\]/', $source, $used );
+	guides_check( in_array( $update['marker'], $used[1], true ) && [] === array_diff( array_unique( $used[1] ), $figure_keys ), 'Every market figure in the body exists in the canon: ' . $slug );
+	guides_check( ! hu_b2b_campaign_guide_is_previous_body( $slug, $source, '2026-12-29 12:00:00' ), 'Reviewed body is not mistaken for the previous one: ' . $slug );
 
-$reset( [ 'post_content' => $previous . '<p>Im Editor ergänzt.</p>', 'post_modified_gmt' => '2026-12-27 08:00:00' ] );
-hu_maybe_refresh_meta_ads_guide();
-guides_check( [] === $GLOBALS['guides_test']['updates'] && isset( $GLOBALS['guides_test']['options'][ $meta_option ] ), 'Meta Ads post saved in the editor since then stays untouched and is not checked again' );
+	$reset( [ 'post_content' => $previous, 'post_modified_gmt' => $was ] );
+	$refresh();
+	$post = $GLOBALS['guides_test']['posts'][1];
+	guides_check( $source === $post['post_content'] && 'Titel' === $post['post_title'] && 'Vorspann' === $post['post_excerpt'], 'Previous body is replaced, title and excerpt stay: ' . $slug );
+	$refresh();
+	guides_check( 1 === count( $GLOBALS['guides_test']['updates'] ), 'Second request writes nothing: ' . $slug );
 
-$reset( [ 'post_content' => 'Ganz anderer Text', 'post_modified_gmt' => '2026-12-24 17:27:46' ] );
-hu_maybe_refresh_meta_ads_guide();
-guides_check( [] === $GLOBALS['guides_test']['updates'], 'Unknown Meta Ads body with the old date stays untouched' );
+	$reset( [ 'post_content' => $previous . '<p>Im Editor ergänzt.</p>', 'post_modified_gmt' => '2026-12-27 08:00:00' ] );
+	$refresh();
+	guides_check( [] === $GLOBALS['guides_test']['updates'] && isset( $GLOBALS['guides_test']['options'][ $option ] ), 'Post saved in the editor since then stays untouched and is not checked again: ' . $slug );
 
-$reset( [ 'post_content' => $meta_source, 'post_modified_gmt' => '2026-12-28 22:00:00' ] );
-hu_maybe_refresh_meta_ads_guide();
-guides_check( [] === $GLOBALS['guides_test']['updates'] && isset( $GLOBALS['guides_test']['options'][ $meta_option ] ), 'Current Meta Ads body is left alone' );
+	$reset( [ 'post_content' => 'Ganz anderer Text', 'post_modified_gmt' => $was ] );
+	$refresh();
+	guides_check( [] === $GLOBALS['guides_test']['updates'], 'Unknown body with the old date stays untouched: ' . $slug );
 
-$reset( [ 'post_name' => 'anderer-beitrag', 'post_content' => $previous, 'post_modified_gmt' => '2026-12-24 17:27:46' ] );
-hu_maybe_refresh_meta_ads_guide();
-guides_check( [] === $GLOBALS['guides_test']['updates'] && ! isset( $GLOBALS['guides_test']['options'][ $meta_option ] ), 'Missing Meta Ads post leaves the option open for the next request' );
+	$reset( [ 'post_content' => $source, 'post_modified_gmt' => '2026-12-29 22:00:00' ] );
+	$refresh();
+	guides_check( [] === $GLOBALS['guides_test']['updates'] && isset( $GLOBALS['guides_test']['options'][ $option ] ), 'Current body is left alone: ' . $slug );
 
-// Der echte Vorgaenger: die Quelldatei, wie sie bis zum 28.12.2026 im Theme lag.
-$real_previous = trim( (string) preg_replace( '/^\s*<!--.*?-->\s*/s', '', (string) file_get_contents( __DIR__ . '/fixtures/meta-ads-fuer-b2b-2026-12-24.html' ) ) );
-guides_check( hu_meta_ads_guide_is_previous_body( $real_previous, '2000-01-01 00:00:00' ), 'Real previous Meta Ads body is recognised by its fingerprint alone' );
-guides_check( hu_meta_ads_guide_is_previous_body( str_replace( '<p>', '<p class="x">', $real_previous ), '2000-01-01 00:00:00' ) && ! hu_meta_ads_guide_is_previous_body( $real_previous . '<p>Neuer Satz.</p>', '2000-01-01 00:00:00' ), 'Fingerprint ignores markup and notices a changed sentence' );
+	$reset( [ 'post_name' => 'anderer-beitrag', 'post_content' => $previous, 'post_modified_gmt' => $was ] );
+	$refresh();
+	guides_check( [] === $GLOBALS['guides_test']['updates'] && ! isset( $GLOBALS['guides_test']['options'][ $option ] ), 'Missing post leaves the option open for the next request: ' . $slug );
 
-$reset( [ 'post_content' => $real_previous, 'post_modified_gmt' => '2026-12-24 17:27:46' ] );
-$GLOBALS['guides_fail'] = true;
-hu_maybe_refresh_meta_ads_guide();
-unset( $GLOBALS['guides_fail'] );
-guides_check( $real_previous === $GLOBALS['guides_test']['posts'][1]['post_content'] && ! isset( $GLOBALS['guides_test']['options'][ $meta_option ] ), 'Failed write leaves the Meta Ads option open' );
+	// Der echte Vorgaenger: die Quelldatei, wie sie bis zur Neufassung im Theme lag.
+	$real_previous = trim( (string) preg_replace( '/^\s*<!--.*?-->\s*/s', '', (string) file_get_contents( __DIR__ . '/fixtures/' . $slug . '-2026-12-24.html' ) ) );
+	guides_check( hu_b2b_campaign_guide_is_previous_body( $slug, $real_previous, '2000-01-01 00:00:00' ), 'Real previous body is recognised by its fingerprint alone: ' . $slug );
+	guides_check( hu_b2b_campaign_guide_is_previous_body( $slug, str_replace( '<p>', '<p class="x">', $real_previous ), '2000-01-01 00:00:00' ) && ! hu_b2b_campaign_guide_is_previous_body( $slug, $real_previous . '<p>Neuer Satz.</p>', '2000-01-01 00:00:00' ), 'Fingerprint ignores markup and notices new text: ' . $slug );
+	guides_check( false === strpos( $real_previous, $update['marker'] ), 'Marker of the new body is absent from the real previous one: ' . $slug );
 
-// Waehrend eines Deploys: neues PHP trifft auf die alte oder eine halbe Quelldatei.
-$tmp = sys_get_temp_dir() . '/hu-guides-' . getmypid();
-mkdir( $tmp . '/assets/content/blog', 0777, true );
-foreach ( [ 'old source file' => $real_previous, 'half written source file' => substr( $meta_source, 0, strpos( $meta_source, '[/hu_quellen]' ) + 13 ) ] as $label => $on_disk ) {
-	file_put_contents( $tmp . '/assets/content/blog/meta-ads-fuer-b2b.html', $on_disk );
-	$reset( [ 'post_content' => $real_previous, 'post_modified_gmt' => '2026-12-24 17:27:46' ] );
-	$GLOBALS['guides_dir'] = $tmp;
-	hu_maybe_refresh_meta_ads_guide();
-	unset( $GLOBALS['guides_dir'] );
-	guides_check( [] === $GLOBALS['guides_test']['updates'] && ! isset( $GLOBALS['guides_test']['options'][ $meta_option ] ), 'Nothing is written and the option stays open: ' . $label );
+	$reset( [ 'post_content' => $real_previous, 'post_modified_gmt' => '2000-01-01 00:00:00' ] );
+	$refresh();
+	guides_check( $source === $GLOBALS['guides_test']['posts'][1]['post_content'], 'Real previous body is replaced: ' . $slug );
+
+	$reset( [ 'post_content' => $real_previous, 'post_modified_gmt' => $was ] );
+	$GLOBALS['guides_fail'] = true;
+	$refresh();
+	unset( $GLOBALS['guides_fail'] );
+	guides_check( $real_previous === $GLOBALS['guides_test']['posts'][1]['post_content'] && ! isset( $GLOBALS['guides_test']['options'][ $option ] ), 'Failed write leaves the option open: ' . $slug );
+
+	// Waehrend eines Deploys: neues PHP trifft auf die alte oder eine halbe Quelldatei.
+	$tmp = sys_get_temp_dir() . '/hu-guides-' . getmypid();
+	mkdir( $tmp . '/assets/content/blog', 0777, true );
+	foreach ( [ 'old source file' => $real_previous, 'half written source file' => substr( $source, 0, strpos( $source, '[/hu_quellen]' ) + 13 ) ] as $label => $on_disk ) {
+		file_put_contents( $tmp . '/assets/content/blog/' . $slug . '.html', $on_disk );
+		$reset( [ 'post_content' => $real_previous, 'post_modified_gmt' => $was ] );
+		$GLOBALS['guides_dir'] = $tmp;
+		$refresh();
+		unset( $GLOBALS['guides_dir'] );
+		guides_check( [] === $GLOBALS['guides_test']['updates'] && ! isset( $GLOBALS['guides_test']['options'][ $option ] ), 'Nothing is written and the option stays open, ' . $label . ': ' . $slug );
+	}
+	unlink( $tmp . '/assets/content/blog/' . $slug . '.html' );
+	foreach ( [ '/assets/content/blog', '/assets/content', '/assets', '' ] as $dir ) {
+		rmdir( $tmp . $dir );
+	}
 }
-unlink( $tmp . '/assets/content/blog/meta-ads-fuer-b2b.html' );
-rmdir( $tmp . '/assets/content/blog' );
-rmdir( $tmp . '/assets/content' );
-rmdir( $tmp . '/assets' );
-rmdir( $tmp );
+
+// Beide Beitraege zugleich: jeder wird fuer sich ersetzt, der andere bleibt unberuehrt.
+$updates = hu_b2b_campaign_guide_updates();
+$GLOBALS['guides_test'] = [ 'options' => [ $updates['meta-ads-fuer-b2b']['option'] => $updates['meta-ads-fuer-b2b']['version'] ], 'updates' => [], 'posts' => [
+	1 => [ 'ID' => 1, 'post_name' => 'meta-ads-fuer-b2b', 'post_content' => 'Im Editor gepflegt', 'post_modified_gmt' => '2026-12-28 23:00:00' ],
+	2 => [ 'ID' => 2, 'post_name' => 'owned-leads-statt-ad-miete', 'post_content' => implode( '', $updates['owned-leads-statt-ad-miete']['phrases'] ), 'post_modified_gmt' => $was ],
+] ];
+hu_maybe_refresh_b2b_campaign_guide_bodies();
+guides_check( 'Im Editor gepflegt' === $GLOBALS['guides_test']['posts'][1]['post_content'] && hu_b2b_campaign_guide_source( 'owned-leads-statt-ad-miete' ) === $GLOBALS['guides_test']['posts'][2]['post_content'] && 1 === count( $GLOBALS['guides_test']['updates'] ), 'With the Meta Ads run recorded, only the Owned Leads body is replaced' );

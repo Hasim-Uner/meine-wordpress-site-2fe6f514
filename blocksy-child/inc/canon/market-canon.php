@@ -508,6 +508,28 @@ function hu_b2b_market_figures() {
 			'source' => 'Mavletova, Couper (2015), doi.org/10.5334/bar.f; Zusammenfassung gelesen',
 		],
 
+		// Pausierte Suchanzeigen (Fachartikel /owned-leads-statt-ad-miete/).
+		// Angaben aus den Zusammenfassungen; alle Arbeiten betreffen das Geschäft
+		// mit Verbrauchern, das steht im Artikel.
+		[
+			'key'    => 'beknazarova_2026_brands',
+			'value'  => 'acht',
+			'body'   => 'kleine Marken, die nur online direkt verkaufen, stoppten ihre Suchanzeigen auf den eigenen Markennamen; der Umsatz änderte sich bei keiner signifikant.',
+			'source' => 'Beknazarova u. a. (2026), doi.org/10.1016/j.jbusres.2026.116485; Zusammenfassung gelesen, Berichtigung vom Dezember 2026 nicht eingesehen',
+		],
+		[
+			'key'    => 'beknazarova_2026_experiments',
+			'value'  => 'neun',
+			'body'   => 'Feldversuche umfasst die Arbeit insgesamt, einschließlich der Versuche mit allgemeinen Suchanzeigen.',
+			'source' => 'Beknazarova u. a. (2026), doi.org/10.1016/j.jbusres.2026.116485; Zusammenfassung gelesen, Berichtigung vom Dezember 2026 nicht eingesehen',
+		],
+		[
+			'key'    => 'coviello_2017_traffic_loss',
+			'value'  => 'mehr als die Hälfte',
+			'body'   => 'der bezahlten Besucher ging bei Edmunds.com verloren, als die bezahlten Suchtreffer abgeschaltet wurden.',
+			'source' => 'Coviello, Gneezy, Goette (2017), Arbeitspapier, doi.org/10.2139/ssrn.3061698; Zusammenfassung gelesen',
+		],
+
 		// KI in der Softwareentwicklung (Fachartikel /agentic-coding/).
 		// Studien und Umfragen mit eigener Methodik; im Artikel steht jede
 		// Zahl neben ihrer Quelle, die Einschraenkungen stehen im Text.
