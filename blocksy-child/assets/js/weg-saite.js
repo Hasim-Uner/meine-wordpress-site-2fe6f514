@@ -43,6 +43,8 @@
   let zuletzt = 0;
   let bild = 0;
   let sichtbar = true;
+  let zaeh = 0;                                 // Bilder ueber 40 ms
+  let sparsam = false;                          // langsamer Rechner: halb so viele Faeden
 
   const klemme = (w, a, b) => Math.max(a, Math.min(b, w));
   const sanft = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
@@ -58,7 +60,7 @@
     const schmal = innerWidth < 1024;
     weite = schmal ? 12 : 26;
     faeden = schmal ? 13 : 26;
-    const dichte = Math.min(2, devicePixelRatio || 1);
+    const dichte = sparsam ? 1 : Math.min(2, devicePixelRatio || 1);
     breite = g.width + 2 * RAND;
     hoehe = 2 * (mitte + 4);
     leinwand.width = Math.round(breite * dichte);
@@ -83,16 +85,26 @@
   };
   const hell = s => s >= von - .02 && s <= bis + .02;
 
+  // Farbstopps nur dort dicht, wo sich die Helligkeit schnell aendert.
+  let stuetzen = [];
+  function stuetzenSetzen() {
+    const ende = orte.length - 1;
+    stuetzen = [von - .03, von, bis, bis + .03];
+    for (let s = 0; s <= ende; s += .5) stuetzen.push(s);
+    if (front < ende + .7) for (let d = 0; d <= 6; d++) stuetzen.push(front - d * .1);
+    if (licht !== null) for (let d = -3; d <= 3; d++) stuetzen.push(licht + d * .2);
+    stuetzen = stuetzen.filter(s => s >= 0 && s <= ende).sort((a, b) => a - b);
+  }
+
   function verlauf(staerke) {
     const v = stift.createLinearGradient(orte[0], 0, orte[orte.length - 1], 0);
     const ende = orte.length - 1;
-    for (let i = 0; i <= 60; i++) {
-      const s = ende * i / 60;
+    for (const s of stuetzen) {
       const nah = licht === null ? 0 : Math.exp(-(((s - licht) / .3) ** 2));
       const da = klemme((front - s) / .12, 0, 1);
       const kopf = front < ende + .2 ? Math.exp(-(((s - front + .15) / .22) ** 2)) : 0;
       const grund = hell(s) ? staerke(s) : staerke(s) * .34;
-      v.addColorStop(i / 60, 'rgba(' + farbe + ',' + klemme(da * (grund + .75 * Math.max(nah, kopf)), 0, 1).toFixed(3) + ')');
+      v.addColorStop(s / ende, 'rgba(' + farbe + ',' + klemme(da * (grund + .75 * Math.max(nah, kopf)), 0, 1).toFixed(3) + ')');
     }
     return v;
   }
@@ -111,11 +123,12 @@
   function malen() {
     if (orte.length < 2) return;
     stift.clearRect(-RAND, 0, breite, hoehe);
+    stuetzenSetzen();
     const y0 = hoehe / 2;
     const ende = orte.length - 1;
     if (licht !== null) leuchten(licht, y0);
     else if (front > 0 && front < ende) leuchten(front, y0);
-    for (let j = 0; j < faeden; j++) {
+    for (let j = 0; j < faeden; j += sparsam ? 2 : 1) {
       // Goldener Winkel und wechselnder Abstand zur Mitte: dicht, aber nie gleichmaessig.
       const phase = 2.399963 * j;
       const radius = .35 + .65 * Math.sqrt((j + .5) / faeden);
@@ -166,6 +179,10 @@
   function takt(zeit) {
     bild = 0;
     const dt = Math.min(.04, (zeit - zuletzt) / 1000 || .016);
+    if (!sparsam && dt >= .04 && ++zaeh === 8) {
+      sparsam = true;
+      messen();
+    }
     zuletzt = zeit;
     let laeuft = false;
 

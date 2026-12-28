@@ -1588,7 +1588,6 @@
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--stempel) 22%, transparent);
 }
 
-.st[data-st-home] .tun:active,
 .st[data-st-home] .st-ausgangslage__tab:active {
   transform: scale(0.985);
 }
@@ -2664,7 +2663,6 @@
     transform: none;
   }
 
-  .st[data-st-home] .tun:active,
   .st[data-st-home] .st-ausgangslage__tab:active,
   .st[data-st-home] .st-fall__aktionen .st-fall__cta:active {
     transform: none !important;
@@ -2681,7 +2679,7 @@
 
 /* Die Messwerte stehen sofort. Nur die sechs Stationen haben einen Verlauf. */
 .st[data-st-home] .st-hero--messflaeche :is(.st-hero__satz, .st-hero__ctas, .st-hero__wege, .st-hero__meta) { animation: none; }
-.st[data-st-home][data-motion-page] :is(.st-balken i, .st-station, .st-rail__punkt, .st-marke, .st-ausgangslage__tab, .st-angebotsliste li, .fragen details, .st-urlform__feld, .st-liste li, .st-ueber-mich__link, .tun, .st-link, .st-pruefungen li, .st-einstieg),
+.st[data-st-home][data-motion-page] :is(.st-balken i, .st-station, .st-rail__punkt, .st-marke, .st-ausgangslage__tab, .st-angebotsliste li, .fragen details, .st-urlform__feld, .st-liste li, .st-ueber-mich__link, .st-link, .st-pruefungen li, .st-einstieg),
 .st[data-st-home] .st-rail__punkt::after { transition: none; }
 .st[data-st-home] .st-station summary { position: relative; }
 .st[data-st-home] .st-station[open] summary::after { transform: none; }

@@ -169,13 +169,13 @@
 	}
 
 	.leiste.offen .blatt-klapp {
-		display: flex;
+		display: block;
 	}
 }
 
 @media (scripting: none) and (max-width: 1080px) {
 	.leiste .blatt-klapp {
-		display: flex;
+		display: block;
 	}
 }
 

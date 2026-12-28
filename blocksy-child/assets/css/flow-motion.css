@@ -19,14 +19,15 @@
 .hu-flow .weg-plan:not(.weg-motiv) .weg-plan__gleis::after { content: ""; top: calc(var(--weg-y) - 1px); height: 2px; }
 .hu-flow .weg-plan:not(.weg-motiv) .weg-plan__abschnitt { top: calc(var(--weg-y) - 1px); height: 2px; }
 .hu-flow .weg-plan:not(.weg-motiv) .weg-plan__halt { top: var(--weg-y); }
-.hu-flow .weg-plan:not(.weg-motiv) .weg-plan__bogen { top: calc(var(--weg-y) - 2px); left: calc(var(--weg-x) - 2px); }
+.hu-flow .weg-plan:not(.weg-motiv) .weg-plan__bogen { top: calc(var(--weg-y) - 2px); }
+.hu-flow .weg-plan__bogen { left: calc(var(--weg-x) - 2px); }
 .hu-flow .weg-plan__bogen path { stroke-width: 2; }
-.hu-flow .weg-plan:not(.weg-motiv) .weg-plan__bogen::after { left: 1px; width: 2px; }
+.hu-flow .weg-plan__bogen::after { left: 1px; width: 2px; }
 
 .weg-saite { position: absolute; pointer-events: none; }
 .hu-flow .weg-plan__halt i { z-index: 1; }
 .weg-plan.ist-bereit .weg-plan__abschnitt { visibility: hidden; }
-.weg-plan.ist-bereit .weg-plan__gleis:has(.weg-saite)::before { width: 2.5rem; right: auto; }
+.weg-plan.ist-bereit .weg-plan__gleis:has(.weg-saite)::before { width: 1.5rem; right: auto; }
 
 .hu-flow .weg-plan:not(.weg-motiv) .weg-plan__halt i { border-width: 2px; }
 .hu-flow .weg-plan:not(.weg-motiv) .weg-plan__halt b { font-weight: 500; }
