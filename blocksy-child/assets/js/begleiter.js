@@ -27,6 +27,8 @@
   let unter = null;                             // Element unter dem Zeiger
   let art = '';
   let ziel = null;                              // Element, an dem der Ring haengt
+  let gehalten = null;                          // dasselbe im letzten Bild
+  let oben = 0;                                 // und wo es dort stand
   let druck = 0;
   let geprueft = true;
   let hoch = scrollY;
@@ -48,7 +50,7 @@
   function richtung(link) {
     if (link.origin !== location.origin) return 'hinaus';
     if (link.hash && link.pathname === location.pathname) {
-      const marke = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      const marke = document.getElementById(link.hash.slice(1));
       return marke && marke.getBoundingClientRect().top < 0 ? 'hoch' : 'runter';
     }
     return 'weiter';
@@ -64,7 +66,10 @@
       return 'knopf';
     }
     const kopf = el.closest('summary');
-    if (kopf) return kopf.parentElement.open ? 'zu' : 'auf';
+    if (kopf) {
+      ziel = kopf;
+      return kopf.parentElement.open ? 'zu' : 'auf';
+    }
     const link = el.closest('a[href]');
     if (link) {
       // Grosse Linkflaechen umrandet er wie Knoepfe, statt ihren Text zu verdecken.
@@ -72,6 +77,10 @@
         ziel = link;
         return 'knopf';
       }
+      // Im Fliesstext und im Menue ist neben dem Link kein Platz fuer ein Zeichen.
+      const absatz = link.closest('p, li, nav');
+      if (absatz && (absatz.matches('.leiste nav') || absatz.textContent.trim().length > link.textContent.trim().length + 3)) return 'frei';
+      ziel = link;
       return richtung(link);
     }
     if (el.closest('.weg-plan')) return 'linie';
@@ -94,9 +103,7 @@
     bild = 0;
     const dt = Math.min(.04, (zeit - zuletzt) / 1000 || .016);
     zuletzt = zeit;
-    // Haengt er an einem Element, rollt er mit der Seite mit.
     if (scrollY !== hoch) {
-      if (ziel) ist.y -= scrollY - hoch;
       hoch = scrollY;
       unter = document.elementFromPoint(maus.x, maus.y);
       geprueft = false;
@@ -104,8 +111,14 @@
     if (!geprueft) pruefen();
 
     let soll = { x: maus.x, y: maus.y, b: FREI, h: FREI, r: FREI / 2 };
-    if (ziel) {
-      const k = ziel.getBoundingClientRect();
+    const k = ziel && [...ziel.getClientRects()].pop();
+    if (k) {
+      // Rollt das Element mit der Seite, rollt der Ring ohne Verzug mit.
+      if (gehalten === ziel) ist.y += k.top - oben;
+      oben = k.top;
+    }
+    gehalten = k ? ziel : null;
+    if (k && art === 'knopf') {
       const rand = 5;
       // Der Ring sitzt am Knopf und gibt dem Zeiger ein wenig nach.
       soll = {
@@ -114,8 +127,14 @@
         b: k.width + 2 * rand, h: k.height + 2 * rand,
         r: parseFloat(getComputedStyle(ziel).borderTopLeftRadius) + rand || rand,
       };
-    } else if (art !== 'frei' && art !== 'aus' && art !== 'linie') {
-      soll = { x: maus.x + 24, y: maus.y + 26, b: MARKE, h: MARKE, r: MARKE / 2 };
+    } else if (k) {
+      // Zeichen hinter dem Link, bei Akkordeons auf der Kante, an der sie aufgehen.
+      const falte = art === 'auf' || art === 'zu';
+      soll = {
+        x: falte ? maus.x : Math.min(k.right + 20, innerWidth - 18),
+        y: falte ? k.bottom : k.top + k.height / 2,
+        b: MARKE, h: MARKE, r: MARKE / 2,
+      };
     }
 
     const zug = 1 - Math.exp(-dt * (ziel || ist.b > FREI + 6 ? 22 : 15));
@@ -173,7 +192,11 @@
   }, { passive: true });
 
   // Nach dem Klick kann sich die Bedeutung aendern: auf wird zu.
-  addEventListener('click', () => setTimeout(() => { geprueft = false; los(); }, 60), { passive: true });
+  addEventListener('click', () => setTimeout(() => {
+    unter = document.elementFromPoint(maus.x, maus.y);
+    geprueft = false;
+    los();
+  }, 60), { passive: true });
   addEventListener('scroll', () => {
     if (ring && ring.classList.contains('ist-da')) los();
   }, { passive: true });

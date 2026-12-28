@@ -92,6 +92,8 @@ test('pointer companion: tells buttons, links and folds apart and rests on field
   expect(await page.locator('.tun').evaluate(b => { const r = b.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === b; })).toBe(true);
   await over('a[href="/blog/"]', 'weiter');
   await over('a[href="https://example.org/"]', 'hinaus');
+  await over('a[href^="#%E0"]', 'runter');
+  await over('a[href="/satz/"]', 'frei');
   await over('summary', 'auf');
   await page.locator('summary').click();
   await expect(ring).toHaveAttribute('data-art', 'zu');

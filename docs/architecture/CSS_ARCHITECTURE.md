@@ -195,7 +195,7 @@ Letzte Schicht für Bewegung und Feinschliff auf allen Seiten mit `system.css`, 
 - `weg-saite.js` zeichnet auf Plänen ohne eigenes Bild ein Bündel feiner Saiten, das sich von „Klick“ bis „Auftrag“ zu einer Linie verengt. Es läuft einmal, steht danach still und reagiert auf Zeiger, Tippen und Scrollen. Ohne JavaScript bleibt die Linie aus `weg.css`, bei `prefers-reduced-motion` steht das fertige Bild. Ende des Laufs meldet das Ereignis `weg:da`, darauf startet die Leselinie in `weg.js`.
 - Kapsel und einfaches Signal aus `weg.js` laufen nur noch auf Seiten ohne `hu-flow`.
 - Knöpfe, Textlinks, Akkordeons, mobiles Menü und Seitenwechsel bekommen hier ihre gemeinsame Bewegung. Neue Bewegungen für Bedienelemente gehören hierher, nicht in Route-CSS.
-- `begleiter.js` legt einen feinen Ring zum Mauszeiger an. Der Systemzeiger bleibt. Der Ring umschließt Knöpfe und große Linkflächen, zeigt an Textlinks die Richtung (weiter, hinaus, hoch, runter) und an Akkordeons auf oder zu. Über Formularen, beim Tippen, auf Touch-Geräten und bei `prefers-reduced-motion` gibt es ihn nicht. Er rechnet nur, solange sich etwas bewegt.
+- `begleiter.js` legt einen feinen Ring zum Mauszeiger an. Der Systemzeiger bleibt. Der Ring umschließt Knöpfe und große Linkflächen, zeigt hinter allein stehenden Links die Richtung (weiter, hinaus, hoch, runter) und an Akkordeons auf oder zu. Im Fließtext und im Menü bleibt er ohne Zeichen. Über Formularen, beim Tippen, auf Touch-Geräten und bei `prefers-reduced-motion` gibt es ihn nicht. Er rechnet nur, solange sich etwas bewegt.
 - Geprüft wird mit `scripts/tests/weg.spec.cjs`.
 
 ## 5. Route-CSS-Vertrag
