@@ -422,7 +422,7 @@ function hu_get_forced_singular_seo_map() {
 				'description' => 'Was kostet Aroundhome für Solar- und SHK-Betriebe wirklich? Erfahrungen einordnen, 4 Vertragsfragen prüfen und Kosten pro Auftrag selbst berechnen.',
 			],
 			'design-ist-mehr-als-aesthetik' => [
-				'description' => 'Wie Form den Blick lenkt, Orientierung schafft und Entscheidungen prägt. Ein Essay über Ästhetik und Funktion im Design von Websites und Interfaces.',
+				'description' => 'Ästhetik und Funktionalität im Design verbinden: was Studien zu erstem Eindruck, Vertrauen und Bedienbarkeit zeigen und was das für Ihre Website heißt.',
 			],
 			// Die Agenturseite hat keine Editor-Copy (Template-Route mit leerem
 			// post_content), lieferte also bis hierher weder Title noch

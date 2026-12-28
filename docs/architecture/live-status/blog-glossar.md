@@ -121,6 +121,16 @@ Zusammenfassungen, nicht aus den Volltexten; das sagt die Notiz „Datenlage“
 im Abschnitt `#tempo`. Neu sind die Zwischenüberschrift mit festem Anker
 `#agenten-messung` und ein neunter Punkt in der Prüfliste.
 
+## `/design-ist-mehr-als-aesthetik/`
+
+**`/design-ist-mehr-als-aesthetik/`** (Dossier `cro`): „Design ist kein
+Geschmack. Es ist Architektur.“ Eigener Kopf und eigenes Stylesheet
+(`article-design-aesthetics.css`). Fassung vom 28.12.2026, Marker
+`data-design-essay="v7"`: Der Text stützt sich auf dreizehn Studien, die
+Zeitleiste zur Designgeschichte und ihr CSS sind entfallen, die Ablaufgrafik
+steht über der Prüfliste. `inc/article-design-aesthetics.php` ersetzt nur den
+Stand mit Marker `v6`.
+
 ## Vier Ratgeber mit Werkzeug
 
 **Vier Ratgeber mit Werkzeug** (`inc/ratgeber.php`, Dezember 2026):

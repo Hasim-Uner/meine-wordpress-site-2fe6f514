@@ -10,17 +10,18 @@
 - Hero-Bild: unverändert
 - Primärer CTA: unverändert über das Template (Verweis auf die Arbeitsproben unter dem Artikel, kein Abschlussblock im Essay-Layout)
 - Primäre CTA-URL: `/webdesign-hannover/#arbeiten`
-- Status: Entwurf · überarbeitet die Live-Fassung vom 28.09.2026 · WordPress-Editor ist Live-Owner
+- Status: als HTML-Fassung im Theme umgesetzt am 28.12.2026 (Marker `data-design-essay="v7"`) · ersetzt die Live-Fassung vom 28.09.2026 · WordPress-Editor ist Live-Owner
 - Stand der Quellen: 28.12.2026
 
-> Hinweise vor Veröffentlichung:
+> Hinweise zur Umsetzung:
 >
-> 1. Titel, Slug und SEO-Titel bleiben wie live. Die Meta-Description ist ein Vorschlag. Die Live-Fassung steht in `blocksy-child/inc/seo-meta.php`.
+> 1. Titel, Slug und SEO-Titel bleiben wie live. Die Meta-Description steht gleichlautend in `blocksy-child/inc/seo-meta.php` (maßgeblich für die Seite) und in `blocksy-child/inc/article-design-aesthetics.php`.
 > 2. Hauptsuchanfrage laut den Suchdaten im Repo (`seo-research/`) ist „ästhetik und funktionalität im design verbinden“. In `docs/seo/query-ownership.csv` hat der Artikel keine eigene Zeile. Die Überschrift „Ästhetik und Funktionalität im Design verbinden“ und die gleichlautende Frage unter „Häufige Fragen“ bleiben deshalb wörtlich.
-> 3. Kein Absatz hängt an einem wörtlichen Template-Anker. Überschrift und Vorspann setzt `blocksy-child/template-parts/single-reader.php` selbst, beide bleiben. Der Artikelkörper liegt zusätzlich als HTML im Theme (`blocksy-child/assets/content/blog/design-ist-mehr-als-aesthetik-v2.html`, Marker `data-design-essay="v6"`) mit drei Schaubildern und eigenem CSS und JavaScript. Wer veröffentlicht, zieht diese Datei und den Versionsschlüssel in `blocksy-child/inc/article-design-aesthetics.php` mit.
-> 4. Schaubilder: Die Vier-Felder-Matrix bleibt im ersten Abschnitt. Die Ablaufgrafik (Wahrnehmung bis Messung) gehört jetzt über die Prüfliste. Die Zeitleiste zur Designgeschichte entfällt mit dem Abschnitt zu Bauhaus, De Stijl und Swiss Style. Der Abschnitt ist nicht falsch, hilft aber bei keiner Entscheidung. Soll der Essay-Charakter bleiben, kann er unverändert zurück. Der Abschnitt zu KI-Interfaces entfällt ebenfalls. Dazu wurde keine Forschung gesucht, und für die eigene Website folgt daraus wenig.
+> 3. Kein Absatz hängt an einem wörtlichen Template-Anker. Überschrift und Vorspann setzt `blocksy-child/template-parts/single-reader.php` selbst, beide bleiben. Die Seite zeigt nicht diese Datei, sondern die HTML-Fassung im Theme (`blocksy-child/assets/content/blog/design-ist-mehr-als-aesthetik-v2.html`, Marker `data-design-essay="v7"`) mit zwei Schaubildern und eigenem CSS und JavaScript. `blocksy-child/inc/article-design-aesthetics.php` ersetzt den Stand v6 einmalig durch v7. Wer den Text hier ändert, zieht die HTML-Datei, den Marker und den Versionsschlüssel dort mit.
+> 4. Schaubilder: Die Vier-Felder-Matrix steht im ersten Abschnitt, die Ablaufgrafik (Wahrnehmung bis Messung) über der Prüfliste. Ihre Fragen sind an die Prüfliste angeglichen. Die Zeitleiste zur Designgeschichte ist mit dem Abschnitt zu Bauhaus, De Stijl und Swiss Style entfallen, ihr CSS ist entfernt. Der Abschnitt war nicht falsch, half aber bei keiner Entscheidung. Soll er zurück, liegt er in der Git-Historie der HTML-Datei (Marker v6). Der Abschnitt zu KI-Interfaces ist ebenfalls entfallen. Dazu wurde keine Forschung gesucht, und für die eigene Website folgt daraus wenig.
+> 4a. Abweichungen der HTML-Fassung von diesem Text: „Kurz beantwortet“ steht im hervorgehobenen Antwortkasten, „Stand: Dezember 2026“ direkt davor. Die Quellen stehen unter einer Zwischenüberschrift am Ende, die letzte Gruppe heißt dort „Aus der früheren Fassung übernommen“. Die Bildunterschriften der beiden Schaubilder stehen nur in der HTML-Datei.
 > 5. Von den zitierten Studien lag jeweils nur die Zusammenfassung (Abstract) vor. Alle Studienzahlen stammen aus diesen Zusammenfassungen. Bei Tuch und Kollegen (2012) führen Crossref und OpenAlex keine Zusammenfassung. Gelesen wurde sie im Datenbankeintrag von Consensus.
-> 6. Das Zitat von Herbert A. Simon stammt aus der Live-Fassung und wurde nicht neu geprüft.
+> 6. Das Zitat von Herbert A. Simon stammt aus der Fassung vom 28.09.2026 und wurde nicht neu geprüft.
 > 7. Der Absatz zum Digital Services Act gibt den Wortlaut wieder und ist keine Rechtsberatung.
 > 8. Der Artikel enthält kein eigenes Projektbeispiel und keine eigene Messung. Offen: ein Vorher-nachher aus einem eigenen Projekt, etwa die Fünf-Sekunden-Probe an einer Startseite vor und nach der Überarbeitung.
 
@@ -146,7 +147,7 @@ Eine bessere Conversion Rate beweist nicht, dass das Design die Ursache war. Ang
 
 Die bessere Frage im Abstimmungstermin lautet nicht: „Welche Farbe soll der Button haben?“ Sie lautet: „Welche Entscheidung soll hier verständlicher werden, und welche Gestaltung unterstützt sie?“
 
-Wie diese Prinzipien auf Angebotsseiten zusammenwirken, zeigt der Beitrag [B2B-Landingpage optimieren: Struktur, Proof und CTA](/b2b-landingpage-optimieren/).
+Wie diese Prinzipien auf Angebotsseiten zusammenwirken, zeigt der Beitrag [B2B-Landingpage optimieren: Wo gehen passende Anfragen verloren?](/b2b-landingpage-optimieren/).
 
 ## Häufige Fragen
 
