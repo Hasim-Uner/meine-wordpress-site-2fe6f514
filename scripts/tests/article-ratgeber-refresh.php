@@ -96,8 +96,19 @@ foreach ( $fixtures as $file ) {
 	$GLOBALS['rg_dir'] = $stale;
 	hu_maybe_refresh_ratgeber();
 	unset( $GLOBALS['rg_dir'] );
-	array_map( 'unlink', glob( $stale . '/assets/content/blog/*.html' ) );
 	rg_check( [] === $GLOBALS['rg_test']['updates'] && [] === $GLOBALS['rg_test']['options'], 'Old source file during a deploy writes nothing and leaves the option open: ' . $slug );
+
+	// Halb geschriebene Quelldatei: der Abschluss fehlt noch.
+	file_put_contents( $stale . '/assets/content/blog/' . $slug . '.html', substr( $source, 0, (int) ( strlen( $source ) / 2 ) ) );
+	$GLOBALS['rg_dir'] = $stale;
+	hu_maybe_refresh_ratgeber();
+	unset( $GLOBALS['rg_dir'] );
+	rg_check( [] === $GLOBALS['rg_test']['updates'] && [] === $GLOBALS['rg_test']['options'], 'Half written source file writes nothing and leaves the option open: ' . $slug );
+
+	array_map( 'unlink', glob( $stale . '/assets/content/blog/*.html' ) );
+	foreach ( [ '/assets/content/blog', '/assets/content', '/assets', '' ] as $dir ) {
+		rmdir( $stale . $dir );
+	}
 	hu_maybe_refresh_ratgeber();
 	rg_check( $source === rg_body( $slug ) && [] !== $GLOBALS['rg_test']['options'], 'Next request with the new source file replaces the body: ' . $slug );
 }

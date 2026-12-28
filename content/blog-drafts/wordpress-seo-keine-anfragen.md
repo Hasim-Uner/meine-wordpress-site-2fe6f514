@@ -15,9 +15,9 @@
 > Hinweise vor Veröffentlichung:
 >
 > 1. Titel, Slug, SEO-Titel, Meta-Description und Excerpt bleiben wie live (`blocksy-child/inc/ratgeber.php`). Alle H2 und H3 sind wörtlich unverändert, ebenso die sieben Lecks, die zehn Fragen, der Selbsttest `[hu_werkzeug id="engpass"]`, der Fall und der Abschluss.
-> 2. Neu sind: Punkt 1 und 2 im Kurz-Block (aus zwei Punkten wurde einer, der zweite nennt die gemeinsame Ursache), je ein Absatz in Leck 1, 3 und 4, ein Halbsatz unter „Was hilft“ in Leck 1, drei Sätze zum Antworttempo in Leck 7 und die Quellenliste.
-> 3. Von den zitierten Studien lag jeweils nur die Zusammenfassung (Abstract) vor. Alle Studienzahlen stammen aus diesen Zusammenfassungen. Keine Studie untersucht Websites kleiner B2B-Anbieter in Deutschland: Kim und Kang werten Suchanzeigen eines Kfz-Versicherers in Südkorea aus, Rothschild und Kollegen Bing-Suchen in den USA, Hansen und Wänke sowie Janssen, Swaen und Du Versuche mit Verbrauchern. Der Text sagt das an der jeweiligen Stelle.
-> 4. Zum Antworttempo fand die Recherche keine kontrollierte Studie, nur Zusammenhänge. Der Satz ist deshalb auf „oft“ eingegrenzt und als dünn belegt gekennzeichnet.
+> 2. Neu sind: Punkt 1 und 2 im Kurz-Block (aus zwei Punkten wurde einer, der zweite nennt die gemeinsame Ursache), zwei Absätze in Leck 1, je einer in Leck 3 und 4, ein Halbsatz unter „Was hilft“ in Leck 1, drei Sätze zum Antworttempo in Leck 7 und die Quellenliste.
+> 3. Von den zitierten Studien lag jeweils nur die Zusammenfassung (Abstract) vor. Alle Studienzahlen stammen aus diesen Zusammenfassungen. Keine Studie untersucht Websites kleiner B2B-Anbieter in Deutschland: Kim und Kang werten Suchanzeigen eines Kfz-Versicherers in Südkorea aus, Rothschild und Kollegen Bing-Suchen in den USA, Humphreys, Isaac und Wang Klicks von Verbrauchern in der Suche, Hansen und Wänke Versuchspersonen, Janssen, Swaen und Du Verbraucher. Der Text sagt an jeder Stelle, was gemessen wurde.
+> 4. Zum Antworttempo fand die Recherche keine kontrollierte Studie, nur Zusammenhänge. Der Satz ist deshalb auf „oft“ eingegrenzt, und der Text nennt den Schluss auf den Auftrag dünn belegt.
 > 5. Die Studienzahlen laufen in der Quelldatei über `[hu_markt]`: `kim_2022_keywords`, `rothschild_2025_gain`, `humphreys_2021_studies`, `humphreys_2021_impressions`, `hansen_2010_experiments` in `blocksy-child/inc/canon/market-canon.php`.
 > 6. Umsetzung: `hu_maybe_refresh_ratgeber()` übernimmt die Quelldatei einmal und nur, solange der Beitrag noch der Fassung vom 27.12.2026 entspricht (Fingerabdruck in `vorher`). Im Editor geänderte Beiträge bleiben unberührt.
 > 7. Eine neue eigene Messung enthält der Artikel nicht. Der Fall und alle Erfahrungssätze sind unverändert.
@@ -32,8 +32,8 @@ Sie haben die Website machen lassen, vielleicht auch Texte und Werbung bezahlt. 
 
 [hu_kurz]
 
-1. Zwischen Suchbegriff und Rückruf reicht eine einzige undichte Stelle. Mehr Besucher helfen erst, wenn sie gefunden ist. Vorher schicken Sie nur mehr Menschen durch dieselbe Lücke.
-2. Viele Lecks haben dieselbe Ursache: Die Seite antwortet allgemeiner, als der Besucher gefragt hat. Wer nach Preis und Ort sucht, will Preis und Ort lesen.
+1. Zwischen Suchbegriff und Rückruf reicht eine einzige undichte Stelle. Mehr Besucher helfen erst, wenn sie geschlossen ist. Vorher schicken Sie nur mehr Menschen durch dieselbe Lücke.
+2. Mehrere Lecks haben dieselbe Ursache: Die Seite antwortet allgemeiner, als der Besucher gefragt hat. Wer nach Preis und Ort sucht, will Preis und Ort lesen.
 3. Vieles davon können Sie selbst prüfen, ohne Agentur und ohne neues Werkzeug. Fangen Sie mit einer Testanfrage an.
 
 [/hu_kurz]
@@ -52,7 +52,9 @@ Zu jeder Frage aus dem Selbsttest steht hier, woran Sie das Problem erkennen und
 
 Ein Ratgeber über Dachformen kann viele Leser haben und keinem Dachdecker einen Auftrag bringen. Wer „Was ist ein Walmdach“ sucht, will heute etwas wissen. Wer „Dach neu decken Kosten Hildesheim“ sucht, hat ein Dach.
 
-Für Suchanzeigen ist der Unterschied gemessen. Bei einem koreanischen Kfz-Versicherer führten Suchbegriffe mit Produktnamen oder Preiswörtern nach dem Klick häufiger zu einer Angebotsanfrage als andere ([Kim und Kang 2022](https://doi.org/10.1080/02650487.2021.1988392), 9.355 Suchbegriffe, ein Unternehmen). Abschreiben sollten Sie die Ratgeberleser trotzdem nicht. In einer Auswertung von Bing-Suchen ließ sich die Kaufabsicht je nach Produkt um 8 bis 15 Prozentpunkte treffsicherer einschätzen, wenn statt der einzelnen Suchanfrage der Suchverlauf von etwa fünf Tagen einging ([Rothschild und Kollegen 2025](https://doi.org/10.3389/fcomm.2025.1560141), Telefone, Laptops und Fahrzeuge in den USA). Wer heute nach Dachformen fragt, kann in zwei Wochen ein Angebot wollen.
+Für Suchanzeigen ist der Unterschied gemessen. Bei einem koreanischen Kfz-Versicherer führten Suchbegriffe mit Produktnamen oder Preiswörtern nach dem Klick häufiger zu einer Angebotsanfrage als andere ([Kim und Kang 2022](https://doi.org/10.1080/02650487.2021.1988392), 9.355 Suchbegriffe, ein Unternehmen).
+
+Abschreiben sollten Sie die Ratgeberleser trotzdem nicht. Der Weg zum Kauf verläuft oft verschlungen, das zeigt eine Auswertung von Bing-Suchen in den USA. Mit dem Suchverlauf von etwa fünf Tagen ließ sich die Kaufabsicht dort je nach Produkt um 8 bis 15 Prozentpunkte treffsicherer einschätzen als mit der einzelnen Suchanfrage ([Rothschild und Kollegen 2025](https://doi.org/10.3389/fcomm.2025.1560141), Telefone, Laptops und Fahrzeuge). Wer heute nach Dachformen fragt, kann in wenigen Tagen ein Angebot wollen.
 
 **Woran Sie es erkennen:** In der Search Console stehen viele Suchbegriffe, bei denen Sie selbst nie an einen Kauf denken würden. **Was hilft:** Seiten für die Fragen, die kurz vor dem Auftrag kommen. Preise, Ablauf, Vergleich, Region. Und in jedem Ratgeber ein Link zum passenden Angebot.
 
@@ -72,13 +74,13 @@ Der Besucher sucht eine Leistung und kommt auf der Startseite an, die alles ein 
 | Maßgeschneiderte Softwarelösungen | Lagerverwaltung für Großhändler, die noch mit Excel arbeiten | Der Richtige erkennt sich wieder, der Falsche geht |
 | Qualität seit 1987 | Ersatzteile für Ihre Maschine, auch für Baujahre vor 1990 | Aus dem Alter der Firma wird ein Nutzen |
 
-Das ist mehr als eine Stilfrage. Suchende klicken eher auf Ergebnisse und Anzeigen, deren Sprache so konkret oder so allgemein ist wie ihre eigene Suchanfrage. Das stützen sechs Studien, darunter ein Feldversuch mit über 128.000 Anzeigeneinblendungen ([Humphreys, Isaac und Wang 2021](https://doi.org/10.1177/0022243720940693)). Wer „Wärmepumpe Altbau Hannover“ eingibt, erkennt sich in der rechten Spalte wieder, nicht in der linken.
+In einer Arbeit mit sechs Teilstudien, darunter ein Feldversuch mit über 128.000 Anzeigeneinblendungen, klickten Verbraucher eher auf Suchergebnisse und Anzeigen, die so konkret oder so allgemein formuliert waren wie ihre eigene Suchanfrage ([Humphreys, Isaac und Wang 2021](https://doi.org/10.1177/0022243720940693)). Gemessen wurde der Klick in der Suche, nicht die Startseite eines Betriebs. Auf Ihre Website übertragen: Wer „Wärmepumpe Altbau Hannover“ eingibt, erkennt sich in der Spalte „Besser“ wieder, nicht in „Statt“.
 
 ### 4. Behauptungen ohne Beleg
 
 Zuverlässig, erfahren, kundennah: Das schreiben alle, also zählt es für niemanden. Glaubwürdig wird, was man nachprüfen kann. Ein echtes Projekt mit Ausgangslage und Ergebnis, ein Name, ein Foto von der Baustelle. Auch ein ehrlicher Satz, für wen Sie nicht die Richtigen sind.
 
-Schon die Formulierung macht einen Unterschied. Versuchspersonen hielten dieselbe Aussage eher für wahr, wenn sie konkret statt abstrakt formuliert war ([Hansen und Wänke 2010](https://doi.org/10.1177/0146167210386238), vier Experimente). Eine genaue Angabe allein trägt aber nicht. In Versuchen mit Umweltwerbung schadete sie sogar, wenn die Marke weder fähig noch sympathisch wirkte ([Janssen, Swaen und Du 2022](https://doi.org/10.1016/j.jbusres.2022.07.005)). Beides sind Versuche mit Verbrauchern, nicht mit Einkäufern. Die Richtung passt zu dem, was hier steht: konkret schreiben und den Beleg danebenstellen.
+Versuchspersonen hielten dieselbe Aussage eher für wahr, wenn sie konkret statt abstrakt formuliert war ([Hansen und Wänke 2010](https://doi.org/10.1177/0146167210386238), vier Experimente). Eine genaue Angabe allein trägt aber nicht. In zwei Versuchen mit Umweltwerbung schadete sie sogar, wenn die Marke weder fähig noch sympathisch wirkte ([Janssen, Swaen und Du 2022](https://doi.org/10.1016/j.jbusres.2022.07.005)). Keine der beiden Arbeiten hat Einkäufer in Unternehmen untersucht. Meine Folgerung daraus: konkret schreiben und den Beleg danebenstellen.
 
 **Woran Sie es erkennen:** Sie könnten das Logo eines Wettbewerbers über Ihre Startseite setzen, und der Text würde noch stimmen. **Was hilft:** Der stärkste Beleg gehört direkt neben die wichtigste Aussage, nicht auf eine Unterseite „Referenzen“.
 
@@ -98,7 +100,7 @@ Das unangenehmste Leck, weil es so unscheinbar ist. Das Formular sagt „Vielen 
 
 Zwanzig Anfragen klingen gut. Wenn neunzehn davon nur Preise vergleichen und eine zum Auftrag wird, möchten Sie wissen, woher diese eine kam. Fehlt diese Rückmeldung, wird in das investiert, was viele Anfragen bringt, und nicht in das, was Aufträge bringt.
 
-Dazu gehört auch das Tempo. Wer drei Firmen anschreibt, spricht oft zuerst mit der, die zuerst antwortet. Belegt ist das dünn: Die Recherche zu diesem Beitrag hat dazu nur Zusammenhänge gefunden und kein Experiment. Eine schnelle Antwort kostet Sie trotzdem nichts.
+Dazu gehört auch das Tempo. Wer drei Firmen anschreibt, spricht oft zuerst mit der, die zuerst antwortet. Dass die schnellere Firma auch häufiger den Auftrag bekommt, ist dünn belegt: Die Recherche zu diesem Beitrag fand dazu Zusammenhänge, aber keinen Versuch. Schaden kann eine schnelle Antwort nicht.
 
 ## Was sollten Sie zuerst ändern?
 
@@ -184,10 +186,10 @@ Einen großen Teil, ja. Testanfrage, Überschrift, Belege und Antwortzeit liegen
 [hu_quellen titel="Studien, jeweils die Zusammenfassung gelesen, nicht den Volltext"]
 
 1. Kim, S., Kang, M. Y. (2022): Understanding online users by segmenting their search keywords: empirical analysis from online auto insurance search advertising. International Journal of Advertising 41(5), 892–909. [doi.org/10.1080/02650487.2021.1988392](https://doi.org/10.1080/02650487.2021.1988392). Suchanzeigen eines Kfz-Versicherers in Südkorea.
-2. Rothschild, D. M., Needell, C., Veverka, K., Yom-Tov, E. (2025): Search conversion journeys and the missed opportunity of associated keywords. Frontiers in Communication 10. [doi.org/10.3389/fcomm.2025.1560141](https://doi.org/10.3389/fcomm.2025.1560141). Suchen auf Bing in den USA, 2021.
-3. Humphreys, A., Isaac, M. S., Wang, R. J.-H. (2021): Construal Matching in Online Search: Applying Text Analysis to Illuminate the Consumer Decision Journey. Journal of Marketing Research 58(6), 1101–1119. [doi.org/10.1177/0022243720940693](https://doi.org/10.1177/0022243720940693).
-4. Hansen, J., Wänke, M. (2010): Truth From Language and Truth From Fit: The Impact of Linguistic Concreteness and Level of Construal on Subjective Truth. Personality and Social Psychology Bulletin 36(11), 1576–1588. [doi.org/10.1177/0146167210386238](https://doi.org/10.1177/0146167210386238).
-5. Janssen, C., Swaen, V., Du, S. (2022): Is a specific claim always better? The double-edged effects of claim specificity in green advertising. Journal of Business Research 151, 435–447. [doi.org/10.1016/j.jbusres.2022.07.005](https://doi.org/10.1016/j.jbusres.2022.07.005).
+2. Rothschild, D. M., Needell, C., Veverka, J., Yom-Tov, E. (2025): Search conversion journeys and the missed opportunity of associated keywords. Frontiers in Communication 10, 1560141. [doi.org/10.3389/fcomm.2025.1560141](https://doi.org/10.3389/fcomm.2025.1560141). Suchen auf Bing in den USA, 2021.
+3. Humphreys, A., Isaac, M. S., Wang, R. J.-H. (2021): Construal Matching in Online Search: Applying Text Analysis to Illuminate the Consumer Decision Journey. Journal of Marketing Research 58(6), 1101–1119. [doi.org/10.1177/0022243720940693](https://doi.org/10.1177/0022243720940693). Sechs Teilstudien, darunter ein Feldversuch.
+4. Hansen, J., Wänke, M. (2010): Truth From Language and Truth From Fit: The Impact of Linguistic Concreteness and Level of Construal on Subjective Truth. Personality and Social Psychology Bulletin 36(11), 1576–1588. [doi.org/10.1177/0146167210386238](https://doi.org/10.1177/0146167210386238). Vier Experimente.
+5. Janssen, C., Swaen, V., Du, S. (2022): Is a specific claim always better? The double-edged effects of claim specificity in green advertising. Journal of Business Research 151, 435–447. [doi.org/10.1016/j.jbusres.2022.07.005](https://doi.org/10.1016/j.jbusres.2022.07.005). Zwei Experimente mit Verbrauchern.
 
 [/hu_quellen]
 

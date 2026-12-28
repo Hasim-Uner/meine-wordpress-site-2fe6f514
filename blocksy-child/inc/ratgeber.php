@@ -221,7 +221,12 @@ function hu_maybe_refresh_ratgeber() : void {
 		$post_id = hu_article_content_hygiene_find_post_id( $slug );
 		$content = hu_ratgeber_source( $slug );
 
-		if ( $post_id <= 0 || '' === $content ) {
+		if ( '' === $content ) {
+			// Quelle fehlt oder ist unvollstaendig, etwa mitten in einem Deploy:
+			// nichts festschreiben, die naechste Anfrage prueft neu.
+			return;
+		}
+		if ( $post_id <= 0 ) {
 			continue;
 		}
 

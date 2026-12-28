@@ -453,7 +453,8 @@ function hu_b2b_market_figures() {
 
 		// Suche und konkrete Sprache (Fachartikel /wordpress-seo-keine-anfragen/).
 		// Stichproben und Ergebnisse aus den Zusammenfassungen; keine der Arbeiten
-		// untersucht Websites kleiner B2B-Anbieter, das steht im Artikel.
+		// untersucht Websites kleiner B2B-Anbieter, der Artikel nennt je Stelle,
+		// was gemessen wurde.
 		[
 			'key'    => 'kim_2022_keywords',
 			'value'  => '9.355',
@@ -469,7 +470,7 @@ function hu_b2b_market_figures() {
 		[
 			'key'    => 'humphreys_2021_studies',
 			'value'  => 'sechs',
-			'body'   => 'Studien stützen, dass Suchende eher auf Ergebnisse klicken, deren Sprache so konkret ist wie ihre Suchanfrage.',
+			'body'   => 'Teilstudien einer Arbeit stützen, dass Verbraucher eher auf Suchergebnisse und Anzeigen klicken, deren Sprache so konkret ist wie ihre Suchanfrage.',
 			'source' => 'Humphreys, Isaac, Wang (2021), doi.org/10.1177/0022243720940693; Zusammenfassung gelesen',
 		],
 		[
