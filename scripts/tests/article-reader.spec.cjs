@@ -442,7 +442,7 @@ for (const width of [390, 1440]) {
   });
 }
 
-for (const width of [390, 1440]) {
+for (const width of [390, 940, 1440]) {
   test(`reader landingpage reviewed body ${width}: building blocks, stacked table, one Hannover sentence`, async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
@@ -459,6 +459,12 @@ for (const width of [390, 1440]) {
     await expect(page.locator('#article-content')).not.toContainText('[hu_');
     // Observations are whole sentences: stacked, the first cell has to wrap instead of being clipped.
     expect(await page.locator('.hu-tabelle td').evaluateAll(cells => cells.filter(td => td.scrollWidth > td.clientWidth + 1).length)).toBe(0);
+    // Side by side, the sentence column must not squeeze the answer column.
+    const [first, second] = await page.locator('.hu-tabelle tbody tr:first-child td').evaluateAll(cells => cells.map(td => td.getBoundingClientRect()).map(r => ({ w: r.width, top: r.top })));
+    if (first.top === second.top) expect(second.w).toBeGreaterThanOrEqual(first.w);
+    for (const id of ['psychologie', 'skalierung', 'fazit']) {
+      await expect(page.locator(`p#${id}`)).toHaveCount(1);
+    }
     for (const id of ['fundament', 'message-match', 'architektur', 'praxis', 'testing', 'checkliste', 'faq']) {
       await expect(page.locator(`h2#${id}`)).toHaveCount(1);
     }

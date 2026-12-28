@@ -150,8 +150,8 @@ Zahlen über `[hu_markt]` laufen. Einmalige Übernahme, nur solange der Beitrag
 der Vorfassung entspricht (24.11. bzw. 24.12.2026); Titel, Vorspann und
 Suchtexte bleiben. Landingpage: `inc/article-content-hygiene-landingpage.php`
 (Option `hu_landingpage_article_body_version`), jetzt auf den Bausteinen,
-Sprungmarken `#fundament` bis `#faq` unverändert, Hannover-Verweis unter
-`#faq`. Meta Ads: `hu_maybe_refresh_meta_ads_guide()` in
+Sprungmarken `#fundament` bis `#faq` unverändert (dazu `#psychologie`,
+`#skalierung`, `#fazit` auf Absätzen), Hannover-Verweis unter `#faq`. Meta Ads: `hu_maybe_refresh_meta_ads_guide()` in
 `inc/article-b2b-campaign-guides.php` (Option `hu_meta_ads_guide_version`);
 die Frage zur Conversions API steht jetzt unter `#messung`.
 
