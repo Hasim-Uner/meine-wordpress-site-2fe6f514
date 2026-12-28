@@ -486,6 +486,50 @@ function hu_b2b_market_figures() {
 			'source' => 'Hansen, Wänke (2010), doi.org/10.1177/0146167210386238; Zusammenfassung gelesen',
 		],
 
+		// Relaunch und Formulare (Fachartikel /website-relaunch/).
+		// Stichproben und Ergebnisse aus den Zusammenfassungen; keine der Arbeiten
+		// misst Anfragen einer Unternehmenswebsite, das steht im Artikel.
+		[
+			'key'    => 'krijestorac_2021_n',
+			'value'  => '196',
+			'body'   => 'Einkäufer in Unternehmen beantworteten die Befragung zu digitalen Quellen im B2B-Einkauf; Zusammenhänge, kein Experiment.',
+			'source' => 'Krijestorac, Garg, Konana (2021), doi.org/10.1111/poms.13363; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'wilson_2025_pageviews',
+			'value'  => "1,25\u{00A0}%",
+			'body'   => 'höher lagen die stündlichen Seitenaufrufe von Wikipedia im Januar 2023, dem Startmonat der neuen Oberfläche, nach Schätzung der Autoren.',
+			'source' => 'Wilson, Gandharv, Vachuska (2025), doi.org/10.3390/informatics12030097; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'mavletova_2015_studies',
+			'value'  => '14',
+			'body'   => 'Studien mit 39 unabhängigen Stichproben gingen in die Meta-Analyse zu Abbrüchen bei Online-Befragungen am Handy ein.',
+			'source' => 'Mavletova, Couper (2015), doi.org/10.5334/bar.f; Zusammenfassung gelesen',
+		],
+
+		// Pausierte Suchanzeigen (Fachartikel /owned-leads-statt-ad-miete/).
+		// Angaben aus den Zusammenfassungen; alle Arbeiten betreffen das Geschäft
+		// mit Verbrauchern, das steht im Artikel.
+		[
+			'key'    => 'beknazarova_2026_brands',
+			'value'  => 'acht',
+			'body'   => 'kleine Marken, die nur online direkt verkaufen, stoppten ihre Suchanzeigen auf den eigenen Markennamen; die Verkäufe änderten sich bei keiner signifikant.',
+			'source' => 'Beknazarova u. a. (2026), doi.org/10.1016/j.jbusres.2026.116485; Zusammenfassung gelesen, Berichtigung vom Dezember 2026 nicht eingesehen',
+		],
+		[
+			'key'    => 'beknazarova_2026_experiments',
+			'value'  => 'neun',
+			'body'   => 'Feldversuche umfasst die Arbeit insgesamt, einschließlich der Versuche mit allgemeinen Suchanzeigen.',
+			'source' => 'Beknazarova u. a. (2026), doi.org/10.1016/j.jbusres.2026.116485; Zusammenfassung gelesen, Berichtigung vom Dezember 2026 nicht eingesehen',
+		],
+		[
+			'key'    => 'coviello_2017_traffic_loss',
+			'value'  => 'mehr als die Hälfte',
+			'body'   => 'der bezahlten Besucher ging bei Edmunds.com verloren, als die bezahlten Suchtreffer abgeschaltet wurden.',
+			'source' => 'Coviello, Gneezy, Goette (2017), Arbeitspapier, doi.org/10.2139/ssrn.3061698; Zusammenfassung gelesen',
+		],
+
 		// KI in der Softwareentwicklung (Fachartikel /agentic-coding/).
 		// Studien und Umfragen mit eigener Methodik; im Artikel steht jede
 		// Zahl neben ihrer Quelle, die Einschraenkungen stehen im Text.
