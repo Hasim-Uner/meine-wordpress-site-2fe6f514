@@ -282,6 +282,113 @@ function hu_b2b_market_figures() {
 			'source' => 'Heričko, Šumak, Brdnik (2021), doi.org/10.18690/978-961-286-516-0.9; Zusammenfassung gelesen',
 		],
 
+		// Gestaltung und erster Eindruck (Fachartikel /design-ist-mehr-als-aesthetik/).
+		// Stichproben und Ergebnisse aus den Zusammenfassungen der Studien;
+		// die Einschraenkungen stehen im Artikel neben der Zahl. Die Studie
+		// von McLean steht oben unter mclean_2017_n.
+		[
+			'key'    => 'lindgaard_2011_exposure',
+			'value'  => "50\u{00A0}Millisekunden",
+			'body'   => 'lang sahen Testpersonen die Startseiten, bevor sie Aussehen, Bedienbarkeit und Vertrauenswürdigkeit einschätzten.',
+			'source' => 'Lindgaard u. a. (2011), doi.org/10.1145/1959022.1959023; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'thielsch_2014_survey_n',
+			'value'  => '330',
+			'body'   => 'befragte Nutzer nannten den Inhalt als das Wichtigste an einer Website.',
+			'source' => 'Thielsch, Blotenberg, Jaron (2014), doi.org/10.1093/iwc/iwt033; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'thielsch_2014_test_n',
+			'value'  => '300',
+			'body'   => 'Personen probierten in der zweiten Studie vier Websites aus.',
+			'source' => 'Thielsch, Blotenberg, Jaron (2014), doi.org/10.1093/iwc/iwt033; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'thielsch_2014_third_n',
+			'value'  => '512',
+			'body'   => 'Personen nahmen an der dritten Studie teil.',
+			'source' => 'Thielsch, Blotenberg, Jaron (2014), doi.org/10.1093/iwc/iwt033; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'thielsch_2014_third_sites',
+			'value'  => '42',
+			'body'   => 'Websites umfasste die dritte Studie.',
+			'source' => 'Thielsch, Blotenberg, Jaron (2014), doi.org/10.1093/iwc/iwt033; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'miniukovich_2023_n',
+			'value'  => '1.530',
+			'body'   => 'Personen beurteilten Webseiten verschiedener Art.',
+			'source' => 'Miniukovich, Figl (2023), doi.org/10.1016/j.ijhcs.2023.103103; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'miniukovich_2023_variance',
+			'value'  => "29 bis 68\u{00A0}%",
+			'body'   => 'der Unterschiede bei der Vertrauenswürdigkeit erklärten das Typische, Aussehen und Bedienbarkeit zusammen, je nach Art der Seite.',
+			'source' => 'Miniukovich, Figl (2023), doi.org/10.1016/j.ijhcs.2023.103103; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'schlamann_2026_studies',
+			'value'  => '31',
+			'body'   => 'Studien zu Benutzeroberflächen wertete die Meta-Analyse aus.',
+			'source' => 'Schlamann, Nestler, Thielsch (2026), doi.org/10.1080/10447318.2026.2664081; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'schlamann_2026_n',
+			'value'  => '18.794',
+			'body'   => 'Teilnehmende umfassten die ausgewerteten Studien zusammen.',
+			'source' => 'Schlamann, Nestler, Thielsch (2026), doi.org/10.1080/10447318.2026.2664081; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'thielsch_2019_n',
+			'value'  => '331',
+			'body'   => 'Teilnehmende hatte das Experiment, das keinen nachweisbaren Unterschied fand.',
+			'source' => 'Thielsch, Haines, Flacke (2019), doi.org/10.7717/peerj.6516; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'moshagen_2009_n',
+			'value'  => '257',
+			'body'   => 'Teilnehmende hatte das Experiment, in dem gute Gestaltung schlechte Bedienbarkeit bei der Bearbeitungszeit ein Stück weit ausglich.',
+			'source' => 'Moshagen, Musch, Göritz (2009), doi.org/10.1080/00140130903061717; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'tuch_2012_n',
+			'value'  => '80',
+			'body'   => 'Teilnehmende hatte das Experiment mit einem Online-Shop.',
+			'source' => 'Tuch u. a. (2012), doi.org/10.1016/j.chb.2012.03.024; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'hamborg_2014_n',
+			'value'  => '88',
+			'body'   => 'Teilnehmende hatte das Experiment mit einem Telefon-Prototyp.',
+			'source' => 'Hamborg, Hülsmann, Kaspar (2014), doi.org/10.1155/2014/946239; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'scheibehenne_2010_experiments',
+			'value'  => '50',
+			'body'   => 'Experimente zur Größe der Auswahl wertete die Meta-Analyse aus.',
+			'source' => 'Scheibehenne, Greifeneder, Todd (2010), doi.org/10.1086/651235; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'scheibehenne_2010_n',
+			'value'  => '5.036',
+			'body'   => 'Teilnehmende umfassten die ausgewerteten Experimente zusammen.',
+			'source' => 'Scheibehenne, Greifeneder, Todd (2010), doi.org/10.1086/651235; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'chernev_2015_observations',
+			'value'  => '99',
+			'body'   => 'Beobachtungen wertete die Meta-Analyse aus.',
+			'source' => 'Chernev, Böckenholt, Goodman (2015), doi.org/10.1016/j.jcps.2014.08.002; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'chernev_2015_n',
+			'value'  => '7.202',
+			'body'   => 'Teilnehmende umfassten die ausgewerteten Beobachtungen zusammen.',
+			'source' => 'Chernev, Böckenholt, Goodman (2015), doi.org/10.1016/j.jcps.2014.08.002; Zusammenfassung gelesen',
+		],
+
 		// KI in der Softwareentwicklung (Fachartikel /agentic-coding/).
 		// Studien und Umfragen mit eigener Methodik; im Artikel steht jede
 		// Zahl neben ihrer Quelle, die Einschraenkungen stehen im Text.

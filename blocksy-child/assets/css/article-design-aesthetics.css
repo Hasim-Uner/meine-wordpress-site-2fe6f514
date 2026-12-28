@@ -23,95 +23,6 @@
 	border-top: 0 !important;
 }
 
-.hu-design-essay__principles,
-.hu-design-essay__questions {
-	display: grid;
-	gap: var(--s2);
-	margin: var(--s4) 0;
-}
-
-.hu-design-essay__principles {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.hu-design-essay__questions {
-	grid-template-columns: minmax(0, 1fr);
-}
-
-.hu-design-essay__principles article {
-	padding: var(--s3) 0 0;
-	border-top: 1px solid var(--hu-design-strong-rule);
-}
-
-.hu-design-essay__questions article {
-	display: grid;
-	grid-template-columns: minmax(6.5rem, 8.5rem) minmax(0, 1fr);
-	gap: var(--s1) var(--s3);
-	align-items: baseline;
-	padding: var(--s2) var(--s3);
-	background: var(--zone);
-	border-top: 1px solid var(--hu-design-rule);
-	border-left: 2px solid var(--tinte);
-}
-
-.hu-design-essay__questions article > :not(.hu-design-essay__question) {
-	grid-column: 2;
-}
-
-.hu-design-essay__principles h3,
-.hu-design-essay__questions h3 {
-	margin-top: var(--s1) !important;
-}
-
-.hu-design-essay__questions h3 {
-	margin: 0 !important;
-}
-
-.hu-design-essay__questions article p:last-child {
-	margin-bottom: 0;
-}
-
-@media (max-width: 560px) {
-	.hu-design-essay__questions article {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.hu-design-essay__questions article > :not(.hu-design-essay__question) {
-		grid-column: 1;
-	}
-}
-
-.hu-design-essay__index,
-.hu-design-essay__question,
-.hu-design-essay__ethics-label {
-	display: inline-block;
-	font-family: var(--mono);
-	font-size: var(--mono-s);
-	font-weight: 600;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--stempel);
-}
-
-.hu-design-essay__ethics {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--s4);
-	margin: var(--s4) 0;
-	padding: var(--s3) 0;
-	border-top: 1px solid var(--hu-design-strong-rule);
-	border-bottom: 1px solid var(--hu-design-rule);
-}
-
-.hu-design-essay__ethics > div + div {
-	padding-left: var(--s3);
-	border-left: 1px solid var(--hu-design-rule);
-}
-
-.hu-design-essay__ethics ul {
-	margin: var(--s2) 0 0 !important;
-}
-
 .hu-design-essay__table-wrap {
 	margin: var(--s4) 0;
 	overflow-x: auto;
@@ -167,25 +78,7 @@
 	.hu-design-essay__answer {
 		padding-left: var(--s2);
 	}
-
-	.hu-design-essay__principles,
-	.hu-design-essay__questions,
-	.hu-design-essay__ethics {
-		grid-template-columns: 1fr;
-	}
-
-	.hu-design-essay__ethics {
-		gap: var(--s3);
-	}
-
-	.hu-design-essay__ethics > div + div {
-		padding-top: var(--s3);
-		padding-left: 0;
-		border-top: 1px solid var(--hu-design-rule);
-		border-left: 0;
-	}
 }
-
 
 /* Editorial visual system */
 
@@ -553,7 +446,6 @@
 	}
 }
 
-
 .hu-design-essay__related-note {
 	margin: var(--s3) 0 var(--s5) !important;
 	padding: var(--s2) 0;
@@ -561,35 +453,6 @@
 	border-bottom: 1px solid var(--haar);
 	font-size: .94em;
 	color: var(--matt) !important;
-}
-
-.hu-design-essay__future {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--s4);
-	margin: var(--s4) 0;
-	padding: var(--s3) 0;
-	border-top: 1px solid var(--strich);
-	border-bottom: 1px solid var(--haar);
-}
-
-.hu-design-essay__future > div + div {
-	padding-left: var(--s3);
-	border-left: 1px solid var(--haar);
-}
-
-.hu-design-essay__future-label {
-	display: inline-block;
-	font-family: var(--mono);
-	font-size: var(--mono-s);
-	font-weight: 600;
-	letter-spacing: .1em;
-	text-transform: uppercase;
-	color: var(--stempel);
-}
-
-.hu-design-essay__future ul {
-	margin: var(--s2) 0 0 !important;
 }
 
 .hu-design-essay__sources ul {
@@ -603,19 +466,6 @@
 	font-size: .92em;
 	line-height: 1.45;
 	color: var(--matt);
-}
-
-@media (max-width: 760px) {
-	.hu-design-essay__future {
-		grid-template-columns: 1fr;
-	}
-
-	.hu-design-essay__future > div + div {
-		padding-top: var(--s3);
-		padding-left: 0;
-		border-top: 1px solid var(--haar);
-		border-left: 0;
-	}
 }
 
 /* ── Essay-Auftakt und Bildmotiv ──────────────────────────── */
@@ -1062,18 +912,12 @@
 .hu-design-essay.has-design-motion .hu-dv.is-visible .hu-dv-matrix__cell:nth-of-type(4) { transition-delay: 210ms; }
 .hu-design-essay.has-design-motion .hu-dv.is-visible .hu-dv-flow__step:nth-child(5) { transition-delay: 280ms; }
 
-.hu-design-essay.has-design-motion > h2,
-.hu-design-essay.has-design-motion > .hu-design-essay__questions,
-.hu-design-essay.has-design-motion > .hu-design-essay__ethics,
-.hu-design-essay.has-design-motion > .hu-design-essay__future {
+.hu-design-essay.has-design-motion > h2 {
 	opacity: 0;
 	transform: translateY(.7rem);
 }
 
-.hu-design-essay.has-design-motion > h2.is-visible,
-.hu-design-essay.has-design-motion > .hu-design-essay__questions.is-visible,
-.hu-design-essay.has-design-motion > .hu-design-essay__ethics.is-visible,
-.hu-design-essay.has-design-motion > .hu-design-essay__future.is-visible {
+.hu-design-essay.has-design-motion > h2.is-visible {
 	opacity: 1;
 	transform: translateY(0);
 	transition:
@@ -1160,9 +1004,6 @@
 	.hu-dv-flow__step,
 	.hu-dv-matrix__cell,
 	.hu-design-essay > h2,
-	.hu-design-essay > .hu-design-essay__questions,
-	.hu-design-essay > .hu-design-essay__ethics,
-	.hu-design-essay > .hu-design-essay__future,
 	.hu-design-toc__rail > span {
 		opacity: 1 !important;
 		transform: none !important;

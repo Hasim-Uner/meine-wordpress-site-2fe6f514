@@ -107,6 +107,28 @@ function hu_design_aesthetics_sync_category( int $post_id ) : void {
  *
  * @return void
  */
+/**
+ * Ist der Beitrag noch der Stand, den die Uebernahme vom 28.09.2026 geschrieben hat?
+ *
+ * Der Marker am Wurzelelement beweist das nicht: Wer den Text im Editor aendert,
+ * laesst das Wurzelelement stehen. Ersetzt wird deshalb nur, wenn seit jener
+ * Uebernahme niemand gespeichert hat oder der Text nachweislich derselbe ist.
+ * Datum und Fingerabdruck stammen vom Live-Beitrag und von der Quelldatei jener
+ * Fassung (Abgleich am 28.12.2026).
+ *
+ * @param string $content      Gespeicherter Beitragstext.
+ * @param string $modified_gmt Aenderungsdatum des Beitrags in GMT.
+ * @return bool
+ */
+function hu_design_aesthetics_is_untouched_previous_body( string $content, string $modified_gmt ) : bool {
+	if ( '2026-09-28 16:26:23' === $modified_gmt ) {
+		return true;
+	}
+
+	return function_exists( 'hu_ratgeber_fingerprint' )
+		&& '0ac7cbb39cf866afcfedbc611365837f54575c85f4e850b4faab09ced0b0c107' === hu_ratgeber_fingerprint( $content );
+}
+
 function hu_maybe_refresh_design_aesthetics_article() : void {
 	if ( wp_installing() || wp_doing_ajax() || wp_doing_cron() ) {
 		return;
@@ -160,6 +182,12 @@ function hu_maybe_refresh_design_aesthetics_article() : void {
 	];
 
 	$known_content = false !== strpos( $current_content, $previous_marker );
+
+	if ( $known_content && ! hu_design_aesthetics_is_untouched_previous_body( $current_content, (string) get_post_field( 'post_modified_gmt', $post_id, 'raw' ) ) ) {
+		error_log( '[HU Design-Artikel] Im Editor geändert, nicht ersetzt.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- einmaliger Hinweis fuer den Betrieb.
+		update_option( $option_key, $version, false );
+		return;
+	}
 
 	if ( ! $known_content ) {
 		$remaining_markers = 0;
