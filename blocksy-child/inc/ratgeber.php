@@ -60,7 +60,10 @@ function hu_ratgeber_registry() : array {
 			'excerpt'         => 'Auslagern spart nur dann Zeit, wenn die Aufgabe passt. Mit Rechner, Ticketvorlage und Checkliste für Agenturen, die WordPress-Arbeit abgeben wollen.',
 			'seo_title'       => 'WordPress-Projekte auslagern: Leitfaden für Agenturen',
 			'seo_description' => 'Wann sich Auslagern für Agenturen lohnt, was ins Ticket gehört und wer was abnimmt. Mit Kostenrechner, Ticketvorlage und Checkliste zum Kopieren.',
-			'vorher'          => 'fce7a686d49343f06d9b2b35f93e1e462b0747e438a8fccda0457060d1b6b74f',
+			'vorher'          => [
+				'fce7a686d49343f06d9b2b35f93e1e462b0747e438a8fccda0457060d1b6b74f',
+				'3af2514784ffc7561badbcaf3e6ee0a83eb04af0d0c85c07289ee2d2e90a0aa5',
+			],
 		],
 		'wordpress-seo-keine-anfragen' => [
 			'motiv'           => 'website-keine-anfragen-rinne-butter',
@@ -214,7 +217,7 @@ function hu_ratgeber_source( string $slug ) : string {
  * @return void
  */
 function hu_maybe_refresh_ratgeber() : void {
-	$option_key = 'hu_ratgeber_refreshed_2026_12_31';
+	$option_key = 'hu_ratgeber_refreshed_2027_01_01';
 
 	if ( wp_installing() || wp_doing_ajax() || wp_doing_cron() || get_option( $option_key ) ) {
 		return;
