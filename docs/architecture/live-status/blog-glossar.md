@@ -114,6 +114,13 @@ Seed-Version `2026-10-18-agentic-coding-v1` angelegt
 Kontextbrücke: Projektanfrage mit Fokus `website`, sekundär White-Label;
 Abschluss: Ersteinschätzung, Hooks `blog_agentic_close_*`.
 
+Fassung vom 28.12.2026: Die Studienlage stützt sich zusätzlich auf zehn
+Studien, jede im Satz verlinkt und in einer zweiten Quellenliste
+(`[hu_quellen titel="Studien, …"]`) geführt. Ihre Zahlen stammen aus den
+Zusammenfassungen, nicht aus den Volltexten; das sagt die Notiz „Datenlage“
+im Abschnitt `#tempo`. Neu sind die Zwischenüberschrift mit festem Anker
+`#agenten-messung` und ein neunter Punkt in der Prüfliste.
+
 ## Vier Ratgeber mit Werkzeug
 
 **Vier Ratgeber mit Werkzeug** (`inc/ratgeber.php`, Dezember 2026):

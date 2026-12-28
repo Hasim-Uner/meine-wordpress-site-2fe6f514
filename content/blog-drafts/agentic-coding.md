@@ -10,19 +10,20 @@
 - Hero-Bild: unverändert
 - Primärer CTA: unverändert über die Abschluss-Tafel (Ersteinschätzung, daneben „Projekt anfragen“)
 - Primäre CTA-URL: `/kontakt/?focus=ersteinschaetzung`
-- Status: Entwurf · überarbeitet die Live-Fassung vom 25.12.2026 · Quelle des Live-Texts ist `blocksy-child/assets/content/blog/agentic-coding.html`
+- Status: übernommen in die Quelldatei des Themes, Fassung vom 28.12.2026 · maßgeblich ist seitdem `blocksy-child/assets/content/blog/agentic-coding.html`, dieser Entwurf wird nicht weiter gepflegt
 - Stand der Quellen: 28.12.2026
 
-> Hinweise vor Veröffentlichung:
+> Stand der Übernahme in die Quelldatei (28.12.2026):
 >
-> 1. Titel, Slug, SEO-Titel, Meta-Description und Excerpt bleiben wie live (`blocksy-child/inc/ratgeber.php`). Alle H2 sind wörtlich unverändert, damit `id` und `data-toc` der Live-Fassung weiter passen. Neu ist eine H3: „Was bei Agenten bisher gemessen ist“.
-> 2. Die Bausteine bleiben wörtlich an ihrer Stelle: `[hu_kurz]`, `[hu_abb id="agent-schleife"]`, `[hu_notiz …]`, `[hu_markt key="…"]`, `[hu_werkzeug id="auftrag"]`, `[hu_pruefliste id="agent-auftrag" …]`, `[hu_abschluss …]` und `[hu_quellen]`. Tabellen stehen hier als Markdown und brauchen beim Übertragen wieder die Hülle `hu-tabelle` mit `data-l`. Leitsätze sind hier als Zitat gesetzt und brauchen die Klasse `hu-leitsatz`, der Beispielauftrag und die Liste „Drei mögliche Folgen“ die Klasse `hu-aufgaben`, das Praxisbeispiel die Klasse `hu-praxis`.
-> 3. Der Text geht über die Quelldatei live: `assets/content/blog/agentic-coding.html` ersetzen, den bisherigen Fingerabdruck in `hu_ratgeber_registry()` unter `vorher` ergänzen und den Optionsnamen in `hu_maybe_refresh_ratgeber()` weiterzählen.
-> 4. Neue Studienzahlen stehen hier als Text. In der Quelldatei gilt, dass jede fremde Kennzahl über `[hu_markt]` aus `inc/canon/market-canon.php` kommt. Vor dem Livegang also Schlüssel anlegen oder die Ausnahme bewusst entscheiden.
-> 5. Von den zitierten Studien lag jeweils nur die Zusammenfassung (Abstract) vor. Alle Studienzahlen stammen aus diesen Zusammenfassungen. Drei Arbeiten sind Vorabdrucke auf arXiv und im Text so gekennzeichnet.
-> 6. Der Einstieg unter der Stand-Zeile ist der Vorspann, den das Template aus dem Excerpt setzt, wörtlich unverändert. Er steht nicht in der Quelldatei, die direkt mit dem Kurz-Block beginnt. Die Stand-Zeile ist neu und kann entfallen, wenn das Template den Stand schon zeigt.
-> 7. Das Praxisbeispiel ist wörtlich unverändert. Neu ist ein Rückverweis darauf im Abschnitt zu den Fehlerquellen („ist so eine Nebenwirkung“). Bitte prüfen, ob die Einordnung stimmt. Im Beispielauftrag ist unter „Grenzen“ ein Satz ergänzt, in der Prüfliste ein Punkt, ihr letzter Punkt ist erweitert. In „Drei mögliche Folgen“ ist der letzte Satz von Punkt 3 ersetzt. Die Liste „Drei Ebenen getrennt prüfen“ steht ohne fette Etiketten, der Inhalt ist gleich.
-> 8. Nicht neu geprüft sind die Werkzeugnamen in der Tabelle „Drei Bauformen“. Dort bleibt „Stand Oktober 2026“ stehen.
+> 1. Titel, Slug, SEO-Titel, Meta-Description und Excerpt sind unverändert (`blocksy-child/inc/ratgeber.php`). Alle H2 sind wörtlich unverändert, `id` und `data-toc` passen weiter. Die neue H3 „Was bei Agenten bisher gemessen ist“ hat in der Quelldatei den festen Anker `agenten-messung`. Die übrigen H3 tragen dort keinen Anker, den vergibt das Inhaltsverzeichnis beim Laden.
+> 2. Erledigt: Die Änderungen stehen in `blocksy-child/assets/content/blog/agentic-coding.html`, mit allen Bausteinen und Klassen der bisherigen Fassung. Eine Abweichung vom Entwurf: Die Quellen-Notiz zu METR steht dort direkt vor dem Absatz mit den METR-Zahlen und nicht mehr unter der Zwischenüberschrift.
+> 3. Erledigt: In `hu_ratgeber_registry()` nennt `vorher` jetzt auch den Fingerabdruck der bisherigen Fassung, der Optionsname in `hu_maybe_refresh_ratgeber()` ist weitergezählt. Ersetzt wird der Beitrag nur, wenn er noch der bisherigen Fassung entspricht.
+> 4. Erledigt: Die Studienzahlen kommen in der Quelldatei über `[hu_markt]`, dafür gibt es 20 neue Schlüssel in `inc/canon/market-canon.php`. Hier im Entwurf stehen sie weiter als Text.
+> 5. Von den zitierten Studien lag jeweils nur die Zusammenfassung (Abstract) vor. Alle Studienzahlen stammen aus diesen Zusammenfassungen. Drei Arbeiten sind Vorabdrucke auf arXiv und im Text so gekennzeichnet. In der Quelldatei sagen das die Notiz „Datenlage“ im Abschnitt zur Studienlage und die Überschrift der Studienliste.
+> 6. Die Stand-Zeile unter dem Titel entfällt in der Quelldatei, weil das Template dort das Veröffentlichungsdatum zeigt. Der Stand „Dezember 2026“ steht stattdessen in der Notiz „Datenlage“.
+> 7. Die Quellen stehen in der Quelldatei in zwei Listen: „Quellen“ mit den sechs Originalquellen wie bisher und „Studien“ mit den zehn Studien, deren Titel auf die DOI verlinken. Bei Anthropic bleibt dort „aktualisiert 2026“ stehen, die Seite nennt als Änderungsdatum den 09.10.2026.
+> 8. Offen: Das Praxisbeispiel ist wörtlich unverändert. Neu ist der Rückverweis darauf im Abschnitt zu den Fehlerquellen („ist so eine Nebenwirkung“). Bitte prüfen, ob die Einordnung stimmt. Im Beispielauftrag ist unter „Grenzen“ ein Satz ergänzt, in der Prüfliste ein Punkt, ihr letzter Punkt ist erweitert. In „Drei mögliche Folgen“ ist der letzte Satz von Punkt 3 ersetzt. Die Liste „Drei Ebenen getrennt prüfen“ behält in der Quelldatei ihre fetten Etiketten.
+> 9. Nicht neu geprüft sind die Werkzeugnamen in der Tabelle „Drei Bauformen“. Dort bleibt „Stand Oktober 2026“ stehen.
 
 # Agentic Coding: Was es ist und wo der Mensch entscheidet
 

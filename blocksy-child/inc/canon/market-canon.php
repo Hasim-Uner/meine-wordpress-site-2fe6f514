@@ -231,6 +231,131 @@ function hu_b2b_market_figures() {
 			'body'   => 'würden KI eine wichtige Entscheidung überlassen.',
 			'source' => 'Stack Overflow Developer Survey 2026, berichtet von IT Brief',
 		],
+
+		// Forschung zu KI-Assistenten und Coding-Agenten (/agentic-coding/).
+		// Jede Zahl stammt aus der Zusammenfassung (Abstract) der Studie, der
+		// Volltext wurde nicht gelesen. Vorabdrucke sind so gekennzeichnet.
+		// Im Artikel steht die Studie im selben Satz verlinkt.
+		[
+			'key'    => 'cui_2026_devs',
+			'value'  => '4.867',
+			'body'   => 'Entwickler in drei Feldversuchen bei Microsoft, Accenture und einem weiteren Großunternehmen.',
+			'source' => 'Cui u. a., The Effects of Generative AI on High-Skilled Work, Management Science 2026, doi:10.1287/mnsc.2025.00535; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'cui_2026_tasks',
+			'value'  => "26\u{00A0}%",
+			'body'   => 'mehr erledigte Aufgaben in der Gruppe mit KI-Assistent, gerundet von 26,08 % bei einem Standardfehler von 10,3 %.',
+			'source' => 'Cui u. a., Management Science 2026, doi:10.1287/mnsc.2025.00535; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'maier_2026_studies',
+			'value'  => '23',
+			'body'   => 'Studien fasst die Meta-Analyse zur Wirkung von KI-Assistenten beim Programmieren zusammen.',
+			'source' => 'Maier u. a., A meta-analysis of the effect of generative AI on productivity and learning in programming, Vorabdruck, arXiv 2026, doi:10.48550/arXiv.2605.04779; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'vijayvargiya_2026_gain',
+			'value'  => "74\u{00A0}%",
+			'body'   => 'besser fielen die Ergebnisse höchstens aus, wenn die Modelle bei lückenhaften Aufgaben nachfragen durften.',
+			'source' => 'Vijayvargiya u. a., Ambig-SWE, International Conference on Learning Representations 2026, doi:10.48550/arXiv.2502.13069 (arXiv-Fassung); Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'watanabe_2026_prs',
+			'value'  => '567',
+			'body'   => 'Pull Requests aus 157 Open-Source-Projekten, entstanden mit Claude Code.',
+			'source' => 'Watanabe u. a., On the Use of Agentic Coding, ACM Transactions on Software Engineering and Methodology 2026, doi:10.1145/3798166; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'watanabe_2026_merged',
+			'value'  => "83,8\u{00A0}%",
+			'body'   => 'dieser Pull Requests wurden von den Projektverantwortlichen übernommen.',
+			'source' => 'Watanabe u. a., ACM Transactions on Software Engineering and Methodology 2026, doi:10.1145/3798166; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'watanabe_2026_reworked',
+			'value'  => "45,1\u{00A0}%",
+			'body'   => 'der übernommenen Pull Requests brauchten vorher Nacharbeit durch Menschen.',
+			'source' => 'Watanabe u. a., ACM Transactions on Software Engineering and Methodology 2026, doi:10.1145/3798166; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'ehsani_2026_prs',
+			'value'  => '33.000',
+			'body'   => 'Pull Requests von fünf Coding-Agenten auf GitHub, in der Studie als 33k angegeben.',
+			'source' => 'Ehsani u. a., Where Do AI Coding Agents Fail?, International Conference on Mining Software Repositories 2026, doi:10.1145/3793302.3793579; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'oukhay_2026_reverts',
+			'value'  => '500',
+			'body'   => 'zurückgenommene Änderungen von Coding-Agenten wurden von Hand ausgewertet.',
+			'source' => 'Oukhay u. a., When AI Code Doesn’t Stick, International Conference on Mining Software Repositories 2026, doi:10.1145/3793302.3793587; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'oukhay_2026_side_effects',
+			'value'  => "22,3\u{00A0}%",
+			'body'   => 'der Rücknahmen gingen auf unbeabsichtigte Nebenwirkungen zurück, gerundet von 22,33 %.',
+			'source' => 'Oukhay u. a., International Conference on Mining Software Repositories 2026, doi:10.1145/3793302.3793587; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'oukhay_2026_overengineering',
+			'value'  => "22,1\u{00A0}%",
+			'body'   => 'der Rücknahmen gingen auf unnötig aufwendige Lösungen zurück, gerundet von 22,13 %.',
+			'source' => 'Oukhay u. a., International Conference on Mining Software Repositories 2026, doi:10.1145/3793302.3793587; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'oukhay_2026_incorrect',
+			'value'  => "17,7\u{00A0}%",
+			'body'   => 'der Rücknahmen gingen auf fachlich falsches Verhalten zurück, gerundet von 17,71 %.',
+			'source' => 'Oukhay u. a., International Conference on Mining Software Repositories 2026, doi:10.1145/3793302.3793587; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'oukhay_2026_revert_share',
+			'value'  => "2,66\u{00A0}%",
+			'body'   => 'von 33.580 untersuchten Agenten-Pull-Requests enthielten mindestens eine Rücknahme.',
+			'source' => 'Oukhay u. a., International Conference on Mining Software Repositories 2026, doi:10.1145/3793302.3793587; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'konstantinou_2026_after_code',
+			'value'  => "14\u{00A0}%",
+			'body'   => 'Fehlererkennung, wenn das Modell die Tests erst nach fehlerhaftem Code schrieb.',
+			'source' => 'Konstantinou u. a., On the risk of coding before testing, Vorabdruck, arXiv 2026, doi:10.48550/arXiv.2607.05139; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'konstantinou_2026_independent',
+			'value'  => "25\u{00A0}%",
+			'body'   => 'Fehlererkennung mit unabhängig vom Code erzeugten Tests.',
+			'source' => 'Konstantinou u. a., Vorabdruck, arXiv 2026, doi:10.48550/arXiv.2607.05139; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'kaufman_2026_devs',
+			'value'  => '86',
+			'body'   => 'Python-Entwickler beurteilten im Experiment von einer KI erzeugte Prüfbedingungen.',
+			'source' => 'Kaufman u. a., Programmers Are Poor and Overconfident Judges of LLM-Generated Assertions, Vorabdruck, arXiv 2026, doi:10.48550/arXiv.2607.08885; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'kaufman_2026_correct',
+			'value'  => "74\u{00A0}%",
+			'body'   => 'der korrekten Prüfbedingungen wurden richtig beurteilt.',
+			'source' => 'Kaufman u. a., Vorabdruck, arXiv 2026, doi:10.48550/arXiv.2607.08885; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'kaufman_2026_incorrect',
+			'value'  => "49\u{00A0}%",
+			'body'   => 'der fehlerhaften Prüfbedingungen wurden richtig beurteilt.',
+			'source' => 'Kaufman u. a., Vorabdruck, arXiv 2026, doi:10.48550/arXiv.2607.08885; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'martin_lopez_2026_participants',
+			'value'  => '69',
+			'body'   => 'Teilnehmende, davon 47 Studierende, 8 Forschende und 14 Berufsentwickler.',
+			'source' => 'Martin-Lopez u. a., More Code, Less Understanding?, IEEE Transactions on Software Engineering 2026, doi:10.1109/TSE.2026.3679627; Zusammenfassung gelesen am 28.12.2026',
+		],
+		[
+			'key'    => 'martin_lopez_2026_understanding',
+			'value'  => "12,5\u{00A0}%",
+			'body'   => 'schlechter schnitten die Teilnehmenden mit KI-Unterstützung bei Fragen zum entstandenen Code ab.',
+			'source' => 'Martin-Lopez u. a., IEEE Transactions on Software Engineering 2026, doi:10.1109/TSE.2026.3679627; Zusammenfassung gelesen am 28.12.2026',
+		],
 	];
 }
 

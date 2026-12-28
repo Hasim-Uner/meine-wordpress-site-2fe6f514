@@ -9,8 +9,8 @@
 [hu_kurz]
 <ol>
 <li>Agentic Coding heißt: Eine KI bearbeitet eine Entwicklungsaufgabe über mehrere Schritte selbst. Sie liest Code, ändert Dateien, führt Tests aus und reagiert auf das Ergebnis.</li>
-<li>Der Mensch legt Ziel, Grenzen und Abnahme fest und entscheidet, was live geht. Je teurer ein Fehler wäre, desto mehr hängt an diesem Teil.</li>
-<li>Schneller wird ein Projekt nur, wenn Auftrag, Prüfung und Freigabe mithalten. Eine belastbare Zahl zur Zeitersparnis gibt es bisher nicht.</li>
+<li>Der Mensch legt Ziel, Grenzen und Abnahme fest und entscheidet, was live geht. Auftrag und Abnahme kann ein Agent nicht selbst absichern: Eine Lücke im Auftrag erkennt er oft nicht als Lücke, und Tests, die er nach seinem eigenen Code schreibt, können dessen Fehler übernehmen.</li>
+<li>KI-Unterstützung macht einzelne Entwickler im Mittel mäßig produktiver, je nach Umfeld sehr unterschiedlich. Für ein ganzes Projekt mit Agenten gibt es noch keine belastbare Zahl. Schneller wird ein Projekt nur, wenn Auftrag, Prüfung und Freigabe mithalten.</li>
 </ol>
 [/hu_kurz]
 
@@ -54,7 +54,7 @@
 
 <h2 id="werkzeuge" data-toc="Werkzeuge">Welche Werkzeuge gibt es für Agentic Coding?</h2>
 
-<p>Werkzeuge für Agentic Coding gibt es in drei Bauformen: als Agent im Terminal, als Agent in der Entwicklungsumgebung und als Hintergrund-Agent, der in einer Cloud-Umgebung arbeitet und einen Pull Request zurückgibt. Die Produktnamen ändern sich schnell, die Bauformen kaum. Entscheidend ist, wo der Agent arbeitet und wie viel er ohne Rückfrage darf.</p>
+<p>Werkzeuge für Agentic Coding gibt es in drei Bauformen: als Agent im Terminal, als Agent in der Entwicklungsumgebung und als Hintergrund-Agent, der in einer Cloud-Umgebung arbeitet und einen Pull Request zurückgibt, also einen Änderungsvorschlag zur Prüfung. Die Produktnamen ändern sich schnell, die Bauformen kaum. Entscheidend ist, wo der Agent arbeitet und wie viel er ohne Rückfrage darf.</p>
 
 <h3>Drei Bauformen</h3>
 
@@ -83,12 +83,16 @@
 
 <p>Was bedeutet „gelegentlich“? Betrifft es bestimmte Eingaben? Zeigt das Formular trotzdem eine Erfolgsmeldung? Geht die Anfrage verloren oder kommt sie verspätet an? Welche Daten dürfen zur Fehlersuche protokolliert werden, ohne gegen den Datenschutz zu verstoßen?</p>
 
-<p>Diese Fragen bilden den fachlichen Rahmen. Fehlt er, geht auch eine technisch plausible Änderung am eigentlichen Problem vorbei. So könnte der Auftrag aussehen:</p>
+<p>Diese Fragen bilden den fachlichen Rahmen. Fehlt er, geht auch eine technisch plausible Änderung am eigentlichen Problem vorbei.</p>
+
+<p>Verlassen Sie sich nicht darauf, dass der Agent bei einer Lücke nachfragt. In einer Versuchsreihe mit absichtlich lückenhaften Programmieraufgaben konnten die geprüften Modelle vollständige und unvollständige Aufträge nur schwer unterscheiden. Durften sie nachfragen, wurden die Ergebnisse um bis zu [hu_markt key="vijayvargiya_2026_gain"] besser (<a href="https://doi.org/10.48550/arXiv.2502.13069" target="_blank" rel="noopener">Vijayvargiya u. a., 2026</a>). Schreiben Sie deshalb in den Auftrag, dass der Agent offene Fragen und Annahmen nennt, bevor er etwas ändert.</p>
+
+<p>So könnte der Auftrag aussehen:</p>
 
 <ol class="hu-aufgaben">
 <li><strong>Ziel</strong> Jede abgeschickte Anfrage landet im CRM. Schlägt die Übertragung fehl, wird sie gespeichert und erneut versucht.</li>
 <li><strong>Ausgangslage</strong> Ein Teil der Anfragen fehlt im CRM, das Formular meldet trotzdem Erfolg. Betroffene Fälle mit Zeitstempel liegen bei.</li>
-<li><strong>Grenzen</strong> Nur in der Testumgebung arbeiten. Keine neuen Plugins. Keine personenbezogenen Daten ins Log, nur Zeitpunkt, Formular und Fehlercode.</li>
+<li><strong>Grenzen</strong> Nur in der Testumgebung arbeiten. Keine neuen Plugins. Keine personenbezogenen Daten ins Log, nur Zeitpunkt, Formular und Fehlercode. Offene Fragen zuerst nennen, dann ändern.</li>
 <li><strong>Abnahme</strong> Eine Testreihe schickt Anfragen in Serie, alle kommen an. Eine simulierte CRM-Störung erzeugt einen sichtbaren Fehlerzustand und einen erneuten Versuch.</li>
 <li><strong>Übergabe</strong> Die Änderung kommt als Pull Request mit einer kurzen Begründung, welche Ursache gefunden wurde.</li>
 </ol>
@@ -109,11 +113,12 @@
 <li>Das Ziel ist als Zustand beschrieben, nicht als Tätigkeit: „Jede Anfrage kommt an“, nicht „Formular überarbeiten“.</li>
 <li>Die Ausgangslage enthält echte Beispiele, nicht nur eine Vermutung.</li>
 <li>Die Grenzen stehen fest: welche Umgebung, welche Dateien, keine neuen Abhängigkeiten ohne Rückfrage.</li>
+<li>Der Agent nennt offene Fragen und Annahmen, bevor er etwas ändert.</li>
 <li>Keine echten Zugangsdaten und keine Kundendaten im Arbeitsbereich des Agenten.</li>
 <li>Die Abnahmekriterien sind aufgeschrieben, bevor der Agent startet, und ohne den Code verständlich.</li>
 <li>Es ist klar, wie das Ergebnis unter realistischen Bedingungen geprüft wird.</li>
 <li>Die Übergabe kommt als Pull Request mit Begründung der gefundenen Ursache.</li>
-<li>Eine Person ist benannt, die freigibt und danach für die Lösung zuständig ist.</li>
+<li>Eine Person ist benannt, die die Änderung erklären kann, sie freigibt und danach für die Lösung zuständig ist.</li>
 </ol>
 [/hu_pruefliste]
 
@@ -126,18 +131,22 @@
 <ol class="hu-aufgaben">
 <li><strong>Kleine Vorhaben werden wirtschaftlich</strong> Eine interne Auswertung, eine Schnittstellenanpassung, ein kleines Werkzeug für einen wiederkehrenden Prozess: Vieles scheitert heute daran, dass der Aufwand größer wirkt als der Nutzen. Sinkt der Entwicklungsaufwand, rechnet sich mehr davon, vorausgesetzt, Prüfung, Betrieb und Wartung sind mitgedacht.</li>
 <li><strong>Ideen werden früher prüfbar</strong> Ein funktionsfähiger Prototyp klärt Anforderungen schneller als jedes Konzeptpapier. Nutzer sehen, was gemeint ist, und geben konkrete Rückmeldungen. Der Nutzen entsteht erst, wenn diese Rückmeldungen in die weitere Entwicklung eingehen.</li>
-<li><strong>Fachwissen fließt direkter in Software ein</strong> Wer einen Geschäftsprozess gut kennt, kann Anforderungen präzise beschreiben und fachliche Fehler erkennen. Coding-Agenten machen die technische Umsetzung zugänglicher. Die Zusammenarbeit zwischen Fachabteilung und Entwicklung bekommt dadurch eine neue Form.</li>
+<li><strong>Fachwissen fließt direkter in Software ein</strong> Wer einen Geschäftsprozess gut kennt, kann Anforderungen präzise beschreiben und fachliche Fehler erkennen. Coding-Agenten machen die technische Umsetzung zugänglicher. Den Code verstehen muss am Ende trotzdem jemand, sonst kann ihn niemand abnehmen.</li>
 </ol>
 
 <h2 id="tempo" data-toc="Tempo und Studienlage">Werden Projekte durch Agentic Coding schneller?</h2>
 
-<p>Projekte werden durch Agentic Coding nicht automatisch schneller. Der erste Entwurf entsteht meist zügig, aber zur Projektarbeit gehören auch Auftrag, Rückfragen, Kontrolle, Korrekturen und Integration. Ein schneller Entwurf verkürzt nur einen dieser Schritte. Kontrollierte Studien liefern bisher keine belastbare Zahl für die Zeitersparnis im Projekt.</p>
+<p>Projekte werden durch Agentic Coding nicht automatisch schneller. Der erste Entwurf entsteht meist zügig, aber zur Projektarbeit gehören auch Auftrag, Rückfragen, Kontrolle, Korrekturen und Integration. Ein schneller Entwurf verkürzt nur einen dieser Schritte. Kontrollierte Studien messen bisher die Arbeit einzelner Entwickler und finden im Mittel einen mäßigen Gewinn, je nach Umfeld sehr unterschiedlich. Für ein ganzes Projekt mit Agenten gibt es noch keine belastbare Zahl.</p>
 
 <h3>Was die Studien zeigen</h3>
 
+[hu_notiz label="Datenlage"]Stand Dezember 2026. Grundlage sind jeweils die Zusammenfassungen der Studien, nicht die Volltexte. Vorabdrucke sind als solche gekennzeichnet.[/hu_notiz]
+
+<p>Die Ergebnisse liegen weit auseinander. In drei Feldversuchen mit zusammen [hu_markt key="cui_2026_devs"] Entwicklern bei Microsoft, Accenture und einem weiteren Großunternehmen erledigte die Gruppe mit KI-Assistent rund [hu_markt key="cui_2026_tasks"] mehr Aufgaben, bei großer Unsicherheit der Schätzung. Weniger Erfahrene gewannen mehr (<a href="https://doi.org/10.1287/mnsc.2025.00535" target="_blank" rel="noopener">Cui u. a., 2026</a>). Eine Meta-Analyse, die [hu_markt key="maier_2026_studies"] Studien zusammenfasst, findet im Mittel einen mäßigen Gewinn, in kontrollierten Versuchen tendenziell größer als in Open-Source-Projekten und Unternehmen (<a href="https://doi.org/10.48550/arXiv.2605.04779" target="_blank" rel="noopener">Maier u. a., 2026</a>, Vorabdruck).</p>
+
 [hu_notiz label="Quelle"]METR, <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener">Studie vom 10.07.2025</a> und <a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" rel="noopener">Update vom 24.02.2026</a>.[/hu_notiz]
 
-<p>Wie weit Gefühl und Messung auseinanderliegen können, zeigt die bekannteste Studie zum Thema. Das Forschungsinstitut METR ließ Anfang 2025 [hu_markt key="metr_2025_devs"] erfahrene Open-Source-Entwickler [hu_markt key="metr_2025_tasks"] echte Aufgaben aus ihren eigenen Projekten bearbeiten, mal mit, mal ohne KI. Mit KI brauchten sie [hu_markt key="metr_2025_slowdown"] länger. Vorher hatten sie mit [hu_markt key="metr_2025_expected"] Zeitersparnis gerechnet, und selbst hinterher glaubten sie, [hu_markt key="metr_2025_believed"] schneller gewesen zu sein.</p>
+<p>Am anderen Ende steht die bekannteste Studie zum Thema. Sie zeigt auch, wie weit Gefühl und Messung auseinanderliegen können. Das Forschungsinstitut METR ließ Anfang 2025 [hu_markt key="metr_2025_devs"] erfahrene Open-Source-Entwickler [hu_markt key="metr_2025_tasks"] echte Aufgaben aus ihren eigenen Projekten bearbeiten, mal mit, mal ohne KI. Mit KI brauchten sie [hu_markt key="metr_2025_slowdown"] länger. Vorher hatten sie mit [hu_markt key="metr_2025_expected"] Zeitersparnis gerechnet, und selbst hinterher glaubten sie, [hu_markt key="metr_2025_believed"] schneller gewesen zu sein.</p>
 
 <p>Dieses Ergebnis wird seither in beide Richtungen falsch zitiert. Im Februar 2026 berichtete METR über die Folgestudie mit neueren Werkzeugen. Die Forschenden halten größere Zeitgewinne inzwischen für wahrscheinlich, nennen ihre neuen Daten aber unzuverlässig: Viele Entwickler wollten Aufgaben nicht mehr ohne KI bearbeiten und fielen aus dem Vergleich heraus, und wer mehrere Agenten parallel arbeiten ließ, war mit einfacher Zeitmessung nicht mehr korrekt zu erfassen. Eine belastbare neue Zahl gibt es damit nicht.</p>
 
@@ -153,13 +162,21 @@
 </table>
 </div>
 
-<p>Das Muster ist deutlich: Die Nutzung steigt, das Vertrauen hängt an der Prüfbarkeit. Für die Praxis folgt daraus eine bessere Messgröße als die Geschwindigkeit des ersten Entwurfs.</p>
+<p>Das Muster ist deutlich: Die Nutzung steigt, das Vertrauen hängt an der Prüfbarkeit. Dazu passt eine systematische Übersicht über die Forschung: Positive Effekte fallen in Selbsteinschätzungen deutlicher aus als in objektiven Messungen (<a href="https://doi.org/10.1145/3832783.3834386" target="_blank" rel="noopener">Wittig u. a., 2026</a>). Verspricht Ihnen jemand Zeitersparnis, fragen Sie, ob sie gemessen oder geschätzt ist.</p>
+
+<h3 id="agenten-messung">Was bei Agenten bisher gemessen ist</h3>
+
+<p>Die Studien oben haben überwiegend Assistenten gemessen. Zu Agenten gibt es bisher vor allem Auswertungen ihrer Pull Requests in Open-Source-Projekten. Von [hu_markt key="watanabe_2026_prs"] Pull Requests, die mit Claude Code entstanden waren, wurden [hu_markt key="watanabe_2026_merged"] übernommen. Gut die Hälfte davon ging unverändert durch, die übrigen [hu_markt key="watanabe_2026_reworked"] brauchten Nacharbeit durch Menschen (<a href="https://doi.org/10.1145/3798166" target="_blank" rel="noopener">Watanabe u. a., 2026</a>). In einer Auswertung von rund [hu_markt key="ehsani_2026_prs"] Agenten-Pull-Requests wurden Dokumentation sowie Änderungen an automatischen Build- und Prüfabläufen am häufigsten übernommen, Fehlerbehebungen und Arbeiten an der Geschwindigkeit am seltensten. Nicht übernommene Änderungen waren tendenziell größer (<a href="https://doi.org/10.1145/3793302.3793579" target="_blank" rel="noopener">Ehsani u. a., 2026</a>).</p>
+
+<p>Das sind Zusammenhänge aus offenen Projekten, keine Ursachen. Für Ihre Planung lässt sich trotzdem etwas mitnehmen: Aufgaben klein schneiden und Nacharbeit einplanen, besonders bei Fehlerbehebungen. Daraus folgt auch eine bessere Messgröße als die Geschwindigkeit des ersten Entwurfs.</p>
 
 <p class="hu-leitsatz">Gemessen wird, wie viel Aufwand eine Änderung insgesamt braucht, bis sie geprüft und nutzbar ist.</p>
 
 <h2 id="fehler" data-toc="Fehlerquellen und Sicherheit">Wo liegen die Fehlerquellen beim Agentic Coding?</h2>
 
-<p>Die größte Fehlerquelle beim Agentic Coding ist eine unvollständige Anforderung, die der Agent sehr konsequent umsetzt. Dazu kommen übersehene Regeln des bestehenden Systems, unnötige neue Abhängigkeiten und Lösungen, die in der Testumgebung funktionieren und unter realen Bedingungen scheitern. Weil der Agent in Schleifen arbeitet, können sich kleine Fehler über mehrere Schritte verstärken.</p>
+<p>Die Fehlerquellen beim Agentic Coding liegen oft am Rand der Aufgabe und nicht darin, dass der Code nicht läuft: Der Agent setzt eine unvollständige Anforderung sehr konsequent um, übersieht Regeln des bestehenden Systems, baut mehr als verlangt, holt unnötige Abhängigkeiten ins Projekt oder liefert eine Lösung, die in der Testumgebung funktioniert und unter realen Bedingungen scheitert. Weil der Agent in Schleifen arbeitet, können sich kleine Fehler über mehrere Schritte verstärken.</p>
+
+<p>In einer Auswertung von [hu_markt key="oukhay_2026_reverts"] zurückgenommenen Agenten-Änderungen waren die häufigsten Gründe unbeabsichtigte Nebenwirkungen ([hu_markt key="oukhay_2026_side_effects"]) und unnötig aufwendige Lösungen ([hu_markt key="oukhay_2026_overengineering"]), noch vor fachlich falschem Verhalten ([hu_markt key="oukhay_2026_incorrect"]). Eine solche Rücknahme enthielten allerdings nur [hu_markt key="oukhay_2026_revert_share"] der untersuchten Pull Requests (<a href="https://doi.org/10.1145/3793302.3793587" target="_blank" rel="noopener">Oukhay u. a., 2026</a>). Das Formular aus dem Praxisbeispiel oben ist so eine Nebenwirkung.</p>
 
 <h3>Drei Ebenen getrennt prüfen</h3>
 
@@ -171,7 +188,9 @@
 
 <p>Beim Formularbeispiel kann eine automatische Prüfung bestätigen, dass bestimmte Eingaben verarbeitet werden. Ob die richtige Person im Vertrieb eine brauchbare Anfrage erhält, verlangt eine Prüfung des gesamten Ablaufs.</p>
 
-<p>Eine besonders wichtige Grenze betrifft die Prüfung selbst. Leitet dieselbe KI die Lösung und deren Tests aus einer missverstandenen Anforderung ab, passen beide zusammen und bestätigen trotzdem das falsche Verhalten.</p>
+<p>Eine besonders wichtige Grenze betrifft die Prüfung selbst. Leitet dieselbe KI die Lösung und deren Tests aus einer missverstandenen Anforderung ab, passen beide zusammen und bestätigen trotzdem das falsche Verhalten. Das ist inzwischen gemessen: Schrieb ein Modell die Tests erst, nachdem fehlerhafter Code vorlag, lag die Fehlererkennung in einer Untersuchung bei [hu_markt key="konstantinou_2026_after_code"] statt bei [hu_markt key="konstantinou_2026_independent"] mit unabhängig erzeugten Tests (<a href="https://doi.org/10.48550/arXiv.2607.05139" target="_blank" rel="noopener">Konstantinou u. a., 2026</a>, Vorabdruck).</p>
+
+<p>Auch der Blick eines Menschen fängt das nicht sicher auf. In einem Experiment beurteilten [hu_markt key="kaufman_2026_devs"] Python-Entwickler korrekte, von einer KI erzeugte Prüfbedingungen in [hu_markt key="kaufman_2026_correct"] der Fälle richtig, fehlerhafte nur in [hu_markt key="kaufman_2026_incorrect"], bei ähnlicher Zuversicht (<a href="https://doi.org/10.48550/arXiv.2607.08885" target="_blank" rel="noopener">Kaufman u. a., 2026</a>, Vorabdruck). Bloßes Durchlesen ist deshalb eine schwache Abnahme.</p>
 
 <p class="hu-leitsatz">Abnahmekriterien entstehen vor dem Code und unabhängig von ihm.</p>
 
@@ -192,6 +211,8 @@
 
 <p>Agentic Coding verschiebt bei allen drei die Arbeit vom Schreiben zum Beschreiben und Prüfen. Entwickler brauchen weiterhin technisches Verständnis, vermutlich mehr als vorher, weil sie fremden Code in größerer Menge beurteilen. Agenturen müssen Prüfung und Freigabe so ausbauen, dass sie mit der Umsetzung mithalten. Auftraggeber sollten nicht fragen, ob ein Dienstleister mit Agenten arbeitet, sondern wie er die Ergebnisse prüft.</p>
 
+<p>Gerade dieses Verständnis kann leiden, wenn die KI den Code schreibt. In einem Experiment mit [hu_markt key="martin_lopez_2026_participants"] Teilnehmenden, überwiegend Studierenden, kamen die Teilnehmenden mit KI-Unterstützung deutlich weiter als ohne, schnitten bei Fragen zu diesem Code aber um [hu_markt key="martin_lopez_2026_understanding"] schlechter ab (<a href="https://doi.org/10.1109/TSE.2026.3679627" target="_blank" rel="noopener">Martin-Lopez u. a., 2026</a>). Wer freigibt, sollte die Änderung deshalb erklären können.</p>
+
 <h3>Agenturen: Die Warteschlange wandert</h3>
 
 <p>Wenn Änderungen schneller entstehen, müssen Besprechung, Prüfung und Freigabe mithalten. Sonst wächst nur die Warteschlange vor dem nächsten Arbeitsschritt. Wer Prüfung und Freigabe nicht im eigenen Team abbilden kann, holt sie sich als Kapazität dazu, etwa über <a href="/whitelabel-retainer/">White-Label-Entwicklung</a>.</p>
@@ -205,7 +226,7 @@
 <li>Wer betreut die Lösung nach der Veröffentlichung?</li>
 </ul>
 
-<p>Dass ein Dienstleister mit Coding-Agenten arbeitet, sagt für sich genommen wenig über die Qualität eines Projekts. Aussagekräftig wird die Arbeitsweise durch nachvollziehbare Entscheidungen und geprüfte Ergebnisse. Eine gute Gegenfrage im Erstgespräch: Woran sehe ich, dass eine Änderung geprüft wurde, bevor sie live ging?</p>
+<p>Dass ein Dienstleister mit Coding-Agenten arbeitet, sagt für sich genommen wenig über die Qualität eines Projekts. Aussagekräftig wird die Arbeitsweise durch nachvollziehbare Entscheidungen und geprüfte Ergebnisse. Eine gute Gegenfrage im Erstgespräch: Woran sehe ich, dass eine Änderung geprüft wurde, bevor sie live ging? Und eine zweite: Wer bei Ihnen kann mir erklären, was geändert wurde?</p>
 
 <h2 id="faehigkeit" data-toc="Was wertvoller wird">Welche Fähigkeit wird durch Agentic Coding wertvoller?</h2>
 
@@ -233,11 +254,11 @@
 
 <h3>Lohnt sich Agentic Coding für eine WordPress-Website?</h3>
 
-<p>Für klar abgegrenzte Aufgaben lohnt sich Agentic Coding auch bei einer WordPress-Website: Fehlersuche, Anpassungen am Theme, Schnittstellen zu CRM und Tracking, automatische Tests. Für Entscheidungen über Inhalte, Seitenstruktur und Angebot lohnt es sich nicht. Die bleiben bei dem Menschen, der das Geschäft und seine Kunden kennt.</p>
+<p>Für klar abgegrenzte Aufgaben lohnt sich Agentic Coding auch bei einer WordPress-Website: Fehlersuche, Anpassungen am Theme, Schnittstellen zu CRM und Tracking, automatische Tests. Planen Sie bei Fehlerbehebungen Nacharbeit ein: Dort werden Agenten-Änderungen in offenen Projekten mit am seltensten übernommen. Für Entscheidungen über Inhalte, Seitenstruktur und Angebot lohnt es sich nicht. Die bleiben bei dem Menschen, der das Geschäft und seine Kunden kennt.</p>
 
 <h3>Wie formuliert man einen guten Auftrag an einen Coding-Agenten?</h3>
 
-<p>Ein guter Auftrag an einen Coding-Agenten beschreibt das Ziel als überprüfbaren Zustand, nennt die Ausgangslage mit echten Beispielen, legt Grenzen für Umgebung, Dateien und Abhängigkeiten fest und schreibt die Abnahmekriterien auf, bevor der Agent startet. Dazu gehört, wie das Ergebnis übergeben wird: als Pull Request mit einer Begründung, welche Ursache gefunden wurde.</p>
+<p>Ein guter Auftrag an einen Coding-Agenten beschreibt das Ziel als überprüfbaren Zustand, nennt die Ausgangslage mit echten Beispielen, legt Grenzen für Umgebung, Dateien und Abhängigkeiten fest und schreibt die Abnahmekriterien auf, bevor der Agent startet. Er verlangt, dass der Agent offene Fragen nennt, bevor er etwas ändert. Dazu gehört, wie das Ergebnis übergeben wird: als Pull Request mit einer Begründung, welche Ursache gefunden wurde.</p>
 
 [hu_abschluss variante="ersteinschaetzung" fokus="website" kicker="Bevor Sie delegieren" titel="Schicken Sie mir Ihre URL. Ich sage Ihnen, wo Ihre Website eine Prüfung braucht, bevor jemand sie umbaut." projekt_label="Projekt anfragen" track="blog_agentic"]Sie sind Agentur und brauchen geprüfte Umsetzung unter Ihrem Namen? Dafür gibt es <a href="/whitelabel-retainer/">White-Label</a>.[/hu_abschluss]
 
@@ -249,5 +270,20 @@
 <li>Stack Overflow Blog, <a href="https://stackoverflow.blog/2026/09/30/getting-ready-for-2026-results-a-look-back-on-developer-survey-findings/" target="_blank" rel="noopener">Getting ready for 2026 results</a>, 30.09.2026.</li>
 <li>InfoWorld zur Stack Overflow Developer Survey 2025, <a href="https://infoworld.com/article/4031673/ai-use-among-software-developers-grows-but-trust-remains-an-issue-stack-overflow-survey.html" target="_blank" rel="noopener">AI use among software developers grows but trust remains an issue</a>, 29.07.2025.</li>
 <li>IT Brief zur Stack Overflow Developer Survey 2026, <a href="https://itbrief.co.uk/story/stack-overflow-survey-finds-developers-wary-of-ai-tools" target="_blank" rel="noopener">Stack Overflow survey finds developers wary of AI tools</a>.</li>
+</ol>
+[/hu_quellen]
+
+[hu_quellen titel="Studien, jeweils die Zusammenfassung gelesen"]
+<ol>
+<li>Cui, K. Z., Demirer, M., Jaffe, S., Musolff, L., Peng, S., Salz, T. (2026): <a href="https://doi.org/10.1287/mnsc.2025.00535" target="_blank" rel="noopener">The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers</a>. Management Science.</li>
+<li>Maier, S., Gunzenhäuser, M., Schweisthal, J., Schneider, M., Feuerriegel, S. (2026): <a href="https://doi.org/10.48550/arXiv.2605.04779" target="_blank" rel="noopener">A meta-analysis of the effect of generative AI on productivity and learning in programming</a>. Vorabdruck, arXiv.</li>
+<li>Wittig, A., Mailach, A., Siegmund, N. (2026): <a href="https://doi.org/10.1145/3832783.3834386" target="_blank" rel="noopener">Fragmented Markers, Mixed Results: A Systematic Review of AI Coding Assistants and Developer Productivity</a>. IEEE/ACM International Conference on Automated Software Engineering.</li>
+<li>Watanabe, M., Li, H., Kashiwa, Y., Reid, B., Iida, H., Hassan, A. E. (2026): <a href="https://doi.org/10.1145/3798166" target="_blank" rel="noopener">On the Use of Agentic Coding: An Empirical Study of Pull Requests on GitHub</a>. ACM Transactions on Software Engineering and Methodology.</li>
+<li>Ehsani, R., Pathak, S., Rawal, S., Al Mujahid, A., Imran, M. M., Chatterjee, P. (2026): <a href="https://doi.org/10.1145/3793302.3793579" target="_blank" rel="noopener">Where Do AI Coding Agents Fail? An Empirical Study of Failed Agentic Pull Requests in GitHub</a>. International Conference on Mining Software Repositories.</li>
+<li>Oukhay, I., Begoug, M., Chouchen, M., Ouni, A. (2026): <a href="https://doi.org/10.1145/3793302.3793587" target="_blank" rel="noopener">When AI Code Doesn’t Stick: An Empirical Study on Reverted Changes Introduced by AI Coding Agents</a>. International Conference on Mining Software Repositories.</li>
+<li>Vijayvargiya, S., Zhou, X., Yerukola, A., Sap, M., Neubig, G. (2026): <a href="https://doi.org/10.48550/arXiv.2502.13069" target="_blank" rel="noopener">Ambig-SWE: Interactive Agents to Overcome Underspecificity in Software Engineering</a>. International Conference on Learning Representations, verlinkt ist die arXiv-Fassung.</li>
+<li>Konstantinou, M., Tambon, F., Papadakis, M. (2026): <a href="https://doi.org/10.48550/arXiv.2607.05139" target="_blank" rel="noopener">On the risk of coding before testing: An empirical study on LLM-based test generation workflow</a>. Vorabdruck, arXiv.</li>
+<li>Kaufman, Z., Brun, Y., Murali, A., Endres, M. (2026): <a href="https://doi.org/10.48550/arXiv.2607.08885" target="_blank" rel="noopener">Programmers Are Poor and Overconfident Judges of LLM-Generated Assertions</a>. Vorabdruck, arXiv.</li>
+<li>Martin-Lopez, A., Tufano, R., Guglielmi, E., Sánchez, A. B., Sanz, A. L., Scalabrino, S., Oliveto, R., Segura, S., Bavota, G. (2026): <a href="https://doi.org/10.1109/TSE.2026.3679627" target="_blank" rel="noopener">More Code, Less Understanding? On the Impact of AI Assistants on Developers’ Productivity and Code Ownership</a>. IEEE Transactions on Software Engineering.</li>
 </ol>
 [/hu_quellen]
