@@ -1,0 +1,165 @@
+<!--
+  Produktionsfassung 1: Inhalt des Beitrags /core-web-vitals-wachstum-seo-und-roas/ (post_content).
+  Gebaut auf den Artikel-Bausteinen (inc/editorial-bausteine.php). Textquelle:
+  content/blog-drafts/core-web-vitals-wachstum-seo-und-roas.md. Nicht umformulieren.
+  Jede fremde Kennzahl kommt über [hu_markt] aus inc/canon/market-canon.php (Schlüssel cwv_…).
+  Glossarbegriffe stehen als [hu_begriff], damit die automatische Verlinkung sie nicht doppelt setzt.
+  Titel, Vorspann (Excerpt), Titelbild, Autor und Lesezeit liefert das Reader-Template.
+  data-toc an den H2 ist die Kurzbezeichnung im Inhaltsverzeichnis.
+  Der erste Absatz unter #reihenfolge ist der Anker für den Satz mit dem Hannover-Link
+  (paragraph_end in template-parts/single-reader.php). Sein Schluss bleibt wörtlich und einmalig.
+  Einmalige Übernahme in den Beitrag: inc/article-core-web-vitals.php.
+-->
+
+[hu_kurz]
+<ol>
+<li>Schnell genug reicht. Google wertet drei Messwerte aus echten Besuchen aus: LCP, INP und CLS. Liegen Ihre wichtigen Seiten im grünen Bereich, ist die Pflicht erfüllt. Dass sich mehr als das für eine kleine B2B-Website auszahlt, ist nicht belegt.</li>
+<li>Tempo zählt nicht überall gleich. Für den Online-Handel ist gemessen: An der Kasse reagieren Kunden empfindlicher als davor, Handynutzer stärker als andere. Bei Ihnen ist die Kasse das Formular.</li>
+<li>Erst weglassen, dann beschleunigen. Die Zahl der geladenen Dateien sagt am besten vorher, wie eine Seite lädt. Ein großer Teil davon kommt heute von fremden Servern.</li>
+</ol>
+[/hu_kurz]
+
+[hu_notiz label="Stand"]Dezember 2026[/hu_notiz]
+
+<p>Ihre Agentur schickt einen PageSpeed-Bericht. Oben steht eine rote 43, darunter ein Angebot für die Optimierung. Oder Sie haben Ihre Website selbst getestet und wissen nicht, ob die Zahl ein Problem ist.</p>
+
+<p>Dahinter steht eine andere Frage: Verliere ich deshalb Anfragen? Und wenn ja, welche Korrektur lohnt sich?</p>
+
+<p>Dieser Artikel ordnet die Core Web Vitals für WordPress-Websites ein, mit Googles eigenen Angaben und mit Studien zu Ladezeit und Nutzerverhalten. Wo die Forschung für eine kleine B2B-Website nichts hergibt, steht es dabei.</p>
+
+<h2 id="messwerte" data-toc="Die drei Werte">Was die drei Werte messen</h2>
+
+<p>Core Web Vitals sind drei Messwerte aus echten Besuchen, mit denen Google beschreibt, wie sich eine Seite anfühlt:</p>
+
+<ul class="hu-liste">
+<li>[hu_begriff slug="lcp"]LCP[/hu_begriff]: Wann ist der größte sichtbare Inhalt da? Gut sind höchstens [hu_markt key="cwv_lcp_good"].</li>
+<li>[hu_begriff slug="inp"]INP[/hu_begriff]: Wie schnell reagiert die Seite auf Klick oder Eingabe? Gut sind höchstens [hu_markt key="cwv_inp_good"].</li>
+<li>[hu_begriff slug="cls"]CLS[/hu_begriff]: Verschiebt sich das Layout beim Laden? Gut ist ein Wert von höchstens [hu_markt key="cwv_cls_good"].</li>
+</ul>
+
+<p>Die Grenze gilt als eingehalten, wenn <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">[hu_markt key="cwv_good_share"] Seitenaufrufen</a> sie schaffen, getrennt nach Handy und Desktop.</p>
+
+<p>Im November 2026 hat Google <a href="https://developer.chrome.com/docs/crux/release-notes" target="_blank" rel="noopener">[hu_markt key="cwv_crux_origins"] Websites ausgewertet</a>. [hu_markt key="cwv_crux_good_inp"] hatten einen guten INP, [hu_markt key="cwv_crux_good_cls"] einen guten CLS, aber nur [hu_markt key="cwv_crux_good_lcp"] einen guten LCP. Alle drei Werte zugleich schafften [hu_markt key="cwv_crux_good_all"]. Ist bei Ihnen etwas rot, dann am ehesten der LCP.</p>
+
+<h2 id="anfragen" data-toc="Tempo und Anfragen">Wann Tempo Anfragen kostet</h2>
+
+<p>Für den Online-Handel ist der Schaden gemessen. <a href="https://doi.org/10.1287/opre.2022.2262" target="_blank" rel="noopener">Gallino, Karacaoglu und Moreno (2023)</a> ermittelten deutliche Einbußen bei Umsatz und Abschlussquote, wenn Shop-Seiten langsamer wurden, an der Kasse stärker als in früheren Phasen des Einkaufs. Auf einer Handelsplattform reagierten laut <a href="https://doi.org/10.1080/10919392.2021.1882240" target="_blank" rel="noopener">Basalla und Kollegen (2021)</a> Handynutzer und Besucher, die sich schnell durch die Seiten klicken, stärker auf Verzögerungen. Wer die Website schon kannte, verzieh mehr.</p>
+
+<p>Für Websites, die Anfragen statt Bestellungen einsammeln, habe ich keine vergleichbare Studie gefunden. Die Übertragung liegt nahe, bleibt aber eine Annahme: Ihre Kasse ist das Kontaktformular. Und wer über Google zum ersten Mal kommt, kennt Ihre Seite nicht.</p>
+
+<p>Wie groß der Anteil des Tempos ist, zeigt ein <a href="https://doi.org/10.17705/1jais.00044" target="_blank" rel="noopener">Experiment von Galletta und Kollegen (2004)</a> mit [hu_markt key="cwv_galletta_n"] Studierenden und Wartezeiten von [hu_markt key="cwv_galletta_delay"]. Die Wartezeit erklärte nur rund [hu_markt key="cwv_galletta_variance"] der Unterschiede in Leistung, Einstellung und Verhaltensabsicht. Der Rückgang bei Leistung und Verhaltensabsicht flachte ab etwa [hu_markt key="cwv_galletta_plateau"] ab. Das Experiment ist über zwanzig Jahre alt, die Sekundenwerte sind nicht wörtlich zu nehmen.</p>
+
+<p>Für Ihre Entscheidung heißt das:</p>
+
+<ul class="hu-liste">
+<li>Der Schaden entsteht in den ersten Sekunden. Von zehn auf acht zu kommen rettet wenig. Es zählt, ob die Seite nach wenigen Sekunden nutzbar ist. Googles [hu_markt key="cwv_lcp_good"] für den LCP sind dafür eine brauchbare Marke.</li>
+<li>Tempo ist ein Faktor unter vielen. Für B2B-Websites ist anderes untersucht: In einem <a href="https://doi.org/10.1108/MIP-12-2016-0222" target="_blank" rel="noopener">Experiment von McLean (2017)</a> mit [hu_markt key="mclean_2017_n"] Teilnehmenden prägten Glaubwürdigkeit und Informationsqualität das Erlebnis auf Websites von Beratungsunternehmen. Bevor Sie Millisekunden kaufen, lesen Sie Ihre wichtigste Seite einmal wie ein Fremder.</li>
+<li>Nachmessen können Sie den Effekt bei wenigen Anfragen kaum. Bei einer Handvoll im Monat geht ein kleiner Unterschied im Zufall unter. Entscheiden Sie nach Schwellen, nicht nach erhofften Prozenten.</li>
+</ul>
+
+<h2 id="ranking" data-toc="Google und das Ranking">Was Google daraus fürs Ranking macht</h2>
+
+<p>In der <a href="https://developers.google.com/search/docs/appearance/page-experience" target="_blank" rel="noopener">Dokumentation zur Seitenerfahrung</a> sagt Google drei Dinge. Die Core Web Vitals werden von den Ranking-Systemen verwendet. Gute Werte garantieren keine vorderen Plätze, und eine perfekte Punktzahl nur aus SEO-Gründen anzustreben sei womöglich keine gut genutzte Zeit. Google will den relevantesten Inhalt zeigen, auch wenn die Seitenerfahrung mäßig ist. Gibt es zu einer Suche viele hilfreiche Seiten, kann eine sehr gute Seitenerfahrung zum Erfolg beitragen.</p>
+
+<p>Tempo ersetzt also keinen Inhalt. Es kann helfen, wenn mehrere Seiten die Frage ähnlich gut beantworten.</p>
+
+<p>Die Punktzahl von 0 bis 100 aus PageSpeed Insights kommt in dieser Beschreibung nicht vor. Sie stammt aus einem Labortest.</p>
+
+<h2 id="messen" data-toc="Richtig messen">So messen Sie richtig, auch bei wenigen Besuchern</h2>
+
+<p><a href="https://pagespeed.web.dev/" target="_blank" rel="noopener">PageSpeed Insights</a> zeigt zwei Dinge, die oft verwechselt werden. Oben stehen Felddaten: Werte echter Chrome-Nutzer aus den letzten [hu_markt key="cwv_field_window_days"] Tagen. Das sind die Core Web Vitals. Darunter steht ein Labortest: ein einzelner simulierter Aufruf mit Punktzahl.</p>
+
+<p>Bei wenigen Besuchern kann der obere Teil fehlen. Google nimmt eine Seite nur in den Datensatz auf, wenn sie genug Besucher hat, und <a href="https://developer.chrome.com/docs/crux/methodology" target="_blank" rel="noopener">nennt die Mindestzahl nicht</a>. Reichen die Daten weder für die Seite noch für die ganze Website, <a href="https://developers.google.com/speed/docs/insights/v5/about" target="_blank" rel="noopener">bleibt der Bereich leer</a>.</p>
+
+<p>Dann bleibt der Labortest, und der schwankt. Laut <a href="https://doi.org/10.18690/978-961-286-516-0.9" target="_blank" rel="noopener">Heričko, Šumak und Brdnik (2021)</a> ist ein einzelner Lauf nicht repräsentativ. [hu_markt key="cwv_hericko_runs"] hintereinander und davon der mittlere Wert verringern die Streuung deutlich. Google <a href="https://developer.chrome.com/docs/lighthouse/performance/performance-scoring" target="_blank" rel="noopener">nennt selbst Gründe</a> wie wechselnde Netzwerkwege und unterschiedliche Geräte. Ein Vorher-nachher-Vergleich aus je einem Lauf beweist nichts.</p>
+
+<p>Selbst gute Werte belegen nicht, dass sich eine Seite schnell anfühlt. <a href="https://doi.org/10.1007/s41233-023-00058-3" target="_blank" rel="noopener">Wehner, Seufert, Schatz und Hoßfeld (2023)</a> ließen Testpersonen nachgestellte Seitenaufrufe bewerten und veränderten dabei gezielt die Core Web Vitals. Die Werte sagten das erlebte Tempo deutlich schlechter vorher als erwartet. Am stärksten zählte weiterhin die Ladezeit. Die Autoren raten außerdem, die Zeit am Cookie-Banner zur Ladezeit zu rechnen. Die Studie entstand, bevor <a href="https://developers.google.com/search/blog/2023/05/introducing-inp" target="_blank" rel="noopener">INP im März 2024</a> zu den Core Web Vitals kam.</p>
+
+<p>Was Sie daraus machen:</p>
+
+<ol class="hu-aufgaben">
+<li>Testen Sie die Seiten, auf die es ankommt: die Seite, auf der Besucher von Google landen, und die Seite mit dem Formular. [hu_markt key="cwv_hericko_runs"], mittlerer Wert.</li>
+<li>Öffnen Sie diese Seiten auf dem eigenen Handy, im Mobilfunknetz, in einem privaten Fenster. Zählen Sie mit, bis Sie den Text lesen können, Banner eingeschlossen. Das ist kein Messwert, aber das, was ein neuer Besucher erlebt.</li>
+<li>Wer es genau wissen will, lässt die drei Werte auf der eigenen Website mitmessen, etwa mit Googles <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web-vitals-Bibliothek</a>. Bei wenigen Besuchern bleibt auch diese Stichprobe klein.</li>
+</ol>
+
+<h2 id="reihenfolge" data-toc="Reihenfolge">In welcher Reihenfolge optimieren</h2>
+
+<p>Viele WordPress-Performance-Probleme liegen in denselben technischen Bereichen. Welche davon bei Ihrer Website relevant sind, sollte jedoch gemessen werden, bevor Plugins oder Hosting gewechselt werden.</p>
+
+<p>Die Reihenfolge unten ist meine Ableitung aus einer aktuellen Vermessung des Webs und aus Googles Anleitungen. Sie ersetzt die Messung nicht. Sie sagt, wo man zuerst hinsieht.</p>
+
+<h3>1. Weglassen</h3>
+
+<p><a href="https://doi.org/10.1145/3777912.3839809" target="_blank" rel="noopener">Kunz, Kawollek, Alhamwy und Hohlfeld (2026)</a> haben den Aufbau heutiger Websites vermessen. Die Zahl der geladenen Dateien sagt das Ladeverhalten am besten vorher, wenn auch schwächer als bei der ersten Messung 2011. Inhalte von fremden Servern haben die eigenen an Bedeutung überholt. JavaScript macht [hu_markt key="cwv_kunz_js_share"] der fremden Datenmenge aus, ein Tag Manager läuft auf [hu_markt key="cwv_kunz_tag_manager"] der untersuchten Websites.</p>
+
+<p>In WordPress sind das Plugins, die auf jeder Seite Skripte laden, eingebettete Karten und Videos, Chat-Fenster, Tracking-Tags und Schriften von fremden Servern. Fragen Sie bei jedem Eintrag: Wer bei uns nutzt die Funktion oder die Daten? Meldet sich niemand, kann es weg. Der Schritt ist der günstigste, weil er nichts Neues braucht.</p>
+
+<h3>2. Das größte Element oben</h3>
+
+<p>Ist das größte Element ein Bild, darf es nicht verzögert geladen werden ([hu_begriff slug="lazy-loading"]Lazy Loading[/hu_begriff]). Google <a href="https://web.dev/articles/optimize-lcp" target="_blank" rel="noopener">warnt ausdrücklich davor</a>. WordPress markiert seit <a href="https://make.wordpress.org/core/2023/07/13/image-performance-enhancements-in-wordpress-6-3/" target="_blank" rel="noopener">Version 6.3</a> das vermutlich größte Bild selbst als vorrangig. Ob das bei Ihrem Theme greift, zeigt die Messung.</p>
+
+<p>Als Richtwert nennt Google je rund [hu_markt key="cwv_lcp_phase_share"] der LCP-Zeit für die Antwort des Servers und für das Laden des Elements. Braucht schon der Server den größten Teil der Zeit, hilft kein Bildformat. Weiter bei Schritt 4.</p>
+
+<h3>3. Stabilität und Reaktion</h3>
+
+<p>Für ein springendes Layout nennt Google <a href="https://web.dev/articles/optimize-cls" target="_blank" rel="noopener">vier häufige Ursachen</a>: Bilder ohne Größenangabe, Anzeigen und Einbettungen ohne reservierten Platz, nachträglich eingefügte Inhalte und Web-Schriften. Die Reaktion auf Klicks leidet laut <a href="https://web.dev/articles/optimize-inp" target="_blank" rel="noopener">Googles Anleitung zum INP</a>, wenn der Browser noch Skripte abarbeitet oder die Seite aus sehr vielen Elementen besteht. Schritt 1 hilft also auch hier.</p>
+
+<h3>4. Server, Cache und PHP</h3>
+
+<p>[hu_begriff slug="caching"]Cache[/hu_begriff], Hosting und PHP-Version bestimmen die Antwort des Servers. Wann sich ein Wechsel lohnt, steht im Artikel zur <a href="/wordpress-ttfb-google-ads-ladezeit/">Server-Antwortzeit in WordPress</a>.</p>
+
+<p>WordPress <a href="https://wordpress.org/about/requirements/" target="_blank" rel="noopener">empfiehlt PHP 8.3 oder neuer</a>. PHP 8.2 erhält laut <a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener">php.net</a> nach dem 31.12.2026 keine Sicherheitsupdates mehr. Das Update gehört zur Pflege. Wie viel Tempo es bringt, zeigt erst die Messung.</p>
+
+<p>Zuletzt kommt der Feinschliff. Das Verkleinern von CSS und JavaScript bringt laut Kunz und Kollegen vielen Websites nur noch wenig. Ein [hu_begriff slug="cdn"]CDN[/hu_begriff] hilft, wenn Besucher weit vom Server entfernt sitzen.</p>
+
+<h2 id="dienstleister" data-toc="Fragen an den Dienstleister">Drei Fragen an Ihren Dienstleister</h2>
+
+<p>Statt „Machen Sie die Seite schneller“:</p>
+
+<ol class="hu-aufgaben">
+<li>Welche unserer wichtigen Seiten liegt bei echten Besuchern über einer der drei Grenzen? Falls Felddaten fehlen: Was ergibt der mittlere Wert aus fünf Labortests?</li>
+<li>Wie schnell lädt und reagiert der Weg zur Anfrage auf einem durchschnittlichen Handy?</li>
+<li>Welche fremden Skripte laden wir, und wer bei uns braucht sie?</li>
+</ol>
+
+<p>Ein Angebot, das mit einer Punktzahl beginnt und mit einer Punktzahl endet, beantwortet keine davon. Ein brauchbares Angebot nennt die Seite, den Messwert, die vermutete Ursache und wie danach nachgemessen wird.</p>
+
+<p>Wie ich Ladezeit und mobile Darstellung prüfe, steht im <a href="/technisches-seo-wordpress/#pruefumfang">Prüfumfang für technisches SEO in WordPress</a>.</p>
+
+<h2 id="faq">Häufige Fragen</h2>
+
+<h3>Warum ist meine WordPress-Seite trotz Caching langsam?</h3>
+
+<p>Ein Cache verkürzt die Antwort des Servers. An großen Bildern, fremden Skripten oder einem Banner vor dem Inhalt ändert er nichts. Antwortet der Server schnell und die Seite fühlt sich trotzdem zäh an, liegt die Ursache im Browser.</p>
+
+<h3>Brauche ich 100 Punkte in PageSpeed Insights?</h3>
+
+<p>Nein. Die Punktzahl stammt aus einem einzelnen Labortest und schwankt von Lauf zu Lauf. Für das Ranking nennt Google die drei Werte aus echter Nutzung und schreibt selbst, eine perfekte Zahl nur für SEO sei womöglich keine gut genutzte Zeit.</p>
+
+<h3>Was kostet eine Optimierung?</h3>
+
+<p>Das hängt vom technischen Umfang ab. Eine seriöse Prüfung dokumentiert zuerst Engpässe und Messwerte. Erst danach lässt sich abschätzen, welche Korrektur wirtschaftlich sinnvoll ist. Bessere Rankings oder mehr Anfragen sind mögliche Ergebnisse, aber keine garantierte Folge.</p>
+
+[hu_quellen titel="Studien, jeweils die Zusammenfassung gelesen, nicht den Volltext"]
+<ol>
+<li>Gallino, S., Karacaoglu, N., Moreno, A. (2023): Need for Speed: The Impact of In-Process Delays on Customer Behavior in Online Retail. Operations Research 71(3). <a href="https://doi.org/10.1287/opre.2022.2262" target="_blank" rel="noopener">doi.org/10.1287/opre.2022.2262</a></li>
+<li>Basalla, M., Schneider, J., Luksik, M., Jaakonmäki, R., vom Brocke, J. (2021): On Latency of E-Commerce Platforms. Journal of Organizational Computing and Electronic Commerce. <a href="https://doi.org/10.1080/10919392.2021.1882240" target="_blank" rel="noopener">doi.org/10.1080/10919392.2021.1882240</a></li>
+<li>Galletta, D., Henry, R., McCoy, S., Polak, P. (2004): Web Site Delays: How Tolerant are Users? Journal of the Association for Information Systems. <a href="https://doi.org/10.17705/1jais.00044" target="_blank" rel="noopener">doi.org/10.17705/1jais.00044</a></li>
+<li>Heričko, T., Šumak, B., Brdnik, S. (2021): Towards Representative Web Performance Measurements with Google Lighthouse. StuCoSReC 2021. <a href="https://doi.org/10.18690/978-961-286-516-0.9" target="_blank" rel="noopener">doi.org/10.18690/978-961-286-516-0.9</a></li>
+<li>Wehner, N., Seufert, M., Schatz, R., Hoßfeld, T. (2023): Do you agree? Contrasting Google's Core Web Vitals and the impact of cookie consent banners with actual web QoE. Quality and User Experience. <a href="https://doi.org/10.1007/s41233-023-00058-3" target="_blank" rel="noopener">doi.org/10.1007/s41233-023-00058-3</a></li>
+<li>Kunz, A., Kawollek, L., Alhamwy, Y., Hohlfeld, O. (2026): A Fresh Look at Website Complexity. Proceedings of the 2026 ACM Internet Measurement Conference. <a href="https://doi.org/10.1145/3777912.3839809" target="_blank" rel="noopener">doi.org/10.1145/3777912.3839809</a></li>
+<li>McLean, G. (2017): Investigating the online customer experience – a B2B perspective. Marketing Intelligence &amp; Planning. <a href="https://doi.org/10.1108/MIP-12-2016-0222" target="_blank" rel="noopener">doi.org/10.1108/MIP-12-2016-0222</a></li>
+</ol>
+[/hu_quellen]
+
+[hu_quellen titel="Originalquellen, abgerufen am 28.12.2026"]
+<ol>
+<li>Google Search Central: <a href="https://developers.google.com/search/docs/appearance/page-experience" target="_blank" rel="noopener">Understanding page experience in Google Search results</a> und <a href="https://developers.google.com/search/docs/appearance/core-web-vitals" target="_blank" rel="noopener">Understanding Core Web Vitals and Google search results</a></li>
+<li>web.dev: <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">Web Vitals</a>, <a href="https://web.dev/articles/optimize-lcp" target="_blank" rel="noopener">Optimize LCP</a>, <a href="https://web.dev/articles/optimize-cls" target="_blank" rel="noopener">Optimize CLS</a>, <a href="https://web.dev/articles/optimize-inp" target="_blank" rel="noopener">Optimize INP</a></li>
+<li>Chrome for Developers: <a href="https://developer.chrome.com/docs/crux/methodology" target="_blank" rel="noopener">CrUX methodology</a>, <a href="https://developer.chrome.com/docs/crux/release-notes" target="_blank" rel="noopener">CrUX release notes, November 2026</a>, <a href="https://developer.chrome.com/docs/lighthouse/performance/performance-scoring" target="_blank" rel="noopener">Lighthouse performance scoring</a></li>
+<li>Google: <a href="https://developers.google.com/speed/docs/insights/v5/about" target="_blank" rel="noopener">About PageSpeed Insights</a></li>
+<li>WordPress: <a href="https://wordpress.org/about/requirements/" target="_blank" rel="noopener">Requirements</a>, <a href="https://make.wordpress.org/core/2023/07/13/image-performance-enhancements-in-wordpress-6-3/" target="_blank" rel="noopener">Image performance enhancements in WordPress 6.3</a></li>
+<li>PHP: <a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener">Supported Versions</a></li>
+</ol>
+[/hu_quellen]

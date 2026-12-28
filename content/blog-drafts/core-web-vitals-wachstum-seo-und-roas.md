@@ -10,15 +10,17 @@
 - Hero-Bild: unverändert
 - Primärer CTA: unverändert über das Template (technisches SEO)
 - Primäre CTA-URL: `/technisches-seo-wordpress/#pruefumfang`
-- Status: Entwurf · überarbeitet die Live-Fassung vom 07.10.2026 · WordPress-Editor ist Live-Owner
+- Status: als HTML-Fassung im Theme umgesetzt am 28.12.2026 (`blocksy-child/assets/content/blog/core-web-vitals-wachstum-seo-und-roas.html`) · ersetzt die Live-Fassung vom 07.10.2026 · WordPress-Editor ist Live-Owner
 - Stand der Quellen: 28.12.2026
 
-> Hinweise vor Veröffentlichung:
+> Hinweise zur Umsetzung:
 >
-> 1. Titel, Slug und SEO-Titel bleiben wie live. Die Meta-Description ist ein Vorschlag. Die Live-Fassung steht in `blocksy-child/inc/seo-meta.php`.
-> 2. Der Absatz unter „In welcher Reihenfolge optimieren“ muss wörtlich mit „bevor Plugins oder Hosting gewechselt werden.“ enden. Das Template hängt dort den Satz mit dem Link zur WordPress-Entwicklung in Hannover an (`blocksy-child/template-parts/single-reader.php`).
-> 3. Von den zitierten Studien lag jeweils nur die Zusammenfassung (Abstract) vor. Alle Studienzahlen stammen aus diesen Zusammenfassungen.
-> 4. Der Artikel enthält keine eigene Messung. Offen: eine eigene Seite fünfmal in PageSpeed Insights messen und die Spanne der Punktzahl im Abschnitt „So messen Sie richtig“ zeigen.
+> 1. Titel, Slug und SEO-Titel bleiben wie live. Die Meta-Description steht in `blocksy-child/inc/seo-meta.php`, der Excerpt in `blocksy-child/inc/article-core-web-vitals.php`.
+> 2. Die Seite zeigt nicht diese Datei, sondern die HTML-Fassung im Theme. `blocksy-child/inc/article-core-web-vitals.php` übernimmt sie einmal in den Beitrag und nur, wenn er noch der Fassung vom 07.10.2026 entspricht. Danach wird der Beitrag wieder im Editor gepflegt.
+> 3. Der Absatz unter „In welcher Reihenfolge optimieren“ endet wörtlich mit „bevor Plugins oder Hosting gewechselt werden.“ Das Template hängt dort den Satz mit dem Link zur WordPress-Entwicklung in Hannover an (`blocksy-child/template-parts/single-reader.php`).
+> 4. Abweichungen der HTML-Fassung von diesem Text: „Kurz beantwortet“ steht als Baustein ganz oben, der Stand als Randnotiz. Googles Grenzwerte und die Studienzahlen kommen über `[hu_markt]` aus `blocksy-child/inc/canon/market-canon.php` (Schlüssel `cwv_…`), Glossarbegriffe über `[hu_begriff]`. Die häufigen Fragen sind Zwischenüberschriften statt aufklappbarer Blöcke; das FAQ-Schema mit drei Fragen bleibt über `enable_faq_schema` erhalten.
+> 5. Von den zitierten Studien lag jeweils nur die Zusammenfassung (Abstract) vor. Alle Studienzahlen stammen aus diesen Zusammenfassungen.
+> 6. Der Artikel enthält keine eigene Messung. Offen: eine eigene Seite fünfmal in PageSpeed Insights messen und die Spanne der Punktzahl im Abschnitt „So messen Sie richtig“ zeigen.
 
 # Core Web Vitals in WordPress: messen, einordnen, optimieren
 

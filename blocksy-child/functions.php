@@ -23,6 +23,7 @@ $modules = [
 	'feature-flags.php',  // Staged Rollout-Schalter fuer neue Funnel-Routen und Submits
 	'article-content-hygiene.php',             // Einmalige Editor-Migrationen für Alt-Artikel
 	'article-content-hygiene-cwv.php',         // … Core-Web-Vitals-Artikel / Evidence Pass
+	'article-core-web-vitals.php',             // … Core-Web-Vitals-Artikel / geprüfte Fassung vom 28.12.2026
 	'article-content-hygiene-ttfb.php',        // … TTFB-Artikel
 	'article-content-hygiene-landingpage.php', // … Landingpage-Artikel
 	'article-b2b-campaign-guides.php',         // … Ratgeber Meta Ads und Owned Leads

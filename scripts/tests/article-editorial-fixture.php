@@ -27,6 +27,10 @@ function the_post_thumbnail( $size = '', $attrs = [] ) {
 foreach ( [ 'canon/market-canon', 'shortcodes', 'editorial-bausteine', 'wartung-rechner', 'ratgeber', 'article-website-relaunch' ] as $module ) {
 	require_once get_stylesheet_directory() . '/inc/' . $module . '.php';
 }
+// Der Glossar-Baustein braucht das Register aus der Datenbank; hier zählt nur seine Form.
+add_shortcode( 'hu_begriff', static function ( $atts, $content = null ) {
+	return '<a class="glossary-autolink" href="' . esc_url( home_url( '/glossar/' . ( $atts['slug'] ?? '' ) . '/' ) ) . '">' . esc_html( (string) $content ) . '</a>';
+} );
 if ( 'design-ist-mehr-als-aesthetik' === $slug ) {
 	require_once get_stylesheet_directory() . '/inc/article-covers.php';
 	$cover  = hu_get_article_covers()[ $slug ];
@@ -34,7 +38,7 @@ if ( 'design-ist-mehr-als-aesthetik' === $slug ) {
 	$GLOBALS['article_test'] = [
 		'title'        => 'Design ist kein Geschmack. Es ist Architektur.',
 		'excerpt'      => '',
-		'content'      => $source,
+		'content'      => do_shortcode( $source ),
 		'source'       => $source,
 		'image'        => basename( $cover['asset'] ),
 		'image_alt'    => $cover['alt'],
@@ -110,6 +114,24 @@ if ( in_array( $slug, [ 'meta-ads-fuer-b2b', 'owned-leads-statt-ad-miete' ], tru
 	];
 	$GLOBALS['nav_test']['path']               = '/' . $slug . '/';
 	$GLOBALS['nav_test']['post']['categories'] = [ 'leadgenerierung' ];
+	return;
+}
+
+if ( 'core-web-vitals-wachstum-seo-und-roas' === $slug ) {
+	require_once get_stylesheet_directory() . '/inc/article-core-web-vitals.php';
+	$source = hu_core_web_vitals_article_source();
+	$GLOBALS['article_test'] = [
+		'title'     => 'Core Web Vitals in WordPress: messen, einordnen, optimieren',
+		'excerpt'   => hu_core_web_vitals_article_excerpt(),
+		'content'   => do_shortcode( $source ),
+		'source'    => $source,
+		'date'      => '6. September 2025',
+		'served'    => false,
+		'bausteine' => true,
+		'scripts'   => [ 'leiste', 'nexus-core', 'single-editorial', 'article-reader-toc', 'editorial-bausteine' ],
+	];
+	$GLOBALS['nav_test']['path']               = '/' . $slug . '/';
+	$GLOBALS['nav_test']['post']['categories'] = [ 'wordpress-performance' ];
 	return;
 }
 

@@ -397,7 +397,7 @@ function hu_get_forced_singular_seo_map() {
 			],
 			'core-web-vitals-wachstum-seo-und-roas' => [
 				'title'       => 'Core Web Vitals in WordPress: LCP, INP & CLS optimieren',
-				'description' => 'So messen Sie Ladezeit, Reaktionsfähigkeit und Layoutstabilität in WordPress mit Feld- und Labordaten und prüfen, welche Optimierung wirkt.',
+				'description' => 'Wann Ladezeit Anfragen kostet und wann nicht: Core Web Vitals in WordPress richtig messen, einordnen und in sinnvoller Reihenfolge verbessern.',
 			],
 			// Groesste ungenutzte Chance der Domain: 315 Impressionen auf Pos. 8,4
 			// (GSC 28d 2026-07-30) bei 1 Klick. Der alte Titel stellte die Query nur
@@ -422,7 +422,7 @@ function hu_get_forced_singular_seo_map() {
 				'description' => 'Was kostet Aroundhome für Solar- und SHK-Betriebe wirklich? Erfahrungen einordnen, 4 Vertragsfragen prüfen und Kosten pro Auftrag selbst berechnen.',
 			],
 			'design-ist-mehr-als-aesthetik' => [
-				'description' => 'Wie Form den Blick lenkt, Orientierung schafft und Entscheidungen prägt. Ein Essay über Ästhetik und Funktion im Design von Websites und Interfaces.',
+				'description' => 'Ästhetik und Funktionalität im Design verbinden: was Studien zu erstem Eindruck, Vertrauen und Bedienbarkeit zeigen und was das für Ihre Website heißt.',
 			],
 			// Die Agenturseite hat keine Editor-Copy (Template-Route mit leerem
 			// post_content), lieferte also bis hierher weder Title noch

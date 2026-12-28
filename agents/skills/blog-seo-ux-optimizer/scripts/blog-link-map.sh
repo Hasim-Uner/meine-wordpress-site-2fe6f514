@@ -3,8 +3,10 @@ set -eu
 
 ROOT="${1:-.}"
 
+# Only the call or the link itself: the rest of a template line is PHP around
+# it, and whole lines used more than half of the output budget.
 printf '%s\n' '== Blog/category template internal URLs =='
-rg -n "home_url\\(|href=[\"']/" "$ROOT/blocksy-child/single.php" "$ROOT/blocksy-child/category.php" "$ROOT/blocksy-child/template-parts" "$ROOT/blocksy-child/inc/blog"*.php \
+rg -n -o "home_url\\([^)]*\\)|href=[\"']/[^\"']*[\"'][^>]*>[^<]{0,80}" "$ROOT/blocksy-child/single.php" "$ROOT/blocksy-child/category.php" "$ROOT/blocksy-child/template-parts" "$ROOT/blocksy-child/inc/blog"*.php \
   -g '*.php' \
   -g '!node_modules' -g '!.build' || true
 

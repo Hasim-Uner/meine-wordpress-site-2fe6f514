@@ -114,6 +114,46 @@ Seed-Version `2026-10-18-agentic-coding-v1` angelegt
 Kontextbrücke: Projektanfrage mit Fokus `website`, sekundär White-Label;
 Abschluss: Ersteinschätzung, Hooks `blog_agentic_close_*`.
 
+Fassung vom 28.12.2026: Die Studienlage stützt sich zusätzlich auf zehn
+Studien, jede im Satz verlinkt und in einer zweiten Quellenliste
+(`[hu_quellen titel="Studien, …"]`) geführt. Ihre Zahlen stammen aus den
+Zusammenfassungen, nicht aus den Volltexten; das sagt die Notiz „Datenlage“
+im Abschnitt `#tempo`. Neu sind die Zwischenüberschrift mit festem Anker
+`#agenten-messung` und ein neunter Punkt in der Prüfliste.
+
+## `/core-web-vitals-wachstum-seo-und-roas/`
+
+**`/core-web-vitals-wachstum-seo-und-roas/`** (Dossier `wordpress-performance`):
+„Core Web Vitals in WordPress: messen, einordnen, optimieren“. Seit der
+Fassung vom 28.12.2026 auf den Bausteinen: `[hu_kurz]`, Glossarbegriffe als
+`[hu_begriff]`, Googles Grenzwerte und alle Studienzahlen über `[hu_markt]`
+(Schlüssel `cwv_…` in `inc/canon/market-canon.php`), zwei Quellenlisten.
+Quelle `assets/content/blog/core-web-vitals-wachstum-seo-und-roas.html`;
+`inc/article-core-web-vitals.php` übernimmt sie einmal (Option
+`hu_core_web_vitals_article_version`) und nur, wenn der Beitrag noch der
+Fassung vom 07.10.2026 entspricht. Danach gehört er wieder dem Editor. Der
+erste Absatz unter `#reihenfolge` trägt den Hannover-Verweis aus
+`template-parts/single-reader.php`. Kontaktweg unverändert aus dem Template.
+FAQ-Schema mit drei Fragen wie zuvor, jetzt über die Frage-Überschriften
+(`enable_faq_schema`), weil die aufklappbaren Blöcke der alten Fassung
+entfallen sind.
+
+## `/design-ist-mehr-als-aesthetik/`
+
+**`/design-ist-mehr-als-aesthetik/`** (Dossier `cro`): „Design ist kein
+Geschmack. Es ist Architektur.“ Eigener Kopf und eigenes Stylesheet
+(`article-design-aesthetics.css`). Fassung vom 28.12.2026, Marker
+`data-design-essay="v7"`: Der Text stützt sich auf dreizehn Studien, die
+Zeitleiste zur Designgeschichte ist entfallen, die Ablaufgrafik steht über
+der Prüfliste. Das Stylesheet trägt die Regeln der gestrichenen Abschnitte
+noch, weil der Seiten-Cache die alte Fassung nach einem Deploy kurz weiter
+ausliefern kann; sie werden entfernt, sobald die neue Fassung live ist.
+Studienzahlen kommen über `[hu_markt]`,
+Glossarbegriffe über `[hu_begriff]`. `inc/article-design-aesthetics.php`
+ersetzt nur den Stand mit Marker `v6`, und den nur, wenn ihn seit der
+Übernahme vom 28.09.2026 niemand gespeichert hat oder sein Text nachweislich
+derselbe ist (Fingerabdruck).
+
 ## Vier Ratgeber mit Werkzeug
 
 **Vier Ratgeber mit Werkzeug** (`inc/ratgeber.php`, Dezember 2026):
