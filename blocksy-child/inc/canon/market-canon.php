@@ -447,7 +447,7 @@ function hu_b2b_market_figures() {
 		[
 			'key'    => 'wernerfelt_2024_cost_increase',
 			'value'  => "31\u{00A0}%",
-			'body'   => 'höher lägen die Kosten je zusätzlichem Kunden im Median ohne Daten von außerhalb der Plattform; Experiment mit mehr als 70.000 Werbekunden.',
+			'body'   => 'höher lägen die Kosten je zusätzlichen Kunden im Median ohne Daten von außerhalb der Plattform; Experiment mit mehr als 70.000 Werbekunden.',
 			'source' => 'Wernerfelt u. a. (2024), NBER Working Paper 32765, doi.org/10.3386/w32765; Zusammenfassung gelesen, Mitautoren von Meta',
 		],
 

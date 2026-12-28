@@ -174,7 +174,9 @@ function hu_maybe_refresh_meta_ads_guide() : void {
 	$post_id = hu_article_content_hygiene_find_post_id( 'meta-ads-fuer-b2b' );
 	$source  = hu_b2b_campaign_guide_source( 'meta-ads-fuer-b2b' );
 
-	if ( $post_id <= 0 || '' === $source ) {
+	// Waehrend eines Deploys kann neues PHP kurz auf die alte oder eine halbe
+	// Quelldatei treffen. Dann nichts schreiben und die Option offen lassen.
+	if ( $post_id <= 0 || false === strpos( $source, 'gordon_2026_experiments' ) || ! str_ends_with( $source, '[/hu_quellen]' ) || 2 !== substr_count( $source, '[/hu_quellen]' ) ) {
 		return;
 	}
 

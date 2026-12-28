@@ -63,7 +63,7 @@ Jede Struktur beantwortet eine andere Frage. Die letzte Spalte ist die wichtigst
 | 4. Besucher wieder ansprechen | genug Besucher mit Einwilligung da sind | zusätzliche Anfragen gegenüber einem Zeitraum ohne diese Kampagne |
 | 5. Vertriebsstatus zurückmelden | viele Kontakte und ein gepflegtes CRM vorhanden sind | Kosten pro qualifiziertem Kontakt oder Auftrag |
 
-Die meisten dieser Kriterien stehen nicht im Werbekonto. In 2.226 Experimenten auf Meta führte die Zuordnung nach dem letzten Klick bei 12 bis 20 % der Kampagnen zu einer anderen Entscheidung als der Vergleich mit einer Kontrollgruppe ohne Anzeigen ([Gordon, Moakler und Zettelmeyer 2026](https://doi.org/10.1287/mnsc.2023.01108)). Entscheiden Sie über das Budget deshalb nicht nach dem Konto allein.
+Die meisten dieser Kriterien stehen nicht im Werbekonto. In 2.226 Experimenten auf Meta führte die Zuordnung nach dem letzten Klick bei 12 bis 20 % der Kampagnen zu einer anderen Entscheidung als der Vergleich mit einer Kontrollgruppe ohne Anzeigen ([Gordon, Moakler und Zettelmeyer 2026](https://doi.org/10.1287/mnsc.2023.01108), ein Autor arbeitet bei Meta). Entscheiden Sie über das Budget deshalb nicht nach dem Konto allein.
 
 ### 1. Direkt zur Anfrage auf Ihrer Website
 
@@ -106,9 +106,9 @@ Meta nennt als Richtwert für das Ende der Lernphase rund 50 Ergebnisse je Anzei
 
 ## Was muss vor dem Start gemessen werden?
 
-Die Conversions API schickt Ereignisse vom Server statt nur aus dem Browser an Meta. Sie ergänzt den Pixel. Eine fehlende Einwilligung ersetzt sie nicht. Für eine erste Kampagne ist sie nicht zwingend. Sie lohnt sich, sobald Sie dauerhaft werben und Rückmeldungen aus dem Vertrieb nutzen wollen.
+Die Conversions API schickt Ereignisse vom Server statt nur aus dem Browser an Meta. Sie ergänzt den Pixel. Kommt dasselbe Ereignis auf beiden Wegen an, müssen Ereignisname und Ereignis-ID übereinstimmen, damit Meta es nur einmal zählt. Eine fehlende Einwilligung ersetzt sie nicht. Für eine erste Kampagne ist sie nicht zwingend. Sie lohnt sich, sobald Sie dauerhaft werben und Rückmeldungen aus dem Vertrieb nutzen wollen.
 
-Die Ereignisse steuern auch, wem Meta die Anzeige zeigt. Ohne Daten von außerhalb der Plattform wären die Kosten je zusätzlichem Kunden in einem Experiment bei Meta im Median um 31 % gestiegen, bei kleinen Werbekunden überproportional ([Wernerfelt und Kollegen 2024, Arbeitspapier](https://doi.org/10.3386/w32765)). Prüfen Sie deshalb, wie viele Ihrer Besucher der Messung zustimmen.
+Die Ereignisse steuern auch, wem Meta die Anzeige zeigt. Ohne Daten von außerhalb der Plattform wären die Kosten je zusätzlichen Kunden in einem Experiment bei Meta im Median um 31 % gestiegen, bei kleinen Werbekunden überproportional ([Wernerfelt und Kollegen 2024, Arbeitspapier](https://doi.org/10.3386/w32765), zwei der Autoren waren bei Meta beschäftigt). Prüfen Sie deshalb, wie viele Ihrer Besucher der Messung zustimmen.
 
 [hu_pruefliste id="meta-start" titel="Vor dem ersten Euro"]
 
@@ -155,11 +155,11 @@ LinkedIn erlaubt eine genauere Auswahl nach Position und Unternehmen. Meta errei
 
 Studien, jeweils die Zusammenfassung gelesen, nicht den Volltext:
 
-1. Gordon, B. R., Moakler, R., Zettelmeyer, F. (2026): Predicted Incrementality by Experimentation for Ad Measurement. Management Science. [doi.org/10.1287/mnsc.2023.01108](https://doi.org/10.1287/mnsc.2023.01108)
-2. Sahni, N. S., Narayanan, S., Kalyanam, K. (2019): An Experimental Investigation of the Effects of Retargeted Advertising: The Role of Frequency and Timing. Journal of Marketing Research 56 (3). [doi.org/10.1177/0022243718813987](https://doi.org/10.1177/0022243718813987)
-3. Larson, J. S., Dotson, J. P. (2026): Prospecting Versus Retargeting: Insights from a Geography-Based Field Experiment. Journal of Interactive Marketing 61 (3). [doi.org/10.1177/10949968261422740](https://doi.org/10.1177/10949968261422740)
-4. Wernerfelt, N., Tuchman, A., Shapiro, B. T., Moakler, R. (2024): Estimating the Value of Offsite Tracking Data to Advertisers: Evidence from Meta. NBER Working Paper 32765, Arbeitspapier. [doi.org/10.3386/w32765](https://doi.org/10.3386/w32765)
-5. Braun, M., Schwartz, E. M. (2025): Where A/B Testing Goes Wrong: How Divergent Delivery Affects What Online Experiments Cannot (and Can) Tell You About How Customers Respond to Advertising. Journal of Marketing 89 (2). [doi.org/10.1177/00222429241275886](https://doi.org/10.1177/00222429241275886)
+1. Gordon, B. R., Moakler, R., Zettelmeyer, F. (2026): Predicted Incrementality by Experimentation for Ad Measurement. Management Science. [doi.org/10.1287/mnsc.2023.01108](https://doi.org/10.1287/mnsc.2023.01108). Moakler arbeitet bei Meta.
+2. Sahni, N. S., Narayanan, S., Kalyanam, K. (2019): An Experimental Investigation of the Effects of Retargeted Advertising: The Role of Frequency and Timing. Journal of Marketing Research 56(3). [doi.org/10.1177/0022243718813987](https://doi.org/10.1177/0022243718813987)
+3. Larson, J. S., Dotson, J. P. (2026): Prospecting Versus Retargeting: Insights from a Geography-Based Field Experiment. Journal of Interactive Marketing 61(3). [doi.org/10.1177/10949968261422740](https://doi.org/10.1177/10949968261422740)
+4. Wernerfelt, N., Tuchman, A., Shapiro, B. T., Moakler, R. (2024): Estimating the Value of Offsite Tracking Data to Advertisers: Evidence from Meta. NBER Working Paper 32765, Arbeitspapier. [doi.org/10.3386/w32765](https://doi.org/10.3386/w32765). Wernerfelt und Moakler waren bei Meta beschäftigt.
+5. Braun, M., Schwartz, E. M. (2025): Where A/B Testing Goes Wrong: How Divergent Delivery Affects What Online Experiments Cannot (and Can) Tell You About How Customers Respond to Advertising. Journal of Marketing 89(2). [doi.org/10.1177/00222429241275886](https://doi.org/10.1177/00222429241275886)
 
 Originalquellen, abgerufen am 28.12.2026:
 
