@@ -99,18 +99,17 @@ get_header();
 						Wenn Google Ads oder Meta Anfragen liefern, mit denen der Vertrieb nichts anfangen kann, liegt es meist an dem, was als Conversion zählt, und an der Seite hinter dem Klick. Beides baue ich so, dass die Kampagne auf echte Anfragen optimiert.
 					</p>
 
+					<div class="ausgang">
+						<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cta_perf_hero_project" data-track-category="lead_gen" data-track-section="perf_hero">Ausgangslage prüfen lassen <span class="pf" aria-hidden="true">→</span></a>
+						<a class="tun still" href="#reihenfolge" data-track-action="perf_hero_to_order" data-track-category="navigation" data-track-section="perf_hero">Vorgehen ansehen</a>
+					</div>
+					<p class="mono perf-hero-meta"><?php echo esc_html( $response ); ?> · Messung ab <?php echo esc_html( $tracking_price ); ?> netto · jeder Schritt einzeln beauftragbar</p>
 					<ul class="perf-hero-chips" aria-hidden="true">
 						<li data-chip-tone="messung">GA4 &amp; Server-Side</li>
 						<li data-chip-tone="bau">Landingpage &amp; Formular</li>
 						<li data-chip-tone="vertrieb">Google Ads &amp; Meta</li>
 						<li data-chip-tone="qualitaet">CRM-Rücksignale</li>
 					</ul>
-
-					<div class="ausgang">
-						<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cta_perf_hero_project" data-track-category="lead_gen" data-track-section="perf_hero">Ausgangslage prüfen lassen <span class="pf" aria-hidden="true">→</span></a>
-						<a class="tun still" href="#reihenfolge" data-track-action="perf_hero_to_order" data-track-category="navigation" data-track-section="perf_hero">Vorgehen ansehen</a>
-					</div>
-					<p class="mono perf-hero-meta"><?php echo esc_html( $response ); ?> · Messung ab <?php echo esc_html( $tracking_price ); ?> netto · jeder Schritt einzeln beauftragbar</p>
 				</div>
 
 				<aside class="tafel perf-hero-panel" aria-label="Vorgehen und Einstiegspreise im Überblick">

@@ -178,14 +178,14 @@ get_header();
 					<p class="fs-label">Fallstudie · <?php echo esc_html( $e3_case_label ); ?> · DACH</p>
 					<h1 id="fs-titel">Von gekauften Leads zum eigenen Anfrage&shy;system.</h1>
 					<p class="fs-lead">Der Betrieb kaufte seine Anfragen bei Portalen, zu <?php echo esc_html( $e3_cpl_before ); ?> pro Stück. Ich habe ihm eine eigene Strecke gebaut: von der Anzeige über Landingpage und Formular bis ins CRM und von dort als Signal zurück in die Werbekonten. <?php echo esc_html( ucfirst( $e3_reached ) ); ?> kostete eine Anfrage aus den eigenen Kampagnen rund <?php echo esc_html( $e3_cpl_after ); ?>.</p>
+					<div class="fs-aktionen">
+						<a class="fs-knopf" href="#schritt1" <?php echo $track( 'case_hero_to_step1' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>Projekt anfragen <span aria-hidden="true">→</span></a>
+						<span class="fs-hinweis fs-label"><i aria-hidden="true"></i>Die Strecke ablaufen</span>
+					</div>
 					<div class="fs-fakten">
 						<div><b><?php echo esc_html( $e3_cpl_after ); ?></b><span>Werbekosten pro Anfrage <?php echo esc_html( $e3_reached ); ?></span></div>
 						<div><b><?php echo esc_html( $e3_lead_count ); ?></b><span>Anfragen in <?php echo esc_html( $e3_timeframe_dt ); ?></span></div>
 						<div><b><?php echo esc_html( $e3_conv_after ); ?></b><span>Abschlussquote der vorqualifizierten CRM-Anfragen</span></div>
-					</div>
-					<div class="fs-aktionen">
-						<a class="fs-knopf" href="#schritt1" <?php echo $track( 'case_hero_to_step1' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>Projekt anfragen <span aria-hidden="true">→</span></a>
-						<span class="fs-hinweis fs-label"><i aria-hidden="true"></i>Die Strecke ablaufen</span>
 					</div>
 				</section>
 

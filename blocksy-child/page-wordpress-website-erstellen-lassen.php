@@ -70,12 +70,12 @@ get_header();
         <h1 id="h-hero">WordPress-Website erstellen lassen. <span class="hero-akzent"><span>Gefunden werden.</span> <span>Anfragen erhalten.</span> <span>Verstehen, was funktioniert.</span></span></h1>
         <p class="aw-einstieg"><strong><?php echo esc_html( $eur( HU_FREELANCER_WEBSITE_MIN ) ); ?> netto</strong> inkl. Grundsystem &amp; erster Hauptseite · weitere Seiten ab <?php echo esc_html( $eur( HU_WEBSITE_PAGE_STANDARD ) ); ?></p>
         <p class="lead">Für Unternehmen und Selbstständige, die über ihre Website Anfragen gewinnen wollen. Website, technisches SEO, Anfrage-Strecke und Daten-Cockpit entstehen als ein System, zum Festpreis. Fertig ist sie erst, wenn eine echte Testanfrage bei Ihnen ankommt.</p>
-        <ul class="aw-hero-checks" aria-label="Zusagen zum Auftrag"><li>Festpreis vor Auftrag</li><li>Einmalpreis, kein Abo</li><li>Alles auf Ihren Namen</li></ul>
         <div class="aktion">
           <a class="btn" href="#angebot" data-track-action="website_offer_hero_configure" data-track-category="navigation" data-track-section="website_offer_hero">Website zusammenstellen <span aria-hidden="true">→</span></a>
           <a class="btn btn--sekundaer" href="#beleg" data-track-action="website_offer_to_beleg" data-track-category="navigation">Projekt ansehen <span aria-hidden="true">↓</span></a>
         </div>
         <p class="mikro">Antwort <?php echo esc_html( hu_response_promise( 'window' ) ); ?>, mit Rückfragen oder einem Festpreis-Angebot.</p>
+        <ul class="aw-hero-checks" aria-label="Zusagen zum Auftrag"><li>Festpreis vor Auftrag</li><li>Einmalpreis, kein Abo</li><li>Alles auf Ihren Namen</li></ul>
       </div>
       <div class="aw-hero-objekt">
         <div class="aw-zeichnung" aria-hidden="true">

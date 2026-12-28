@@ -71,8 +71,50 @@ test('measured routes keep the previous motion until their window ends', () => {
   const before = render('/wordpress-agentur-hannover/', '2027-01-03');
   expect(before).not.toContain('hu-flow');
   expect(before).not.toContain('flow-motion.css');
+  expect(before).not.toContain('begleiter.js');
   const after = render('/wordpress-agentur-hannover/', '2027-01-04');
   expect(after).toContain('hu-flow');
   expect(after).toContain('weg-saite.js');
   expect(render('/ga4-tracking-setup/')).not.toContain('weg-saite.js');
+});
+
+test('pointer companion: tells buttons, links and folds apart and rests on fields', async ({ page }) => {
+  const errors = await open(page);
+  const ring = page.locator('.begleiter');
+  await expect(ring).toHaveCount(0);
+  const over = async (selector, kind) => {
+    await page.locator(selector).first().hover();
+    await expect(ring).toHaveAttribute('data-art', kind);
+  };
+  await over('.tun', 'knopf');
+  // Der Ring schliesst den Knopf ganz ein und nimmt ihm den Klick nicht.
+  await expect.poll(async () => { const [r, b] = [await ring.boundingBox(), await page.locator('.tun').boundingBox()]; return r.x < b.x && r.y < b.y && r.x + r.width > b.x + b.width && r.y + r.height > b.y + b.height; }).toBe(true);
+  expect(await page.locator('.tun').evaluate(b => { const r = b.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === b; })).toBe(true);
+  await over('a[href="/blog/"]', 'weiter');
+  await over('a[href="https://example.org/"]', 'hinaus');
+  await over('a[href^="#%E0"]', 'runter');
+  await over('a[href="/satz/"]', 'frei');
+  await over('summary', 'auf');
+  await page.locator('summary').click();
+  await expect(ring).toHaveAttribute('data-art', 'zu');
+  // Rollt der Knopf unter dem Zeiger weg, laesst der Ring ihn los.
+  await over('.tun', 'knopf');
+  await page.mouse.wheel(0, -300);
+  await expect(ring).not.toHaveAttribute('data-art', 'knopf');
+  await over('input', 'aus');
+  await expect(ring).toHaveCSS('opacity', '0');
+  expect(errors).toEqual([]);
+});
+
+test('pointer companion stays away with reduced motion and on touch screens', async ({ page, browser }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page);
+  await page.locator('.tun').hover();
+  await expect(page.locator('.begleiter')).toHaveCount(0);
+  const context = await browser.newContext({ hasTouch: true, isMobile: true });
+  const phone = await context.newPage();
+  await open(phone, '/', 390);
+  await phone.locator('summary').tap();
+  await expect(phone.locator('.begleiter')).toHaveCount(0);
+  await context.close();
 });
