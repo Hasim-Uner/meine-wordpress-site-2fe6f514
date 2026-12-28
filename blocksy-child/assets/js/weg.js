@@ -5,6 +5,9 @@
   const plan = document.querySelector('.weg-plan');
   if (!main || !plan) return;
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Flow Motion (inc/flow-motion.php): Licht laeuft weich nach, das
+  // Saitenbuendel (weg-saite.js) ersetzt Signal und Kapsel.
+  const fluss = document.body.classList.contains('hu-flow');
 
   const linie = document.createElement('div');
   linie.className = 'weg-linie';
@@ -29,7 +32,12 @@
   let oben = 0;
   let hoehe = 1;
   let lagen = [];
+  let flaechen = [];
   let geplant = false;
+  let lage = 0;
+  let wartet = fluss && !ruhig;
+  const kopf = fluss ? linie.appendChild(document.createElement('span')) : null;
+  if (kopf) kopf.className = 'weg-linie__kopf';
 
   function mitlaufend(h) {
     for (let e = h; e && e.tagName !== 'SECTION'; e = e.parentElement) {
@@ -45,9 +53,9 @@
       const zeile = parseFloat(getComputedStyle(h).lineHeight) || 40;
       // Mitlaufende Ueberschriften stehen je nach Scrollstand woanders;
       // dann zaehlt der Anfang ihres Rasters.
-      const lage = h.getBoundingClientRect().top;
+      const eigen = h.getBoundingClientRect().top;
       const raster = mitlaufend(h)?.parentElement.getBoundingClientRect().top;
-      return (raster ?? lage) - m.top + zeile / 2;
+      return (raster ?? eigen) - m.top + zeile / 2;
     });
     // Die Linie endet an der Oberkante der Anfrage-Tafel, sonst an der Ueberschrift.
     const letzte = titel[titel.length - 1];
@@ -64,6 +72,7 @@
       .filter(({ r, randlos }) => r.height && (randlos || (r.left <= x && r.right > x)))
       .map(({ r }) => r)
       .map(r => [r.top - m.top, r.bottom - m.top]);
+    flaechen = dunkel;
     const teile = dunkel.flatMap(([von, bis]) => [
       'var(--stempel) ' + von + 'px', 'var(--marker) ' + von + 'px', 'var(--marker) ' + bis + 'px', 'var(--stempel) ' + bis + 'px'
     ]);
@@ -83,7 +92,8 @@
   function zeichnen() {
     geplant = false;
     const unten = scrollY >= document.documentElement.scrollHeight - innerHeight - 4;
-    const y = unten ? hoehe : scrollY + innerHeight * .5 - oben;
+    let y = unten ? hoehe : scrollY + innerHeight * .5 - oben;
+    if (kopf) y = nachziehen(Math.max(0, Math.min(hoehe, y)));
     stand.style.clipPath = 'inset(0 0 ' + (100 - 100 * Math.max(0, Math.min(1, y / hoehe))).toFixed(2) + '% 0)';
     let aktiv = -1;
     lagen.forEach((lage, i) => { if (y >= lage) aktiv = i; });
@@ -94,17 +104,44 @@
     ziel.classList.toggle('ist-da', y >= hoehe);
   }
 
+  // Das Licht folgt dem Scrollstand weich und zieht bei Tempo einen Schweif.
+  function nachziehen(ziel) {
+    if (wartet) ziel = 0;
+    const rest = ziel - lage;
+    if (ruhig || Math.abs(rest) < .5) lage = ziel;
+    else {
+      lage += rest * .16;
+      planen();
+    }
+    kopf.style.transform = 'translateY(' + lage.toFixed(1) + 'px)';
+    kopf.style.setProperty('--weg-tempo', Math.min(1, Math.abs(rest) / 260).toFixed(3));
+    kopf.classList.toggle('ist-weg', lage < 2 || lage >= hoehe - 1);
+    kopf.classList.toggle('ist-dunkel', flaechen.some(([von, bis]) => lage >= von && lage <= bis));
+    return lage;
+  }
+
+  // Erst laeuft die Strecke durch, dann fliesst das Licht in die Leselinie.
+  // Wer vorher scrollt, wartet nicht.
+  function freigeben() {
+    if (wartet) { wartet = false; planen(); }
+  }
+
   function planen() {
     if (!geplant) { geplant = true; requestAnimationFrame(zeichnen); }
   }
 
   new ResizeObserver(vermessen).observe(main);
   addEventListener('scroll', planen, { passive: true });
+  if (wartet) {
+    plan.addEventListener('weg:da', freigeben, { once: true });
+    addEventListener('scroll', freigeben, { once: true, passive: true });
+    setTimeout(freigeben, plan.classList.contains('weg-motiv') ? 900 : 5000);
+  }
   document.fonts?.ready.then(vermessen);
 
   // Routen mit eigenem Bild spielt weg-motiv.js ab.
   const mitMotiv = plan.classList.contains('weg-motiv');
-  const mitKapsel = !mitMotiv && document.body.classList.contains('hu-weg-fahrt');
+  const mitKapsel = !fluss && !mitMotiv && document.body.classList.contains('hu-weg-fahrt');
   if (mitKapsel) fahrt();
   if (ruhig) return;
 
@@ -124,10 +161,11 @@
   main.querySelectorAll('.st-messtafel, .agentur-strecke, .agentur-fall-balken, .perf-order-list, .strecke:has(.stationen), .ablauf, .wl-ablauf, .mas-schritte, .seo-angebot-schritte')
     .forEach(bild => beobachter.observe(bild));
 
-  if (!mitKapsel && !mitMotiv) {
+  if (!fluss && !mitKapsel && !mitMotiv) {
     const signal = document.createElement('span');
     signal.className = 'weg-plan__signal';
-    plan.querySelector('.weg-plan__gleis').append(signal);
+    // Vor dem letzten Halt: Der bleibt :last-child und schliesst rechts ab.
+    plan.querySelector('.weg-plan__halt:last-child').before(signal);
   }
 
   /* Die Fahrt: Eine Kapsel faehrt den Abschnitt der Seite einmal ab. An jedem

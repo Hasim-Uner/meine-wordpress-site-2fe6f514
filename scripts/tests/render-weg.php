@@ -1,0 +1,44 @@
+<?php
+/**
+ * Streckenplan mit Leselinie und Flow Motion, ohne WordPress.
+ * Aufruf: php render-weg.php <pfad> [Y-m-d]
+ */
+define( 'ABSPATH', __DIR__ );
+$GLOBALS['hu_test_route'] = trim( $argv[1] ?? '/', '/' );
+$GLOBALS['hu_test_today'] = $argv[2] ?? '2027-02-01';
+$_SERVER['REQUEST_URI']   = '/' . $GLOBALS['hu_test_route'] . '/';
+$GLOBALS['hu_test_files'] = [ 'css/system.css' ];
+
+function add_action() {}
+function add_filter() {}
+function is_front_page() { return '' === $GLOBALS['hu_test_route']; }
+function wp_parse_url( $url, $part ) { return parse_url( $url, $part ); }
+function wp_date() { return $GLOBALS['hu_test_today']; }
+function wp_style_is() { return true; }
+function esc_attr( $text ) { return htmlspecialchars( (string) $text, ENT_QUOTES ); }
+function esc_html( $text ) { return htmlspecialchars( (string) $text, ENT_QUOTES ); }
+function hu_enqueue_css( $handle, $file ) { $GLOBALS['hu_test_files'][] = 'css/' . $file; }
+function hu_enqueue_js( $handle, $file ) { $GLOBALS['hu_test_files'][] = 'js/' . $file; }
+
+$inc = dirname( __DIR__, 2 ) . '/blocksy-child/inc/';
+require $inc . 'weg.php';
+require $inc . 'footer-uebergang.php';
+require $inc . 'flow-motion.php';
+
+hu_weg_assets();
+hu_flow_assets();
+$classes = implode( ' ', hu_flow_body_class( hu_weg_body_class( [] ) ) );
+
+echo '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weg</title>';
+foreach ( $GLOBALS['hu_test_files'] as $file ) {
+	echo str_ends_with( $file, '.css' )
+		? '<link rel="stylesheet" href="/' . $file . '">'
+		: '<script defer src="/' . $file . '"></script>';
+}
+echo '</head><body class="' . $classes . '">';
+hu_weg_plan();
+echo '<main id="main" class="doku"><section style="min-height:700px"><h1>Kopf</h1></section>';
+foreach ( [ 'Eins', 'Zwei', 'Anfrage' ] as $title ) {
+	echo '<section style="min-height:700px"><h2>' . $title . '</h2></section>';
+}
+echo '</main></body></html>';

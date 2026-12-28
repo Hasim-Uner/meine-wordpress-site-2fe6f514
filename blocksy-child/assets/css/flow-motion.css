@@ -1,0 +1,157 @@
+/* ══════════════════════════════════════════════════════════════
+   FLOW MOTION — Bewegung und Feinschliff fuer alle Seiten
+   (inc/flow-motion.php)
+
+   1 Strecke     Saitenbuendel im Streckenplan (weg-saite.js)
+   2 Leselinie   feine Linie mit Lichtkopf (weg.js)
+   3 Bedienung   Knoepfe, Links, Karten, Akkordeons
+
+   Laedt als letzte Schicht und nur mit der Body-Klasse .hu-flow. Seiten in
+   einer laufenden SEO-Messung bekommen sie erst nach ihrem Fenster.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ══ 1 Strecke ════════════════════════════════════════════════ */
+
+.hu-flow.hu-weg { --weg-dicke: 2px; --weg-halt: 14px; --weg-y: 2.25rem; }
+
+.hu-flow .weg-plan:not(.weg-motiv) .weg-plan__gleis { height: 5rem; }
+.hu-flow .weg-plan:not(.weg-motiv) .weg-plan__gleis::before { top: calc(var(--weg-y) - 0.5px); height: 1px; }
+.hu-flow .weg-plan:not(.weg-motiv) .weg-plan__gleis::after { content: ""; top: calc(var(--weg-y) - 1px); height: 2px; }
+.hu-flow .weg-plan:not(.weg-motiv) .weg-plan__abschnitt { top: calc(var(--weg-y) - 1px); height: 2px; }
+.hu-flow .weg-plan:not(.weg-motiv) .weg-plan__halt { top: var(--weg-y); }
+.hu-flow .weg-plan:not(.weg-motiv) .weg-plan__bogen { top: calc(var(--weg-y) - 2px); left: calc(var(--weg-x) - 2px); }
+.hu-flow .weg-plan__bogen path { stroke-width: 2; }
+.hu-flow .weg-plan:not(.weg-motiv) .weg-plan__bogen::after { left: 1px; width: 2px; }
+
+.weg-saite { position: absolute; pointer-events: none; }
+.hu-flow .weg-plan__halt i { z-index: 1; }
+.weg-plan.ist-bereit .weg-plan__abschnitt { visibility: hidden; }
+.weg-plan.ist-bereit .weg-plan__gleis:has(.weg-saite)::before { width: 2.5rem; right: auto; }
+
+.hu-flow .weg-plan:not(.weg-motiv) .weg-plan__halt i { border-width: 2px; }
+.hu-flow .weg-plan:not(.weg-motiv) .weg-plan__halt b { font-weight: 500; }
+.hu-flow .weg-plan:not(.weg-motiv) .weg-plan__halt.ist-durch i { background: var(--papier); }
+.hu-flow .weg-plan:not(.weg-motiv, .tafel) .weg-plan__halt.ist-hier.ist-durch i { background: var(--marker); }
+.hu-flow .weg-plan:not(.weg-motiv) .weg-plan__halt.ist-hier.ist-durch:last-child i { background: var(--stempel); }
+
+@media (max-width: 1023px) {
+  .hu-flow.hu-weg { --weg-halt: 11px; --weg-y: 1.4rem; }
+  .hu-flow .weg-plan:not(.weg-motiv) .weg-plan__gleis { height: 3.6rem; }
+  .weg-plan.ist-bereit .weg-plan__gleis:has(.weg-saite)::before { width: 0.5rem; }
+}
+
+@media (max-width: 389px) {
+  .hu-flow .weg-plan:not(.weg-motiv) .weg-plan__halt b { font-size: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hu-flow .weg-plan.ist-bereit .weg-plan__halt.ist-hier:not(.ist-durch) :is(i, b) { opacity: 0.35; }
+  .hu-flow .weg-plan.ist-bereit .weg-plan__halt i { transition: opacity var(--t-norm) var(--ease-weich), background-color var(--t-norm) var(--ease-weich), scale var(--t-norm) var(--ease-aus); }
+  .hu-flow .weg-plan.ist-bereit .weg-plan__halt b { transition: opacity var(--t-gross) var(--ease-weich), transform var(--t-norm) var(--ease-aus); }
+  .hu-flow .weg-plan.ist-bereit .weg-plan__halt.ist-hier.ist-durch i { animation: weg-zuenden 0.6s var(--ease-aus) both; }
+  .hu-flow .weg-plan.ist-bereit .weg-plan__halt.ist-hier.ist-durch i::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 1px solid var(--stempel);
+    border-radius: 50%;
+    animation: weg-ring 0.9s var(--ease-aus) both;
+  }
+  @keyframes weg-zuenden { from { scale: 0.3; } 45% { scale: 1.25; } to { scale: 1; } }
+  @keyframes weg-ring { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.8); opacity: 0; } }
+}
+
+/* ══ 2 Leselinie ══════════════════════════════════════════════
+   Haarlinie als Grund, darauf der gelesene Teil. Vorn laeuft ein Licht,
+   das bei Tempo einen Schweif zieht. */
+
+.hu-flow .weg-linie__grund { inset: 0 0.5px; }
+.hu-flow .weg-linie__halt { border-width: 2px; border-color: color-mix(in srgb, var(--matt) 60%, var(--papier)); }
+.hu-flow .weg-linie__halt.ist-da { border-color: var(--stempel); background: var(--stempel); }
+.hu-flow .weg-linie__halt.ist-dunkel.ist-da { background: var(--marker); }
+.hu-flow .weg-linie__halt.ist-aktiv { background: var(--marker); transform: scale(1.2); }
+.hu-flow .weg-linie__ziel { bottom: -23px; }
+.hu-flow .weg-linie__ziel svg { left: -1px; }
+.hu-flow .weg-linie__ziel path { stroke-width: 2; }
+.hu-flow .weg-linie__ziel::after { left: 23px; bottom: 1px; height: 2px; }
+
+.weg-linie__kopf {
+  position: absolute;
+  z-index: 1;
+  top: -4px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--stempel);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--marker) 45%, transparent);
+  transition: opacity var(--t-norm) var(--ease-weich), background-color var(--t-norm) var(--ease-weich);
+}
+.weg-linie__kopf::before {
+  content: "";
+  position: absolute;
+  bottom: 50%;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 140px;
+  background: linear-gradient(transparent, var(--marker));
+  transform: scaleY(var(--weg-tempo, 0));
+  transform-origin: 50% 100%;
+}
+.weg-linie__kopf.ist-dunkel { background: var(--marker); box-shadow: 0 0 14px 3px color-mix(in srgb, var(--marker) 45%, transparent); }
+.weg-linie__kopf.ist-weg { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hu-flow .weg-linie__halt.ist-aktiv::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 1px solid var(--stempel);
+    border-radius: 50%;
+    animation: weg-ring 0.9s var(--ease-aus) both;
+  }
+  .hu-flow .weg-linie__halt.ist-aktiv.ist-dunkel::after { border-color: var(--marker); }
+}
+
+/* ══ 3 Bedienung ══════════════════════════════════════════════
+   Antwort auf Zeigen, Druecken und Oeffnen. Nur transform und opacity,
+   nie Layout. Text wartet auf nichts. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Von Seite zu Seite bleibt die Leiste stehen, der Inhalt blendet ueber. */
+  @view-transition { navigation: auto; }
+  :root:has(.hu-flow) .leiste { view-transition-name: leiste; }
+  :root:has(.hu-flow)::view-transition-group(leiste) { animation: none; }
+  :root:has(.hu-flow)::view-transition-old(root) { animation: flow-aus var(--t-norm) var(--ease-weich) both; }
+  :root:has(.hu-flow)::view-transition-new(root) { animation: flow-ein 0.36s var(--ease-aus) both; }
+
+  .hu-flow :is(.doku, .leiste, .fuss) .tun { transition: background-color var(--t-norm) var(--ease-weich), color var(--t-norm) var(--ease-weich), scale var(--t-norm) var(--ease-aus); }
+  .hu-flow :is(.doku, .leiste, .fuss) .tun:active { scale: 0.975; transition-duration: var(--t-mikro); }
+
+  .hu-flow details[open] > :not(summary) { animation: flow-oeffnen 0.42s var(--ease-aus) both; }
+
+  .hu-flow .leiste.offen .blatt-klapp nav a { animation: flow-zeile 0.42s var(--ease-aus) both; animation-delay: calc(min(sibling-index(), 8) * 35ms); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hu-flow :is(.doku, .leiste, .fuss) .tun:hover .pf { animation: flow-pfeil 0.42s var(--ease-weich); }
+    .hu-flow :is(.doku, .fuss) .textlink:hover::after { animation: flow-strich 0.55s var(--ease-weich); }
+  }
+
+  @keyframes flow-aus { to { opacity: 0; } }
+  @keyframes flow-ein { from { opacity: 0; } }
+  @keyframes flow-oeffnen { from { opacity: 0; transform: translateY(-0.5rem); } }
+  @keyframes flow-zeile { from { opacity: 0; transform: translateX(-0.75rem); } }
+  /* Der Pfeil faehrt rechts hinaus und kommt links wieder an. */
+  @keyframes flow-pfeil {
+    0% { translate: 0; opacity: 1; }
+    45% { translate: 0.55em; opacity: 0; }
+    46% { translate: -0.55em; opacity: 0; }
+    100% { translate: 0; opacity: 1; }
+  }
+  @keyframes flow-strich {
+    0% { transform: scaleX(1); transform-origin: right; }
+    45% { transform: scaleX(0); transform-origin: right; }
+    46% { transform: scaleX(0); transform-origin: left; }
+    100% { transform: scaleX(1); transform-origin: left; }
+  }
+}

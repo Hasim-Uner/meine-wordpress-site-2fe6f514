@@ -95,6 +95,7 @@ $modules = [
 	'final-cut-authority.php', // Kontextueller Core-Graph für WordPress, Tracking, CRO und White-Label
 	'funnel-doors.php',      // Türentscheidung für Kopf und Fuß: sechs Türen, Modus, Weg
 	'footer-uebergang.php',  // Bisheriger Fuß auf gemessenen Seiten bis zum Stichtag
+	'flow-motion.php',    // Bewegung und Feinschliff, letzte Schicht auf allen Seiten
 	'schema-positioning.php', // Repositioning-Normalisierung der kanonischen Schema-Entitäten
 	'shortcodes.php',     // Startseiten-Shortcodes
 	'client-portal.php',  // Client Portal Dashboard
