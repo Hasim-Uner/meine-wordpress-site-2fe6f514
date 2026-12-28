@@ -162,6 +162,108 @@ function hu_b2b_market_figures() {
 			'source' => 'WPBeginner, WordPress Maintenance Costs, deutsche Fassung; abgerufen am 26.10.2026',
 		],
 
+		// Core Web Vitals (Fachartikel /core-web-vitals-wachstum-seo-und-roas/).
+		// Googles Grenzwerte, Zeitraeume und Auswertungen stammen von den
+		// Originalseiten, abgerufen am 28.12.2026. Von den Studien lag jeweils
+		// die Zusammenfassung vor, nicht der Volltext. Im Artikel steht jede
+		// Zahl neben ihrer verlinkten Quelle.
+		[
+			'key'    => 'cwv_lcp_good',
+			'value'  => "2,5\u{00A0}Sekunden",
+			'body'   => 'gelten bei Google als Obergrenze für einen guten LCP.',
+			'source' => 'web.dev, Web Vitals; abgerufen am 28.12.2026',
+		],
+		[
+			'key'    => 'cwv_inp_good',
+			'value'  => "200\u{00A0}Millisekunden",
+			'body'   => 'gelten bei Google als Obergrenze für einen guten INP.',
+			'source' => 'web.dev, Web Vitals; abgerufen am 28.12.2026',
+		],
+		[
+			'key'    => 'cwv_cls_good',
+			'value'  => '0,1',
+			'body'   => 'gilt bei Google als Obergrenze für einen guten CLS.',
+			'source' => 'web.dev, Web Vitals; abgerufen am 28.12.2026',
+		],
+		[
+			'key'    => 'cwv_field_window_days',
+			'value'  => '28',
+			'body'   => 'Tage umfasst der Zeitraum der Felddaten in PageSpeed Insights.',
+			'source' => 'Google, About PageSpeed Insights; abgerufen am 28.12.2026',
+		],
+		[
+			'key'    => 'cwv_crux_origins',
+			'value'  => "rund 18\u{00A0}Millionen",
+			'body'   => 'Websites wertete Google für November 2026 aus.',
+			'source' => 'Chrome for Developers, CrUX release notes, November 2026; abgerufen am 28.12.2026',
+		],
+		[
+			'key'    => 'cwv_crux_good_inp',
+			'value'  => "85,2\u{00A0}%",
+			'body'   => 'der ausgewerteten Websites hatten einen guten INP.',
+			'source' => 'Chrome for Developers, CrUX release notes, November 2026; abgerufen am 28.12.2026',
+		],
+		[
+			'key'    => 'cwv_crux_good_cls',
+			'value'  => "82,0\u{00A0}%",
+			'body'   => 'der ausgewerteten Websites hatten einen guten CLS.',
+			'source' => 'Chrome for Developers, CrUX release notes, November 2026; abgerufen am 28.12.2026',
+		],
+		[
+			'key'    => 'cwv_crux_good_lcp',
+			'value'  => "70,1\u{00A0}%",
+			'body'   => 'der ausgewerteten Websites hatten einen guten LCP.',
+			'source' => 'Chrome for Developers, CrUX release notes, November 2026; abgerufen am 28.12.2026',
+		],
+		[
+			'key'    => 'cwv_crux_good_all',
+			'value'  => "57,5\u{00A0}%",
+			'body'   => 'der ausgewerteten Websites schafften alle drei Werte zugleich.',
+			'source' => 'Chrome for Developers, CrUX release notes, November 2026; abgerufen am 28.12.2026',
+		],
+		[
+			'key'    => 'cwv_galletta_n',
+			'value'  => '196',
+			'body'   => 'Studierende nahmen am Experiment zu Wartezeiten auf Websites teil.',
+			'source' => 'Galletta, Henry, McCoy, Polak (2004), Web Site Delays: How Tolerant are Users?, Journal of the Association for Information Systems, doi.org/10.17705/1jais.00044; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'cwv_galletta_delay',
+			'value'  => "0 bis 12\u{00A0}Sekunden",
+			'body'   => 'Wartezeit wurden im Experiment verglichen.',
+			'source' => 'Galletta u. a. (2004), doi.org/10.17705/1jais.00044; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'cwv_galletta_variance',
+			'value'  => "2 bis 7\u{00A0}%",
+			'body'   => 'der Unterschiede in Leistung, Einstellung und Verhaltensabsicht erklärte die Wartezeit, gerundet.',
+			'source' => 'Galletta u. a. (2004), doi.org/10.17705/1jais.00044; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'cwv_mclean_n',
+			'value'  => '195',
+			'body'   => 'Teilnehmende hatte das Experiment zum Erlebnis auf Websites von Beratungsunternehmen.',
+			'source' => 'McLean (2017), Investigating the online customer experience – a B2B perspective, Marketing Intelligence & Planning, doi.org/10.1108/MIP-12-2016-0222; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'cwv_kunz_js_share',
+			'value'  => "77,9\u{00A0}%",
+			'body'   => 'der Datenmenge von fremden Servern entfallen auf JavaScript.',
+			'source' => 'Kunz, Kawollek, Alhamwy, Hohlfeld (2026), A Fresh Look at Website Complexity, Proceedings of the 2026 ACM Internet Measurement Conference, doi.org/10.1145/3777912.3839809; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'cwv_kunz_tag_manager',
+			'value'  => "67,1\u{00A0}%",
+			'body'   => 'der untersuchten Websites laden einen Tag Manager.',
+			'source' => 'Kunz u. a. (2026), doi.org/10.1145/3777912.3839809; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'cwv_lcp_phase_share',
+			'value'  => "40\u{00A0}%",
+			'body'   => 'der LCP-Zeit nennt Google als Richtwert je für die Antwort des Servers und für das Laden des Elements.',
+			'source' => 'web.dev, Optimize LCP; abgerufen am 28.12.2026',
+		],
+
 		// KI in der Softwareentwicklung (Fachartikel /agentic-coding/).
 		// Studien und Umfragen mit eigener Methodik; im Artikel steht jede
 		// Zahl neben ihrer Quelle, die Einschraenkungen stehen im Text.

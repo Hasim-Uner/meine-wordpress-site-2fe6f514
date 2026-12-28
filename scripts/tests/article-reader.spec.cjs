@@ -424,3 +424,20 @@ test('agency reader: header, scope and closing action stay on the white-label ro
   await expect(page.locator('[data-track-action="related_primary_service_click"]')).toHaveAttribute('href', agency + '#test-sprint');
   await expect(page.locator('[data-track-action="blog_auslagern_close_whitelabel_task"]')).toHaveAttribute('href', /\/whitelabel-retainer\/.*#aufgabe$/);
 });
+
+for (const width of [390, 1440]) {
+  test(`reader core-web-vitals ${width}: building blocks, one Hannover sentence, no overflow`, async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await open(page, 'core-web-vitals-wachstum-seo-und-roas', width);
+    await expect(page.locator('h1')).toHaveText('Core Web Vitals in WordPress: messen, einordnen, optimieren');
+    await expect(page.locator('.hu-kurz li')).toHaveCount(3);
+    await expect(page.locator('.hu-quellen')).toHaveCount(2);
+    await expect(page.locator('#article-content')).not.toContainText('[hu_');
+    // The reader appends its sentence to the first paragraph of this chapter, exactly once.
+    await expect(page.locator('#reihenfolge + p a[href="/wordpress-agentur-hannover/"]')).toHaveCount(1);
+    await expect(page.locator('#article-content a[href="/wordpress-agentur-hannover/"]')).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(errors).toEqual([]);
+  });
+}

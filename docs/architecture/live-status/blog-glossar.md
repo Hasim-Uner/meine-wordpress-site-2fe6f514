@@ -121,6 +121,21 @@ Zusammenfassungen, nicht aus den Volltexten; das sagt die Notiz „Datenlage“
 im Abschnitt `#tempo`. Neu sind die Zwischenüberschrift mit festem Anker
 `#agenten-messung` und ein neunter Punkt in der Prüfliste.
 
+## `/core-web-vitals-wachstum-seo-und-roas/`
+
+**`/core-web-vitals-wachstum-seo-und-roas/`** (Dossier `wordpress-performance`):
+„Core Web Vitals in WordPress: messen, einordnen, optimieren“. Seit der
+Fassung vom 28.12.2026 auf den Bausteinen: `[hu_kurz]`, Glossarbegriffe als
+`[hu_begriff]`, Googles Grenzwerte und alle Studienzahlen über `[hu_markt]`
+(Schlüssel `cwv_…` in `inc/canon/market-canon.php`), zwei Quellenlisten.
+Quelle `assets/content/blog/core-web-vitals-wachstum-seo-und-roas.html`;
+`inc/article-core-web-vitals.php` übernimmt sie einmal (Option
+`hu_core_web_vitals_article_version`) und nur, wenn der Beitrag noch der
+Fassung vom 07.10.2026 entspricht. Danach gehört er wieder dem Editor. Der
+erste Absatz unter `#reihenfolge` trägt den Hannover-Verweis aus
+`template-parts/single-reader.php`. Kontaktweg unverändert aus dem Template,
+kein FAQ-Schema.
+
 ## `/design-ist-mehr-als-aesthetik/`
 
 **`/design-ist-mehr-als-aesthetik/`** (Dossier `cro`): „Design ist kein
