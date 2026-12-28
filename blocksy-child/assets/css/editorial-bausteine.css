@@ -361,6 +361,17 @@
 	color: var(--tinte);
 }
 
+/* Erste Spalte mit ganzen Saetzen statt kurzen Etiketten: darf umbrechen,
+   sonst bleibt der zweiten Spalte auf mittleren Breiten kaum Platz. Die
+   Breite haengt an der Kopfzelle, die gestapelt ausgeblendet ist. */
+#article-content .hu-tabelle--saetze td:first-child {
+	white-space: normal;
+}
+
+#article-content .hu-tabelle--saetze th:first-child {
+	width: 40%;
+}
+
 @media (hover: hover) and (pointer: fine) {
 	#article-content .hu-tabelle tbody tr:hover td {
 		background: var(--zone);
@@ -453,9 +464,12 @@
 		white-space: normal;
 	}
 
+	/* Gestapelt darf die erste Zelle umbrechen: Ein ganzer Satz liefe sonst
+	   einzeilig aus dem Bild. */
 	#article-content .hu-tabelle--stapel td:first-child {
 		padding-bottom: var(--s0);
 		font-size: 1rem;
+		white-space: normal;
 	}
 
 	#article-content .hu-tabelle--ziel td:first-child {

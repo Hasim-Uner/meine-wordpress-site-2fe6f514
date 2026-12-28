@@ -103,16 +103,38 @@ function hu_design_aesthetics_sync_category( int $post_id ) : void {
 }
 
 /**
- * Apply the reviewed v4 editorial body once while a known fingerprint exists.
+ * Apply the current editorial body once while a known fingerprint exists.
  *
  * @return void
  */
+/**
+ * Ist der Beitrag noch der Stand, den die Uebernahme vom 28.09.2026 geschrieben hat?
+ *
+ * Der Marker am Wurzelelement beweist das nicht: Wer den Text im Editor aendert,
+ * laesst das Wurzelelement stehen. Ersetzt wird deshalb nur, wenn seit jener
+ * Uebernahme niemand gespeichert hat oder der Text nachweislich derselbe ist.
+ * Datum und Fingerabdruck stammen vom Live-Beitrag und von der Quelldatei jener
+ * Fassung (Abgleich am 28.12.2026).
+ *
+ * @param string $content      Gespeicherter Beitragstext.
+ * @param string $modified_gmt Aenderungsdatum des Beitrags in GMT.
+ * @return bool
+ */
+function hu_design_aesthetics_is_untouched_previous_body( string $content, string $modified_gmt ) : bool {
+	if ( '2026-09-28 16:26:23' === $modified_gmt ) {
+		return true;
+	}
+
+	return function_exists( 'hu_ratgeber_fingerprint' )
+		&& '0ac7cbb39cf866afcfedbc611365837f54575c85f4e850b4faab09ced0b0c107' === hu_ratgeber_fingerprint( $content );
+}
+
 function hu_maybe_refresh_design_aesthetics_article() : void {
 	if ( wp_installing() || wp_doing_ajax() || wp_doing_cron() ) {
 		return;
 	}
 
-	$version    = '2026-09-28-design-aesthetics-v7-v3';
+	$version    = '2026-12-28-design-aesthetics-v8-v1';
 	$option_key = 'hu_article_design_aesthetics_version';
 
 	if ( (string) get_option( $option_key, '' ) === $version ) {
@@ -130,10 +152,10 @@ function hu_maybe_refresh_design_aesthetics_article() : void {
 
 	$current_title   = (string) get_post_field( 'post_title', $post_id );
 	$current_content = (string) get_post_field( 'post_content', $post_id );
-	$new_marker      = 'data-design-essay="v6"';
-	$previous_marker = 'data-design-essay="v5"';
+	$new_marker      = 'data-design-essay="v7"';
+	$previous_marker = 'data-design-essay="v6"';
 	$expected_title  = 'Design ist kein Geschmack. Es ist Architektur.';
-	$new_excerpt     = 'Wie Ästhetik und Funktionalität im Design zusammenwirken: von Wahrnehmung und Orientierung bis UX, Conversion, Entscheidungsarchitektur und Dark Patterns.';
+	$new_excerpt     = 'Das erste Urteil über eine Website fällt, bevor jemand liest, und es hängt am Aussehen. Wie weit dieser Vorschuss trägt, wann Inhalt und Bedienung übernehmen und woran sich ein Entwurf jenseits von „gefällt mir“ prüfen lässt.';
 	$source_path     = get_stylesheet_directory() . '/assets/content/blog/design-ist-mehr-als-aesthetik-v2.html';
 
 	if ( $expected_title !== $current_title ) {
@@ -144,7 +166,7 @@ function hu_maybe_refresh_design_aesthetics_article() : void {
 	if ( false !== strpos( $current_content, $new_marker ) ) {
 		update_post_meta( $post_id, 'seo_title', HU_DESIGN_AESTHETICS_SEO_TITLE );
 		update_post_meta( $post_id, '_seo_title', 'field_seo_title' );
-		update_post_meta( $post_id, 'seo_description', 'Warum gutes Design Ästhetik und Funktionalität verbindet: Wirkung, Wahrnehmung, UX, Entscheidungsarchitektur, Conversion und Dark Patterns erklärt.' );
+		update_post_meta( $post_id, 'seo_description', 'Ästhetik und Funktionalität im Design verbinden: was Studien zu erstem Eindruck, Vertrauen und Bedienbarkeit zeigen und was das für Ihre Website heißt.' );
 		update_post_meta( $post_id, '_seo_description', 'field_seo_description' );
 		hu_design_aesthetics_sync_category( $post_id );
 		update_post_meta( $post_id, '_hu_article_design_aesthetics_version', $version );
@@ -160,6 +182,12 @@ function hu_maybe_refresh_design_aesthetics_article() : void {
 	];
 
 	$known_content = false !== strpos( $current_content, $previous_marker );
+
+	if ( $known_content && ! hu_design_aesthetics_is_untouched_previous_body( $current_content, (string) get_post_field( 'post_modified_gmt', $post_id, 'raw' ) ) ) {
+		error_log( '[HU Design-Artikel] Im Editor geändert, nicht ersetzt.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- einmaliger Hinweis fuer den Betrieb.
+		update_option( $option_key, $version, false );
+		return;
+	}
 
 	if ( ! $known_content ) {
 		$remaining_markers = 0;
@@ -200,7 +228,7 @@ function hu_maybe_refresh_design_aesthetics_article() : void {
 	update_post_meta(
 		$post_id,
 		'seo_description',
-		'Warum gutes Design Ästhetik und Funktionalität verbindet: Wirkung, Wahrnehmung, UX, Entscheidungsarchitektur, Conversion und Dark Patterns erklärt.'
+		'Ästhetik und Funktionalität im Design verbinden: was Studien zu erstem Eindruck, Vertrauen und Bedienbarkeit zeigen und was das für Ihre Website heißt.'
 	);
 	update_post_meta( $post_id, '_seo_description', 'field_seo_description' );
 	hu_design_aesthetics_sync_category( $post_id );

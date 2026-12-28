@@ -27,6 +27,10 @@ function the_post_thumbnail( $size = '', $attrs = [] ) {
 foreach ( [ 'canon/market-canon', 'shortcodes', 'editorial-bausteine', 'wartung-rechner', 'ratgeber', 'article-website-relaunch' ] as $module ) {
 	require_once get_stylesheet_directory() . '/inc/' . $module . '.php';
 }
+// Der Glossar-Baustein braucht das Register aus der Datenbank; hier zählt nur seine Form.
+add_shortcode( 'hu_begriff', static function ( $atts, $content = null ) {
+	return '<a class="glossary-autolink" href="' . esc_url( home_url( '/glossar/' . ( $atts['slug'] ?? '' ) . '/' ) ) . '">' . esc_html( (string) $content ) . '</a>';
+} );
 if ( 'design-ist-mehr-als-aesthetik' === $slug ) {
 	require_once get_stylesheet_directory() . '/inc/article-covers.php';
 	$cover  = hu_get_article_covers()[ $slug ];
@@ -34,7 +38,7 @@ if ( 'design-ist-mehr-als-aesthetik' === $slug ) {
 	$GLOBALS['article_test'] = [
 		'title'        => 'Design ist kein Geschmack. Es ist Architektur.',
 		'excerpt'      => '',
-		'content'      => $source,
+		'content'      => do_shortcode( $source ),
 		'source'       => $source,
 		'image'        => basename( $cover['asset'] ),
 		'image_alt'    => $cover['alt'],
@@ -72,17 +76,21 @@ if ( null !== hu_ratgeber( $slug ) ) {
 
 if ( 'b2b-landingpage-optimieren' === $slug ) {
 	require_once get_stylesheet_directory() . '/inc/article-content-hygiene-landingpage.php';
-	$source = file_get_contents( __DIR__ . '/../../docs/briefings/blog-agency-landingpage/landingpage-live-2026-11-01.html' );
+	// Standard ist der Stand vom 01.11.2026: An ihm haengen die Tests fuer .kpi-table und .faq-item.
+	// HU_ARTICLE_BODY=aktuell rendert die Fassung, die das Modul einmalig in den Beitrag uebernimmt.
+	$reviewed = 'aktuell' === getenv( 'HU_ARTICLE_BODY' );
+	$source   = $reviewed ? hu_landingpage_article_source() : file_get_contents( __DIR__ . '/../../docs/briefings/blog-agency-landingpage/landingpage-live-2026-11-01.html' );
 	$GLOBALS['article_test'] = [
-		'title' => 'B2B-Landingpage optimieren: Struktur, Proof und CTA systematisch verbessern',
-		'excerpt' => hu_landingpage_article_reader_excerpt(),
-		'content' => $source,
+		'title' => $reviewed ? 'B2B-Landingpage optimieren: Wo gehen passende Anfragen verloren?' : 'B2B-Landingpage optimieren: Struktur, Proof und CTA systematisch verbessern',
+		'excerpt' => $reviewed ? 'Eine Anzeige verspricht eine Preisauskunft, das Formular verlangt einen Gesprächstermin. An solchen Übergängen zeigt sich, was Sie an Ihrer Landingpage zuerst ändern sollten.' : hu_landingpage_article_reader_excerpt(),
+		'content' => $reviewed ? do_shortcode( $source ) : $source,
 		'image' => true,
 		'image_src' => 'https://hasimuener.de/__article_fixture__/landing-cover.png',
 		'image_width' => 1200,
 		'image_height' => 1200,
 		'served' => false,
-		'scripts' => [ 'leiste', 'nexus-core', 'single-editorial', 'article-reader-toc' ],
+		'bausteine' => $reviewed,
+		'scripts' => $reviewed ? [ 'leiste', 'nexus-core', 'single-editorial', 'article-reader-toc', 'editorial-bausteine' ] : [ 'leiste', 'nexus-core', 'single-editorial', 'article-reader-toc' ],
 	];
 	$GLOBALS['nav_test']['path'] = '/' . $slug . '/';
 	$GLOBALS['nav_test']['post']['categories'] = [ 'cro' ];
@@ -110,6 +118,24 @@ if ( in_array( $slug, [ 'meta-ads-fuer-b2b', 'owned-leads-statt-ad-miete' ], tru
 	];
 	$GLOBALS['nav_test']['path']               = '/' . $slug . '/';
 	$GLOBALS['nav_test']['post']['categories'] = [ 'leadgenerierung' ];
+	return;
+}
+
+if ( 'core-web-vitals-wachstum-seo-und-roas' === $slug ) {
+	require_once get_stylesheet_directory() . '/inc/article-core-web-vitals.php';
+	$source = hu_core_web_vitals_article_source();
+	$GLOBALS['article_test'] = [
+		'title'     => 'Core Web Vitals in WordPress: messen, einordnen, optimieren',
+		'excerpt'   => hu_core_web_vitals_article_excerpt(),
+		'content'   => do_shortcode( $source ),
+		'source'    => $source,
+		'date'      => '6. September 2025',
+		'served'    => false,
+		'bausteine' => true,
+		'scripts'   => [ 'leiste', 'nexus-core', 'single-editorial', 'article-reader-toc', 'editorial-bausteine' ],
+	];
+	$GLOBALS['nav_test']['path']               = '/' . $slug . '/';
+	$GLOBALS['nav_test']['post']['categories'] = [ 'wordpress-performance' ];
 	return;
 }
 

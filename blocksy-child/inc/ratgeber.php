@@ -36,7 +36,10 @@ function hu_ratgeber_registry() : array {
 			'excerpt'         => 'Ein Coding-Agent schreibt Code, testet ihn und bessert nach. Was Sie davon haben, wo es schiefgeht und wie Sie einen Auftrag schreiben, den man abnehmen kann.',
 			'seo_title'       => 'Agentic Coding: Bedeutung, Beispiel, Vibe-Coding-Vergleich',
 			'seo_description' => 'Was Agentic Coding ist, was es von Vibe Coding unterscheidet und was die Studien wirklich zeigen. Mit Vorlage für den eigenen Auftrag zum Kopieren.',
-			'vorher'          => 'c3cc42d2053027b8749e7006c4e949fa1f094748b24d8e4e169d1869d451d965',
+			'vorher'          => [
+				'c3cc42d2053027b8749e7006c4e949fa1f094748b24d8e4e169d1869d451d965',
+				'c1234f896f8670737416f1ef0b61bb23762af244b3f34972a0aeeaca6468ca2f',
+			],
 		],
 		'website-relaunch'             => [
 			'motiv'           => 'website-relaunch-tragende-steine-butter',
@@ -207,7 +210,7 @@ function hu_ratgeber_source( string $slug ) : string {
  * @return void
  */
 function hu_maybe_refresh_ratgeber() : void {
-	$option_key = 'hu_ratgeber_refreshed_2026_12_28';
+	$option_key = 'hu_ratgeber_refreshed_2026_12_29';
 
 	if ( wp_installing() || wp_doing_ajax() || wp_doing_cron() || get_option( $option_key ) ) {
 		return;
