@@ -133,8 +133,10 @@ Quelle `assets/content/blog/core-web-vitals-wachstum-seo-und-roas.html`;
 `hu_core_web_vitals_article_version`) und nur, wenn der Beitrag noch der
 Fassung vom 07.10.2026 entspricht. Danach gehört er wieder dem Editor. Der
 erste Absatz unter `#reihenfolge` trägt den Hannover-Verweis aus
-`template-parts/single-reader.php`. Kontaktweg unverändert aus dem Template,
-kein FAQ-Schema.
+`template-parts/single-reader.php`. Kontaktweg unverändert aus dem Template.
+FAQ-Schema mit drei Fragen wie zuvor, jetzt über die Frage-Überschriften
+(`enable_faq_schema`), weil die aufklappbaren Blöcke der alten Fassung
+entfallen sind.
 
 ## `/design-ist-mehr-als-aesthetik/`
 

@@ -37,7 +37,7 @@
 <li>[hu_begriff slug="cls"]CLS[/hu_begriff]: Verschiebt sich das Layout beim Laden? Gut ist ein Wert von höchstens [hu_markt key="cwv_cls_good"].</li>
 </ul>
 
-<p>Die Grenze gilt als eingehalten, wenn <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">drei von vier Seitenaufrufen</a> sie schaffen, getrennt nach Handy und Desktop.</p>
+<p>Die Grenze gilt als eingehalten, wenn <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">[hu_markt key="cwv_good_share"] Seitenaufrufen</a> sie schaffen, getrennt nach Handy und Desktop.</p>
 
 <p>Im November 2026 hat Google <a href="https://developer.chrome.com/docs/crux/release-notes" target="_blank" rel="noopener">[hu_markt key="cwv_crux_origins"] Websites ausgewertet</a>. [hu_markt key="cwv_crux_good_inp"] hatten einen guten INP, [hu_markt key="cwv_crux_good_cls"] einen guten CLS, aber nur [hu_markt key="cwv_crux_good_lcp"] einen guten LCP. Alle drei Werte zugleich schafften [hu_markt key="cwv_crux_good_all"]. Ist bei Ihnen etwas rot, dann am ehesten der LCP.</p>
 
@@ -47,13 +47,13 @@
 
 <p>Für Websites, die Anfragen statt Bestellungen einsammeln, habe ich keine vergleichbare Studie gefunden. Die Übertragung liegt nahe, bleibt aber eine Annahme: Ihre Kasse ist das Kontaktformular. Und wer über Google zum ersten Mal kommt, kennt Ihre Seite nicht.</p>
 
-<p>Wie groß der Anteil des Tempos ist, zeigt ein <a href="https://doi.org/10.17705/1jais.00044" target="_blank" rel="noopener">Experiment von Galletta und Kollegen (2004)</a> mit [hu_markt key="cwv_galletta_n"] Studierenden und Wartezeiten von [hu_markt key="cwv_galletta_delay"]. Die Wartezeit erklärte nur rund [hu_markt key="cwv_galletta_variance"] der Unterschiede in Leistung, Einstellung und Verhaltensabsicht. Der Rückgang bei Leistung und Verhaltensabsicht flachte ab etwa vier Sekunden ab. Das Experiment ist über zwanzig Jahre alt, die Sekundenwerte sind nicht wörtlich zu nehmen.</p>
+<p>Wie groß der Anteil des Tempos ist, zeigt ein <a href="https://doi.org/10.17705/1jais.00044" target="_blank" rel="noopener">Experiment von Galletta und Kollegen (2004)</a> mit [hu_markt key="cwv_galletta_n"] Studierenden und Wartezeiten von [hu_markt key="cwv_galletta_delay"]. Die Wartezeit erklärte nur rund [hu_markt key="cwv_galletta_variance"] der Unterschiede in Leistung, Einstellung und Verhaltensabsicht. Der Rückgang bei Leistung und Verhaltensabsicht flachte ab etwa [hu_markt key="cwv_galletta_plateau"] ab. Das Experiment ist über zwanzig Jahre alt, die Sekundenwerte sind nicht wörtlich zu nehmen.</p>
 
 <p>Für Ihre Entscheidung heißt das:</p>
 
 <ul class="hu-liste">
 <li>Der Schaden entsteht in den ersten Sekunden. Von zehn auf acht zu kommen rettet wenig. Es zählt, ob die Seite nach wenigen Sekunden nutzbar ist. Googles [hu_markt key="cwv_lcp_good"] für den LCP sind dafür eine brauchbare Marke.</li>
-<li>Tempo ist ein Faktor unter vielen. Für B2B-Websites ist anderes untersucht: In einem <a href="https://doi.org/10.1108/MIP-12-2016-0222" target="_blank" rel="noopener">Experiment von McLean (2017)</a> mit [hu_markt key="cwv_mclean_n"] Teilnehmenden prägten Glaubwürdigkeit und Informationsqualität das Erlebnis auf Websites von Beratungsunternehmen. Bevor Sie Millisekunden kaufen, lesen Sie Ihre wichtigste Seite einmal wie ein Fremder.</li>
+<li>Tempo ist ein Faktor unter vielen. Für B2B-Websites ist anderes untersucht: In einem <a href="https://doi.org/10.1108/MIP-12-2016-0222" target="_blank" rel="noopener">Experiment von McLean (2017)</a> mit [hu_markt key="mclean_2017_n"] Teilnehmenden prägten Glaubwürdigkeit und Informationsqualität das Erlebnis auf Websites von Beratungsunternehmen. Bevor Sie Millisekunden kaufen, lesen Sie Ihre wichtigste Seite einmal wie ein Fremder.</li>
 <li>Nachmessen können Sie den Effekt bei wenigen Anfragen kaum. Bei einer Handvoll im Monat geht ein kleiner Unterschied im Zufall unter. Entscheiden Sie nach Schwellen, nicht nach erhofften Prozenten.</li>
 </ul>
 
@@ -71,14 +71,14 @@
 
 <p>Bei wenigen Besuchern kann der obere Teil fehlen. Google nimmt eine Seite nur in den Datensatz auf, wenn sie genug Besucher hat, und <a href="https://developer.chrome.com/docs/crux/methodology" target="_blank" rel="noopener">nennt die Mindestzahl nicht</a>. Reichen die Daten weder für die Seite noch für die ganze Website, <a href="https://developers.google.com/speed/docs/insights/v5/about" target="_blank" rel="noopener">bleibt der Bereich leer</a>.</p>
 
-<p>Dann bleibt der Labortest, und der schwankt. Laut <a href="https://doi.org/10.18690/978-961-286-516-0.9" target="_blank" rel="noopener">Heričko, Šumak und Brdnik (2021)</a> ist ein einzelner Lauf nicht repräsentativ. Fünf Läufe hintereinander und davon der mittlere Wert verringern die Streuung deutlich. Google <a href="https://developer.chrome.com/docs/lighthouse/performance/performance-scoring" target="_blank" rel="noopener">nennt selbst Gründe</a> wie wechselnde Netzwerkwege und unterschiedliche Geräte. Ein Vorher-nachher-Vergleich aus je einem Lauf beweist nichts.</p>
+<p>Dann bleibt der Labortest, und der schwankt. Laut <a href="https://doi.org/10.18690/978-961-286-516-0.9" target="_blank" rel="noopener">Heričko, Šumak und Brdnik (2021)</a> ist ein einzelner Lauf nicht repräsentativ. [hu_markt key="cwv_hericko_runs"] hintereinander und davon der mittlere Wert verringern die Streuung deutlich. Google <a href="https://developer.chrome.com/docs/lighthouse/performance/performance-scoring" target="_blank" rel="noopener">nennt selbst Gründe</a> wie wechselnde Netzwerkwege und unterschiedliche Geräte. Ein Vorher-nachher-Vergleich aus je einem Lauf beweist nichts.</p>
 
 <p>Selbst gute Werte belegen nicht, dass sich eine Seite schnell anfühlt. <a href="https://doi.org/10.1007/s41233-023-00058-3" target="_blank" rel="noopener">Wehner, Seufert, Schatz und Hoßfeld (2023)</a> ließen Testpersonen nachgestellte Seitenaufrufe bewerten und veränderten dabei gezielt die Core Web Vitals. Die Werte sagten das erlebte Tempo deutlich schlechter vorher als erwartet. Am stärksten zählte weiterhin die Ladezeit. Die Autoren raten außerdem, die Zeit am Cookie-Banner zur Ladezeit zu rechnen. Die Studie entstand, bevor <a href="https://developers.google.com/search/blog/2023/05/introducing-inp" target="_blank" rel="noopener">INP im März 2024</a> zu den Core Web Vitals kam.</p>
 
 <p>Was Sie daraus machen:</p>
 
 <ol class="hu-aufgaben">
-<li>Testen Sie die Seiten, auf die es ankommt: die Seite, auf der Besucher von Google landen, und die Seite mit dem Formular. Fünf Läufe, mittlerer Wert.</li>
+<li>Testen Sie die Seiten, auf die es ankommt: die Seite, auf der Besucher von Google landen, und die Seite mit dem Formular. [hu_markt key="cwv_hericko_runs"], mittlerer Wert.</li>
 <li>Öffnen Sie diese Seiten auf dem eigenen Handy, im Mobilfunknetz, in einem privaten Fenster. Zählen Sie mit, bis Sie den Text lesen können, Banner eingeschlossen. Das ist kein Messwert, aber das, was ein neuer Besucher erlebt.</li>
 <li>Wer es genau wissen will, lässt die drei Werte auf der eigenen Website mitmessen, etwa mit Googles <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web-vitals-Bibliothek</a>. Bei wenigen Besuchern bleibt auch diese Stichprobe klein.</li>
 </ol>

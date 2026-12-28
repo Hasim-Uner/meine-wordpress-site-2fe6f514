@@ -12,6 +12,10 @@
  * Editor seither laesst den Beitrag unberuehrt. Titel und SEO-Titel bleiben;
  * die Meta-Description steht in inc/seo-meta.php.
  *
+ * Das FAQ-Schema bleibt: Die alte Fassung lieferte es ueber <details>, die
+ * neue fuehrt die drei Fragen als Ueberschriften und schaltet dafuer
+ * enable_faq_schema ein (inc/org-schema.php).
+ *
  * Rueckweg: wp_update_post() legt eine Revision an. Die Fassung vom
  * 07.10.2026 laesst sich im Editor unter „Revisionen“ wiederherstellen.
  *
@@ -144,6 +148,12 @@ function hu_maybe_refresh_core_web_vitals_article() : void {
 				'ID'           => $post_id,
 				'post_excerpt' => hu_core_web_vitals_article_excerpt(),
 				'post_content' => $source,
+				// Vor save_post gesetzt: Die bisherige Fassung trug ihr FAQ-Schema ueber
+				// <details>, die neue fuehrt die drei Fragen als Ueberschriften.
+				'meta_input'   => [
+					'enable_faq_schema'  => '1',
+					'_enable_faq_schema' => 'field_enable_faq_schema',
+				],
 			]
 		),
 		true

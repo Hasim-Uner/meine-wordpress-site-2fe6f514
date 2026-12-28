@@ -43,6 +43,9 @@ cwv_check( '' !== $source && str_starts_with( $source, '[hu_kurz]' ), 'Reviewed 
 cwv_check( 1 === substr_count( $source, 'bevor Plugins oder Hosting gewechselt werden.</p>' ), 'Reader anchor paragraph occurs exactly once' );
 cwv_check( ! hu_core_web_vitals_article_is_previous_body( $source, '2026-10-06 22:49:02' ), 'Reviewed body is not mistaken for the previous one' );
 
+preg_match_all( '~<h[2-4][^>]*>([^<]*\?)</h[2-4]>~', $source, $questions );
+cwv_check( 3 === count( $questions[1] ) && 1 === preg_match( '~<h2 id="faq">.*' . preg_quote( $questions[1][0], '~' ) . '~s', $source ), 'Exactly the three FAQ headings end with a question mark' );
+
 preg_match_all( '/\[hu_markt key="([a-z0-9_]+)"\]/', $source, $used );
 cwv_check( [] !== $used[1] && [] === array_diff( array_unique( $used[1] ), array_column( hu_b2b_market_figures(), 'key' ) ), 'Every market figure in the body exists in the canon' );
 
@@ -51,6 +54,7 @@ hu_maybe_refresh_core_web_vitals_article();
 $post = $GLOBALS['cwv_test']['post'];
 cwv_check( $source === $post['post_content'] && hu_core_web_vitals_article_excerpt() === $post['post_excerpt'], 'Known previous body is replaced together with the excerpt' );
 cwv_check( 'Titel' === $post['post_title'], 'Title stays untouched' );
+cwv_check( '1' === ( $post['meta_input']['enable_faq_schema'] ?? '' ) && 'field_enable_faq_schema' === ( $post['meta_input']['_enable_faq_schema'] ?? '' ), 'Heading FAQ schema is switched on before the post is saved' );
 hu_maybe_refresh_core_web_vitals_article();
 cwv_check( 1 === $GLOBALS['cwv_test']['updates'], 'Second request writes nothing' );
 

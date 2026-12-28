@@ -240,7 +240,7 @@ function hu_b2b_market_figures() {
 			'source' => 'Galletta u. a. (2004), doi.org/10.17705/1jais.00044; Zusammenfassung gelesen',
 		],
 		[
-			'key'    => 'cwv_mclean_n',
+			'key'    => 'mclean_2017_n',
 			'value'  => '195',
 			'body'   => 'Teilnehmende hatte das Experiment zum Erlebnis auf Websites von Beratungsunternehmen.',
 			'source' => 'McLean (2017), Investigating the online customer experience – a B2B perspective, Marketing Intelligence & Planning, doi.org/10.1108/MIP-12-2016-0222; Zusammenfassung gelesen',
@@ -262,6 +262,24 @@ function hu_b2b_market_figures() {
 			'value'  => "40\u{00A0}%",
 			'body'   => 'der LCP-Zeit nennt Google als Richtwert je für die Antwort des Servers und für das Laden des Elements.',
 			'source' => 'web.dev, Optimize LCP; abgerufen am 28.12.2026',
+		],
+		[
+			'key'    => 'cwv_good_share',
+			'value'  => 'drei von vier',
+			'body'   => 'Seitenaufrufen müssen einen Grenzwert schaffen, damit er als eingehalten gilt (75. Perzentil), getrennt nach Handy und Desktop.',
+			'source' => 'web.dev, Web Vitals; abgerufen am 28.12.2026',
+		],
+		[
+			'key'    => 'cwv_galletta_plateau',
+			'value'  => 'vier Sekunden',
+			'body'   => 'Wartezeit: Etwa ab diesem Wert flachte der Rückgang bei Leistung und Verhaltensabsicht ab.',
+			'source' => 'Galletta u. a. (2004), doi.org/10.17705/1jais.00044; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'cwv_hericko_runs',
+			'value'  => 'Fünf Läufe',
+			'body'   => 'hintereinander und davon der mittlere Wert verringern die Streuung eines Labortests deutlich.',
+			'source' => 'Heričko, Šumak, Brdnik (2021), doi.org/10.18690/978-961-286-516-0.9; Zusammenfassung gelesen',
 		],
 
 		// KI in der Softwareentwicklung (Fachartikel /agentic-coding/).
