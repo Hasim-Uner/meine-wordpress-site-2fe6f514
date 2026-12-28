@@ -429,6 +429,28 @@ function hu_b2b_market_figures() {
 			'source' => 'Kohavi u. a. (2026), doi.org/10.1145/3770855.3818498; Zusammenfassung gelesen',
 		],
 
+		// Anzeigenmessung (Fachartikel /meta-ads-fuer-b2b/). Stichproben und
+		// Ergebnisse aus den Zusammenfassungen; an beiden Arbeiten haben
+		// Forscher von Meta mitgeschrieben, das steht im Artikel.
+		[
+			'key'    => 'gordon_2026_experiments',
+			'value'  => '2.226',
+			'body'   => 'Experimente auf Meta verglichen die Zuordnung nach dem letzten Klick mit einer Kontrollgruppe ohne Anzeigen.',
+			'source' => 'Gordon, Moakler, Zettelmeyer (2026), doi.org/10.1287/mnsc.2023.01108; Zusammenfassung gelesen, Mitautor von Meta',
+		],
+		[
+			'key'    => 'gordon_2026_disagreement',
+			'value'  => "12 bis 20\u{00A0}%",
+			'body'   => 'der Kampagnen: So oft führte die Zuordnung nach dem letzten Klick zu einer anderen Entscheidung als das Experiment.',
+			'source' => 'Gordon, Moakler, Zettelmeyer (2026), doi.org/10.1287/mnsc.2023.01108; Zusammenfassung gelesen, Mitautor von Meta',
+		],
+		[
+			'key'    => 'wernerfelt_2024_cost_increase',
+			'value'  => "31\u{00A0}%",
+			'body'   => 'höher lägen die Kosten je zusätzlichem Kunden im Median ohne Daten von außerhalb der Plattform; Experiment mit mehr als 70.000 Werbekunden.',
+			'source' => 'Wernerfelt u. a. (2024), NBER Working Paper 32765, doi.org/10.3386/w32765; Zusammenfassung gelesen, Mitautoren von Meta',
+		],
+
 		// KI in der Softwareentwicklung (Fachartikel /agentic-coding/).
 		// Studien und Umfragen mit eigener Methodik; im Artikel steht jede
 		// Zahl neben ihrer Quelle, die Einschraenkungen stehen im Text.

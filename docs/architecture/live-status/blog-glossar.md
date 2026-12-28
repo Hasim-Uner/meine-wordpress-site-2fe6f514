@@ -114,29 +114,20 @@ Seed-Version `2026-10-18-agentic-coding-v1` angelegt
 Kontextbrücke: Projektanfrage mit Fokus `website`, sekundär White-Label;
 Abschluss: Ersteinschätzung, Hooks `blog_agentic_close_*`.
 
-Fassung vom 28.12.2026: Die Studienlage stützt sich zusätzlich auf zehn
-Studien, jede im Satz verlinkt und in einer zweiten Quellenliste
-(`[hu_quellen titel="Studien, …"]`) geführt. Ihre Zahlen stammen aus den
-Zusammenfassungen, nicht aus den Volltexten; das sagt die Notiz „Datenlage“
-im Abschnitt `#tempo`. Neu sind die Zwischenüberschrift mit festem Anker
-`#agenten-messung` und ein neunter Punkt in der Prüfliste.
+Fassung vom 28.12.2026: zusätzlich zehn Studien in einer zweiten Quellenliste
+(Zahlen aus den Zusammenfassungen, siehe Notiz „Datenlage“ unter `#tempo`),
+neuer Anker `#agenten-messung`, neunter Punkt in der Prüfliste.
 
 ## `/core-web-vitals-wachstum-seo-und-roas/`
 
 **`/core-web-vitals-wachstum-seo-und-roas/`** (Dossier `wordpress-performance`):
-„Core Web Vitals in WordPress: messen, einordnen, optimieren“. Seit der
-Fassung vom 28.12.2026 auf den Bausteinen: `[hu_kurz]`, Glossarbegriffe als
-`[hu_begriff]`, Googles Grenzwerte und alle Studienzahlen über `[hu_markt]`
-(Schlüssel `cwv_…` in `inc/canon/market-canon.php`), zwei Quellenlisten.
-Quelle `assets/content/blog/core-web-vitals-wachstum-seo-und-roas.html`;
-`inc/article-core-web-vitals.php` übernimmt sie einmal (Option
-`hu_core_web_vitals_article_version`) und nur, wenn der Beitrag noch der
-Fassung vom 07.10.2026 entspricht. Danach gehört er wieder dem Editor. Der
-erste Absatz unter `#reihenfolge` trägt den Hannover-Verweis aus
-`template-parts/single-reader.php`. Kontaktweg unverändert aus dem Template.
-FAQ-Schema mit drei Fragen wie zuvor, jetzt über die Frage-Überschriften
-(`enable_faq_schema`), weil die aufklappbaren Blöcke der alten Fassung
-entfallen sind.
+„Core Web Vitals in WordPress: messen, einordnen, optimieren“. Seit 28.12.2026
+auf den Bausteinen; Googles Grenzwerte und Studienzahlen über `[hu_markt]`
+(`cwv_…`), zwei Quellenlisten. `inc/article-core-web-vitals.php` übernimmt
+`assets/content/blog/core-web-vitals-wachstum-seo-und-roas.html` einmal
+(Option `hu_core_web_vitals_article_version`), nur solange der Beitrag der
+Fassung vom 07.10.2026 entspricht. Hannover-Verweis unter `#reihenfolge`.
+FAQ-Schema mit drei Fragen über die Frage-Überschriften (`enable_faq_schema`).
 
 ## `/design-ist-mehr-als-aesthetik/`
 
@@ -146,13 +137,23 @@ Geschmack. Es ist Architektur.“ Eigener Kopf und eigenes Stylesheet
 `data-design-essay="v7"`: Der Text stützt sich auf dreizehn Studien, die
 Zeitleiste zur Designgeschichte ist entfallen, die Ablaufgrafik steht über
 der Prüfliste. Das Stylesheet trägt die Regeln der gestrichenen Abschnitte
-noch, weil der Seiten-Cache die alte Fassung nach einem Deploy kurz weiter
-ausliefern kann; sie werden entfernt, sobald die neue Fassung live ist.
-Studienzahlen kommen über `[hu_markt]`,
-Glossarbegriffe über `[hu_begriff]`. `inc/article-design-aesthetics.php`
+noch (Seiten-Cache beim Livegang); der Abbau folgt. Studienzahlen kommen über
+`[hu_markt]`, Glossarbegriffe über `[hu_begriff]`. `inc/article-design-aesthetics.php`
 ersetzt nur den Stand mit Marker `v6`, und den nur, wenn ihn seit der
 Übernahme vom 28.09.2026 niemand gespeichert hat oder sein Text nachweislich
 derselbe ist (Fingerabdruck).
+
+## `/b2b-landingpage-optimieren/` und `/meta-ads-fuer-b2b/`
+
+Fassungen vom 28.12.2026 mit Studien (nur Zusammenfassungen gelesen), deren
+Zahlen über `[hu_markt]` laufen. Einmalige Übernahme, nur solange der Beitrag
+der Vorfassung entspricht (24.11. bzw. 24.12.2026); Titel, Vorspann und
+Suchtexte bleiben. Landingpage: `inc/article-content-hygiene-landingpage.php`
+(Option `hu_landingpage_article_body_version`), jetzt auf den Bausteinen,
+Sprungmarken `#fundament` bis `#faq` unverändert, Hannover-Verweis unter
+`#faq`. Meta Ads: `hu_maybe_refresh_meta_ads_guide()` in
+`inc/article-b2b-campaign-guides.php` (Option `hu_meta_ads_guide_version`);
+die Frage zur Conversions API steht jetzt unter `#messung`.
 
 ## Vier Ratgeber mit Werkzeug
 
