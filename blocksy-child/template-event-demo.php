@@ -538,7 +538,7 @@ get_header();
             <div class="row split">
               <div>
                 <div class="eyebrow" id="hu-ed-envelope"></div>
-                <h2 id="hu-ed-choice-title">Was planen wir für Berlin?</h2>
+                <h2 id="hu-ed-choice-title" tabindex="-1">Was planen wir für Berlin?</h2>
               </div>
               <div class="row" role="group" aria-labelledby="hu-ed-choice-title">
                 <button type="button" id="hu-ed-hold" aria-pressed="false">Pausieren</button>

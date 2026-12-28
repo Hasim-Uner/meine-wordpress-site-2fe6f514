@@ -1547,7 +1547,7 @@
   #hu-event-demo .planning .rowlabel {
     flex-wrap: wrap;
   }
-  #hu-event-demo .planning .allocation-key {
+  #hu-event-demo :is(.planning, .journey) .allocation-key {
     grid-template-columns: 1fr;
   }
   #hu-event-demo .allocation-key span {
@@ -1817,6 +1817,10 @@
   font-size: clamp(1.5rem, 3cqw, 2.25rem);
   text-wrap: balance;
 }
+#hu-event-demo #hu-ed-choice-title {
+  scroll-margin-top: calc(var(--leiste-h) + var(--s2));
+}
+#hu-event-demo #hu-ed-choice-title:focus-visible,
 #hu-event-demo #hu-ed-route-title:focus-visible {
   outline: 2px solid transparent;
   box-shadow: inset 3px 0 var(--red);
@@ -1877,6 +1881,10 @@
 #hu-event-demo [data-stop][aria-current] svg {
   background: var(--red);
   color: var(--papier);
+}
+#hu-event-demo [data-stop='ads'][aria-current] svg {
+  background: var(--marker);
+  color: var(--marker-tinte);
 }
 #hu-event-demo #hu-ed-close-route {
   min-height: 44px;

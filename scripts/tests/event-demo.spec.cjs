@@ -749,3 +749,93 @@ for (const [width, request, target, date, other] of [
     expect(requests).toEqual([]);
   });
 }
+
+for (const width of [320, 1120]) {
+  test('Tischkarte · Werbepause und Rückkehr zur Planung bei ' + width, async ({ page }) => {
+    await openDemo(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const press = (name) => field(name).press('Enter');
+    const ads = page.locator('[data-stop="ads"]');
+    const selection = field('replan').getByRole('radio').nth(2);
+    const checkFocus = async () => {
+      await expect(field('choice-title')).toBeFocused();
+      await expect(field('choice-title')).toBeInViewport({ ratio: 1 });
+    };
+    if (width === 320) {
+      await page.setViewportSize({ width, height: 568 });
+      await page.evaluate(() => {
+        document.documentElement.style.fontSize = '200%';
+      });
+    }
+    const checkCard = async (planned, left) => {
+      await expect(ads).toHaveAttribute('aria-current', 'step');
+      await expect(ads).toContainText('Donnerstag, 8. April');
+      await expect(field('route').locator('.budget-line')).toBeVisible();
+      await expect(field('used')).toHaveText('600 €');
+      await expect(field('planned')).toHaveText(planned);
+      await expect(field('left')).toHaveText(left);
+      await expect(page.locator('.budget-line')).toHaveCount(1);
+      await expect(page.locator('[data-stop="money"]')).toContainText('Keine Rechnung');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    };
+    await page.locator('[data-step="2"]').press('Enter');
+    await field('date').selectOption('Freitag im April');
+    for (const action of ['forward', 'forward', 'decide', 'decide', 'alternative', 'compare', 'plan-ads'])
+      await press(action);
+    await selection.check();
+    await field('proof').check();
+    await field('slots').check();
+    for (const action of ['invest', 'hold', 'resume', 'card']) await press(action);
+    await expect(field('route-title')).toContainText('pausiert');
+    await checkCard('0 €', '900 €');
+    await page.keyboard.press('Escape');
+    await expect(field('card')).toBeFocused();
+    await press('card');
+    await ads.press('Enter');
+    await checkFocus();
+    await expect(page.locator('.allocation .budget-line')).toBeVisible();
+    await expect(selection).toBeChecked();
+    await field('count').press('ArrowRight');
+    await expect(field('hold')).toHaveAttribute('aria-pressed', 'true');
+    await field('proof').uncheck();
+    await press('resume');
+    await press('card');
+    await expect(field('route-note')).toContainText('Einwilligung');
+    await checkCard('0 €', '900 €');
+    await ads.press('Enter');
+    await expect(field('review-title')).toBeFocused();
+    await expect(field('invest')).toBeDisabled();
+    await field('proof').check();
+    await press('invest');
+    await expect(field('brief-note')).toContainText('je 150 €');
+    await press('resume');
+    await press('card');
+    await checkCard('300 €', '600 €');
+    await expect(field('route-note')).toContainText('beiden Anzeigen');
+    await ads.press('Space');
+    await checkFocus();
+    await press('hold');
+    await press('resume');
+    await press('again');
+    await press('card');
+    await expect(ads).toContainText('Budget prüfen');
+    await expect(field('route').locator('.budget-line')).toHaveCount(0);
+  });
+}
+
+test('Werbepause · direkter Einstieg und offene Rechnung', async ({ page }) => {
+  await openDemo(page, 390);
+  const press = (name) => page.locator('#hu-ed-' + name).press('Enter');
+  await page.locator('[data-v="2"]').press('Enter');
+  for (const step of ['hold', 'resume', 'card']) await press(step);
+  await expect(page.locator('[data-stop="ads"]')).toHaveAttribute('aria-current', 'step');
+  await page.locator('[data-stop="inbox"]').press('Enter');
+  for (const step of ['forward', 'forward', 'decide', 'decide', 'online', 'card']) await press(step);
+  await expect(page.locator('[data-stop="ads"]')).toContainText('Pausiert');
+  await expect(page.locator('[data-stop="money"]')).toHaveAttribute('aria-current', 'step');
+  await page.locator('[data-stop="money"]').press('Enter');
+  for (const step of ['bill', 'settle', 'card']) await press(step);
+  await expect(page.locator('[data-stop="ads"]')).toHaveAttribute('aria-current', 'step');
+  await expect(page.locator('#hu-ed-route-title')).toContainText('pausiert');
+  await expect(page.locator('#hu-ed-left')).toHaveText('900 €');
+});

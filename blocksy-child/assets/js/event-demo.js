@@ -525,6 +525,8 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   const route = id('route');
   const card = id('card');
   const stops = all('[data-stop]');
+  // Share the actual bar and labels so both views always show the same budget.
+  const budgetView = [get('.budget-line'), get('.allocation-key')];
   const destinations = {
     start: () => visit(0),
     site: () => visit(1),
@@ -532,19 +534,31 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     order: () => visit(3),
     money: () => visit(4),
     week: showWeek,
-    ads: showPlanning,
+    ads: () => {
+      showPlanning();
+      if (state.decision && !id('invest').disabled) {
+        id('choice-title').focus({ preventScroll: true });
+        id('choice-title').scrollIntoView({ block: 'start' });
+      }
+    },
   };
 
   function showRoute(open) {
     route.hidden = !open;
     card.setAttribute('aria-expanded', open);
     storyText('card-label', open ? 'Überblick schließen' : 'Überblick öffnen');
-    if (!open) return;
+    if (!open) {
+      if (route.contains(budgetView[0])) get('.brief').before(...budgetView);
+      return;
+    }
     const { stage, origin, attempts, owner, acceptedVia, paid, decision, date, channel, drafting } = state;
     const direct = origin === 'Beispiel ab Eingang';
     const booked = Boolean(acceptedVia);
     const due = amount - paid;
-    const free = schedule().rows[0].filter((taken) => !taken).length;
+    const week = schedule();
+    const free = week.rows[0].filter((taken) => !taken).length;
+    const day = advertisingDay(week);
+    const evening = day < 0 ? '' : eveningDate(week, day);
     const sales = {
       new: 'Noch nicht übernommen',
       assigned: owner + ' übernimmt',
@@ -565,9 +579,9 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       week: 'Berlin · ' + free + ' von 4 Abenden frei',
       ads:
         decision === 'invest'
-          ? id('planned').textContent + ' eingeplant'
+          ? id('planned').textContent + ' eingeplant · ' + evening
           : decision === 'hold'
-            ? 'Pausiert'
+            ? 'Pausiert' + (evening ? ' · ' + evening : '')
             : 'Budget prüfen',
     };
     const next = {
@@ -605,16 +619,10 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       settled: [
         'ads',
         'Der Abend ist bezahlt.',
-        decision === 'hold'
-          ? 'Die Werbung pausiert. Im Berlin-Test kannst du die Planung noch einmal prüfen.'
-          : decision === 'invest'
-            ? 'Für den nächsten freien Abend sind ' +
-              id('planned').textContent +
-              ' eingeplant. Unter „Werbung“ findest du beide Anzeigen.'
-            : 'Prüfe vor der nächsten Werberunde, wie viele Abende in Berlin noch frei sind.',
+        'Prüfe vor der nächsten Werberunde, wie viele Abende in Berlin noch frei sind.',
       ],
     };
-    const [target, title, note] = origin
+    let [target, title, note] = origin
       ? next[stage]
       : attempts
         ? [
@@ -633,6 +641,17 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
               'Wie wird aus Interesse ein Auftrag?',
               'Wähle einen Einstieg und begleite die Firma bis zur Zahlung. Jede Zeile führt zur passenden Entscheidung.',
             ];
+    // A pending request, offer or payment takes priority over ad planning.
+    const planningOnly = !origin && !attempts && !drafting && state.step === 0;
+    if (decision && (planningOnly || stage === 'lost' || stage === 'settled')) {
+      const paused = decision === 'hold';
+      target = 'ads';
+      title = paused ? 'Die Werbung pausiert.' : 'Die nächste Runde ist geplant.';
+      note = 'Am ' + evening + ', ist noch Platz. Unter „Werbung“ ' +
+        (paused ? 'kannst du die nächste Runde planen.' : 'findest du die beiden Anzeigen.');
+      if (paused && id('invest').disabled) note = id('action').textContent;
+      id('route-note').after(...budgetView);
+    }
     storyText('route-title', title);
     storyText('route-note', note);
     stops.forEach((button) => {
@@ -755,7 +774,15 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   id('fail').onclick = () => sendExample(true);
   id('back').onclick = () => visit(state.step - 1);
   id('again').onclick = () => {
-    set({ ...startVisit, ...emptyCase, actions: 0, last: 4, calendars: weeks.map(freshWeek), slots: false });
+    set({
+      ...startVisit,
+      ...emptyCase,
+      actions: 0,
+      last: 4,
+      calendars: weeks.map(freshWeek),
+      slots: false,
+      decision: '',
+    });
     get('[data-channel="search"]').focus();
   };
   id('forward').onclick = (event) => {
@@ -1087,14 +1114,18 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     return weekdays[day] + ', ' + (week.start + day) + '. ' + week.month;
   }
 
+  function advertisingDay(week) {
+    if (state.stage === 'lost') return state.adDay ?? week.target;
+    const pending = state.origin && !state.acceptedVia;
+    return week.rows[0].findIndex((taken, index) => !taken && !(pending && index === week.target));
+  }
+
   function renderPlanning(week) {
     const { count, orders, budget, decision, acceptedVia, stage, origin } = state;
     const free = week.rows[0].filter((occupied) => !occupied).length;
     const pending = origin && !acceptedVia && stage !== 'lost';
     const lost = stage === 'lost';
-    const day = lost
-      ? (state.adDay ?? week.target)
-      : week.rows[0].findIndex((taken, index) => !taken && !(pending && index === week.target));
+    const day = advertisingDay(week);
     const cost = orders
       ? (budget / orders).toLocaleString('de-DE', { maximumFractionDigits: 2 }) + ' €'
       : '–';
@@ -1357,15 +1388,10 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       state.adDay = null;
       state.slots = false;
     }
-    // Never carry an earlier budget choice over to a different result or availability.
-    if (
-      ['budget', 'count', 'orders', 'proof', 'slots', 'date', 'origin', 'acceptedVia', 'adDay'].some(
-        (key) => key in patch && patch[key] !== state[key],
-      ) ||
-      berlinChanged ||
-      declineChanged
-    )
-      state.decision = '';
+    // Recheck a commitment after changes. A deliberate pause lasts until a new plan or restart.
+    const planChanged = ['budget', 'count', 'orders', 'proof', 'slots', 'date', 'origin', 'acceptedVia', 'adDay']
+      .some((key) => key in patch && patch[key] !== state[key]);
+    if (state.decision === 'invest' && (planChanged || berlinChanged || declineChanged)) state.decision = '';
     Object.assign(state, patch);
     state.orders = Math.min(state.orders, state.count);
     if (state.slots && schedule().berlinFull) state.slots = false;
@@ -1387,7 +1413,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   id('day').onclick = () => set({ real: false });
   id('real').onclick = () => set({ real: true });
   id('case-restart').onclick = () => {
-    set({ ...emptyCase, ...startVisit });
+    set({ ...emptyCase, ...startVisit, decision: '' });
     id('case-next').focus();
   };
   function toggleExample(i) {
