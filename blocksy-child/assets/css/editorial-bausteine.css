@@ -453,9 +453,12 @@
 		white-space: normal;
 	}
 
+	/* Gestapelt darf die erste Zelle umbrechen: Ein ganzer Satz liefe sonst
+	   einzeilig aus dem Bild. */
 	#article-content .hu-tabelle--stapel td:first-child {
 		padding-bottom: var(--s0);
 		font-size: 1rem;
+		white-space: normal;
 	}
 
 	#article-content .hu-tabelle--ziel td:first-child {

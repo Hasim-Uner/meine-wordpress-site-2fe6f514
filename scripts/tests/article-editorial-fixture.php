@@ -76,17 +76,21 @@ if ( null !== hu_ratgeber( $slug ) ) {
 
 if ( 'b2b-landingpage-optimieren' === $slug ) {
 	require_once get_stylesheet_directory() . '/inc/article-content-hygiene-landingpage.php';
-	$source = file_get_contents( __DIR__ . '/../../docs/briefings/blog-agency-landingpage/landingpage-live-2026-11-01.html' );
+	// Standard ist der Stand vom 01.11.2026: An ihm haengen die Tests fuer .kpi-table und .faq-item.
+	// HU_ARTICLE_BODY=aktuell rendert die Fassung, die das Modul einmalig in den Beitrag uebernimmt.
+	$reviewed = 'aktuell' === getenv( 'HU_ARTICLE_BODY' );
+	$source   = $reviewed ? hu_landingpage_article_source() : file_get_contents( __DIR__ . '/../../docs/briefings/blog-agency-landingpage/landingpage-live-2026-11-01.html' );
 	$GLOBALS['article_test'] = [
-		'title' => 'B2B-Landingpage optimieren: Struktur, Proof und CTA systematisch verbessern',
-		'excerpt' => hu_landingpage_article_reader_excerpt(),
-		'content' => $source,
+		'title' => $reviewed ? 'B2B-Landingpage optimieren: Wo gehen passende Anfragen verloren?' : 'B2B-Landingpage optimieren: Struktur, Proof und CTA systematisch verbessern',
+		'excerpt' => $reviewed ? 'Eine Anzeige verspricht eine Preisauskunft, das Formular verlangt einen Gesprächstermin. An solchen Übergängen zeigt sich, was Sie an Ihrer Landingpage zuerst ändern sollten.' : hu_landingpage_article_reader_excerpt(),
+		'content' => $reviewed ? do_shortcode( $source ) : $source,
 		'image' => true,
 		'image_src' => 'https://hasimuener.de/__article_fixture__/landing-cover.png',
 		'image_width' => 1200,
 		'image_height' => 1200,
 		'served' => false,
-		'scripts' => [ 'leiste', 'nexus-core', 'single-editorial', 'article-reader-toc' ],
+		'bausteine' => $reviewed,
+		'scripts' => $reviewed ? [ 'leiste', 'nexus-core', 'single-editorial', 'article-reader-toc', 'editorial-bausteine' ] : [ 'leiste', 'nexus-core', 'single-editorial', 'article-reader-toc' ],
 	];
 	$GLOBALS['nav_test']['path'] = '/' . $slug . '/';
 	$GLOBALS['nav_test']['post']['categories'] = [ 'cro' ];
