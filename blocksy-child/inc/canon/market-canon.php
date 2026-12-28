@@ -514,7 +514,7 @@ function hu_b2b_market_figures() {
 		[
 			'key'    => 'beknazarova_2026_brands',
 			'value'  => 'acht',
-			'body'   => 'kleine Marken, die nur online direkt verkaufen, stoppten ihre Suchanzeigen auf den eigenen Markennamen; der Umsatz änderte sich bei keiner signifikant.',
+			'body'   => 'kleine Marken, die nur online direkt verkaufen, stoppten ihre Suchanzeigen auf den eigenen Markennamen; die Verkäufe änderten sich bei keiner signifikant.',
 			'source' => 'Beknazarova u. a. (2026), doi.org/10.1016/j.jbusres.2026.116485; Zusammenfassung gelesen, Berichtigung vom Dezember 2026 nicht eingesehen',
 		],
 		[

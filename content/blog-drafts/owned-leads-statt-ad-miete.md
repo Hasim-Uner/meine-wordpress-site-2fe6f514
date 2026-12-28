@@ -15,11 +15,11 @@
 > Hinweise vor Veröffentlichung:
 >
 > 1. Titel, Slug, SEO-Titel und Excerpt bleiben wie live. Alle Überschriften, die Prüftabelle, die Checkliste, die Vertragssätze und die Fragen am Ende sind wörtlich unverändert.
-> 2. Neu sind: Punkt 4 im Kurz-Block, drei Absätze unter „Sind eigene Anfragen günstiger?“ und die zweite Quellenliste.
+> 2. Neu sind: Punkt 4 im Kurz-Block, vier Absätze unter „Sind eigene Anfragen günstiger?“ und die zweite Quellenliste.
 > 3. Von den drei Studien lag jeweils nur die Zusammenfassung (Abstract) vor. Alle drei stammen aus dem Geschäft mit Verbrauchern: eBay, acht kleine Online-Marken, das Autoportal Edmunds.com. Der Text sagt das an der Stelle. Coviello, Gneezy und Goette ist ein Arbeitspapier.
-> 4. Zu Beknazarova und Kollegen gibt es eine Berichtigung vom Dezember 2026, deren Inhalt nicht einsehbar war. Der Artikel nennt nur Aufbau und Richtung der Arbeit, die Quellenliste weist auf die Berichtigung hin.
-> 5. Der Rat, die Anzeigen auf den eigenen Firmennamen versuchsweise zu pausieren, ist neu und folgt aus den Feldversuchen. Eine eigene Messung dazu enthält der Artikel nicht.
-> 6. Ob Anfragen über eigene Wege häufiger zu Aufträgen werden, entscheidet die Forschung nicht: zwei Auswertungen je eines Unternehmens mit entgegengesetztem Ergebnis. Sie stehen nur in der Belegkarte, nicht im Text.
+> 4. Zu Beknazarova und Kollegen gibt es eine Berichtigung vom Dezember 2026, deren Inhalt von hier aus nicht abrufbar war. Der Artikel nennt die Zahl der Marken und Versuche und das Ergebnis laut Zusammenfassung, die Quellenliste verlinkt die Berichtigung.
+> 5. Der Rat, die Anzeigen auf den eigenen Firmennamen versuchsweise zu pausieren, ist neu. Er ist aus Feldversuchen abgeleitet, die aus dem Geschäft mit Verbrauchern stammen und sich nicht einig sind. Der Abgleich über die Search Console ist ein Rat ohne Studie. Eine eigene Messung dazu enthält der Artikel nicht.
+> 6. Ob Anfragen über eigene Wege häufiger zu Aufträgen werden, entscheidet die Forschung nicht: zwei Auswertungen je eines Unternehmens mit entgegengesetztem Ergebnis. Sie stehen nur in der Belegkarte im Pull Request, nicht im Text.
 > 7. Die Studienangaben laufen in der Quelldatei über `[hu_markt]`: `beknazarova_2026_brands`, `beknazarova_2026_experiments`, `coviello_2017_traffic_loss` in `blocksy-child/inc/canon/market-canon.php`.
 > 8. Umsetzung: `hu_refresh_b2b_campaign_guide_body()` in `blocksy-child/inc/article-b2b-campaign-guides.php` übernimmt die Quelldatei einmal (Option `hu_owned_leads_guide_version`) und nur, solange der Beitrag noch der Fassung vom 24.12.2026 entspricht. Im Editor geänderte Beiträge bleiben unberührt. Titel, Vorspann und SEO-Felder bleiben.
 
@@ -34,7 +34,7 @@ Die Kampagne endet oder die Agentur wechselt. Welche Konten, Kontakte und Seiten
 1. Owned Leads sind Anfragen, die über Ihre eigene Website und eigene Kontaktwege kommen. Sie besitzen den Weg dorthin und die Daten danach.
 2. Auch eine bezahlte Kampagne kann auf einen eigenen Weg führen. Entscheidend ist, auf wessen Namen Zielseite, Konten und Kontaktdaten laufen.
 3. Prüfen Sie das vor dem Start oder spätestens vor der Kündigung. Danach hängt vieles vom guten Willen des Dienstleisters ab.
-4. Mit eigenem Konto und eigener Messung können Sie außerdem prüfen, welche Anzeigen Sie überhaupt brauchen. In Feldversuchen brachten Anzeigen auf den eigenen Namen teils keinen messbaren Mehrumsatz.
+4. Mit eigenem Konto und eigener Messung können Sie außerdem prüfen, welche Anzeigen Sie überhaupt brauchen. In Feldversuchen im Geschäft mit Verbrauchern brachten Anzeigen auf den eigenen Namen teils keine messbaren zusätzlichen Verkäufe.
 
 [/hu_kurz]
 
@@ -112,11 +112,13 @@ Eigene Wege sind am Anfang teurer, weil Seite, Messung und Inhalte erst entstehe
 
 Die dritte Frage steht in keinem Kampagnenbericht. In einem PV-Projekt habe ich den Wechsel von eingekauften Portal-Kontakten zu einem eigenen Anfrageweg begleitet. Ausgangslage, Aufbau und Grenzen des Vergleichs zeigt die [Fallstudie](/case-study-solar-leadgenerierung/).
 
-Ein Teil der dritten Frage lässt sich messen: wie viel wegfällt, wenn Anzeigen pausieren. Als eBay seine Suchanzeigen versuchsweise abschaltete, brachten die Anzeigen auf den eigenen Namen keinen messbaren kurzfristigen Nutzen ([Blake, Nosko und Tadelis 2015](https://doi.org/10.3982/ECTA12423)). Bei acht kleinen Marken, die nur online verkaufen, änderte sich der Umsatz ebenfalls nicht messbar, als die Anzeigen auf den eigenen Markennamen pausierten ([Beknazarova und Kollegen 2026](https://doi.org/10.1016/j.jbusres.2026.116485), neun Feldversuche).
+Ein Teil der dritten Frage lässt sich messen: wie viel wegfällt, wenn Anzeigen pausieren. Als eBay seine Suchanzeigen versuchsweise abschaltete, zeigte sich: Die Anzeigen auf den eigenen Namen hatten keinen messbaren kurzfristigen Nutzen gebracht ([Blake, Nosko und Tadelis 2015](https://doi.org/10.3982/ECTA12423)). Bei acht kleinen Marken, die nur online verkaufen, änderten sich die Verkäufe ebenfalls nicht messbar, als die Anzeigen auf den eigenen Markennamen pausierten ([Beknazarova und Kollegen 2026](https://doi.org/10.1016/j.jbusres.2026.116485), insgesamt neun Feldversuche).
 
 Verallgemeinern lässt sich das nicht: Das Autoportal Edmunds.com verlor mehr als die Hälfte seiner bezahlten Besucher, als es die bezahlten Suchtreffer abstellte ([Coviello, Gneezy und Goette 2017](https://doi.org/10.2139/ssrn.3061698), Arbeitspapier). Alle drei Arbeiten stammen aus dem Geschäft mit Verbrauchern.
 
-Welcher Fall Ihrer ist, zeigt nur ein eigener Versuch. Pausieren Sie die Anzeigen auf Ihren Firmennamen für einige Wochen und zählen Sie die Anfragen. Prüfen Sie vorher, ob Wettbewerber auf Ihren Namen bieten, denn dann steht deren Anzeige über Ihrem Eintrag. Der Versuch setzt voraus, dass Konto und Messung Ihnen gehören.
+Welcher Fall auf Sie zutrifft, zeigt nur ein eigener Versuch. Pausieren Sie die Anzeigen auf Ihren Firmennamen für einige Wochen. Sehen Sie in der Search Console nach, ob die unbezahlten Klicks bei Suchen nach Ihrem Namen etwa so stark steigen, wie die bezahlten wegfallen. Die Zahl der Anfragen allein sagt bei wenigen Anfragen im Monat wenig.
+
+Bieten Wettbewerber auf Ihren Namen, steht in der Pause deren Anzeige über Ihrem Eintrag. Dann kann der Versuch Anfragen kosten. Er setzt voraus, dass Konto und Messung Ihnen gehören.
 
 Werbung darf gemietet sein. Der Weg dahinter sollte Ihnen gehören.
 
@@ -147,7 +149,7 @@ Das richtet sich nach Ihrem Vertrag und danach, wer die Daten verarbeitet hat. P
 [hu_quellen titel="Studien, jeweils die Zusammenfassung gelesen, nicht den Volltext"]
 
 1. Blake, T., Nosko, C., Tadelis, S. (2015): Consumer Heterogeneity and Paid Search Effectiveness: A Large-Scale Field Experiment. Econometrica 83(1), 155–174. [doi.org/10.3982/ECTA12423](https://doi.org/10.3982/ECTA12423). Feldversuche bei eBay.
-2. Beknazarova, I., Cohen, J., Driesener, C., Hartnett, N., Bellman, S. (2026): Do brands need search advertising? Journal of Business Research 218, 116485. [doi.org/10.1016/j.jbusres.2026.116485](https://doi.org/10.1016/j.jbusres.2026.116485). Dazu gibt es eine Berichtigung vom Dezember 2026, deren Inhalt ich nicht einsehen konnte.
+2. Beknazarova, I., Cohen, J., Driesener, C., Hartnett, N., Bellman, S. (2026): Do brands need search advertising? Journal of Business Research 218, 116485. [doi.org/10.1016/j.jbusres.2026.116485](https://doi.org/10.1016/j.jbusres.2026.116485). Im Dezember 2026 ist dazu eine Berichtigung erschienen ([doi.org/10.1016/j.jbusres.2026.116685](https://doi.org/10.1016/j.jbusres.2026.116685)). Ihr Inhalt ist hier noch nicht berücksichtigt.
 3. Coviello, L., Gneezy, U., Goette, L. F. (2017): A Large-Scale Field Experiment to Evaluate the Effectiveness of Paid Search Advertising. Arbeitspapier, SSRN. [doi.org/10.2139/ssrn.3061698](https://doi.org/10.2139/ssrn.3061698).
 
 [/hu_quellen]
