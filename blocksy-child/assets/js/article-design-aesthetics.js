@@ -144,7 +144,7 @@
 	/* Reveal only elements that benefit from staged perception. */
 	var revealTargets = Array.prototype.slice.call(
 		essay.querySelectorAll(
-			'.hu-dv, :scope > h2'
+			'.hu-dv, :scope > h2, :scope > .hu-design-essay__questions, :scope > .hu-design-essay__ethics, :scope > .hu-design-essay__future'
 		)
 	);
 

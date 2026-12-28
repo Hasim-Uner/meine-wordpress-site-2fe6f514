@@ -144,8 +144,11 @@ entfallen sind.
 Geschmack. Es ist Architektur.“ Eigener Kopf und eigenes Stylesheet
 (`article-design-aesthetics.css`). Fassung vom 28.12.2026, Marker
 `data-design-essay="v7"`: Der Text stützt sich auf dreizehn Studien, die
-Zeitleiste zur Designgeschichte und ihr CSS sind entfallen, die Ablaufgrafik
-steht über der Prüfliste. Studienzahlen kommen über `[hu_markt]`,
+Zeitleiste zur Designgeschichte ist entfallen, die Ablaufgrafik steht über
+der Prüfliste. Das Stylesheet trägt die Regeln der gestrichenen Abschnitte
+noch, weil der Seiten-Cache die alte Fassung nach einem Deploy kurz weiter
+ausliefern kann; sie werden entfernt, sobald die neue Fassung live ist.
+Studienzahlen kommen über `[hu_markt]`,
 Glossarbegriffe über `[hu_begriff]`. `inc/article-design-aesthetics.php`
 ersetzt nur den Stand mit Marker `v6`, und den nur, wenn ihn seit der
 Übernahme vom 28.09.2026 niemand gespeichert hat oder sein Text nachweislich
