@@ -48,7 +48,10 @@ function hu_ratgeber_registry() : array {
 			'excerpt'         => 'Welche Seiten tragen, welche dürfen weg? So planen Sie den Relaunch, ohne Anfragen und Rankings zu verlieren. Mit Rechner und Checkliste für den Livegang.',
 			'seo_title'       => 'Website-Relaunch planen: SEO, Checkliste & Kosten für B2B',
 			'seo_description' => 'Website-Relaunch ohne Ranking- und Anfrageverlust: URL-Inventar, 301-Weiterleitungen, Rechner und Livegang-Checkliste zum Kopieren. Plus Kosten.',
-			'vorher'          => '343cc7c5fc9a395ab02b1f7d34d9b77240daae76ba7824076799f4e38a5a1898',
+			'vorher'          => [
+				'343cc7c5fc9a395ab02b1f7d34d9b77240daae76ba7824076799f4e38a5a1898',
+				'6d475e745b74fe93748de16b78e51ebfbda9a7f772676cb58e78b0e1410bcf09',
+			],
 		],
 		'wordpress-projekte-auslagern' => [
 			'motiv'           => 'wordpress-projekte-auslagern-passstueck-butter',
@@ -211,7 +214,7 @@ function hu_ratgeber_source( string $slug ) : string {
  * @return void
  */
 function hu_maybe_refresh_ratgeber() : void {
-	$option_key = 'hu_ratgeber_refreshed_2026_12_30';
+	$option_key = 'hu_ratgeber_refreshed_2026_12_31';
 
 	if ( wp_installing() || wp_doing_ajax() || wp_doing_cron() || get_option( $option_key ) ) {
 		return;

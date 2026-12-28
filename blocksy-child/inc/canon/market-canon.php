@@ -486,6 +486,28 @@ function hu_b2b_market_figures() {
 			'source' => 'Hansen, Wänke (2010), doi.org/10.1177/0146167210386238; Zusammenfassung gelesen',
 		],
 
+		// Relaunch und Formulare (Fachartikel /website-relaunch/).
+		// Stichproben und Ergebnisse aus den Zusammenfassungen; keine der Arbeiten
+		// misst Anfragen einer Unternehmenswebsite, das steht im Artikel.
+		[
+			'key'    => 'krijestorac_2021_n',
+			'value'  => '196',
+			'body'   => 'Einkäufer in Unternehmen beantworteten die Befragung zu digitalen Quellen im B2B-Einkauf; Zusammenhänge, kein Experiment.',
+			'source' => 'Krijestorac, Garg, Konana (2021), doi.org/10.1111/poms.13363; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'wilson_2025_pageviews',
+			'value'  => "1,25\u{00A0}%",
+			'body'   => 'höher lagen die stündlichen Seitenaufrufe von Wikipedia im Januar 2023, dem Startmonat der neuen Oberfläche, nach Schätzung der Autoren.',
+			'source' => 'Wilson, Gandharv, Vachuska (2025), doi.org/10.3390/informatics12030097; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'mavletova_2015_studies',
+			'value'  => '14',
+			'body'   => 'Studien mit 39 unabhängigen Stichproben gingen in die Meta-Analyse zu Abbrüchen bei Online-Befragungen am Handy ein.',
+			'source' => 'Mavletova, Couper (2015), doi.org/10.5334/bar.f; Zusammenfassung gelesen',
+		],
+
 		// KI in der Softwareentwicklung (Fachartikel /agentic-coding/).
 		// Studien und Umfragen mit eigener Methodik; im Artikel steht jede
 		// Zahl neben ihrer Quelle, die Einschraenkungen stehen im Text.
