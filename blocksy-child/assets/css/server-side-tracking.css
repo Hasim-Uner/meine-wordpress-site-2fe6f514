@@ -39,6 +39,13 @@
   margin-top: var(--s2);
 }
 
+/* Kleine Notebooks: Überschrift eine Stufe kleiner, damit der erste Knopf ohne
+   Scrollen ganz zu sehen ist. Höhere Fenster behalten den großen Grad. */
+@media (min-width: 1000px) and (max-height: 940px) {
+  .sst-product-page .sst-hero-copy h1 { font-size: min(3.4rem, 4.2vw); }
+  .sst-product-page .sst-hero-copy .ausgang { margin-top: var(--s3); }
+}
+
 .sst-product-page .sst-hero-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -308,16 +308,16 @@ get_header();
 				<p class="gegenstand">GA4 · Google Tag Manager · Consent Mode v2 · Google Ads</p>
 				<h1>Conversion Tracking einrichten lassen. Damit jede gezählte Anfrage stimmt.</h1>
 				<p class="aufriss">Stehen in Google Ads mehr Conversions, als Anfragen in Ihrem Postfach ankommen? Dann optimiert Ihr Budget auf Messfehler. Ich richte Ihr GA4 Tracking Setup für B2B-Websites ein — vom schriftlichen Messplan über saubere Consent-Anbindung bis zur dokumentierten Testfall-Abnahme.</p>
-				<ul class="ga4-hero-facts" aria-label="Eckdaten zum Setup">
-					<li><span>Festpreis</span><strong><?php echo esc_html( $entry['price'] ); ?> netto</strong></li>
-					<li><span>Umsetzung</span><strong><?php echo esc_html( $entry['weeks'] ); ?></strong></li>
-					<li><span>Eigentum</span><strong>Alle Konten bleiben bei Ihnen</strong></li>
-				</ul>
 				<div class="ausgang">
 					<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="cta_tracking_project" data-track-category="lead_gen">Tracking anfragen <span class="pf" aria-hidden="true">→</span></a>
 					<a class="textlink" href="#diagnose" data-track-action="tracking_hero_scope" data-track-category="navigation">Signalfluss &amp; Abnahme ansehen ↓</a>
 				</div>
 				<p class="mono"><?php echo esc_html( $response_label ); ?> · Anfrage ist noch kein Auftrag</p>
+				<ul class="ga4-hero-facts" aria-label="Eckdaten zum Setup">
+					<li><span>Festpreis</span><strong><?php echo esc_html( $entry['price'] ); ?> netto</strong></li>
+					<li><span>Umsetzung</span><strong><?php echo esc_html( $entry['weeks'] ); ?></strong></li>
+					<li><span>Eigentum</span><strong>Alle Konten bleiben bei Ihnen</strong></li>
+				</ul>
 			</div>
 
 			<aside class="tafel tafel--graphit ga4-hero-monitor" aria-label="Interaktiver Signal-Prüfstand und Produktübersicht" data-ga4-monitor="<?php echo esc_attr( (string) wp_json_encode( $hero_scenarios ) ); ?>">

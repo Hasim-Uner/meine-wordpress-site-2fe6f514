@@ -1475,6 +1475,15 @@
   border-top:1px solid var(--haar);
   color:var(--tinte);
 }
+
+/* Kleine Notebooks: Überschrift eine Stufe kleiner, damit der erste Knopf ohne
+   Scrollen ganz zu sehen ist. Höhere Fenster behalten den großen Grad. */
+@media (min-width: 1000px) and (max-height: 1000px) {
+  .anfrage-website .hero h1 { font-size:min(3.1rem, 3.9vw); margin-top:var(--s2); }
+  .anfrage-website .hero .hero-akzent { margin-top:var(--s1); }
+  .anfrage-website .hero .lead { max-width:62ch; margin-top:var(--s2); }
+  .anfrage-website .hero .aktion { margin-top:var(--s3); }
+}
 .anfrage-website .aw-hero-objekt {
   display:grid;
   grid-template-columns:minmax(0,1fr);

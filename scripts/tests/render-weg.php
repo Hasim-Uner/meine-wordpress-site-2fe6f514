@@ -41,4 +41,6 @@ echo '<main id="main" class="doku"><section style="min-height:700px"><h1>Kopf</h
 foreach ( [ 'Eins', 'Zwei', 'Anfrage' ] as $title ) {
 	echo '<section style="min-height:700px"><h2>' . $title . '</h2></section>';
 }
+echo '<section style="min-height:700px"><a class="tun" href="/kontakt/">Anfragen</a> <p><a class="textlink" href="/blog/">Weiter</a> <a class="textlink" href="https://example.org/">Hinaus</a></p>';
+echo '<details><summary>Frage</summary><p>Antwort</p></details><form><input aria-label="Name"></form></section>';
 echo '</main></body></html>';

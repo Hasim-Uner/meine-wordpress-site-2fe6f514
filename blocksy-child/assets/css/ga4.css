@@ -76,6 +76,13 @@ html.ga4-motion-ready .ga4-page .ga4-reveal:not(.is-visible) .ga4-kpi-bar i {
   line-height: 1.05;
 }
 
+/* Kleine Notebooks: Überschrift eine Stufe kleiner, damit der erste Knopf ohne
+   Scrollen ganz zu sehen ist. Höhere Fenster behalten den großen Grad. */
+@media (min-width: 1000px) and (max-height: 940px) {
+  .ga4-page .ga4-product-hero h1 { font-size: min(3.4rem, 4.2vw); }
+  .ga4-page .ga4-product-hero .ausgang { margin-top: var(--s3); }
+}
+
 .ga4-page .ga4-hero-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -156,3 +156,62 @@
     100% { transform: scaleX(1); transform-origin: left; }
   }
 }
+
+/* ══ 4 Begleiter ══════════════════════════════════════════════
+   Ring zum Mauszeiger (begleiter.js). Der Systemzeiger bleibt. Farbe und
+   Grund liest das Skript von der Flaeche darunter. */
+
+.begleiter {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  contain: layout style;
+  color: var(--b-farbe, var(--stempel));
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-norm) var(--ease-weich), color var(--t-norm) var(--ease-weich), background-color var(--t-norm) var(--ease-weich);
+}
+.begleiter::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 50%;
+  margin: -70px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--marker) 24%, transparent), transparent);
+  transition: opacity var(--t-norm) var(--ease-weich);
+}
+.begleiter i {
+  position: absolute;
+  inset: -1px;
+  border: 1.5px solid currentColor;
+  border-radius: inherit;
+  opacity: 0;
+}
+.begleiter svg { opacity: 0; scale: 0.4; transition: opacity var(--t-mikro) var(--ease-weich), scale var(--t-norm) var(--ease-aus), rotate var(--t-norm) var(--ease-aus); }
+.begleiter__kreuz { display: none; }
+
+.begleiter.ist-da { opacity: 0.55; }
+.begleiter.ist-da[data-art="knopf"] { opacity: 1; }
+.begleiter.ist-da:is([data-art="aus"], [data-art="linie"]) { opacity: 0; }
+.begleiter[data-art="knopf"]::before { opacity: 0; }
+
+.begleiter.ist-da:is([data-art="weiter"], [data-art="hinaus"], [data-art="runter"], [data-art="hoch"], [data-art="auf"], [data-art="zu"]) { opacity: 1; background: var(--b-grund, var(--papier)); }
+.begleiter:is([data-art="weiter"], [data-art="hinaus"], [data-art="runter"], [data-art="hoch"], [data-art="auf"], [data-art="zu"]) svg { opacity: 1; scale: 1; }
+.begleiter[data-art="hinaus"] svg { rotate: -45deg; }
+.begleiter[data-art="runter"] svg { rotate: 90deg; }
+.begleiter[data-art="hoch"] svg { rotate: -90deg; }
+.begleiter[data-art="zu"] svg { rotate: 45deg; }
+.begleiter:is([data-art="auf"], [data-art="zu"]) .begleiter__pfeil { display: none; }
+.begleiter:is([data-art="auf"], [data-art="zu"]) .begleiter__kreuz { display: block; }
+
+.begleiter.ist-klick i { animation: begleiter-klick 0.5s var(--ease-aus); }
+@keyframes begleiter-klick { from { opacity: 0.9; } to { opacity: 0; transform: scale(1.5); } }
+.begleiter[data-art="knopf"].ist-klick i { animation-name: begleiter-knopf; }
+@keyframes begleiter-knopf { from { opacity: 0.9; } to { opacity: 0; transform: scale(1.06, 1.3); } }
+
+@media print { .begleiter { display: none; } }

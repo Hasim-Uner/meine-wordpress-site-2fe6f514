@@ -38,6 +38,8 @@
   let schwung = 0;                              // Drehgeschwindigkeit, klingt ab
   const zug = BAUCH.map(() => ({ lage: 0, tempo: 0 }));
   let front = ruhig ? 9 : 0;                    // wie weit die Strecke gezeichnet ist
+  let zeiger = null;                            // Ort der Maus in Stationen
+  let glut = 1;                                 // Staerke des Lichts
   let licht = null;                             // Ort des laufenden Lichts in Stationen
   let start = 0;
   let zuletzt = 0;
@@ -104,7 +106,7 @@
       const da = klemme((front - s) / .12, 0, 1);
       const kopf = front < ende + .2 ? Math.exp(-(((s - front + .15) / .22) ** 2)) : 0;
       const grund = hell(s) ? staerke(s) : staerke(s) * .34;
-      v.addColorStop(s / ende, 'rgba(' + farbe + ',' + klemme(da * (grund + .75 * Math.max(nah, kopf)), 0, 1).toFixed(3) + ')');
+      v.addColorStop(s / ende, 'rgba(' + farbe + ',' + klemme(da * (grund + .75 * Math.max(nah * glut, kopf)), 0, 1).toFixed(3) + ')');
     }
     return v;
   }
@@ -112,12 +114,14 @@
   function leuchten(s, y) {
     const x = xVon(s);
     const r = weite * 1.7;
+    stift.globalAlpha = licht === null ? 1 : glut;
     const g = stift.createRadialGradient(x, y, 0, x, y, r);
     g.addColorStop(0, 'rgba(' + schein + ',.5)');
     g.addColorStop(.35, 'rgba(' + schein + ',.16)');
     g.addColorStop(1, 'rgba(' + schein + ',0)');
     stift.fillStyle = g;
     stift.fillRect(x - r, y - r, 2 * r, 2 * r);
+    stift.globalAlpha = 1;
   }
 
   function malen() {
@@ -200,9 +204,22 @@
         start = 0;
         front = 9;
         licht = null;
+        glut = 0;
         plan.dispatchEvent(new CustomEvent('weg:da', { bubbles: true }));
       }
       laeuft = true;
+    }
+
+    if (!start) {
+      if (zeiger !== null) {
+        licht = licht === null ? zeiger : licht + (zeiger - licht) * (1 - Math.exp(-12 * dt));
+        glut = Math.min(1, glut + 5 * dt);
+        if (glut < 1 || Math.abs(zeiger - licht) > .004) laeuft = true;
+      } else if (licht !== null) {
+        glut -= 2.5 * dt;
+        if (glut <= 0) { glut = 0; licht = null; }
+        laeuft = true;
+      }
     }
 
     drehung += schwung * dt;
@@ -247,8 +264,13 @@
       los();
     }
     letzte = { x, y };
+    if (e.pointerType === 'mouse') {
+      const n = klemme(orte.findLastIndex(o => o <= x), 0, orte.length - 2);
+      zeiger = klemme(n + (x - orte[n]) / (orte[n + 1] - orte[n]), 0, orte.length - 1);
+      los();
+    }
   }, { passive: true });
-  plan.addEventListener('pointerleave', () => { letzte = null; });
+  plan.addEventListener('pointerleave', () => { letzte = zeiger = null; los(); });
   plan.addEventListener('pointerdown', e => {
     const x = e.clientX - gleis.getBoundingClientRect().left;
     schlag(orte.findLastIndex(o => o <= x), 260);
