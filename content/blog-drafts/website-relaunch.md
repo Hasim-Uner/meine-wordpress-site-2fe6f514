@@ -15,12 +15,12 @@
 > Hinweise vor Veröffentlichung:
 >
 > 1. Titel, Slug, SEO-Titel, Meta-Description und Excerpt bleiben wie live (`blocksy-child/inc/ratgeber.php`). Alle H2 und H3 sind wörtlich unverändert, ebenso die sechs Aufgaben, die Tabellen, der Rechner `[hu_werkzeug id="relaunch"]`, der Fall, die Prüfliste, die häufigen Fragen und der Abschluss.
-> 2. Neu sind: Punkt 2 im Kurz-Block, ein Absatz nach der Gartner-Zahl, drei Absätze unter „Relaunch-Ziele“ (Datenlage; Wikipedia-Auswertung; das Fünftel als Rechenbeispiel), Hebel 3 mit einem Absatz nach der Liste, ein Satz zum Vorjahresvergleich in der Nachkontrolle und die zweite Quellenliste.
-> 3. Gestrichen sind „Ihre einzige Stimme“ und der Satz, ein Formular in mehreren Schritten könne mehr fragen und wirke trotzdem leichter. Die Forschung zu Online-Befragungen stützt ihn nicht.
-> 4. Von den vier Studien lag jeweils nur die Zusammenfassung (Abstract) vor. Keine untersucht den Relaunch einer kleinen B2B-Website: Krijestorac und Kollegen befragten Einkäufer in Unternehmen, Wilson und Kollegen werteten Wikipedia aus, Mavletova und Couper Online-Befragungen in Panels. Der Text sagt das an der jeweiligen Stelle.
+> 2. Neu sind: Punkt 2 im Kurz-Block, ein Absatz nach der Gartner-Quellennotiz, drei Absätze unter „Relaunch-Ziele“ (Datenlage; Wikipedia-Auswertung; das Fünftel als Rechenbeispiel), Hebel 3 mit einem Absatz nach der Liste, ein Satz zum Vorjahresvergleich in der Nachkontrolle und die zweite Quellenliste.
+> 3. Im Gartner-Absatz steht jetzt „Laut dem Marktforschungshaus Gartner“, „trifft er ohne Sie“ und „Ihre Stimme“ statt „Ihre einzige Stimme“. Gestrichen ist der Satz, ein Formular in mehreren Schritten könne mehr fragen und wirke trotzdem leichter. Die Forschung zu Online-Befragungen stützt ihn nicht.
+> 4. Von den vier Studien lag jeweils nur die Zusammenfassung (Abstract) vor. Keine untersucht den Relaunch einer kleinen B2B-Website: Krijestorac und Kollegen befragten Einkäufer in Unternehmen, Wilson und Kollegen werteten Wikipedia aus, Kohavi und Kollegen prüften Gestaltungsmuster in großen Online-Experimenten nach, gemessen an Klicks und Warenkörben, Mavletova und Couper werteten Online-Befragungen in Panels aus. Der Text sagt das an der jeweiligen Stelle.
 > 5. Die Gartner-Zahl stammt von einem Marktforschungshaus und ist keine begutachtete Studie. Sie bleibt, im Satz so benannt.
-> 6. Die Studienzahlen laufen über `[hu_markt]`: `krijestorac_2021_n`, `wilson_2025_pageviews`, `mavletova_2015_studies` (neu) sowie `kohavi_2026_patterns` und `kohavi_2026_experiments` (schon im Kanon).
-> 7. Der Satz zum Vorjahresvergleich ist ein Rat ohne Studie. Eine neue eigene Messung enthält der Artikel nicht. Der Fall und alle Erfahrungssätze sind unverändert.
+> 6. Die Studienzahlen laufen über `[hu_markt]`: `krijestorac_2021_n`, `wilson_2025_pageviews`, `mavletova_2015_studies` (neu) sowie `kohavi_2026_patterns`, `kohavi_2026_experiments` und `kohavi_2026_median_users` (schon im Kanon).
+> 7. Der Satz zum Vorjahresvergleich ist ein Rat ohne Studie. Die Aussagen zur Datenlage („kaum gemessen“, „die ich gefunden habe“) beschreiben die Recherche zu diesem Beitrag, nicht die gesamte Forschung. Eine neue eigene Messung enthält der Artikel nicht. Der Fall und alle Erfahrungssätze sind unverändert.
 > 8. Umsetzung: `hu_maybe_refresh_ratgeber()` übernimmt die Quelldatei einmal und nur, solange der Beitrag noch der Fassung vom 24.12.2026 entspricht (Fingerabdruck in `vorher`). Im Editor geänderte Beiträge bleiben unberührt.
 
 # Website-Relaunch im B2B: Planung, SEO-Absicherung und Checkliste
@@ -32,7 +32,7 @@ Welche Seiten tragen, welche dürfen weg? So planen Sie den Relaunch, ohne Anfra
 [hu_kurz]
 
 1. Eine B2B-Website ist ein Verkaufsgespräch, das ohne Sie stattfindet. Sie kann nicht nachfragen, also muss sie die Fragen kennen.
-2. Dass ein neues Aussehen allein mehr Anfragen bringt, ist nicht belegt. Besser wird die Website, wenn an den Übergängen vom Suchbegriff bis zum Rückruf mehr der richtigen Besucher weiterkommen. Den heutigen Wert und das Ziel legen Sie vor dem Relaunch fest.
+2. Dass ein neues Aussehen allein mehr Anfragen bringt, habe ich in der Forschung nicht belegt gefunden. Besser wird die Website, wenn an den Übergängen vom Suchbegriff bis zum Rückruf mehr der richtigen Besucher weiterkommen. Den heutigen Wert und das Ziel legen Sie vor dem Relaunch fest.
 3. Die Pflicht kommt dazu: Was heute Anfragen bringt, zieht mit allen Messpunkten um. Sonst ist die neue Website schöner und trotzdem schlechter.
 
 [/hu_kurz]
@@ -41,13 +41,13 @@ Welche Seiten tragen, welche dürfen weg? So planen Sie den Relaunch, ohne Anfra
 
 Eine B2B-Website ist ein Verkaufsgespräch, das stattfindet, bevor Sie davon wissen. Ein Einkäufer, eine Geschäftsführerin oder ein Techniker prüft dort, ob Ihr Unternehmen das Problem versteht, ob es liefern kann und ob sich ein Anruf lohnt. Laut dem Marktforschungshaus Gartner entfallen nur 17 % des gesamten Kaufprozesses im B2B auf Gespräche mit Vertriebsleuten. Prüft ein Käufer mehrere Anbieter, teilt sich diese Zeit auf alle auf. Den größeren Teil der Entscheidung trifft er ohne Sie, und die Website ist in dieser Zeit Ihre Stimme.
 
-Seine einzige Quelle ist sie nicht. In einer Befragung von 196 Einkäufern in Unternehmen achteten diejenigen, die sich stärker auf digitale Quellen stützen, zugleich stärker auf bekannte Marken und auf die Meinung von Fachkollegen ([Krijestorac, Garg und Konana 2021](https://doi.org/10.1111/poms.13363)). Ein kleiner Anbieter ist selten eine bekannte Marke. Machen Sie es deshalb leicht, andere nach Ihnen zu fragen: Nennen Sie Referenzen mit Namen, Aufgabe und Ergebnis.
-
 [hu_notiz label="Quelle"]
 
 Gartner, *5 Ways the Shift in B2B Buying Will Reconfigure B2B Selling*, 2020, aktualisiert 2022.
 
 [/hu_notiz]
+
+Seine einzige Quelle ist sie nicht. In einer Befragung von 196 Einkäufern in Unternehmen achteten nach eigener Auskunft diejenigen, die sich stärker auf digitale Quellen wie Blogs, soziale Medien und Foren stützten, zugleich stärker auf bekannte Marken und auf die Meinung von Fachkollegen ([Krijestorac, Garg und Konana 2021](https://doi.org/10.1111/poms.13363)). Ein kleiner Anbieter ist selten eine bekannte Marke. Machen Sie es deshalb leicht, andere nach Ihnen zu fragen: Nennen Sie Referenzen mit Namen, Aufgabe und Ergebnis.
 
 ### Ein Gespräch ohne Rückfrage
 
@@ -100,9 +100,11 @@ Schöner, moderner, schneller: Das sind Mittel. Ob sie etwas bewirken, zeigt sic
 
 Wie viel eine Neugestaltung allein bewegt, ist kaum gemessen. Die Recherche zu diesem Beitrag fand fast nur Versuche, in denen wenige Personen einen Entwurf auf Bedienbarkeit prüften, nicht auf Anfragen.
 
-Die umfangreichste Auswertung im laufenden Betrieb betrifft Wikipedia. Nach der größten Umgestaltung der Oberfläche seit über zehn Jahren lagen die Seitenaufrufe im Startmonat nach Schätzung der Autoren um 1,25 % höher, beim Start selbst brachen sie einmalig ein ([Wilson, Gandharv und Vachuska 2025](https://doi.org/10.3390/informatics12030097)). Wikipedia verkauft nichts, auf Ihre Website übertragen lässt sich die Zahl nicht. Sie zeigt aber, wie klein die Wirkung eines neuen Aussehens selbst bei einem großen Umbau ausfallen kann. Was Ihr Relaunch bringt, lesen Sie an Ihren eigenen Übergängen ab.
+Die umfangreichste Auswertung im laufenden Betrieb, die ich gefunden habe, betrifft Wikipedia. Nach der größten Umgestaltung der Oberfläche seit über zehn Jahren lagen die Seitenaufrufe im Startmonat nach Schätzung der Autoren um 1,25 % höher, beim Start selbst brachen sie einmalig ein ([Wilson, Gandharv und Vachuska 2025](https://doi.org/10.3390/informatics12030097)). Wikipedia verkauft nichts, auf Ihre Website übertragen lässt sich die Zahl nicht. Sie zeigt aber, wie wenig sich die Seitenaufrufe selbst nach einem großen Umbau bewegen können. Was Ihr Relaunch bringt, lesen Sie an Ihren eigenen Übergängen ab.
 
-Kleine Verbesserungen multiplizieren sich dabei. Wer an vier Übergängen jeweils ein Fünftel mehr Besucher weiterbringt und den Rest der Kette hält, hat am Ende mehr als doppelt so viele Anfragen. Kein einzelner Eingriff muss dafür spektakulär sein. Das Fünftel ist ein Rechenbeispiel. Als [Kohavi und Kollegen (2026)](https://doi.org/10.1145/3770855.3818498) vier Gestaltungsmuster nachprüften, für die große Steigerungen berichtet worden waren, fielen die Effekte in allen acht Experimenten deutlich kleiner aus. Verspricht Ihnen ein Angebot eine bestimmte Steigerung durch eine einzelne Änderung, fragen Sie, wo sie gemessen wurde.
+Kleine Verbesserungen multiplizieren sich dabei. Wer an vier Übergängen jeweils ein Fünftel mehr Besucher weiterbringt und den Rest der Kette hält, hat am Ende mehr als doppelt so viele Anfragen. Kein einzelner Eingriff muss dafür spektakulär sein.
+
+Das Fünftel ist ein Rechenbeispiel, keine Erfahrungszahl. Als [Kohavi und Kollegen (2026)](https://doi.org/10.1145/3770855.3818498) vier Gestaltungsmuster nachprüften, für die große Steigerungen berichtet worden waren, fielen die Effekte in allen acht Experimenten deutlich kleiner aus. Die Experimente hatten im Median 2,4 Millionen Nutzer und maßen Klicks und Warenkörbe, keine Anfragen. Mit den Besucherzahlen einer kleinen B2B-Website lässt sich so etwas nicht nachmessen. Verspricht Ihnen ein Angebot eine bestimmte Steigerung durch eine einzelne Änderung, fragen Sie deshalb, wo sie gemessen wurde.
 
 Trägt die Website im Kern und verliert nur an einer Stelle, ist oft keine neue Website nötig, sondern eine [Conversion-Optimierung der Anfragestrecke](/conversion-optimierung/).
 
@@ -133,11 +135,11 @@ Die größten Hebel liegen selten dort, wo ein Relaunch meistens anfängt, bei S
 
 1. **Antworten statt Behauptungen** „Innovativ“, „kundenorientiert“ und „Qualität“ beantworten keine Frage. Ein Preisrahmen, ein beschriebener Ablauf und ein Satz dazu, für wen Sie nicht die Richtigen sind, beantworten drei.
 2. **Belege, die man prüfen kann** Ein Fallbeispiel mit Ausgangslage, Vorgehen und Ergebnis wiegt mehr als zehn Logos. Am meisten wiegt, was der Besucher selbst nachprüfen kann.
-3. **Ein Formular, das sortiert** Wenige Fragen, die entscheidenden zuerst. Ob sie auf einer Seite stehen oder in mehreren Schritten, ist zweitrangig.
+3. **Ein Formular, das sortiert** Wenige Fragen, die entscheidenden zuerst. Ob sie auf einer Seite stehen oder in mehreren Schritten, ist vermutlich weniger wichtig als ihre Zahl.
 4. **Geschwindigkeit** Eine langsame Seite ist ein unhöflicher Gesprächspartner. Jede Sekunde Warten ist eine Gelegenheit zu gehen, besonders unterwegs am Handy.
 5. **Ein Rückkanal, der die richtigen Anfragen meldet** Wer Anzeigen schaltet, sollte dem Werbesystem vor allem die Anfragen als Erfolg melden, aus denen etwas wird. Dann lernt es, mehr von den Richtigen zu bringen.
 
-Zum Formular gibt es Zahlen, allerdings aus Online-Befragungen am Handy und nicht aus Anfrageformularen. Eine Auswertung von 14 Studien fand weniger Abbrüche bei kürzeren und einfacher gebauten Fragebögen. Dass es einen Unterschied macht, ob die Fragen auf einer Seite stehen oder auf mehrere verteilt sind, fanden die Autoren nicht ([Mavletova und Couper 2015](https://doi.org/10.5334/bar.f)). Streichen Sie also zuerst Fragen. Mehrere Schritte sind sinnvoll, wenn die nächste Frage von der vorigen Antwort abhängt.
+Zum Formular gibt es Befunde, allerdings aus Online-Befragungen am Handy und nicht aus Anfrageformularen. Eine Auswertung von 14 Studien fand weniger Abbrüche bei kürzeren und einfacher gebauten Fragebögen. Dass es einen Unterschied macht, ob die Fragen auf einer Seite stehen oder auf mehrere verteilt sind, fanden die Autoren nicht ([Mavletova und Couper 2015](https://doi.org/10.5334/bar.f)). Streichen Sie also zuerst die Fragen, deren Antwort an Ihrer ersten Rückmeldung nichts ändert. Mehrere Schritte sind sinnvoll, wenn die nächste Frage von der vorigen Antwort abhängt.
 
 [hu_fall id="pv-anfragesystem"]
 
@@ -270,7 +272,7 @@ Für das vollständige Inventar gibt es den Übernahme-Check für
 
 1. Krijestorac, H., Garg, R., Konana, P. (2021): Decisions Under the Illusion of Objectivity: Digital Embeddedness and B2B Purchasing. Production and Operations Management 30(7), 2232–2251. [doi.org/10.1111/poms.13363](https://doi.org/10.1111/poms.13363). Befragung, kein Experiment.
 2. Wilson, T., Gandharv, P., Vachuska, K. (2025): The Impact of the 2023 Wikipedia Redesign on User Experience. Informatics 12(3), 97. [doi.org/10.3390/informatics12030097](https://doi.org/10.3390/informatics12030097). Vergleich vor und nach dem Start, keine Unternehmenswebsite.
-3. Kohavi, R., Linowski, J., Vermeer, L., Andreev, A., Dodin, M., Furuseth, J. (2026): Trustworthy A/B Patterns and the Winner’s Curse: Lessons from Eight Large-Scale Replications. Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining, 7533–7544. [doi.org/10.1145/3770855.3818498](https://doi.org/10.1145/3770855.3818498).
-4. Mavletova, A., Couper, M. P. (2015): A Meta-Analysis of Breakoff Rates in Mobile Web Surveys. In: Mobile Research Methods: Opportunities and challenges of mobile research methodologies. Ubiquity Press. [doi.org/10.5334/bar.f](https://doi.org/10.5334/bar.f). Online-Befragungen in Panels, keine Anfrageformulare.
+3. Kohavi, R., Linowski, J., Vermeer, L., Andreev, A., Dodin, M., Furuseth, J. (2026): Trustworthy A/B Patterns and the Winner’s Curse: Lessons from Eight Large-Scale Replications. Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining, 7533–7544. [doi.org/10.1145/3770855.3818498](https://doi.org/10.1145/3770855.3818498). Große Online-Experimente, gemessen an Klicks und Warenkörben, keine Anfrageformulare.
+4. Mavletova, A., Couper, M. P. (2015): A Meta-Analysis of Breakoff Rates in Mobile Web Surveys. In: Mobile Research Methods: Opportunities and challenges of mobile research methodologies. Ubiquity Press, S. 81–98. [doi.org/10.5334/bar.f](https://doi.org/10.5334/bar.f). Online-Befragungen in Panels, keine Anfrageformulare.
 
 [/hu_quellen]
