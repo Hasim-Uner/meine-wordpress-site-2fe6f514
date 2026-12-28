@@ -451,6 +451,41 @@ function hu_b2b_market_figures() {
 			'source' => 'Wernerfelt u. a. (2024), NBER Working Paper 32765, doi.org/10.3386/w32765; Zusammenfassung gelesen, Mitautoren von Meta',
 		],
 
+		// Suche und konkrete Sprache (Fachartikel /wordpress-seo-keine-anfragen/).
+		// Stichproben und Ergebnisse aus den Zusammenfassungen; keine der Arbeiten
+		// untersucht Websites kleiner B2B-Anbieter, der Artikel nennt je Stelle,
+		// was gemessen wurde.
+		[
+			'key'    => 'kim_2022_keywords',
+			'value'  => '9.355',
+			'body'   => 'Suchbegriffe aus den Suchanzeigen eines Kfz-Versicherers in Südkorea gingen in die Auswertung ein.',
+			'source' => 'Kim, Kang (2022), doi.org/10.1080/02650487.2021.1988392; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'rothschild_2025_gain',
+			'value'  => "8 bis 15\u{00A0}Prozentpunkte",
+			'body'   => 'treffsicherer ließ sich die Kaufabsicht einschätzen, wenn statt der einzelnen Suchanfrage etwa fünf Tage Suchverlauf eingingen; Bing-Suchen in den USA, 2021.',
+			'source' => 'Rothschild u. a. (2025), doi.org/10.3389/fcomm.2025.1560141; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'humphreys_2021_studies',
+			'value'  => 'sechs',
+			'body'   => 'Teilstudien einer Arbeit stützen, dass Verbraucher eher auf Suchergebnisse und Anzeigen klicken, deren Sprache so konkret ist wie ihre Suchanfrage.',
+			'source' => 'Humphreys, Isaac, Wang (2021), doi.org/10.1177/0022243720940693; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'humphreys_2021_impressions',
+			'value'  => '128.000',
+			'body'   => 'Anzeigeneinblendungen umfasste der Feldversuch mindestens.',
+			'source' => 'Humphreys, Isaac, Wang (2021), doi.org/10.1177/0022243720940693; Zusammenfassung gelesen',
+		],
+		[
+			'key'    => 'hansen_2010_experiments',
+			'value'  => 'vier',
+			'body'   => 'Experimente zur Wirkung konkreter Sprache auf das Wahrheitsurteil; Versuchspersonen, keine Einkäufer.',
+			'source' => 'Hansen, Wänke (2010), doi.org/10.1177/0146167210386238; Zusammenfassung gelesen',
+		],
+
 		// KI in der Softwareentwicklung (Fachartikel /agentic-coding/).
 		// Studien und Umfragen mit eigener Methodik; im Artikel steht jede
 		// Zahl neben ihrer Quelle, die Einschraenkungen stehen im Text.

@@ -69,6 +69,7 @@ function hu_ratgeber_registry() : array {
 			'vorher'          => [
 				'211216796dbd70712073c6658040854a2ac944517e0cee9686a2ba104a08c230',
 				'd76aa43536e7ce97bcbae96e08d5b733a3d000cf4becc5de2264973d3adf1855',
+				'a498cbefbd877144f99f5cabea2d05db345873beafc3b4d826943c1466f0176c',
 			],
 		],
 	];
@@ -210,7 +211,7 @@ function hu_ratgeber_source( string $slug ) : string {
  * @return void
  */
 function hu_maybe_refresh_ratgeber() : void {
-	$option_key = 'hu_ratgeber_refreshed_2026_12_29';
+	$option_key = 'hu_ratgeber_refreshed_2026_12_30';
 
 	if ( wp_installing() || wp_doing_ajax() || wp_doing_cron() || get_option( $option_key ) ) {
 		return;
@@ -220,12 +221,24 @@ function hu_maybe_refresh_ratgeber() : void {
 		$post_id = hu_article_content_hygiene_find_post_id( $slug );
 		$content = hu_ratgeber_source( $slug );
 
-		if ( $post_id <= 0 || '' === $content ) {
+		if ( '' === $content ) {
+			// Quelle fehlt oder ist unvollstaendig, etwa mitten in einem Deploy:
+			// nichts festschreiben, die naechste Anfrage prueft neu.
+			return;
+		}
+		if ( $post_id <= 0 ) {
 			continue;
 		}
 
+		$reviewed = hu_ratgeber_fingerprint( $content );
+		if ( in_array( $reviewed, (array) $ratgeber['vorher'], true ) ) {
+			// Waehrend eines Deploys kann neues PHP kurz auf die alte Quelldatei
+			// treffen. Dann nichts festschreiben, die naechste Anfrage prueft neu.
+			return;
+		}
+
 		$stored = hu_ratgeber_fingerprint( (string) get_post_field( 'post_content', $post_id, 'raw' ) );
-		if ( $stored === hu_ratgeber_fingerprint( $content ) ) {
+		if ( $stored === $reviewed ) {
 			continue;
 		}
 		if ( ! in_array( $stored, (array) $ratgeber['vorher'], true ) ) {
