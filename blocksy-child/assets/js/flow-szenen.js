@@ -18,7 +18,7 @@
   const szenen = new Map();
 
   function neueSzene(los) {
-    const s = { teile: [], danach: [], los };
+    const s = { teile: [], danach: [], enden: [], los };
     s.bewege = (el, bilder, ab, dauer, easing = AUS, mehr = {}) => {
       if (!el) return null;
       const a = el.animate(bilder, { delay: ab, duration: dauer, easing, fill: 'backwards', ...mehr });
@@ -75,7 +75,16 @@
     s.los = s.fertig = true;
     s.danach = [];
     s.teile.forEach(a => a.finish());
+    s.enden.forEach(tun => tun());
   }));
+
+  // Dreht jemand das Handy, stimmen die gemessenen Lagen nicht mehr.
+  let breit = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === breit) return;
+    breit = innerWidth;
+    alle('.flow-licht, .flow-welle, .flow-strich-licht').forEach(e => e.remove());
+  });
 
   /* ── Gesten ─────────────────────────────────────────────────── */
 
@@ -106,7 +115,16 @@
       const ende = stufen[stufen.length - 1][0];
       const vor = echt.slice(0, treffer.index);
       const nach = echt.slice(treffer.index + treffer[0].length);
+      const steht = () => { text.data = echt; el.classList.remove('flow-zahl'); };
+      // Aendert ein Zwischenstand den Umbruch, bleibt die Zahl stehen.
+      const hoehe = () => Math.round(main.getBoundingClientRect().height);
+      const ruhe = hoehe();
       el.classList.add('flow-zahl');
+      const passt = stufen.every(([, w]) => { text.data = vor + alsText(w ?? ziel) + nach; return hoehe() === ruhe; });
+      steht();
+      if (!passt || s.fertig) return;
+      el.classList.add('flow-zahl');
+      s.enden.push(steht);
       const schritt = jetzt => {
         const zeit = Math.max(0, jetzt - start);
         if (zeit < ende && !s.fertig) {
@@ -117,10 +135,7 @@
           const weich = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
           text.data = vor + alsText(a + ((b ?? ziel) - a) * weich) + nach;
           requestAnimationFrame(schritt);
-        } else {
-          text.data = echt;
-          el.classList.remove('flow-zahl');
-        }
+        } else steht();
       };
       requestAnimationFrame(schritt);
     });
@@ -266,27 +281,27 @@
     });
   }
 
+  // Ein Lichtstrich laeuft einmal quer, oben oder auf halber Hoehe.
+  function strich(el, ab, dauer, hoehe = 0) {
+    const m = main.getBoundingClientRect();
+    const r = lage(el);
+    const strich = document.createElement('span');
+    strich.className = 'flow-strich-licht' + (el.closest('.tafel') ? ' ist-dunkel' : '');
+    strich.setAttribute('aria-hidden', 'true');
+    strich.style.cssText = 'left:' + (r.left - m.left) + 'px;top:' + (r.top - m.top + r.height * hoehe) + 'px;width:' + r.width + 'px';
+    main.append(strich);
+    strich.animate([
+      { clipPath: 'inset(-2px 100% -2px 0)' },
+      { clipPath: 'inset(-2px 0 -2px 0)', offset: .5 },
+      { clipPath: 'inset(-2px 0 -2px 100%)' },
+    ], { delay: ab, duration: dauer, easing: WEICH, fill: 'both' })
+      .finished.then(() => strich.remove(), () => strich.remove());
+  }
+
   // Zeile fuer Zeile geprueft: Licht laeuft ueber die Trennlinie jeder Zeile.
   function zeilen(s, liste, versatz = 170) {
     const reihen = [...liste.children].filter(z => z.offsetHeight);
-    s.beiStart(() => {
-      const m = main.getBoundingClientRect();
-      const dunkel = !!liste.closest('.tafel');
-      reihen.forEach((z, i) => {
-        const r = lage(z);
-        const strich = document.createElement('span');
-        strich.className = 'flow-strich-licht' + (dunkel ? ' ist-dunkel' : '');
-        strich.setAttribute('aria-hidden', 'true');
-        strich.style.cssText = 'left:' + (r.left - m.left) + 'px;top:' + (r.top - m.top) + 'px;width:' + r.width + 'px';
-        main.append(strich);
-        strich.animate([
-          { clipPath: 'inset(-2px 100% -2px 0)' },
-          { clipPath: 'inset(-2px 0 -2px 0)', offset: .5 },
-          { clipPath: 'inset(-2px 0 -2px 100%)' },
-        ], { delay: versatz * i, duration: 1100, easing: WEICH, fill: 'both' })
-          .finished.then(() => strich.remove(), () => strich.remove());
-      });
-    });
+    s.beiStart(() => reihen.forEach((z, i) => strich(z, versatz * i, 1100)));
   }
 
   // Der Textmarker streicht einmal von links nach rechts.
@@ -415,10 +430,14 @@
   // Meta Ads: Die Leitfrage wird im Bericht angestrichen.
   szene(eins('.mas-befund__massstab'), (s, z) => { marker(s, eins('mark', z), 150); });
 
-  // Conversion: Der alte Preis wird gestrichen, der neue zaehlt herunter.
-  alle('.cro-offer-page :is(p, div):has(> .von):has(> .bis)').forEach((p, i) => (i ? szene : kopfszene)(p, s => {
-    zaehle(s, eins('.bis', p), abWert(wert(eins('.von', p)), i ? 250 : 700, 1300));
-  }));
+  // Conversion: Im Kopf wird der alte Preis gestrichen und der neue springt
+  // an, im Beispiel unten zaehlt er herunter.
+  kopfszene(eins('.cro-hero-proof-cpl'), (s, p) => {
+    s.bewege(eins('.von', p), [{ textDecorationColor: 'transparent' }, { textDecorationColor: 'transparent', offset: .7 }, {}], 0, 1300, 'linear');
+    strich(eins('.von', p), 700, 800, .49);
+    s.bewege(eins('.bis', p), [{ scale: 1 }, { scale: 1.14, offset: .35 }, { scale: 1 }], 1250, 620, WEICH);
+  });
+  szene(eins('.cro-offer-page .fall-zahl'), (s, p) => zaehle(s, eins('.bis', p), abWert(wert(eins('.von', p)), 250, 1300)));
 
   // Listen, die eine Pruefung beschreiben.
   alle('.uebernahme-liste, .seo-angebot-liste').forEach(l => szene(l, s => zeilen(s, l, 220)));

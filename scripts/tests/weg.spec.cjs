@@ -147,6 +147,13 @@ test('scenes: printing and reduced motion show the finished picture', async ({ p
   await expect(bar).toHaveCSS('transform', 'matrix(0, 0, 0, 1, 0, 0)');
   await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
   await expect(bar).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+  // Auch mitten im Zaehlen steht im Druck der echte Wert.
+  await open(page);
+  await page.locator('.st-messtafel').scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 500);
+  const text = () => page.locator('.st-messtafel').textContent();
+  await expect.poll(text, { intervals: [40] }).not.toMatch(/150.*22/);
+  expect(await page.evaluate(() => { dispatchEvent(new Event('beforeprint')); return document.querySelector('.st-messtafel').textContent; })).toMatch(/150.*22/);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page);
   await expect(bar).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
