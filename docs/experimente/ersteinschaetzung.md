@@ -14,6 +14,12 @@ Schalter vollständig zurücknehmen.
 | Ende | Zählbeginn + 8 Wochen: 2026-11-20 |
 | Startseite | Einfrierung durch den Auftrag zur finalen Fassung vom 2026-10-02 aufgehoben. Der Livegang dieser Fassung wird als neue Beobachtungsphase notiert; Daten davor und danach nicht zusammen auswerten. |
 
+Die Phase bis 2026-11-20 lief ohne Entscheidung ab.
+
+**Vorgeschlagen, gilt erst mit Freigabe:** neue Beobachtungsphase mit der
+Hero-Zeile. Zählung neu ab 2027-01-05 bis 2027-03-01, dieselbe
+Entscheidungsregel wie unten. Einsendungen von davor zählen nicht mit.
+
 ## Entscheidung am Ende
 
 Festgelegt vor dem ersten Ergebnis, damit die Zahl die Entscheidung trifft und
@@ -34,10 +40,12 @@ Die Abbruchregel unten gilt daneben weiter.
 - **Startseite `/`**: Seit Freigabe 04.10.2026 führen Kopf, Fall,
   Ersteinschätzungs-Tafel nach den Angeboten und Seitenabschluss zur
   Ersteinschätzung. Die Hauptaktion im Hero führt unabhängig vom Versuch
-  zur Projektanfrage; daneben „Leistungsumfang & Preise“. Ein Preislink im
+  zur Projektanfrage; daneben „Leistungsumfang & Preise“. Unter beiden steht
+  eine leise Textzeile zur Ersteinschätzung (`home_hero_ersteinschaetzung`,
+  Texte `hero_lead`, `hero_link`, `hero_note` im Kanon). Ein Preislink im
   Kicker entfällt, der Kanonpreis bleibt Klartext. Kanon-Schalter und Texte
   bleiben zentral; Vorher/Nachher des Hero-Routingwechsels separat auswerten.
-  Schalter aus: Projektanfrage in Kopf, Hero und Fall; die zusätzliche Zeile
+  Schalter aus: Projektanfrage in Kopf, Hero und Fall; die Hero-Zeile, die zusätzliche Zeile
   bei den Preisen und die Ersteinschätzungs-Karte im Abschluss entfallen.
 - **`/kontakt/?focus=ersteinschaetzung`**: Kurzformular mit drei Feldern
   (seit 2026-10-03): Website-URL (Pflicht), „Was soll die Seite erreichen?“

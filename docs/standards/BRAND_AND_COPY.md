@@ -317,8 +317,8 @@ Regeln:
 - Öffentliche Referenzen müssen direkt prüfbar sein
 - Einstiegsschärfung 04.10.2026: Hero-Hauptaktion „Projekt anfragen“, leiser
   Link „Leistungsumfang & Preise“, Kanonpreis als Klartext und Case-Link darunter. Der PV-Beleg nennt reine Werbekosten je eigener Anfrage und den Zeitpunkt. Nach der Angebotswahl erklärt der Fall die Übergabe an den Vertrieb.
-  Bei aktivem Ersteinschätzungs-Versuch bleibt dieser Weg in Kopf, Fall und
-  Abschluss und erhält nach den Angeboten eine deutliche Tafel mit Eingabe,
+  Bei aktivem Ersteinschätzungs-Versuch steht dieser Weg als leise Textzeile
+  unter den Hero-Aktionen, bleibt in Fall und Abschluss und erhält nach den Angeboten eine deutliche Tafel mit Eingabe,
   Ergebnis/Passungsgrenze und Kanon-Antwortzeit. Keine zusätzliche
   Ersteinschätzungs-Weiche im Website-Produktkonfigurator. Der Hero-Absatz
   nennt seit 2026-12-24 die drei Leistungen; dass Tracking bis ins CRM separat

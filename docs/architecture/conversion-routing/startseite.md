@@ -94,8 +94,9 @@ Der Hook `home_offer_conversion` aus der Konsolidierungsentscheidung vom
 die Analyse läuft unter `home_offer_analysis`.
 
 **Versuch Ersteinschätzung (`HU_EXPERIMENT_ERSTEINSCHAETZUNG`):** Solange er an
-ist, führen Fall, Preisabschluss und Seitenabschluss zur kostenlosen
-Ersteinschätzung; Preisabschluss und Seitenabschluss als URL-Feld (GET an
+ist, führen eine leise Zeile unter den Hero-Aktionen
+(`home_hero_ersteinschaetzung`), Fall, Preisabschluss und Seitenabschluss zur
+kostenlosen Ersteinschätzung; Preisabschluss und Seitenabschluss als URL-Feld (GET an
 `/kontakt/`, `focus=ersteinschaetzung`, `url=`), das /kontakt/ vorbefüllt.
 Seit 22.10.2026 führt der Kopf auch bei aktivem Versuch zur Projektanfrage
 (ein Hauptziel auf der Startseite). Seit Freigabe
@@ -119,8 +120,8 @@ und `home_protocol_privacy` ist seit 2026-11-19 entfallen; an seiner Stelle steh
 das Portrait. Direktlinks `#station-{slug}` öffnen weiter das Akkordeon.
 Die Reihenfolge, Türen und Anker der globalen Navigation bleiben unverändert;
 nur auf der Startseite trägt der globale Kopf die dunklen Tafel-Tokens.
-Schalter aus: Kopf, Hero und Fall führen zur Projektanfrage, die zusätzliche
-Ersteinschätzungs-Zeile bei den Preisen und ihre Abschlusskarte entfallen.
+Schalter aus: Kopf, Hero und Fall führen zur Projektanfrage; die Hero-Zeile, die
+Ersteinschätzungs-Tafel bei den Preisen und ihre Abschlusskarte entfallen.
 Auf der Kontaktseite und bei den Mails gelten die bestehenden Kanon-Verträge.
 Die Umbauentscheidung ersetzt die bisherige Einfrierung der Homepage;
 vorherige und spätere Versuchsdaten werden getrennt betrachtet. Die neue
