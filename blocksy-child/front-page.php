@@ -455,6 +455,9 @@ get_header();
 						<a class="tun" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="home_head_contact" data-track-category="lead_gen" data-track-section="hero">Projekt anfragen <span class="pf" aria-hidden="true">→</span></a>
 						<a class="st-link" href="#angebote" data-track-action="home_hero_prices" data-track-category="navigation" data-track-section="hero">Leistungsumfang &amp; Preise <span class="pf" aria-hidden="true">↓</span></a>
 					</div>
+					<?php if ( $first_assessment_on ) : ?>
+					<p class="st-hero__erstcheck"><?php echo esc_html( hu_first_assessment_text( 'hero_lead' ) ); ?> <a href="<?php echo esc_url( $assessment_url ); ?>" data-track-action="home_hero_ersteinschaetzung" data-track-category="lead_gen" data-track-section="hero"><?php echo esc_html( hu_first_assessment_text( 'hero_link' ) ); ?></a> <?php echo esc_html( hu_first_assessment_text( 'hero_note' ) ); ?></p>
+					<?php endif; ?>
 					<p class="st-hero__besitz">Code, Zugänge und Hosting bleiben in Ihrer Hand.</p>
 				</div>
 			</div>

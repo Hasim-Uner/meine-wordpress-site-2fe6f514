@@ -263,6 +263,10 @@ function hu_first_assessment_text( $key ) {
 		'cta'             => 'Kostenlose ' . HU_FIRST_ASSESSMENT_LABEL,
 		// Zeile unter dem primaeren Button.
 		'cta_note'        => 'URL schicken, drei Befunde schriftlich zurück. Ohne Verpflichtung.',
+		// Leise Zeile unter den Hero-Aktionen der Startseite: Frage, Link, Nachsatz.
+		'hero_lead'       => 'Noch kein fertiges Projekt?',
+		'hero_link'       => 'Website-Adresse schicken, drei Befunde schriftlich zurück.',
+		'hero_note'       => 'Ohne Verpflichtung.',
 		// Karte im Abschluss der Startseite: Titel, was Besucher schicken, was sie bekommen.
 		'card_title'      => 'Drei Befunde zu Ihrer Website.',
 		'card_send'       => 'Website-URL und ein Satz zum Ziel',

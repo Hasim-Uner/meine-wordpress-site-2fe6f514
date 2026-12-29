@@ -2117,11 +2117,30 @@
 
 /* Besitz-Zusage unter den Hero-Aktionen (seit 17.12.2026): eine leise
    Zeile statt einer zweiten Belegkarte; die Karte traegt jetzt den Shop-Beleg. */
-.st[data-st-home] .st-hero__besitz {
+.st[data-st-home] :is(.st-hero__besitz, .st-hero__erstcheck) {
   margin: var(--s1) 0 0;
   font-size: var(--grad-klein);
   line-height: 1.5;
   color: var(--grau);
+}
+
+/* Fliesstext-Link: Die Polsterung vergroessert die Tippflaeche, nicht die Zeile. */
+.st[data-st-home] .st-hero__erstcheck a {
+  padding-block: var(--s1);
+  color: var(--tinte);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+@media (max-width: 767px) {
+  /* Die Zeile holt ihre Hoehe aus den Abstaenden, damit der erste Beleg im
+     ersten Bildschirm bleibt. Ohne Versuch bleiben die Abstaende wie sie sind. */
+  .st[data-st-home] .st-hero:has(.st-hero__erstcheck) { --st-kopf: var(--s3); }
+  .st[data-st-home] .st-hero__erstcheck { margin-top: 0; }
+  .st[data-st-home] .st-hero__erstcheck a { padding-block: 0 var(--s0); }
+  .st[data-st-home] .st-hero__erstcheck + .st-hero__besitz { margin-top: var(--s0); }
+  .st[data-st-home] .st-hero--messflaeche .st-hero__unten:has(.st-hero__erstcheck) ~ .st-hero__meta { margin-top: var(--s1); }
 }
 
 /* 04 Fall: zweiter Beleg fuer Bestellungen, ruhiger als die Messtafel. */

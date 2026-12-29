@@ -43,7 +43,11 @@ for (const width of [360, 768, 1024, 1440]) {
     await expect(page).toHaveTitle('WordPress Freelancer Hannover: Websites & Tracking | Haşim Üner');
     expect(await page.locator('[data-st-abschnitt]').evaluateAll(els => els.map(el => el.id))).toEqual(sections);
     expect(await page.locator('[data-st-abschnitt]').evaluateAll(els => els.map(el => el.dataset.stAbschnitt))).toEqual(sections.map((_, index) => String(index + 1).padStart(2, '0')));
-    await expect(page.locator('#klick [data-track-category="lead_gen"]')).toHaveCount(1);
+    // One button leads; the assessment is a quiet text line below it.
+    expect(await page.locator('#klick [data-track-category="lead_gen"]').evaluateAll(els => els.map(el => el.dataset.trackAction))).toEqual(['home_head_contact', 'home_hero_ersteinschaetzung']);
+    await expect(page.locator('#klick .st-hero__erstcheck')).toHaveText('Noch kein fertiges Projekt? Website-Adresse schicken, drei Befunde schriftlich zurück. Ohne Verpflichtung.');
+    await expect(page.locator('#klick .st-hero__erstcheck a')).toHaveAttribute('href', 'https://hasimuener.de/kontakt/?focus=ersteinschaetzung');
+    await expect(page.locator('#klick .st-hero__erstcheck a')).toHaveAttribute('data-track-section', 'hero');
     await expect(page.locator('#klick .tun')).toHaveAttribute('href', 'https://hasimuener.de/kontakt/?type=project');
     await expect(page.locator('.st-hero__ctas .tun')).toHaveCount(1);
     await expect(page.locator('.st-hero__ctas .st-link')).toHaveText('Leistungsumfang & Preise ↓');
@@ -236,6 +240,7 @@ test('homepage: disabled assessment has project routing at every remaining entry
   await expect(page.locator('.leiste .rechts > .tuer')).toHaveAttribute('data-door', 'projekt');
   await expect(page.locator('#klick [data-track-category="lead_gen"]')).toHaveText('Projekt anfragen →');
   await expect(page.locator('#arbeiten [data-track-category="lead_gen"]')).toHaveText('Projekt anfragen →');
+  await expect(page.locator('#klick .st-hero__erstcheck')).toHaveCount(0);
   await expect(page.locator('#angebote .st-erstcheck')).toHaveCount(0);
   await expect(page.locator('#anfrage .st-einstieg')).toHaveCount(1);
 });
@@ -285,6 +290,7 @@ for (const [width, height] of [[320, 740], [390, 844], [768, 900], [1100, 900], 
         proofBeforePortrait: rect('.st-belege').bottom <= rect('.st-hero__portrait').top,
         proofOnScreen: rect('.st-belege li:first-child a').bottom <= innerHeight,
         portraitBesideH1: rect('.st-hero__portrait').left >= Math.max(...Array.from(hero.querySelectorAll('h1 .st-messwort')).map(el => el.getBoundingClientRect().right)) && rect('.st-hero__portrait').top < rect('.st-hero__h1').bottom,
+        assessmentOnScreen: rect('.st-hero__erstcheck').bottom <= innerHeight && rect('.st-hero__erstcheck').top >= rect('.st-hero__ctas').bottom,
         portraitOnScreen: rect('.st-hero__portrait').bottom <= innerHeight,
         nameOnScreen: rect('.st-hero__name').bottom <= innerHeight,
         h1Size: parseFloat(getComputedStyle(hero.querySelector('h1')).fontSize),
@@ -295,6 +301,7 @@ for (const [width, height] of [[320, 740], [390, 844], [768, 900], [1100, 900], 
     });
     expect(geometry.overflow).toBe(false);
     expect(geometry.waysBelowActions).toBe(true);
+    expect(geometry.assessmentOnScreen).toBe(true);
     // From 1100 px the portrait fills the space beside the H1; on tablets the project proof comes first,
     // below 768 px the compact person card.
     if (width >= 1100) {
