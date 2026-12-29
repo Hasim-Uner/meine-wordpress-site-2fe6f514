@@ -46,7 +46,8 @@ function nav_test_contexts() {
 		// Solar-Seite: Leiste im Modus fokus (Wortmarke und Leiter der Seite).
 		'solar'         => [ 'path' => '/solar-waermepumpen-leadgenerierung/', 'front' => false, 'page' => 'solar-waermepumpen-leadgenerierung', 'template' => 'page-solar-waermepumpen-leadgenerierung.php' ],
 		// Einzelbeitraege: Slug und Kategorien bestimmen Dossier und Tuer.
-		'portal'        => [ 'path' => '/blog/checkfox-solar-waermepumpe-einordnung/', 'front' => false, 'page' => '', 'template' => '', 'post' => [ 'slug' => 'checkfox-solar-waermepumpe-einordnung', 'categories' => [ 'leadgenerierung' ] ] ],
+		'portal'        => [ 'path' => '/blog/aroundhome-solar-einordnung/', 'front' => false, 'page' => '', 'template' => '', 'post' => [ 'slug' => 'aroundhome-solar-einordnung', 'categories' => [ 'leadgenerierung' ] ] ],
+		'portal_checkfox' => [ 'path' => '/blog/checkfox-solar-waermepumpe-einordnung/', 'front' => false, 'page' => '', 'template' => '', 'post' => [ 'slug' => 'checkfox-solar-waermepumpe-einordnung', 'categories' => [ 'leadgenerierung' ] ] ],
 		'article_lead'  => [ 'path' => '/blog/anfragen-statt-portale/', 'front' => false, 'page' => '', 'template' => '', 'post' => [ 'slug' => 'anfragen-statt-portale', 'categories' => [ 'leadgenerierung' ] ] ],
 		'article_track' => [ 'path' => '/blog/ga4-consent-mode/', 'front' => false, 'page' => '', 'template' => '', 'post' => [ 'slug' => 'ga4-consent-mode', 'categories' => [ 'tracking' ] ] ],
 		// Beitrag ohne Dossier-Kategorie: der Pfad faellt auf "leadgenerierung" zurueck, die Tuer nicht.

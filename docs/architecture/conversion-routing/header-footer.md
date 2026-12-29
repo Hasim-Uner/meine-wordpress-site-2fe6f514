@@ -59,10 +59,10 @@ Menüs, `fokus` den Marktcheck-Einstieg der Solar-Seite):
 | Startseite, Über, sonstige Seiten | voll | Projekt anfragen | kein Betrag | `/kontakt/?type=project` | `nav_header_project` |
 | `/ga4-tracking-setup/`, `/server-side-tracking-b2b/` | voll | Tracking anfragen | „ab“ Messung-Setup | `/kontakt/?type=project&focus=tracking` | `nav_header_door_tracking` |
 | White-Label | voll | Test-Sprint anfragen | Test-Sprint | `/whitelabel-retainer/#aufgabe` | `nav_header_door_whitelabel` |
-| Portal-Einordnungen (Checkfox, Aroundhome, Wattfox, DAA) | leser | Sofortkontakt | Sofortkontakt-Setup | `/kontakt/?type=project&focus=sofortkontakt` | `nav_header_door_sofortkontakt` |
+| Portal-Einordnung Aroundhome (bis Messende 03.01.2027) | leser | Sofortkontakt | Sofortkontakt-Setup | `/kontakt/?type=project&focus=sofortkontakt` | `nav_header_door_sofortkontakt` |
 | `/wordpress-projekte-auslagern/` | leser | Test-Sprint anfragen | Sprintpreis | `/whitelabel-retainer/#aufgabe` | `nav_header_door_whitelabel` |
 | B2B-Kampagnenratgeber (`hu_is_b2b_campaign_article`) | leser | Projekt anfragen | kein Betrag | `/kontakt/?type=project` | `nav_header_project` |
-| Übrige Beiträge, Dossier „Leadgenerierung“ | leser | Marktcheck | Marktcheck-Preis | `…/#marktcheck` | `nav_header_door_marktcheck` |
+| Übrige Beiträge, Dossier „Leadgenerierung“, auch Checkfox | leser | Marktcheck | Marktcheck-Preis | `…/#marktcheck` | `nav_header_door_marktcheck` |
 | Übrige Beiträge, Dossier „Tracking“ | leser | Tracking anfragen | „ab“ Messung-Setup | wie oben | `nav_header_door_tracking` |
 | Übrige Beiträge, sonst | leser | Projekt anfragen | kein Betrag | wie oben | `nav_header_project` |
 | Fallstudie | voll | Marktcheck | Marktcheck-Preis | `…/#marktcheck` | `nav_header_door_marktcheck` |
