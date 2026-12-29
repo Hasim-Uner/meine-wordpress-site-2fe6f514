@@ -3,7 +3,7 @@ const { execFileSync } = require('node:child_process');
 const path = require('node:path');
 
 const theme = path.resolve(__dirname, '../../blocksy-child');
-async function openDemo(page, width) {
+async function openReadingView(page, width) {
   // The PHP test checks the locked and unlocked branches before returning the guest view.
   const html = execFileSync('php', [path.join(__dirname, 'event-demo.php'), '--guest'], { encoding: 'utf8' });
   await page.setViewportSize({ width, height: 850 });
@@ -12,7 +12,48 @@ async function openDemo(page, width) {
   for (const name of ['system', 'event-demo']) {
     await page.addStyleTag({ path: path.join(theme, 'assets/css', name + '.css') });
   }
+}
+
+async function openDemo(page, width) {
+  await openReadingView(page, width);
   await page.addScriptTag({ path: path.join(theme, 'assets/js/event-demo.js') });
+}
+
+for (const width of [320, 390, 1440]) {
+  test('Leseansicht · Tafel vor dem Skript und stabiler Einstieg bei ' + width, async ({ page }) => {
+    await openReadingView(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const stage = page.locator('.supper, .journey-steps, .scene, .scene-actions');
+    const layout = () => stage.evaluateAll((nodes) =>
+      nodes.filter((el) => !el.hidden && el.offsetHeight).map((el) => [el.offsetTop, el.offsetHeight]),
+    );
+    await expect(page.locator('.supper svg')).toBeVisible();
+    await expect(field('table-status')).toHaveText('24 Gäste geplant');
+    await expect(field('card-label')).toHaveText('Leseansicht');
+    await expect(field('question')).toHaveText('Wie findet die Firma uns?');
+    await expect(field('message')).toContainText('Kochevent für Firmen in Berlin');
+    await expect(field('card')).toBeDisabled();
+    await expect(page.locator('[data-channel="ad"]')).toBeDisabled();
+    await expect(page.locator('#hu-event-summary')).toContainText('Zahlung separat');
+    await page.locator('.scenario summary').press('Enter');
+    await expect(field('low')).toHaveText('30');
+    await expect(field('high')).toHaveText('50');
+    const before = await layout();
+    await page.addScriptTag({ path: path.join(theme, 'assets/js/event-demo.js') });
+    await expect(field('card')).toBeEnabled();
+    await expect(field('card-label')).toHaveText('Überblick öffnen');
+    await expect(page.locator('#hu-event-summary')).toBeHidden();
+    await expect(field('low')).toBeVisible();
+    expect(await layout()).toEqual(before);
+    await expect(page.locator('.art svg')).toHaveCount(0);
+    await page.locator('[data-channel="ad"]').press('Enter');
+    await expect(field('message')).toContainText('Heute kocht das ganze Büro');
+    await page.locator('[data-channel="search"]').press('Enter');
+    await expect(field('message')).toContainText('Kochevent für Firmen in Berlin');
+    for (const view of [0, 3, 0]) await page.locator('[data-v="' + view + '"]').press('Space');
+    await expect(page.locator('.art svg')).toHaveCount(1);
+    await expect(page.locator('.art svg')).toBeVisible();
+  });
 }
 
 for (const [width, channel, consent] of [

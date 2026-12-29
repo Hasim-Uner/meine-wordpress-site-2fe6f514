@@ -16,7 +16,10 @@
     shapes[i] +
     '"/></svg>';
   const many = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
-  const svg = `<svg viewBox="0 0 350 280">
+  function showPlate() {
+    const art = get('.art');
+    if (art.firstElementChild) return;
+    art.innerHTML = `<svg viewBox="0 0 350 280">
 <defs>
 <linearGradient id="lcsilver" x2="1" y2="0"><stop stop-color="#b48949"/><stop offset=".23" stop-color="#ffedbd"/><stop offset=".51" stop-color="#d5aa64"/><stop offset=".8" stop-color="#ffedbf"/><stop offset="1" stop-color="#98723a"/></linearGradient>
 <radialGradient id="lcplate" cx=".46" cy=".41"><stop stop-color="#fffff8"/><stop offset=".7" stop-color="#fff5db"/><stop offset=".8" stop-color="#ddd4b8"/><stop offset=".86" stop-color="#ffffed"/><stop offset="1" stop-color="#ede7cb"/></radialGradient>
@@ -48,7 +51,7 @@ ${many(6, (i) => '<use href="#lcleaf" transform="rotate(' + (i * 60 + 17) + ') t
 ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (15 + (i % 11) * 6) + ') rotate(' + i * 41 + ')" d="M0 0l' + (i % 4 ? 2 : 6) + ' 1" stroke="' + (i % 4 ? '#5c441c' : '#fff8dd') + '" stroke-width="' + (i % 4 ? 1.1 : 2.4) + '"/>')}
 </g>
 </svg>`;
-  get('.art').innerHTML = svg;
+  }
   const names = ['Firmenabend', 'Kurskauf', 'Gutschein'];
   const paths = [
     [
@@ -150,11 +153,10 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   const channels = {
     search: {
       name: 'Google-Suche',
-      caption: 'Suchergebnis · Berlin',
-      headline: '„Kochevent für Firmen in Berlin“',
-      copy: 'Gemeinsam kochen in Berlin. Menü, Ablauf und freie Termine für Teams entdecken.',
-      reason:
-        'Die Firma sucht schon einen Kochabend. Wenn die Seite Stadt und Anlass klar benennt, erkennt das Team den passenden Treffer.',
+      caption: id('context').textContent,
+      headline: id('message').textContent,
+      copy: id('example').textContent,
+      reason: id('effect').textContent,
     },
     ad: {
       name: 'Anzeige',
@@ -800,12 +802,8 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   };
   id('return').onclick = () => visit(state.acceptedVia ? 4 : state.origin ? 3 : 0);
   const testBudget = Number(id('budget').max);
-  const lowCount = Math.floor(testBudget / 50);
-  id('budget-limit').textContent = euro(testBudget);
-  id('low').textContent = lowCount;
-  id('high').textContent = Math.floor(testBudget / 30);
   id('try-budget').onclick = () => {
-    set({ v: 2, budget: testBudget, count: lowCount });
+    set({ v: 2, budget: testBudget, count: Number(id('low').textContent) });
     id('budget').focus();
   };
   function renderCase() {
@@ -1263,6 +1261,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   };
   const state = { ...initial };
   function render() {
+    if (state.v === 0) showPlate();
     const real = state.real;
     id('day').setAttribute('aria-pressed', !real);
     id('real').setAttribute('aria-pressed', real);
@@ -1467,6 +1466,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     )
     .join('');
   render();
-  app.hidden = false;
+  storyText('card-label', 'Überblick öffnen');
+  app.disabled = false;
   document.getElementById('hu-event-summary').hidden = true;
 })();
