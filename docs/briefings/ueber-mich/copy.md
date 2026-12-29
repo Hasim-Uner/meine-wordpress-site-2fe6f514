@@ -150,7 +150,7 @@ sind öffentlich.
 
 ## 08 Kurz zu mir
 
-Medienwissenschaften in Paderborn, Abschluss 2013. Meine Bachelorarbeit handelte von
+Medienwissenschaften in Paderborn, Abschluss 2012. Meine Bachelorarbeit handelte von
 persuasiver Werbung, und das Ergebnis war: Sie nervt vor allem. Später kamen B2B-Vertrieb und
 ein eigener Onlineshop, bei dem ich die ganze Strecke selbst verantwortet habe. Ich komme aus
 einem Unternehmerhaushalt und arbeite heute als WordPress-Freelancer in Pattensen bei Hannover.
