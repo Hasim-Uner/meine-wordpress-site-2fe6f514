@@ -9,7 +9,7 @@
 - Excerpt: Auslagern spart nur dann Zeit, wenn die Aufgabe passt. Mit Rechner, Ticketvorlage und Checkliste für Agenturen, die WordPress-Arbeit abgeben wollen.
 - Hero-Bild: unverändert
 - Primärer CTA: unverändert über `[hu_abschluss]`
-- Status: in die Quelldatei des Themes übernommen am 29.12.2026 (`blocksy-child/assets/content/blog/wordpress-projekte-auslagern.html`) · ersetzt die Live-Fassung vom 24.12.2026 · WordPress-Editor ist Live-Owner
+- Status: in die Quelldatei des Themes übernommen am 29.12.2026 (`blocksy-child/assets/content/blog/wordpress-projekte-auslagern.html`) · ersetzt die Live-Fassung vom 28.12.2026 · WordPress-Editor ist Live-Owner
 - Stand der Quellen: 28.12.2026
 
 > Hinweise vor Veröffentlichung:
@@ -17,12 +17,12 @@
 > 1. Titel, Slug, SEO-Titel, Meta-Description und Excerpt bleiben wie live (`blocksy-child/inc/ratgeber.php`). Alle H2 und H3 sind wörtlich unverändert, ebenso der Rechner `[hu_werkzeug id="auslagern"]`, die Ticketvorlage, die fünf Übergaben, der typische Moment, die Fragen fürs Erstgespräch und der Abschluss.
 > 2. Neu sind: ein Satz in Punkt 2 des Kurz-Blocks, eine Tabellenzeile und drei Absätze unter „Wann lohnt es sich“, zwei Absätze unter „Kontrolle“, zwei Absätze unter „Klein anfangen“, ein Zusatz in Punkt 4 der Prüfliste (sie behält zehn Punkte), drei Absätze in der Frage zum Festpreis und die Quellenliste. Gestrichen ist nichts.
 > 3. Neuer Kern: Wie viel eigene Zeit das Auslagern kostet, hängt davon ab, wie viel Wissen über den Kunden und sein System die Aufgabe braucht. Daraus folgen der Hinweis zum Feld „Eigene Stunden trotzdem“ im Rechner, die neue Tabellenzeile, der Rat zur ersten Aufgabe und der Zusatz in der Prüfliste.
-> 4. Von den vier Studien lag jeweils nur die Zusammenfassung (Abstract) vor. Keine untersucht Agenturen und Freelancer im selben Land: Dibbern und Kollegen beschreiben sechs Projekte eines großen deutschen Finanzdienstleisters mit indischen Dienstleistern (ob es eine Bank ist, sagt die Zusammenfassung nicht), Rai und Kollegen 155 strategisch wichtige, ins Ausland vergebene IT-Projekte, Jørgensen und Kollegen einen internationalen Datensatz kleiner ausgelagerter Softwareaufträge und norwegische Projekte öffentlicher Auftraggeber, Gopal und Koka 100 Projekte eines indischen Anbieters. Der Text sagt das an der jeweiligen Stelle.
-> 5. Zum Festpreis ist die Forschung gemischt, der Text nennt beide Seiten. Bei Gopal und Koka gibt der Text das Argument der Autoren wieder, nicht ein eigenes Messergebnis. Die zweite Auswertung bei Jørgensen und Kollegen nennt als Erklärung auch agiles Vorgehen und die Steuerung des Nutzens, der Text greift zwei der vier Punkte heraus.
+> 4. Von den vier Studien lag jeweils nur die Zusammenfassung (Abstract) vor. Keine untersucht Agenturen und Freelancer im selben Land: Dibbern und Kollegen beschreiben sechs Projekte eines großen deutschen Finanzdienstleisters mit indischen Dienstleistern (ob es eine Bank ist, sagt die Zusammenfassung nicht), Rai und Kollegen 155 ins Ausland vergebene IT-Projekte (die Arbeit hat strategische Projekte im Blick), Jørgensen und Kollegen einen internationalen Datensatz kleiner ausgelagerter Softwareaufträge und norwegische Projekte öffentlicher Auftraggeber, Gopal und Koka 100 Projekte eines indischen Anbieters. Der Text sagt das an der jeweiligen Stelle.
+> 5. Zum Festpreis nennt der Text den Befund zweier Auswertungen (höheres Risiko des Scheiterns, Zusammenhang) und das Gegenargument von Gopal und Koka. Deren Erklärung gibt er als Argument der Autoren wieder, nicht als eigenes Messergebnis. Die zweite Auswertung bei Jørgensen und Kollegen nennt als Erklärung auch agiles Vorgehen und die Steuerung des Nutzens, der Text greift zwei der vier Punkte heraus.
 > 6. Die Studienzahlen laufen über `[hu_markt]`: `dibbern_2008_projects`, `rai_2009_projects`, `joergensen_2017_studies`, `gopal_2010_projects` (alle neu).
 > 7. „In der Hälfte der Zeit“ und alle anderen Erfahrungssätze sind unverändert. Eine neue eigene Messung enthält der Artikel nicht.
 > 8. Nach dem Livegang vom 28.12.2026 hat eine unabhängige Durchsicht drei Stellen als zu weitgehend gemeldet (Klein anfangen, Festpreis, „Bank“). Sie sind in dieser Fassung berichtigt.
-> 9. Umsetzung: `hu_maybe_refresh_ratgeber()` übernimmt die Quelldatei einmal und nur, solange der Beitrag noch der Fassung vom 24.12.2026 entspricht (Fingerabdruck in `vorher`). Im Editor geänderte Beiträge bleiben unberührt.
+> 9. Umsetzung: `hu_maybe_refresh_ratgeber()` übernimmt die Quelldatei einmal und nur, solange der Beitrag noch einer der bekannten Vorfassungen entspricht (Fingerabdrücke in `vorher`, zuletzt die Fassung vom 28.12.2026). Im Editor geänderte Beiträge bleiben unberührt.
 
 # WordPress-Projekte auslagern: Was Ihre Agentur vorher klären sollte
 
@@ -97,9 +97,9 @@ Indem jede Entscheidung genau eine Person hat. Die Sorge, dass der Freelancer de
 - **Wer entscheidet über Zusatzwünsche?** Die Agentur, nachdem der Entwickler den Aufwand genannt hat.
 - **Wem gehört das Ergebnis?** Schriftlich regeln: Nutzungsrechte, Zugänge, Verschwiegenheit und ob das Projekt als Referenz genannt werden darf.
 
-Kontrolle heißt nicht, den Entwickler auf Abstand zu halten. In einer Feldstudie über 155 strategisch wichtige IT-Projekte, die ins Ausland vergeben waren, wurde das Budget weniger überzogen und die Auftraggeber waren zufriedener, wo beide Seiten Informationen austauschten, Probleme gemeinsam lösten und einander vertrauten ([Rai, Maruping und Venkatesh 2009](https://doi.org/10.2307/20650313)).
+Kontrolle heißt nicht, den Entwickler auf Abstand zu halten. In einer Feldstudie über 155 ins Ausland vergebene IT-Projekte wurde das Budget weniger überzogen und die Auftraggeber waren zufriedener, wo beide Seiten Informationen austauschten, Probleme gemeinsam lösten und einander vertrauten ([Rai, Maruping und Venkatesh 2009](https://doi.org/10.2307/20650313)).
 
-Das ist ein Zusammenhang aus Projekten mit Dienstleistern im Ausland, kein Versuch. Er spricht dafür, dem Entwickler zu sagen, wozu der Kunde die Sache braucht, auch wenn die beiden nie miteinander sprechen.
+Das ist ein Zusammenhang, kein Versuch, und er stammt aus Projekten mit Dienstleistern im Ausland. Die Autoren hatten dabei strategische IT-Projekte im Blick. Der Befund spricht dafür, dem Entwickler zu sagen, wozu der Kunde die Sache braucht, auch wenn die beiden nie miteinander sprechen.
 
 ## Woran erkennen Sie einen guten WordPress-Freelancer?
 
@@ -119,7 +119,7 @@ Ein Probeprojekt ohne Kunden dahinter sagt wenig aus. Nehmen Sie etwas Echtes, d
 
 Hat es gepasst, schreiben Sie das zweite Ticket in der Hälfte der Zeit. Das ist der eigentliche Gewinn.
 
-Wie weit dieser Gewinn trägt, hängt an der Aufgabe. In der Fallstudie fiel der Zusatzaufwand des Auftraggebers geringer aus, wenn der Dienstleister schon verwandte Projekte für ihn umgesetzt hatte. Bei Projekten mit viel Kundenwissen glich die Erfahrung den Mehraufwand aber nicht ganz aus.
+Wie weit dieser Gewinn trägt, hängt an der Aufgabe. In der Fallstudie von Dibbern und Kollegen fiel der Zusatzaufwand des Auftraggebers geringer aus, wenn der Dienstleister schon verwandte Projekte für ihn umgesetzt hatte. Bei Projekten mit viel Kundenwissen glich die Erfahrung den Mehraufwand aber nicht ganz aus.
 
 Das sind sechs Projekte mit Dienstleistern in Indien, kein Beweis für Ihre Agentur. Als Grund zur Vorsicht reicht es: Nehmen Sie als erste Aufgabe eine, für die man Ihren Kunden kaum kennen muss.
 
@@ -150,7 +150,7 @@ Das entscheiden Sie. Bei White-Label arbeitet der Freelancer unter dem Namen der
 
 Festpreis passt, wenn das Ticket vollständig ist. Nach Stunden passt, wenn Sie laufend kleine Aufgaben haben oder die Ursache eines Fehlers erst gesucht werden muss. Vereinbaren Sie dann eine Obergrenze, bei der sich der Freelancer meldet.
 
-Ein Festpreis nimmt Ihnen die Mitarbeit nicht ab. In zwei Auswertungen scheiterten Projekte mit Festpreis häufiger als Projekte, die nach Aufwand abgerechnet wurden ([Jørgensen, Mohagheghi und Grimstad 2017](https://doi.org/10.1016/j.ijproman.2017.09.003)). Die eine nutzt einen großen internationalen Datensatz kleiner ausgelagerter Softwareaufträge, die andere norwegische Projekte öffentlicher Auftraggeber.
+Ein Festpreis nimmt Ihnen die Mitarbeit nicht ab. In zwei Auswertungen war das Risiko zu scheitern bei Projekten mit Festpreis höher als bei Projekten, die nach Aufwand abgerechnet wurden ([Jørgensen, Mohagheghi und Grimstad 2017](https://doi.org/10.1016/j.ijproman.2017.09.003)). Die erste nutzt einen großen internationalen Datensatz kleiner ausgelagerter Softwareaufträge, die zweite norwegische Projekte öffentlicher Auftraggeber.
 
 Die zweite legt nahe, dass der Unterschied unter anderem daran hängt, wie der Anbieter ausgewählt wurde und wie der Auftraggeber eingebunden war. Beides sind Zusammenhänge, und keine der beiden hat Agenturen mit einem Freelancer im selben Land untersucht.
 
@@ -177,7 +177,7 @@ Ich baue WordPress, Tracking und Landingpages für Agenturen, unter Ihrem Namen 
 [hu_quellen titel="Studien, jeweils die Zusammenfassung gelesen, nicht den Volltext"]
 
 1. Dibbern, J., Winkler, J., Heinzl, A. (2008): Explaining Variations in Client Extra Costs between Software Projects Offshored to India. MIS Quarterly 32(2), 333–366. [doi.org/10.2307/25148843](https://doi.org/10.2307/25148843). Fallstudie bei einem Finanzdienstleister.
-2. Rai, A., Maruping, L. M., Venkatesh, V. (2009): Offshore Information Systems Project Success: The Role of Social Embeddedness and Cultural Characteristics. MIS Quarterly 33(3), 617–641. [doi.org/10.2307/20650313](https://doi.org/10.2307/20650313). Feldstudie über längere Zeit, strategisch wichtige Projekte, Zusammenhänge.
+2. Rai, A., Maruping, L. M., Venkatesh, V. (2009): Offshore Information Systems Project Success: The Role of Social Embeddedness and Cultural Characteristics. MIS Quarterly 33(3), 617–641. [doi.org/10.2307/20650313](https://doi.org/10.2307/20650313). Feldstudie über längere Zeit zu strategischen IT-Projekten, Zusammenhänge.
 3. Jørgensen, M., Mohagheghi, P., Grimstad, S. (2017): Direct and indirect connections between type of contract and software project outcome. International Journal of Project Management 35(8), 1573–1586. [doi.org/10.1016/j.ijproman.2017.09.003](https://doi.org/10.1016/j.ijproman.2017.09.003). Zusammenhänge, keine Versuche.
 4. Gopal, A., Koka, B. R. (2010): The Role of Contracts on Quality and Returns to Quality in Offshore Software Development Outsourcing. Decision Sciences 41(3), 491–516. [doi.org/10.1111/j.1540-5915.2010.00278.x](https://doi.org/10.1111/j.1540-5915.2010.00278.x). Projekte eines einzelnen Anbieters.
 

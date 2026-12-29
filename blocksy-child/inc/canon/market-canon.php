@@ -542,7 +542,7 @@ function hu_b2b_market_figures() {
 		[
 			'key'    => 'rai_2009_projects',
 			'value'  => '155',
-			'body'   => 'strategisch wichtige, ins Ausland vergebene IT-Projekte von 22 Projektleitern gingen in die Feldstudie zu Austausch, Vertrauen und Kostenüberschreitung ein; Zusammenhänge.',
+			'body'   => 'ins Ausland vergebene IT-Projekte von 22 Projektleitern gingen in die Feldstudie zu Austausch, Vertrauen und Kostenüberschreitung ein; Zusammenhänge.',
 			'source' => 'Rai, Maruping, Venkatesh (2009), doi.org/10.2307/20650313; Zusammenfassung gelesen',
 		],
 		[
