@@ -739,8 +739,8 @@ define( 'HU_CAMPAIGN_CARE_ONE_CHANNEL', 990 );
 define( 'HU_CAMPAIGN_CARE_TWO_CHANNELS', 1490 );
 define( 'HU_CAMPAIGN_MIN_BUDGET', 2000 );
 
-// Laufende Betreuung als Online Marketing Freelancer. Entwurf 29.12.2026,
-// Freigabe ausstehend. Fester Monatsumfang aus vorhandenen Bausteinen:
+// Laufende Betreuung als Online Marketing Freelancer.
+// Fester Monatsumfang aus vorhandenen Bausteinen:
 // Kampagnenbetreuung, WordPress-Wartung und zwei 8-Stunden-Stufen
 // Weiterentwicklung (HU_FREELANCER_RETAINER_TIERS), ohne Paketaufschlag.
 define( 'HU_CARE_ROLE_PRICE', 3500 ); // Standard, zwei Kanäle.

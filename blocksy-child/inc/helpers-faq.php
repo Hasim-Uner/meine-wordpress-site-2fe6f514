@@ -128,7 +128,7 @@ function nexus_get_online_marketing_freelancer_faq_items() {
 		[
 			'key'      => 'bindung',
 			'question' => 'Wie lange bin ich gebunden?',
-			'answer'   => sprintf( '%s Monate, danach monatlich kündbar. Nach 90 Tagen steht die Entscheidung schriftlich im Bericht.', ucfirst( hu_pricing_count_word( hu_care_role_term_months() ) ) ),
+			'answer'   => sprintf( '%s Monate, danach monatlich kündbar. Im dritten Monat steht die Entscheidungsgrundlage schriftlich im Bericht.', ucfirst( hu_pricing_count_word( hu_care_role_term_months() ) ) ),
 		],
 		[
 			'key'      => 'ausfall',
@@ -144,7 +144,7 @@ function nexus_get_online_marketing_freelancer_faq_items() {
 		[
 			'key'      => 'garantie',
 			'question' => 'Garantieren Sie mehr Anfragen?',
-			'answer'   => 'Nein. Ich sage zu, dass gemessen wird, welche Werbung Anfragen bringt, und dass Sie nach 90 Tagen eine klare Entscheidungsgrundlage haben.',
+			'answer'   => 'Nein. Ich sage zu, dass gemessen wird, welche Werbung Anfragen bringt, und dass Sie im dritten Monat eine klare Entscheidungsgrundlage haben.',
 		],
 		[
 			'key'      => 'agentur',

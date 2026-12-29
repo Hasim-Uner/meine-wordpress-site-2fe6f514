@@ -18,8 +18,7 @@ zweites Mal auf die Fallstudie.
 **`/online-marketing-freelancer/`** (`page-online-marketing-freelancer.php`,
 Gutachten-Layout, Repo-Stand 2026-12-29): laufende Betreuung von Website,
 Werbung und Messung mit festem Monatsumfang. Preise aus `hu_care_role_price()`,
-Laufzeit aus `hu_care_role_term_months()`; beide sind Entwurf, die Freigabe
-steht aus. Weitere Entwicklung liest die 8-Stunden-Stufe über
+Laufzeit aus `hu_care_role_term_months()`. Weitere Entwicklung liest die 8-Stunden-Stufe über
 `hu_care_role_development_price()`.
 
 Reihenfolge: Kopf mit Monatsplan, `#anlass`, `#umfang` (Liefergruppen, Preis,

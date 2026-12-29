@@ -290,7 +290,7 @@ function hu_get_forced_singular_seo_map() {
 			// Query-Owner "online marketing freelancer" (docs/seo/query-ownership.csv).
 			'online-marketing-freelancer' => [
 				'title'       => 'Online Marketing Freelancer: fester Umfang, fester Preis',
-				'description' => sprintf( 'Online Marketing Freelancer für Unternehmen: Website, Google Ads, Meta und Messung aus einer Hand. Fester Monatsumfang für %1$s, nach %2$s Monaten monatlich kündbar.', hu_care_role_price( 'standard', true ), hu_pricing_count_word( hu_care_role_term_months() ) ),
+				'description' => sprintf( 'Online Marketing Freelancer: Website, Google Ads, Meta und Messung aus einer Hand. Fester Monatsumfang für %1$s, nach %2$s Monaten monatlich kündbar.', hu_care_role_price( 'standard', true ), hu_pricing_count_word( hu_care_role_term_months() ) ),
 			],
 			'technisches-seo-wordpress' => [
 				'title'       => 'Technisches WordPress-SEO: Befund & Korrektur | Haşim Üner',

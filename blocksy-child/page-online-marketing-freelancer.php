@@ -98,10 +98,10 @@ $occasions = [
 
 $scope = [
 	[ 'Werbung', 'Betreuung Ihrer Kampagnen bei Google Ads und Meta: wöchentliche Kontrolle und ein Anzeigentest je Kanal im Monat.' ],
-	[ 'Website', 'Bis zu 16 Stunden Weiterentwicklung Ihrer WordPress-Website: neue Abschnitte und Seiten, Formulare, Ladezeit, technische SEO-Korrekturen.' ],
-	[ 'Betrieb', 'Updates, Backups und jeden Monat eine echte Testanfrage bis in Ihr Postfach.' ],
+	[ 'Website', 'Bis zu 16 Stunden Weiterentwicklung Ihrer WordPress-Website: neue Abschnitte und einzelne Seiten im bestehenden Design, Formulare, Ladezeit, technische SEO-Korrekturen.' ],
+	[ 'Betrieb', 'Updates, Backups, Überwachung der Erreichbarkeit und jeden Monat eine echte Testanfrage bis in Ihr Postfach.' ],
 	[ 'Messung', 'Prüfung, ob Anfragen und Käufe richtig gezählt und der Werbung zugeordnet werden.' ],
-	[ 'Steuerung', 'Ein Bericht auf einer Seite, 30 Minuten Gespräch, ein Schwerpunkt für den nächsten Monat. Nach 90 Tagen eine schriftliche Entscheidung: ausbauen, ändern oder beenden.' ],
+	[ 'Steuerung', 'Ein Bericht auf einer Seite, 30 Minuten Gespräch, ein Schwerpunkt für den nächsten Monat. Im dritten Monat eine schriftliche Entscheidungsgrundlage: ausbauen, ändern oder beenden.' ],
 ];
 
 $variants = [
@@ -123,7 +123,7 @@ $fixed_price_offers = [
 $comparison_columns = [ 'Eigene Stelle', 'Agentur', 'Freelancer mit festem Umfang' ];
 $comparison         = [
 	'Start'       => [ 'nach Ausschreibung, Auswahl und Kündigungsfrist', 'nach Angebot und Einarbeitung des Teams', 'nach Zahlungseingang und geprüfter Messung' ],
-	'Bindung'     => [ 'unbefristet oder befristet', 'oft 6 bis 12 Monate', $term . ' Monate, danach monatlich' ],
+	'Bindung'     => [ 'unbefristet oder befristet', 'Laufzeit je nach Vertrag', $term . ' Monate, danach monatlich' ],
 	'Abdeckung'   => [ 'eine Person, selten Entwicklung, Werbung und Messung zugleich', 'mehrere Stellen, wechselnde Ansprechpartner möglich', 'eine Person für Website, Werbung und Messung' ],
 	'Kosten'      => [ 'Gehalt, Nebenkosten, Arbeitsplatz', 'Monatshonorar je Leistung', 'ein fester Monatspreis' ],
 	'Bei Ausfall' => [ 'Vertretung im Haus', 'Vertretung im Team', 'keine Vertretung. Die Kampagnen laufen in Ihren Konten weiter, Urlaub kündige ich vier Wochen vorher an' ],
@@ -191,7 +191,7 @@ get_header();
 					<?php endforeach; ?>
 				</tbody>
 			</table>
-			<p class="lp-lead omf-hinweis">Werbebudget, Lizenzen und Hosting laufen über Ihre Konten und sind nicht enthalten. Empfohlen ab <?php echo esc_html( $campaign['min_budget'] ); ?> Werbebudget im Monat.</p>
+			<p class="lp-lead omf-hinweis">Werbebudget, Lizenzen und Hosting laufen über Ihre Konten und sind nicht enthalten. Empfohlen ab <?php echo esc_html( $campaign['min_budget'] ); ?> Werbebudget im Monat je Kanal.</p>
 		</div>
 	</section>
 
@@ -237,10 +237,10 @@ get_header();
 		<div class="blatt">
 			<h2>So beginnt die Zusammenarbeit</h2>
 			<ol class="omf-spalten omf-schritte" role="list">
-				<li><h3>Messung prüfen.</h3><p>Die Betreuung beginnt erst, wenn eine echte Testanfrage ankommt und gezählt wird. Fehlt das, kommt zuerst die <a class="satzlink" href="<?php echo esc_url( $routes['conversion'] ); ?>" data-track-action="omf_to_conversion" data-track-category="navigation" data-track-section="omf_start">Conversion-Analyse</a> für <?php echo esc_html( $fest( hu_analysis_price() ) ); ?> oder das <a class="satzlink" href="<?php echo esc_url( $routes['tracking_setup'] ); ?>" data-track-action="omf_start_to_tracking_setup" data-track-category="navigation" data-track-section="omf_start">Tracking zum Festpreis</a>.</p></li>
+				<li><h3>Messung prüfen.</h3><p>Die Betreuung beginnt erst, wenn eine echte Testanfrage ankommt und gezählt wird. Fehlt das, kommt zuerst die <a class="satzlink" href="<?php echo esc_url( $routes['conversion'] ); ?>" data-track-action="omf_to_conversion" data-track-category="navigation" data-track-section="omf_start">Conversion-Analyse</a> für <?php echo esc_html( $fest( hu_analysis_price() ) ); ?> oder das <a class="satzlink" href="<?php echo esc_url( $routes['tracking_setup'] ); ?>" data-track-action="omf_start_to_tracking_setup" data-track-category="navigation" data-track-section="omf_start">Tracking zum Festpreis</a>. Übernehme ich eine bestehende Website, steht davor der Übernahme-Check für <?php echo esc_html( $fest( hu_freelancer_takeover_check_price() ) ); ?>. Den Betrag rechne ich an.</p></li>
 				<li><h3>Kampagnen aufbauen.</h3><p>Laufen noch keine Kampagnen, baue ich sie auf: <?php echo esc_html( $campaign['setup'] ); ?> je Kanal, einmalig.</p></li>
 				<li><h3>Erster Monat.</h3><p>Rechnung zehn Tage vor Monatsbeginn. Die Arbeit beginnt nach Zahlungseingang.</p></li>
-				<li><h3>Nach 90 Tagen.</h3><p>Sie bekommen schriftlich, was die Werbung gebracht hat, und entscheiden: ausbauen, ändern oder beenden.</p></li>
+				<li><h3>Im dritten Monat.</h3><p>Sie bekommen schriftlich, was die Werbung gebracht hat, bevor die Rechnung für den vierten Monat kommt. Dann entscheiden Sie: ausbauen, ändern oder beenden.</p></li>
 			</ol>
 		</div>
 	</section>
