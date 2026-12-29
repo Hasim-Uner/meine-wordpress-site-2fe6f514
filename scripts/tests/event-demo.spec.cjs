@@ -880,3 +880,21 @@ test('Werbepause · direkter Einstieg und offene Rechnung', async ({ page }) => 
   await expect(page.locator('#hu-ed-route-title')).toContainText('pausiert');
   await expect(page.locator('#hu-ed-left')).toHaveText('900 €');
 });
+
+test('Abläufe · Team und Automatik bleiben bei doppelter Schrift lesbar', async ({ page }) => {
+  await openDemo(page, 320);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '200%';
+  });
+  await page.locator('[data-v="0"]').press('Enter');
+  for (const width of [320, 390, 540, 640, 1120]) {
+    await page.setViewportSize({ width, height: 680 });
+    for (const index of [0, 1, 2]) {
+      await page.locator('[data-c="' + index + '"]').press('Space');
+      const fits = await page.locator('.stage, .node, .node small').evaluateAll((nodes) =>
+        nodes.every((node) => node.scrollWidth <= node.clientWidth + 1),
+      );
+      expect(fits).toBe(true);
+    }
+  }
+});

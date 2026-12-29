@@ -650,6 +650,21 @@
 }
 #hu-event-demo .node small {
   font-size: 0.78rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+@container (max-width: 18rem) {
+  #hu-event-demo .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  #hu-event-demo .art,
+  #hu-event-demo .node[data-n] {
+    grid-area: auto;
+  }
+  #hu-event-demo .wires {
+    display: none;
+  }
 }
 #hu-event-demo .insight {
   margin-top: var(--s1);
