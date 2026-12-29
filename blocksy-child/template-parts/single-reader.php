@@ -94,7 +94,7 @@ get_template_part( 'template-parts/blog-header' );
 
 		if ( $is_provider_post ) {
 			$article_context = [
-				'eyebrow'         => $is_aroundhome_decision_request ? __( 'Eigenes Angebot', 'blocksy-child' ) : __( 'Kurz beantwortet', 'blocksy-child' ),
+				'eyebrow'         => __( 'Eigenes Angebot', 'blocksy-child' ),
 				'title'           => __( 'Seriosität und wirtschaftliche Eignung sind zwei verschiedene Fragen.', 'blocksy-child' ),
 				'text'            => __( 'Der Beitrag ordnet beides getrennt ein. Für Ihren Betrieb entscheidet am Ende der reale Preis pro gewonnenem Auftrag.', 'blocksy-child' ),
 				'primary_label'   => __( 'Portal-Zukauf und eigenen Anfrageweg vergleichen', 'blocksy-child' ),
@@ -112,6 +112,15 @@ get_template_part( 'template-parts/blog-header' );
 				$article_context['primary_url'] = home_url( '/solar-waermepumpen-leadgenerierung/#sofortkontakt' );
 				$article_context['secondary_label'] = __( 'Lohnt sich ein eigener Anfrageweg? Marktcheck', 'blocksy-child' );
 				$article_context['secondary_url'] = $audit_url;
+				// Slug-Prüfung nach der Aroundhome-Messung (bis 03.01.2027) entfernen, dann gilt die Reihenfolge für beide Beiträge.
+				if ( $is_checkfox_decision_request ) {
+					$article_context['primary_label'] = 'Marktcheck, ' . hu_marketcheck_price();
+					$article_context['primary_url'] = $audit_url;
+					$article_context['primary_track'] = 'cta_portal_to_marktcheck';
+					$article_context['secondary_label'] = 'Sofortkontakt-Setup, ' . hu_format_eur( $solar_setup_price );
+					$article_context['secondary_url'] = home_url( '/solar-waermepumpen-leadgenerierung/#sofortkontakt' );
+					$article_context['secondary_track'] = 'cta_portal_to_sofortkontakt';
+				}
 			}
 		} elseif ( hu_is_b2b_campaign_article( $post_slug ) ) {
 			$article_context = [
@@ -330,7 +339,7 @@ get_template_part( 'template-parts/blog-header' );
 		<?php endif; ?>
 
 		<?php // Ratgeber beginnen mit dem Inhalt; ihr Kontaktweg steht in der Abschluss-Tafel. ?>
-		<?php if ( ! $ratgeber && ! $is_design_aesthetics && ! $is_aroundhome_decision_request ) : ?>
+		<?php if ( ! $ratgeber && ! $is_design_aesthetics && ! $is_provider_decision_request ) : ?>
 			<?php get_template_part( 'template-parts/article-context-bridge', null, $context_bridge ); ?>
 		<?php endif; ?>
 
@@ -353,7 +362,7 @@ get_template_part( 'template-parts/blog-header' );
 			<?php if ( $is_provider_decision_request ) : ?>
 				<div class="nexus-article-content nexus-article-content--decision" data-track-section="article_content">
 					<?php if ( $is_checkfox_decision_request ) : ?>
-						<?php get_template_part( 'template-parts/checkfox-decision-cockpit' ); ?>
+						<?php get_template_part( 'template-parts/checkfox-decision-cockpit', null, [ 'context_bridge' => $context_bridge ] ); ?>
 					<?php else : ?>
 						<?php get_template_part( 'template-parts/aroundhome-decision-cockpit', null, [ 'context_bridge' => $context_bridge ] ); ?>
 					<?php endif; ?>
