@@ -536,13 +536,13 @@ function hu_b2b_market_figures() {
 		[
 			'key'    => 'dibbern_2008_projects',
 			'value'  => 'sechs',
-			'body'   => 'nach Indien vergebene Softwareprojekte einer großen deutschen Bank beschreibt die Fallstudie zum Zusatzaufwand des Auftraggebers.',
+			'body'   => 'nach Indien vergebene Softwareprojekte eines großen deutschen Finanzdienstleisters beschreibt die Fallstudie zum Zusatzaufwand des Auftraggebers.',
 			'source' => 'Dibbern, Winkler, Heinzl (2008), doi.org/10.2307/25148843; Zusammenfassung gelesen',
 		],
 		[
 			'key'    => 'rai_2009_projects',
 			'value'  => '155',
-			'body'   => 'ins Ausland vergebene IT-Projekte von 22 Projektleitern gingen in die Feldstudie zu Austausch, Vertrauen und Kostenüberschreitung ein; Zusammenhänge.',
+			'body'   => 'strategisch wichtige, ins Ausland vergebene IT-Projekte von 22 Projektleitern gingen in die Feldstudie zu Austausch, Vertrauen und Kostenüberschreitung ein; Zusammenhänge.',
 			'source' => 'Rai, Maruping, Venkatesh (2009), doi.org/10.2307/20650313; Zusammenfassung gelesen',
 		],
 		[

@@ -63,6 +63,7 @@ function hu_ratgeber_registry() : array {
 			'vorher'          => [
 				'fce7a686d49343f06d9b2b35f93e1e462b0747e438a8fccda0457060d1b6b74f',
 				'3af2514784ffc7561badbcaf3e6ee0a83eb04af0d0c85c07289ee2d2e90a0aa5',
+				'99770384656804131c45720ab8b2a97299d91f8914c919f3ac22ca75e3259a23',
 			],
 		],
 		'wordpress-seo-keine-anfragen' => [
@@ -217,7 +218,7 @@ function hu_ratgeber_source( string $slug ) : string {
  * @return void
  */
 function hu_maybe_refresh_ratgeber() : void {
-	$option_key = 'hu_ratgeber_refreshed_2027_01_01';
+	$option_key = 'hu_ratgeber_refreshed_2027_01_02';
 
 	if ( wp_installing() || wp_doing_ajax() || wp_doing_cron() || get_option( $option_key ) ) {
 		return;
