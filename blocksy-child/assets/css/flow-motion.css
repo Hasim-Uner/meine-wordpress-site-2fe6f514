@@ -184,7 +184,7 @@
   z-index: -1;
   inset: 50%;
   margin: -70px;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--marker) 24%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--marker) 12%, transparent), transparent);
   transition: opacity var(--t-norm) var(--ease-weich);
 }
 .begleiter i {
@@ -215,6 +215,13 @@
 @keyframes begleiter-klick { from { opacity: 0.9; } to { opacity: 0; transform: scale(1.5); } }
 .begleiter[data-art="knopf"].ist-klick i { animation-name: begleiter-knopf; }
 @keyframes begleiter-knopf { from { opacity: 0.9; } to { opacity: 0; transform: scale(1.06, 1.3); } }
+
+/* Der eigene Pfeil eines Textlinks tritt zurueck, der Ring bringt ihn mit. */
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hat-pfeil:not(:focus-visible) .flow-pfeil-platz { opacity: 0; }
+  .hu-flow .textlink.hat-pfeil:not(:focus-visible) { background-size: calc(100% - var(--pfeil, 0px)) 42%; }
+  .hu-flow .textlink.hat-pfeil:not(:focus-visible)::after { right: var(--pfeil, 0px); }
+}
 
 @media print { .begleiter { display: none; } }
 

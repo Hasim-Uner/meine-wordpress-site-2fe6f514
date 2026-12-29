@@ -16,8 +16,12 @@
 
   const KNOPF = '.tun, .tuer, .btn, .fs-knopf, button';
   const STUMM = 'input, textarea, select, label, iframe, video, form, [contenteditable], [role="dialog"], dialog, [class*="chat"], [id*="chat"]';
+  const PFEIL = /[\u2190-\u2199]\s*$/;
   const FREI = 30;
   const MARKE = 26;
+
+  const pfeile = new WeakMap();                 // Link -> Platz seines Pfeils
+  const flaechen = new WeakMap();               // Links, die wie Knoepfe aussehen
 
   let ring = null;
   let zeichen = null;
@@ -33,6 +37,44 @@
   let geprueft = true;
   let hoch = scrollY;
   const ist = { x: 0, y: 0, b: FREI, h: FREI, r: FREI / 2 };
+
+  // Mit Maus zeigt der Ring den Pfeil eines Links erst beim Hingehen. Der
+  // gedruckte Pfeil tritt dafuer zurueck, sein Platz bleibt. Karten und Knoepfe
+  // behalten ihren; ohne Maus, beim Druck und bei Tastaturfokus steht er da.
+  function ordnen() {
+    const links = [...document.querySelectorAll('a[href]')].filter(a => PFEIL.test(a.textContent)
+      && a.children.length < 2 && !a.closest(KNOPF + ', .leiste, ' + STUMM));
+    const stile = links.map(a => { const c = getComputedStyle(a); return parseFloat(c.borderTopWidth) > 0 || !/^(transparent|rgba\(.*, 0\))$/.test(c.backgroundColor); });
+    const mitLinie = [];
+    links.forEach((link, i) => {
+      if (stile[i]) return flaechen.set(link, link);
+      const kind = link.lastElementChild;
+      const platz = document.createElement('span');
+      platz.className = 'flow-pfeil-platz';
+      let text = link.lastChild;
+      if (kind && /^\s*[\u2190-\u2199]\s*$/.test(kind.textContent)) {
+        text = kind.previousSibling;
+        kind.before(platz);
+        platz.append(kind);
+      } else if (text.nodeType === 3 && PFEIL.test(text.data)) {
+        platz.textContent = text.data.trim().slice(-1);
+        text.data = text.data.trimEnd().slice(0, -1);
+        link.append(platz);
+      } else return;
+      // Der Abstand davor gehoert zum Pfeil, sonst liefe die Unterstreichung weiter.
+      if (text && text.nodeType === 3 && /\s$/.test(text.data)) {
+        text.data = text.data.trimEnd();
+        platz.prepend(' ');
+      }
+      link.classList.add('hat-pfeil');
+      pfeile.set(link, platz);
+      if (link.matches('.textlink')) mitLinie.push(link);
+    });
+    // Erst alle messen, dann alle setzen.
+    mitLinie.map(link => pfeile.get(link).getBoundingClientRect().width)
+      .forEach((breite, i) => mitLinie[i].style.setProperty('--pfeil', breite.toFixed(1) + 'px'));
+  }
+  if (erlaubt()) ordnen();
 
   function bauen() {
     ring = document.createElement('div');
@@ -59,7 +101,7 @@
   function deuten(el) {
     ziel = null;
     if (!el || !el.closest || el.closest(STUMM)) return 'aus';
-    const knopf = el.closest(KNOPF);
+    const knopf = el.closest(KNOPF) || flaechen.get(el.closest('a[href]'));
     if (knopf) {
       if (knopf.disabled) return 'aus';
       ziel = knopf;
@@ -72,6 +114,10 @@
     }
     const link = el.closest('a[href]');
     if (link) {
+      if (pfeile.has(link)) {
+        ziel = pfeile.get(link);
+        return richtung(link);
+      }
       // Grosse Linkflaechen umrandet er wie Knoepfe, statt ihren Text zu verdecken.
       if (link.offsetHeight > 60) {
         ziel = link;
@@ -80,6 +126,7 @@
       // Im Fliesstext und im Menue ist neben dem Link kein Platz fuer ein Zeichen.
       const absatz = link.closest('p, li, nav');
       if (absatz && (absatz.matches('.leiste nav') || absatz.textContent.trim().length > link.textContent.trim().length + 3)) return 'frei';
+      if (PFEIL.test(link.textContent)) return 'frei';
       ziel = link;
       return richtung(link);
     }
@@ -127,6 +174,9 @@
         b: k.width + 2 * rand, h: k.height + 2 * rand,
         r: parseFloat(getComputedStyle(ziel).borderTopLeftRadius) + rand || rand,
       };
+    } else if (k && ziel.className === 'flow-pfeil-platz') {
+      // Genau dort, wo der eigene Pfeil des Links stand.
+      soll = { x: k.right + 1, y: k.top + k.height / 2, b: MARKE, h: MARKE, r: MARKE / 2 };
     } else if (k) {
       // Zeichen hinter dem Link, bei Akkordeons auf der Kante, an der sie aufgehen.
       const falte = art === 'auf' || art === 'zu';

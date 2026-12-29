@@ -95,6 +95,13 @@ test('pointer companion: tells buttons, links and folds apart and rests on field
   await over('a[href="/blog/"]', 'weiter');
   await over('a[href="https://example.org/"]', 'hinaus');
   await over('a[href^="#%E0"]', 'runter');
+  // Ein Pfeil je Link: Der eigene ruht, sein Platz bleibt, der Ring zeigt ihn dort.
+  const eigener = page.locator('a[href="/pfeil/"] .flow-pfeil-platz');
+  await expect(eigener).toHaveCSS('opacity', '0');
+  await expect(page.locator('a[href="/pfeil/"]')).toHaveText('Preise →');
+  await over('a[href="/pfeil/"]', 'weiter');
+  await expect(ring.locator('svg')).toHaveCSS('opacity', '1');
+  await expect.poll(async () => { const [r, b] = [await ring.boundingBox(), await eigener.boundingBox()]; return Math.round(r.x + r.width / 2 - 1 - b.x - b.width); }).toBe(0);
   await over('a[href="/satz/"]', 'frei');
   await over('summary', 'auf');
   await page.locator('summary').click();
@@ -117,7 +124,7 @@ test('pointer companion stays away with reduced motion and on touch screens', as
   const phone = await context.newPage();
   await open(phone, '/', 390);
   await phone.locator('summary').tap();
-  await expect(phone.locator('.begleiter')).toHaveCount(0);
+  await expect(phone.locator('.begleiter, .flow-pfeil-platz')).toHaveCount(0);
   await context.close();
 });
 
