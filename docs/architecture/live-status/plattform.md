@@ -130,12 +130,9 @@ Glossar-Synchronisierung steht aus.
 - Nach dem Merge je eine Testanfrage über `/kontakt/`, `/whitelabel-retainer/`
   und den Marktcheck: CRM-Eintrag, Sales-Chance, interne Mail und Bestätigung
   prüfen.
-- Versuch Ersteinschätzung: Zählung 2026-09-25 bis 2026-11-20, Entscheidung
-  nach der Tabelle in `docs/experimente/ersteinschaetzung.md`. Die finale
-  Fassung bildet eine eigene Beobachtungsphase; Einsendungen vor und nach dem
-  Deploy getrennt auswerten. Nach dem Deploy eine Einsendung über
-  `/kontakt/?focus=ersteinschaetzung` schicken (Betreff-Präfix bei
-  kontakt@hasimuener.de prüfen) und die Wochentabelle führen.
+- Versuch Ersteinschätzung: beendet und im Kanon abgeschaltet
+  (`docs/experimente/ersteinschaetzung.md`). Prüfen, ob `wp-config.php` den
+  Schalter `HU_EXPERIMENT_ERSTEINSCHAETZUNG` selbst setzt; dieser Wert ginge vor.
 - WP-Cron: Wegen des Seiten-Caches ist ein echter Server-Cron für `wp-cron.php`
   nötig, sonst laufen Follow-ups und Antwortfrist-Wächter nur bei
   Admin-Besuchen zuverlässig. Im Repo nicht prüfbar.

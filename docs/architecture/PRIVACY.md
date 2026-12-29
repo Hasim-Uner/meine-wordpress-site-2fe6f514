@@ -227,8 +227,9 @@ ohne Namen“. Ausgewählte Antworten gehen als Teil des Anfragetexts an
 denselben Endpunkt. Sie werden weder separat gespeichert noch an die
 Formularstatistik übergeben.
 
-Die Ersteinschätzung (`/kontakt/?focus=ersteinschaetzung`, Versuch laut
-`docs/experimente/ersteinschaetzung.md`) ist dasselbe Formular am selben
+Die Ersteinschätzung (beendeter, abgeschalteter Versuch laut
+`docs/experimente/ersteinschaetzung.md`; der Endpunkt nimmt sie aus
+zwischengespeicherten Seiten noch an) ist dasselbe Formular am selben
 Endpunkt mit derselben Pflicht-Checkbox. Sie ist ein Kurzformular mit drei
 Feldern: Website-URL (Pflicht), Ziel als optionaler Satz im Feld `message` und
 E-Mail. Einen Namen fragt sie nicht; der Server nimmt dann die Domain der URL

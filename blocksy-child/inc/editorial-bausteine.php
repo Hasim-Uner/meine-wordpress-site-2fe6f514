@@ -386,8 +386,10 @@ add_shortcode( 'hu_pruefliste', 'hu_pruefliste_shortcode' );
  *
  * Intro, Button-Text, "Sie schicken / Sie bekommen" und Antwortzeit kommen
  * aus hu_first_assessment_text() und hu_response_promise(). Ist der Versuch
- * Ersteinschaetzung ausgeschaltet, bleibt nur die Projektanfrage als
- * primaerer Button.
+ * Ersteinschaetzung ausgeschaltet (Standard), bleibt nur die Projektanfrage als
+ * primaerer Button. Titel und Ablauf kommen dann aus hu_project_request_text():
+ * Die Titel im Artikel ("Schicken Sie mir Ihre URL ...") versprechen die
+ * Ersteinschaetzung und stuenden sonst ohne Angebot da.
  *
  * `variante="whitelabel"` fuehrt Agenturen in die Aufgabenbeschreibung auf der
  * White-Label-Seite statt in die Projektanfrage.
@@ -425,11 +427,16 @@ function hu_abschluss_shortcode( $atts, $content = null ) : string {
 	$track       = '' !== $track ? $track : 'blog';
 	$whitelabel  = 'whitelabel' === (string) $atts['variante'];
 	$first_on    = 'ersteinschaetzung' === (string) $atts['variante'] && hu_first_assessment_enabled();
+	$first_off   = 'ersteinschaetzung' === (string) $atts['variante'] && ! $first_on;
 	$project_url = function_exists( 'hu_get_contact_intake_url' )
 		? hu_get_contact_intake_url( 'project', (string) $atts['fokus'] )
 		: add_query_arg( 'type', 'project', home_url( '/kontakt/' ) );
 	$id          = hu_editorial_bausteine_dom_id( 'hu-abschluss' );
 	$zusatz      = hu_editorial_bausteine_inner( $content );
+
+	if ( $first_off ) {
+		$titel = hu_project_request_text( 'title' );
+	}
 
 	$html  = '<aside class="hu-abschluss tafel" aria-labelledby="' . esc_attr( $id ) . '" data-track-section="abschluss">';
 	$html .= '<div class="hu-abschluss__raster"><div class="hu-abschluss__haupt">';
@@ -483,9 +490,14 @@ function hu_abschluss_shortcode( $atts, $content = null ) : string {
 
 	$html .= '</div>';
 
-	if ( $first_on || $whitelabel ) {
-		$schicken = $whitelabel ? 'Aufgabe, gewünschten Zeitraum und eine E-Mail-Adresse' : hu_first_assessment_text( 'card_send' );
-		$bekommen = $whitelabel ? 'Rückfragen und eine Einschätzung, ob und wann ich es übernehmen kann' : hu_first_assessment_text( 'card_get' );
+	if ( $first_on || $first_off || $whitelabel ) {
+		$schicken = $first_on ? hu_first_assessment_text( 'card_send' ) : hu_project_request_text( 'send' );
+		$bekommen = $first_on ? hu_first_assessment_text( 'card_get' ) : hu_project_request_text( 'get' );
+
+		if ( $whitelabel ) {
+			$schicken = 'Aufgabe, gewünschten Zeitraum und eine E-Mail-Adresse';
+			$bekommen = 'Rückfragen und eine Einschätzung, ob und wann ich es übernehmen kann';
+		}
 
 		$html .= '<dl class="hu-abschluss__ablauf">';
 		$html .= '<div><dt>Sie schicken</dt><dd>' . esc_html( $schicken ) . '</dd></div>';

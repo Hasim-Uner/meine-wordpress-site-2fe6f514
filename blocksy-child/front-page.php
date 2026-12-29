@@ -89,9 +89,10 @@ $project_link = static function ( $focus ) {
 };
 
 /*
- * Versuch "Kostenlose Ersteinschaetzung" (Schalter und Texte im Kanon).
- * An: Ersteinschaetzung fuehrt in Kopf, Hero, Fall, Preisen und Abschluss.
- * Aus: Die Projektanfrage ersetzt sie; die Preiszeile entfaellt.
+ * Beendeter Versuch "Kostenlose Ersteinschaetzung" (Schalter und Texte im Kanon).
+ * Aus (Standard): Projektanfrage ist der einzige Weg; die Karte nach den
+ * Angeboten und die zweite Karte im Abschluss entfallen.
+ * An (Rueckweg): Ersteinschaetzung in Fall, nach den Angeboten und im Abschluss.
  */
 $first_assessment_on = hu_first_assessment_enabled();
 // Projektanfrage ist das Hauptziel; die Ersteinschaetzung ist das Auffangnetz.
@@ -837,10 +838,10 @@ get_header();
 					<?php // Hauptziel zuerst und stark gerahmt; die Ersteinschaetzung ist das Auffangnetz. ?>
 					<article class="st-einstieg st-einstieg--haupt" aria-labelledby="einstieg-projekt-h">
 						<p class="st-klein-label">Projektanfrage</p>
-						<h3 class="st-h3" id="einstieg-projekt-h">Für Ihr Vorhaben bekommen Sie einen Festpreis.</h3>
+						<h3 class="st-h3" id="einstieg-projekt-h"><?php echo esc_html( hu_project_request_text( 'title' ) ); ?></h3>
 						<dl>
-							<div><dt>Sie schicken</dt><dd>Ausgangslage, Engpass und Ziel</dd></div>
-							<div><dt>Sie bekommen</dt><dd>Eine fachliche Einordnung, danach Umfang, Festpreis und Zeitrahmen</dd></div>
+							<div><dt>Sie schicken</dt><dd><?php echo esc_html( hu_project_request_text( 'send' ) ); ?></dd></div>
+							<div><dt>Sie bekommen</dt><dd><?php echo esc_html( hu_project_request_text( 'get' ) ); ?></dd></div>
 						</dl>
 						<a class="<?php echo esc_attr( $project_cta_class ); ?>" href="<?php echo esc_url( $contact_url ); ?>" data-track-action="home_close_contact" data-track-category="lead_gen" data-track-section="abschluss">Projekt anfragen <span class="pf" aria-hidden="true">→</span></a>
 					</article>

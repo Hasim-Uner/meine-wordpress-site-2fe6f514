@@ -65,7 +65,7 @@ Kritische Dateien:
 - Inhalte sind template-owned. Editor-FAQ-Caches bleiben ausgeschlossen.
 - Fünf Angebotslinks nutzen den vorhandenen Kontaktablauf mit passendem Typ und `focus`.
 - Finale Fassung (Repo 2026-10-02, Livegang offen): Der Ersteinschätzungs-Schalter
-  steuert Kopf, Hero, Fall, Preisabschluss und Seitenabschluss. Die Kopf-Tür
+  (seit 2026-12-30 aus) steuert Fall, Preisabschluss und Seitenabschluss. Die Kopf-Tür
   liegt zentral in `inc/funnel-doors.php`; dieselbe Datei unterdrückt nur auf
   der Homepage das Fußregister. Globale Kopf-/Fuß-Templates bleiben unverändert.
 - Herkunft und Besuchsprotokoll bleiben ausschließlich im Browser; E3-Zahlen

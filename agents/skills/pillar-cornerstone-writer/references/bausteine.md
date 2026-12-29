@@ -129,11 +129,12 @@ Markieren) und „Zurücksetzen“. Nichts wird im Browser gespeichert.
 
 ### `[hu_abschluss …]Zusatzzeile[/hu_abschluss]` — Abschluss-Tafel
 
-Dunkle Tafel am Artikelende, mit `data-hu-schema-skip`. Intro, Button-Text,
-„Sie schicken / Sie bekommen“ und Antwortzeit kommen aus
-`hu_first_assessment_text()` und `hu_response_promise()`. Primär `hu_first_assessment_url()`, sekundär
-`hu_get_contact_intake_url( 'project', $fokus )`. Ist der Versuch
-Ersteinschätzung aus, bleibt nur die Projektanfrage als primärer Button.
+Dunkle Tafel am Artikelende, mit `data-hu-schema-skip`. Der Versuch
+Ersteinschätzung ist aus: Es bleibt ein Button,
+`hu_get_contact_intake_url( 'project', $fokus )`; bei `variante="ersteinschaetzung"`
+kommen Titel und „Sie schicken / Sie bekommen“ aus `hu_project_request_text()`,
+die Antwortzeit aus `hu_response_promise()`. Neue Artikel nutzen
+`variante="projekt"`: gleicher Button, eigener `titel`, ohne Ablaufliste.
 
 | Attribut | Bedeutung |
 |---|---|

@@ -186,17 +186,38 @@ function hu_response_promise( $variant = 'phrase' ) {
 	return sprintf( 'Antwort %s', $short );
 }
 
-// ── Versuch: Kostenlose Ersteinschaetzung ─────────────────────────
-// Direktinteressenten ohne fertiges Projekt bekommen einen niedrigschwelligen
-// ersten Schritt: URL schicken, drei Befunde schriftlich zurueck. Laufzeit,
-// Messgroesse und Abbruchregel stehen in docs/experimente/ersteinschaetzung.md.
+// ── Projektanfrage: der eine Weg ──────────────────────────────────
+/**
+ * Customer-facing wording of the project request card.
+ *
+ * Abschluss der Startseite und Abschluss-Tafel im Artikel ([hu_abschluss])
+ * lesen dieselben Saetze.
+ *
+ * @param string $key Text key: title, send or get.
+ * @return string Empty string for an unknown key.
+ */
+function hu_project_request_text( $key ) {
+	$texts = [
+		'title' => 'Für Ihr Vorhaben bekommen Sie einen Festpreis.',
+		'send'  => 'Ausgangslage, Engpass und Ziel',
+		'get'   => 'Eine fachliche Einordnung, danach Umfang, Festpreis und Zeitrahmen',
+	];
+
+	return isset( $texts[ $key ] ) ? $texts[ $key ] : '';
+}
+
+// ── Beendeter Versuch: Kostenlose Ersteinschaetzung ───────────────
+// Direktinteressenten ohne fertiges Projekt bekamen einen niedrigschwelligen
+// ersten Schritt: URL schicken, drei Befunde schriftlich zurueck. Seit dem
+// 30.12.2026 abgeschaltet; Verlauf und Entscheidung stehen in
+// docs/experimente/ersteinschaetzung.md.
 //
-// Der Schalter nimmt den Versuch vollstaendig zurueck. Aus heisst: Startseite
-// und /kontakt/ rendern exakt wie vorher, ?focus=ersteinschaetzung faellt
-// auf die normale Projektanfrage zurueck. Abschalten ohne Deploy geht ueber
-// wp-config.php:
+// Der Schalter bleibt als Rueckweg. Aus (Standard) heisst: Alle Einstiege
+// fuehren zur Projektanfrage, ?focus=ersteinschaetzung aus alten Links faellt
+// auf das normale Anfrageformular zurueck. Wieder einschalten ohne Deploy geht
+// ueber wp-config.php:
 //
-//   define( 'HU_EXPERIMENT_ERSTEINSCHAETZUNG', false );
+//   define( 'HU_EXPERIMENT_ERSTEINSCHAETZUNG', true );
 //
 // Eine Ausnahme: Der Endpoint contact-request nimmt das Anliegen auch bei
 // ausgeschaltetem Schalter an. Sonst ginge eine Einsendung aus einer noch
@@ -204,10 +225,10 @@ function hu_response_promise( $variant = 'phrase' ) {
 //
 // Gezaehlt wird nur ueber den Betreff der Mails (Praefix unten). Kein Cookie,
 // kein Skript, kein Consent-Banner.
-defined( 'HU_EXPERIMENT_ERSTEINSCHAETZUNG' ) || define( 'HU_EXPERIMENT_ERSTEINSCHAETZUNG', true );
+defined( 'HU_EXPERIMENT_ERSTEINSCHAETZUNG' ) || define( 'HU_EXPERIMENT_ERSTEINSCHAETZUNG', false );
 
 // Kennung in URL (?focus=), Formular und CRM (_nexus_contact_request_type).
-// Nie aendern, solange der Versuch laeuft: sonst zaehlen alte Links nicht mehr.
+// Nicht aendern: Alte Links, zwischengespeicherte Seiten und CRM-Eintraege tragen sie.
 define( 'HU_FIRST_ASSESSMENT_KEY', 'ersteinschaetzung' );
 define( 'HU_FIRST_ASSESSMENT_LABEL', 'Ersteinschätzung' );
 // "Ein Satz": das Ziel-Feld ist bewusst keine zweite Nachricht.

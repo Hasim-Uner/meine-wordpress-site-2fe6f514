@@ -1,7 +1,8 @@
 <?php
 /** Render the actual homepage, canon and global navigation without WordPress. */
-if ( 'off' === ( $argv[1] ?? '' ) ) {
-	define( 'HU_EXPERIMENT_ERSTEINSCHAETZUNG', false );
+// Default is the canon value (assessment off); 'on' renders the way back.
+if ( 'on' === ( $argv[1] ?? '' ) ) {
+	define( 'HU_EXPERIMENT_ERSTEINSCHAETZUNG', true );
 }
 require __DIR__ . '/glossary-links-harness.php';
 require_once get_stylesheet_directory() . '/inc/canon/reference-canon.php';

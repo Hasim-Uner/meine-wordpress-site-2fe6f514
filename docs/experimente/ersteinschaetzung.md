@@ -1,9 +1,28 @@
 # Versuch: Kostenlose Ersteinschätzung
 
-Direktinteressenten ohne fertiges Projekt bekommen auf der Startseite einen
-niedrigschwelligen ersten Schritt: URL schicken, drei Befunde schriftlich
-zurück, ohne Verpflichtung. Der Versuch läuft acht Wochen und lässt sich per
-Schalter vollständig zurücknehmen.
+**Beendet, abgeschaltet am 2026-12-30.** Direktinteressenten ohne fertiges
+Projekt bekamen auf der Startseite einen niedrigschwelligen ersten Schritt: URL
+schicken, drei Befunde schriftlich zurück, ohne Verpflichtung. Der Versuch war
+auf acht Wochen angelegt und per Schalter vollständig zurücknehmbar.
+
+## Abschluss
+
+- Die Laufzeit endete am 2026-11-20, ohne dass eine Entscheidung fiel.
+- Am 2026-12-30 hat der Betreiber den Versuch abgeschaltet, mit der Folge, die
+  die Regel unten für „Abschalten“ vorsieht: Die Projektanfrage ist wieder der
+  einzige Button.
+- Einsendungen nicht ausgewertet: Die Wochentabelle unter „Messung“ ist leer,
+  dieses Repo enthält keine Zahlen. Eine Aussage über Wirkung oder Nachfrage
+  lässt sich daraus nicht ableiten.
+- Der Schalter steht im Kanon auf `false`. Code und An-Zustand bleiben als
+  Rückweg erhalten und getestet.
+- Mit dem Abschalten enden diese Klick-Aktionen: `home_case_ersteinschaetzung`,
+  `home_offers_ersteinschaetzung`, `home_close_ersteinschaetzung`,
+  `website_offer_ersteinschaetzung` und die Aktionen `…_close_ersteinschaetzung`
+  der Abschluss-Tafeln in den drei Artikeln. `home_case_contact` beginnt
+  mit demselben Livegang; Auswertungen davor und danach nicht zusammenlegen.
+
+Die Abschnitte darunter sind das Protokoll des Versuchs.
 
 ## Laufzeit
 
@@ -31,14 +50,14 @@ Die Abbruchregel unten gilt daneben weiter.
 
 ## Was sich ändert, solange der Schalter an ist
 
-- **Startseite `/`**: Seit Freigabe 04.10.2026 führen Kopf, Fall,
-  Ersteinschätzungs-Tafel nach den Angeboten und Seitenabschluss zur
-  Ersteinschätzung. Die Hauptaktion im Hero führt unabhängig vom Versuch
+- **Startseite `/`**: Fall, Ersteinschätzungs-Karte nach den Angeboten und
+  Seitenabschluss führen zur Ersteinschätzung. Der Kopf führt seit 2026-10-22
+  auch bei aktivem Versuch zur Projektanfrage, davor zur Ersteinschätzung. Die Hauptaktion im Hero führt unabhängig vom Versuch
   zur Projektanfrage; daneben „Leistungsumfang & Preise“. Ein Preislink im
   Kicker entfällt, der Kanonpreis bleibt Klartext. Kanon-Schalter und Texte
   bleiben zentral; Vorher/Nachher des Hero-Routingwechsels separat auswerten.
-  Schalter aus: Projektanfrage in Kopf, Hero und Fall; die zusätzliche Zeile
-  bei den Preisen und die Ersteinschätzungs-Karte im Abschluss entfallen.
+  Schalter aus: Projektanfrage in Kopf, Hero, Fall und Abschluss; die Karte
+  nach den Angeboten und die Ersteinschätzungs-Karte im Abschluss entfallen.
 - **`/kontakt/?focus=ersteinschaetzung`**: Kurzformular mit drei Feldern
   (seit 2026-10-03): Website-URL (Pflicht), „Was soll die Seite erreichen?“
   (ein Satz, optional) und E-Mail, dazu die Datenschutz-Checkbox. H1 „Welche
@@ -61,7 +80,10 @@ Die Abschluss-Tafel des Beitrags (`[hu_abschluss variante="ersteinschaetzung"]`,
 und denselben Kanon-Texten in die Ersteinschätzung. Daneben steht
 „Relaunch-Projekt anfragen“ (`/kontakt/?type=project&focus=relaunch`). Hooks:
 `blog_relaunch_close_ersteinschaetzung` und `blog_relaunch_close_project`.
-Ist der Schalter aus, zeigt die Tafel nur die Projektanfrage.
+Ist der Schalter aus, zeigt die Tafel nur die Projektanfrage; Titel und Ablauf
+kommen dann aus `hu_project_request_text()` statt aus dem Artikel. Dasselbe gilt
+für `/agentic-coding/` und `/wordpress-seo-keine-anfragen/`. Die Links unter den
+Werkzeugen „Relaunch“ und „Engpass“ führen dann ebenfalls zur Projektanfrage.
 
 - **Zählung:** unverändert über das Betreff-Präfix. Einsendungen aus dem
   Beitrag laufen in dieselbe Summe wie die der Startseite.
@@ -181,13 +203,13 @@ oder Segmente gibt es nicht.
 
 ## Schalter
 
-Standard ist an. Abschalten ohne Deploy über `wp-config.php`:
+Standard ist aus. Wieder einschalten ohne Deploy über `wp-config.php`:
 
 ```php
-define( 'HU_EXPERIMENT_ERSTEINSCHAETZUNG', false );
+define( 'HU_EXPERIMENT_ERSTEINSCHAETZUNG', true );
 ```
 
-Dauerhaft ab: den Standardwert im Kanon auf `false` setzen und deployen.
+Steht dort noch ein eigener Wert, gilt dieser vor dem Kanon.
 
 Ist der Schalter aus, zeigt die finale Startseite Projektanfragen und
 `/kontakt/` verhält sich wie vor dem Versuch; `?focus=ersteinschaetzung` fällt auf die normale Projektanfrage
@@ -227,8 +249,8 @@ Repo-Umsetzung: 2026-10-02. Livegang und Beginn der Beobachtung sind noch offen.
 Hypothese: Fall vor Preis und die Herkunftszeile erhöhen den Anteil der
 Ersteinschätzungen über den Fall-CTA. Nach sechs Wochen ab Livegang werden
 `home_case_ersteinschaetzung` und `home_head_ersteinschaetzung` sowie die
-Qualität der daraus entstandenen Einsendungen verglichen. Der Kopf trägt
-separat `nav_header_ersteinschaetzung`; Preise und Abschluss tragen eigene
+Qualität der daraus entstandenen Einsendungen verglichen. Der Kopf trug
+bis 2026-10-22 separat `nav_header_ersteinschaetzung`; Preise und Abschluss tragen eigene
 Hooks. Kein neuer Analytics-Code, Speicher oder Netzaufruf wird ergänzt.
 Die Herkunft bleibt lokal und wird nicht als CRM- oder Kampagnendatum ausgegeben.
 
@@ -246,10 +268,10 @@ ausgeschaltet. Das geht jederzeit, auch vor Ablauf der acht Wochen.
 - **Behalten**: Den Versuch in den regulären Routing-Vertrag übernehmen
   (`docs/architecture/CONVERSION_ROUTING.md`) und den Abschnitt „Versuch“ im
   Kanon umbenennen.
-- **Zurücknehmen**: Schalter aus, danach den Code in einem eigenen PR
+- **Zurücknehmen** (gewählt): Schalter aus. Den Code später in einem eigenen PR
   entfernen. Einsendungen im CRM bleiben erhalten.
 
-## Manuell nach dem Deploy
+## Manuell nach einem Wiedereinschalten
 
 - Eine Testeinsendung über `/kontakt/?focus=ersteinschaetzung` schicken und
   prüfen, dass sie mit dem Präfix bei kontakt@hasimuener.de ankommt. Den
