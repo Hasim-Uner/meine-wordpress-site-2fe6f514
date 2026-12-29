@@ -1,0 +1,64 @@
+/* /online-marketing-freelancer/: Delta auf landingpage-offer.css.
+   Monatsplan, Spalten, Grenzen und die Breiten der beiden Tabellen. */
+
+.omf-page h2 { max-width: 22ch; }
+.omf-page ol { margin: 0; padding: 0; list-style: none; }
+.omf-page .omf-preiszeile { margin: 0; }
+.omf-page .lp-kopf .ausgang { margin-top: var(--s3); }
+.omf-page .omf-oben { align-items: start; }
+
+/* ══ Monatsplan ═══════════════════════════════════════════════ */
+
+.omf-page .omf-plan { padding: clamp(1.2rem, 3vw, 2.4rem); }
+.omf-page .omf-plan figcaption { padding-bottom: var(--s2); color: var(--grau); }
+
+.omf-plan li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--s1) var(--s2);
+  align-items: baseline;
+  padding-block: var(--s2);
+  border-top: 1px solid var(--haar);
+}
+
+.omf-plan__woche { color: var(--grau); }
+.omf-page .omf-plan b { font-family: var(--serif-display); font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+
+/* Ein Feld je Woche: gefuellt ist die Woche der Zeile. */
+.omf-plan i { grid-column: 1 / -1; height: 4px; background: var(--haar); }
+.omf-plan i::before { content: ""; display: block; width: 25%; height: 100%; margin-left: calc((var(--woche) - 1) * 25%); background: var(--stempel); }
+
+/* ══ Anlass, Ablauf, Grenzen ══════════════════════════════════ */
+
+.omf-spalten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s4); }
+.omf-page .omf-schritte { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s4); counter-reset: schritt; }
+.omf-spalten li { padding-top: var(--s2); border-top: 2px solid var(--strich); }
+.omf-spalten p { padding-top: var(--s1); color: var(--grau); }
+.omf-schritte li { counter-increment: schritt; }
+.omf-schritte h3::before { content: counter(schritt) " "; color: var(--matt); }
+
+.omf-liste li { padding-block: var(--s2); border-top: 1px solid var(--haar); }
+.omf-liste li:last-child { border-bottom: 1px solid var(--haar); }
+
+/* ══ Umfang und Tabellen ══════════════════════════════════════ */
+
+.omf-page .omf-umfang li { grid-template-columns: minmax(0, 0.4fr) minmax(0, 1.6fr); }
+.omf-page .omf-varianten { width: 100%; }
+.omf-page .omf-varianten th:first-child { width: 40%; }
+.omf-page .omf-hinweis { padding-top: var(--s3); }
+.omf-page .omf-vergleich { table-layout: fixed; width: 100%; }
+.omf-page .omf-vergleich :is(th, td):first-child { width: 16%; }
+.omf-page .omf-vergleich :is(th, td):last-child { padding-left: var(--s2); background: var(--papier); }
+.omf-page .omf-vergleich tbody td:last-child { font-weight: 500; }
+.omf-page .omf-vergleich thead th { white-space: normal; vertical-align: bottom; }
+.omf-page .omf-vergleich thead th:last-child { padding-top: var(--s1); color: var(--tinte); font-weight: 600; box-shadow: inset 0 4px var(--stempel); }
+
+@media (max-width: 960px) {
+  .omf-spalten, .omf-page .omf-schritte { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+}
+
+@media (max-width: 640px) {
+  .omf-page .omf-umfang li { grid-template-columns: minmax(0, 1fr); }
+  .omf-page .lp-tabelle :is(th, td):is(:first-child, :last-child) { width: auto; }
+  .omf-page .omf-vergleich tbody td:last-child { padding: var(--s1) var(--s2); box-shadow: inset 4px 0 var(--stempel); }
+}

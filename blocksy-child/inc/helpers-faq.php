@@ -103,6 +103,63 @@ function nexus_get_landingpage_faq_items() {
 	];
 }
 
+/**
+ * Return the FAQ set for the ongoing care offer /online-marketing-freelancer/.
+ *
+ * Shared between the page template and the FAQPage node in inc/org-schema.php.
+ * `link` ist optional und erscheint nur auf der Seite: Ziel, Text, Track-Name.
+ *
+ * @return array<int, array{key: string, question: string, answer: string, link?: array{0: string, 1: string, 2: string}}>
+ */
+function nexus_get_online_marketing_freelancer_faq_items() {
+	$campaign = hu_campaign_prices();
+
+	return [
+		[
+			'key'      => 'kosten',
+			'question' => 'Was kostet ein Online Marketing Freelancer?',
+			'answer'   => sprintf( 'Bei mir %1$s im Monat netto für den festen Umfang mit zwei Werbekanälen, %2$s mit einem Kanal. Ich rechne die Betreuung nicht nach Stunden ab, sondern nach Umfang. Werbebudget und Lizenzen kommen dazu und laufen über Ihre Konten.', hu_care_role_price(), hu_care_role_price( 'one_channel' ) ),
+		],
+		[
+			'key'      => 'stunden',
+			'question' => 'Wie viele Stunden bekomme ich dafür?',
+			'answer'   => 'Sie bekommen den Umfang, der oben steht. Für die Weiterentwicklung der Website sind es bis zu 16 Stunden im Monat. Alles andere ist Ergebnis: betreute Kanäle, Testanfrage, Bericht.',
+		],
+		[
+			'key'      => 'bindung',
+			'question' => 'Wie lange bin ich gebunden?',
+			'answer'   => sprintf( '%s Monate, danach monatlich kündbar. Nach 90 Tagen steht die Entscheidung schriftlich im Bericht.', ucfirst( hu_pricing_count_word( hu_care_role_term_months() ) ) ),
+		],
+		[
+			'key'      => 'ausfall',
+			'question' => 'Was passiert bei Urlaub oder Krankheit?',
+			'answer'   => 'Die Kampagnen laufen in Ihren Konten weiter, Urlaub kündige ich vier Wochen vorher an. Alle Konten gehören Ihnen, jede Änderung ist dokumentiert. Eine Vertretung gibt es nicht.',
+		],
+		[
+			'key'      => 'nur-werbung',
+			'question' => 'Betreuen Sie auch nur Google Ads oder nur Meta?',
+			'answer'   => sprintf( 'Ja. Die Kampagnenbetreuung gibt es einzeln für %1$s mit einem Kanal und %2$s mit zwei Kanälen im Monat.', $campaign['care_one'], $campaign['care_two'] ),
+			'link'     => [ home_url( '/performance-marketing/' ), 'Zur Kampagnenbetreuung', 'omf_to_performance' ],
+		],
+		[
+			'key'      => 'garantie',
+			'question' => 'Garantieren Sie mehr Anfragen?',
+			'answer'   => 'Nein. Ich sage zu, dass gemessen wird, welche Werbung Anfragen bringt, und dass Sie nach 90 Tagen eine klare Entscheidungsgrundlage haben.',
+		],
+		[
+			'key'      => 'agentur',
+			'question' => 'Wir sind eine Agentur und suchen einen Freelancer. Passt das?',
+			'answer'   => 'Für Agenturen gibt es ein eigenes Angebot mit Festpreisen für WordPress, Tracking und Anfragestrecken. Kampagnen bleiben dabei bei Ihnen.',
+			'link'     => [ hu_get_commercial_route( 'whitelabel' ), 'White-Label für Agenturen', 'omf_to_whitelabel' ],
+		],
+		[
+			'key'      => 'passung',
+			'question' => 'Für wen passt das nicht?',
+			'answer'   => 'Für Unternehmen ohne WordPress-Website, ohne Werbebudget oder mit dem Wunsch nach täglicher Anwesenheit. Dann ist eine eigene Stelle oder eine Agentur die bessere Wahl.',
+		],
+	];
+}
+
 /** Visible website FAQs and FAQPage use this single source. */
 function nexus_get_website_faq_items() {
 	$rules = hu_website_calculator_rules();

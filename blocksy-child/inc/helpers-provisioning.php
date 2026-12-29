@@ -344,6 +344,12 @@ function nexus_get_provisioned_pages() {
 			'excerpt'  => 'Laufende Facebook- und Instagram-Kampagnen für Photovoltaikbetriebe, persönlich betreut und mit dem Vertrieb abgestimmt: welche Anfragen zu Beratungsterminen und Angeboten führen.',
 			'template' => 'page-meta-ads-solar-betreuung.php',
 		],
+		[
+			'slug'     => 'online-marketing-freelancer',
+			'title'    => 'Online Marketing Freelancer',
+			'excerpt'  => 'Laufende Betreuung von Website, Werbung und Messung mit festem Monatsumfang und festem Monatspreis.',
+			'template' => 'page-online-marketing-freelancer.php',
+		],
 	];
 }
 

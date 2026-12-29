@@ -287,6 +287,11 @@ function hu_get_forced_singular_seo_map() {
 				'title'       => 'Meta Ads für PV-Betriebe übernehmen und betreuen | Haşim Üner',
 				'description' => 'Haşim Üner übernimmt laufende Facebook- und Instagram-Kampagnen von PV-Betrieben und prüft mit dem Vertrieb, welche Anfragen zu Beratungsterminen führen.',
 			],
+			// Query-Owner "online marketing freelancer" (docs/seo/query-ownership.csv).
+			'online-marketing-freelancer' => [
+				'title'       => 'Online Marketing Freelancer: fester Umfang, fester Preis',
+				'description' => sprintf( 'Online Marketing Freelancer für Unternehmen: Website, Google Ads, Meta und Messung aus einer Hand. Fester Monatsumfang für %1$s, nach %2$s Monaten monatlich kündbar.', hu_care_role_price( 'standard', true ), hu_pricing_count_word( hu_care_role_term_months() ) ),
+			],
 			'technisches-seo-wordpress' => [
 				'title'       => 'Technisches WordPress-SEO: Befund & Korrektur | Haşim Üner',
 				'description' => sprintf( 'Technisches SEO für bestehende WordPress-Websites: SEO-Befund für %s netto zu Indexierung, Vorlagen und Ladezeit, danach Korrekturen zum Festpreis.', hu_seo_finding_price() ),

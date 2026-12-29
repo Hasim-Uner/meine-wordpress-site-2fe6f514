@@ -328,6 +328,7 @@ function hu_footer_register_suppressed_templates() {
 		'page-wordpress-wartung.php',
 		'page-technisches-seo-wordpress.php',
 		'page-meta-ads-solar-betreuung.php',
+		'page-online-marketing-freelancer.php',
 	];
 }
 
@@ -552,6 +553,11 @@ function hu_offer_header() {
 			'short' => 'Betreuung',
 			'focus' => 'meta_ads_betreuung',
 			'links' => [ 'bericht' => 'Bericht', 'zusammenarbeit' => 'Betreuung', 'fall' => 'Ergebnis', 'uebergabe' => 'Übergabe' ],
+		],
+		'online-marketing-freelancer' => [
+			'short' => 'Betreuung',
+			'focus' => 'kampagnen',
+			'links' => [ 'umfang' => 'Umfang & Preis', 'grenzen' => 'Grenzen', 'vergleich' => 'Vergleich', 'start' => 'Start', 'beleg' => 'Beleg', 'fragen' => 'FAQ' ],
 		],
 		'server-side-tracking-b2b' => [
 			'short' => 'Tracking',

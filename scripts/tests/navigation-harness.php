@@ -41,6 +41,8 @@ function nav_test_contexts() {
 		'conversion'    => [ 'path' => '/conversion-optimierung/', 'front' => false, 'page' => 'conversion-optimierung', 'template' => 'page-conversion-optimierung.php' ],
 		// Meta-Ads-Betreuung fuer PV-Betriebe: Money Page ohne Tuerregister, generische Projekt-Tuer.
 		'meta_ads_solar' => [ 'path' => '/meta-ads-solar-betreuung/', 'front' => false, 'page' => 'meta-ads-solar-betreuung', 'template' => 'page-meta-ads-solar-betreuung.php' ],
+		// Laufende Betreuung zum festen Monatspreis: Money Page ohne Tuerregister.
+		'online_marketing' => [ 'path' => '/online-marketing-freelancer/', 'front' => false, 'page' => 'online-marketing-freelancer', 'template' => 'page-online-marketing-freelancer.php' ],
 		'not_found'     => [ 'path' => '/gibt-es-nicht/', 'front' => false, 'page' => '', 'template' => '' ],
 		'whitelabel'    => [ 'path' => '/whitelabel-retainer/', 'front' => false, 'page' => 'whitelabel-retainer', 'template' => 'page-whitelabel-retainer.php' ],
 		// Solar-Seite: Leiste im Modus fokus (Wortmarke und Leiter der Seite).

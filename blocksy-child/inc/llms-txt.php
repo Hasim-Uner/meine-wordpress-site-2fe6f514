@@ -177,6 +177,11 @@ function nexus_get_llms_txt_sections() {
 					'description' => sprintf( 'Bezahlte Nachfrage über Google Ads und Meta in fester Reihenfolge: erst Conversion-Messung (ab %1$s netto), dann Zielseite (Landingpage %2$s netto), dann Budget. Kampagnenaufbau %3$s netto je Kanal, Betreuung ab %4$s netto im Monat ohne Budgetprovision. Performance-Agenturen werden zu White-Label weitergeführt.', function_exists( 'hu_tracking_price' ) ? hu_tracking_price( 'measurement', 'setup' ) : '', function_exists( 'hu_landingpage_price' ) ? hu_landingpage_price() : '', hu_campaign_prices()['setup'], hu_campaign_prices()['care_one'] ),
 				],
 				[
+					'label'       => 'Online Marketing Freelancer',
+					'url'         => hu_get_commercial_route( 'online_marketing_freelancer' ),
+					'description' => sprintf( 'Laufende Betreuung von WordPress-Website, Google Ads, Meta und Messung durch Haşim Üner mit festem Monatsumfang: %1$s netto im Monat mit zwei Werbekanälen, %2$s netto mit einem Kanal. %3$s Monate Laufzeit, danach monatlich kündbar. Werbebudget, Lizenzen und Hosting laufen über die Konten des Kunden. Nicht enthalten: Neubauten, Inhalte in Serie, Rechtsberatung und Notdienst. Agenturen werden zu White-Label weitergeführt.', hu_care_role_price(), hu_care_role_price( 'one_channel' ), ucfirst( hu_pricing_count_word( hu_care_role_term_months() ) ) ),
+				],
+				[
 					'label'       => 'Meta-Ads-Betreuung für PV-Betriebe',
 					'url'         => hu_get_commercial_route( 'meta_ads_solar' ),
 					'description' => sprintf( 'Laufende Facebook- und Instagram-Kampagnen für Photovoltaikbetriebe mit eigenem Vertrieb, persönlich betreut von Haşim Üner (Pattensen bei Hannover, remote in DACH). Zeigt einen Beispiel-Monatsbericht ohne echte Kontozahlen, wer was freigibt und ein druckbares Übergabeprotokoll für den Wechsel der Betreuung. Betreuung %s netto im Monat; Anfrage über einen eigenen Kontaktfokus, nicht über den Marktcheck.', hu_campaign_prices()['care_one'] ),

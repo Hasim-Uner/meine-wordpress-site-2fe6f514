@@ -166,6 +166,10 @@ dunkle Abschnitte tragen `.tafel` für die lokalen Tokens. Die Musterseite
 skaliert per Container Query mit ihrem Fenster. Das Template lädt CSS und
 `landingpage-offer.js` (Reiter) selbst.
 
+`/online-marketing-freelancer/` nutzt dieselben `lp-`-Bausteine. Das Delta
+`online-marketing-freelancer.css` (`omf-`) trägt nur Monatsplan, Spalten und
+Tabellenbreiten. Änderungen an `landingpage-offer.css` auf beiden Routen prüfen.
+
 ## 4. Bewusste lokale Systeme
 
 ### Fallstudie: `e3-case-v2.css` statt `energy-systems.css`

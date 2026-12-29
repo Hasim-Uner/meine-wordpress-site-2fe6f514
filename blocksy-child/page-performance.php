@@ -251,6 +251,7 @@ get_header();
 					<div class="z"><span data-chip-tone="vertrieb">Zwei Kanäle</span><b><?php echo esc_html( $campaign_price['care_two'] ); ?> im Monat: Google Ads und Meta zusammen, mit einem gemeinsamen Bericht</b></div>
 				</div>
 				<p class="vorspann">Ich empfehle mindestens <?php echo esc_html( $campaign_price['min_budget'] ); ?> Werbebudget im Monat für einen Kanal, für zwei Kanäle entsprechend mehr. Ist Ihr Budget kleiner, sind Messung und Landingpage meist der bessere erste Schritt.</p>
+				<p class="vorspann">Soll neben der Werbung auch die Website jeden Monat weiterkommen, gibt es die <a class="satzlink" href="<?php echo esc_url( hu_get_commercial_route( 'online_marketing_freelancer' ) ); ?>" data-track-action="perf_to_omf" data-track-category="navigation" data-track-section="perf_care">laufende Betreuung als Online Marketing Freelancer</a>.</p>
 			</div>
 			<aside class="marg"><p class="note"><span class="label">Werbebudget</span>Das Budget zahlen Sie direkt an Google oder Meta. Die Werbekonten laufen auf Ihren Namen.</p><p class="note"><span class="label">Messung für Meta</span>Werben Sie bei Meta, passt „Server-Side mit Meta“ für <?php echo esc_html( hu_tracking_price( 'pro', 'setup' ) ); ?> netto. Darin ist die Messung für Google enthalten.</p></aside>
 		</div>
