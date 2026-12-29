@@ -7,7 +7,7 @@
 
 | Failed step | Meaning | Next |
 | --- | --- | --- |
-| `Live smoke test`, all routes with a curl error | The runner did not reach the site. Seen five times from 2026-12-19 to 2026-12-24, each time curl 92 on all eight routes | Run `live-state.py`. If routes answer and the revision matches, close as a runner false alarm |
+| `Live smoke test`, all routes with a curl error | The runner did not reach the site. Seen five times from 2026-12-19 to 2026-12-24, each time curl 92 on all eight routes | Read the `Diagnose:` line at the end of the smoke output: it says whether the site answered over HTTP/1.1. Then run `live-state.py`. If routes answer and the revision matches, close as a runner false alarm |
 | `Live smoke test`, single routes with HTTP or H1/title/canonical findings | A real defect on those routes | Fix forward or propose a revert |
 | Build, PHP syntax, SSH, rsync | Upload did not happen or stopped midway | Compare the live revision; a partial rsync needs a new deploy |
 | `Verify production revision came through a merged PR` | Someone pushed to `main` directly | Stop and ask |
