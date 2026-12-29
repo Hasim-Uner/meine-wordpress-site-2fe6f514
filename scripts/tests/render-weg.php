@@ -43,4 +43,9 @@ foreach ( [ 'Eins', 'Zwei', 'Anfrage' ] as $title ) {
 }
 echo '<section style="min-height:700px"><a class="tun" href="/kontakt/">Anfragen</a> <p><a class="textlink" href="/blog/">Weiter</a></p><p><a class="textlink" href="https://example.org/">Hinaus</a></p><p><a class="textlink" href="#%E0%A4%A">Kaputt</a></p><p>Ein Satz mit <a href="/satz/">Link</a> darin.</p>';
 echo '<details><summary>Frage</summary><p>Antwort</p></details><form><input aria-label="Name"></form></section>';
+echo '<section style="min-height:900px"><figure class="st-messtafel">';
+foreach ( [ [ 'Vorher 7 Orte', 150, 1 ], [ 'Ab Monat 3', 22, 0.15 ] ] as [ $satz, $wert, $anteil ] ) {
+	echo '<div class="st-vergleich"><div class="st-vergleich__kopf"><strong><span class="nur-vorlesen">' . $satz . ' </span>' . $wert . '&nbsp;€</strong></div><div class="st-balken"><i style="display:block;height:9px;transform:scaleX(' . $anteil . ');--st-anteil:' . $anteil . '"></i></div></div>';
+}
+echo '</figure><ol class="wl-ablauf">' . str_repeat( '<li style="min-height:60px"><span style="display:block;width:30px;height:30px;border-radius:50%">1</span></li>', 3 ) . '</ol></section>';
 echo '</main></body></html>';

@@ -43,6 +43,9 @@ function hu_flow_assets() {
 	}
 	hu_enqueue_css( 'hu-flow-motion', 'flow-motion.css', [ 'nexus-system-css' ] );
 	hu_enqueue_js( 'hu-begleiter', 'begleiter.js' );
+	if ( hu_weg_aktuell() && 'kontakt' !== hu_weg_kennung() ) {
+		hu_enqueue_js( 'hu-flow-szenen', 'flow-szenen.js' );
+	}
 	if ( hu_weg_aktuell() && ! hu_weg_motiv() && 'kontakt' !== hu_weg_kennung() ) {
 		hu_enqueue_js( 'hu-weg-saite', 'weg-saite.js' );
 	}

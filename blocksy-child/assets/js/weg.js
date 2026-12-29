@@ -158,7 +158,8 @@
       }
     });
   }, { threshold: .35 });
-  main.querySelectorAll('.st-messtafel, .agentur-strecke, .agentur-fall-balken, .perf-order-list, .strecke:has(.stationen), .ablauf, .wl-ablauf, .mas-schritte, .seo-angebot-schritte')
+  // Mit Flow Motion spielt flow-szenen.js alle Bilder ausser denen der Agentur-Seite.
+  main.querySelectorAll('.agentur-strecke, .agentur-fall-balken' + (fluss ? '' : ', .st-messtafel, .perf-order-list, .strecke:has(.stationen), .ablauf, .wl-ablauf, .mas-schritte, .seo-angebot-schritte'))
     .forEach(bild => beobachter.observe(bild));
 
   if (!fluss && !mitKapsel && !mitMotiv) {
