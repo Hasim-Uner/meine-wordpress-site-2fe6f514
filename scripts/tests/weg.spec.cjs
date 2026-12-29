@@ -72,9 +72,11 @@ test('measured routes keep the previous motion until their window ends', () => {
   expect(before).not.toContain('hu-flow');
   expect(before).not.toContain('flow-motion.css');
   expect(before).not.toContain('begleiter.js');
+  expect(before).not.toContain('flow-szenen.js');
   const after = render('/wordpress-agentur-hannover/', '2027-01-04');
   expect(after).toContain('hu-flow');
   expect(after).toContain('weg-saite.js');
+  expect(after).toContain('flow-szenen.js');
   expect(render('/ga4-tracking-setup/')).not.toContain('weg-saite.js');
 });
 
@@ -117,4 +119,35 @@ test('pointer companion stays away with reduced motion and on touch screens', as
   await phone.locator('summary').tap();
   await expect(phone.locator('.begleiter')).toHaveCount(0);
   await context.close();
+});
+
+test('scenes: figures wait below the fold, count once and end on the real value', async ({ page }) => {
+  const errors = await open(page);
+  const text = () => page.locator('.st-messtafel').textContent();
+  const bars = () => page.locator('.st-balken i').evaluateAll(els => els.map(el => Math.round(new DOMMatrix(getComputedStyle(el).transform).a * 100)));
+  const real = await text();
+  await expect.poll(bars).toEqual([0, 0]);
+  // Der Text wartet nie, auch wenn der Balken noch leer ist.
+  expect(real).toContain('22');
+  await page.locator('.st-messtafel').scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 500);
+  await expect.poll(text, { intervals: [40] }).not.toBe(real);
+  const running = await text();
+  expect(running).toContain('Vorher 7 Orte');
+  expect(running).toContain('Ab Monat 3');
+  await expect.poll(text, { timeout: 5000 }).toBe(real);
+  await expect.poll(bars).toEqual([100, 15]);
+  await expect(page.locator('.flow-licht, .flow-welle, .flow-strich-licht')).toHaveCount(0, { timeout: 6000 });
+  expect(errors).toEqual([]);
+});
+
+test('scenes: printing and reduced motion show the finished picture', async ({ page }) => {
+  await open(page);
+  const bar = page.locator('.st-balken i').first();
+  await expect(bar).toHaveCSS('transform', 'matrix(0, 0, 0, 1, 0, 0)');
+  await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
+  await expect(bar).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page);
+  await expect(bar).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
 });
