@@ -209,16 +209,15 @@ function hu_funnel_door_link( array $door, array $args = [] ) {
 }
 
 /**
- * Return the slugs of the portal assessments (Checkfox, Aroundhome).
+ * Return the slugs of the portal assessments with the Sofortkontakt door.
  *
- * Wer eine dieser Einordnungen liest, kauft heute Portal-Anfragen: der Kopf
- * zeigt dort den Sofortkontakt statt des Marktchecks.
+ * Checkfox zeigt die Marktcheck-Tür des Dossiers. Aroundhome behält den
+ * Sofortkontakt bis zum Ende der Messung (03.01.2027); danach Slug entfernen.
  *
  * @return array<int, string>
  */
 function hu_funnel_portal_post_slugs() {
 	return [
-		'checkfox-solar-waermepumpe-einordnung',
 		'aroundhome-solar-einordnung',
 	];
 }

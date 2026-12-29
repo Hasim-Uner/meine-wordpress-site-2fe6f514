@@ -237,6 +237,7 @@ $expect_funnel = [
 	'whitelabel'    => [ 'voll', 'aufgabe', 'whitelabel' ],
 	'solar'         => [ 'fokus', null, 'energy' ],
 	'portal'        => [ 'leser', 'sofort', 'energy' ],
+	'portal_checkfox' => [ 'leser', 'marktcheck', 'energy' ],
 	'article_lead'  => [ 'leser', 'marktcheck', 'energy' ],
 	'article_track' => [ 'leser', 'tracking', 'tracking' ],
 	'article_cro'   => [ 'leser', 'projekt', '' ],

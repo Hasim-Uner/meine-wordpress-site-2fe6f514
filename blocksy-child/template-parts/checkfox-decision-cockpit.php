@@ -117,6 +117,10 @@ $toc_items = [
 		<?php endif; ?>
 	</section>
 
+	<?php if ( ! empty( $args['context_bridge'] ) ) : ?>
+		<?php get_template_part( 'template-parts/article-context-bridge', null, $args['context_bridge'] ); ?>
+	<?php endif; ?>
+
 	<section class="hu-checkfox__section" data-track-section="checkfox_contract">
 		<h2>Vertragscheck vor der Unterschrift</h2>
 		<p class="hu-checkfox__section-lead">Seriosität zeigt sich weniger am Auftritt eines Portals als daran, ob diese acht Punkte vor der Unterschrift schriftlich beantwortet sind. Bleibt einer offen, verschiebt sich das Risiko auf Ihren Betrieb. Der Check bewertet weder Checkfox noch einen konkreten Vertrag, sondern nur, wie belastbar Ihr Informationsstand ist. Es wird nichts gespeichert und nichts versendet.</p>
