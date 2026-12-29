@@ -112,15 +112,6 @@ get_template_part( 'template-parts/blog-header' );
 				$article_context['primary_url'] = home_url( '/solar-waermepumpen-leadgenerierung/#sofortkontakt' );
 				$article_context['secondary_label'] = __( 'Lohnt sich ein eigener Anfrageweg? Marktcheck', 'blocksy-child' );
 				$article_context['secondary_url'] = $audit_url;
-				// Slug-Prüfung nach der Aroundhome-Messung (bis 03.01.2027) entfernen, dann gilt die Reihenfolge für beide Beiträge.
-				if ( $is_checkfox_decision_request ) {
-					$article_context['primary_label'] = 'Marktcheck, ' . hu_marketcheck_price();
-					$article_context['primary_url'] = $audit_url;
-					$article_context['primary_track'] = 'cta_portal_to_marktcheck';
-					$article_context['secondary_label'] = 'Sofortkontakt-Setup, ' . hu_format_eur( $solar_setup_price );
-					$article_context['secondary_url'] = home_url( '/solar-waermepumpen-leadgenerierung/#sofortkontakt' );
-					$article_context['secondary_track'] = 'cta_portal_to_sofortkontakt';
-				}
 			}
 		} elseif ( hu_is_b2b_campaign_article( $post_slug ) ) {
 			$article_context = [

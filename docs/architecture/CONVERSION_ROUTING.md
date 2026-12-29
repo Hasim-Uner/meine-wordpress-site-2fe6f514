@@ -83,7 +83,7 @@ Use the Marktcheck as primary next action when the page is clearly about:
 - Solar lead costs, CPO/CPL and own lead generation versus portals
 - Solar-specific funnel architecture and qualification
 
-On both provider decision articles, the context box follows the calculator and is labelled as an own offer. On Checkfox, the primary CTA is the Marktcheck and the secondary CTA goes to `/solar-waermepumpen-leadgenerierung/#sofortkontakt`. Aroundhome keeps the reverse order until its SEO measurement ends on 2027-01-03. Tracking actions follow the destination, not the position. Other Energy-cluster routes retain the Marktcheck as their primary destination.
+On both provider decision articles, the context box follows the calculator and is labelled as an own offer. Its primary CTA goes to `/solar-waermepumpen-leadgenerierung/#sofortkontakt` for businesses already buying leads, the secondary CTA remains the Marktcheck; the calculator directly above the box ends with the Marktcheck CTA. Other Energy-cluster routes retain the Marktcheck as their primary destination.
 On the Solar money page itself, the primary hero CTA stays on `#marktcheck`; the secondary hero CTA addresses existing lead buyers and goes to `/kontakt/?type=project&focus=sofortkontakt`. The `#sofortkontakt` bridge remains on the page. Editorial links from the ten related guides open the page without a form anchor; explicit „Marktcheck starten“ CTAs keep `#marktcheck`.
 
 Examples:
