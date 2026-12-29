@@ -266,6 +266,20 @@ for (const slug of ['b2b-landingpage-optimieren']) {
     });
   }
 }
+// Ersteinschätzung abgeschaltet: Die Tafel verspricht nur noch, was die Projektanfrage hält.
+for (const [slug, focus, track] of [['website-relaunch', 'relaunch', 'blog_relaunch'], ['agentic-coding', 'website', 'blog_agentic'], ['wordpress-seo-keine-anfragen', 'conversion', 'blog_keine_anfragen']]) {
+  test(`${slug}: closing panel leads to the project request only`, async ({ page }) => {
+    await open(page, slug, 390);
+    await expect(page.locator('a[href*="focus=ersteinschaetzung"]')).toHaveCount(0);
+    const panel = page.locator('#article-content .hu-abschluss');
+    await expect(panel.locator('.hu-abschluss__titel')).toHaveText('Für Ihr Vorhaben bekommen Sie einen Festpreis.');
+    await expect(panel.locator('.hu-tun')).toHaveCount(1);
+    await expect(panel.locator('.hu-tun')).toHaveAttribute('href', new RegExp(`type=project&focus=${focus}$`));
+    await expect(panel.locator('.hu-tun')).toHaveAttribute('data-track-action', `${track}_close_project`);
+    await expect(panel.locator('.hu-abschluss__ablauf > div')).toHaveCount(3);
+    await expect(panel).not.toContainText(/Ersteinschätzung|kostenlos|drei konkrete Befunde/i);
+  });
+}
 // Vier Ratgeber: Kopfbild, Werkzeug zum Mitnehmen und ein freiwilliger Kontaktweg.
 for (const slug of ratgeber) {
   for (const width of [320, 390, 768, 1440]) {

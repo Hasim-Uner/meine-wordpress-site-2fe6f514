@@ -9,7 +9,7 @@ const types = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/wo
 const artikelCss = ['design-system', 'system', 'single', 'single-editorial', 'editorial-bausteine', 'article-reader-body', 'article-reader-toc', 'single-reader-unified']
   .map(s => `assets/css/${s}.css`).join(',');
 const seiten = {
-  startseite: ['render-homepage.php', 'on'],
+  startseite: ['render-homepage.php'],
   whitelabel: ['render-whitelabel.php'],
   blog: ['render-blog-entry.php', 'home'],
   artikel: ['render-article.php', 'technisches-seo-performance-fundament', `${artikelCss},assets/css/seo-cornerstone.css`],

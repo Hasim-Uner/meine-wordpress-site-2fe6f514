@@ -461,6 +461,27 @@ test('assessment requires the URL on the client before sending', async ({ page }
   expect(await page.evaluate(() => window.requests.length)).toBe(0);
 });
 
+// Old links and cached pages still carry ?focus=ersteinschaetzung&url=…
+test('closed assessment: an old link opens the project request, keeps the URL and reaches the endpoint', async ({ page }) => {
+  await openContact(page, 'assessment_closed', contactUrl + '?focus=ersteinschaetzung&url=beispiel.de');
+  await expect(page.locator('h1')).toHaveText('Ihre Anfrage landet bei mir.');
+  await expect(page.locator('[name="request_type"]')).toHaveValue('project');
+  await expect(page.locator('body')).not.toContainText(/Ersteinschätzung|Befunde|kostenlos/);
+  await expect(page.locator('[name="website_url"]')).toHaveValue('https://beispiel.de');
+  const log = await realEndpoint(page);
+  await controller(page, fixtures.contact.scripts);
+  await answer(page, 'focus', 'tracking');
+  await answer(page, 'fp_lage', firstTrackingAnswer);
+  await answer(page, 'timeline', 'this_week');
+  await answer(page, 'budget', '');
+  await page.fill('[name="email"]', 'fixture@example.test');
+  await page.check('[name="consent"]');
+  await page.click(fahrplan.button);
+  await expect(page.locator(fahrplan.success)).toHaveClass(/is-success/);
+  expect(log.payloads[0]).toMatchObject({ request_type: 'project', focus: 'tracking', website_url: 'https://beispiel.de' });
+  expect(log.results[0].data.ok).toBe(true);
+});
+
 test('whitelabel takes utm_source and utm_campaign from the URL, like the contact form', async ({ page }) => {
   const f = await setup(page, 'whitelabel', { url: 'https://example.test/whitelabel-retainer/?utm_source=linkedin&utm_campaign=agentur-herbst' });
   await submit(page, f);

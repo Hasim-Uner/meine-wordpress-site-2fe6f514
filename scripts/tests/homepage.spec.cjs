@@ -6,9 +6,9 @@ const { execFileSync } = require('node:child_process');
 const theme = path.resolve(__dirname, '../../blocksy-child');
 const renders = {};
 const types = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.webp': 'image/webp' };
-async function open(page, { width = 1440, height = 900, off = false, search = '', referer, awaitFonts = true } = {}) {
+async function open(page, { width = 1440, height = 900, assessment = false, search = '', referer, awaitFonts = true } = {}) {
   await page.setViewportSize({ width, height });
-  const key = off ? 'off' : 'on';
+  const key = assessment ? 'on' : 'default';
   const html = renders[key] ??= execFileSync('php', [path.join(__dirname, 'render-homepage.php'), key], { encoding: 'utf8' });
   await page.route('https://hasimuener.de/**', route => {
     const url = new URL(route.request().url());
@@ -55,10 +55,9 @@ for (const width of [360, 768, 1024, 1440]) {
     await expect(page.locator('[data-track-action="home_case_crm_demo"]')).toHaveAttribute('href', 'https://hasimuener.de/case-study-solar-leadgenerierung/#uebergabe');
     // Direct visit: no origin line at all.
     await expect(page.locator('.st-livegang__herkunft')).toHaveCount(0);
-    await expect(page.locator('#angebote .st-erstcheck')).toContainText('Drei Befunde');
-    await expect(page.locator('#angebote .st-erstcheck form')).toHaveAttribute('action', 'https://hasimuener.de/kontakt/');
-    await expect(page.locator('#angebote .st-erstcheck input[name="focus"]')).toHaveValue('ersteinschaetzung');
-    await expect(page.locator('#angebote .st-erstcheck input[name="url"]')).toHaveAttribute('inputmode', 'url');
+    // The assessment is off: no card after the offers, one entry at the close.
+    await expect(page.locator('.st-erstcheck, .st-urlform')).toHaveCount(0);
+    await expect(page.locator('#anfrage .st-einstieg')).toHaveCount(1);
     await expect(page.locator('.leiste .rechts > .tuer')).toHaveAttribute('data-door', 'projekt');
     await expect(page.locator('.fuss .register')).toHaveCount(0);
     await expect(page.locator('.fuss .verzeichnis')).toHaveCount(1);
@@ -76,7 +75,7 @@ for (const width of [360, 768, 1024, 1440]) {
     const ways = page.locator('#klick .st-hero__wege a');
     await expect(ways).toHaveText(['WordPress-Wartung →', 'Für Agenturen →', 'Solar & Wärmepumpe →']);
     expect(await ways.evaluateAll(els => els.map(el => el.dataset.trackAction))).toEqual(['home_door_maintenance', 'home_door_whitelabel', 'home_door_energy']);
-    // One filled action: offers and the assessment stay quiet, the project request leads.
+    // One filled action: offers stay quiet, the project request leads.
     await expect(page.locator('#angebote .tun:not(.still)')).toHaveCount(0);
     await expect(page.locator('#angebote .st-angebot .tun.still')).toHaveCount(4);
     // The offer list is folded; its summary opens it. Shop and Anfragestrecke stay visible above.
@@ -170,8 +169,8 @@ for (const width of [360, 768, 1024, 1440]) {
     if (width === 360 || width === 1440) {
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       await page.screenshot({ path: test.info().outputPath(`homepage-entry-${width}.png`) });
-      await page.locator('.st-erstcheck').scrollIntoViewIfNeeded();
-      await page.screenshot({ path: test.info().outputPath(`homepage-assessment-${width}.png`) });
+      await page.locator('#anfrage').scrollIntoViewIfNeeded();
+      await page.screenshot({ path: test.info().outputPath(`homepage-close-${width}.png`) });
     }
   });
 
@@ -230,15 +229,35 @@ test('homepage: a link to an offer opens the folded list', async ({ page }) => {
   await expect(page.locator('#angebot-anfragestrecke')).toBeInViewport();
 });
 
-test('homepage: disabled assessment has project routing at every remaining entry', async ({ page }) => {
-  await open(page, { off: true });
+test('homepage: without the assessment there is project routing at every remaining entry', async ({ page }) => {
+  await open(page);
   await expect(page.locator('a[href*="focus=ersteinschaetzung"]')).toHaveCount(0);
   await expect(page.locator('.leiste .rechts > .tuer')).toHaveAttribute('data-door', 'projekt');
   await expect(page.locator('#klick [data-track-category="lead_gen"]')).toHaveText('Projekt anfragen →');
   await expect(page.locator('#arbeiten [data-track-category="lead_gen"]')).toHaveText('Projekt anfragen →');
   await expect(page.locator('#angebote .st-erstcheck')).toHaveCount(0);
   await expect(page.locator('#anfrage .st-einstieg')).toHaveCount(1);
+  expect(await page.locator('#main').innerText()).not.toMatch(/Ersteinschätzung|drei Befunde/i);
 });
+
+// The switch in the canon stays as the way back.
+for (const width of [360, 768, 1024, 1440]) {
+  test(`homepage ${width}: switched back on, the assessment stands quietly beside the project request`, async ({ page }) => {
+    await open(page, { width, assessment: true });
+    await expect(page.locator('#klick .tun')).toHaveAttribute('href', 'https://hasimuener.de/kontakt/?type=project');
+    await expect(page.locator('.leiste .rechts > .tuer')).toHaveAttribute('data-door', 'projekt');
+    await expect(page.locator('#angebote .st-erstcheck')).toContainText('Drei Befunde');
+    await expect(page.locator('#angebote .st-erstcheck form')).toHaveAttribute('action', 'https://hasimuener.de/kontakt/');
+    await expect(page.locator('#angebote .st-erstcheck input[name="focus"]')).toHaveValue('ersteinschaetzung');
+    await expect(page.locator('#angebote .st-erstcheck input[name="url"]')).toHaveAttribute('inputmode', 'url');
+    await expect(page.locator('#angebote .tun:not(.still)')).toHaveCount(0);
+    await expect(page.locator('#arbeiten a[href*="focus=ersteinschaetzung"]')).toHaveCount(1);
+    await expect(page.locator('#anfrage .st-einstieg')).toHaveCount(2);
+    await expect(page.locator('#anfrage .st-einstieg').first()).toHaveClass(/st-einstieg--haupt/);
+    await expect(page.locator('#anfrage .st-einstieg--haupt .tun:not(.still)')).toHaveText('Projekt anfragen →');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
 
 test('homepage: reached line and static bars under reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
