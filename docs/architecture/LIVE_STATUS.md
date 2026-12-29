@@ -13,7 +13,7 @@ nennt sie samt Template, Assets, Tests und Zeilenbereich.
 | `/whitelabel-retainer/` | [white-label](live-status/white-label.md) |
 | `/wordpress-website-erstellen-lassen/` | [website](live-status/website.md) |
 | `/ga4-tracking-setup/`, `/server-side-tracking-b2b/`, `/server-side-tracking-kosten/` | [tracking](live-status/tracking.md) |
-| Performance, Landingpage, Conversion, Wartung, Meta Ads, technisches SEO, Übernahme | [leistungen](live-status/leistungen.md) |
+| Performance, Online Marketing Freelancer, Landingpage, Conversion, Wartung, Meta Ads, technisches SEO, Übernahme | [leistungen](live-status/leistungen.md) |
 | Agentur, Webdesign und WooCommerce Hannover | [hannover](live-status/hannover.md) |
 | Solar, Wärmepumpe, Portal-Vergleiche, Konsolidierung | [solar](live-status/solar.md) |
 | `/referenzen/`, Fallstudie, Belegregeln | [nachweise](live-status/nachweise.md) |

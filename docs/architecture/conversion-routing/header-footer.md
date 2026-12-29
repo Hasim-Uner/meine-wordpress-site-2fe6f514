@@ -220,6 +220,7 @@ ohne Bedienelement sichtbar. Der Link zur aktuellen Seite trägt
 | Website & WordPress | WordPress-Wartung | `/wordpress-wartung/` | `cta_footer_nav_maintenance` | `navigation` |
 | Marketing & Messung | Technisches SEO | `/technisches-seo-wordpress/` | `cta_footer_nav_technical_seo` | `navigation` |
 | Marketing & Messung | Performance Marketing | `/performance-marketing/` | `cta_footer_nav_performance_marketing` | `navigation` |
+| Marketing & Messung | Online Marketing Freelancer | `/online-marketing-freelancer/` | `cta_footer_nav_online_marketing_freelancer` | `navigation` |
 | Marketing & Messung | Conversion-Tracking | `/ga4-tracking-setup/` | `cta_footer_nav_tracking` | `navigation` |
 | Marketing & Messung | Server-Side Tracking | `/server-side-tracking-b2b/` | `cta_footer_nav_server_side_tracking` | `navigation` |
 | Marketing & Messung | Conversion-Optimierung | `/conversion-optimierung/` | `cta_footer_nav_conversion` | `navigation` |

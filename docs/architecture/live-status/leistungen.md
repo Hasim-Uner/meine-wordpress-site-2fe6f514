@@ -13,6 +13,25 @@ Festpreis aus `hu_landingpage_price()` statt „nach Umfang“, und der zweite
 Belegverweis führt auf `/referenzen/` (`perf_proof_references`) statt ein
 zweites Mal auf die Fallstudie.
 
+## `/online-marketing-freelancer/`
+
+**`/online-marketing-freelancer/`** (`page-online-marketing-freelancer.php`,
+Gutachten-Layout, Repo-Stand 2026-12-29): laufende Betreuung von Website,
+Werbung und Messung mit festem Monatsumfang. Preise aus `hu_care_role_price()`,
+Laufzeit aus `hu_care_role_term_months()`. Weitere Entwicklung liest die 8-Stunden-Stufe über
+`hu_care_role_development_price()`.
+
+Reihenfolge: Kopf mit Monatsplan, `#anlass`, `#umfang` (Liefergruppen, Preis,
+Varianten), `#grenzen`, `#vergleich`, `#start`, `#beleg` (PV-Fall aus
+`hu_e3_canon()`, Quellcode und PageSpeed), `#fragen`, `#anfrage`. Kein eigenes
+Formular; alle CTAs führen auf `/kontakt/?type=project&focus=kampagnen`. FAQ und
+FAQPage-Schema aus `nexus_get_online_marketing_freelancer_faq_items()`, Service
+mit zwei Offers in `inc/org-schema.php`. Seitenanlage über
+`nexus_get_provisioned_pages()`. Query-Owner für `online marketing freelancer`,
+`marketing freelancer` und `freelancer online marketing`. Eingehende Links:
+`/performance-marketing/#betreuung` (`perf_to_omf`) und Fuß; Seiten mit dem
+bisherigen Fuß zeigen den Link erst nach ihrem Stichtag.
+
 ## `/landingpage-erstellen-lassen/`
 
 **`/landingpage-erstellen-lassen/`** (`page-landingpage-erstellen-lassen.php`,

@@ -50,6 +50,7 @@ function hu_weg_routen() {
 		'wordpress-website-uebernehmen'        => [ 1, 2, '', true ],
 		'whitelabel-retainer'                  => [ 1, 3, 'tafel', true ],
 		'meta-ads-solar-betreuung'             => [ 0, 0, '', true ],
+		'online-marketing-freelancer'          => [ 0, 3, '', true ],
 	];
 }
 

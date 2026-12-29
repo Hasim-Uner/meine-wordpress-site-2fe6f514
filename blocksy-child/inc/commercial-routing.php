@@ -112,6 +112,9 @@ function hu_get_commercial_route_map() {
 		// Laufende Meta-Kampagnen fuer PV-Betriebe (seit 2026-12-12). Kontakt im
 		// eigenen Fokus meta_ads_betreuung, nie ueber den Solar-Marktcheck.
 		'meta_ads_solar'  => home_url( '/meta-ads-solar-betreuung/' ),
+		// Laufende Betreuung von Website, Werbung und Messung zum festen
+		// Monatspreis (seit 2026-12-29). Kontakt im Fokus kampagnen.
+		'online_marketing_freelancer' => home_url( '/online-marketing-freelancer/' ),
 		'technical_seo'   => home_url( '/technisches-seo-wordpress/' ),
 		'agentur_local'   => function_exists( 'nexus_get_page_url' )
 			? nexus_get_page_url( [ 'wordpress-agentur-hannover', 'wordpress-agentur' ], home_url( '/wordpress-agentur-hannover/' ) )
@@ -435,6 +438,12 @@ function hu_get_site_footer_navigation_contract() {
 						'label'    => __( 'Performance Marketing', 'blocksy-child' ),
 						'url'      => $urls['performance_marketing'] ?? home_url( '/performance-marketing/' ),
 						'track'    => 'cta_footer_nav_performance_marketing',
+						'category' => 'navigation',
+					],
+					[
+						'label'    => __( 'Online Marketing Freelancer', 'blocksy-child' ),
+						'url'      => $routes['online_marketing_freelancer'],
+						'track'    => 'cta_footer_nav_online_marketing_freelancer',
 						'category' => 'navigation',
 					],
 					[

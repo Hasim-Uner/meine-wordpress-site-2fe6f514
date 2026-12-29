@@ -53,6 +53,13 @@ check( HU_LANDINGPAGE_PRICE === 2490, 'landing page price follows the decision o
 check( [ 1290, 1690, 2290, 3500 ] === [ HU_TRACKING_MEASUREMENT_SETUP, HU_TRACKING_STANDARD_SETUP, HU_TRACKING_PRO_SETUP, HU_TRACKING_CUSTOM_SETUP_MIN ], 'tracking ladder follows the decision of 2026-12-24' );
 check( HU_ANFRAGESTRECKE_PRICE < HU_LANDINGPAGE_PRICE + HU_TRACKING_MEASUREMENT_SETUP, 'the request route costs less than its two main parts' );
 check( HU_CAMPAIGN_CARE_TWO_CHANNELS < 2 * HU_CAMPAIGN_CARE_ONE_CHANNEL, 'two channels cost less than twice one channel' );
+// Laufende Betreuung : guenstiger als die Summe ihrer Bausteine,
+// sonst waere "Einzeln gebucht kostet das mehr" auf der Seite falsch.
+$development = 2 * array_column( HU_FREELANCER_RETAINER_TIERS, 'price', 'hours' )[8];
+check( hu_format_eur( $development ) === hu_care_role_development_price( 2 ), 'care role reads its development blocks from the retainer tiers' );
+check( HU_CARE_ROLE_PRICE < HU_CAMPAIGN_CARE_TWO_CHANNELS + HU_MAINTENANCE_PRICE + $development, 'care role costs less than its parts' );
+check( HU_CARE_ROLE_ONE_CHANNEL < HU_CAMPAIGN_CARE_ONE_CHANNEL + HU_MAINTENANCE_PRICE + $development, 'care role with one channel costs less than its parts' );
+check( hu_format_eur( HU_CARE_ROLE_PRICE ) . ' netto' === hu_care_role_price( 'standard', true ) && hu_format_eur( HU_CARE_ROLE_ONE_CHANNEL ) === hu_care_role_price( 'one_channel' ), 'care role getter returns both variants' );
 check( HU_WEBSITE_PAGE_SALES < HU_LANDINGPAGE_PRICE, 'an additional sales page reusing the website system costs less than a standalone landing page' );
 check( HU_WHITELABEL_LANDINGPAGE_MIN <= (int) round( HU_LANDINGPAGE_PRICE * 0.75 ), 'agencies pay at least 25 % less than end customers for a landing page' );
 check( str_contains( hu_freelancer_website_scope_display(), hu_format_eur( HU_WEBSITE_PAGE_STANDARD ) ), 'website scope phrase names the starting additional-page price' );

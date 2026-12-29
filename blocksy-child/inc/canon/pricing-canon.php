@@ -46,6 +46,8 @@ function hu_pricing_canon() {
 		'anfragestrecke_price'            => HU_ANFRAGESTRECKE_PRICE,
 		'anfragestrecke_crm_price'        => HU_ANFRAGESTRECKE_CRM_PRICE,
 		'seo_finding_price'               => HU_SEO_FINDING_PRICE,
+		'care_role_price'                 => HU_CARE_ROLE_PRICE,
+		'care_role_one_channel_price'     => HU_CARE_ROLE_ONE_CHANNEL,
 		// Als Satzbaustein, nicht als Stufen-Array: [hu_price] gibt nur Skalare aus.
 		'freelancer_retainer_display'     => hu_freelancer_retainer_display(),
 		'maintenance_price'               => HU_MAINTENANCE_PRICE,
@@ -737,6 +739,14 @@ define( 'HU_CAMPAIGN_CARE_ONE_CHANNEL', 990 );
 define( 'HU_CAMPAIGN_CARE_TWO_CHANNELS', 1490 );
 define( 'HU_CAMPAIGN_MIN_BUDGET', 2000 );
 
+// Laufende Betreuung als Online Marketing Freelancer.
+// Fester Monatsumfang aus vorhandenen Bausteinen:
+// Kampagnenbetreuung, WordPress-Wartung und zwei 8-Stunden-Stufen
+// Weiterentwicklung (HU_FREELANCER_RETAINER_TIERS), ohne Paketaufschlag.
+define( 'HU_CARE_ROLE_PRICE', 3500 ); // Standard, zwei Kanäle.
+define( 'HU_CARE_ROLE_ONE_CHANNEL', 3000 );
+define( 'HU_CARE_ROLE_TERM_MONTHS', 3 ); // Mindestlaufzeit, danach monatlich kündbar.
+
 // Technischer SEO-Befund (Entscheidung 22.10.2026): fester Einstieg der
 // SEO-Route, gleiche Logik wie Conversion-Analyse und Übernahme-Check.
 // Schriftlicher Befund; Anrechnung nach hu_credit_sentence().
@@ -849,6 +859,34 @@ function hu_campaign_prices() {
 		'care_two'   => hu_format_eur( HU_CAMPAIGN_CARE_TWO_CHANNELS ),
 		'min_budget' => hu_format_eur( HU_CAMPAIGN_MIN_BUDGET ),
 	];
+}
+
+/**
+ * Display the monthly price of the ongoing care role (/online-marketing-freelancer/).
+ *
+ * @param string $variant  'standard' (zwei Kanäle) oder 'one_channel'.
+ * @param bool   $with_net Append the "netto" qualifier.
+ * @return string
+ */
+function hu_care_role_price( $variant = 'standard', $with_net = false ) {
+	$price = hu_format_eur( 'one_channel' === $variant ? HU_CARE_ROLE_ONE_CHANNEL : HU_CARE_ROLE_PRICE );
+
+	return $with_net ? $price . ' netto' : $price;
+}
+
+/** Minimum term of the ongoing care role in months. */
+function hu_care_role_term_months() {
+	return HU_CARE_ROLE_TERM_MONTHS;
+}
+
+/**
+ * Display the price of one or more 8-hour development blocks (net).
+ *
+ * @param int $blocks Number of 8-hour blocks.
+ * @return string
+ */
+function hu_care_role_development_price( $blocks = 1 ) {
+	return hu_format_eur( (int) $blocks * array_column( HU_FREELANCER_RETAINER_TIERS, 'price', 'hours' )[8] );
 }
 
 /**

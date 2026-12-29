@@ -1455,6 +1455,24 @@ function hu_output_schema()
                 [ '@type' => 'Country', 'name' => 'Schweiz' ],
             ],
         ],
+        // Preise und Umfang wie auf der Seite; Betraege aus pricing-canon.php.
+        'online-marketing-freelancer' => [
+            'name'          => 'Online Marketing Freelancer: laufende Betreuung',
+            'description'   => sprintf( 'Laufende Betreuung von WordPress-Website, Google Ads, Meta und Messung mit festem Monatsumfang. Laufzeit %s Monate, danach monatlich kündbar.', hu_pricing_count_word( hu_care_role_term_months() ) ),
+            'serviceType'   => 'Online-Marketing-Betreuung',
+            'serviceOutput' => 'Betreute Kampagnen, weiterentwickelte und gewartete WordPress-Website, geprüfte Messung, monatliche Testanfrage und Monatsbericht',
+            'offers'        => array_map(
+                static function ( $offer ) {
+                    return [
+                        '@type'              => 'Offer',
+                        'name'               => $offer[0],
+                        'url'                => home_url( '/online-marketing-freelancer/#umfang' ),
+                        'priceSpecification' => [ '@type' => 'UnitPriceSpecification', 'price' => $offer[1], 'priceCurrency' => 'EUR', 'valueAddedTaxIncluded' => false, 'unitCode' => 'MON' ],
+                    ];
+                },
+                [ [ 'Laufende Betreuung, zwei Werbekanäle', HU_CARE_ROLE_PRICE ], [ 'Laufende Betreuung, ein Werbekanal', HU_CARE_ROLE_ONE_CHANNEL ] ]
+            ),
+        ],
         'technisches-seo-wordpress' => hu_get_wordpress_technical_seo_service_definition(),
 
         // Schema == sichtbare Seite: Beschreibung und Angebotskatalog folgen
@@ -1949,9 +1967,13 @@ function hu_output_schema()
             }
         }
 
-        if ('landingpage-erstellen-lassen' === $slug && function_exists('nexus_get_landingpage_faq_items')) {
-            // Dieselbe Quelle wie die sichtbaren Fragen im Template.
-            $landingpage_faq_entities = array_map(
+        // Dieselbe Quelle wie die sichtbaren Fragen im Template.
+        $offer_faq_source = [
+            'landingpage-erstellen-lassen' => 'nexus_get_landingpage_faq_items',
+            'online-marketing-freelancer'  => 'nexus_get_online_marketing_freelancer_faq_items',
+        ][ $slug ] ?? '';
+        if ('' !== $offer_faq_source && function_exists($offer_faq_source)) {
+            $offer_faq_entities = array_map(
                 static function ($item) {
                     return [
                         '@type'          => 'Question',
@@ -1962,18 +1984,18 @@ function hu_output_schema()
                         ],
                     ];
                 },
-                nexus_get_landingpage_faq_items()
+                $offer_faq_source()
             );
 
-            if (!empty($landingpage_faq_entities)) {
+            if (!empty($offer_faq_entities)) {
                 $schemas[] = [
                     '@context'   => 'https://schema.org',
                     '@type'      => 'FAQPage',
-                    '@id'        => home_url('/landingpage-erstellen-lassen/#faq'),
-                    'url'        => home_url('/landingpage-erstellen-lassen/'),
+                    '@id'        => home_url('/' . $slug . '/#faq'),
+                    'url'        => home_url('/' . $slug . '/'),
                     'inLanguage' => 'de',
                     'publisher'  => ['@id' => home_url('/#organization')],
-                    'mainEntity' => $landingpage_faq_entities,
+                    'mainEntity' => $offer_faq_entities,
                 ];
             }
         }
@@ -2323,7 +2345,7 @@ function hu_output_schema()
         global $post;
         if ( isset( $post ) && $post instanceof WP_Post ) {
             $template_owns_faq_schema = (
-                in_array( $slug, [ 'woocommerce-agentur-hannover', 'technisches-seo-wordpress', 'wordpress-website-uebernehmen', 'referenzen', 'ergebnisse', 'case-studies-e-commerce', 'case-studies', 'hasim-uener', 'wordpress-agentur-hannover', 'wordpress-freelancer-hannover', 'server-side-tracking-b2b', 'aroundhome-solar-einordnung', 'whitelabel-retainer', 'whitelabel-retainer-proof', 'whitelabel', 'landingpage-erstellen-lassen', 'wordpress-website-erstellen-lassen', 'wordpress-wartung', 'meta-ads-solar-betreuung' ], true )
+                in_array( $slug, [ 'woocommerce-agentur-hannover', 'technisches-seo-wordpress', 'wordpress-website-uebernehmen', 'referenzen', 'ergebnisse', 'case-studies-e-commerce', 'case-studies', 'hasim-uener', 'wordpress-agentur-hannover', 'wordpress-freelancer-hannover', 'server-side-tracking-b2b', 'aroundhome-solar-einordnung', 'whitelabel-retainer', 'whitelabel-retainer-proof', 'whitelabel', 'landingpage-erstellen-lassen', 'wordpress-website-erstellen-lassen', 'wordpress-wartung', 'meta-ads-solar-betreuung', 'online-marketing-freelancer' ], true )
                 // Template-owned pages must not emit FAQs from invisible editor caches.
                 || is_page_template( 'page-ergebnisse.php' )
                 || is_page_template( 'page-case-studies-e-commerce.php' )

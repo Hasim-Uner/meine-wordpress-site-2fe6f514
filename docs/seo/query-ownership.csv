@@ -148,6 +148,12 @@ performance marketing b2b;/performance-marketing/;commercial;owned;service-clust
 # leadgenerierung/ besitzt weiter den Aufbau eines eigenen Anfragesystems.
 meta ads photovoltaik betreuung;/meta-ads-solar-betreuung/;commercial;owned;seo-meta.php forced-map (2026-12-12), page-meta-ads-solar-betreuung.php;performance marketing b2b|leadgenerierung waermepumpe
 meta ads betreuung pv betrieb;/meta-ads-solar-betreuung/;commercial;owned;seo-meta.php forced-map (2026-12-12), page-meta-ads-solar-betreuung.php;performance marketing b2b
+# Laufende Betreuung (2026-12-29): /online-marketing-freelancer/ besitzt den Intent
+# "eine Person fuer Website, Werbung und Messung, laufend". Kampagnen ohne Website
+# bleiben bei /performance-marketing/, "wordpress freelancer" bei der Startseite.
+online marketing freelancer;/online-marketing-freelancer/;commercial;owned;SERP-Probe 2026-12-29: Plattformen und Jobbörsen auf 1–3, Einzelanbieter auf 4, 6, 7. Volumen laut OpenSEO 29.12.2026: 140/Monat;performance marketing b2b|wordpress freelancer
+marketing freelancer;/online-marketing-freelancer/;commercial;owned;SERP-Probe 2026-12-29: Plattformen und Jobbörsen auf 1–3, Einzelanbieter auf 4, 6, 7. Volumen laut OpenSEO 29.12.2026: 260/Monat;online marketing freelancer
+freelancer online marketing;/online-marketing-freelancer/;commercial;owned;SERP-Probe 2026-12-29: Plattformen und Jobbörsen auf 1–3, Einzelanbieter auf 4, 6, 7. Volumen laut OpenSEO 29.12.2026: 140/Monat;online marketing freelancer
 # Tracking-Angebot (Darstellung 2026-10-09): /ga4-tracking-setup/ ist Ziel des
 # Kopfpunkts "Tracking" und verkauft ein clientseitiges Grundprodukt mit fünf
 # Lieferbausteinen; Server-Side/Meta/CRM werden nach Bedarf ergänzt. Die

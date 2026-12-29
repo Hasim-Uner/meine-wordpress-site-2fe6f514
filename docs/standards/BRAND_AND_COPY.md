@@ -334,6 +334,17 @@ Regeln:
 - Sekundärer Agentur-Hinweis ist erlaubt, wenn der Besucher erkennbar White-Label-Kapazität sucht
 - Kein automatisches Routing in den Solar-Marktcheck
 
+## Route: Online Marketing Freelancer
+
+`/online-marketing-freelancer/` besitzt die Suchanfrage und verkauft die laufende
+Betreuung von Website, Werbung und Messung. „Online Marketing Freelancer“ steht nur
+auf dieser Route und in Links dorthin. Die globale Rolle bleibt **WordPress-Entwickler**;
+Performance-Marketing bleibt eine Leistung, kein globaler Rollen-Claim.
+
+- Verkauft wird ein fester Umfang, kein Stundenpaket und keine Stelle auf Zeit. Kein Stundensatz
+- Preise und Laufzeit nur aus `hu_care_role_price()` und `hu_care_role_term_months()`
+- Keine Zusage über die Zahl der Anfragen; Agenturen führt die Seite zu White-Label
+
 ## Route: White-Label
 
 `/whitelabel-retainer/` ist ein eigenständiger Agentur-Einstieg und Teil der **globalen kommerziellen Architektur**.
