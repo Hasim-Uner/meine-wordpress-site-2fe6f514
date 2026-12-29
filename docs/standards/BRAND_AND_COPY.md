@@ -318,7 +318,7 @@ Regeln:
 - Einstiegsschärfung 04.10.2026: Hero-Hauptaktion „Projekt anfragen“, leiser
   Link „Leistungsumfang & Preise“, Kanonpreis als Klartext und Case-Link darunter. Der PV-Beleg nennt reine Werbekosten je eigener Anfrage und den Zeitpunkt. Nach der Angebotswahl erklärt der Fall die Übergabe an den Vertrieb.
   „Projekt anfragen“ ist auch in Kopf, Fall und Abschluss der einzige allgemeine
-  Anfrageweg; die kostenlose Ersteinschätzung wird nirgends angeboten. Der Hero-Absatz
+  Anfrageweg; der Versuch „Kostenlose Ersteinschätzung“ ist seit 2026-12-30 abgeschaltet. Der Hero-Absatz
   nennt seit 2026-12-24 die drei Leistungen; dass Tracking bis ins CRM separat
   kostet, steht mit Preis im Leistungsblock `#angebote`.
 

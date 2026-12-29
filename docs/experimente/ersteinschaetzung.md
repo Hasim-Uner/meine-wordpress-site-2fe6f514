@@ -16,6 +16,11 @@ auf acht Wochen angelegt und per Schalter vollständig zurücknehmbar.
   lässt sich daraus nicht ableiten.
 - Der Schalter steht im Kanon auf `false`. Code und An-Zustand bleiben als
   Rückweg erhalten und getestet.
+- Mit dem Abschalten enden diese Klick-Aktionen: `home_case_ersteinschaetzung`,
+  `home_offers_ersteinschaetzung`, `home_close_ersteinschaetzung`,
+  `website_offer_ersteinschaetzung` und die Aktionen `…_close_ersteinschaetzung`
+  der Abschluss-Tafeln in den drei Artikeln. `home_case_contact` beginnt
+  mit demselben Livegang; Auswertungen davor und danach nicht zusammenlegen.
 
 Die Abschnitte darunter sind das Protokoll des Versuchs.
 
