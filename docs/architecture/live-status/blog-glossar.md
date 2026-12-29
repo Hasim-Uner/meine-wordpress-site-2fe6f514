@@ -81,7 +81,7 @@ Redaktionell geänderte oder nicht gemanagte Fassungen erhalten dieselben
 Abbildungen (Kette, schematisches Vorher/Nachher), FAQ-Schema mit sechs
 Fragen, Titelbild und og:image `website-relaunch-hero-v2-butter.png` in voller
 Größe über das Feld „Open Graph Bild“. Kontextbrücke und Abschluss führen in
-die Projektanfrage mit Fokus `relaunch` bzw. in die Ersteinschätzung
+die Projektanfrage mit Fokus `relaunch`
 (`docs/architecture/conversion-routing/artikel.md`).
 
 ## `/wordpress-wartung-kosten/`
@@ -112,7 +112,7 @@ Seed-Version `2026-10-18-agentic-coding-v1` angelegt
 `[hu_markt]` aus `inc/canon/market-canon.php`, Titelbild und og:image
 `agentic-coding-hero-butter.png` (Quelle `docs/briefings/blog-agentic-coding/`).
 Kontextbrücke: Projektanfrage mit Fokus `website`, sekundär White-Label;
-Abschluss: Ersteinschätzung, Hooks `blog_agentic_close_*`.
+Abschluss: Projektanfrage, Hook `blog_agentic_close_project`.
 
 Fassung vom 28.12.2026: zusätzlich zehn Studien in einer zweiten Quellenliste
 (Zahlen aus den Zusammenfassungen, siehe Notiz „Datenlage“ unter `#tempo`),

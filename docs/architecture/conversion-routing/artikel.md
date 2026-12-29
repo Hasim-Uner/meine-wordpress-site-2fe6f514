@@ -41,21 +41,19 @@ Der Beitrag besitzt die informationelle Query „website relaunch“
 in die Projektanfrage, nicht auf `/wordpress-agentur-hannover/`:
 
 - **Abschluss-Tafel** (`[hu_abschluss]`, `inc/editorial-bausteine.php`):
-  primär die Ersteinschätzung (`hu_first_assessment_url()`, Hook
-  `blog_relaunch_close_ersteinschaetzung`), sekundär „Relaunch-Projekt
-  anfragen“ (`/kontakt/?type=project&focus=relaunch`, Hook
-  `blog_relaunch_close_project`), beide `data-track-category="lead_gen"`,
-  `data-track-section="abschluss"`. Schalter der Ersteinschätzung aus: nur die
-  Projektanfrage als primärer Button.
+  „Relaunch-Projekt anfragen“ (`/kontakt/?type=project&focus=relaunch`, Hook
+  `blog_relaunch_close_project`) als einziger Button,
+  `data-track-category="lead_gen"`, `data-track-section="abschluss"`. Titel und
+  Ablauf kommen aus `hu_project_request_text()`; der Titel im Artikel gilt nur
+  bei wieder eingeschalteter Ersteinschätzung.
 
 Kein Marktcheck: Der Beitrag steht im Dossier `cro`, nicht im Energie-Pfad.
 
 ## Fachartikel Agentic Coding (`/agentic-coding/`)
 
-- **Abschluss-Tafel**: primär die Ersteinschätzung (Hook
-  `blog_agentic_close_ersteinschaetzung`), sekundär „Projekt anfragen“
-  (`/kontakt/?type=project&focus=website`, Hook `blog_agentic_close_project`),
-  beide `data-track-category="lead_gen"`, `data-track-section="abschluss"`.
+- **Abschluss-Tafel**: „Projekt anfragen“
+  (`/kontakt/?type=project&focus=website`, Hook `blog_agentic_close_project`)
+  als einziger Button, `data-track-category="lead_gen"`, `data-track-section="abschluss"`.
   Die Zusatzzeile verweist Agenturen auf `/whitelabel-retainer/`.
 
 Kein Marktcheck: Der Beitrag steht im Dossier `wordpress-performance`.

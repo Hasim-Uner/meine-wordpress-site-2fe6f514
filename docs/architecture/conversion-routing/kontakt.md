@@ -47,7 +47,8 @@ das Gruppen-Label. Fokuswerte ohne `project` (`ongoing_scope`, `support`,
 `existing_client`, `audit_scope`, `question`, `cooperation`) senden den
 Gruppen-Schlüssel. `?type=` `audit`, `implementation`, `ongoing`, `general`
 und `client` öffnen ohne `kurzfrage=1` weiterhin die Projektanfrage.
-Die Conversion-Analyse und die Ersteinschätzung behalten ihre eigenen Einstiege.
+Die Conversion-Analyse behält ihren eigenen Einstieg. `?focus=ersteinschaetzung`
+aus alten Links öffnet die Projektanfrage ohne Vorauswahl.
 Der Server nimmt alle bisherigen Typen und Fokuswerte weiter an.
 
 ## Kontakt: angebotsgebundener Fokus (seit 2026-12-12)

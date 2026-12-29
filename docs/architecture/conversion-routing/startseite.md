@@ -18,8 +18,8 @@ Weg.“ (`#eignung`) in der Übergabe entfällt. Die Agentur-Seite verlinkt die
 Wartung als vierte Route-Kachel (`agentur_to_maintenance_offer`), die
 Übernahme-FAQ im Ausfall-Absatz (`takeover_faq_to_maintenance`).
 
-Hero und Abschluss nutzen die Projektanfrage `/kontakt/?type=project` ohne
-Themenvorbelegung, wenn die Ersteinschätzung aus ist. Die sechs Leistungen
+Kopf, Hero, Fall und Abschluss nutzen die Projektanfrage
+`/kontakt/?type=project` ohne Themenvorbelegung. Die sechs Leistungen
 nutzen ihre passenden Fokusziele: Website `website`, Landingpage `landingpage`,
 Anfragestrecke `anfragestrecke`,
 Analyse `type=analysis&focus=conversion`, Tracking `tracking`, Übernahme
@@ -93,20 +93,18 @@ Der Hook `home_offer_conversion` aus der Konsolidierungsentscheidung vom
 2026-09-13 bleibt stillgelegt, damit ein Eventname nicht zwei Angebote trägt;
 die Analyse läuft unter `home_offer_analysis`.
 
-**Versuch Ersteinschätzung (`HU_EXPERIMENT_ERSTEINSCHAETZUNG`):** Solange er an
-ist, führen Fall, Preisabschluss und Seitenabschluss zur kostenlosen
-Ersteinschätzung; Preisabschluss und Seitenabschluss als URL-Feld (GET an
-`/kontakt/`, `focus=ersteinschaetzung`, `url=`), das /kontakt/ vorbefüllt.
-Seit 22.10.2026 führt der Kopf auch bei aktivem Versuch zur Projektanfrage
-(ein Hauptziel auf der Startseite). Seit Freigabe
-vom 04.10.2026 ist im Hero die Projektanfrage (`home_head_contact`) die
-Hauptaktion, auch bei aktivem Versuch. Die Kopf-Tür `ersteinschaetzung` trägt
-`nav_header_ersteinschaetzung`; der Abschluss `home_close_ersteinschaetzung`.
-Neu sind `home_case_ersteinschaetzung` und `home_offers_ersteinschaetzung`.
+**Ein Weg:** „Projekt anfragen“ ist die einzige allgemeine Anfrage der Startseite:
+Kopf (`nav_header_project`), Hero (`home_head_contact`), Fall
+(`home_case_contact`) und Abschluss (`home_close_contact`). Der Versuch
+Ersteinschätzung (`HU_EXPERIMENT_ERSTEINSCHAETZUNG`) ist beendet und aus. Alte
+Links auf `/kontakt/?focus=ersteinschaetzung` öffnen das normale Anfrageformular,
+`url=` füllt dort weiter das Website-Feld. Der Rückweg per Schalter bringt
+`home_case_ersteinschaetzung`, `home_offers_ersteinschaetzung` und
+`home_close_ersteinschaetzung` zurück; Protokoll:
+`docs/experimente/ersteinschaetzung.md`.
 Im Hero steht daneben „Leistungsumfang & Preise“ (`home_hero_prices`).
 Der Kanonpreis im Kicker ist Klartext. `home_hero_price_line` und
-`home_head_ersteinschaetzung` sind stillgelegt. Unter den Angeboten erklärt
-eine bedingte Ersteinschätzungs-Tafel Eingabe, drei Befunde und die Antwortzeit.
+`home_head_ersteinschaetzung` sind stillgelegt.
 `home_hero_case_proof` liegt seit 2026-11-19 auf der Fall-Kennzahl der
 Belege-Leiste (Ziel Fallstudie) statt als eigener Link unter der Hauptaktion;
 seit 06.12.2026 zeigt sie die Werbekosten je eigener Anfrage mit Zeitpunkt und
@@ -119,13 +117,6 @@ und `home_protocol_privacy` ist seit 2026-11-19 entfallen; an seiner Stelle steh
 das Portrait. Direktlinks `#station-{slug}` öffnen weiter das Akkordeon.
 Die Reihenfolge, Türen und Anker der globalen Navigation bleiben unverändert;
 nur auf der Startseite trägt der globale Kopf die dunklen Tafel-Tokens.
-Schalter aus: Kopf, Hero und Fall führen zur Projektanfrage, die zusätzliche
-Ersteinschätzungs-Zeile bei den Preisen und ihre Abschlusskarte entfallen.
-Auf der Kontaktseite und bei den Mails gelten die bestehenden Kanon-Verträge.
-Die Umbauentscheidung ersetzt die bisherige Einfrierung der Homepage;
-vorherige und spätere Versuchsdaten werden getrennt betrachtet. Die neue
-Hypothese wird sechs Wochen ab Livegang geprüft, siehe
-`docs/experimente/ersteinschaetzung.md`.
 
 Routing, Inhalte, Weiterleitung, Analytics-Zuordnung und Nachkontrolle:
 `docs/decisions/homepage-freelancer-konsolidierung.md`.

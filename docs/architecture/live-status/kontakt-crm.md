@@ -23,7 +23,8 @@ Termin- und E-Mail-Alternative stehen in der Einleitung (Section
 `contact_intro`), der Termin zusätzlich in der Danke-Ansicht. Die Danke-Ansicht
 nennt das konkrete Antwortdatum aus `replyBy`; Wochenenden und bundesweite
 Feiertage zählt `nexus_compute_intake_response_deadline()` nicht mit.
-`/kontakt/?focus=ersteinschaetzung` fragt URL, Ziel und E-Mail ohne Name;
+`/kontakt/?focus=ersteinschaetzung` aus alten Links öffnet die Projektanfrage
+und übernimmt `url=`; das Kurzformular des beendeten Versuchs ist abgeschaltet.
 `request_type=ersteinschaetzung` bleibt das Unterscheidungsmerkmal im Backend.
 Kommt nach dem Deployment noch altes HTML aus dem Seitencache, arbeiten
 `contact.js`/`contact.css` und die alten Marktcheck- und White-Label-Dateien
@@ -68,7 +69,7 @@ Cal.com-Buchungen. Buchungen über direkte Links ohne Embed erscheinen als
     Server-Side-Formular (`contact_variant=guided`, Name und Budget optional).
     Fragen und Antworten kommen je Thema aus der PHP-Registry
     (`hu_contact_guided_questions()`).
-    Anfragetyp `ersteinschaetzung` (Versuch): Website-URL Pflicht, Nachricht
+    Anfragetyp `ersteinschaetzung` (beendeter Versuch): Website-URL Pflicht, Nachricht
     optional, Betreff-Präfix aus dem Kanon; der Endpoint nimmt ihn auch bei
     ausgeschaltetem Schalter an.
   - `whitelabel-request` (`inc/whitelabel-request.php`): legt einen

@@ -32,10 +32,9 @@ Aus dem Bestandsangebot führt ein Link zur Anfragestrecke.
 Reihenfolge: Einstieg, Angebote, Fall mit verlinkter Formular-/CRM-Demo,
 sechs Stationen, Übergabe, Prüfstand, Fragen, Anfrage.
 CTA-Hierarchie seit 2026-10-30: gefüllt ist nur „Projekt anfragen“ (Hero,
-Abschluss); die sechs Angebots-Buttons, Fall-CTA und alle
-Ersteinschätzungs-Buttons sind still (`.tun.still`). Im Abschluss steht die
-Projektanfrage zuerst mit dunklem Rahmen (`.st-einstieg--haupt`), die
-Ersteinschätzung unter den Preisen ist eine Haarlinienkarte statt Tafel.
+Fall, Abschluss); die Angebots-Buttons sind still (`.tun.still`). Im Abschluss
+steht die Projektanfrage als einzige Karte mit dunklem Rahmen
+(`.st-einstieg--haupt`).
 Belegleiste im Hero: Fallwert und Prüfstand-Zähler (`home_proof_strip_pruefstand`);
 der Preisbeleg entfällt, der Preis steht nur im Kicker.
 Prüfstand (`#pruefstand`) ist seit 2026-10-30 die zweite dunkle Messfläche:
@@ -76,9 +75,8 @@ bleiben gleich. Website- und Landingpage-Zeile nennen den Textumfang (Website:
 fertige Texte, Texterstellung optional; Landingpage: Text enthalten), damit der
 höhere Landingpage-Festpreis neben „ab“ beim Website-Einstieg erklärt ist.
 Unter sechs Angeboten (`#angebote`, alle Schema-Anker erhalten; Kleingedrucktes
-steht im Preishinweis oder auf der Detailseite) stehen Weiterentwicklung,
-Hosting-Hinweis und eine bedingte Ersteinschätzungs-Karte: Website-URL/Ziel,
-schriftliche Befunde beziehungsweise Absage und Antwortzeit aus dem Kanon.
+steht im Preishinweis oder auf der Detailseite) stehen Weiterentwicklung
+und der Hosting-Hinweis.
 Landingpage-Anfragen tragen `focus=landingpage`. Tracking erscheint als
 Grundprodukt; Server-Side, Meta und CRM sind bedarfsabhängige Erweiterungen.
 Die H1 endet mit „was funktioniert“; Herkunft und CRM werden nur im
@@ -86,7 +84,7 @@ vereinbarten, technisch verfügbaren Umfang zugesagt.
 Übergabe enthält
 Eigentum, Ausfall-Einwand, Projektablauf und die Nebenwege zu White-Label und
 Solar/Wärmepumpe. Fünf sichtbare FAQ teilen ihr Array mit dem FAQPage-Schema.
-Der Abschluss (`#anfrage`, `#kontakt`) bleibt hell und enthält zwei Einstiege,
+Der Abschluss (`#anfrage`, `#kontakt`) bleibt hell und enthält einen Einstieg,
 die nächsten Schritte und das Portrait. Dunkel sind Hero-Messfläche,
 Messtafel und Prüfstand. Die gefüllte Zeile „was funktioniert.“ der H1 ist
 Generated Content (`data-text`), damit der Satz nur einmal im Text steht.
@@ -98,21 +96,20 @@ die Leselinie folgt ohne Übergang dem Scrollstand. Ohne JS fehlen Etikett und
 Signal, die H1 bleibt gefüllt, Messwerte stehen auf „…“ mit Ausfallhinweis.
 Die Hero-Choreografie startet nach `document.fonts.ready`, animiert nur Transform
 und Opacity und vermisst Etikett und Bahn bei Größenwechseln neu.
-Hypothese ab Freigabe 04.10.2026: klarere Projektanfragen im Hero bei
-erhaltenem Ersteinschätzungs-Weg nach den Angeboten. Sechs Wochen
+Hypothese ab Freigabe 04.10.2026: klarere Projektanfragen im Hero. Sechs Wochen
 nach Livegang `home_head_contact` (Section = hero) und
 `home_hero_station` gegen den vorherigen Zeitraum prüfen; Stationsöffnungen
 sind ein neuer Hook und haben vor diesem Release keine eigene Baseline.
 Das Protokoll zeigt lokale Herkunft (UTM oder Verweis-Domain), Ladezeit,
 erreichte Abschnitte, Scrolltiefe und den Ort einer Anfrage-Aktion, auch im
 globalen Kopf. Es sendet und speichert nichts (`strecke-js-privat`).
-Der Ersteinschätzungs-Schalter gilt für Kopf, Hero, Fall, Preise und Abschluss;
-ohne Versuch führen die Einstiege zur Projektanfrage; die zusätzliche
-Ersteinschätzungs-Zeile am Preisabschluss entfällt, der Kickerpreis bleibt.
+Der Versuch Ersteinschätzung ist seit 2026-12-30 im Kanon abgeschaltet: Kopf,
+Hero, Fall und Abschluss führen zur Projektanfrage, nach den Angeboten steht
+keine Karte mehr.
 Das globale Fußregister entfällt nur auf der Homepage; Verzeichnis,
 Kontaktzeile und Absender bleiben. `/wordpress-freelancer-hannover/` leitet
 unverändert per 301 hierher. Beobachtung nach sechs Wochen ab Livegang:
-Fall-CTA gegen Hero-CTA und Qualität der Einsendungen, siehe Experiment-Doku.
+Fall-CTA gegen Hero-CTA und Qualität der Einsendungen.
 Bei der Anfragestrecke ist serverseitiges Tracking nur in der Variante
 mit CRM-Anbindung enthalten.
 
