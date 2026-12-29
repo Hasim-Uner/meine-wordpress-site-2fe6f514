@@ -536,7 +536,7 @@ function hu_b2b_market_figures() {
 		[
 			'key'    => 'dibbern_2008_projects',
 			'value'  => 'sechs',
-			'body'   => 'nach Indien vergebene Softwareprojekte einer großen deutschen Bank beschreibt die Fallstudie zum Zusatzaufwand des Auftraggebers.',
+			'body'   => 'nach Indien vergebene Softwareprojekte eines großen deutschen Finanzdienstleisters beschreibt die Fallstudie zum Zusatzaufwand des Auftraggebers.',
 			'source' => 'Dibbern, Winkler, Heinzl (2008), doi.org/10.2307/25148843; Zusammenfassung gelesen',
 		],
 		[
