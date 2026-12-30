@@ -28,7 +28,7 @@ function hu_chat_unavailable_text(): string {
 function hu_chat_tool_definition(): array {
 	return [
 		'name'         => HU_CHAT_TOOL_NAME,
-		'description'  => 'Bereitet eine Anfrage an Haşim Üner vor. Nur aufrufen, wenn der Besucher ausdrücklich Kontakt, ein Angebot oder einen Termin möchte und Name sowie E-Mail genannt hat. Der Besucher prüft und sendet danach selbst.',
+		'description'  => 'Bereitet eine Anfrage an Haşim Üner vor. Nur aufrufen, wenn der Besucher ausdrücklich eine schriftliche Antwort oder ein Angebot möchte und Name sowie E-Mail genannt hat. Der Besucher prüft und sendet danach selbst.',
 		'input_schema' => [
 			'type'       => 'object',
 			'properties' => [
@@ -55,7 +55,8 @@ function hu_chat_limit_text( $value, int $max, bool $multiline = false ): string
 
 /**
  * Validate the browser history and turn it into Anthropic messages.
- * Leading assistant turns (the fixed greeting) are dropped, consecutive turns
+ * Leading assistant turns (the fixed greeting) are dropped; the last card note
+ * in square brackets among them moves in front of the first question, consecutive turns
  * of one role are merged, and the last turn must come from the visitor.
  *
  * @return array<int, array{role: string, content: string}>|null
@@ -66,6 +67,7 @@ function hu_chat_normalize_messages( $raw ): ?array {
 	}
 	$messages = [];
 	$users    = 0;
+	$notes    = '';
 	foreach ( $raw as $item ) {
 		if ( ! is_array( $item ) || ! is_string( $item['role'] ?? null ) || ! is_string( $item['text'] ?? null ) ) {
 			return null;
@@ -87,7 +89,14 @@ function hu_chat_normalize_messages( $raw ): ?array {
 			$users++;
 		}
 		if ( ! $messages && 'assistant' === $role ) {
+			// Card notes such as a booking made before the first question.
+			if ( preg_match( '/\A\[[^\]\n]{1,300}\]\z/u', $text ) ) {
+				$notes = $text . "\n\n";
+			}
 			continue;
+		}
+		if ( ! $messages ) {
+			$text = $notes . $text;
 		}
 		$last = count( $messages ) - 1;
 		if ( $last >= 0 && $messages[ $last ]['role'] === $role ) {
@@ -175,7 +184,7 @@ function hu_chat_max_tokens( array $thinking ): int {
 	return HU_CHAT_MAX_TOKENS + (int) $thinking['extra_tokens'];
 }
 
-/** Anthropic Messages body with the cached system prompt and the tool. */
+/** Anthropic Messages body with the cached system prompt and both tools. */
 function hu_chat_conversation_body( array $messages, string $page, string $system, ?array $thinking = null ): string {
 	$thinking = $thinking ?? hu_chat_thinking_settings( hu_chat_thinking_value() );
 	$body     = [
@@ -183,9 +192,9 @@ function hu_chat_conversation_body( array $messages, string $page, string $syste
 		'max_tokens'        => hu_chat_max_tokens( $thinking ),
 		'system'            => [
 			[ 'type' => 'text', 'text' => $system, 'cache_control' => [ 'type' => 'ephemeral' ] ],
-			[ 'type' => 'text', 'text' => 'Aktuelle Seite des Besuchers: ' . $page ],
+			[ 'type' => 'text', 'text' => hu_chat_visitor_context( $page ) ],
 		],
-		'tools'             => [ hu_chat_tool_definition() ],
+		'tools'             => [ hu_chat_tool_definition(), hu_chat_booking_tool_definition() ],
 		'messages'          => $messages,
 	];
 	foreach ( [ 'thinking', 'output_config' ] as $key ) {
@@ -197,12 +206,15 @@ function hu_chat_conversation_body( array $messages, string $page, string $syste
 }
 
 /**
- * Sanitize a tool call before it reaches the browser. Only the handover tool
- * exists; anything else is dropped.
+ * Sanitize a tool call before it reaches the browser. Only handover and
+ * booking card exist; anything else is dropped.
  *
  * @return array<string, mixed>|null
  */
 function hu_chat_sanitize_tool_event( array $data ): ?array {
+	if ( HU_CHAT_BOOKING_TOOL === ( $data['name'] ?? '' ) && is_array( $data['input'] ?? null ) ) {
+		return [ 'name' => HU_CHAT_BOOKING_TOOL, 'input' => hu_chat_sanitize_booking_input( $data['input'] ) ];
+	}
 	if ( HU_CHAT_TOOL_NAME !== ( $data['name'] ?? '' ) || ! is_array( $data['input'] ?? null ) ) {
 		return null;
 	}

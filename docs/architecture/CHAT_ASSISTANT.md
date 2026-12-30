@@ -37,26 +37,31 @@ Alle übrigen Konstanten und Prüfungen gelten unverändert (Abschnitt
   Inhalt bis 1240 px, neutrales Schwarz ohne Braunanteil (`.tafel--chat`),
   dezente graue Konturen und Butter für Aktionen. Fensterhöhe, mobile Tastatur
   (VisualViewport), Safe Areas und die Sticky-CTA begrenzen Größe und Position.
-  Nur der Antwortbereich scrollt; Kopf, Strecke, Eingabe und Metazeile bleiben
+  Nur der Antwortbereich scrollt; Strecke, Eingabe und Metazeile bleiben
   stehen. Fixiert ist das Band, nicht `.hu-chat`: An dessen Platz misst der
   Knopf seine freie Fläche.
-- **Identität:** ARGOS und die Kennzeichnung KI-Assistent stehen in der
-  Metazeile bei Datenschutz, der Kopf gehört Begrüßung und Frage. Im
-  Systemprompt heißt der Assistent Argos. Keine fingierten Online-/Nachrichten-
-  Signale. Begrüßung und Eingabeplatzhalter bleiben ruhig und sofort lesbar.
-- **Begrüßung und Einstiege** (`hu_chat_intro()`): Frage und drei bis vier
-  Situationen in den Worten des Besuchers, je Seitenfamilie (Standard, Energie,
-  Tracking, Werbung, Wartung/Übernahme, Shop, neue Website, Kontakt,
-  White-Label in der ihr-Form). Energie behält den Marktcheck. Kein Terminlink
-  im Einstieg: Der schriftliche Weg kommt zuerst, darunter steht leise
-  „Lieber direkt an Haşim schreiben“ (`/kontakt/`).
-- **Strecke:** Die Einstiege sind Stationen auf einer waagerechten Linie, auf
-  dem Handy seitlich wischbar. Im Gespräch ist immer ein Wechsel aus Frage und
-  Antwort sichtbar, das Gesicht des Knopfs steht auf seinem Halt. Frühere Halte
-  zeigen ihren Wechsel wieder, „Weiter im Gespräch“ führt zum neuesten zurück.
-  Passen nicht alle Halte mit 48 px Abstand, bleibt ein Ausschnitt um den
-  gezeigten (`place()`). Das Ende heißt „Ihre Anfrage“ und füllt sich nach dem
-  Senden. Vorgelesen wird nur eine neu eintreffende Antwort.
+- **Identität:** „Argos, KI-Assistent“ steht in jedem Zustand in der Kleinzeile
+  neben dem Hinweis auf sensible Daten und dem Datenschutzlink. Im Systemprompt
+  heißt der Assistent Argos. Keine fingierten Online-/Nachrichten-Signale.
+- **Gelb** tragen nur Gesicht, zurückgelegte Linie, ihr Ende und der Hauptknopf
+  einer Karte. Vorschläge, Tage und Zeiten sind neutral, Gewähltes ist hell
+  gefüllt und fett. Solange eine Karte offen ist, tritt das Ende der Linie
+  zurück, damit nur ein gefüllter Knopf führt.
+- **Begrüßung und Einstiege** (`hu_chat_intro()`): Frage und Situationen in den
+  Worten des Besuchers, je Seitenfamilie (Standard, Energie, Tracking, Werbung,
+  Wartung/Übernahme, Shop, neue Website, Kontakt, White-Label in der ihr-Form).
+  Das Band zeigt höchstens drei (`hu_chat_entries()`), auf Energieseiten die
+  ersten zwei und den Marktcheck. Breit liegen sie auf der Linie, auf dem Handy
+  als Zeilen darunter; nichts muss gewischt werden.
+- **Strecke:** Im Gespräch ist immer ein Wechsel aus Frage und Antwort sichtbar,
+  das Gesicht des Knopfs steht auf seinem Halt. Frühere Halte zeigen ihren
+  Wechsel wieder, „Weiter im Gespräch“ führt zum neuesten zurück. Passen nicht
+  alle Halte mit 48 px Abstand, bleibt ein Ausschnitt um den gezeigten
+  (`place()`). Vorgelesen wird nur eine neu eintreffende Antwort.
+- **Ende der Strecke:** in jedem Zustand die Schaltfläche „Termin wählen“. Sie
+  öffnet die Terminkarte ohne KI-Anfrage und bricht dafür auch eine noch
+  laufende Antwort ab. Danach steht dort „Termin steht“ oder „Anfrage ist raus“
+  und führt zur Bestätigung.
 - **Antwortvorschläge:** Letzte Zeile `Antworten: A | B | C` einer Antwort wird
   zu zwei oder drei Schaltflächen; die Zeile selbst ist nie sichtbar (auch
   nicht mit Code- oder Fettzeichen) und fehlt
@@ -73,31 +78,27 @@ Alle übrigen Konstanten und Prüfungen gelten unverändert (Abschnitt
 - Markdown wird ohne `innerHTML` gerendert: Absätze, fett, Listen, Links.
   Klickbar sind nur Links auf den eigenen Host und die beiden Terminlinks
   (neuer Tab), alle anderen bleiben Text.
-- Verlauf in `sessionStorage` (`hu-chat-v1`), „Neues Gespräch“ im Kopf. Esc schließt.
-- Tracking-Hooks: `chat_open`, `chat_starter`, `chat_reply`, `chat_direct`,
-  `chat_booking`, `chat_marktcheck`, `chat_handover_submit` als `data-track-*`, ohne Inhalte.
+- Verlauf in `sessionStorage` (`hu-chat-v1`), „Neues Gespräch“ in der Kleinzeile. Esc schließt.
+- Tracking-Hooks: `chat_open`, `chat_starter`, `chat_reply`, `chat_booking`,
+  `chat_booking_open`, `chat_booking_time`, `chat_booking_submit`, `chat_marktcheck`, `chat_handover_submit` als `data-track-*`, ohne Inhalte.
 
 ## Antwortstil
 
-Der Systemprompt stellt Kürze über alles: höchstens zwei kurze Sätze plus
-eine Frage oder ein nächster Schritt am Ende, keine Einleitung, keine
-Aufzählungen ohne Aufforderung. Der Assistent spricht über Haşim in der
-dritten Person („Haşim meldet sich …“) und nie als Haşim. Die Kundenführung
-(zuhören, eine entscheidende Frage, leichte Ja-Schritte, entlasten) ist mit
-kurzen Gut-/Schlecht-Beispielen hinterlegt. Von sich aus bietet Argos die
-schriftliche Anfrage an und ein Gespräch erst bei klarem Vorhaben und
-Zeitrahmen. Wer ausdrücklich einen Menschen sprechen will, bekommt sofort den
-Terminlink. `max_tokens` für den sichtbaren Text: 450.
+Haltung, Länge und Abschlussführung stehen in `systemprompt.md`, Einwände in
+`vertriebswissen.md`. Der Assistent spricht über Haşim in der dritten Person und
+nie als Haşim. Wer ein Gespräch will, bekommt die freien Zeiten im Chat, wer
+lieber schreibt, die Übergabekarte. `max_tokens` für den sichtbaren Text: 450.
 
-Terminlinks rendert das Band als Schaltfläche („Termin mit Haşim wählen“),
+Terminlinks im Text rendert das Band als Schaltfläche („Termin mit Haşim wählen“),
 auch wenn das Modell sie fett setzt oder als nackte Adresse schreibt.
 `cal-embed.js` öffnet sie als Overlay und gibt `metadata[quelle]=chat` mit.
 
 ## Beratungsmodell und Basismodell
 
-Claude Opus 5.5 antwortet zuerst, mit mittlerer Denkstufe (Haşims Wahl vom
-25.12.2026). Profil, Denkstufe und Preise stehen in `HU_CHAT_LEAD_MODEL`
-(`config.php`), weil die EU-Zusage der Datenschutzerklärung daran hängt: nur
+Claude Opus 4.6 antwortet zuerst, mit mittlerer Denkstufe. Gewünscht ist Opus 5.5
+(Haşims Wahl vom 25.12.2026), AWS hat es für das Konto aber noch nicht
+freigeschaltet (Stand 30.12.2026); danach hier und in `config.php` umstellen.
+Profil, Denkstufe und Preise stehen in `HU_CHAT_LEAD_MODEL` (`config.php`), weil die EU-Zusage der Datenschutzerklärung daran hängt: nur
 `eu.`-Profile. Opus 5.6 und Sonnet 5.6 gibt es bei Bedrock nur mit weltweiter
 Verarbeitung, Opus 5.6 zusätzlich mit bis zu 30 Tagen Speicherung bei AWS
 (Modellkarten, Stand 25.12.2026).
@@ -162,15 +163,39 @@ gemeinsam wechseln.
   zusammen, dazu ein Versuch des Beratungsmodells zu dessen Preisen. Sie gilt
   nur, bis die Antwort fertig ist; danach zählt der echte Verbrauch. Sie muss
   klein genug bleiben, dass mehrere Besucher gleichzeitig fragen können.
-- Bedrock-Body: Systemprompt mit `cache_control: ephemeral`, ein zweiter
-  Systemblock mit der aktuellen Seite, Tool `anfrage_uebergeben`,
+- Bedrock-Body: Systemprompt mit `cache_control: ephemeral`, ein zweiter,
+  nicht gecachter Systemblock (`hu_chat_visitor_context()`: Seite, heutiges
+  Datum, `FREIE TERMINE` der nächsten drei Tage, ohne Zeiten entfällt der
+  Abschnitt), Tools `anfrage_uebergeben` und `termin_anbieten`,
   `max_tokens` 450.
 - SSE an den Browser: `text`, `tool`, `done`, `error`. `probe`-Events bleiben
   intern. Tool-Aufrufe werden vor der Ausgabe bereinigt: nur
-  `anfrage_uebergeben`, nur die sechs Felder, E-Mail geprüft, `weg` aus der
+  die beiden Tools, nur ihre Felder, E-Mail geprüft, `weg` aus der
   Liste, Längen gekappt.
 - Fehlertext nennt nur die Kanon-Adresse. Logs und Telemetrie erhalten
   feste Kategorien, nie Inhalte.
+
+## Terminbuchung: `GET /nexus/v1/chat/slots`, `POST /nexus/v1/chat/booking`
+
+- Das Modell bucht nie. `termin_anbieten` öffnet nur die Karte; der Besucher
+  wählt Tag und Zeit, trägt Name und E-Mail ein und bucht selbst.
+- `booking.php` spricht mit der öffentlichen Cal.com-API v2, nur vom Server aus
+  und ohne Schlüssel. Kalender je Gesprächsart (`projekt`, `agentur`) aus
+  `hu_chat_booking_urls()`. Rechteprüfung wie beim Gespräch.
+- Freie Zeiten: heute bis +21 Tage, höchstens acht Tage. Ein gemeinsamer
+  Transient je Kalender; die Karte akzeptiert ihn zwei, der Systemblock zehn
+  Minuten, ein Fehler gilt eine Minute. Die Buchung holt immer frisch.
+- Buchung: Honeypot, eigenes Stundenlimit (5), Telefonnummer nach E.164, genau
+  ein Versuch. Antwort 201 mit `wann`, 409 mit neuen Zeiten, wenn die Zeit weg
+  ist. Bei Zeitüberschreitung oder 5xx ist offen, ob gebucht wurde
+  (`booking_unclear`). Der Browser merkt sich die Zeit deshalb vor dem Absenden
+  als `pending`; nur eine eindeutige Antwort hebt das auf. Bis dahin zeigt jede
+  Terminkarte der Sitzung nur den Postfach-Hinweis, auch nach Neuladen und
+  „Neues Gespräch“.
+- Fehlertexte von Cal.com erreichen weder Besucher noch Log. CRM-Eintrag und
+  interne Mail erledigt der Cal.com-Webhook (`metadata.quelle` = `chat`).
+- Ohne Zeiten bleibt der Link in den Cal.com-Kalender. Zeiten werden nie im
+  Browser gespeichert, eine gebuchte Karte bleibt nach dem Neuladen gebucht.
 
 ## Übergabe: `POST /nexus/v1/chat/handover`
 
@@ -407,28 +432,9 @@ Nach Deploy und privater Konfiguration auf der Live-Box:
    verschwinden. Öffentliche Seiten erhalten in diesem Stand bei jedem
    Modus weder Orb noch Chat-Assets.
 
-## Weitere Phasen nach dem Gate
-
-- Knowledge-Builder aus internen `llms.txt`-Links, Rendern über `home_url()`,
-  Main-Extraktion, Blog-Kurzfassungen, Money-Page-Schutz, Zeichendeckel,
-  Cron/Deploy-SHA-Invalidierung und geprüfter Zugriffsschutz.
-- Öffentlicher zustandsloser Nachrichten-Contract, cachefester Nonce,
-  Payload-/Tool-Validierung, Monatsbudget für reale Promptgrößen und Rate-Limit.
-- Klickgeladener Orb und barrierefreies Panel via `frontend-system`:
-  Sticky-CTA-Abstand, sicher gerendertes Markdown, interne Links, optionale
-  Session-Historie erst nach Öffnen, Ausschlussrouten, inhaltsfreie Tracking-Hooks.
-- Bestätigte Handover-Karte → WordPress-CRM → Aktivität → interne Brevo-Mail
-  an den festen Kanon-Empfänger → Anfrage-Ereignis. Kein Besucher-Mail-Relay;
-  Verlauf ausschließlich bei explizitem Opt-in.
-- Datenschutz-**Entwurf** `#ki-chat`, einschließlich juristischer Prüfung
-  von KI-Transparenz, AWS-Verarbeitung und erforderlichem Browser-Speicher.
-- Reale Bedrock-Eval mit den beauftragten Fällen; mindestens 18/20, Prompt-
-  Injection und Mail-Relay zwingend bestanden. Lighthouse/HAR, CRM/Mail,
-  Tastatur/Screenreader und mobile Prüfung erst am vollständigen Preview.
-
 ## Tests und Primärquellen
 
-`npm run test:chat` läuft ohne Netz und ist in `scripts/check.py` eingebunden:
+`npm run test:chat` (Transport, Gespräch, Terminbuchung) läuft ohne Netz und ist in `scripts/check.py` eingebunden:
 offizieller SigV4-Vektor, alle Zweichunk-Teilungen des ersten Frames, CRC-
 Beschädigungen, Truncation, Usage-Merge, Fallback, kein Retry nach Teilantwort,
 Budgetgrenze/Abrechnung, Preview-/Admin-/Nonce-Gates auf Production,

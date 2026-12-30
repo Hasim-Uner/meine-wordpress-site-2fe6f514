@@ -32,14 +32,13 @@ function hu_chat_facade_allowed_here(): bool {
 /**
  * Greeting and entry points by page family. Each entry names a situation in
  * the visitor's words; it either sends a message (`send`) or opens a link
- * (`href`). Written contact comes first, so no booking link stands here: the
- * assistant offers the call once the project is clear or somebody asks for it.
+ * (`href`). The band shows three of them (hu_chat_entries()); the call is
+ * always one tap away at the end of the line.
  *
- * @return array{greeting: string, chips: array<int, array<string, string>>, direct: array<string, string>, form?: string}
+ * @return array{greeting: string, chips: array<int, array<string, string>>, form?: string}
  */
 function hu_chat_intro( string $path ): array {
-	$direct = [ 'label' => 'Lieber direkt an Haşim schreiben', 'href' => home_url( '/kontakt/' ) ];
-	$costs  = [ 'label' => 'Was kostet das?', 'send' => 'Was kostet das ungefähr, und wovon hängt der Preis ab?' ];
+	$costs = [ 'label' => 'Was kostet das?', 'send' => 'Was kostet das ungefähr, und wovon hängt der Preis ab?' ];
 
 	if ( 0 === strpos( $path, '/whitelabel-retainer/' ) ) {
 		return [
@@ -50,7 +49,6 @@ function hu_chat_intro( string $path ): array {
 				[ 'label' => 'Wie bleibt der Kunde bei uns?', 'send' => 'Wie ist geregelt, dass unser Kunde bei uns bleibt?' ],
 			],
 			// The agency form lives on this route; agencies are addressed as „ihr“.
-			'direct'   => [],
 			'form'     => 'ihr',
 		];
 	}
@@ -62,7 +60,6 @@ function hu_chat_intro( string $path ): array {
 				[ 'label' => 'Passt mein Vorhaben überhaupt?', 'send' => 'Ich bin nicht sicher, ob mein Vorhaben zu Haşim passt.' ],
 				$costs,
 			],
-			'direct'   => [],
 		];
 	}
 
@@ -132,7 +129,15 @@ function hu_chat_intro( string $path ): array {
 			],
 		];
 	}
-	return $family + [ 'direct' => $direct ];
+	return $family;
+}
+
+/** Three entries at most; the free Marktcheck keeps its place on energy pages. */
+function hu_chat_entries( array $chips ): array {
+	$last = end( $chips );
+	return 'chat_marktcheck' === ( $last['track'] ?? '' )
+		? array_merge( array_slice( $chips, 0, min( 2, count( $chips ) - 1 ) ), [ $last ] )
+		: array_slice( $chips, 0, 3 );
 }
 
 function hu_chat_asset_url( string $relative ): string {
@@ -147,17 +152,23 @@ function hu_chat_render_facade(): void {
 	}
 	$path   = (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '/' ), PHP_URL_PATH );
 	$path   = hu_chat_normalize_page( '' !== $path ? $path : '/' );
+	$intro  = hu_chat_intro( $path );
+	$urls   = hu_chat_booking_urls();
 	$config = [
 		'endpoint' => rest_url( 'nexus/v1/chat/messages' ),
 		'handover' => rest_url( 'nexus/v1/chat/handover' ),
+		'slots'    => rest_url( 'nexus/v1/chat/slots' ),
+		'book'     => rest_url( 'nexus/v1/chat/booking' ),
+		'calendar' => [ 'projekt' => $urls['general'], 'agentur' => $urls['agency'] ],
 		// Cookie requests need the REST nonce; anonymous pages stay cacheable without one.
 		'nonce'    => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
 		'css'      => hu_chat_asset_url( 'css/chat-assistant.css' ),
 		'js'       => hu_chat_asset_url( 'js/chat-assistant.js' ),
 		'privacy'  => home_url( '/datenschutz/#ki-chat' ),
+		'termin'   => home_url( '/datenschutz/#terminbuchung' ),
 		'page'     => $path,
-		'intro'    => hu_chat_intro( $path ),
-		'booking'  => array_values( array_unique( hu_chat_booking_urls() ) ),
+		'intro'    => array_merge( $intro, [ 'chips' => hu_chat_entries( $intro['chips'] ) ] ),
+		'booking'  => array_values( array_unique( $urls ) ),
 		'contact'  => hu_get_contact_email(),
 		'promise'  => hu_response_promise( 'value' ),
 		'projects' => home_url( '/referenzen/' ),

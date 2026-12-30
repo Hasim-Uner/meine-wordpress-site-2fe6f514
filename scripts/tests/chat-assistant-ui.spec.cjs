@@ -7,7 +7,13 @@ const render = route => execFileSync('php', [path.join(__dirname, 'render-chat.p
 const system = readFileSync(path.join(theme, 'assets/css/system.css'), 'utf8');
 const answer = 'event: text\ndata: {"text":"Gern. Was soll Ihre Website leisten?"}\n\n';
 
-async function setup(page, { fail = false, delayed = false, home = false, body = answer, start = '/', footer = '<footer class="fuss" role="contentinfo">Kontakt <a href="/kontakt/" data-hu-chat-open>Argos fragen</a></footer>' } = {}) {
+const slot = (day, hour) => ({ start: `2027-01-0${day}T${String(hour - 1).padStart(2, '0')}:00:00Z`, uhr: `${hour}:00` });
+const freeDays = [
+  { datum: '2027-01-04', kurz: 'Mo 4. Jan.', knapp: 'Mo, 4. Januar', lang: 'Montag, 4. Januar', zeiten: Array.from({ length: 12 }, (_, i) => slot(4, 8 + i)) },
+  { datum: '2027-01-05', kurz: 'Di 5. Jan.', knapp: 'Di, 5. Januar', lang: 'Dienstag, 5. Januar', zeiten: [slot(5, 10), slot(5, 11)] },
+];
+
+async function setup(page, { slots = { ok: true, tage: freeDays }, bookings = [], fail = false, delayed = false, home = false, body = answer, start = '/', footer = '<footer class="fuss" role="contentinfo">Kontakt <a href="/kontakt/" data-hu-chat-open>Argos fragen</a></footer>' } = {}) {
   const facade = render(start);
   const requests = [];
   let release;
@@ -24,6 +30,16 @@ async function setup(page, { fail = false, delayed = false, home = false, body =
     if (url.pathname.endsWith('/chat/handover')) {
       requests.push(route.request().postDataJSON());
       return route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ ok: true, message: 'Danke, angekommen.' }) });
+    }
+    if (url.pathname.endsWith('/chat/slots')) {
+      requests.push(url.pathname + url.search);
+      return route.fulfill({ status: slots ? 200 : 503, contentType: 'application/json', body: JSON.stringify(slots || { ok: false }) });
+    }
+    if (url.pathname.endsWith('/chat/booking')) {
+      const data = route.request().postDataJSON();
+      requests.push(data);
+      const [status, result] = bookings.shift() || [201, { ok: true, wann: 'Dienstag, 5. Januar, 10:00 Uhr', message: `Die Einladung geht an ${data.email}.` }];
+      return route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(result) });
     }
     if (url.pathname.startsWith('/wp-json/')) {
       requests.push(url.pathname);
@@ -107,8 +123,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 1024
     const panel = page.locator('#hu-chat-bar');
     await expect(panel).toBeVisible();
     await expect(panel).toHaveAccessibleName('ARGOS · KI-Projektassistent');
-    await expect(page.locator('.hu-chat__name')).toHaveText('ARGOS·');
-    await expect(page.locator('.hu-chat__top')).not.toContainText('KI-');
+    await expect(page.locator('.hu-chat__name')).toHaveText('Argos, KI-Assistent');
+    await expect(page.getByRole('button', { name: 'Termin wählen' })).toBeInViewport({ ratio: 1 });
     await expect(page.locator('.hu-chat__meta')).toContainText('KI-Assistent');
     await expect(panel).toHaveCSS('background-color', 'rgb(8, 8, 8)');
     await expect(page.getByRole('heading', { name: 'Wo hakt es gerade?' })).toBeVisible();
@@ -260,7 +276,7 @@ const reply = text => `event: text\ndata: ${JSON.stringify({ text })}\n\n`;
 test('suggested replies become buttons, never visible text, and send the tapped answer', async ({ page }) => {
   await setup(page, { body: reply('Geht es um einen Neubau?\nAntwor') + reply('ten: Neubau | Relaunch') });
   await page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ }).click();
-  await page.getByRole('button', { name: 'Was kostet das?' }).click();
+  await page.getByRole('button', { name: 'Es kommen zu wenige Anfragen' }).click();
   const answers = page.getByRole('group', { name: 'Antwortvorschläge' });
   await expect(answers.getByRole('button')).toHaveText(['Neubau', 'Relaunch']);
   await expect(page.locator('.hu-chat__msg--assistant')).toHaveText('Geht es um einen Neubau?');
@@ -276,7 +292,7 @@ for (const line of ['`Antworten: Neubau | Relaunch`', '**Antworten:** Neubau | R
   test(`suggested replies survive markup: ${line}`, async ({ page }) => {
     await setup(page, { body: reply('Geht es um einen Neubau?\n\n') + reply(line) });
     await page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ }).click();
-    await page.getByRole('button', { name: 'Was kostet das?' }).click();
+    await page.getByRole('button', { name: 'Es kommen zu wenige Anfragen' }).click();
     await expect(page.getByRole('group', { name: 'Antwortvorschläge' }).getByRole('button')).toHaveText(['Neubau', 'Relaunch']);
     await expect(page.locator('.hu-chat__msg--assistant')).toHaveText('Geht es um einen Neubau?');
   });
@@ -316,12 +332,12 @@ test('entries follow the page family and agencies are addressed informally', asy
   await setup(page, { start: '/whitelabel-retainer/' });
   await page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ }).click();
   await expect(page.getByRole('heading', { name: 'Was liegt bei euch auf dem Tisch?' })).toBeVisible();
-  await expect(page.locator('.hu-chat__description')).toContainText('fragt frei');
-  await expect(page.locator('.hu-chat__direct')).toHaveCount(0);
+  await expect(page.getByPlaceholder('Was möchtet ihr wissen?')).toBeVisible();
   await expect(page.locator('.hu-chat__bar a[href*="cal.com"]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Erst mal klein testen' }).click();
   await expect(page.locator('.hu-chat__said')).toHaveText(/^Ihr: /);
-  await expect(page.locator('.hu-chat__end')).toHaveText('Eure Anfrage');
+  await page.getByRole('button', { name: 'Termin wählen' }).click();
+  await expect(page.getByRole('heading', { name: 'Wann passt es euch?' })).toBeFocused();
 });
 
 test('stops lead back and forth without losing focus or announcing old answers', async ({ page }) => {
@@ -406,8 +422,10 @@ test('a stored conversation may start with a card, and a sent one ends the line'
   await page.getByRole('button', { name: 'Anfrage senden' }).click();
   await expect(page.locator('.hu-chat__done')).toBeFocused();
   await arrived(page);
+  await expect(page.locator('.hu-chat__end')).toHaveText('Anfrage ist raus');
   const gap = await page.locator('.hu-chat__rail').evaluate(rail => rail.getBoundingClientRect().right - rail.querySelector('.hu-chat__face').getBoundingClientRect().right);
-  expect(Math.abs(gap)).toBeLessThan(1);
+  expect(gap).toBeGreaterThanOrEqual(0);
+  expect(gap).toBeLessThan(12);
 });
 
 test('doubled text size at 320 px keeps one stop and causes no sideways scrolling', async ({ page }) => {
@@ -474,4 +492,203 @@ test('the face drives to the entry under the pointer and its eyes rest with redu
   await expect.poll(offset).toBeLessThan(1);
   await expect(eyes).toHaveCSS('translate', 'none');
   await expect(eyes).toHaveCSS('animation-name', 'none');
+});
+
+const endOf = page => page.locator('.hu-chat__end');
+const heading = (page, name) => page.getByRole('heading', { name, exact: true });
+
+test('the end of the line books a call without asking the assistant and stays booked after a reload', async ({ page }) => {
+  const { requests } = await setup(page);
+  await launcherOf(page).click();
+  await expect(endOf(page)).toHaveAttribute('data-track-action', 'chat_booking_open');
+  await endOf(page).click();
+  await expect(heading(page, 'Wann passt es Ihnen?')).toBeFocused();
+  const days = page.getByRole('group', { name: 'Tag' });
+  const times = page.getByRole('group', { name: 'Uhrzeit' });
+  await expect(days.getByRole('button', { name: 'Mo 4. Jan.' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(times.getByRole('button')).toHaveCount(9);
+  await times.getByRole('button', { name: 'Mehr Zeiten' }).click();
+  await expect(times.getByRole('button')).toHaveCount(12);
+  await expect(times.getByRole('button').nth(8)).toBeFocused();
+  await days.getByRole('button', { name: 'Di 5. Jan.' }).click();
+  await expect(times.getByRole('button')).toHaveText(['10:00', '11:00']);
+  await expect(times.getByRole('button').first()).toHaveAttribute('data-track-action', 'chat_booking_time');
+  await times.getByRole('button', { name: '10:00' }).click();
+  await expect(heading(page, 'Di, 5. Januar, 10:00 Uhr')).toBeFocused();
+  await page.getByLabel('Name', { exact: true }).fill('Petra Muster');
+  await page.getByRole('button', { name: 'Andere Zeit' }).click();
+  await expect(days.getByRole('button', { name: 'Di 5. Jan.' })).toHaveAttribute('aria-pressed', 'true');
+  await times.getByRole('button', { name: '10:00' }).click();
+  await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Petra Muster');
+  await page.locator('.hu-chat').getByLabel('E-Mail').fill('petra@example.invalid');
+  await expect(page.getByLabel('Telefonnummer')).toBeHidden();
+  await page.getByRole('radio', { name: 'Telefon' }).check();
+  await page.getByLabel('Telefonnummer').fill('0511 123456');
+  await expect(page.locator('.hu-chat__booking')).toContainText('Name, E-Mail, Telefonnummer und Anliegen gehen dafür an den Kalenderdienst Cal.com in den USA.');
+  const book = page.getByRole('button', { name: 'Di, 5. Januar, 10:00 buchen' });
+  await expect(book).toHaveAttribute('data-track-action', 'chat_booking_submit');
+  await book.click();
+  await expect(heading(page, 'Dienstag, 5. Januar, 10:00 Uhr steht.')).toBeVisible();
+  await expect(page.locator('.hu-chat__done')).toBeFocused();
+  await expect(page.locator('.hu-chat__done')).toContainText('Die Einladung geht an petra@example.invalid.');
+  await expect(endOf(page)).toHaveText('Termin steht');
+  expect(requests.find(entry => typeof entry === 'object')).toEqual({ name: 'Petra Muster', email: 'petra@example.invalid', weise: 'telefon', telefon: '0511 123456', anliegen: '', art: 'projekt', start: '2027-01-05T09:00:00Z', page: '/', company_website: '' });
+  expect(requests).not.toContain('/wp-json/nexus/v1/chat/messages');
+  const fetched = requests.filter(entry => String(entry).includes('/slots')).length;
+  await page.reload();
+  await launcherOf(page).click();
+  await expect(heading(page, 'Dienstag, 5. Januar, 10:00 Uhr steht.')).toBeVisible();
+  await expect(endOf(page)).toHaveText('Termin steht');
+  expect(requests.filter(entry => String(entry).includes('/slots')).length).toBe(fetched);
+});
+
+test('the assistant can open the card with a wished day; a taken time leads back to fresh ones', async ({ page }) => {
+  const tool = { name: 'termin_anbieten', input: { gespraech: 'projekt', anliegen: 'Relaunch bis März.', tag: '2027-01-05', name: 'Petra', email: 'petra@example.invalid' } };
+  const taken = [409, { ok: false, error_code: 'slot_taken', error: 'Diese Zeit ist gerade vergeben worden. Bitte eine andere wählen.', tage: [freeDays[0]] }];
+  const { requests } = await setup(page, { bookings: [taken], body: `${reply('Hier sind die Zeiten.')}event: tool\ndata: ${JSON.stringify(tool)}\n\n` });
+  await launcherOf(page).click();
+  await page.locator('.hu-chat__input').fill('Ich möchte sprechen');
+  await page.locator('.hu-chat__input').press('Enter');
+  await expect(heading(page, 'Wann passt es Ihnen?')).toBeFocused();
+  await expect(page.locator('.hu-chat__msg--assistant')).toHaveText('Hier sind die Zeiten.');
+  await expect(page.getByRole('button', { name: 'Di 5. Jan.' })).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await launcherOf(page).click();
+  await page.getByRole('button', { name: '10:00', exact: true }).click();
+  expect(requests.filter(entry => String(entry).includes('/slots')).length).toBe(2);
+  await expect(page.getByLabel(/Worum es geht/)).toHaveValue('Relaunch bis März.');
+  await page.getByRole('button', { name: /buchen$/ }).click();
+  await expect(page.locator('.hu-chat__card-status')).toHaveText('Diese Zeit ist gerade vergeben worden. Bitte eine andere wählen.');
+  await expect(heading(page, 'Wann passt es Ihnen?')).toBeFocused();
+  await expect(page.getByRole('group', { name: 'Tag' }).getByRole('button')).toHaveCount(1);
+  await page.getByRole('button', { name: '9:00', exact: true }).click();
+  await expect(page.locator('.hu-chat').getByLabel('E-Mail')).toHaveValue('petra@example.invalid');
+});
+
+test('without free times the calendar link remains, and an unclear booking cannot be sent twice', async ({ page }) => {
+  await setup(page, { slots: null });
+  await launcherOf(page).click();
+  await endOf(page).click();
+  const out = page.getByRole('link', { name: 'Kalender öffnen' });
+  await expect(out).toHaveAttribute('href', 'https://cal.com/example/project');
+  await expect(out).toHaveAttribute('data-track-action', 'chat_booking');
+  await page.unrouteAll();
+  await setup(page, { bookings: [[502, { ok: false, error_code: 'booking_unclear', error: 'Bitte sehen Sie in Ihr Postfach.' }]] });
+  await page.evaluate(() => sessionStorage.clear());
+  await page.reload();
+  await launcherOf(page).click();
+  await endOf(page).click();
+  await page.getByRole('button', { name: '9:00', exact: true }).click();
+  await page.getByLabel('Name', { exact: true }).fill('Petra Muster');
+  await page.locator('.hu-chat').getByLabel('E-Mail').fill('petra@example.invalid');
+  await page.getByRole('button', { name: /buchen$/ }).click();
+  const hint = page.locator('.hu-chat__card-status:visible');
+  const only = async () => {
+    await expect(hint).toContainText('Ob Mo, 4. Januar, 9:00 Uhr gebucht ist, ist gerade unklar.');
+    await expect(hint).toContainText('test@example.invalid');
+    await expect(page.locator('.hu-chat__stage:visible :is(button, a)')).toHaveCount(0);
+  };
+  await only();
+  await page.reload();
+  await launcherOf(page).click();
+  await only();
+  await page.getByRole('button', { name: 'Neues Gespräch' }).click();
+  await endOf(page).click();
+  await only();
+});
+
+test('booking does not wait for an answer that is still on its way', async ({ page }) => {
+  const { release } = await setup(page, { delayed: true });
+  await launcherOf(page).click();
+  await page.locator('.hu-chat__input').fill('Meine Frage');
+  await page.locator('.hu-chat__input').press('Enter');
+  await endOf(page).click();
+  await expect(heading(page, 'Wann passt es Ihnen?')).toBeFocused();
+  await expect(page.locator('.hu-chat__status')).toBeHidden();
+  await expect(page.locator('.hu-chat__said')).toHaveText('Sie: Meine Frage');
+  release();
+  await endOf(page).click();
+  await expect(page.locator('.hu-chat__booking')).toHaveCount(1);
+});
+
+for (const [start, entries] of [['/', 3], ['/solar-waermepumpen-leadgenerierung/', 3]]) {
+  test(`phone welcome shows ${entries} full entries within 55 % of the height on ${start}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await setup(page, { start });
+    await page.locator('.hu-chat__orb').click();
+    await arrived(page);
+    const chips = page.locator('.hu-chat__chip');
+    await expect(chips).toHaveCount(entries);
+    if (start !== '/') await expect(chips.last()).toHaveText('Zum kostenlosen Marktcheck');
+    for (const chip of await chips.all()) {
+      await expect(chip).toBeInViewport({ ratio: 1 });
+      expect((await chip.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    }
+    expect((await page.locator('#hu-chat-bar').boundingBox()).height).toBeLessThanOrEqual(844 * 0.55);
+  });
+}
+
+test('booking card fits with doubled text at 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await setup(page);
+  await page.addStyleTag({ content: 'html{font-size:200%} h1{font-size:1rem}' });
+  await launcherOf(page).click();
+  await endOf(page).click();
+  const over = () => page.evaluate(() => Math.max(document.documentElement.scrollWidth - 320, ...['#hu-chat-bar', '.hu-chat__log'].map(q => { const n = document.querySelector(q); return n.scrollWidth - n.clientWidth; })));
+  await page.getByRole('group', { name: 'Uhrzeit' }).waitFor();
+  expect(await over()).toBeLessThanOrEqual(0);
+  await page.getByRole('button', { name: '9:00', exact: true }).click();
+  expect(await over()).toBeLessThanOrEqual(0);
+});
+
+test('a running booking locks every other way and stays visible at 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  const { requests } = await setup(page);
+  let release;
+  const wait = new Promise(resolve => { release = resolve; });
+  await page.route('**/chat/booking', async route => {
+    requests.push('booking');
+    await wait;
+    await route.fulfill({ status: 429, contentType: 'application/json', body: JSON.stringify({ ok: false, error_code: 'rate_limited', error: 'Zu viele Versuche.' }) });
+  });
+  await launcherOf(page).click();
+  await endOf(page).click();
+  await page.getByRole('button', { name: '9:00', exact: true }).click();
+  await page.getByLabel('Name', { exact: true }).fill('Petra Muster');
+  await page.locator('.hu-chat').getByLabel('E-Mail').fill('petra@example.invalid');
+  const book = page.getByRole('button', { name: /buchen$/ });
+  await book.click();
+  const status = page.locator('.hu-chat__card-status');
+  await expect(status).toHaveText('Wird gebucht …');
+  await expect(status).toBeInViewport({ ratio: 1 });
+  for (const name of ['Andere Zeit', 'Termin wählen', 'Neues Gespräch']) await expect(page.getByRole('button', { name })).toBeDisabled();
+  // Folding the band away and back keeps the progress.
+  await page.getByRole('button', { name: 'Argos einklappen' }).click();
+  await page.locator('.hu-chat__orb').click();
+  await expect(status).toHaveText('Wird gebucht …');
+  release();
+  await expect(status).toHaveText('Zu viele Versuche.');
+  await expect(status).toBeInViewport({ ratio: 1 });
+  await expect(book).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Andere Zeit' })).toBeEnabled();
+  expect(requests.filter(entry => entry === 'booking')).toHaveLength(1);
+  expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem('hu-chat-v1')).pending)).toBeUndefined();
+});
+
+test('a wished day beyond the shown ones is not called taken', async ({ page }) => {
+  await setup(page);
+  await store(page, [{ role: 'user', text: 'Ende Januar?' }, { role: 'assistant', termin: { gespraech: 'projekt', anliegen: '', tag: '2027-01-29' }, cardDone: false }]);
+  await launcherOf(page).click();
+  await expect(page.locator('.hu-chat__card-status')).toHaveText('Hier stehen nur die nächsten freien Tage. Spätere Termine zeigt der ganze Kalender.');
+  await expect(page.getByRole('link', { name: 'Kalender öffnen' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Tag' })).toBeVisible();
+});
+
+test('the confirmation is not cut off with doubled text at 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await setup(page);
+  await page.addStyleTag({ content: 'html{font-size:200%} h1{font-size:1rem}' });
+  await store(page, [{ role: 'assistant', termin: { gespraech: 'projekt', eigen: true }, cardDone: true, wann: 'Donnerstag, 14. Januar, 10:00 Uhr', doneText: 'Die Einladung geht an petra.mustermann-langername@example.invalid.' }]);
+  await launcherOf(page).click();
+  expect(await page.locator('.hu-chat__log').evaluate(log => log.scrollWidth - log.clientWidth)).toBeLessThanOrEqual(0);
 });
