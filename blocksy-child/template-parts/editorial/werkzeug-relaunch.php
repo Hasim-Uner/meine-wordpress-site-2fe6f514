@@ -29,7 +29,7 @@ get_template_part(
 		'balken'   => [ 'heute', 'Ziel' ],
 		'kontakt'  => [
 			'satz'   => 'Unsicher, welcher Übergang bei Ihnen bremst?',
-			'label'  => 'Ich sehe mir Ihre Website an',
+			'label'  => hu_first_assessment_enabled() ? 'Ich sehe mir Ihre Website an' : 'Projekt anfragen',
 			'url'    => hu_first_assessment_enabled() ? hu_first_assessment_url() : hu_get_contact_intake_url( 'project', 'relaunch' ),
 			'action' => 'blog_relaunch_tool_contact',
 		],

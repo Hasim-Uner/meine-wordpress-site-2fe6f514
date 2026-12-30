@@ -154,6 +154,7 @@ Sprungmarken `#fundament` bis `#faq` unverändert (dazu `#psychologie`,
 `#skalierung`, `#fazit` auf Absätzen), Hannover-Verweis unter `#faq`. Meta Ads und Owned Leads:
 `hu_refresh_b2b_campaign_guide_body()` in `inc/article-b2b-campaign-guides.php`
 (Optionen `hu_meta_ads_guide_version`, `hu_owned_leads_guide_version`);
+`hu_correct_b2b_campaign_guide()` berichtigt einmalig einzelne Sätze (30.12.2026);
 die Frage zur Conversions API steht jetzt unter `#messung`.
 
 ## Vier Ratgeber mit Werkzeug
