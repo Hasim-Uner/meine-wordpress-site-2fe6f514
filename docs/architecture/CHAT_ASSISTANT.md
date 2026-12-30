@@ -95,9 +95,10 @@ auch wenn das Modell sie fett setzt oder als nackte Adresse schreibt.
 
 ## Beratungsmodell und Basismodell
 
-Claude Opus 5.5 antwortet zuerst, mit mittlerer Denkstufe (Haşims Wahl vom
-25.12.2026). Profil, Denkstufe und Preise stehen in `HU_CHAT_LEAD_MODEL`
-(`config.php`), weil die EU-Zusage der Datenschutzerklärung daran hängt: nur
+Claude Opus 4.6 antwortet zuerst, mit mittlerer Denkstufe. Gewünscht ist Opus 5.5
+(Haşims Wahl vom 25.12.2026), AWS hat es für das Konto aber noch nicht
+freigeschaltet (Stand 30.12.2026); danach hier und in `config.php` umstellen.
+Profil, Denkstufe und Preise stehen in `HU_CHAT_LEAD_MODEL` (`config.php`), weil die EU-Zusage der Datenschutzerklärung daran hängt: nur
 `eu.`-Profile. Opus 5.6 und Sonnet 5.6 gibt es bei Bedrock nur mit weltweiter
 Verarbeitung, Opus 5.6 zusätzlich mit bis zu 30 Tagen Speicherung bei AWS
 (Modellkarten, Stand 25.12.2026).

@@ -61,16 +61,17 @@ function hu_chat_public_config_valid( array $config ): bool {
 /**
  * Beratungsmodell. Es antwortet zuerst; das Basismodell aus wp-config springt
  * ein, wenn es ablehnt, ausfällt oder seine Kostengrenze erreicht ist.
- * EU-Profil (Verarbeitung nur in EU-Regionen), Freigabe Haşim 25.12.2026.
- * Preise in USD je Million Tokens für das EU-Profil, Stand 25.12.2026 laut
+ * EU-Profil (Verarbeitung nur in EU-Regionen). Gewünscht ist Opus 5.5; AWS gibt
+ * es für das Konto noch nicht frei, bis dahin antwortet Opus 4.6.
+ * Preise in USD je Million Tokens für das EU-Profil, Stand 30.12.2026 laut
  * pi.dev-Preisliste; die Tabelle auf der AWS-Preisseite war nicht auslesbar.
  * Nach der ersten AWS-Rechnung abgleichen, vor jedem Modellwechsel neu prüfen.
  */
 const HU_CHAT_LEAD_MODEL = [
-	'label'  => 'Claude Opus 5.5',
-	'model'  => 'eu.anthropic.claude-opus-5-5',
+	'label'  => 'Claude Opus 4.6',
+	'model'  => 'eu.anthropic.claude-opus-4-6-v1',
 	'effort' => 'medium',
-	'prices' => [ 'input' => '4.40', 'output' => '22', 'cache_write' => '5.50', 'cache_read' => '0.22' ],
+	'prices' => [ 'input' => '5.50', 'output' => '27.50', 'cache_write' => '6.875', 'cache_read' => '0.55' ],
 ];
 const HU_CHAT_LEAD_OPTION      = 'hu_chat_lead_enabled';
 const HU_CHAT_LEAD_PAUSE       = 'hu_chat_lead_pause';
