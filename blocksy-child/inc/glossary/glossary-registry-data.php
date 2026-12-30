@@ -1424,7 +1424,7 @@ Version:    1.0.0
 		'related_terms' => [ 'utm-parameter', 'customer-journey', 'schluesselereignis' ],
 		'search_terms' => [ 'Attributionsmodell', 'Last Click', 'datengetriebene Attribution', 'Zuordnung' ],
 		'seo_title' => 'Attribution im Marketing: Modelle mit Beispiel | Haşim Üner',
-		'seo_description' => 'Attribution einfach erklärt: Wie derselbe Auftrag je nach Modell der Anzeige, der Google-Suche oder dem Newsletter zugerechnet wird.',
+		'seo_description' => 'Attribution einfach erklärt: Wie dieselbe Anfrage je nach Modell der Anzeige, der Google-Suche oder dem Newsletter zugerechnet wird.',
 		'sources' => [
 			[
 				'label' => 'Google Analytics: Attribution models',
@@ -1433,11 +1433,11 @@ Version:    1.0.0
 		],
 		'sections' => [
 			[
-				'title' => 'Ein Auftrag, drei Antworten',
-				'text' => 'Jemand klickt am Montag auf eine Anzeige, liest am Mittwoch einen Ratgeber aus der Google-Suche und fragt am Freitag nach einem Newsletter an. Je nach Regel steht der Auftrag in einer anderen Zeile.',
+				'title' => 'Eine Anfrage, drei Antworten',
+				'text' => 'Jemand klickt am Montag auf eine Anzeige, liest am Mittwoch einen Ratgeber aus der Google-Suche und fragt am Freitag nach einem Newsletter an. Je nach Regel steht diese eine Anfrage in einer anderen Zeile. Ob daraus ein Auftrag wird, zeigt erst der Vertrieb.',
 				'items' => [
-					'Erster Kontakt' => 'Die Anzeige bekommt den Auftrag.',
-					'Letzter Kontakt' => 'Der Newsletter bekommt den Auftrag.',
+					'Erster Kontakt' => 'Die Anzeige bekommt die Anfrage.',
+					'Letzter Kontakt' => 'Der Newsletter bekommt die Anfrage.',
 					'Gleichmäßig verteilt' => 'Jeder Kontakt bekommt ein Drittel.',
 				],
 			],

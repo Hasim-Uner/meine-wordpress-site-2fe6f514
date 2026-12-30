@@ -60,7 +60,7 @@ Jede Struktur beantwortet eine andere Frage. Die letzte Spalte ist die wichtigst
 | 1. Direkt zur Anfrage | Angebot und nächster Schritt klar sind | Kosten pro Anfrage, die der Vertrieb als passend bestätigt |
 | 2. Sofortformular mit Rückfrage | jemand am selben Tag zurückruft | Anteil der Kontakte, die erreichbar sind und Bedarf haben |
 | 3. Erst Fachbeitrag, dann Angebot | das Problem erklärt werden muss | Anfragen aus der zweiten Stufe, bezogen auf die Kosten beider Stufen |
-| 4. Besucher wieder ansprechen | genug Besucher mit Einwilligung da sind | zusätzliche Anfragen gegenüber einem Zeitraum ohne diese Kampagne |
+| 4. Besucher wieder ansprechen | genug Besucher mit Einwilligung da sind | zusätzliche Anfragen gegenüber einer gleichzeitigen, zufällig gebildeten Gruppe ohne diese Kampagne |
 | 5. Vertriebsstatus zurückmelden | viele Kontakte und ein gepflegtes CRM vorhanden sind | Kosten pro qualifiziertem Kontakt oder Auftrag |
 
 Die meisten dieser Kriterien stehen nicht im Werbekonto. In 2.226 Experimenten auf Meta führte die Zuordnung nach dem letzten Klick bei 12 bis 20 % der Kampagnen zu einer anderen Entscheidung als der Vergleich mit einer Kontrollgruppe ohne Anzeigen ([Gordon, Moakler und Zettelmeyer 2026](https://doi.org/10.1287/mnsc.2023.01108), ein Autor arbeitet bei Meta). Entscheiden Sie über das Budget deshalb nicht nach dem Konto allein.
@@ -122,7 +122,7 @@ Die Ereignisse steuern auch, wem Meta die Anzeige zeigt. Ohne Daten von außerha
 
 ### Vorsicht bei Kundenlisten
 
-Viele Anleitungen empfehlen, die Kundenliste hochzuladen und daraus ähnliche Zielgruppen zu bilden. Dass Meta die Adressen verschlüsselt abgleicht, macht den Vorgang noch nicht zulässig. Der Bayerische Verwaltungsgerichtshof hat 2018 entschieden, dass ein solcher Upload die vorherige Einwilligung der Betroffenen braucht. Klären Sie das mit Ihrem Datenschutzbeauftragten, bevor Sie eine Liste exportieren.
+Viele Anleitungen empfehlen, die Kundenliste hochzuladen und daraus ähnliche Zielgruppen zu bilden. Die Kontaktdaten werden dabei vor der Übertragung gehasht, also in feste Zeichenketten umgewandelt. Meta kann sie trotzdem Nutzerkonten zuordnen, der Datenschutz gilt also weiter. 2018 bestätigte der Bayerische Verwaltungsgerichtshof im Eilverfahren eine Anordnung gegen einen Online-Shop: Ohne vorherige Einwilligung war der Abgleich dort unzulässig. Klären Sie vor dem Export mit Ihrem Datenschutzbeauftragten, auf welcher Rechtsgrundlage Ihr Abgleich laufen soll und ob die nötigen Einwilligungen vorliegen.
 
 ## Was sich in einem Projekt gezeigt hat
 

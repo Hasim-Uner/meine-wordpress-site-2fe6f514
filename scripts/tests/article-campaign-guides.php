@@ -142,3 +142,61 @@ $GLOBALS['guides_test'] = [ 'options' => [ $updates['meta-ads-fuer-b2b']['option
 ] ];
 hu_maybe_refresh_b2b_campaign_guide_bodies();
 guides_check( 'Im Editor gepflegt' === $GLOBALS['guides_test']['posts'][1]['post_content'] && hu_b2b_campaign_guide_source( 'owned-leads-statt-ad-miete' ) === $GLOBALS['guides_test']['posts'][2]['post_content'] && 1 === count( $GLOBALS['guides_test']['updates'] ), 'With the Meta Ads run recorded, only the Owned Leads body is replaced' );
+
+// Einmalige Satzkorrektur vom 30.12.2026 im gespeicherten Beitrag.
+foreach ( hu_b2b_campaign_guide_corrections() as $slug => $correction ) {
+	$source  = hu_b2b_campaign_guide_source( $slug );
+	$pairs   = $correction['pairs'];
+	$option  = $correction['option'];
+	$correct = 'hu_maybe_correct_b2b_campaign_guides';
+	$reset   = static function ( string $content, string $name = '' ) use ( $slug ) : void {
+		$GLOBALS['guides_test'] = [ 'options' => [], 'updates' => [], 'posts' => [ 1 => [ 'ID' => 1, 'post_name' => $name ?: $slug, 'post_title' => 'Titel', 'post_excerpt' => 'Vorspann', 'post_content' => $content ] ] ];
+	};
+	$body    = static fn() : string => $GLOBALS['guides_test']['posts'][1]['post_content'];
+	$is_done = static fn() : bool => ( $GLOBALS['guides_test']['options'][ $option ] ?? '' ) === $correction['version'];
+
+	// Die Fassung vor der Korrektur: die Paare aus der neuen Quelle zurueckgesetzt.
+	$before = $source;
+	foreach ( $pairs as $old => $new ) {
+		guides_check( 1 === substr_count( $source, $new ), 'Corrected sentence stands once in the source: ' . $slug );
+		$before = str_replace( $new, $old, $before );
+	}
+	foreach ( $pairs as $old => $new ) {
+		guides_check( 1 === substr_count( $before, $old ) && false === strpos( $before, $new ), 'Old sentence is unique before the correction: ' . $slug );
+	}
+
+	$reset( $before );
+	$correct();
+	guides_check( $source === $body() && $is_done() && [ [ 'ID', 'post_content' ] ] === array_map( 'array_keys', $GLOBALS['guides_test']['updates'] ), 'Stored body becomes exactly the new source, only post_content is written: ' . $slug );
+	$correct();
+	$GLOBALS['guides_test']['options'] = [];
+	$correct();
+	guides_check( $source === $body() && 1 === count( $GLOBALS['guides_test']['updates'] ) && $is_done(), 'Corrected body is not written again, even with the option lost: ' . $slug );
+
+	$reset( $before . '<p>Im Editor ergänzt.</p>' );
+	$correct();
+	guides_check( $source . '<p>Im Editor ergänzt.</p>' === $body(), 'Editor addition is kept: ' . $slug );
+
+	$first = (string) array_key_first( $pairs );
+	$reset( str_replace( $first, 'Von Hand umgeschrieben.', $before ) );
+	$correct();
+	guides_check( str_replace( $pairs[ $first ], 'Von Hand umgeschrieben.', $source ) === $body() && $is_done(), 'Rewritten sentence stays, the others are corrected: ' . $slug );
+
+	$reset( $first . ' ' . $first );
+	$correct();
+	guides_check( [] === $GLOBALS['guides_test']['updates'], 'Ambiguous sentence is not replaced: ' . $slug );
+
+	$reset( 'Ganz anderer Text' );
+	$correct();
+	guides_check( 'Ganz anderer Text' === $body() && [] === $GLOBALS['guides_test']['updates'], 'Unknown text is not changed: ' . $slug );
+
+	$reset( $before );
+	$GLOBALS['guides_fail'] = true;
+	$correct();
+	unset( $GLOBALS['guides_fail'] );
+	guides_check( $before === $body() && ! $is_done(), 'Failed correction leaves the option open: ' . $slug );
+
+	$reset( $before, 'anderer-beitrag' );
+	$correct();
+	guides_check( $before === $body() && [] === $GLOBALS['guides_test']['updates'] && ! $is_done(), 'Missing post leaves the correction open: ' . $slug );
+}

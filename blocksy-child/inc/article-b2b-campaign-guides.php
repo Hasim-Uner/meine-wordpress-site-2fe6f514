@@ -12,6 +12,8 @@
  * einmalig die mit Studien ueberarbeitete Fassung (Meta Ads am 28.12.,
  * Owned Leads am 29.12.2026), und nur, solange der Beitrag noch der Fassung
  * vom 24.12.2026 entspricht. Titel, Vorspann und SEO-Felder bleiben.
+ * hu_correct_b2b_campaign_guide() berichtigt seit 30.12.2026 einmalig einzelne
+ * Saetze im gespeicherten Beitrag, auch wenn er im Editor geaendert wurde.
  *
  * @package Blocksy_Child
  */
@@ -256,6 +258,103 @@ function hu_maybe_refresh_b2b_campaign_guide_bodies() : void {
 	}
 }
 add_action( 'init', 'hu_maybe_refresh_b2b_campaign_guide_bodies', 46 );
+
+/**
+ * Sentence corrections of 30.12.2026 for the stored guides, old => new.
+ *
+ * @return array<string, array<string, mixed>>
+ */
+function hu_b2b_campaign_guide_corrections() : array {
+	return [
+		'meta-ads-fuer-b2b'          => [
+			'option'  => 'hu_meta_ads_guide_correction',
+			'version' => '2026-12-30-1',
+			'pairs'   => [
+				'zusätzliche Anfragen gegenüber einem Zeitraum ohne diese Kampagne'
+					=> 'zusätzliche Anfragen gegenüber einer gleichzeitigen, zufällig gebildeten Gruppe ohne diese Kampagne',
+				'Dass Meta die Adressen verschlüsselt abgleicht, macht den Vorgang noch nicht zulässig. Der Bayerische Verwaltungsgerichtshof hat 2018 entschieden, dass ein solcher Upload die vorherige Einwilligung der Betroffenen braucht. Klären Sie das mit Ihrem Datenschutzbeauftragten, bevor Sie eine Liste exportieren.'
+					=> 'Die Kontaktdaten werden dabei vor der Übertragung gehasht, also in feste Zeichenketten umgewandelt. Meta kann sie trotzdem Nutzerkonten zuordnen, der Datenschutz gilt also weiter. 2018 bestätigte der Bayerische Verwaltungsgerichtshof im Eilverfahren eine Anordnung gegen einen Online-Shop: Ohne vorherige Einwilligung war der Abgleich dort unzulässig. Klären Sie vor dem Export mit Ihrem Datenschutzbeauftragten, auf welcher Rechtsgrundlage Ihr Abgleich laufen soll und ob die nötigen Einwilligungen vorliegen.',
+			],
+		],
+		'owned-leads-statt-ad-miete' => [
+			'option'  => 'hu_owned_leads_guide_correction',
+			'version' => '2026-12-30-1',
+			'pairs'   => [
+				'[hu_markt key="beknazarova_2026_experiments"] Feldversuche).'
+					=> '[hu_markt key="beknazarova_2026_experiments"] Feldversuche). Zu dieser Arbeit erschien im Dezember 2026 eine Berichtigung, deren Inhalt ich noch nicht prüfen konnte.',
+				'Welcher Fall auf Sie zutrifft, zeigt nur ein eigener Versuch. Pausieren Sie die Anzeigen auf Ihren Firmennamen für einige Wochen.'
+					=> 'Welcher Fall auf Sie zutrifft, sagt Ihnen keine fremde Studie. Einen Hinweis gibt ein eigener Versuch: Pausieren Sie die Anzeigen auf Ihren Firmennamen für einige Wochen.',
+				'etwa so stark steigen, wie die bezahlten wegfallen. Die Zahl der Anfragen'
+					=> 'etwa so stark steigen, wie die bezahlten wegfallen. Ein Beweis ist das nicht: Die Nachfrage kann sich im selben Zeitraum aus anderen Gründen ändern, und sehr seltene Suchanfragen zeigt die Search Console nicht an. Die Zahl der Anfragen',
+			],
+		],
+	];
+}
+
+/**
+ * Correct single sentences in one stored guide once.
+ *
+ * Alles ausserhalb der Paare bleibt, wie es im Editor steht. Fehlt der Beitrag
+ * oder scheitert das Schreiben, bleibt die Option offen.
+ *
+ * @param string $slug Post slug.
+ * @return void
+ */
+function hu_correct_b2b_campaign_guide( string $slug ) : void {
+	$correction = hu_b2b_campaign_guide_corrections()[ $slug ] ?? null;
+
+	if ( null === $correction || (string) get_option( $correction['option'], '' ) === $correction['version'] ) {
+		return;
+	}
+
+	$post_id = hu_article_content_hygiene_find_post_id( $slug );
+	if ( $post_id <= 0 ) {
+		return;
+	}
+
+	$stored  = (string) get_post_field( 'post_content', $post_id, 'raw' );
+	$content = $stored;
+
+	foreach ( $correction['pairs'] as $old => $new ) {
+		// Zuerst den neuen Text pruefen: Er kann den alten als Anfang enthalten.
+		if ( false !== strpos( $content, $new ) ) {
+			continue;
+		}
+
+		if ( 1 !== substr_count( $content, $old ) ) {
+			error_log( '[HU B2B-Ratgeber] Satz nicht eindeutig gefunden, nicht korrigiert: ' . $slug . ': ' . mb_substr( $old, 0, 60 ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- einmaliger Hinweis fuer den Betrieb.
+			continue;
+		}
+
+		$content = str_replace( $old, $new, $content );
+	}
+
+	if ( $content !== $stored ) {
+		$result = wp_update_post( wp_slash( [ 'ID' => $post_id, 'post_content' => $content ] ), true );
+
+		if ( is_wp_error( $result ) || ! $result ) {
+			return;
+		}
+	}
+
+	update_option( $correction['option'], $correction['version'], false );
+}
+
+/**
+ * Run the one-time sentence corrections, after the body replacements.
+ *
+ * @return void
+ */
+function hu_maybe_correct_b2b_campaign_guides() : void {
+	if ( wp_installing() || wp_doing_ajax() || wp_doing_cron() ) {
+		return;
+	}
+
+	foreach ( array_keys( hu_b2b_campaign_guide_corrections() ) as $slug ) {
+		hu_correct_b2b_campaign_guide( $slug );
+	}
+}
+add_action( 'init', 'hu_maybe_correct_b2b_campaign_guides', 47 );
 
 /**
  * Give the server-side tracking guide a written lead.
