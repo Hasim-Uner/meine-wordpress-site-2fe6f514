@@ -711,6 +711,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     );
     storyText('table-status', !received && state.attempts ? 'Eingang fehlt' : status);
     get('.placecard').classList.toggle('reserved', booked);
+    id('table').classList.toggle('booked', booked);
 
     const progress = stage === 'settled' ? 5 : booked ? 4 : received ? 3 : 0;
     all('[data-step]').forEach((button, i) => {

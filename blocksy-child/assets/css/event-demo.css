@@ -736,7 +736,8 @@
   min-height: var(--tuer-h);
 }
 #hu-event-demo .supper {
-  height: clamp(164px, 23cqw, 270px);
+  min-height: clamp(164px, 23cqw, 270px);
+  padding-block: calc(8% + var(--s0));
   position: relative;
   display: grid;
   place-items: center;
@@ -744,12 +745,15 @@
   overflow: hidden;
   border-radius: var(--r1);
 }
-#hu-event-demo .supper svg {
+#hu-event-demo .supper > svg {
   position: absolute;
   width: 100%;
   height: 100%;
   inset: 0;
   z-index: -1;
+}
+#hu-event-demo .supper > svg:not(.booked) .booking-marks {
+  visibility: hidden;
 }
 #hu-event-demo .placecard {
   text-align: center;

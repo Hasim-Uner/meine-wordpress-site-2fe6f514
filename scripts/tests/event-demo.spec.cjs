@@ -27,8 +27,9 @@ for (const width of [320, 390, 1440]) {
     const layout = () => stage.evaluateAll((nodes) =>
       nodes.filter((el) => !el.hidden && el.offsetHeight).map((el) => [el.offsetTop, el.offsetHeight]),
     );
-    await expect(page.locator('.supper svg')).toBeVisible();
+    await expect(page.locator('.supper > svg')).toBeVisible();
     await expect(field('table-status')).toHaveText('24 Gäste geplant');
+    await expect(field('table').locator('.booking-marks').first()).toBeHidden();
     await expect(field('card-label')).toHaveText('Leseansicht');
     await expect(field('question')).toHaveText('Wie findet die Firma uns?');
     await expect(field('message')).toContainText('Kochevent für Firmen in Berlin');
@@ -107,6 +108,20 @@ for (const [width, channel, consent] of [
     await expect(field('deals')).toHaveText('1');
     await field('return').click();
     await expect(field('table-status')).toHaveText('24 Plätze gebucht');
+    const rows = field('table').locator('.booking-marks');
+    await expect(rows).toHaveCount(2);
+    for (const row of await rows.all()) {
+      await expect(row).toBeVisible();
+      // Each row must fit all twelve repeats, even on a narrow phone.
+      expect(await row.evaluate((strip) => {
+        const pattern = document.getElementById('ed-booking');
+        const table = strip.closest('#hu-ed-table').getBoundingClientRect();
+        const bounds = strip.getBoundingClientRect();
+        return strip.width.baseVal.value / pattern.width.baseVal.value === 12 &&
+          bounds.left >= table.left && bounds.right <= table.right &&
+          bounds.top >= table.top - 1 && bounds.bottom <= table.bottom + 1;
+      })).toBe(true);
+    }
     await expect(field('message')).toContainText('0 € eingegangen');
     await fits();
     await next();
@@ -120,6 +135,7 @@ for (const [width, channel, consent] of [
     await expect(field('message')).toHaveText('1.200 € eingegangen');
     await field('again').click();
     await expect(field('table-status')).toHaveText('24 Gäste geplant');
+    await expect(field('table').locator('.booking-marks').first()).toBeHidden();
     expect(requests).toEqual([]);
   });
 }
@@ -231,6 +247,7 @@ for (const [width, owner] of [
     await checkTotals('0 €', '0 €', '0');
     await press('alternative');
     await expect(field('seats')).toHaveText('24 Plätze bleiben frei');
+    await expect(field('table').locator('.booking-marks').first()).toBeHidden();
     await checkTotals('0 €', '0 €', '0');
     await press('forward');
     await expect(field('case-status')).toContainText('Kein Auftrag');
@@ -275,6 +292,7 @@ for (const [width, first] of [
         count === 2 ? '2 Bestätigungen · 1 Auftrag' : '1 Bestätigung · 1 Auftrag',
       );
       await expect(field('routes').locator('.recorded')).toHaveCount(count);
+      await expect(field('table').locator('.booking-marks').first()).toBeVisible();
       await expect(field('seats')).toHaveText('24 Plätze gebucht');
       await expect(field('deals')).toHaveText('1');
       await expect(field('value')).toHaveText('1.200 €');
@@ -288,6 +306,7 @@ for (const [width, first] of [
     await press('decide');
     await press('decide');
     await expect(field('result')).toHaveText('B-042 · 0 Aufträge');
+    await expect(field('table').locator('.booking-marks').first()).toBeHidden();
     await field(first).press('Space');
     await expect(field('question')).toBeFocused();
     await check(1);
@@ -306,6 +325,7 @@ for (const [width, first] of [
     await check(2);
     await press('decide');
     await expect(field('result')).toHaveText('B-042 · 0 Aufträge');
+    await expect(field('table').locator('.booking-marks').first()).toBeHidden();
     await expect(field('deals')).toHaveText('0');
     await press('forward');
     await press(first === 'online' ? 'case-alt' : 'case-next');
@@ -430,6 +450,7 @@ for (const [width, date, day, week] of [
     await slot(0, day).press('Space');
     await expect(field('question')).toBeFocused();
     await expect(field('result')).toHaveText('B-042 · 0 Aufträge');
+    await expect(field('table').locator('.booking-marks').first()).toBeHidden();
     await press('compare');
     await expect(field('consequence')).toContainText('8 von 16');
     await slot(1, 1).press('Space');
@@ -778,6 +799,7 @@ for (const [width, request, target, date, other] of [
     await press('resume');
     await expect(field('deals')).toHaveText('0');
     await expect(field('seats')).toHaveText('24 Plätze bleiben frei');
+    await expect(field('table').locator('.booking-marks').first()).toBeHidden();
     await press('decide');
     await press('online');
     await expect(field('deals')).toHaveText('1');
