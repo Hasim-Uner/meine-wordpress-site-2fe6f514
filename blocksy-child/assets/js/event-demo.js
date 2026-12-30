@@ -1261,7 +1261,9 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   };
   const state = { ...initial };
   function render() {
-    if (state.v === 0) showPlate();
+    // Keep shared totals current, but draw each chart only in its own view.
+    if (state.v === 0) renderProcess();
+    if (state.v === 1 && state.real) showBars();
     const real = state.real;
     id('day').setAttribute('aria-pressed', !real);
     id('real').setAttribute('aria-pressed', real);
@@ -1321,6 +1323,13 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
             }[state.last];
     all('[data-page]').forEach((el) => (el.hidden = Number(el.dataset.page) !== state.v));
     all('[data-v]').forEach((el) => el.setAttribute('aria-pressed', Number(el.dataset.v) === state.v));
+    for (const k of ['slots', 'proof']) id(k).checked = state[k];
+    if (state.v === 2) renderCost();
+    // The overview can also show a paused or planned campaign.
+    renderPlanning(week);
+  }
+  function renderProcess() {
+    showPlate();
     all('[data-c]').forEach((el, i) => el.setAttribute('aria-pressed', i === state.c));
     all('[data-n]').forEach((el, i) => {
       const entry = paths[state.c][i],
@@ -1343,12 +1352,14 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     id('title').textContent = entry[1];
     id('note').textContent = entry[2];
     id('next').textContent = state.n === 3 ? 'Zum Dashboard →' : 'Weiter →';
-    for (const k of ['consent', 'slots', 'proof']) id(k).checked = state[k];
+    id('consent').checked = state.consent;
     id('permission').textContent = state.consent
       ? state.c === 0
         ? 'Bei einer Anzeige kann die Werbeplattform mit Zustimmung eine Meldung erhalten.'
         : 'Mit Werbeeinwilligung kann Google Ads den bestätigten Kauf zuordnen.'
       : 'Ohne Werbeeinwilligung läuft der Vorgang intern weiter. Die Werbeplattform erhält keine Meldung.';
+  }
+  function renderCost() {
     const n = state.count;
     const minCount = Math.ceil(state.budget / 50);
     id('spend').textContent = state.budget.toLocaleString('de-DE') + ' €';
@@ -1357,8 +1368,12 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     id('budget').value = state.budget;
     id('count').value = n;
     id('val').textContent = n;
-    id('mark').innerHTML = many(Number(id('count').max), (i) => (i < n ? '<i class="on"></i>' : '<i></i>'));
-    id('mark').children[minCount - 1].classList.add('threshold');
+    const mark = id('mark');
+    if (!mark.firstElementChild) mark.innerHTML = '<i></i>'.repeat(Number(id('count').max));
+    [...mark.children].forEach((tick, i) => {
+      tick.classList.toggle('on', i < n);
+      tick.classList.toggle('threshold', i === minCount - 1);
+    });
     id('price').textContent = n
       ? (state.budget / n).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) +
         ' €'
@@ -1373,7 +1388,6 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
           : state.budget / n < 30
             ? 'Unter 30 €. Qualität der Anfragen nochmals prüfen.'
             : 'Im Zielbereich von 30 bis 50 €.';
-    renderPlanning(week);
   }
   function set(patch) {
     if (!route.hidden) showRoute(false);
@@ -1433,38 +1447,41 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     id('source').setAttribute('aria-expanded', !el.hidden);
     id('source').textContent = 'Zur Simulation ' + (el.hidden ? '＋' : '−');
   };
-  id('bars').innerHTML = [
-    ['Aug.', 60, 65],
-    ['Sept.', 75, 70],
-    ['Okt.', 90, 55],
-    ['Nov.', 80, 40],
-  ]
-    .map(
-      ([m, a, b]) =>
-        '<div class="group"><b>' +
-        m +
-        '</b><div>' +
-        [a, b]
-          .map(
-            (val, i) =>
-              '<div class="bar" role="img" aria-label="' +
-              m +
-              ' ' +
-              (2025 + i) +
-              ', ' +
-              val +
-              ' Anfragen"><i class="year' +
-              (i + 1) +
-              '" style="width:' +
-              (val / 90) * 80 +
-              '%"></i>' +
-              val +
-              '</div>',
-          )
-          .join('') +
-        '</div></div>',
-    )
-    .join('');
+  function showBars() {
+    if (id('bars').firstElementChild) return;
+    id('bars').innerHTML = [
+      ['Aug.', 60, 65],
+      ['Sept.', 75, 70],
+      ['Okt.', 90, 55],
+      ['Nov.', 80, 40],
+    ]
+      .map(
+        ([m, a, b]) =>
+          '<div class="group"><b>' +
+          m +
+          '</b><div>' +
+          [a, b]
+            .map(
+              (val, i) =>
+                '<div class="bar" role="img" aria-label="' +
+                m +
+                ' ' +
+                (2025 + i) +
+                ', ' +
+                val +
+                ' Anfragen"><i class="year' +
+                (i + 1) +
+                '" style="width:' +
+                (val / 90) * 80 +
+                '%"></i>' +
+                val +
+                '</div>',
+            )
+            .join('') +
+          '</div></div>',
+      )
+      .join('');
+  }
   render();
   storyText('card-label', 'Überblick öffnen');
   app.disabled = false;

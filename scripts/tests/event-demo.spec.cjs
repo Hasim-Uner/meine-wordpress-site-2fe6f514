@@ -898,3 +898,30 @@ test('Abläufe · Team und Automatik bleiben bei doppelter Schrift lesbar', asyn
     }
   }
 });
+
+test('Diagramme · beim Öffnen aufbauen und bei der Rückkehr aktualisieren', async ({ page }) => {
+  await openDemo(page, 390);
+  const view = (index) => page.locator('[data-v="' + index + '"]').press('Enter');
+  const ticks = page.locator('#hu-ed-mark');
+  const bars = page.locator('#hu-ed-bars .bar');
+  await expect(ticks).toBeEmpty();
+  await expect(bars).toHaveCount(0);
+  await view(2);
+  await expect(ticks.locator('.on')).toHaveCount(12);
+  await expect(ticks.locator('i:nth-child(12)')).toHaveClass(/threshold/);
+  const first = await ticks.locator('i').first().elementHandle();
+  await page.locator('#hu-ed-budget').press('End');
+  await page.locator('#hu-ed-count').press('End');
+  await view(1);
+  await expect(bars).toHaveCount(0);
+  await page.locator('#hu-ed-real').press('Enter');
+  await expect(bars).toHaveCount(8);
+  await view(2);
+  expect(await first.evaluate((node) => node.isConnected)).toBe(true);
+  await expect(ticks.locator('.on')).toHaveCount(50);
+  await expect(ticks.locator('.threshold')).toHaveCount(1);
+  await expect(ticks.locator('i:nth-child(30)')).toHaveClass(/threshold/);
+  await view(1);
+  await expect(bars).toHaveCount(8);
+  await expect(bars.first()).toBeVisible();
+});
