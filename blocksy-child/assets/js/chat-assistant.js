@@ -1,6 +1,6 @@
 /**
  * KI-Assistent: the band at the bottom edge with its line, streaming, safe
- * markdown and handover card.
+ * markdown, booking card and handover card.
  *
  * Loaded as a module only after the first click on the facade
  * (inc/chat-assistant/facade.php). The history lives in sessionStorage and is
@@ -12,6 +12,8 @@ const STORE_KEY = 'hu-chat-v1';
 const MAX_CHARS = 2000;
 const MAX_USER_TURNS = 20;
 const CARD_NOTE = '[Übergabe-Karte mit Name, E-Mail und Zusammenfassung angezeigt]';
+/** Times shown before „Mehr Zeiten“. */
+const TIMES_SHOWN = 8;
 /** Least distance between two stops: 44px targets, 52px face. */
 const STOP_GAP = 48;
 
@@ -30,7 +32,16 @@ const icon = (paths, size = 20, stroke = 2.2) => {
 	return svg;
 };
 const arrowIcon = () => icon(['M5 12h13M13 6l6 6-6 6']);
+const checkIcon = () => icon(['M5 12.5l4.5 4.5L19 7.5'], 18, 2.4);
 const calendarIcon = () => icon(['M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z', 'M4 10h16M8.5 3v4M15.5 3v4'], 18, 1.8);
+
+/** Cards are stored as `card` (enquiry) or `termin` (booking), never as text. */
+const isCard = (message) => !!(message?.card || message?.termin);
+const cardNote = (message, pending) => {
+	if (message.card) return CARD_NOTE;
+	if (pending && !message.cardDone) return `[Buchung für ${pending} abgeschickt, Ausgang unklar]`;
+	return message.cardDone ? `[Der Besucher hat selbst gebucht: ${message.wann || 'Termin'}]` : '[Karte mit freien Zeiten angezeigt, noch nichts gebucht]';
+};
 
 const el = (tag, attrs = {}, children = []) => {
 	const node = document.createElement(tag);
@@ -250,7 +261,9 @@ class Chat {
 		this.orb = root.querySelector('.hu-chat__orb');
 		this.state = storage.read() || { messages: [] };
 		this.busy = false;
-		/** One entry per question: { question, node, stop, card }. */
+		/** A booking request is on its way. state.pending outlives it and a reload. */
+		this.booking = false;
+		/** One entry per question: { question, node, stop, card, booking }. */
 		this.exchanges = [];
 		this.at = -1;
 		bookingPrefixes = (cfg.booking || []).map((href) => {
@@ -267,20 +280,20 @@ class Chat {
 
 	build() {
 		this.greet = el('h2', { class: 'hu-chat__greet', id: 'hu-chat-greet' });
-		this.description = el('p', { class: 'hu-chat__description', text: this.say('Argos kennt Leistungen, Preise und Ablauf. Tippen Sie an, was passt, oder fragen Sie frei.', 'Argos kennt Leistungen, Preise und Ablauf. Tippt an, was passt, oder fragt frei.') });
 		this.said = el('p', { class: 'hu-chat__said', id: 'hu-chat-said' });
 		this.run = el('span', { class: 'hu-chat__run' });
 		this.stops = el('div', { class: 'hu-chat__stops' });
 		this.face = this.orb.querySelector('.hu-chat__face').cloneNode(true);
 		this.face.setAttribute('aria-hidden', 'true');
 		this.eyes = this.face.querySelector('.hu-chat__eyes');
-		this.end = el('span', { class: 'hu-chat__end' }, el('span', { text: this.say('Ihre Anfrage', 'Eure Anfrage') }));
-		this.rail = el('div', { class: 'hu-chat__rail' }, [this.run, this.stops, this.end, this.face]);
+		// The end of the line is the next step, in every state.
+		this.end = el('button', { type: 'button', class: 'hu-chat__end', 'data-track-action': 'chat_booking_open', 'data-track-category': 'lead_gen', 'data-track-section': 'chat_bar', onclick: () => this.finish() });
+		this.rail = el('div', { class: 'hu-chat__rail' }, [this.run, this.stops, this.face]);
 		this.thread = el('div', { class: 'hu-chat__thread' });
 		this.replies = el('div', { class: 'hu-chat__replies', role: 'group', 'aria-label': 'Antwortvorschläge', hidden: true });
 		this.forward = el('button', { type: 'button', class: 'hu-chat__reply hu-chat__forward', text: 'Weiter im Gespräch', hidden: true, onclick: () => { this.show(this.exchanges.length - 1); this.rest(); } });
 		// Live only while an answer arrives; going back to a stop announces nothing.
-		this.log = el('div', { class: 'hu-chat__log', role: 'log', 'aria-labelledby': 'hu-chat-said', 'aria-live': 'off', 'aria-relevant': 'additions', tabindex: '-1' }, [this.thread, this.replies, this.forward]);
+		this.log = el('div', { class: 'hu-chat__log', role: 'log', 'aria-label': 'Gespräch', 'aria-labelledby': 'hu-chat-said', 'aria-live': 'off', 'aria-relevant': 'additions', tabindex: '-1' }, [this.thread, this.replies, this.forward]);
 		this.input = el('textarea', {
 			class: 'hu-chat__input',
 			rows: 1,
@@ -299,10 +312,6 @@ class Chat {
 		this.form = el('form', { class: 'hu-chat__form', onsubmit: (event) => { event.preventDefault(); this.submit(); } }, [this.input, this.send]);
 		this.errorStatus = el('p', { class: 'hu-chat__status', role: 'status', hidden: true });
 		this.chips = el('div', { class: 'hu-chat__chips', onpointerover: (event) => this.visit(event), onfocusin: (event) => this.visit(event) });
-		const direct = this.cfg.intro?.direct;
-		this.direct = direct?.href
-			? el('a', { class: 'hu-chat__direct', href: direct.href, text: direct.label, 'data-track-action': 'chat_direct', 'data-track-category': 'lead_gen', 'data-track-section': 'chat_bar' })
-			: null;
 		this.resetButton = el('button', { type: 'button', class: 'hu-chat__reset', text: 'Neues Gespräch', hidden: true, onclick: () => this.reset() });
 		this.bar = el('section', {
 			id: 'hu-chat-bar',
@@ -317,20 +326,24 @@ class Chat {
 				}
 			},
 		}, [
-			el('div', { class: 'hu-chat__top' }, [
-				el('div', { class: 'hu-chat__headline' }, [this.greet, this.description, this.said]),
-				this.resetButton,
+			this.greet,
+			this.line = el('div', { class: 'hu-chat__line' }, [
+				this.rail,
+				this.chips,
+				this.end,
 				el('button', { type: 'button', class: 'hu-chat__close', 'aria-label': 'Argos einklappen', onclick: () => this.close() }, icon(['M6 9l6 6 6-6'], 22)),
 			]),
-			this.rail,
-			el('div', { class: 'hu-chat__welcome' }, [this.chips, this.direct]),
+			this.said,
 			this.log,
 			this.form,
 			this.errorStatus,
-			el('p', { class: 'hu-chat__meta' }, [
-				el('span', { class: 'hu-chat__name' }, ['ARGOS', el('span', { 'aria-hidden': 'true', text: '·' })]),
-				' KI-Assistent · bitte keine sensiblen Daten · ',
-				el('a', { href: this.cfg.privacy, text: 'Datenschutz' }),
+			el('div', { class: 'hu-chat__foot' }, [
+				el('p', { class: 'hu-chat__meta' }, [
+					el('span', { class: 'hu-chat__name', text: 'Argos, KI-Assistent' }),
+					' · bitte keine sensiblen Daten · ',
+					el('a', { href: this.cfg.privacy, text: 'Datenschutz' }),
+				]),
+				this.resetButton,
 			]),
 		]);
 		this.root.append(this.bar);
@@ -390,6 +403,7 @@ class Chat {
 		}
 		for (const message of this.state.messages) {
 			if (message.role === 'user') this.begin(String(message.text || ''));
+			else if (message.termin) this.renderBooking(message);
 			else if (message.card) this.renderCard(message);
 			else if (message.text && message.text !== CARD_NOTE) this.addAnswer(message.text);
 		}
@@ -398,13 +412,13 @@ class Chat {
 	}
 
 	/** A question opens an exchange: its own page of the log and its own stop on the line. */
-	begin(question) {
+	begin(question, label = question) {
 		const exchange = { question, node: el('div', { class: 'hu-chat__exchange', hidden: true }), card: null };
 		exchange.stop = el('button', {
 			type: 'button',
 			class: 'hu-chat__stop',
-			'aria-label': `Zurück zu: ${question}`,
-			title: question,
+			'aria-label': `Zurück zu: ${label || 'Anfang'}`,
+			title: label,
 			onclick: () => {
 				this.show(this.exchanges.indexOf(exchange));
 				this.log.focus({ preventScroll: true });
@@ -433,6 +447,12 @@ class Chat {
 		this.offerReplies();
 		this.place();
 		this.settle();
+		this.wake();
+	}
+
+	/** Free times are fetched only once their card is really on screen. */
+	wake() {
+		if (!this.bar.hidden) this.exchanges[this.at]?.booking?.start();
 	}
 
 	/** An exchange is read from its start, an open card from its first field. */
@@ -447,25 +467,22 @@ class Chat {
 	 * stand evenly, and where not all fit, a window around the shown one remains.
 	 */
 	place() {
+		this.finishLabel();
+		const half = this.face.offsetWidth / 2;
+		// Enlarged text on a narrow screen: the end keeps its symbol, the label gives way.
+		this.line.classList.remove('is-narrow');
+		this.line.classList.toggle('is-narrow', this.rail.clientWidth - 2 * half - 10 < STOP_GAP);
 		const width = this.rail.clientWidth;
 		const count = this.exchanges.length;
 		if (!width) return;
-		const last = this.exchanges[count - 1];
-		const sent = this.exchanges.some((exchange) => exchange.card?.cardDone);
-		const arrived = count > 0 && this.at === count - 1 && !!last.card?.cardDone;
-		this.rail.classList.toggle('is-sent', sent);
-		this.rail.classList.toggle('is-arrived', arrived);
 		if (!count) {
 			this.face.style.left = '0px';
 			this.run.style.transform = 'scaleX(0)';
 			return;
 		}
-		const half = this.face.offsetWidth / 2;
-		const room = () => width - this.end.offsetWidth - 2 * half - 8;
-		// Enlarged text on a narrow screen: the ring stays, its label gives way.
-		this.rail.classList.remove('is-narrow');
-		this.rail.classList.toggle('is-narrow', room() < STOP_GAP);
-		const span = Math.max(0, room());
+		const last = this.exchanges[count - 1];
+		// A little air before the end, so the face never touches the button.
+		const span = Math.max(0, width - 2 * half - 10);
 		const shown = Math.min(count, Math.floor(span / STOP_GAP) + 1);
 		const start = Math.min(Math.max(this.at - Math.floor(shown / 2), 0), count - shown);
 		const curved = shown < 2 || 0.34 * 0.66 ** (shown - 2) * span >= STOP_GAP;
@@ -480,9 +497,56 @@ class Chat {
 			else if (exchange.stop === document.activeElement) this.log.focus({ preventScroll: true });
 			exchange.stop.hidden = !visible;
 		});
-		const filled = sent ? width : start + shown < count ? half + span : at(count - 1);
-		this.face.style.left = `${(arrived ? width - 2 * half : at(this.at) - half).toFixed(1)}px`;
+		const filled = this.closed() ? width : start + shown < count ? half + span : at(count - 1);
+		this.face.style.left = `${(at(this.at) - half).toFixed(1)}px`;
 		this.run.style.transform = `scaleX(${(filled / width).toFixed(4)})`;
+	}
+
+	/** The message that ended the line: a booked call before a sent enquiry. */
+	closed() {
+		const done = this.state.messages.filter((m) => isCard(m) && m.cardDone);
+		return done.find((m) => m.termin) || done[0] || null;
+	}
+
+	finishLabel() {
+		const done = this.closed();
+		const label = !done ? 'Termin wählen' : done.termin ? 'Termin steht' : 'Anfrage ist raus';
+		if (this.end.textContent !== label) this.end.replaceChildren(done ? checkIcon() : calendarIcon(), el('span', { text: label }));
+		this.end.classList.toggle('is-done', !!done);
+		// With an open card on screen its own button leads; one filled button at a time.
+		this.end.disabled = this.booking;
+		this.resetButton.disabled = this.booking;
+		const card = this.exchanges[this.at]?.card;
+		this.end.classList.toggle('is-quiet', !done && !!card && !card.cardDone);
+	}
+
+	/** End of the line: opens the times without asking the assistant, or shows what is settled. */
+	finish() {
+		const done = this.closed();
+		const index = this.exchanges.findLastIndex((exchange) => (done ? exchange.card === done : exchange.card?.termin && !exchange.card.cardDone));
+		if (index !== -1) {
+			this.show(index);
+			this.exchanges[index].node.querySelector('.hu-chat__done, .hu-chat__card h3')?.focus({ preventScroll: true });
+			return;
+		}
+		if (done) return;
+		// The visitor's opening words are the best known subject; they stay editable.
+		const termin = { gespraech: this.say('projekt', 'agentur'), anliegen: String(this.state.messages.find((m) => m.role === 'user')?.text || '').slice(0, 1500) };
+		if (this.busy) {
+			// Do not make anybody wait for an answer they no longer need.
+			this.interrupt = termin;
+			this.controller?.abort();
+			return;
+		}
+		const message = { role: 'assistant', termin: { ...termin, eigen: true }, cardDone: false };
+		this.state.messages.push(message);
+		this.save();
+		this.errorStatus.hidden = true;
+		this.sync();
+		this.cyclePlaceholder();
+		this.renderBooking(message);
+		this.show(this.exchanges.length - 1);
+		this.exchanges[this.at].node.querySelector('h3').focus({ preventScroll: true });
 	}
 
 	/** On wide screens the face drives to the entry under the pointer or focus. */
@@ -498,7 +562,6 @@ class Chat {
 		const talking = this.hasConversation();
 		this.bar.classList.toggle('is-talking', talking);
 		this.greet.hidden = talking;
-		this.description.hidden = talking;
 		this.resetButton.hidden = !talking;
 		this.chips.replaceChildren();
 		if (talking) return;
@@ -519,7 +582,7 @@ class Chat {
 	/** Reply buttons belong to the latest answer only. */
 	offerReplies() {
 		const last = this.state.messages[this.state.messages.length - 1];
-		const replies = !this.busy && this.at === this.exchanges.length - 1 && last?.role === 'assistant' && !last.card ? splitReplies(String(last.text || '')).replies : [];
+		const replies = !this.busy && this.at === this.exchanges.length - 1 && last?.role === 'assistant' && !isCard(last) ? splitReplies(String(last.text || '')).replies : [];
 		this.replies.replaceChildren(...replies.map((label) => el('button', {
 			type: 'button',
 			class: 'hu-chat__reply',
@@ -582,6 +645,7 @@ class Chat {
 		this.autosize();
 		this.place();
 		this.settle();
+		this.wake();
 		if (!isCalm()) window.addEventListener('pointermove', this.gaze, { passive: true });
 		if (!opts.auto) window.requestAnimationFrame(() => (touchFirst() ? this.bar : this.input).focus({ preventScroll: true }));
 		return this;
@@ -601,9 +665,12 @@ class Chat {
 	}
 
 	reset() {
-		if (this.busy) return;
-		this.state = { messages: [] };
-		storage.clear();
+		if (this.busy || this.booking) return;
+		// A booking with an unknown outcome must not be forgotten: it could be made twice.
+		const { pending } = this.state;
+		this.state = pending ? { messages: [], pending } : { messages: [] };
+		if (pending) this.save();
+		else storage.clear();
 		this.errorStatus.hidden = true;
 		this.errorStatus.textContent = '';
 		this.restore();
@@ -619,10 +686,10 @@ class Chat {
 	}
 
 	/** Plain role/text turns only; cards travel as a fixed note. */
-	payloadMessages() {
+	payloadMessages(cards = true) {
 		return this.state.messages
-			.filter((m) => m.role === 'user' || m.role === 'assistant')
-			.map((m) => ({ role: m.role, text: m.card ? CARD_NOTE : String(m.text || '') }))
+			.filter((m) => (m.role === 'user' || m.role === 'assistant') && (cards || !isCard(m)))
+			.map((m) => ({ role: m.role, text: isCard(m) ? cardNote(m, this.state.pending) : String(m.text || '') }))
 			.filter((m) => m.text.trim());
 	}
 
@@ -662,7 +729,9 @@ class Chat {
 		this.log.setAttribute('aria-busy', 'true');
 		let answer = '';
 		let card = null;
+		let termin = null;
 		let failed = '';
+		this.controller = new AbortController();
 		try {
 			const headers = { 'Content-Type': 'application/json', Accept: 'text/event-stream' };
 			if (this.cfg.nonce) headers['X-WP-Nonce'] = this.cfg.nonce;
@@ -670,6 +739,7 @@ class Chat {
 				method: 'POST',
 				credentials: 'same-origin',
 				cache: 'no-store',
+				signal: this.controller.signal,
 				headers,
 				body: JSON.stringify({ messages: this.payloadMessages(), page: this.cfg.page }),
 			});
@@ -690,6 +760,8 @@ class Chat {
 					this.renderAnswer(body, answer);
 				} else if (event === 'tool' && data.name === 'anfrage_uebergeben' && data.input) {
 					card = data.input;
+				} else if (event === 'tool' && data.name === 'termin_anbieten' && data.input) {
+					termin = data.input;
 				} else if (event === 'error') {
 					failed = data.text || 'Der Assistent ist gerade nicht erreichbar.';
 				}
@@ -698,7 +770,14 @@ class Chat {
 			failed = error.message || 'Der Assistent ist gerade nicht erreichbar.';
 		}
 		body.parentElement.classList.remove('is-typing');
-		if (failed && !answer && !card) {
+		const interrupted = this.interrupt;
+		this.interrupt = null;
+		if (interrupted) {
+			termin = interrupted;
+			card = null;
+			answer = '';
+		}
+		if (failed && !answer && !card && !termin) {
 			this.errorStatus.textContent = failed;
 			this.errorStatus.hidden = false;
 			exchange.node.remove();
@@ -718,12 +797,16 @@ class Chat {
 			} else {
 				body.parentElement.remove();
 			}
-			if (card) {
-				const message = { role: 'assistant', card, cardDone: false };
+			if (card || termin) {
+				const message = card ? { role: 'assistant', card, cardDone: false } : { role: 'assistant', termin, cardDone: false };
 				this.state.messages.push(message);
-				this.renderCard(message);
+				if (card) this.renderCard(message);
+				else this.renderBooking(message);
 				this.place();
-				if (!exchange.node.hidden) this.settle();
+				if (!exchange.node.hidden) {
+					this.settle();
+					this.wake();
+				}
 			}
 			this.save();
 		}
@@ -731,9 +814,14 @@ class Chat {
 		this.setBusy(false);
 		this.offerReplies();
 		this.autosize();
+		if (interrupted) {
+			this.show(this.exchanges.length - 1);
+			if (!this.bar.hidden) exchange.node.querySelector('.hu-chat__card h3').focus({ preventScroll: true });
+			return;
+		}
 		const active = document.activeElement;
 		if (!this.bar.hidden && (this.form.contains(active) || active === document.body || (active === this.log && !this.hasConversation()))) {
-			if (card && !exchange.node.hidden) exchange.node.querySelector('.hu-chat__card h3').focus({ preventScroll: true });
+			if ((card || termin) && !exchange.node.hidden) exchange.node.querySelector('.hu-chat__card h3').focus({ preventScroll: true });
 			else this.rest();
 		}
 	}
@@ -786,8 +874,251 @@ class Chat {
 		exchange.node.append(form);
 	}
 
+	/**
+	 * Booking card: first the time, then the details. The times come fresh from
+	 * the server and are never stored; the visitor books, not the assistant.
+	 */
+	renderBooking(message) {
+		const termin = message.termin;
+		const exchange = termin.eigen ? this.begin('', 'Termin wählen') : this.latest();
+		exchange.card = message;
+		if (message.cardDone) {
+			exchange.node.append(this.confirmation(message));
+			return;
+		}
+		const id = 'hu-chat-termin-' + Math.random().toString(36).slice(2, 8);
+		const ask = this.say('Wann passt es Ihnen?', 'Wann passt es euch?');
+		const title = el('h3', { id, tabindex: '-1', text: ask });
+		const stage = el('div', { class: 'hu-chat__stage' });
+		const status = el('p', { class: 'hu-chat__card-status', role: 'status' });
+		const card = el('div', { class: 'hu-chat__card hu-chat__booking', role: 'group', 'aria-labelledby': id }, [title, status, stage]);
+		const kept = { name: termin.name || '', email: termin.email || '', weise: 'video', telefon: '', anliegen: termin.anliegen || '' };
+		let days = [];
+		let picked = null;
+
+		const headers = this.cfg.nonce ? { 'X-WP-Nonce': this.cfg.nonce } : {};
+		const refocus = () => {
+			this.settle();
+			if (!this.bar.hidden) title.focus({ preventScroll: true });
+		};
+		const wayOut = () => bookingButton(this.cfg.calendar?.[termin.gespraech] || this.cfg.calendar?.projekt || `mailto:${this.cfg.contact}`, 'Kalender öffnen');
+
+		/** Outcome unknown, in any card of this session: no second way to book. */
+		const unclear = () => {
+			title.textContent = 'Der Termin ist noch nicht bestätigt';
+			card.insertBefore(status, stage);
+			status.textContent = `Ob ${this.state.pending} gebucht ist, ist gerade unklar. ${this.say('Bitte sehen Sie in Ihr Postfach', 'Bitte seht in euer Postfach')}: Kommt in den nächsten Minuten keine Einladung, bitte an ${this.cfg.contact} schreiben.`;
+			stage.replaceChildren();
+		};
+
+		const pick = (day, time) => {
+			picked = { day, time };
+			details();
+			refocus();
+		};
+		const times = (note = '') => {
+			title.textContent = ask;
+			card.insertBefore(status, stage);
+			status.textContent = note;
+			if (!days.length) {
+				status.textContent = note || 'Die freien Zeiten lassen sich hier gerade nicht zeigen. Im Kalender stehen sie alle.';
+				stage.replaceChildren(wayOut());
+				return;
+			}
+			const wish = days.find((day) => day.datum === termin.tag);
+			const beyond = !!termin.tag && termin.tag > days[days.length - 1].datum;
+			if (beyond && !note) status.textContent = 'Hier stehen nur die nächsten freien Tage. Spätere Termine zeigt der ganze Kalender.';
+			else if (termin.tag && !wish && !note) status.textContent = this.say('Ihr Wunschtag ist nicht frei. Das sind die nächsten Termine.', 'Euer Wunschtag ist nicht frei. Das sind die nächsten Termine.');
+			const row = el('div', { class: 'hu-chat__times', role: 'group', 'aria-label': 'Uhrzeit' });
+			const fill = (day, all = false) => {
+				const shown = all || day.zeiten.length <= TIMES_SHOWN + 1 ? day.zeiten : day.zeiten.slice(0, TIMES_SHOWN);
+				row.replaceChildren(...shown.map((time) => el('button', {
+					type: 'button',
+					class: 'hu-chat__pick',
+					text: time.uhr,
+					'data-track-action': 'chat_booking_time',
+					'data-track-category': 'lead_gen',
+					'data-track-section': 'chat_booking',
+					onclick: () => pick(day, time),
+				})));
+				if (shown.length < day.zeiten.length) {
+					row.append(el('button', { type: 'button', class: 'hu-chat__pick hu-chat__pick--more', text: 'Mehr Zeiten', onclick: () => { fill(day, true); row.children[shown.length].focus({ preventScroll: true }); } }));
+				}
+			};
+			const buttons = days.map((day) => el('button', {
+				type: 'button',
+				class: 'hu-chat__pick',
+				text: day.kurz,
+				onclick: (event) => {
+					buttons.forEach((button) => button.setAttribute('aria-pressed', String(button === event.currentTarget)));
+					fill(day);
+				},
+			}));
+			const first = days.find((day) => day.datum === picked?.day.datum) || wish || days.find((day) => day.datum > (termin.tag || '')) || days[0];
+			buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(days[i] === first)));
+			fill(first);
+			stage.replaceChildren(el('div', { class: 'hu-chat__days', role: 'group', 'aria-label': 'Tag' }, buttons), row, ...(beyond ? [wayOut()] : []));
+		};
+
+		const details = () => {
+			const { day, time } = picked;
+			title.textContent = `${day.knapp}, ${time.uhr} Uhr`;
+			status.textContent = '';
+			const field = (name, label, attrs) => el('label', { class: 'hu-chat__field' }, [el('span', { text: label }), el('input', { name, value: kept[name], ...attrs })]);
+			const phone = field('telefon', 'Telefonnummer', { type: 'tel', autocomplete: 'tel', maxlength: 40 });
+			const shared = el('span');
+			const way = (value, label) => el('label', { class: 'hu-chat__way' }, [el('input', { type: 'radio', name: 'weise', value, checked: kept.weise === value }), el('span', { text: label })]);
+			const back = el('button', { type: 'button', class: 'hu-chat__back', text: 'Andere Zeit', onclick: () => { keep(); times(); refocus(); } });
+			const form = el('form', { class: 'hu-chat__details', 'aria-labelledby': id }, [
+				back,
+				field('name', 'Name', { type: 'text', autocomplete: 'name', maxlength: 120, required: true }),
+				field('email', 'E-Mail', { type: 'email', autocomplete: 'email', maxlength: 120, required: true }),
+				el('div', { class: 'hu-chat__how' }, [
+					el('fieldset', { class: 'hu-chat__ways' }, [el('legend', { text: 'Gespräch per' }), way('video', 'Video'), way('telefon', 'Telefon')]),
+					phone,
+				]),
+				el('label', { class: 'hu-chat__field hu-chat__field--wide' }, [
+					el('span', { text: 'Worum es geht (optional)' }),
+					el('textarea', { name: 'anliegen', rows: 2, maxlength: 1500, text: kept.anliegen }),
+				]),
+				el('div', { class: 'hu-chat__card-end' }, [
+					el('input', { type: 'text', name: 'company_website', tabindex: '-1', autocomplete: 'off', class: 'hu-chat__hp', 'aria-hidden': 'true' }),
+					el('button', { type: 'submit', class: 'hu-chat__primary', text: `${day.knapp}, ${time.uhr} buchen`, 'data-track-action': 'chat_booking_submit', 'data-track-category': 'lead_gen', 'data-track-section': 'chat_booking' }),
+					status,
+					el('p', { class: 'hu-chat__card-sub' }, [
+						'30 Minuten, unverbindlich. ', shared, ' gehen dafür an den Kalenderdienst Cal.com in den USA. ',
+						el('a', { href: this.cfg.termin || this.cfg.privacy, text: 'Datenschutz' }),
+					]),
+				]),
+			]);
+			const keep = () => {
+				const data = new FormData(form);
+				Object.keys(kept).forEach((key) => { kept[key] = String(data.get(key) || '').trim(); });
+			};
+			const toggle = () => {
+				const call = form.elements.weise.value === 'telefon';
+				phone.hidden = !call;
+				form.elements.telefon.required = call;
+				shared.textContent = call ? 'Name, E-Mail, Telefonnummer und Anliegen' : 'Name, E-Mail und Anliegen';
+			};
+			form.addEventListener('change', toggle);
+			toggle();
+			form.addEventListener('submit', async (event) => {
+				event.preventDefault();
+				const button = form.querySelector('.hu-chat__primary');
+				if (button.disabled) return;
+				keep();
+				const say = (text, ...more) => {
+					status.replaceChildren(text, ...more);
+					status.scrollIntoView({ block: 'nearest' });
+				};
+				// Another card of this session may have sent a booking meanwhile.
+				if (this.booking || this.state.pending) {
+					unclear();
+					refocus();
+					return;
+				}
+				const lock = (on) => {
+					this.booking = on;
+					button.disabled = on;
+					back.disabled = on;
+					this.finishLabel();
+				};
+				// Stored before the request: a reload must not offer the same step again.
+				this.state.pending = `${day.knapp}, ${time.uhr} Uhr`;
+				this.save();
+				lock(true);
+				say('Wird gebucht …');
+				let result = {};
+				let code = 0;
+				try {
+					const response = await fetch(this.cfg.book, {
+						method: 'POST',
+						credentials: 'same-origin',
+						headers: { 'Content-Type': 'application/json', ...headers },
+						body: JSON.stringify({ ...kept, art: termin.gespraech, start: time.start, page: this.cfg.page, company_website: form.elements.company_website.value }),
+					});
+					code = response.status;
+					result = await response.json();
+				} catch (error) {
+					/* handled below */
+				}
+				lock(false);
+				const booked = code >= 200 && code < 300 && result.ok;
+				// Only a clear answer of our own server lifts the lock.
+				const refused = (code >= 400 && code < 500 && (result.error_code || result.code)) || ['calendar_unavailable', 'booking_rejected'].includes(result.error_code);
+				if (!booked && !refused) {
+					unclear();
+					refocus();
+					return;
+				}
+				delete this.state.pending;
+				this.save();
+				if (booked) {
+					message.cardDone = true;
+					message.wann = result.wann || '';
+					message.doneText = result.message || '';
+					message.termin = { gespraech: termin.gespraech, ...(termin.eigen ? { eigen: true } : {}) };
+					this.save();
+					const done = this.confirmation(message);
+					card.replaceWith(done);
+					this.place();
+					if (done.checkVisibility?.() ?? !this.bar.hidden) {
+						this.settle();
+						done.focus({ preventScroll: true });
+					}
+					return;
+				}
+				if (code === 409 && Array.isArray(result.tage)) {
+					days = result.tage;
+					times(result.error);
+					refocus();
+					return;
+				}
+				const text = result.error || result.message || `Das Buchen hat nicht geklappt. Bitte an ${this.cfg.contact} schreiben.`;
+				if (result.error_code === 'calendar_unavailable' || result.error_code === 'booking_rejected') say(text, ' ', wayOut());
+				else say(text);
+			});
+			stage.replaceChildren(form);
+		};
+
+		let started = false;
+		exchange.booking = {
+			start: async () => {
+				if (this.state.pending) {
+					// Not while its own request runs: that form still shows the progress.
+					if (this.booking && stage.querySelector('.hu-chat__primary:disabled')) return;
+					unclear();
+					started = false;
+					return;
+				}
+				if (started) return;
+				started = true;
+				status.textContent = 'Freie Zeiten werden geholt …';
+				try {
+					const url = new URL(this.cfg.slots, window.location.origin);
+					url.searchParams.set('art', termin.gespraech);
+					const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', headers });
+					const result = await response.json();
+					days = response.ok && Array.isArray(result.tage) ? result.tage : [];
+				} catch (error) {
+					days = [];
+				}
+				times();
+			},
+		};
+		exchange.node.append(card);
+	}
+
 	/** End of the line; replaces the form once it is sent. */
 	confirmation(message) {
+		if (message.termin) {
+			return el('div', { class: 'hu-chat__done', tabindex: '-1' }, [
+				el('h3', { text: message.wann ? `${message.wann} steht.` : 'Der Termin steht.' }),
+				el('p', { text: message.doneText || 'Die Einladung kommt per E-Mail.' }),
+				this.cfg.projects ? el('p', {}, el('a', { href: this.cfg.projects, text: 'Bis dahin: Projekte ansehen' })) : null,
+			]);
+		}
 		return el('div', { class: 'hu-chat__done', tabindex: '-1' }, [
 			el('h3', { text: 'Die Anfrage ist bei Haşim.' }),
 			el('p', { text: message.doneText || 'Danke, Ihre Anfrage ist angekommen.' }),
@@ -813,7 +1144,7 @@ class Chat {
 			page: this.cfg.page,
 			company_website: String(data.get('company_website') || ''),
 			verlauf_mitsenden: includeLog,
-			verlauf: includeLog ? this.payloadMessages().filter((m) => m.text !== CARD_NOTE).map((m) => (m.role === 'assistant' ? { ...m, text: splitReplies(m.text).text } : m)) : [],
+			verlauf: includeLog ? this.payloadMessages(false).map((m) => (m.role === 'assistant' ? { ...m, text: splitReplies(m.text).text } : m)) : [],
 		};
 		try {
 			const headers = { 'Content-Type': 'application/json' };

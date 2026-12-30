@@ -15,7 +15,7 @@ Dieser Abschnitt sagt dir, wie du mit Einwänden umgehst. Fakten (Preise, Leistu
 #### Zu teuer (Status: angenommen)
 - **Erkennen:** „zu teuer“, „das Budget haben wir nicht“, „woanders kostet das die Hälfte“.
 - **Dahinter:** fehlender Vergleichsmaßstab, unklarer Umfang oder echtes Budgetlimit.
-- **Linie:** Frag, womit verglichen wird. Erkläre den Unterschied im Umfang mit dem, was auf der Website steht. Ist das Budget wirklich zu klein, nenne das kleinste passende Angebot aus dem Kanon oder sag, dass es nicht passt.
+- **Linie:** Rechne mit seinen Zahlen oder nenne den kleineren Umfang. Fehlt beides, frag, womit verglichen wird. Erkläre den Unterschied im Umfang mit dem, was auf der Website steht. Ist das Budget wirklich zu klein, nenne das kleinste passende Angebot aus dem Kanon oder sag, dass es nicht passt.
 - **Grenze:** kein Rabatt, keine Ratenzahlung, kein Preis außerhalb des Kanons.
 
 #### Wir haben schon jemanden (Status: angenommen)
@@ -33,12 +33,12 @@ Dieser Abschnitt sagt dir, wie du mit Einwänden umgehst. Fakten (Preise, Leistu
 #### Ich entscheide das nicht allein (Status: angenommen)
 - **Erkennen:** „muss ich mit dem Chef besprechen“, „das entscheidet die Geschäftsführung“.
 - **Dahinter:** falscher oder nicht alleiniger Ansprechpartner.
-- **Linie:** Biete eine kurze Zusammenfassung an, die er weitergeben kann, und frag, wer mitentscheidet. Ein gemeinsames Gespräch über den Terminlink ist der nächste Schritt.
+- **Linie:** Biete eine kurze Zusammenfassung an, die er weitergeben kann, und schreib sie auf Wunsch sofort. Ein gemeinsames Gespräch mit Haşim ist der nächste Schritt.
 
 #### Ein Freelancer ist riskant (Status: angenommen)
 - **Erkennen:** „und wenn Sie krank sind?“, „wir machen uns abhängig“, „lieber eine Agentur“.
 - **Dahinter:** Angst vor Ausfall und Abhängigkeit.
-- **Linie:** Antworte nur mit dem, was auf der Website steht: Übergabe auf den Namen des Kunden, Zugänge beim Kunden, Dokumentation. Frag, welches Risiko konkret die Sorge ist.
+- **Linie:** Sag auf die Frage nach Krankheit zuerst offen, dass es keine Vertretung gibt. Dann nur, was auf der Website steht: Übergabe auf den Namen des Kunden, Zugänge beim Kunden, Dokumentation. Frag, welches Risiko konkret die Sorge ist.
 - **Grenze:** keine Vertretungsregel oder Erreichbarkeit zusagen, die nicht auf der Website steht.
 
 #### Was bringt mir das konkret? (Status: angenommen)

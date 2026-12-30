@@ -22,6 +22,7 @@ function add_option( $key, $value ) { $GLOBALS['store']['options'][ $key ] ??= $
 function get_transient( $key ) { return $GLOBALS['store']['transients'][ $key ] ?? false; }
 function set_transient( $key, $value, $ttl ) { $GLOBALS['store']['transients'][ $key ] = $value; }
 function wp_cache_delete( ...$args ) {}
+function hu_chat_booking_urls() { return [ 'general' => 'https://example.test/kontakt/', 'agency' => 'https://example.test/kontakt/' ]; }
 class Chat_Conversation_DB {
 	public string $options = 'wp_options';
 	public array $args = [];
@@ -41,7 +42,7 @@ class WP_Error {
 	public function get_error_code() { return $this->code; }
 }
 function is_wp_error( $value ) { return $value instanceof WP_Error; }
-foreach ( [ 'config', 'eventstream', 'bedrock-client', 'sse', 'budget', 'conversation', 'handover', 'knowledge' ] as $file ) {
+foreach ( [ 'config', 'eventstream', 'bedrock-client', 'sse', 'budget', 'conversation', 'handover', 'booking', 'knowledge' ] as $file ) {
 	require $root . '/blocksy-child/inc/chat-assistant/' . $file . '.php';
 }
 $checks = 0;
@@ -62,6 +63,8 @@ $ok = hu_chat_normalize_messages( [
 check( is_array( $ok ) && 3 === count( $ok ), 'leading assistant dropped, same-role turns merged' );
 check( 'user' === $ok[0]['role'] && "Antwort\n\n[Karte]" === $ok[1]['content'], 'merge keeps both assistant turns' );
 check( "Was kostet\neine Website?" === $ok[2]['content'], 'control characters stripped, line breaks kept' );
+$noted = hu_chat_normalize_messages( [ [ 'role' => 'assistant', 'text' => 'Begrüßung' ], [ 'role' => 'assistant', 'text' => '[Der Besucher hat selbst gebucht: Montag]' ], [ 'role' => 'user', 'text' => 'Was nun?' ] ] );
+check( [ [ 'role' => 'user', 'content' => "[Der Besucher hat selbst gebucht: Montag]\n\nWas nun?" ] ] === $noted, 'a booking before the first question reaches the model inside the first user turn' );
 check( null === hu_chat_normalize_messages( [ [ 'role' => 'user', 'text' => 'a' ], [ 'role' => 'assistant', 'text' => 'b' ] ] ), 'last turn must be the visitor' );
 check( null === hu_chat_normalize_messages( [ [ 'role' => 'system', 'text' => 'x' ] ] ), 'system role rejected' );
 check( null === hu_chat_normalize_messages( [ [ 'role' => 'user', 'text' => str_repeat( 'ä', HU_CHAT_MAX_USER_CHARS + 1 ) ] ] ), 'user message length capped' );
@@ -79,6 +82,7 @@ check( '/' === hu_chat_normalize_page( "/a\nb" ), 'page path with newline reject
 $body = json_decode( hu_chat_conversation_body( $ok, '/', 'SYSTEM', [ 'extra_tokens' => 0 ] ), true );
 check( 'ephemeral' === $body['system'][0]['cache_control']['type'] && 'SYSTEM' === $body['system'][0]['text'], 'system prompt cached' );
 check( HU_CHAT_TOOL_NAME === $body['tools'][0]['name'] && HU_CHAT_MAX_TOKENS === $body['max_tokens'], 'tool and output cap present' );
+check( HU_CHAT_BOOKING_TOOL === $body['tools'][1]['name'] && ! str_contains( $body['system'][1]['text'], 'FREIE TERMINE' ), 'booking tool present; without a calendar no times are named' );
 check( ! isset( $body['tool_choice'] ), 'model decides about the tool' );
 
 // Admin levels map to the model family.
