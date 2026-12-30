@@ -319,6 +319,8 @@ while ( have_posts() ) :
 							Projektnotiz oder die E-Mail-Adressen zusätzlich eingeladener Gäste. Wählen
 							Sie einen telefonischen Rückruf, wird außerdem Ihre Rückrufnummer abgefragt,
 							damit wir Sie zur vereinbarten Zeit anrufen können.
+							Buchen Sie im KI-Assistenten, übermittelt unser Server Name, E-Mail-Adresse,
+							Termin, Anliegen und gegebenenfalls Telefonnummer an Cal.com.
 							Beim Öffnen des Kalenders geben wir mit, auf welcher Seite dieser Website Sie
 							waren und ob Sie über den KI-Assistenten kamen. Dabei übermitteln wir nur den
 							Seitenpfad ohne Suchparameter und eine Herkunftsangabe.
