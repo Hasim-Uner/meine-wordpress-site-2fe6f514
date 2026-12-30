@@ -101,7 +101,7 @@ test('pointer companion: tells buttons, links and folds apart and rests on field
   await expect(page.locator('a[href="/pfeil/"]')).toHaveText('Preise →');
   await over('a[href="/pfeil/"]', 'weiter');
   await expect(ring.locator('svg')).toHaveCSS('opacity', '1');
-  await expect.poll(async () => { const [r, b] = [await ring.boundingBox(), await eigener.boundingBox()]; return Math.round(r.x + r.width / 2 - 1 - b.x - b.width); }).toBe(0);
+  await expect.poll(async () => { const [r, b] = [await ring.boundingBox(), await eigener.boundingBox()]; return Math.abs(Math.round(r.x + r.width / 2 - 1 - b.x - b.width)); }).toBe(0);
   // Auch wenn hinter dem Pfeil noch Text zum Vorlesen steht.
   await expect(page.locator('a[href="https://example.com/"] .flow-pfeil-platz')).toHaveCSS('opacity', '0');
   await expect(page.locator('a[href="https://example.com/"]')).toHaveText('Code ↗ (neues Fenster)');
