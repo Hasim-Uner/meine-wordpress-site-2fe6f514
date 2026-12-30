@@ -44,6 +44,12 @@ async function setup(page, { fail = false, delayed = false, home = false, body =
   return { requests, release: () => release?.() };
 }
 
+const launcherOf = page => page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ });
+/** The band slides up; geometry counts once it has arrived. */
+const arrived = page => page.locator('#hu-chat-bar').evaluate(bar => Promise.all(bar.getAnimations({ subtree: true }).filter(a => a.effect.getTiming().iterations !== Infinity && a.animationName !== 'hu-chat-blink').map(a => a.finished.catch(() => {}))));
+const store = (page, messages) => page.evaluate(m => sessionStorage.setItem('hu-chat-v1', JSON.stringify({ messages: m })), messages);
+const talk = count => Array.from({ length: count }, (_, i) => [{ role: 'user', text: `Frage ${i + 1}` }, { role: 'assistant', text: `Antwort ${i + 1}` }]).flat();
+
 test('footer never auto-opens the chat; the launcher steps aside and the footer entry opens it', async ({ page }) => {
   const { requests } = await setup(page);
   const launcher = page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ });
@@ -92,8 +98,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
   });
 }
 
-for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
-  test(`black chat fits ${viewport.width}×${viewport.height}, preserves KI identity and keyboard access`, async ({ page }) => {
+for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 1024 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
+  test(`black band spans and fits ${viewport.width}×${viewport.height}, preserves KI identity and keyboard access`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await setup(page);
     const launcher = page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ });
@@ -108,12 +114,13 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await expect(page.getByRole('heading', { name: 'Wo hakt es gerade?' })).toBeVisible();
     await expect(page.getByRole('textbox', { name: 'Frage an Argos' })).toBeFocused();
     const fits = async () => {
+      await arrived(page);
       const box = await panel.boundingBox();
-      expect(box.width).toBeLessThanOrEqual(380);
-      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.width).toBe(viewport.width);
+      expect(box.x).toBe(0);
       expect(box.y).toBeGreaterThanOrEqual(0);
-      expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
-      expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
+      expect(Math.round(box.y + box.height)).toBe(viewport.height);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
       await expect(page.getByRole('button', { name: 'Senden', exact: true })).toBeInViewport();
       await expect(page.locator('.hu-chat__name')).toBeInViewport();
     };
@@ -145,7 +152,8 @@ test('failed response remains visible and keeps the message for retry', async ({
   await expect(page.locator('.hu-chat__status')).toHaveText('Bitte erneut versuchen.');
   await expect(input).toHaveValue('Meine Frage');
   // One message, one error: neither the question nor the failure stays in the log.
-  await expect(page.locator('.hu-chat__msg')).toHaveCount(2);
+  await expect(page.locator('.hu-chat__msg')).toHaveCount(1);
+  await expect(page.locator('.hu-chat__said')).toHaveText('Sie: Eine frühere Frage');
   await page.getByRole('button', { name: 'Neues Gespräch' }).click();
   await expect(page.locator('.hu-chat__status')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Wo hakt es gerade?' })).toBeVisible();
@@ -257,7 +265,7 @@ test('suggested replies become buttons, never visible text, and send the tapped 
   await expect(answers.getByRole('button')).toHaveText(['Neubau', 'Relaunch']);
   await expect(page.locator('.hu-chat__msg--assistant')).toHaveText('Geht es um einen Neubau?');
   await answers.getByRole('button', { name: 'Relaunch' }).click();
-  await expect(page.locator('.hu-chat__msg--user').last()).toHaveText('Relaunch');
+  await expect(page.locator('.hu-chat__said')).toHaveText('Sie: Relaunch');
   await expect(page.locator('.hu-chat__msg--assistant')).toHaveCount(2);
   await page.reload();
   await page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ }).click();
@@ -281,6 +289,7 @@ test('enquiry card starts at its first field, sends the edited text and ends in 
   await page.locator('.hu-chat__input').fill('Bitte anfragen');
   await page.locator('.hu-chat__input').press('Enter');
   await expect(page.getByLabel('Name', { exact: true })).toBeInViewport();
+  await expect(page.getByRole('heading', { name: 'Anfrage an Haşim Üner' })).toBeFocused();
   await expect(page.getByRole('group', { name: 'Antwortvorschläge' })).toBeHidden();
   await page.getByLabel('Worum es geht').fill('Relaunch mit zehn Seiten.');
   await page.getByLabel('Gesprächsverlauf mitsenden').check();
@@ -310,4 +319,159 @@ test('entries follow the page family and agencies are addressed informally', asy
   await expect(page.locator('.hu-chat__description')).toContainText('fragt frei');
   await expect(page.locator('.hu-chat__direct')).toHaveCount(0);
   await expect(page.locator('.hu-chat__bar a[href*="cal.com"]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Erst mal klein testen' }).click();
+  await expect(page.locator('.hu-chat__said')).toHaveText(/^Ihr: /);
+  await expect(page.locator('.hu-chat__end')).toHaveText('Eure Anfrage');
+});
+
+test('stops lead back and forth without losing focus or announcing old answers', async ({ page }) => {
+  await setup(page);
+  await store(page, talk(3));
+  await launcherOf(page).click();
+  const log = page.getByRole('log');
+  const said = page.locator('.hu-chat__said');
+  await expect(said).toHaveText('Sie: Frage 3');
+  await expect(page.locator('.hu-chat__exchange:visible')).toHaveText(['Antwort 3']);
+  await page.getByRole('button', { name: 'Zurück zu: Frage 1' }).click();
+  await expect(said).toHaveText('Sie: Frage 1');
+  await expect(page.locator('.hu-chat__exchange:visible')).toHaveText(['Antwort 1']);
+  await expect(log).toBeFocused();
+  await expect(log).toHaveAttribute('aria-live', 'off');
+  const forward = page.getByRole('button', { name: 'Weiter im Gespräch' });
+  await forward.click();
+  await expect(said).toHaveText('Sie: Frage 3');
+  await expect(forward).toBeHidden();
+  await expect(page.locator('.hu-chat__input')).toBeFocused();
+  await page.getByRole('button', { name: 'Zurück zu: Frage 2' }).click();
+  await page.locator('.hu-chat__input').fill('Frage 4');
+  await page.locator('.hu-chat__input').press('Enter');
+  await expect(said).toHaveText('Sie: Frage 4');
+  await expect(page.locator('.hu-chat__exchange:visible')).toContainText('Was soll Ihre Website leisten?');
+  await expect(log).toHaveAttribute('aria-live', 'polite');
+  await page.getByRole('button', { name: 'Zurück zu: Frage 1' }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#hu-chat-bar')).toBeHidden();
+  await expect(launcherOf(page)).toBeFocused();
+});
+
+for (const width of [320, 1440]) {
+  test(`twenty questions keep separate targets and stay reachable at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 700 });
+    await setup(page);
+    await store(page, talk(20));
+    await launcherOf(page).click();
+    const stops = page.locator('.hu-chat__stop:visible');
+    for (let shown = 20; shown > 1; shown -= 1) {
+      await expect(page.locator('.hu-chat__said')).toHaveText(`Sie: Frage ${shown}`);
+      const boxes = await stops.evaluateAll(nodes => nodes.map(node => { const b = node.getBoundingClientRect(); return [b.left, b.right, b.width, b.height]; }));
+      expect(boxes.length).toBeGreaterThan(0);
+      const end = (await page.locator('.hu-chat__end').boundingBox()).x;
+      boxes.forEach(([left, right, w, h], i) => {
+        expect(Math.min(w, h)).toBeGreaterThanOrEqual(44);
+        expect(left).toBeGreaterThanOrEqual(0);
+        expect(right).toBeLessThanOrEqual(boxes[i + 1]?.[0] ?? end);
+      });
+      await page.getByRole('button', { name: `Zurück zu: Frage ${shown - 1}`, exact: true }).click();
+    }
+    await expect(page.locator('.hu-chat__said')).toHaveText('Sie: Frage 1');
+  });
+}
+
+for (const viewport of [{ width: 320, height: 568 }, { width: 1024, height: 560 }]) {
+  test(`a long answer scrolls inside the band at ${viewport.width}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    const points = Array.from({ length: 5 }, (_, i) => `- **Punkt ${i + 1}:** Ein längerer Satz, der erklärt, wovon der Preis an dieser Stelle abhängt.`).join('\n');
+    await setup(page, { body: reply(`Das hängt davon ab:\n\n${points}\n\nMehr dazu im Gespräch: [Termin mit Haşim wählen](https://cal.com/example/project)\n\nGeht es um einen Neubau?\nAntworten: Neubau | Relaunch`) });
+    await launcherOf(page).click();
+    await page.locator('.hu-chat__input').fill('Was kostet das?');
+    await page.locator('.hu-chat__input').press('Enter');
+    await expect(page.getByRole('button', { name: 'Relaunch' })).toBeAttached();
+    await arrived(page);
+    const log = page.getByRole('log');
+    expect(await log.evaluate(node => node.scrollHeight > node.clientHeight && node.scrollTop === 0)).toBe(true);
+    await expect(log).toHaveAttribute('tabindex', '0');
+    await page.getByRole('link', { name: 'Termin mit Haşim wählen' }).scrollIntoViewIfNeeded();
+    for (const part of ['.hu-chat__said', '.hu-chat__rail', '.hu-chat__input', '.hu-chat__meta']) await expect(page.locator(part)).toBeInViewport({ ratio: 1 });
+    expect(await page.locator('#hu-chat-bar').evaluate(node => node.scrollTop)).toBe(0);
+  });
+}
+
+test('a stored conversation may start with a card, and a sent one ends the line', async ({ page }) => {
+  await setup(page);
+  const card = { name: 'Petra Muster', email: 'petra@example.invalid', weg: 'projekt', zusammenfassung: 'Relaunch' };
+  await store(page, [{ role: 'assistant', card, cardDone: false }]);
+  await launcherOf(page).click();
+  await expect(page.getByLabel('Name', { exact: true })).toBeInViewport();
+  await page.getByLabel(/Ich stimme zu/).check();
+  await page.getByRole('button', { name: 'Anfrage senden' }).click();
+  await expect(page.locator('.hu-chat__done')).toBeFocused();
+  await arrived(page);
+  const gap = await page.locator('.hu-chat__rail').evaluate(rail => rail.getBoundingClientRect().right - rail.querySelector('.hu-chat__face').getBoundingClientRect().right);
+  expect(Math.abs(gap)).toBeLessThan(1);
+});
+
+test('doubled text size at 320 px keeps one stop and causes no sideways scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await setup(page);
+  await page.addStyleTag({ content: 'html{font-size:200%} h1{font-size:1rem}' });
+  await store(page, talk(3));
+  await launcherOf(page).click();
+  await arrived(page);
+  await expect(page.locator('.hu-chat__stop:visible').first()).toBeVisible();
+  expect((await page.locator('.hu-chat__said').boundingBox()).width).toBeGreaterThan(80);
+  const sizes = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, over: document.querySelector('#hu-chat-bar').scrollWidth - document.querySelector('#hu-chat-bar').clientWidth }));
+  expect(sizes.page).toBeLessThanOrEqual(320);
+  expect(sizes.over).toBeLessThanOrEqual(0);
+});
+
+test('enlarged text at 768 px keeps the enquiry card inside the band', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await setup(page);
+  await page.addStyleTag({ content: 'html{font-size:200%}' });
+  await store(page, [...talk(1), { role: 'user', text: 'Bitte anfragen' }, { role: 'assistant', card: { name: 'Petra Muster', email: 'petra@example.invalid', weg: 'projekt', zusammenfassung: 'Relaunch' }, cardDone: false }]);
+  await launcherOf(page).click();
+  await arrived(page);
+  expect(await page.locator('.hu-chat__log').evaluate(log => log.scrollWidth - log.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+test('an answer is still announced after looking back while it is on its way', async ({ page }) => {
+  const { release } = await setup(page, { delayed: true });
+  await store(page, talk(2));
+  await launcherOf(page).click();
+  await page.locator('.hu-chat__input').fill('Und der Ablauf?');
+  await page.locator('.hu-chat__input').press('Enter');
+  await page.locator('.hu-chat__stop:visible').first().click();
+  await expect(page.locator('.hu-chat__log')).toHaveAttribute('aria-live', 'off');
+  await page.getByRole('button', { name: 'Weiter im Gespräch' }).click();
+  await expect(page.locator('.hu-chat__log')).toHaveAttribute('aria-live', 'polite');
+  release();
+  await expect(page.locator('.hu-chat__exchange:visible')).toContainText('Was soll Ihre Website leisten?');
+});
+
+test('a question left unanswered returns to the input', async ({ page }) => {
+  await setup(page);
+  await store(page, [...talk(1), { role: 'user', text: 'Noch offen' }]);
+  await launcherOf(page).click();
+  await expect(page.locator('.hu-chat__input')).toHaveValue('Noch offen');
+  await expect(page.locator('.hu-chat__said')).toHaveText('Sie: Frage 1');
+});
+
+test('the face drives to the entry under the pointer and its eyes rest with reduced motion', async ({ page }) => {
+  await setup(page);
+  await launcherOf(page).click();
+  await arrived(page);
+  const chip = page.locator('.hu-chat__chip').nth(2);
+  const eyes = page.locator('.hu-chat__rail .hu-chat__eyes');
+  const offset = async () => Math.abs((await page.locator('.hu-chat__rail .hu-chat__face').boundingBox()).x + 26 - (await chip.boundingBox()).x - 9);
+  await chip.hover();
+  await expect.poll(offset).toBeLessThan(1);
+  await expect(eyes).not.toHaveCSS('translate', 'none');
+  await page.keyboard.press('Escape');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await launcherOf(page).click();
+  await chip.hover();
+  await expect.poll(offset).toBeLessThan(1);
+  await expect(eyes).toHaveCSS('translate', 'none');
+  await expect(eyes).toHaveCSS('animation-name', 'none');
 });

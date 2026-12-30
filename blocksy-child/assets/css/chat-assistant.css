@@ -1,55 +1,71 @@
-/* ARGOS: schmaler, nicht modaler KI-Chat rechts unten.
+/* ARGOS: nicht modales Band am unteren Rand, das Gespraech faehrt darin auf
+   einer waagerechten Linie bis zur Anfrage.
    Neutrales Schwarz kommt aus system.css (.tafel--chat).
    Vor dem Klick bleibt nur das runde Symbol sichtbar.
-   Das Gespraech folgt der Strecke der Verkaufsseiten (weg.css): Linie links,
-   ein Halt je Antwort, gefuellte Endstation bei der Anfrage. */
+   Das Band ist selbst fixiert: Der Behaelter .hu-chat behaelt seinen Platz in
+   der Ecke, an dem der Knopf seine freie Flaeche misst (facade.php). */
 .hu-chat__bar {
-	--chat-ruhe: color-mix(in srgb, var(--stempel) 30%, var(--haar));
-	--chat-gleis: 22px;
-	--chat-halt: 12px;
-	position: absolute;
+	--band-luecke: 1.25rem;
+	--gesicht: 52px;
+	--ring: 18px;
+	--band-rand: max(1rem, 4vw, (100% - 1240px) / 2);
+	position: fixed;
 	right: 0;
-	bottom: 0;
+	bottom: max(var(--hu-sticky-cta-h, 0px), var(--hu-chat-keyboard, 0px));
+	left: 0;
 	box-sizing: border-box;
-	width: min(380px, calc(100vw - 2 * var(--s2)));
-	max-height: calc(var(--hu-chat-viewport, 100dvh) - 2 * var(--s2) - var(--hu-sticky-cta-h, 0px));
+	max-height: min(46rem, var(--hu-chat-viewport, 100dvh) - var(--s2) - max(0px, var(--hu-sticky-cta-h, 0px) - var(--hu-chat-keyboard, 0px)));
+	overflow: hidden auto;
+	overscroll-behavior: contain;
 	display: flex;
 	flex-direction: column;
-	gap: var(--s1);
-	padding: var(--s2);
-	border: 1px solid var(--haar);
-	border-radius: var(--r1);
+	gap: var(--band-luecke);
+	padding: 1.25rem max(var(--band-rand), env(safe-area-inset-right)) max(.75rem, env(safe-area-inset-bottom)) max(var(--band-rand), env(safe-area-inset-left));
+	border-radius: 0;
+	border-top-left-radius: var(--r1);
+	border-top-right-radius: var(--r1);
 	font-family: var(--serif);
-	font-size: 14px;
+	font-size: .875rem;
 	line-height: 1.5;
-	box-shadow: 0 16px 48px -16px color-mix(in srgb, var(--papier) 45%, transparent);
-	animation: hu-chat-bar-in var(--t-norm) var(--ease-aus) both;
+	box-shadow: 0 -24px 60px -24px color-mix(in srgb, var(--papier) 60%, transparent);
+	animation: hu-chat-bar-in var(--t-gross) var(--ease-aus) both;
 }
-.hu-chat__bar[hidden] { display: none; }
-.hu-chat__bar:focus, .hu-chat__log:focus, .hu-chat__done:focus { outline: 0; }
-.hu-chat__bar > :not(.hu-chat__log, .hu-chat__welcome) { flex-shrink: 0; }
-@keyframes hu-chat-bar-in {
-	from { opacity: 0; transform: translateY(12px); }
-	to { opacity: 1; transform: none; }
-}
-.hu-chat__top {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--s1);
-	padding-bottom: var(--s1);
-	border-bottom: 1px solid var(--haar);
-}
-.hu-chat__identity { min-width: 0; margin-right: auto; }
-.hu-chat__name {
+.hu-chat__bar.is-tight { --band-luecke: .5rem; padding-top: .5rem; }
+.hu-chat__bar:focus, .hu-chat__done:focus, .hu-chat__card h3:focus, .hu-chat__log:focus:not(:focus-visible) { outline: 0; }
+.hu-chat__bar > :not(.hu-chat__log) { flex-shrink: 0; }
+@keyframes hu-chat-bar-in { from { transform: translateY(100%); } }
+
+/* ── Kopf ──────────────────────────────────────────────────── */
+/* Bei grosser Schrift ruecken die Knoepfe unter die Frage. */
+.hu-chat__top { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-start; gap: var(--s1); }
+.hu-chat__headline { flex: 1 1 5.5rem; min-width: 0; }
+.hu-chat__greet {
 	margin: 0;
-	font-size: 18px;
-	font-weight: 500;
-	line-height: 1.3;
-	letter-spacing: .12em;
+	font-family: var(--serif-display);
+	font-size: clamp(1.75rem, 3.4vw, 3.125rem);
+	font-weight: 400;
+	line-height: 1.08;
+	letter-spacing: -.03em;
 	color: var(--tinte);
+	overflow-wrap: anywhere;
 }
-.hu-chat__name span { color: var(--stempel); }
+.hu-chat__description { margin: var(--s0) 0 0; font-size: .9375rem; line-height: 1.45; color: var(--grau); }
+.is-tight .hu-chat__description { display: none; }
+/* Lange Fragen sind nur optisch gekuerzt, der Text bleibt vollstaendig im Dokument. */
+.hu-chat__said {
+	display: -webkit-box;
+	overflow: hidden;
+	margin: 10px 0;
+	padding: 0;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	font-size: 1rem;
+	line-height: 1.5;
+	color: var(--grau);
+	overflow-wrap: anywhere;
+}
+.hu-chat__said:empty { display: none; }
+.is-tight .hu-chat__said { -webkit-line-clamp: 1; }
 .hu-chat__close {
 	appearance: none;
 	display: grid;
@@ -59,102 +75,155 @@
 	height: 44px;
 	padding: 0;
 	border: 0;
-	border-radius: var(--r1);
+	border-radius: 50%;
 	background: transparent;
 	color: var(--grau);
-	font-family: var(--serif);
-	font-size: 24px;
-	line-height: 1;
 	cursor: pointer;
 	transition: color var(--t-mikro) ease, background var(--t-mikro) ease;
 }
-.hu-chat__close:hover { color: var(--tinte); background: var(--zone); }
-.hu-chat__welcome {
-	min-height: 0;
-	overflow-y: auto;
-	overscroll-behavior: contain;
-	padding: var(--s1) 0;
+.hu-chat__close:hover { color: var(--tinte); background: var(--zone2); }
+
+/* ── Strecke: Linie, Halte, Gesicht, Ende ──────────────────── */
+.hu-chat__rail { position: relative; height: var(--gesicht); }
+.hu-chat__rail::before, .hu-chat__run {
+	content: "";
+	position: absolute;
+	top: calc(50% - 1px);
+	left: 0;
+	width: 100%;
+	height: 2px;
+	background: var(--haar);
+	transform-origin: 0 0;
 }
-.hu-chat__intro { margin-bottom: var(--s2); }
-.hu-chat__greet {
-	margin: 0 0 var(--s1);
-	max-width: 14ch;
-	font-family: var(--serif-display);
-	font-size: 30px;
-	font-weight: 400;
-	line-height: 1.12;
-	letter-spacing: -.025em;
-	color: var(--tinte);
+.hu-chat__rail::before { animation: hu-chat-linie var(--t-gross) var(--t-norm) var(--ease-aus) both; }
+@keyframes hu-chat-linie { from { transform: scaleX(0); } }
+.hu-chat__run { background: var(--stempel); transform: scaleX(0); transition: transform var(--t-gross) var(--ease-aus); }
+.hu-chat__rail .hu-chat__face {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 3;
+	width: var(--gesicht);
+	height: var(--gesicht);
+	pointer-events: none;
+	transition: left var(--t-gross) var(--ease-aus);
 }
-.hu-chat__description { margin: 0; max-width: 36ch; font-size: 14px; line-height: 1.5; color: var(--grau); }
-.hu-chat__chips { position: relative; display: grid; }
-.hu-chat__chips:empty { display: none; }
+.hu-chat__rail .hu-chat__eyes { transition: translate var(--t-norm) ease-out; }
+.is-busy .hu-chat__rail .hu-chat__eyes { animation: hu-chat-suche .9s ease-in-out infinite alternate; }
+@keyframes hu-chat-suche { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+.hu-chat__stop {
+	appearance: none;
+	position: absolute;
+	top: calc(50% - 22px);
+	z-index: 1;
+	width: 44px;
+	height: 44px;
+	margin-left: -22px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	cursor: pointer;
+}
+.hu-chat__stop::before {
+	content: "";
+	position: absolute;
+	inset: 14px;
+	border: 2px solid var(--stempel);
+	border-radius: 50%;
+	background: var(--stempel);
+	transition: background var(--t-mikro) ease;
+}
+.hu-chat__stop:hover::before { background: var(--papier); }
+.hu-chat__end {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	display: none;
+	align-items: center;
+	gap: 10px;
+	padding-left: 14px;
+	background: var(--papier);
+	color: var(--grau);
+	white-space: nowrap;
+}
+.is-talking .hu-chat__end { display: flex; }
+.hu-chat__end::after {
+	content: "";
+	box-sizing: border-box;
+	width: var(--ring);
+	height: var(--ring);
+	border: 2px solid var(--stempel);
+	border-radius: 50%;
+}
+.is-sent .hu-chat__end::after { background: var(--stempel); }
+.is-arrived .hu-chat__end { visibility: hidden; }
+.is-narrow .hu-chat__end span { display: none; }
+
+/* ── Einstiege: Stationen auf der Linie ────────────────────── */
+.hu-chat__chips {
+	position: relative;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	margin: calc(-1 * (var(--gesicht) + var(--band-luecke))) 0 0 calc(var(--gesicht) + 32px);
+}
 .hu-chat__chip {
 	appearance: none;
 	box-sizing: border-box;
 	position: relative;
-	display: flex;
-	align-items: center;
-	width: 100%;
-	min-height: 46px;
-	padding: var(--s1) var(--s0) var(--s1) var(--chat-gleis);
+	padding: calc(var(--gesicht) + var(--s0)) 20px var(--s0) 0;
 	border: 0;
 	border-radius: var(--r0);
 	background: transparent;
 	color: var(--tinte);
-	font-family: var(--serif);
-	font-size: 15px;
+	font-family: var(--serif-display);
+	font-size: clamp(1.125rem, 1.55vw, 1.4375rem);
 	font-weight: 500;
-	line-height: 1.35;
+	line-height: 1.25;
 	text-align: left;
 	text-decoration: none;
+	overflow-wrap: break-word;
 	cursor: pointer;
 }
-/* Gleis und Halt. Der erste und letzte Halt schliessen die Linie ab. */
+/* Knoepfe zentrieren ihren Text senkrecht, Links nicht: beide oben beginnen. */
+.hu-chat__chip { display: flex; align-items: flex-start; }
 .hu-chat__chip::before {
 	content: "";
 	position: absolute;
-	top: 0;
-	bottom: 0;
-	left: calc(var(--chat-halt) / 2 - 1px);
-	width: 2px;
-	background: var(--chat-ruhe);
-}
-.hu-chat__chip:first-child::before { top: 50%; }
-.hu-chat__chip:last-child::before { bottom: 50%; }
-.hu-chat__chip::after {
-	content: "";
-	position: absolute;
-	top: calc(50% - var(--chat-halt) / 2);
+	top: calc((var(--gesicht) - var(--ring)) / 2);
 	left: 0;
 	box-sizing: border-box;
-	width: var(--chat-halt);
-	height: var(--chat-halt);
+	width: var(--ring);
+	height: var(--ring);
 	border: 2px solid var(--stempel);
 	border-radius: 50%;
 	background: var(--papier);
 	transition: background var(--t-mikro) ease;
 }
 .hu-chat__chip:hover, .hu-chat__chip:focus-visible { color: var(--stempel); }
-.hu-chat__chip:hover::after, .hu-chat__chip:focus-visible::after { background: var(--stempel); }
+.hu-chat__chip:hover::before, .hu-chat__chip:focus-visible::before { background: var(--stempel); }
 .hu-chat__direct {
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
-	margin-left: var(--chat-gleis);
+	margin-left: calc(var(--gesicht) + 32px);
 	color: var(--grau);
-	font-size: 14px;
 	text-decoration: underline;
-	text-decoration-color: var(--haar);
+	text-decoration-color: var(--matt);
 	text-underline-offset: 4px;
 }
 .hu-chat__direct:hover { color: var(--tinte); text-decoration-color: var(--stempel); }
+.is-talking .hu-chat__welcome { display: none; }
+
+/* ── Eingabe und Fusszeile ─────────────────────────────────── */
 .hu-chat__form {
 	display: flex;
 	align-items: flex-end;
 	gap: var(--s0);
 	margin: 0;
-	padding: var(--s0);
+	padding: 5px 5px 5px 20px;
 	border: 1px solid var(--haar);
 	border-radius: var(--r1);
 	background: var(--zone);
@@ -170,14 +239,14 @@
 	max-height: min(140px, 22dvh);
 	resize: none;
 	margin: 0;
-	padding: var(--s1) var(--s0);
+	padding: 10px 0;
 	border: 0;
 	border-radius: var(--r0);
 	background: transparent;
 	color: var(--tinte);
 	caret-color: var(--stempel);
 	font-family: var(--serif);
-	font-size: 16px;
+	font-size: 1.0625rem;
 	line-height: 1.4;
 	box-shadow: none;
 }
@@ -192,26 +261,19 @@
 	width: 44px;
 	height: 44px;
 	padding: 0;
-	border: 1px solid var(--stempel);
-	border-radius: var(--r1);
+	border: 0;
+	border-radius: 50%;
 	background: var(--stempel);
 	color: var(--papier);
 	cursor: pointer;
 }
+.hu-chat__send:hover { background: var(--tinte); }
 .hu-chat__send svg { transform: rotate(-90deg); }
 .hu-chat__send:disabled { opacity: .4; cursor: default; }
-.hu-chat__status { margin: 0; font-size: 13px; line-height: 1.5; color: var(--grau); overflow-wrap: anywhere; }
-.hu-chat__meta {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: var(--s0);
-	margin: 0;
-	font-family: var(--serif);
-	font-size: 11px;
-	line-height: 1.5;
-	color: var(--grau);
-}
+.hu-chat__status { margin: 0; color: var(--tinte); overflow-wrap: anywhere; }
+.hu-chat__meta { margin: 0; font-size: .75rem; color: var(--grau); }
+.hu-chat__name { font-weight: 500; letter-spacing: .12em; color: var(--tinte); }
+.hu-chat__name span { color: var(--stempel); }
 .hu-chat__meta a, .hu-chat__reset { color: var(--grau); text-decoration: underline; text-underline-offset: 3px; }
 .hu-chat__meta a:hover, .hu-chat__reset:hover { color: var(--tinte); }
 .hu-chat__reset {
@@ -223,52 +285,39 @@
 	border: 0;
 	background: transparent;
 	font-family: var(--serif);
-	font-size: 13px;
+	font-size: .8125rem;
+	white-space: nowrap;
 	cursor: pointer;
 }
-.hu-chat__reset[hidden] { display: none; }
+
+/* ── Gespraech: ein Wechsel auf einmal ─────────────────────── */
 .hu-chat__log {
 	display: none;
-	flex: 0 1 auto;
-	min-height: 0;
-	flex-direction: column;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: start;
+	gap: var(--s2) 0;
+	min-height: 4rem;
+	/* Platz fuer Fokusrahmen am Rand des Rollbereichs. */
+	margin: -4px -12px;
+	padding: 4px 12px;
 	overflow-y: auto;
 	overscroll-behavior: contain;
-	padding: var(--s1) var(--s0) var(--s1) 0;
 	scrollbar-width: thin;
-	scrollbar-color: var(--haar) transparent;
+	scrollbar-color: var(--matt) transparent;
 }
-.hu-chat__bar.is-talking { max-height: min(640px, calc(var(--hu-chat-viewport, 100dvh) - 2 * var(--s2) - var(--hu-sticky-cta-h, 0px))); }
-.hu-chat__bar.is-talking .hu-chat__log { display: flex; }
-.hu-chat__bar.is-talking .hu-chat__welcome { display: none; }
-.hu-chat__strecke { position: relative; display: flex; flex-direction: column; gap: var(--s2); }
-.hu-chat__strecke::before {
-	content: "";
-	position: absolute;
-	top: 0;
-	bottom: 0;
-	left: calc(var(--chat-halt) / 2 - 1px);
-	width: 2px;
-	background: var(--chat-ruhe);
+.is-talking .hu-chat__log { display: grid; }
+.hu-chat__exchange { min-height: 7rem; }
+.hu-chat__text {
+	max-width: 46em;
+	color: var(--tinte);
+	font-family: var(--serif-display);
+	font-size: clamp(1.1875rem, .85rem + .9vw, 1.625rem);
+	line-height: 1.36;
+	letter-spacing: -.01em;
+	overflow-wrap: anywhere;
+	text-wrap: pretty;
 }
-.hu-chat__msg { flex: none; max-width: 100%; overflow-wrap: anywhere; }
-.hu-chat__msg--assistant, .hu-chat__card, .hu-chat__done { position: relative; }
-.hu-chat__msg--assistant { align-self: flex-start; padding-left: var(--chat-gleis); color: var(--tinte); font-size: 15px; }
-.hu-chat__msg--assistant::before {
-	content: "";
-	position: absolute;
-	top: 5px;
-	left: 0;
-	box-sizing: border-box;
-	width: var(--chat-halt);
-	height: var(--chat-halt);
-	border: 2px solid var(--chat-ruhe);
-	border-radius: 50%;
-	background: var(--papier);
-}
-.hu-chat__msg--assistant:last-child::before { border-color: var(--stempel); }
-.hu-chat__msg.is-typing::before { animation: hu-chat-halt 1.2s infinite ease-in-out; }
-.hu-chat__msg--user { align-self: flex-end; max-width: calc(100% - var(--chat-gleis) - var(--s2)); padding: var(--s1); border-radius: var(--r1); background: var(--zone); color: var(--tinte); white-space: pre-wrap; }
+.hu-chat__text.is-long { max-width: 70ch; font-family: var(--serif); font-size: 1.0625rem; line-height: 1.5; letter-spacing: 0; }
 .hu-chat__text > :first-child { margin-top: 0; }
 .hu-chat__text > :last-child { margin-bottom: 0; }
 .hu-chat__text p, .hu-chat__text ul, .hu-chat__text ol { margin: 0 0 .6em; }
@@ -276,89 +325,80 @@
 .hu-chat__text a, .hu-chat__card a { color: var(--tinte); text-decoration: underline; text-decoration-color: var(--stempel); text-underline-offset: 3px; }
 .hu-chat__text strong { font-weight: 650; color: var(--tinte); }
 .hu-chat__text .hu-chat__cta {
+	box-sizing: border-box;
 	display: inline-flex;
 	align-items: center;
 	gap: var(--s0);
 	min-height: 44px;
 	margin: var(--s0) 0;
-	padding: var(--s1);
+	padding: var(--s0) var(--s2);
 	border-radius: var(--r1);
 	background: var(--stempel);
 	color: var(--papier);
 	font-family: var(--serif);
-	font-size: 14px;
+	font-size: .9375rem;
 	font-weight: 500;
+	letter-spacing: 0;
 	text-decoration: none;
 }
 .hu-chat__typing { color: var(--grau); }
-@keyframes hu-chat-halt { 50% { border-color: var(--stempel); background: var(--stempel); } }
 
 /* ── Antwortvorschläge ─────────────────────────────────────── */
-.hu-chat__replies { display: flex; flex-wrap: wrap; gap: var(--s0); margin-top: var(--s2); padding-left: var(--chat-gleis); }
-.hu-chat__replies[hidden] { display: none; }
+/* Breit stehen sie neben der Antwort und bleiben beim Scrollen stehen. */
+.hu-chat__replies { display: grid; gap: var(--s0); max-width: 20rem; }
+.hu-chat__replies, .hu-chat__forward { position: sticky; top: 0; margin-left: 3rem; }
 .hu-chat .hu-chat__reply {
 	appearance: none;
 	min-height: 44px;
 	padding: var(--s0) var(--s2);
 	border: 1px solid var(--stempel);
 	border-radius: var(--r1);
-	background: transparent;
+	background: var(--papier);
 	color: var(--tinte);
 	font-family: var(--serif);
-	font-size: 14px;
+	font-size: .9375rem;
 	font-weight: 500;
 	line-height: 1.3;
-	text-align: left;
 	cursor: pointer;
 	transition: background var(--t-mikro) ease, color var(--t-mikro) ease;
 }
 .hu-chat .hu-chat__reply:hover { background: var(--stempel); color: var(--papier); }
 
 /* ── Übergabe-Karte ────────────────────────────────────────── */
-.hu-chat__card, .hu-chat__done {
-	align-self: stretch;
-	display: grid;
-	gap: var(--s1);
-	margin-left: var(--chat-gleis);
-	padding: var(--s2);
-	border: 1px solid var(--stempel);
-	border-radius: var(--r1);
-	background: var(--zone);
-}
-/* Endstation: gefuellter Halt neben der Karte. */
-.hu-chat__card::before, .hu-chat__done::before {
-	content: "";
-	position: absolute;
-	top: var(--s2);
-	left: calc(-1 * var(--chat-gleis) - 1px);
-	width: var(--chat-halt);
-	height: var(--chat-halt);
-	border-radius: 50%;
-	background: var(--stempel);
-}
+.hu-chat__card, .hu-chat__done, .hu-chat__card-end { display: grid; align-content: start; gap: var(--s1); }
+.hu-chat__card-end { grid-template-columns: minmax(0, 1fr); }
+.hu-chat__card { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hu-chat__card > :is(h3, .hu-chat__card-sub) { grid-column: 1 / -1; }
+.hu-chat__card > .hu-chat__field--wide { grid-column: span 2; }
+.hu-chat__msg + .hu-chat__card { margin-top: var(--s2); }
+/* Nach dem Senden steht nur noch die Bestaetigung da. */
+.hu-chat__exchange:has(.hu-chat__done) .hu-chat__msg { display: none; }
+.hu-chat__done { gap: var(--s0); font-size: 1rem; }
 .hu-chat__done p { margin: 0; }
 .hu-chat__done a { display: inline-flex; align-items: center; min-height: 44px; color: var(--tinte); text-decoration: underline; text-decoration-color: var(--stempel); text-underline-offset: 3px; }
 
 .hu-chat__card h3, .hu-chat__done h3 {
 	margin: 0;
 	font-family: var(--serif-display);
-	font-size: 18px;
+	font-size: 1.125rem;
 	font-weight: 600;
 	line-height: 1.3;
 	letter-spacing: -0.01em;
 	color: var(--tinte);
 }
+.hu-chat__done h3 { font-size: clamp(1.375rem, .85rem + 1.4vw, 2rem); font-weight: 400; }
 
 .hu-chat__card-sub {
 	margin: 0;
-	font-size: 13px;
+	font-size: .8125rem;
 	color: var(--grau);
 }
 
 .hu-chat__field {
 	display: grid;
 	gap: 4px;
-	font-size: 13px;
+	align-content: start;
+	font-size: .8125rem;
 	color: var(--grau);
 }
 
@@ -369,12 +409,12 @@
 	margin: 0;
 	padding: 9px 12px;
 	border: 1px solid var(--matt);
-	border-radius: var(--r1);
-	background: var(--papier);
+	border-radius: var(--r0);
+	background: var(--zone);
 	color: var(--tinte);
 	caret-color: var(--stempel);
 	font-family: var(--serif);
-	font-size: 16px;
+	font-size: 1rem;
 	line-height: 1.4;
 	box-shadow: none;
 }
@@ -385,10 +425,12 @@
 	display: flex;
 	gap: 10px;
 	align-items: flex-start;
-	font-size: 13px;
+	font-size: .8125rem;
 	line-height: 1.5;
 	color: var(--grau);
 }
+
+.hu-chat__check span { min-width: 0; overflow-wrap: anywhere; }
 
 .hu-chat__check input {
 	width: 18px;
@@ -415,7 +457,7 @@
 	background: var(--stempel);
 	color: var(--papier);
 	font-family: var(--serif);
-	font-size: 15px;
+	font-size: .9375rem;
 	font-weight: 650;
 	cursor: pointer;
 }
@@ -430,7 +472,6 @@
 
 .hu-chat__card-status {
 	margin: 0;
-	font-size: 14px;
 	color: var(--tinte);
 }
 
@@ -444,8 +485,34 @@
 	outline-offset: 2px;
 }
 
+.hu-chat__log:focus-visible { outline: 2px solid var(--stempel); outline-offset: -2px; }
+
+/* ── Handy ─────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+	.hu-chat__bar { --band-luecke: .75rem; --gesicht: 44px; padding-top: .75rem; }
+	/* Stationen wischen seitlich, die naechste schaut immer herein. */
+	.hu-chat__chips {
+		grid-auto-columns: min(62%, 15rem);
+		margin-right: calc(-1 * max(1rem, 4vw));
+		margin-left: calc(var(--gesicht) + 12px);
+		padding-right: max(1rem, 4vw);
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+	.hu-chat__chips::-webkit-scrollbar { display: none; }
+	.hu-chat__chip { scroll-snap-align: start; }
+	.hu-chat__bar .hu-chat__chip:focus-visible { outline-offset: -2px; }
+	.hu-chat__direct { margin-left: calc(var(--gesicht) + 12px); }
+	/* Als Block: So haftet "Weiter" unten, auch wenn die Antwort laenger ist. */
+	.is-talking .hu-chat__log { display: block; }
+	.hu-chat__replies { position: static; display: flex; flex-wrap: wrap; max-width: none; margin: var(--s2) 0 0; }
+	.hu-chat__forward { top: auto; bottom: 0; margin: var(--s1) 0 0; }
+	.hu-chat__card { grid-template-columns: minmax(0, 1fr); }
+	.hu-chat__card > .hu-chat__field--wide { grid-column: auto; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-	.hu-chat__bar, .hu-chat__msg.is-typing::before { animation: none; }
-	.hu-chat__chip::after, .hu-chat .hu-chat__reply { transition: none; }
+	.hu-chat__bar, .hu-chat__bar *, .hu-chat__bar ::before, .hu-chat__bar ::after { animation: none !important; transition: none !important; }
 }
