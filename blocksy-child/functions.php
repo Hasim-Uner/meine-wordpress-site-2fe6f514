@@ -61,7 +61,7 @@ $modules = [
 	'calcom-webhook.php', // Cal.com-Buchungen per Webhook ins CRM, mit Quelle und interner Mail
 	'chat-assistant/chat-assistant.php', // KI-Assistent: off / preview (nur Admins) / live
 	'inquiry-events.php', // Serverseitiges Protokoll anfrage_gesendet (Formular, Quelle, Zeitpunkt) und Admin-Übersicht
-	'campaign-shortlinks.php', // Kurzlinks /partner/ und /zusammenarbeit/ für Akquise-Mails, 302 mit UTM auf /whitelabel-retainer/
+	'campaign-shortlinks.php', // Kurzlinks /partner/, /zusammenarbeit/ (→ /whitelabel-retainer/), /brief/ und /brief-anfrage/ (→ /kontakt/), 302 mit UTM
 	'woocommerce-hannover.php', // Shop-Preise und FAQ für Seite und Schema.
 	'webdesign-hannover.php', // Fragen der Webdesign-Seite für Template und Schema.
 	'wordpress-wartung.php', // Wartungsangebot: Route-Erkennung und Fragen für Template und Schema

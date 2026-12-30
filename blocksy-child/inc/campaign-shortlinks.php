@@ -1,12 +1,13 @@
 <?php
 /**
- * Saubere Kurzlinks fuer Akquise-Mails.
+ * Saubere Kurzlinks fuer Akquise-Mails und Kampagnen.
  *
- * Im Mailtext steht nur `hasimuener.de/partner/` bzw. `/zusammenarbeit/`.
+ * Im Mailtext steht nur `hasimuener.de/partner/` bzw. `/zusammenarbeit/`,
+ * `/brief/` und `/brief-anfrage/` fuehren ins vorgewaehlte Kontaktformular.
  * Der Kurzlink leitet per 302 auf die Zielseite weiter und haengt dabei
  * utm_source und utm_campaign an. Das cookiefreie Protokoll in
- * inquiry-events.php zaehlt den Aufruf auf der Zielseite, das Whitelabel-
- * Formular uebernimmt die Parameter in die Anfrage.
+ * inquiry-events.php zaehlt den Aufruf auf der Zielseite, das
+ * Formular dort uebernimmt die Parameter in die Anfrage.
  *
  * 302 statt 301: Browser cachen 301 dauerhaft; so bleibt das Ziel aenderbar.
  * Kein Cookie, kein Speicher, kein Protokoll an dieser Stelle.
@@ -34,6 +35,16 @@ function hu_get_campaign_shortlinks() {
 			'target'       => '/whitelabel-retainer/',
 			'utm_source'   => 'akquise',
 			'utm_campaign' => 'kaltakquise',
+		],
+		'/brief/'          => [
+			'target'       => '/kontakt/?type=project&focus=kampagnen',
+			'utm_source'   => 'brief',
+			'utm_campaign' => 'brief-marketing',
+		],
+		'/brief-anfrage/'  => [
+			'target'       => '/kontakt/?type=project&focus=anfragestrecke',
+			'utm_source'   => 'brief',
+			'utm_campaign' => 'brief-anfrageweg',
 		],
 	];
 }
