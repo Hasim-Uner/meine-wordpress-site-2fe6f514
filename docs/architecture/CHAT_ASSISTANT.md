@@ -27,21 +27,22 @@ Alle übrigen Konstanten und Prüfungen gelten unverändert (Abschnitt
   Tastaturfokus zeigen die Frage wieder. Die Augen blinzeln zweimal, bei
   reduzierter Bewegung nie. Ohne JavaScript bleibt der Knopf verborgen. Hover
   und Fokus laden die Oberfläche vor, lösen aber keine KI-Anfrage aus.
-- **Auslöser:** Der Knopf öffnet das Fenster; kein automatisches Aufklappen.
+- **Auslöser:** Der Knopf öffnet das Band; kein automatisches Aufklappen.
   Am Fuss bleibt er sichtbar, aber rund und ohne Frage; die Schlusszeile hält
   ihm rechts Platz frei. Trägt ein Fuss einen eigenen Einstieg
   (`[data-hu-chat-open]`, nur der bisherige Fuss gemessener Seiten), tritt der
   Knopf dort zurück (`.is-docked`). Beim Schließen kehrt der
   Fokus zum auslösenden Element zurück.
-- **Gestaltung:** ARGOS, neutrales Schwarz ohne Braunanteil (`.tafel--chat`),
-  dezente graue Konturen und Butter für Aktionen. Hochformat rechts unten,
-  maximal 380 px breit, in der Unterhaltung maximal 600 px hoch. Die verfügbare
-  Fensterhöhe, mobile Tastatur (VisualViewport), Safe Areas und die Sticky-CTA
-  begrenzen Größe und Position. Verlauf beziehungsweise Begrüßung scrollen bei
-  kleinen Höhen; Kopf, kompakte Eingabe und Metazeile bleiben zugänglich.
-- **Identität:** Im Kopf steht ARGOS. Im Systemprompt heißt der Assistent Argos. Die auffällige KI-Unterzeile entfällt
-  auf ausdrücklichen Wunsch; die dezente Kennzeichnung KI-Assistent bleibt
-  unten in der Metazeile bei Datenschutz. Keine fingierten Online-/Nachrichten-
+- **Gestaltung:** nicht modales Band am unteren Rand über die ganze Breite,
+  Inhalt bis 1240 px, neutrales Schwarz ohne Braunanteil (`.tafel--chat`),
+  dezente graue Konturen und Butter für Aktionen. Fensterhöhe, mobile Tastatur
+  (VisualViewport), Safe Areas und die Sticky-CTA begrenzen Größe und Position.
+  Nur der Antwortbereich scrollt; Kopf, Strecke, Eingabe und Metazeile bleiben
+  stehen. Fixiert ist das Band, nicht `.hu-chat`: An dessen Platz misst der
+  Knopf seine freie Fläche.
+- **Identität:** ARGOS und die Kennzeichnung KI-Assistent stehen in der
+  Metazeile bei Datenschutz, der Kopf gehört Begrüßung und Frage. Im
+  Systemprompt heißt der Assistent Argos. Keine fingierten Online-/Nachrichten-
   Signale. Begrüßung und Eingabeplatzhalter bleiben ruhig und sofort lesbar.
 - **Begrüßung und Einstiege** (`hu_chat_intro()`): Frage und drei bis vier
   Situationen in den Worten des Besuchers, je Seitenfamilie (Standard, Energie,
@@ -49,8 +50,13 @@ Alle übrigen Konstanten und Prüfungen gelten unverändert (Abschnitt
   White-Label in der ihr-Form). Energie behält den Marktcheck. Kein Terminlink
   im Einstieg: Der schriftliche Weg kommt zuerst, darunter steht leise
   „Lieber direkt an Haşim schreiben“ (`/kontakt/`).
-- **Strecke:** Gespräch als Linie mit Halten wie auf den Verkaufsseiten
-  (`weg.css`), gefüllte Endstation an der Anfragekarte.
+- **Strecke:** Die Einstiege sind Stationen auf einer waagerechten Linie, auf
+  dem Handy seitlich wischbar. Im Gespräch ist immer ein Wechsel aus Frage und
+  Antwort sichtbar, das Gesicht des Knopfs steht auf seinem Halt. Frühere Halte
+  zeigen ihren Wechsel wieder, „Weiter im Gespräch“ führt zum neuesten zurück.
+  Passen nicht alle Halte mit 48 px Abstand, bleibt ein Ausschnitt um den
+  gezeigten (`place()`). Das Ende heißt „Ihre Anfrage“ und füllt sich nach dem
+  Senden. Vorgelesen wird nur eine neu eintreffende Antwort.
 - **Antwortvorschläge:** Letzte Zeile `Antworten: A | B | C` einer Antwort wird
   zu zwei oder drei Schaltflächen; die Zeile selbst ist nie sichtbar (auch
   nicht mit Code- oder Fettzeichen) und fehlt
@@ -60,14 +66,14 @@ Alle übrigen Konstanten und Prüfungen gelten unverändert (Abschnitt
   unter dem Eingabefeld. Fehlgeschlagene Anfragen erscheinen als sichtbare
   Statusmeldung und lassen die Eingabe für einen erneuten Versuch stehen.
 - Einklappen während einer Antwort bleibt erhalten; eine verspätete Antwort
-  öffnet das Fenster nicht und zieht keinen Fokus aus einem anderen Formular.
+  öffnet das Band nicht und zieht keinen Fokus aus einem anderen Formular.
 - Datenschutzerklärung: Abschnitt 5 „KI-Assistent“ und „Terminbuchung über Cal.com“ in Abschnitt 4. `cal-embed.js` lädt Cal.com erst beim Klick (kein Vorladen bei Hover/Fokus).
 - Nicht ausgegeben auf `/datenschutz/`, `/impressum/`, den noindex-Slugs und
   -Templates aus `seo-meta.php`, im Admin und im Customizer.
 - Markdown wird ohne `innerHTML` gerendert: Absätze, fett, Listen, Links.
   Klickbar sind nur Links auf den eigenen Host und die beiden Terminlinks
   (neuer Tab), alle anderen bleiben Text.
-- Verlauf in `sessionStorage` (`hu-chat-v1`), „Neues Gespräch“ im Kopf. Esc schließt. Die Leiste ist nicht modal.
+- Verlauf in `sessionStorage` (`hu-chat-v1`), „Neues Gespräch“ im Kopf. Esc schließt.
 - Tracking-Hooks: `chat_open`, `chat_starter`, `chat_reply`, `chat_direct`,
   `chat_booking`, `chat_marktcheck`, `chat_handover_submit` als `data-track-*`, ohne Inhalte.
 
@@ -83,7 +89,7 @@ schriftliche Anfrage an und ein Gespräch erst bei klarem Vorhaben und
 Zeitrahmen. Wer ausdrücklich einen Menschen sprechen will, bekommt sofort den
 Terminlink. `max_tokens` für den sichtbaren Text: 450.
 
-Terminlinks rendert das Fenster als Schaltfläche („Termin mit Haşim wählen“),
+Terminlinks rendert das Band als Schaltfläche („Termin mit Haşim wählen“),
 auch wenn das Modell sie fett setzt oder als nackte Adresse schreibt.
 `cal-embed.js` öffnet sie als Overlay und gibt `metadata[quelle]=chat` mit.
 
@@ -181,7 +187,7 @@ gemeinsam wechseln.
 - Der Empfänger kommt aus `hu_chat_handover_notification_email()`. Kein
   Request-Feld und kein Modell-Output erreicht ihn; der serverseitige Filter
   folgt dem Muster der anderen Strecken. Keine Bestätigungsmail an den
-  Besucher, die Bestätigung steht nur im Fenster.
+  Besucher, die Bestätigung steht nur im Band.
 
 ## Wissen
 

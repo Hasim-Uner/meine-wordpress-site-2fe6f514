@@ -236,7 +236,7 @@ body.nx-custom-header-active {
   --stempel: var(--geraet-stempel);
 }
 
-/* Eigenständiges, vom Nutzer gewähltes Chatfenster mit weichen Ecken. */
+/* Chat: Band und Knöpfe rund (--r1), Felder weich (--r0). */
 .tafel--chat {
   --papier: var(--chat-papier);
   --zone: var(--chat-zone);
@@ -246,7 +246,8 @@ body.nx-custom-header-active {
   --matt: var(--chat-matt);
   --haar: var(--chat-haar);
   --strich: var(--chat-tinte);
-  --r1: 14px;
+  --r0: 12px;
+  --r1: 26px;
   color-scheme: dark;
 }
 
