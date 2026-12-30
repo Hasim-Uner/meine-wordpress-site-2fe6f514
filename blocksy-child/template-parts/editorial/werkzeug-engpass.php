@@ -101,7 +101,7 @@ $fragen = [
 		<?php
 		hu_werkzeug_kontakt(
 			'Sie möchten eine zweite Meinung zu genau dieser Stelle?',
-			'Schicken Sie mir Ihre Website',
+			hu_first_assessment_enabled() ? 'Schicken Sie mir Ihre Website' : 'Projekt anfragen',
 			hu_first_assessment_enabled() ? hu_first_assessment_url() : hu_get_contact_intake_url( 'project', 'conversion' ),
 			'blog_keine_anfragen_tool_contact'
 		);
