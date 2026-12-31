@@ -738,7 +738,9 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         'Passt der Abend zum Team?',
         website,
         'Website · Berlin',
-        'Pasta von Hand. Ein Abend für 24.',
+        !direct && source === channels.search
+          ? 'Kochevent in Berlin für 24 Personen'
+          : 'Pasta von Hand. Ein Abend für 24.',
         'Gemeinsam Teig kneten, Ravioli füllen und am Ende zusammen essen. Welche Termine passen euch?',
         'Anfrage ansehen →',
       ],
@@ -761,16 +763,39 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     const fields = ['question', 'effect', 'context', 'message', 'example', 'forward'];
     fields.forEach((field, i) => storyText(field, scenes[step][i]));
   }
+  // Show the result and the next action together. If space is tight, keep the choice in view.
+  function revealExample(anchor) {
+    const actions = get('.scene-actions');
+    const top = anchor.getBoundingClientRect().top;
+    const bottom = actions.getBoundingClientRect().bottom;
+    const inset = parseFloat(getComputedStyle(anchor).scrollMarginTop);
+    if (top < inset || bottom - top > window.innerHeight - inset) {
+      anchor.scrollIntoView({ block: 'start', behavior: 'instant' });
+    } else if (bottom > window.innerHeight) {
+      actions.scrollIntoView({ block: 'end', behavior: 'instant' });
+    }
+  }
   function visit(step, patch = {}) {
     set({ v: 3, step, ...patch });
     id('question').focus({ preventScroll: true });
-    get(step >= 2 ? '.journey-steps' : '.supper').scrollIntoView({ block: 'nearest' });
+    revealExample(get(step < 2 ? '.scene' : '.journey-steps'));
   }
   all('[data-step]').forEach((button) => {
-    button.onclick = () => set({ step: Number(button.dataset.step) });
+    button.onclick = () => {
+      const step = Number(button.dataset.step);
+      set({ step });
+      revealExample(get('.journey-steps'));
+    };
   });
   all('[data-channel]').forEach((el) => {
-    el.onclick = () => set({ channel: el.dataset.channel });
+    el.onclick = () => {
+      // A source comparison affects the story only. Once saved, its origin is fixed.
+      if (state.origin) return;
+      if (!route.hidden) showRoute(false);
+      state.channel = el.dataset.channel;
+      renderJourney();
+      revealExample(get('.scene'));
+    };
   });
   id('opt-in').onchange = (event) => set({ optIn: event.target.checked });
   for (const key of ['city', 'date']) id(key).onchange = (event) => set({ [key]: event.target.value });

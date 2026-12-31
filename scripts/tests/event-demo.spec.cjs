@@ -947,3 +947,37 @@ test('Diagramme · beim Öffnen aufbauen und bei der Rückkehr aktualisieren', a
   await expect(bars).toHaveCount(8);
   await expect(bars.first()).toBeVisible();
 });
+
+for (const [width, height] of [[320, 640], [390, 844], [1440, 900]]) {
+  test('Einstieg · Auswahl, Beispiel und nächster Schritt im Blick bei ' + width, async ({ page }) => {
+    await openDemo(page, width);
+    await page.setViewportSize({ width, height });
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const step = (i) => page.locator('[data-step="' + i + '"]');
+    const channel = (key) => page.locator('[data-channel="' + key + '"]');
+    const inView = async (target) => expect(target).toBeInViewport({ ratio: 1 });
+    for (const key of ['ad', 'search']) {
+      const choice = channel(key);
+      await choice.press('Space');
+      await expect(choice).toBeFocused();
+      await expect(choice).toHaveAttribute('aria-pressed', 'true');
+      await expect(field('message')).toContainText(key === 'ad' ? 'Büro' : 'Kochevent');
+      for (const target of [choice, field('message'), field('example'), field('forward')]) await inView(target);
+      await field('forward').press('Enter');
+      await expect(field('question')).toBeFocused();
+      await expect(field('message')).toContainText(key === 'ad' ? 'Pasta von Hand' : 'Berlin für 24');
+      for (const target of [field('question'), field('message'), field('forward')]) await inView(target);
+      await field('back').press('Enter');
+    }
+    await expect(field('inbox')).toHaveText('0 Anfragen');
+    await expect(field('deals')).toHaveText('0');
+    await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+    await channel('ad').press('Enter');
+    await inView(channel('ad'));
+    await step(2).press('Enter');
+    await expect(step(2)).toBeFocused();
+    await inView(step(2));
+    await inView(field('question'));
+    await expect(field('context')).toContainText('Anzeige');
+  });
+}
