@@ -33,6 +33,8 @@ function hu_lint_assert( $condition, $message ) {
 
 // --- Minimal WordPress surface -------------------------------------------
 
+function get_stylesheet_directory_uri() { return 'https://hasimuener.de/wp-content/themes/blocksy-child'; }
+
 function home_url( $path = '/' ) {
 	$path = (string) $path;
 
@@ -423,6 +425,11 @@ hu_lint_assert( home_url( '/#service' ) === $service['@id'] && home_url( '/' ) =
 hu_lint_assert( $service['@id'] === $homepage['mainEntity']['@id'], 'homepage WebPage references its Service' );
 hu_lint_assert( hu_get_homepage_title() === $homepage['name'], 'homepage schema and SEO title agree' );
 $template_html = (string) file_get_contents( __DIR__ . '/../blocksy-child/front-page.php' );
+$film = hu_get_homepage_film_schema();
+hu_lint_assert( false !== strpos( $template_html, $film['description'] ), 'homepage film schema repeats the visible caption' );
+foreach ( [ 'thumbnailUrl', 'contentUrl' ] as $film_key ) {
+	hu_lint_assert( is_file( __DIR__ . '/../blocksy-child/assets/video/startseite/' . basename( $film[ $film_key ] ) ), 'homepage film schema points to an existing file: ' . $film_key );
+}
 foreach ( $service['hasOfferCatalog']['itemListElement'] as $offer ) {
 	$anchor = wp_parse_url( $offer['itemOffered']['url'], PHP_URL_FRAGMENT );
 	hu_lint_assert( false !== strpos( $template_html, "'id' => '" . $anchor . "'" ), 'Service offer retains visible homepage anchor: ' . $anchor );
