@@ -38,13 +38,13 @@ function hu_chat_attempt_ceiling( array $prices, int $request_bytes, int $max_to
 }
 
 /** @return array<string, mixed>|false */
-function hu_chat_spike_reserve( array $config, int $max_tokens = HU_CHAT_SPIKE_MAX_TOKENS ) {
+function hu_chat_spike_reserve( #[\SensitiveParameter] array $config, int $max_tokens = HU_CHAT_SPIKE_MAX_TOKENS ) {
 	global $wpdb;
 	$key   = 'hu_chat_cost_' . gmdate( 'Ym' );
 	$cap   = (int) floor( (float) $config['budget'] * 1000000 );
 	// Fixed short request: conservative byte-bound plus protocol overhead and the
 	// probe's output cap. Two attempts cover the stream and the single
-	// non-streaming fallback (Anthropic: second stream) together.
+	// non-streaming fallback (Google: second stream) together.
 	$one   = (int) ceil( 1024 * max( array_map( 'floatval', $config['prices'] ) ) + $max_tokens * (float) $config['prices']['output'] );
 	$total = 2 * $one;
 	if ( $total > $cap ) {
@@ -69,7 +69,7 @@ function hu_chat_spike_reserve( array $config, int $max_tokens = HU_CHAT_SPIKE_M
  *
  * @return array<string, mixed>|false
  */
-function hu_chat_budget_reserve( array $config, int $request_bytes, int $max_tokens, ?array $lead = null ) {
+function hu_chat_budget_reserve( #[\SensitiveParameter] array $config, int $request_bytes, int $max_tokens, ?array $lead = null ) {
 	global $wpdb;
 	$key   = 'hu_chat_cost_' . gmdate( 'Ym' );
 	$cap   = (int) floor( (float) $config['budget'] * 1000000 );

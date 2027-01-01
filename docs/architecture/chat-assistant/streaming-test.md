@@ -1,7 +1,7 @@
 # Chat-Assistent: Admin-Streaming-Test
 
 Ergänzt [CHAT_ASSISTANT.md](../CHAT_ASSISTANT.md). Er nutzt den eingestellten
-Anbieter; die Beschreibung unten entstand mit Bedrock. Bei `HU_CHAT_PROVIDER=anthropic`
+Anbieter; die Beschreibung unten entstand mit Bedrock. Bei `HU_CHAT_PROVIDER=google`
 läuft er mit Effort `low` und 2048 zusätzlichen Tokens, ohne AWS-Frames und SigV4.
 
 ## Spike-Contract

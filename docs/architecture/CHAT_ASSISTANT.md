@@ -96,33 +96,47 @@ Terminlinks im Text rendert das Band als Schaltfläche („Termin mit Haşim wä
 auch wenn das Modell sie fett setzt oder als nackte Adresse schreibt.
 `cal-embed.js` öffnet sie als Overlay und gibt `metadata[quelle]=chat` mit.
 
-## Anbieter: Bedrock oder Anthropic direkt
+## Anbieter: Bedrock oder Google Cloud
 
-`HU_CHAT_PROVIDER` in `wp-config.php` wählt den Anbieter. Nur `anthropic`
-schaltet auf die direkte API um, jeder andere oder fehlende Wert bleibt
+`HU_CHAT_PROVIDER` in `wp-config.php` wählt den Anbieter. Nur `google`
+schaltet auf Google Cloud um, jeder andere oder fehlende Wert bleibt
 `bedrock`. Es gibt keinen Rückfall vom einen zum anderen: Gespräche gehen nur
 an den Anbieter, den die Datenschutzerklärung nennt. `page-datenschutz.php`
-liest denselben Schalter für Kurzübersicht, Abschnitt `#ki-chat` und Standdatum.
+liest denselben Schalter für den Abschnitt `#ki-chat` und das Standdatum.
 Der erste Aufruf nach dem Umschalten leert den Seitencache
 (`hu_chat_provider_follow()`); zur Sicherheit auch von Hand leeren.
 
-Direkter Weg (`anthropic-client.php`):
+Google Cloud (`google-client.php`), Claude als von Google betriebenes Modell:
 
-- `POST https://api.anthropic.com/v1/messages`, Header `x-api-key` und
-  `anthropic-version: 2026-10-21`, Antwort als Text-SSE. Modell und
-  `stream: true` stehen im Body, `anthropic_version` nicht.
-- Modell aus `HU_ANTHROPIC_MODEL_ID` (Standard `claude-sonnet-5-6`), `inference_geo: us` (Verarbeitung in einem
-  Drittland statt weltweit, 10 % Aufpreis). Kein Beratungsmodell davor.
+- Nur der EU-Endpunkt `aiplatform.eu.rep.googleapis.com` mit `locations/eu`, fest
+  im Code, `:streamRawPredict`, Antwort als Text-SSE. Das Modell steht in der
+  Adresse, `anthropic_version` (`vertex-2023-10-16`) und `stream: true` im Body.
+- Erlaubt sind nur die Modelle der Preistabelle in `config.php`: Sonnet 5.6
+  (Standard) und Opus 5.5. Opus 5.6, Fable und Mythos nicht, weil Google dort bis
+  zu 30 Tage speichert. Kein Beratungsmodell davor.
+- Anmeldung mit Dienstkonto ohne Bibliothek: signiertes JWT (RS256) gegen ein
+  Token von `oauth2.googleapis.com`, je Antwort neu, höchstens 8 s. Schlüssel und
+  Token bleiben im Speicher, nie in Datenbank, Datei oder Log.
 - Das Modell denkt immer. Aus dem Schalter „Nachdenken“ wird `low`, `medium`
   oder `high`, feste Budgets aus `HU_CHAT_THINKING` werden übersetzt.
-  `HU_ANTHROPIC_EFFORT` geht beidem vor. Ab `high` können lange Antworten an die
+  `HU_GOOGLE_EFFORT` geht beidem vor. Ab `high` können lange Antworten an die
   35 Sekunden stoßen.
-- Ein zweiter Versuch nur bei 5xx, 529 oder Verbindungsabbruch vor sichtbarem
-  Text. Nie nach 4xx, Zeitüberschreitung (35 s) oder `refusal`. Ohne zustande
-  gekommene Verbindung wird nichts gebucht.
-- Fehler landen als feste Kategorie im Log, etwa `anthropic_rejected_401`.
-  Die Adminseite zeigt die letzte Ablehnung in Worten (Key, Guthaben, Limit).
-  Ein fehlender oder formal ungültiger Key blendet den Chat ganz aus.
+- Ein zweiter Versuch nur bei 5xx oder Verbindungsabbruch vor sichtbarem Text
+  oder gescheiterter Anmeldung ohne 4xx. Nie nach 4xx, Zeitüberschreitung des
+  Modellaufrufs (35 s) oder `refusal`. Ohne zustande gekommenen Modellaufruf
+  wird nichts gebucht.
+- Fehler landen als feste Kategorie im Log: `google_login_rejected_400`
+  (Schlüssel), `google_rejected_403` (Modellaufruf). Die Adminseite zeigt die
+  letzte Ablehnung in Worten. Ungültige Zugangsdaten, ein anderes Modell oder
+  fehlendes OpenSSL blenden den Chat ganz aus.
+
+Einrichtung: Projekt mit Abrechnung, Schnittstelle `aiplatform.googleapis.com` und
+Modell im Model Garden aktivieren, Dienstkonto nur mit der Rolle „Agent Platform
+User“ (`roles/aiplatform.user`), JSON-Schlüssel erzeugen. Die EU hat eigene
+Kontingente (`eu_multi_region_…`); stehen sie auf 0, antwortet Google mit 429.
+Protokollierung der Modellaufrufe und Weitergabe an Anthropic nicht einschalten,
+ebenso nicht das Cyber Verification Program: Damit speichert Google auch bei
+Sonnet und Opus 5.5 bis zu 30 Tage.
 
 Besucher sehen bei jedem Fehler beider Anbieter den Kontakttext und einen Link
 zur Kontaktseite.
@@ -159,7 +173,7 @@ lassen. Gesprächsinhalte stehen nicht darin.
 
 ## Nachdenken vor der Antwort
 
-Dieser Abschnitt gilt für das Basismodell auf Bedrock, für den direkten Weg
+Dieser Abschnitt gilt für das Basismodell auf Bedrock, für Google Cloud
 siehe „Anbieter“.
 
 Schalter unter Werkzeuge → KI-Assistent: Aus, Normal (Standard), Gründlich.
@@ -305,11 +319,10 @@ Konfiguration. Keine Zugangsdaten ins Repo, PR, Testprotokoll oder Chat kopieren
 | Konstante | Voraussetzung |
 | --- | --- |
 | `HU_CHAT_MODE` | `preview`; Standard `off` |
-| `HU_CHAT_PROVIDER` | `bedrock` (Standard) oder `anthropic` |
-| `HU_ANTHROPIC_API_KEY` | nur für `anthropic`; Key aus der Claude Console |
-| `HU_ANTHROPIC_MODEL_ID` | optional; Standard `claude-sonnet-5-6` |
-| `HU_ANTHROPIC_EFFORT` | optional; `low`, `medium`, `high`, `xhigh` oder `max`, geht dem Schalter im Admin vor |
-| `HU_ANTHROPIC_PRICE_INPUT`, `_OUTPUT`, `_CACHE_WRITE`, `_CACHE_READ` | nur bei anderen Modellen als Sonnet 5.6, Opus 5.6 und Opus 5.5 Pflicht; USD je Million Tokens inklusive 10 % für `inference_geo: us` |
+| `HU_CHAT_PROVIDER` | `bedrock` (Standard) oder `google` |
+| `HU_GOOGLE_SERVICE_ACCOUNT` | nur für `google`; JSON-Schlüsseldatei des Dienstkontos, am einfachsten als base64 (`base64 -w0 datei.json`) |
+| `HU_GOOGLE_MODEL_ID` | optional; `claude-sonnet-5-6` (Standard) oder `claude-opus-5-5` |
+| `HU_GOOGLE_EFFORT` | optional; `low`, `medium`, `high`, `xhigh` oder `max`, geht dem Schalter im Admin vor |
 | `HU_BEDROCK_ACCESS_KEY_ID` | IAM-Benutzer `iris`, lokal auf Raidboxes hinterlegt |
 | `HU_BEDROCK_SECRET_ACCESS_KEY` | zugehöriger privater Schlüssel |
 | `HU_BEDROCK_REGION` | ausschließlich `eu-central-1` |
@@ -378,7 +391,7 @@ Kanon-Ersetzung. Das binäre Fixture ist **synthetisch**, unabhängig mit Python
 `struct`/`zlib` erstellt; ein echtes Bedrock-Recording ist nach dem Live-Box-
 Durchlauf zu ergänzen.
 
-- [Anthropic API-Versionen](https://platform.claude.com/docs/en/api/versioning), [Streaming](https://platform.claude.com/docs/en/build-with-claude/streaming), [Fehler](https://platform.claude.com/docs/en/api/errors), [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6), [Datenresidenz](https://platform.claude.com/docs/en/manage-claude/data-residency), [Preise](https://platform.claude.com/docs/en/about-claude/pricing)
+- [Claude auf Google Cloud](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Datenstandort](https://docs.cloud.google.com/gemini/platform/resources/data-residency), [Speicherung](https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention), [Anmeldung mit Dienstkonto](https://developers.google.com/identity/protocols/oauth2/service-account#httprest), [Claude-Streaming](https://platform.claude.com/docs/en/build-with-claude/streaming)
 - [AWS SigV4](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-create-signed-request.html)
 - [AWS botocore get-vanilla-Vektor](https://github.com/boto/botocore/blob/develop/tests/unit/auth/aws4_testsuite/get-vanilla/get-vanilla.authz), Blob `551c0271d4a5ebf8aff478f5286eb12701a41182`; Request-Blob `0f7a9bfae3680836a2746b5bf7a33a6fa2b93c34`.
 - [AWS Event-Stream-Spezifikation](https://smithy.io/2.0/aws/amazon-eventstream.html)

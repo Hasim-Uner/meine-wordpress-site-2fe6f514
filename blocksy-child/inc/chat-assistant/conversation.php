@@ -148,10 +148,10 @@ function hu_chat_thinking_settings( string $value ): array {
 
 const HU_CHAT_THINKING_OPTION = 'hu_chat_thinking_level';
 
-/** Stufen des Admin-Schalters. Direkt bei Anthropic lässt sich das Denken nicht abschalten. @return array<string, string> */
+/** Stufen des Admin-Schalters. Bei Google lässt sich das Denken nicht abschalten. @return array<string, string> */
 function hu_chat_thinking_levels( string $provider = 'bedrock' ): array {
 	return [
-		'off'        => 'anthropic' === $provider ? 'Kurz – so wenig nachdenken wie möglich, schnellste Antwort' : 'Aus – schnellste Antwort',
+		'off'        => 'google' === $provider ? 'Kurz – so wenig nachdenken wie möglich, schnellste Antwort' : 'Aus – schnellste Antwort',
 		'normal'     => 'Normal – kurz nachdenken (empfohlen)',
 		'gruendlich' => 'Gründlich – länger nachdenken, langsamer und teurer',
 	];
@@ -190,16 +190,16 @@ function hu_chat_max_tokens( array $thinking ): int {
 }
 
 /** Thinking settings of the configured model; the lead model has its own. */
-function hu_chat_base_thinking( array $config ): array {
-	if ( 'anthropic' !== ( $config['provider'] ?? 'bedrock' ) ) {
+function hu_chat_base_thinking( #[\SensitiveParameter] array $config ): array {
+	if ( 'google' !== ( $config['provider'] ?? 'bedrock' ) ) {
 		return hu_chat_thinking_settings( hu_chat_thinking_value() );
 	}
-	$fixed = hu_chat_anthropic_effort_fixed( $config );
-	return hu_chat_anthropic_thinking( '' !== $fixed ? $fixed : hu_chat_thinking_value() );
+	$fixed = hu_chat_google_effort_fixed( $config );
+	return hu_chat_google_thinking( '' !== $fixed ? $fixed : hu_chat_thinking_value() );
 }
 
 /** Anthropic Messages body with the cached system prompt and both tools. `$config` selects the request shape. */
-function hu_chat_conversation_body( array $messages, string $page, string $system, ?array $thinking = null, array $config = [] ): string {
+function hu_chat_conversation_body( array $messages, string $page, string $system, ?array $thinking = null, #[\SensitiveParameter] array $config = [] ): string {
 	$thinking = $thinking ?? hu_chat_base_thinking( $config );
 	$body     = [
 		'anthropic_version' => 'bedrock-2023-05-31',
@@ -211,9 +211,8 @@ function hu_chat_conversation_body( array $messages, string $page, string $syste
 		'tools'             => [ hu_chat_tool_definition(), hu_chat_booking_tool_definition() ],
 		'messages'          => $messages,
 	];
-	if ( 'anthropic' === ( $config['provider'] ?? 'bedrock' ) ) {
-		unset( $body['anthropic_version'] ); // A request header on the direct API.
-		$body = hu_chat_anthropic_body_base( $config['model'], $body['max_tokens'], $thinking ) + $body;
+	if ( 'google' === ( $config['provider'] ?? 'bedrock' ) ) {
+		$body = hu_chat_google_body_base( $body['max_tokens'], $thinking ) + $body;
 	}
 	foreach ( [ 'thinking', 'output_config' ] as $key ) {
 		if ( isset( $thinking[ $key ] ) ) {
@@ -339,7 +338,7 @@ function hu_chat_conversation_prepare( WP_REST_Request $request ) {
  *
  * @return array{config: array<string, mixed>, body: string, bytes: int, max_tokens: int}|null
  */
-function hu_chat_lead_job( array $config, array $messages, string $page, string $system ): ?array {
+function hu_chat_lead_job( #[\SensitiveParameter] array $config, array $messages, string $page, string $system ): ?array {
 	$lead = hu_chat_lead_config( $config );
 	if ( null === $lead ) {
 		return null;
@@ -388,8 +387,8 @@ function hu_chat_usage_summary( array $attempts ): array {
 
 /** Constant error category only; never the exception text or any message. */
 function hu_chat_conversation_log_failure( ?Throwable $error = null, string $provider = 'bedrock' ): void {
-	if ( 'anthropic' === $provider && null !== $error ) {
-		hu_chat_anthropic_record_failure( $error );
+	if ( 'google' === $provider && null !== $error ) {
+		hu_chat_google_record_failure( $error );
 	} else {
 		error_log( '[hu-chat] conversation_transport_failed' );
 	}
@@ -424,13 +423,13 @@ function hu_chat_conversation_emitter( HU_Chat_SSE_Writer $writer ): callable {
 }
 
 /** One answer into the open stream: done or error event, failure category, settlement. */
-function hu_chat_conversation_answer( array $job, array $config, HU_Chat_Client $client, ?HU_Chat_Bedrock_Client $lead, HU_Chat_SSE_Writer $writer ): void {
+function hu_chat_conversation_answer( array $job, #[\SensitiveParameter] array $config, HU_Chat_Client $client, ?HU_Chat_Bedrock_Client $lead, HU_Chat_SSE_Writer $writer ): void {
 	$emit = hu_chat_conversation_emitter( $writer );
 	try {
 		$model = hu_chat_conversation_run( $lead, $job['lead']['body'] ?? '', $client, $job['body'], $emit, [ $writer, 'tick' ] );
 		$used  = 'haupt' === $model ? $lead->attempts : $client->attempts;
-		if ( 'anthropic' === $config['provider'] ) {
-			hu_chat_anthropic_record_success();
+		if ( 'google' === $config['provider'] ) {
+			hu_chat_google_record_success();
 		}
 		$writer->emit( 'done', [ 'anbieter' => $config['provider'], 'modell' => $model, 'ablehnung' => (int) get_transient( HU_CHAT_LEAD_PAUSE ), 'tokens' => hu_chat_usage_summary( $used ) ] );
 	} catch ( Throwable $error ) {

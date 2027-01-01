@@ -8,49 +8,43 @@ if ( ! defined( 'ABSPATH' ) ) {
 const HU_CHAT_SPIKE_MAX_TOKENS = 200;
 const HU_CHAT_SPIKE_PROMPT     = 'Zähle langsam von 1 bis 30, jede Zahl in eine eigene Zeile.';
 
-/** Keeps processing in one third country, as the privacy page states. */
-const HU_CHAT_ANTHROPIC_GEO   = 'us';
-const HU_CHAT_ANTHROPIC_MODEL = 'claude-sonnet-5-6';
+const HU_CHAT_GOOGLE_MODEL = 'claude-sonnet-5-6';
 /**
- * USD je Million Tokens, Listenpreis mal 1,1 für inference_geo „us“. Andere
- * Modelle brauchen die HU_ANTHROPIC_PRICE_*-Konstanten. Quelle:
- * platform.claude.com/docs/en/about-claude/pricing, Stand 01.01.2027.
+ * Erlaubte Modelle, USD je Million Tokens: Listenpreis plus 10 % für den
+ * EU-Endpunkt, Stand 01.01.2027. Opus 5.6, Fable und Mythos bleiben draußen:
+ * Google speichert dort Eingaben und Antworten bis zu 30 Tage, das
+ * widerspräche der Datenschutzerklärung. Vor jedem neuen Modell beides prüfen.
  */
-const HU_CHAT_ANTHROPIC_PRICES = [
+const HU_CHAT_GOOGLE_PRICES = [
 	'claude-sonnet-5-6' => [ 'input' => '2.20', 'output' => '11', 'cache_write' => '2.75', 'cache_read' => '0.11' ],
-	'claude-opus-5-6'   => [ 'input' => '4.40', 'output' => '22', 'cache_write' => '5.50', 'cache_read' => '0.22' ],
 	'claude-opus-5-5'   => [ 'input' => '4.40', 'output' => '22', 'cache_write' => '5.50', 'cache_read' => '0.22' ],
 ];
-/** Gültige Werte für HU_ANTHROPIC_EFFORT mit den Tokens, die das Denken zusätzlich bekommt. */
-const HU_CHAT_ANTHROPIC_EFFORTS = [ 'low' => 2048, 'medium' => 4096, 'high' => 8192, 'xhigh' => 16000, 'max' => 16000 ];
+/** Gültige Werte für HU_GOOGLE_EFFORT mit den Tokens, die das Denken zusätzlich bekommt. */
+const HU_CHAT_GOOGLE_EFFORTS = [ 'low' => 2048, 'medium' => 4096, 'high' => 8192, 'xhigh' => 16000, 'max' => 16000 ];
 
-/** `anthropic` only when wp-config says exactly that; everything else is `bedrock`. */
+/** `google` only when wp-config says exactly that; everything else is `bedrock`. */
 function hu_chat_provider(): string {
-	return 'anthropic' === strtolower( trim( (string) nexus_get_mail_runtime_value( [ 'HU_CHAT_PROVIDER' ] ) ) ) ? 'anthropic' : 'bedrock';
+	return 'google' === strtolower( trim( (string) nexus_get_mail_runtime_value( [ 'HU_CHAT_PROVIDER' ] ) ) ) ? 'google' : 'bedrock';
 }
 
-/** Direct API: no AWS credentials and none of the Bedrock prices. @return array<string, mixed> */
-function hu_chat_anthropic_config(): array {
-	$model  = nexus_get_mail_runtime_value( [ 'HU_ANTHROPIC_MODEL_ID' ], HU_CHAT_ANTHROPIC_MODEL );
-	$config = [
-		'provider' => 'anthropic',
-		'mode'     => nexus_get_mail_runtime_value( [ 'HU_CHAT_MODE' ], 'off' ),
-		'api_key'  => nexus_get_mail_runtime_value( [ 'HU_ANTHROPIC_API_KEY' ] ),
-		'model'    => $model,
-		'effort'   => strtolower( trim( (string) nexus_get_mail_runtime_value( [ 'HU_ANTHROPIC_EFFORT' ] ) ) ),
-		'budget'   => nexus_get_mail_runtime_value( [ 'HU_CHAT_MONTHLY_BUDGET_USD' ], '20' ),
-		'prices'   => [],
+/** Google Cloud: no AWS credentials and none of the Bedrock prices. @return array<string, mixed> */
+function hu_chat_google_config(): array {
+	$model = nexus_get_mail_runtime_value( [ 'HU_GOOGLE_MODEL_ID' ], HU_CHAT_GOOGLE_MODEL );
+	return [
+		'provider'        => 'google',
+		'mode'            => nexus_get_mail_runtime_value( [ 'HU_CHAT_MODE' ], 'off' ),
+		'service_account' => nexus_get_mail_runtime_value( [ 'HU_GOOGLE_SERVICE_ACCOUNT' ] ),
+		'model'           => $model,
+		'effort'          => strtolower( trim( (string) nexus_get_mail_runtime_value( [ 'HU_GOOGLE_EFFORT' ] ) ) ),
+		'budget'          => nexus_get_mail_runtime_value( [ 'HU_CHAT_MONTHLY_BUDGET_USD' ], '20' ),
+		'prices'          => HU_CHAT_GOOGLE_PRICES[ $model ] ?? [],
 	];
-	foreach ( [ 'input', 'output', 'cache_write', 'cache_read' ] as $type ) {
-		$config['prices'][ $type ] = nexus_get_mail_runtime_value( [ 'HU_ANTHROPIC_PRICE_' . strtoupper( $type ) ], HU_CHAT_ANTHROPIC_PRICES[ $model ][ $type ] ?? '' );
-	}
-	return $config;
 }
 
 /** @return array<string, mixed> */
 function hu_chat_config() {
-	if ( 'anthropic' === hu_chat_provider() ) {
-		return hu_chat_anthropic_config();
+	if ( 'google' === hu_chat_provider() ) {
+		return hu_chat_google_config();
 	}
 	$config = [
 		'provider'   => 'bedrock',
@@ -69,19 +63,19 @@ function hu_chat_config() {
 }
 
 /** Validate configuration without echoing secrets or choosing an undocumented model. */
-function hu_chat_config_valid( array $config ): bool {
-	$direct = 'anthropic' === ( $config['provider'] ?? 'bedrock' );
-	if ( 'preview' !== $config['mode'] || ( ! $direct && 'eu-central-1' !== $config['region'] ) ) {
+function hu_chat_config_valid( #[\SensitiveParameter] array $config ): bool {
+	$google = 'google' === ( $config['provider'] ?? 'bedrock' );
+	if ( 'preview' !== $config['mode'] || ( ! $google && 'eu-central-1' !== $config['region'] ) ) {
 		return false;
 	}
-	if ( ! preg_match( $direct ? '/\Aclaude-[a-z0-9-]+\z/' : '/\Aeu\.anthropic\.[a-z0-9.:-]+\z/', $config['model'] ) ) {
+	if ( $google ) {
+		if ( ! isset( HU_CHAT_GOOGLE_PRICES[ $config['model'] ] ) || ! function_exists( 'openssl_sign' ) || null === hu_chat_google_credentials( $config['service_account'] ) ) {
+			return false;
+		}
+	} elseif ( ! preg_match( '/\Aeu\.anthropic\.[a-z0-9.:-]+\z/', $config['model'] ) ) {
 		return false;
 	}
-	// The direct request always uses adaptive thinking, which older models reject.
-	if ( $direct && hu_chat_model_uses_budget( $config['model'] ) ) {
-		return false;
-	}
-	foreach ( $direct ? [ 'api_key' ] : [ 'access_key', 'secret_key' ] as $key ) {
+	foreach ( $google ? [] : [ 'access_key', 'secret_key' ] as $key ) {
 		if ( '' === $config[ $key ] || preg_match( '/[\x00-\x20\x7f]/', $config[ $key ] ) ) {
 			return false;
 		}
@@ -98,7 +92,7 @@ function hu_chat_config_valid( array $config ): bool {
  * Public assistant: same checks as the probe, but `live` is accepted too.
  * `preview` limits the assistant to logged-in administrators.
  */
-function hu_chat_public_config_valid( array $config ): bool {
+function hu_chat_public_config_valid( #[\SensitiveParameter] array $config ): bool {
 	if ( ! in_array( $config['mode'] ?? '', [ 'preview', 'live' ], true ) ) {
 		return false;
 	}
@@ -132,9 +126,9 @@ function hu_chat_lead_day_key(): string {
 }
 
 /** Warum das Beratungsmodell gerade nicht antwortet; leer, wenn es antwortet. */
-function hu_chat_lead_block( array $config ): string {
-	// The lead model runs on Bedrock; with the direct API nothing is ever sent there.
-	if ( 'anthropic' === ( $config['provider'] ?? 'bedrock' ) ) {
+function hu_chat_lead_block( #[\SensitiveParameter] array $config ): string {
+	// The lead model runs on Bedrock; with Google nothing is ever sent there.
+	if ( 'google' === ( $config['provider'] ?? 'bedrock' ) ) {
 		return 'aus';
 	}
 	if ( '1' !== (string) get_option( HU_CHAT_LEAD_OPTION, '1' ) || HU_CHAT_LEAD_MODEL['model'] === $config['model'] ) {
@@ -155,7 +149,7 @@ function hu_chat_lead_block( array $config ): string {
 }
 
 /** Konfiguration des Beratungsmodells oder null, wenn das Basismodell antwortet. */
-function hu_chat_lead_config( array $config ): ?array {
+function hu_chat_lead_config( #[\SensitiveParameter] array $config ): ?array {
 	if ( '' !== hu_chat_lead_block( $config ) ) {
 		return null;
 	}

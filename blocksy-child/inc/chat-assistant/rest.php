@@ -37,14 +37,14 @@ function hu_chat_spike_payload_valid( string $body ): bool {
 	return null !== hu_chat_spike_variant( $body );
 }
 
-/** Output cap of the probe; direct requests always think and need room for it. */
-function hu_chat_spike_max_tokens( array $config ): int {
-	return HU_CHAT_SPIKE_MAX_TOKENS + ( 'anthropic' === ( $config['provider'] ?? 'bedrock' ) ? hu_chat_anthropic_thinking( 'low' )['extra_tokens'] : 0 );
+/** Output cap of the probe; requests to Google always think and need room for it. */
+function hu_chat_spike_max_tokens( #[\SensitiveParameter] array $config ): int {
+	return HU_CHAT_SPIKE_MAX_TOKENS + ( 'google' === ( $config['provider'] ?? 'bedrock' ) ? hu_chat_google_thinking( 'low' )['extra_tokens'] : 0 );
 }
 
-function hu_chat_spike_probe_body( array $config = [] ): string {
-	if ( 'anthropic' === ( $config['provider'] ?? 'bedrock' ) ) {
-		return wp_json_encode( hu_chat_anthropic_body_base( $config['model'], hu_chat_spike_max_tokens( $config ), hu_chat_anthropic_thinking( 'low' ) ) + [
+function hu_chat_spike_probe_body( #[\SensitiveParameter] array $config = [] ): string {
+	if ( 'google' === ( $config['provider'] ?? 'bedrock' ) ) {
+		return wp_json_encode( hu_chat_google_body_base( hu_chat_spike_max_tokens( $config ), hu_chat_google_thinking( 'low' ) ) + [
 			'messages' => [ [ 'role' => 'user', 'content' => HU_CHAT_SPIKE_PROMPT ] ],
 		], JSON_UNESCAPED_UNICODE );
 	}
@@ -100,8 +100,8 @@ add_action( 'rest_api_init', 'hu_chat_register_spike_route' );
 
 /** Only constant error categories enter logs/telemetry, never exception text. */
 function hu_chat_spike_log_failure( ?Throwable $error = null, string $provider = 'bedrock' ): void {
-	if ( 'anthropic' === $provider && null !== $error ) {
-		hu_chat_anthropic_record_failure( $error );
+	if ( 'google' === $provider && null !== $error ) {
+		hu_chat_google_record_failure( $error );
 	} else {
 		error_log( '[hu-chat] bedrock_transport_failed' );
 	}
@@ -134,8 +134,8 @@ function hu_chat_spike_serve( $served, $response, $request, $server ) {
 	try {
 		$emit( 'probe', [ 'stage' => 'ready', 'variant' => $variant, 'flush_pad' => $pad, 'flush_interval_ms' => HU_CHAT_FLUSH_INTERVAL_MS ] );
 		$transport = $client->invoke( hu_chat_spike_probe_body( $config ), $emit, [ $writer, 'tick' ] );
-		if ( 'anthropic' === $config['provider'] ) {
-			hu_chat_anthropic_record_success();
+		if ( 'google' === $config['provider'] ) {
+			hu_chat_google_record_success();
 		}
 		$emit( 'done', [ 'transport' => $transport ] );
 	} catch ( Throwable $error ) {
