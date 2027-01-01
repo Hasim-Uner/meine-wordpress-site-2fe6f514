@@ -21,6 +21,9 @@ while ( have_posts() ) :
 		? nexus_get_contact_url()
 		: home_url( '/kontakt/' );
 	$rights_url = '#rechte';
+	// KI-Abschnitt, Kurzübersicht und Stand folgen dem eingestellten Anbieter (HU_CHAT_PROVIDER).
+	$ki_direkt = function_exists( 'hu_chat_provider' ) && 'anthropic' === hu_chat_provider();
+	$stand     = max( strtotime( '2026-12-06 12:00 UTC' ), function_exists( 'hu_chat_provider_since' ) ? hu_chat_provider_since() : 0 );
 	?>
 	<div class="site-main privacy-page legal-page doku" data-track-section="privacy_page">
 		<div class="privacy-shell">
@@ -104,7 +107,7 @@ while ( have_posts() ) :
 						<li>keine Werbetracker; Seitenaufrufe nur cookielos gezählt (Koko Analytics)</li>
 						<li>keine automatischen Social-Media-Embeds</li>
 						<li>keine extern geladenen Webfonts von Google</li>
-						<li>KI-Assistent nur auf Ihren Wunsch, Verarbeitung in der EU</li>
+						<li>KI-Assistent nur auf Ihren Wunsch, Verarbeitung in <?php echo esc_html( $ki_direkt ? 'den USA' : 'der EU' ); ?></li>
 						<li>personenbezogene Daten nur bei aktiver Kontaktaufnahme</li>
 					</ul>
 
@@ -127,7 +130,7 @@ while ( have_posts() ) :
 						</div>
 						<div class="privacy-meta__item">
 							<span class="privacy-meta__label">Stand</span>
-							<span class="privacy-meta__value"><time datetime="2026-12-06">6. Dezember 2026</time></span>
+							<span class="privacy-meta__value"><time datetime="<?php echo esc_attr( wp_date( 'Y-m-d', $stand ) ); ?>"><?php echo esc_html( wp_date( 'j. F Y', $stand ) ); ?></time></span>
 						</div>
 					</div>
 				</aside>
@@ -402,6 +405,37 @@ while ( have_posts() ) :
 							Mengenzahlen ohne Bezug zu Ihrer Person.
 						</p>
 
+						<?php if ( $ki_direkt ) : ?>
+						<h3>Sprachmodell von Anthropic</h3>
+						<p>
+							Die Antworten erzeugt das Sprachmodell Claude. Dafür übermittelt unser Server
+							den Gesprächsverlauf und den Seitenpfad an die Programmierschnittstelle von
+							Anthropic. Ihre IP-Adresse übermitteln wir dabei nicht. Unser Vertragspartner
+							ist die Anthropic Ireland, Limited, 6th Floor, South Bank House, Barrow
+							Street, Dublin 4, D04 TR29, Irland. Sie ist für uns als Auftragsverarbeiter
+							nach Art. 28 DSGVO tätig und setzt
+							<a href="https://www.anthropic.com/subprocessors" target="_blank" rel="noopener noreferrer">weitere Dienstleister</a>
+							ein.
+						</p>
+						<p>
+							Ihre Eingaben und die Antworten werden in den USA verarbeitet und gespeichert.
+							Für Sicherheitsprüfungen, Support und Störungsbehebung kann Anthropic Daten
+							auch in anderen Ländern verarbeiten, in denen das Unternehmen tätig ist.
+							Grundlage der Übermittlung sind die Standardvertragsklauseln der
+							Europäischen Kommission (Art. 46 Abs. 2 lit. c DSGVO), die Teil der
+							<a href="https://www.anthropic.com/legal/data-processing-addendum" target="_blank" rel="noopener noreferrer">Vereinbarung zur Auftragsverarbeitung mit Anthropic</a>
+							sind.
+						</p>
+						<p>
+							Anthropic speichert Eingaben und Antworten nach eigenen Angaben in der Regel
+							rund 30 Tage und löscht sie danach automatisch. Stufen die Schutzsysteme von
+							Anthropic ein Gespräch als Verstoß gegen die Nutzungsrichtlinien ein, kann es
+							bis zu zwei Jahre gespeichert werden, die zugehörige Bewertung bis zu sieben
+							Jahre. Gesetzliche Pflichten können eine längere Speicherung verlangen. Zum
+							Training von Modellen werden
+							Eingaben und Antworten nach Angaben von Anthropic nicht verwendet.
+						</p>
+						<?php else : ?>
 						<h3>Sprachmodell über Amazon Bedrock</h3>
 						<p>
 							Die Antworten erzeugt ein Sprachmodell (Claude von Anthropic), das wir über
@@ -413,6 +447,7 @@ while ( have_posts() ) :
 							zum Training von Modellen verwendet und nicht an Anthropic weitergegeben. Die
 							Protokollierung der Modellaufrufe bei AWS ist abgeschaltet.
 						</p>
+						<?php endif; ?>
 						<p>
 							Bitte geben Sie im Chat keine Gesundheitsdaten, Zugangsdaten, Zahlungsdaten
 							oder vertraulichen Geschäftsinformationen ein.

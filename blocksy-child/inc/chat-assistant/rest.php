@@ -37,7 +37,17 @@ function hu_chat_spike_payload_valid( string $body ): bool {
 	return null !== hu_chat_spike_variant( $body );
 }
 
-function hu_chat_spike_probe_body(): string {
+/** Output cap of the probe; direct requests always think and need room for it. */
+function hu_chat_spike_max_tokens( array $config ): int {
+	return HU_CHAT_SPIKE_MAX_TOKENS + ( 'anthropic' === ( $config['provider'] ?? 'bedrock' ) ? hu_chat_anthropic_thinking( 'low' )['extra_tokens'] : 0 );
+}
+
+function hu_chat_spike_probe_body( array $config = [] ): string {
+	if ( 'anthropic' === ( $config['provider'] ?? 'bedrock' ) ) {
+		return wp_json_encode( hu_chat_anthropic_body_base( $config['model'], hu_chat_spike_max_tokens( $config ), hu_chat_anthropic_thinking( 'low' ) ) + [
+			'messages' => [ [ 'role' => 'user', 'content' => HU_CHAT_SPIKE_PROMPT ] ],
+		], JSON_UNESCAPED_UNICODE );
+	}
 	return wp_json_encode( [
 		'anthropic_version' => 'bedrock-2023-05-31',
 		'max_tokens' => HU_CHAT_SPIKE_MAX_TOKENS,
@@ -52,7 +62,7 @@ function hu_chat_spike_prepare( WP_REST_Request $request ) {
 		return $permission;
 	}
 	$config      = hu_chat_config();
-	$reservation = hu_chat_spike_reserve( $config );
+	$reservation = hu_chat_spike_reserve( $config, hu_chat_spike_max_tokens( $config ) );
 	if ( false === $reservation ) {
 		return new WP_Error( 'chat_budget', 'Das Chat-Budget ist ausgeschöpft. Kontakt: ' . hu_get_contact_email(), [ 'status' => 429 ] );
 	}
@@ -89,13 +99,17 @@ function hu_chat_register_spike_route(): void {
 add_action( 'rest_api_init', 'hu_chat_register_spike_route' );
 
 /** Only constant error categories enter logs/telemetry, never exception text. */
-function hu_chat_spike_log_failure(): void {
-	error_log( '[hu-chat] bedrock_transport_failed' );
+function hu_chat_spike_log_failure( ?Throwable $error = null, string $provider = 'bedrock' ): void {
+	if ( 'anthropic' === $provider && null !== $error ) {
+		hu_chat_anthropic_record_failure( $error );
+	} else {
+		error_log( '[hu-chat] bedrock_transport_failed' );
+	}
 	if ( function_exists( 'nexus_api_telemetry_append_log' ) ) {
 		nexus_api_telemetry_append_log( [
 			'timestamp' => current_time( 'timestamp' ),
 			'route' => '/nexus/v1/chat',
-			'error_code' => 'bedrock_transport_failed',
+			'error_code' => $provider . '_transport_failed',
 			'http_status' => 502,
 			'payload_keys' => [],
 		] );
@@ -116,13 +130,16 @@ function hu_chat_spike_serve( $served, $response, $request, $server ) {
 	$pad    = 'padded' === $variant ? hu_chat_flush_pad() : 0;
 	$writer = new HU_Chat_SSE_Writer( $pad );
 	$emit   = [ $writer, 'emit' ];
-	$client = new HU_Chat_Bedrock_Client( $config );
+	$client = hu_chat_client( $config );
 	try {
 		$emit( 'probe', [ 'stage' => 'ready', 'variant' => $variant, 'flush_pad' => $pad, 'flush_interval_ms' => HU_CHAT_FLUSH_INTERVAL_MS ] );
-		$transport = $client->invoke( hu_chat_spike_probe_body(), $emit, [ $writer, 'tick' ] );
+		$transport = $client->invoke( hu_chat_spike_probe_body( $config ), $emit, [ $writer, 'tick' ] );
+		if ( 'anthropic' === $config['provider'] ) {
+			hu_chat_anthropic_record_success();
+		}
 		$emit( 'done', [ 'transport' => $transport ] );
 	} catch ( Throwable $error ) {
-		hu_chat_spike_log_failure();
+		hu_chat_spike_log_failure( $error, $config['provider'] );
 		$emit( 'error', [ 'text' => 'Der Chat ist gerade nicht erreichbar. Schreiben Sie bitte an ' . hu_get_contact_email() . '.' ] );
 	} finally {
 		$writer->finish();

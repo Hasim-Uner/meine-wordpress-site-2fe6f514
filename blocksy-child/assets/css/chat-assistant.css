@@ -339,7 +339,7 @@
 .hu-chat__text > :last-child { margin-bottom: 0; }
 .hu-chat__text p, .hu-chat__text ul, .hu-chat__text ol { margin: 0 0 .6em; }
 .hu-chat__text ul, .hu-chat__text ol { padding-left: 1.2em; }
-.hu-chat__text a, .hu-chat__card a { color: var(--tinte); text-decoration: underline; text-decoration-color: var(--stempel); text-underline-offset: 3px; }
+.hu-chat__text a, .hu-chat__card a, .hu-chat__status a { color: var(--tinte); text-decoration: underline; text-decoration-color: var(--stempel); text-underline-offset: 3px; }
 .hu-chat__text strong { font-weight: 650; color: var(--tinte); }
 .hu-chat__bar .hu-chat__cta {
 	box-sizing: border-box;

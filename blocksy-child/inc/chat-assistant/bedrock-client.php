@@ -4,11 +4,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** What the conversation needs from a provider. */
+abstract class HU_Chat_Client {
+	/** Each started request has an accounting slot, null if billing is uncertain. @var array<int, array<string, int>|null> */
+	public array $attempts = [];
+
+	abstract public function invoke( string $body, callable $emit, ?callable $tick = null ): string;
+}
+
 final class HU_Chat_Anthropic_Stream {
 	/** @var array<string, int> */
 	public array $usage = [];
 	public bool $complete = false;
 	public bool $visible = false;
+	public ?string $stop_reason = null;
 	private bool $usage_complete = false;
 	/** Tool-use blocks in progress, keyed by content index. @var array<int, array{name: string, json: string}> */
 	private array $tools = [];
@@ -40,7 +49,10 @@ final class HU_Chat_Anthropic_Stream {
 			}
 		} elseif ( 'message_delta' === $type ) {
 			$this->usage          = array_merge( $this->usage, $event['usage'] ?? [] );
-			$this->usage_complete = isset( $event['usage']['output_tokens'] );
+			$this->usage_complete = $this->usage_complete || isset( $event['usage']['output_tokens'] );
+			if ( is_string( $event['delta']['stop_reason'] ?? null ) ) {
+				$this->stop_reason = $event['delta']['stop_reason'];
+			}
 		} elseif ( 'content_block_delta' === $type && 'text_delta' === ( $event['delta']['type'] ?? '' ) ) {
 			$text = $event['delta']['text'] ?? '';
 			if ( is_string( $text ) && '' !== $text ) {
@@ -56,13 +68,11 @@ final class HU_Chat_Anthropic_Stream {
 /** AWS answered with a 4xx status: nothing was generated, nothing is billed. */
 final class HU_Chat_Bedrock_Rejected extends RuntimeException {}
 
-final class HU_Chat_Bedrock_Client {
+final class HU_Chat_Bedrock_Client extends HU_Chat_Client {
 	/** @var array<string, mixed> */
 	private array $config;
 	/** Internal transport seam for network-free tests; never read from runtime config. @var callable|null */
 	private $transport;
-	/** Each started request has an accounting slot, null if billing is uncertain. @var array<int, array<string, int>|null> */
-	public array $attempts = [];
 
 	public function __construct( array $config, ?callable $transport = null ) {
 		$this->config = $config;

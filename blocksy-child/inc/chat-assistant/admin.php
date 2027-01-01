@@ -61,6 +61,7 @@ function hu_chat_admin_page(): void {
 		return;
 	}
 	$config = hu_chat_config();
+	$direct = 'anthropic' === $config['provider'];
 	$meta   = get_option( HU_CHAT_KNOWLEDGE_META, [] );
 	$cost   = (int) get_option( 'hu_chat_cost_' . gmdate( 'Ym' ), 0 ) / 1000000;
 	$built  = isset( $_GET['built'] ) ? sanitize_key( wp_unslash( $_GET['built'] ) ) : '';
@@ -81,6 +82,14 @@ function hu_chat_admin_page(): void {
 		<table class="widefat striped" style="max-width:760px">
 			<tbody>
 				<tr><th>Modus</th><td><?php echo esc_html( 'live' === $config['mode'] ? 'live (alle Besucher)' : 'preview (nur eingeloggte Admins)' ); ?></td></tr>
+				<tr><th>Anbieter</th><td>
+					<?php echo esc_html( $direct ? 'Anthropic direkt' : 'AWS Bedrock Frankfurt' ); ?>
+					<?php $hu_rejection = $direct ? get_transient( HU_CHAT_ANTHROPIC_REJECTION ) : false; ?>
+					<?php if ( is_array( $hu_rejection ) ) : ?>
+						<br><strong><?php echo esc_html( sprintf( 'Letzte Anfrage am %s abgelehnt: %s', wp_date( 'd.m.Y H:i', (int) $hu_rejection['time'] ), hu_chat_anthropic_rejection_text( (int) $hu_rejection['status'] ) ) ); ?></strong>
+					<?php endif; ?>
+				</td></tr>
+				<?php if ( ! $direct ) : ?>
 				<tr><th>Beratungsmodell</th><td>
 					<?php $hu_lead_on = '1' === (string) get_option( HU_CHAT_LEAD_OPTION, '1' ); ?>
 					<?php $hu_lead_block = hu_chat_lead_block( $config ); ?>
@@ -92,17 +101,19 @@ function hu_chat_admin_page(): void {
 					</form>
 					<p class="description"><?php echo esc_html( '' === $hu_lead_block ? 'Aktiv.' : 'Zurzeit antwortet das Basismodell: ' . $hu_lead_block . '.' ); ?></p>
 				</td></tr>
-				<tr><th>Basismodell</th><td><code><?php echo esc_html( $config['model'] ); ?></code></td></tr>
-				<tr><th>Nachdenken (Basismodell)</th><td>
-					<?php $hu_thinking_config = (string) nexus_get_mail_runtime_value( [ 'HU_CHAT_THINKING' ] ); ?>
+				<?php endif; ?>
+				<tr><th><?php echo esc_html( $direct ? 'Modell' : 'Basismodell' ); ?></th><td><code><?php echo esc_html( $config['model'] ); ?></code></td></tr>
+				<tr><th><?php echo esc_html( $direct ? 'Nachdenken' : 'Nachdenken (Basismodell)' ); ?></th><td>
+					<?php $hu_thinking_config = $direct ? hu_chat_anthropic_effort_fixed( $config ) : ''; ?>
+					<?php $hu_thinking_config = '' !== $hu_thinking_config ? $hu_thinking_config : (string) nexus_get_mail_runtime_value( [ 'HU_CHAT_THINKING' ] ); ?>
 					<?php if ( '' !== trim( $hu_thinking_config ) ) : ?>
-						Fest aus <code>wp-config.php</code>: <code><?php echo esc_html( $hu_thinking_config ); ?></code>
+						Fest aus <code>wp-config.php</code>: <code><?php echo esc_html( $hu_thinking_config ); ?></code><?php echo esc_html( $direct ? ' (wirkt als Effort „' . hu_chat_anthropic_thinking( $hu_thinking_config )['output_config']['effort'] . '“)' : '' ); ?>
 					<?php else : ?>
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
 							<input type="hidden" name="action" value="hu_chat_thinking">
 							<?php wp_nonce_field( 'hu_chat_thinking' ); ?>
 							<select name="hu_chat_thinking">
-								<?php foreach ( hu_chat_thinking_levels() as $hu_level => $hu_label ) : ?>
+								<?php foreach ( hu_chat_thinking_levels( $config['provider'] ) as $hu_level => $hu_label ) : ?>
 									<option value="<?php echo esc_attr( $hu_level ); ?>" <?php selected( (string) get_option( HU_CHAT_THINKING_OPTION, 'normal' ), $hu_level ); ?>><?php echo esc_html( $hu_label ); ?></option>
 								<?php endforeach; ?>
 							</select>

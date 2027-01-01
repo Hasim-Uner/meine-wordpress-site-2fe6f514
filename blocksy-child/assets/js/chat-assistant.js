@@ -688,6 +688,12 @@ class Chat {
 		this.input.focus({ preventScroll: true });
 	}
 
+	/** Every failure offers a way on that works without the assistant. */
+	showError(text) {
+		this.errorStatus.replaceChildren(`${text} `, el('a', { href: this.cfg.kontakt || '/kontakt/', text: 'Zur Kontaktseite' }));
+		this.errorStatus.hidden = false;
+	}
+
 	setBusy(busy) {
 		this.busy = busy;
 		this.send.disabled = busy;
@@ -708,8 +714,7 @@ class Chat {
 		if (!text) return;
 		const turns = this.state.messages.filter((m) => m.role === 'user').length;
 		if (turns >= MAX_USER_TURNS) {
-			this.errorStatus.textContent = `Dieses Gespräch ist lang geworden. Bitte beginnen Sie ein neues Gespräch oder schreiben Sie direkt an ${this.cfg.contact}.`;
-			this.errorStatus.hidden = false;
+			this.showError(`Dieses Gespräch ist lang geworden. Bitte beginnen Sie ein neues Gespräch oder schreiben Sie direkt an ${this.cfg.contact}.`);
 			return;
 		}
 		this.input.value = '';
@@ -740,6 +745,8 @@ class Chat {
 		let card = null;
 		let termin = null;
 		let failed = '';
+		let finished = false;
+		const unreachable = `Der Assistent ist gerade nicht erreichbar. Schreiben Sie bitte an ${this.cfg.contact}.`;
 		this.controller = new AbortController();
 		try {
 			const headers = { 'Content-Type': 'application/json', Accept: 'text/event-stream' };
@@ -760,7 +767,7 @@ class Chat {
 				} catch (error) {
 					/* non-JSON error */
 				}
-				throw new Error(message || `Der Assistent ist gerade nicht erreichbar. Schreiben Sie bitte an ${this.cfg.contact}.`);
+				throw new Error(message || unreachable);
 			}
 			for await (const { event, data } of readEvents(response)) {
 				if (event === 'text' && typeof data.text === 'string') {
@@ -772,11 +779,16 @@ class Chat {
 				} else if (event === 'tool' && data.name === 'termin_anbieten' && data.input) {
 					termin = data.input;
 				} else if (event === 'error') {
-					failed = data.text || 'Der Assistent ist gerade nicht erreichbar.';
+					failed = data.text || unreachable;
+				} else if (event === 'done') {
+					finished = true;
 				}
 			}
+			// A server or proxy that dies closes the stream without a word.
+			if (!finished && !failed) failed = unreachable;
 		} catch (error) {
-			failed = error.message || 'Der Assistent ist gerade nicht erreichbar.';
+			// Browsers report a lost connection as a TypeError with an untranslated message.
+			failed = (error instanceof TypeError ? '' : error.message) || unreachable;
 		}
 		body.parentElement.classList.remove('is-typing');
 		const interrupted = this.interrupt;
@@ -787,8 +799,7 @@ class Chat {
 			answer = '';
 		}
 		if (failed && !answer && !card && !termin) {
-			this.errorStatus.textContent = failed;
-			this.errorStatus.hidden = false;
+			this.showError(failed);
 			exchange.node.remove();
 			exchange.stop.remove();
 			this.exchanges.pop();
@@ -806,6 +817,8 @@ class Chat {
 			} else {
 				body.parentElement.remove();
 			}
+			// A cut-off answer stays readable; the visitor still learns that it is incomplete.
+			if (failed && !interrupted && !card && !termin) this.showError(failed);
 			if (card || termin) {
 				const message = card ? { role: 'assistant', card, cardDone: false } : { role: 'assistant', termin, cardDone: false };
 				this.state.messages.push(message);
