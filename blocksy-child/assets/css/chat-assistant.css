@@ -1,6 +1,6 @@
 /* ARGOS: nicht modales Band am unteren Rand, das Gespraech faehrt darin auf
-   einer waagerechten Linie bis zum Termin. Gelb tragen nur Gesicht,
-   zurueckgelegte Linie, ihr Ende und der Hauptknopf einer Karte.
+   einer waagerechten Linie bis zum Termin. Die Linie erscheint erst mit
+   der ersten Frage oder Buchung.
    Neutrales Schwarz kommt aus system.css (.tafel--chat).
    Vor dem Klick bleibt nur das runde Symbol sichtbar.
    Das Band ist selbst fixiert: Der Behaelter .hu-chat behaelt seinen Platz in
@@ -8,7 +8,6 @@
 .hu-chat__bar {
 	--band-luecke: 1.5rem;
 	--gesicht: 52px;
-	--ring: 18px;
 	--band-rand: max(1rem, 4vw, (100% - 1240px) / 2);
 	position: fixed;
 	right: 0;
@@ -37,16 +36,41 @@
 @keyframes hu-chat-bar-in { from { transform: translateY(100%); } }
 
 /* ── Begruessung und Frage ─────────────────────────────────── */
+.hu-chat__bar:not(.is-talking) { --band-luecke: 1.25rem; container-type: inline-size; }
+.hu-chat__bar:not(.is-talking) .hu-chat__line {
+	grid-template-columns: var(--gesicht) minmax(0, 1fr) auto auto;
+	align-items: center;
+}
+.hu-chat__bar:not(.is-talking) .hu-chat__rail { grid-area: 1 / 1 / 3; }
+.hu-chat__bar:not(.is-talking) .hu-chat__rail::before,
+.hu-chat__bar:not(.is-talking) .hu-chat__run { display: none; }
+.hu-chat__bar:not(.is-talking) .hu-chat__end { grid-area: 1 / 3 / 3; margin-top: 0; }
+.hu-chat__bar:not(.is-talking) .hu-chat__close { grid-area: 1 / 4 / 3; margin: 0 0 0 var(--s1); background: var(--zone); }
+.hu-chat__bar:not(.is-talking) .hu-chat__close:hover { background: var(--zone2); }
+.hu-chat__line .hu-chat__name {
+	grid-area: 1 / 2;
+	margin-inline: var(--s2);
+	font-size: .875rem;
+	font-weight: 500;
+	color: var(--grau);
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+.hu-chat__line .hu-chat__name strong { color: var(--tinte); font-weight: 650; }
+.hu-chat__line .hu-chat__name strong::after { content: " ·"; color: var(--matt); }
+.hu-chat__meta .hu-chat__name::after { content: " · "; }
 .hu-chat__greet {
-	margin: 0;
-	padding-right: 56px;
+	grid-area: 2 / 2;
+	margin: 0 var(--s2);
+	padding: 0;
 	font-family: var(--serif-display);
-	font-size: clamp(1.75rem, 3.4vw, 3.125rem);
-	font-weight: 400;
-	line-height: 1.08;
+	font-size: clamp(1.75rem, 3vw, 2.5rem);
+	font-weight: 500;
+	line-height: 1.12;
 	letter-spacing: -.03em;
 	color: var(--tinte);
 	overflow-wrap: anywhere;
+	text-wrap: balance;
 }
 /* Lange Fragen sind nur optisch gekuerzt, der Text bleibt vollstaendig im Dokument. */
 .hu-chat__said {
@@ -64,7 +88,7 @@
 .hu-chat__said:empty { display: none; }
 .is-tight .hu-chat__said { -webkit-line-clamp: 1; }
 
-/* ── Strecke: Gesicht, Halte, Einstiege, Ende ──────────────── */
+/* ── Strecke: Gesicht, Halte, Ende ──────────────── */
 .hu-chat__line { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: start; }
 .hu-chat__rail { position: relative; grid-area: 1 / 1; height: var(--gesicht); }
 .hu-chat__rail::before, .hu-chat__run {
@@ -148,7 +172,7 @@
 .hu-chat .hu-chat__end:is(.is-quiet, .is-done):hover { border-color: var(--grau); }
 .hu-chat__end.is-done svg { color: var(--stempel); }
 .is-narrow .hu-chat__end { padding: 0 12px; }
-.is-narrow .hu-chat__end span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.is-narrow .hu-chat__end > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .hu-chat__close {
 	appearance: none;
 	grid-area: 1 / 3;
@@ -167,53 +191,49 @@
 	transition: color var(--t-mikro) ease, background var(--t-mikro) ease;
 }
 .hu-chat__close:hover { color: var(--tinte); background: var(--zone2); }
-.hu-chat__bar:not(.is-talking) .hu-chat__close { position: absolute; top: 1.5rem; right: max(var(--band-rand), env(safe-area-inset-right)); margin: 0 -11px 0 0; }
 
-/* Einstiege: drei Stationen, die auf der Linie liegen. */
+/* Einstiege: eigenstaendige Fragen, keine Halte im Verlauf. */
 .hu-chat__chips {
-	grid-area: 1 / 1;
 	display: grid;
 	grid-auto-flow: column;
 	grid-auto-columns: minmax(0, 1fr);
-	margin-left: calc(var(--gesicht) + 40px);
+	gap: var(--s1);
 }
-.is-talking .hu-chat__chips { display: none; }
-.hu-chat__chip {
+.is-talking .hu-chat__chips, .hu-chat__chips:empty { display: none; }
+.hu-chat .hu-chat__chip {
 	appearance: none;
 	box-sizing: border-box;
-	position: relative;
-	/* Knoepfe zentrieren ihren Text senkrecht, Links nicht: beide oben beginnen. */
 	display: flex;
-	align-items: flex-start;
-	padding: calc(var(--gesicht) + 2px) 28px var(--s0) 0;
-	border: 0;
+	align-items: center;
+	gap: var(--s1);
+	min-width: 0;
+	min-height: 76px;
+	padding: var(--s2);
+	border: 1px solid var(--haar);
 	border-radius: var(--r0);
-	background: transparent;
+	background: var(--zone);
 	color: var(--tinte);
-	font-family: var(--serif-display);
-	font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+	font-family: var(--serif);
+	font-size: clamp(1rem, 1.35vw, 1.1875rem);
 	font-weight: 500;
-	line-height: 1.25;
+	line-height: 1.3;
 	text-align: left;
 	text-decoration: none;
-	overflow-wrap: break-word;
+	overflow-wrap: anywhere;
 	cursor: pointer;
-}
-.hu-chat__chip::before {
-	content: "";
-	position: absolute;
-	top: calc((var(--gesicht) - var(--ring)) / 2);
-	left: 0;
-	box-sizing: border-box;
-	width: var(--ring);
-	height: var(--ring);
-	border: 2px solid var(--matt);
-	border-radius: 50%;
-	background: var(--papier);
 	transition: background var(--t-mikro) ease, border-color var(--t-mikro) ease;
 }
-.hu-chat__chip:is(:hover, :focus-visible) { color: var(--tinte); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.hu-chat__chip:is(:hover, :focus-visible)::before { border-color: var(--tinte); background: var(--tinte); }
+.hu-chat__chip svg { flex: none; color: var(--stempel); }
+.hu-chat__chip svg:last-child {
+	margin-left: auto;
+	color: var(--matt);
+	transition: translate var(--t-norm) var(--ease-aus), color var(--t-mikro) ease;
+}
+.hu-chat .hu-chat__chip:is(:hover, :focus-visible) {
+	border-color: var(--stempel);
+	background: var(--zone2);
+}
+.hu-chat__chip:is(:hover, :focus-visible) svg:last-child { translate: 3px 0; color: var(--stempel); }
 
 /* ── Eingabe und Fusszeile ─────────────────────────────────── */
 .hu-chat__form {
@@ -222,12 +242,12 @@
 	gap: var(--s0);
 	margin: 0;
 	padding: 5px 5px 5px 20px;
-	border: 1px solid transparent;
+	border: 1px solid var(--haar);
 	border-radius: var(--r1);
 	background: var(--zone);
 	transition: border-color var(--t-mikro) ease;
 }
-.hu-chat__form:hover { border-color: var(--haar); }
+.hu-chat__form:hover { border-color: var(--matt); }
 .hu-chat__form:focus-within { border-color: var(--matt); }
 .hu-chat .hu-chat__input {
 	box-sizing: border-box;
@@ -252,7 +272,7 @@
 }
 /* Der Rahmen der Zeile zeigt den Fokus; ein zweiter im Feld waere doppelt. */
 .hu-chat .hu-chat__input:is(:focus, :focus-visible) { outline: 0; border: 0; box-shadow: none; }
-.hu-chat__input::placeholder { color: var(--matt); }
+.hu-chat__input::placeholder { color: var(--matt); opacity: 1; }
 /* Leise, bis es etwas zu senden gibt. */
 .hu-chat__send {
 	appearance: none;
@@ -519,12 +539,15 @@
 /* ── Handy ─────────────────────────────────────────────────── */
 @media (max-width: 767px) {
 	.hu-chat__bar { --band-luecke: 1rem; --gesicht: 44px; padding-top: 1.25rem; }
-	.hu-chat__bar:not(.is-talking) .hu-chat__close { top: .875rem; }
 	.hu-chat .hu-chat__end { padding: 0 14px 0 12px; font-size: .875rem; }
-	/* Die Einstiege stehen als ruhige Zeilen unter der Strecke. */
-	.hu-chat__chips { grid-area: 2 / 1 / auto / -1; grid-auto-flow: row; margin: var(--s1) 0 0; }
-	.hu-chat__chip { align-items: center; min-height: 46px; padding: var(--s0) 0 var(--s0) calc(var(--ring) + 14px); font-size: 1.0625rem; }
-	.hu-chat__chip::before { top: calc(50% - var(--ring) / 2); left: 2px; }
+	.hu-chat__bar:not(.is-talking) { --band-luecke: .875rem; padding-top: 1rem; }
+	.hu-chat__bar:not(.is-talking) :is(.hu-chat__rail, .hu-chat__close, .hu-chat__end) { grid-row: 1; }
+	.hu-chat__bar:not(.is-talking) .hu-chat__close { margin-left: var(--s0); }
+	.hu-chat__line .hu-chat__name { margin-inline: var(--s0); padding-left: var(--s0); font-size: .8125rem; }
+	.hu-chat__line .hu-chat__name strong { display: block; font-size: .9375rem; }
+	.hu-chat__line .hu-chat__name strong::after { content: none; }
+	.hu-chat__greet { grid-column: 1 / -1; margin: .875rem 0 0; font-size: 1.625rem; }
+	.hu-chat__form { padding-left: .875rem; }
 	.hu-chat__days { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 5rem), 1fr)); }
 	.hu-chat__times { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 5rem), 1fr)); }
 	.hu-chat .hu-chat__pick { min-width: 0; padding-inline: 2px; font-size: .8125rem; white-space: nowrap; }
@@ -534,6 +557,27 @@
 	.hu-chat__card > .hu-chat__field--wide { grid-column: auto; }
 }
 
+/* Auch bei grosser Schrift brauchen die Themen Platz. */
+@container (max-width: 36rem) {
+	.hu-chat__chips { grid-auto-flow: row; gap: var(--s0); }
+	.hu-chat .hu-chat__chip { min-height: 48px; padding: .5rem .75rem; font-size: 1rem; }
+	.hu-chat__chip svg:first-child { width: 21px; height: 21px; }
+}
+/* Bei wenig Platz bleibt der vollstaendige Aktionsname vorlesbar. */
+@container (max-width: 21rem) {
+	.hu-chat__end span span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.hu-chat .hu-chat__end { padding-inline: 10px; }
+	.hu-chat .hu-chat__chip { gap: var(--s0); padding-inline: .5rem; }
+}
+@container (max-width: 17rem) {
+	.hu-chat__bar:not(.is-talking) .hu-chat__line { grid-template-columns: minmax(0, 1fr) auto auto; }
+	.hu-chat__bar:not(.is-talking) .hu-chat__rail { display: none; }
+	.hu-chat__line .hu-chat__name { grid-column: 1; margin: 0; padding: 0; }
+	.hu-chat__bar:not(.is-talking) .hu-chat__end { grid-column: 2; min-width: 44px; justify-content: center; }
+	.hu-chat__bar:not(.is-talking) .hu-chat__close { grid-column: 3; }
+	.hu-chat__end > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+.hu-chat__bar.is-tight:not(.is-talking) { --band-luecke: .5rem; padding-top: .5rem; }
 @media (prefers-reduced-motion: reduce) {
 	.hu-chat__bar, .hu-chat__bar *, .hu-chat__bar ::before, .hu-chat__bar ::after { animation: none !important; transition: none !important; }
 }

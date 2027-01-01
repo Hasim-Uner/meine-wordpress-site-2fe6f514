@@ -40,20 +40,23 @@ Alle übrigen Konstanten und Prüfungen gelten unverändert (Abschnitt
   Nur der Antwortbereich scrollt; Strecke, Eingabe und Metazeile bleiben
   stehen. Fixiert ist das Band, nicht `.hu-chat`: An dessen Platz misst der
   Knopf seine freie Fläche.
-- **Identität:** „Argos, KI-Assistent“ steht in jedem Zustand in der Kleinzeile
-  neben dem Hinweis auf sensible Daten und dem Datenschutzlink. Im Systemprompt
+- **Identität:** Name und KI-Hinweis stehen beim Öffnen neben dem Gesicht
+  und im Gespräch in der Kleinzeile unter der Eingabe. Im Systemprompt
   heißt der Assistent Argos. Keine fingierten Online-/Nachrichten-Signale.
-- **Gelb** tragen nur Gesicht, zurückgelegte Linie, ihr Ende und der Hauptknopf
-  einer Karte. Vorschläge, Tage und Zeiten sind neutral, Gewähltes ist hell
+- **Gelb** kennzeichnet das Gesicht, die Themensymbole, die zurückgelegte
+  Linie, den Terminknopf und den Hauptknopf einer Karte. Antwortvorschläge,
+  Tage und Zeiten sind neutral, Gewähltes ist hell
   gefüllt und fett. Solange eine Karte offen ist, tritt das Ende der Linie
   zurück, damit nur ein gefüllter Knopf führt.
 - **Begrüßung und Einstiege** (`hu_chat_intro()`): Frage und Situationen in den
   Worten des Besuchers, je Seitenfamilie (Standard, Energie, Tracking, Werbung,
   Wartung/Übernahme, Shop, neue Website, Kontakt, White-Label in der ihr-Form).
   Das Band zeigt höchstens drei (`hu_chat_entries()`), auf Energieseiten die
-  ersten zwei und den Marktcheck. Breit liegen sie auf der Linie, auf dem Handy
-  als Zeilen darunter; nichts muss gewischt werden.
-- **Strecke:** Im Gespräch ist immer ein Wechsel aus Frage und Antwort sichtbar,
+  ersten zwei und den Marktcheck. Jeder Einstieg ist eine eigene
+  Schaltfläche mit Pfeil. Die Standardthemen tragen zusätzlich ein Symbol.
+  Auf dem Handy stehen sie untereinander. Die Terminwahl steht in der Kopfzeile.
+- **Strecke:** Die Linie erscheint erst mit der ersten Frage oder Karte.
+  Im Gespräch ist immer ein Wechsel aus Frage und Antwort sichtbar,
   das Gesicht des Knopfs steht auf seinem Halt. Frühere Halte zeigen ihren
   Wechsel wieder, „Weiter im Gespräch“ führt zum neuesten zurück. Passen nicht
   alle Halte mit 48 px Abstand, bleibt ein Ausschnitt um den gezeigten
@@ -67,7 +70,7 @@ Alle übrigen Konstanten und Prüfungen gelten unverändert (Abschnitt
   nicht mit Code- oder Fettzeichen) und fehlt
   im mitgesendeten Verlauf.
 - **Touch:** Beim Öffnen und nach einem Tipp bleibt die Bildschirmtastatur zu.
-- KI-Hinweis und Datenschutz-Link (`/datenschutz/#ki-chat`) stehen dauerhaft
+- Datenhinweis und Datenschutz-Link (`/datenschutz/#ki-chat`) stehen dauerhaft
   unter dem Eingabefeld. Fehlgeschlagene Anfragen erscheinen als sichtbare
   Statusmeldung und lassen die Eingabe für einen erneuten Versuch stehen.
 - Einklappen während einer Antwort bleibt erhalten; eine verspätete Antwort

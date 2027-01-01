@@ -123,9 +123,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 1024
     const panel = page.locator('#hu-chat-bar');
     await expect(panel).toBeVisible();
     await expect(panel).toHaveAccessibleName('ARGOS · KI-Projektassistent');
-    await expect(page.locator('.hu-chat__name')).toHaveText('Argos, KI-Assistent');
+    await expect(page.locator('.hu-chat__line .hu-chat__name')).toHaveText('Argos KI-Assistent');
     await expect(page.getByRole('button', { name: 'Termin wählen' })).toBeInViewport({ ratio: 1 });
-    await expect(page.locator('.hu-chat__meta')).toContainText('KI-Assistent');
+    await expect(page.locator('.hu-chat__meta a')).toHaveAttribute('href', /datenschutz\/#ki-chat/);
     await expect(panel).toHaveCSS('background-color', 'rgb(8, 8, 8)');
     await expect(page.getByRole('heading', { name: 'Wo hakt es gerade?' })).toBeVisible();
     await expect(page.getByRole('textbox', { name: 'Frage an Argos' })).toBeFocused();
@@ -151,7 +151,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 1024
     await launcher.press('Enter');
     await expect(panel).toBeVisible();
     await expect(page.locator('.hu-chat__msg--assistant')).toContainText('Was soll Ihre Website leisten?');
-    await expect(page.locator('.hu-chat__name')).toBeVisible();
+    await expect(page.locator('.hu-chat__meta .hu-chat__name')).toContainText('KI-Assistent');
   });
 }
 
@@ -276,7 +276,7 @@ const reply = text => `event: text\ndata: ${JSON.stringify({ text })}\n\n`;
 test('suggested replies become buttons, never visible text, and send the tapped answer', async ({ page }) => {
   await setup(page, { body: reply('Geht es um einen Neubau?\nAntwor') + reply('ten: Neubau | Relaunch') });
   await page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ }).click();
-  await page.getByRole('button', { name: 'Es kommen zu wenige Anfragen' }).click();
+  await page.getByRole('button', { name: 'Zu wenige Anfragen' }).click();
   const answers = page.getByRole('group', { name: 'Antwortvorschläge' });
   await expect(answers.getByRole('button')).toHaveText(['Neubau', 'Relaunch']);
   await expect(page.locator('.hu-chat__msg--assistant')).toHaveText('Geht es um einen Neubau?');
@@ -292,7 +292,7 @@ for (const line of ['`Antworten: Neubau | Relaunch`', '**Antworten:** Neubau | R
   test(`suggested replies survive markup: ${line}`, async ({ page }) => {
     await setup(page, { body: reply('Geht es um einen Neubau?\n\n') + reply(line) });
     await page.getByRole('button', { name: /Argos fragen, KI-Assistent öffnen$/ }).click();
-    await page.getByRole('button', { name: 'Es kommen zu wenige Anfragen' }).click();
+    await page.getByRole('button', { name: 'Zu wenige Anfragen' }).click();
     await expect(page.getByRole('group', { name: 'Antwortvorschläge' }).getByRole('button')).toHaveText(['Neubau', 'Relaunch']);
     await expect(page.locator('.hu-chat__msg--assistant')).toHaveText('Geht es um einen Neubau?');
   });
@@ -474,22 +474,28 @@ test('a question left unanswered returns to the input', async ({ page }) => {
   await expect(page.locator('.hu-chat__said')).toHaveText('Sie: Frage 1');
 });
 
-test('the face drives to the entry under the pointer and its eyes rest with reduced motion', async ({ page }) => {
+test('the face stays by the greeting while the visitor chooses and respects reduced motion', async ({ page }) => {
   await setup(page);
   await launcherOf(page).click();
   await arrived(page);
   const chip = page.locator('.hu-chat__chip').nth(2);
   const eyes = page.locator('.hu-chat__rail .hu-chat__eyes');
-  const offset = async () => Math.abs((await page.locator('.hu-chat__rail .hu-chat__face').boundingBox()).x + 26 - (await chip.boundingBox()).x - 9);
+  const face = page.locator('.hu-chat__rail .hu-chat__face');
+  const start = await face.boundingBox();
+  await expect(page.getByRole('group', { name: 'Wo hakt es gerade?' }).getByRole('button')).toHaveText(['Zu wenige Anfragen', 'Neue Website planen', 'Was bringt meine Werbung?']);
+  await expect(page.locator('.hu-chat__run')).toBeHidden();
+  expect(await page.locator('.hu-chat__rail').evaluate(n => getComputedStyle(n, '::before').display)).toBe('none');
   await chip.hover();
-  await expect.poll(offset).toBeLessThan(1);
+  await arrived(page);
+  expect(await face.boundingBox()).toEqual(start);
   await expect(eyes).not.toHaveCSS('translate', 'none');
   await page.keyboard.press('Escape');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.reload();
   await launcherOf(page).click();
   await chip.hover();
-  await expect.poll(offset).toBeLessThan(1);
+  await arrived(page);
+  expect(await face.boundingBox()).toEqual(start);
   await expect(eyes).toHaveCSS('translate', 'none');
   await expect(eyes).toHaveCSS('animation-name', 'none');
 });
@@ -625,6 +631,27 @@ for (const [start, entries] of [['/', 3], ['/solar-waermepumpen-leadgenerierung/
       expect((await chip.boundingBox()).height).toBeGreaterThanOrEqual(44);
     }
     expect((await page.locator('#hu-chat-bar').boundingBox()).height).toBeLessThanOrEqual(844 * 0.55);
+  });
+}
+
+for (const width of [320, 390, 768, 1440]) {
+  test(`welcome fits at double text size and keeps the entry usable at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await setup(page);
+    await page.addStyleTag({ content: 'html{font-size:200%} h1{font-size:1rem}' });
+    await launcherOf(page).click();
+    await arrived(page);
+    const panel = page.locator('#hu-chat-bar');
+    expect(await panel.evaluate(n => n.scrollWidth - n.clientWidth)).toBeLessThanOrEqual(0);
+    await expect(page.getByRole('button', { name: 'Termin wählen' })).toBeVisible();
+    if (width <= 768) await expect(page.locator('.hu-chat__chips')).toHaveCSS('grid-auto-flow', 'row');
+    await page.getByRole('button', { name: 'Neue Website planen' }).press('Enter');
+    await expect(page.locator('.hu-chat__said')).toHaveText('Sie: Wir brauchen eine neue Website.');
+    await expect(page.locator('.hu-chat__run')).toHaveCSS('display', 'block');
+    await expect(page.locator('.hu-chat__msg--assistant')).toBeVisible();
+    await page.getByRole('button', { name: 'Neues Gespräch' }).click();
+    await expect(page.locator('.hu-chat__line .hu-chat__name')).toContainText('KI-Assistent');
+    await expect(page.locator('.hu-chat__chip')).toHaveCount(3);
   });
 }
 
