@@ -24,6 +24,12 @@ Zeitraum und Preis festgelegt. Mögliche Prüffelder: Erreichbarkeit und
 Indexierungsregeln, Vorlagen/Metadaten/interne Links/strukturierte Daten sowie
 Ladezeit und mobile Darstellung. Kein pauschales Voll-Audit jeder URL.
 
+Seit 01.01.2027 gehört KI-Suche zum Befund: Zugang der Suchcrawler (robots.txt,
+Firewall, Snippet-Regeln), Angebot im ausgelieferten HTML, fünf Kundenfragen in
+ChatGPT und der KI-Suche von Google mit Datum. Kein Aufpreis, keine Zusage einer
+Nennung. Quellen: [Google](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide),
+[OpenAI](https://developers.openai.com/api/docs/bots).
+
 Der beauftragte Befund nennt URL/Vorlage, beobachtetes Problem, Prüfmethode,
 Priorität und empfohlene Korrektur. Umsetzung wird getrennt vereinbart und kann
 auch durch die bestehende Entwicklung erfolgen. Für beauftragte Korrekturen

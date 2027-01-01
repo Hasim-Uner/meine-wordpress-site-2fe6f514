@@ -152,8 +152,8 @@ Fußverzeichnis (`cta_footer_nav_meta_ads_solar`). Kontakt:
 ## `/technisches-seo-wordpress/` — Paket 4, veröffentlicht
 
 Eigene hardcodierte Leistungsseite für technischen SEO-Befund und separat
-vereinbarte Korrekturen. Kein beschlossener Festpreis: Prüfumfang, Seiten und
-Abnahme vor dem Auftrag. Eigene Website als prüfbares Arbeitsbeispiel ohne
+vereinbarte Korrekturen. Befund zum Festpreis (`hu_seo_finding_price()`),
+KI-Suche ohne Aufpreis enthalten (`#ki-suche`); Prüfumfang, Seiten und Abnahme vor dem Auftrag. Eigene Website als prüfbares Arbeitsbeispiel ohne
 Rankingbehauptung, drei alternative Angebote nach Anlass und eigener Abschluss.
 Service-Schema ohne erfundenen Offer-Preis, zentrale Metadaten, automatische
 Seiten-Provisionierung und `system.css` plus `technisches-seo.css`. Keine

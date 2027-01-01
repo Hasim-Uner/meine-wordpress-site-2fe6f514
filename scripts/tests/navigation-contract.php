@@ -306,7 +306,7 @@ $offer_headers = [
 	'woocommerce-agentur-hannover' => [ 'Shop', '/kontakt/?type=project&focus=woocommerce', '#ausgangslagen #strecke #beweis #angebot #fragen' ],
 	'landingpage-erstellen-lassen' => [ 'Landingpage', '#anfrage', '#beispiel #umfang #abnahme #ablauf #fragen' ],
 	'conversion-optimierung' => [ 'Analyse', '/kontakt/?type=analysis&focus=conversion', '#anlass #strecke #analyse #beleg #fragen' ],
-	'technisches-seo-wordpress' => [ 'SEO', '/kontakt/?type=project&focus=seo', '#pruefumfang #abnahme #arbeitsbeispiel #abgrenzung' ],
+	'technisches-seo-wordpress' => [ 'SEO', '/kontakt/?type=project&focus=seo', '#pruefumfang #ki-suche #abnahme #arbeitsbeispiel #abgrenzung' ],
 	'wordpress-agentur-hannover' => [ 'Projekt', '/kontakt/?type=project', '#belege #vergleich #zusammenarbeit #woocommerce #hannover #faq' ],
 	'webdesign-hannover' => [ 'Website', '/kontakt/?type=project&focus=website', '#kundenweg #domdar #arbeiten #ablauf #kosten #fragen' ],
 	'performance-marketing' => [ 'Betreuung', '/kontakt/?type=project&focus=kampagnen', '#beleg #betreuung #ablauf #vergleich #fragen' ],
