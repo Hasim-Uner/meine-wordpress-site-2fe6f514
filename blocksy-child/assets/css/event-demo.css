@@ -961,12 +961,13 @@
 
 /* Die drei Zeilen folgen derselben Anfrage, auch nach einem erneuten Versuch. */
 #hu-event-demo .request-fields {
-  display: grid;
-  grid-template-columns: 2fr 3fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--s1);
   margin-top: var(--s2);
 }
 #hu-event-demo .request-fields label {
+  flex: 1 1 12rem;
   min-width: 0;
   font-weight: 600;
   color: var(--ink);
@@ -988,7 +989,7 @@
   border-color: var(--red);
 }
 #hu-event-demo .request-fields #hu-ed-allow {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
   font-weight: 400;
   min-height: 44px;
   margin: 0;
@@ -1004,6 +1005,7 @@
   margin-top: var(--s1);
 }
 #hu-event-demo #hu-ed-receipt {
+  container-type: inline-size;
   padding: var(--s1) 0 0;
   margin: var(--s2) 0 0;
   border-top: 1px dashed var(--matt);
@@ -1046,7 +1048,12 @@
   font: 600 var(--mono-l) / 1.4 var(--mono);
   text-align: right;
 }
+#hu-event-demo .request-fields .next {
+  flex: 1 1 12rem;
+  margin-left: 0;
+}
 #hu-event-demo #hu-ed-fail {
+  flex: 1 1 12rem;
   min-height: 44px;
   text-decoration: underline;
   text-underline-offset: var(--s0);
@@ -1062,11 +1069,25 @@
 }
 @container (max-width: 440px) {
   #hu-event-demo .request-fields {
-    grid-template-columns: 1fr;
     gap: var(--s0);
   }
+}
+@container (max-width: 17rem) {
   #hu-event-demo #hu-ed-receipt li {
+    grid-template-columns: auto 1fr;
     gap: var(--s0);
+  }
+  #hu-event-demo #hu-ed-receipt li + li::before {
+    display: none;
+  }
+  #hu-event-demo #hu-ed-receipt svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    padding: 0.2rem;
+  }
+  #hu-event-demo #hu-ed-receipt b {
+    grid-column: 1 / -1;
+    text-align: left;
   }
 }
 
@@ -1553,6 +1574,9 @@
 
 /* Bei vergrößerter Schrift steht der Wochentag direkt am Termin. */
 @container (max-width: 19.5rem) {
+  #hu-event-demo .scene-example:has(#hu-ed-receipt:not([hidden])) {
+    padding-inline: var(--s1);
+  }
   #hu-event-demo .week-head {
     display: none;
   }
@@ -1604,9 +1628,6 @@
   }
   #hu-event-demo .journey-steps::before {
     top: min(1rem, 7cqw);
-  }
-  #hu-event-demo .request-fields {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 #hu-event-demo :is(.venues, .journey, .planning) {

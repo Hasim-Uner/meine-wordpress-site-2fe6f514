@@ -981,3 +981,55 @@ for (const [width, height] of [[320, 640], [390, 844], [1440, 900]]) {
     await expect(field('context')).toContainText('Anzeige');
   });
 }
+
+for (const width of [320, 1024]) {
+  test('Anfrage mit großer Schrift · Termin, Tastatur und Rückmeldung bei ' + width, async ({ page }) => {
+    await openDemo(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+    await page.locator('[data-channel="ad"]').press('Enter');
+    await field('forward').press('Enter');
+    await field('forward').press('Enter');
+    await expect(field('question')).toBeFocused();
+    await expect(field('question')).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press('Tab');
+    await expect(field('city')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(field('date')).toBeFocused();
+    await expect(field('date').locator('option:checked')).toHaveAccessibleName('Donnerstag, 18. März');
+    for (const name of ['city', 'date']) {
+      const room = await field(name).evaluate((select) => {
+        const style = getComputedStyle(select);
+        const ctx = document.createElement('canvas').getContext('2d');
+        ctx.font = style.font;
+        const longest = Math.max(...Array.from(select.options, (o) => ctx.measureText(o.label).width));
+        return select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - longest;
+      });
+      expect(room).toBeGreaterThanOrEqual(20); // Platz für den Pfeil des Auswahlfelds.
+    }
+    await field('date').selectOption('Freitag im April');
+    await expect(field('date').locator('option:checked')).toHaveAccessibleName('Freitag, 9. April');
+    await page.keyboard.press('Tab');
+    await expect(field('opt-in')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(field('forward')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(field('fail')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(field('date')).toHaveValue('Freitag im April');
+    await expect(field('inbox')).toHaveText('0 Anfragen');
+    await field('forward').press('Enter');
+    await expect(field('inbox')).toHaveText('1 Anfrage');
+    await expect(field('reported')).toHaveText('0 Meldungen');
+    await expect(page.locator('.scene-actions #hu-ed-forward')).toHaveText('Zum Auftrag →');
+    const lines = await field('receipt').locator('span, b').evaluateAll((nodes) =>
+      nodes.map((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return range.getClientRects().length;
+      }),
+    );
+    expect(lines).toEqual([1, 1, 1, 1, 1, 1]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}

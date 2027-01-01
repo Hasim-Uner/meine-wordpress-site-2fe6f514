@@ -185,6 +185,7 @@ get_header();
                   </select>
                 </label>
                 <label id="hu-ed-allow"><input type="checkbox" id="hu-ed-opt-in" /> Werbemessung erlauben (freiwillig)</label>
+                <button type="button" id="hu-ed-fail" hidden>Speicherfehler simulieren</button>
               </div>
               <details id="hu-ed-method" hidden>
                 <summary>Wie wird die Anfrage gezählt?</summary>
@@ -277,7 +278,6 @@ get_header();
           <div class="scene-actions row split">
             <button type="button" id="hu-ed-back" hidden>← Zurück</button>
             <button type="button" id="hu-ed-compare" hidden>Standorte vergleichen</button>
-            <button type="button" id="hu-ed-fail" hidden>Speicherfehler simulieren</button>
             <button type="button" class="next" id="hu-ed-forward">Zur Website →</button>
           </div>
           <details class="scenario">

@@ -181,6 +181,11 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     const failed = !received && attempts > 0;
     const draft = !received && state.step === 2;
     id('receipt').hidden = state.step !== 2;
+    // Keep the same button and keyboard action next to the fields until the request arrives.
+    if (draft !== id('request').contains(id('forward'))) {
+      if (draft) id('fail').before(id('forward'));
+      else get('.scene-actions').append(id('forward'));
+    }
     id('request').hidden = !draft;
     id('fail').hidden = !draft || missing || failed;
     id('city').value = city;
@@ -220,7 +225,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       ? inputHint
       : failed
         ? 'Die Anfrage ließ sich nicht speichern. Versuche es mit den gleichen Angaben noch einmal.'
-        : 'Die Firma plant einen Pastakurs für 24 Gäste. Probiere aus, was bei einer fehlenden Angabe oder einem Speicherfehler passiert.';
+        : 'Wo und wann kochen die 24 Gäste?';
     const note = missing
       ? 'Der Entwurf bleibt hier, bis Stadt und Termin feststehen.'
       : failed
@@ -229,7 +234,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
           ? 'Nach dem Speichern erhält die Werbeplattform im Beispiel eine Meldung.'
           : !ad && optIn
             ? 'Die Firma kam über die Suche. Es gibt keine Anzeige, der die Anfrage zugerechnet wird.'
-            : 'Die Anfrage erreicht Berlin auch ohne Werbeeinwilligung.';
+            : 'Auch ohne Werbemessung kommt die Anfrage in Berlin an.';
     return [
       missing ? 'Was fehlt noch?' : failed ? 'Hat der Klick gereicht?' : 'Was braucht das Team?',
       effect,
@@ -778,7 +783,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   function visit(step, patch = {}) {
     set({ v: 3, step, ...patch });
     id('question').focus({ preventScroll: true });
-    revealExample(get(step < 2 ? '.scene' : '.journey-steps'));
+    revealExample(get(step <= 2 ? '.scene' : '.journey-steps'));
   }
   all('[data-step]').forEach((button) => {
     button.onclick = () => {
@@ -933,6 +938,14 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     { month: 'März', start: 16, target: 2 },
     { month: 'April', start: 6, target: 3 },
   ];
+  // Use the calendar's dates even in a narrow select. Keep the original values for the story.
+  weeks.forEach((week, index) => {
+    const option = id('date').options[index];
+    option.value = option.text;
+    option.textContent =
+      weekdays[week.target].slice(0, 2) + '., ' + (week.start + week.target) + '. ' + week.month;
+    option.setAttribute('aria-label', eveningDate(week, week.target));
+  });
   const venueRows = all('.week-row').map((row) => ({
     name: row.getAttribute('aria-label'),
     buttons: [...row.querySelectorAll('.evening')],
