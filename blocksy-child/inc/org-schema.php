@@ -3,6 +3,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+require_once __DIR__ . '/org-schema-film.php';
+
 /**
  * Output organization and service schemas dynamically.
  * This file centralizes all structured data logic. Include it once in your child theme.
@@ -942,6 +944,7 @@ function hu_build_generic_webpage_schema( $post_id, $slug ) {
 
     if ( is_front_page() ) {
         $webpage['about'] = [ '@id' => home_url( '/#organization' ) ];
+        $webpage['video'] = hu_get_homepage_film_schema();
     }
 
     $published = $post_id ? get_post_time( DATE_W3C, true, $post_id ) : false;
