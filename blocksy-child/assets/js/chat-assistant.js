@@ -228,6 +228,11 @@ const splitReplies = (source) => {
 
 /** A tap must not raise the on-screen keyboard over the answers. */
 const touchFirst = () => window.matchMedia('(pointer: coarse)').matches;
+// The server supplies a Berlin calendar date. Read it without a browser timezone shift.
+const isWeekday = (date) => {
+	const day = new Date(date + 'T00:00:00Z').getUTCDay();
+	return day >= 1 && day <= 5;
+};
 const isCalm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Short answers are set large; lists, several paragraphs and long texts one step smaller. */
@@ -931,7 +936,8 @@ class Chat {
 			}
 			const wish = days.find((day) => day.datum === termin.tag);
 			const beyond = !!termin.tag && termin.tag > days[days.length - 1].datum;
-			if (beyond && !note) status.textContent = 'Hier stehen nur die nächsten freien Tage. Spätere Termine zeigt der ganze Kalender.';
+			if (termin.tag && !isWeekday(termin.tag) && !note) status.textContent = 'Am Wochenende finden keine Gespräche statt. Hier sind die nächsten freien Termine.';
+			else if (beyond && !note) status.textContent = 'Hier stehen nur die nächsten freien Tage. Spätere Termine zeigt der ganze Kalender.';
 			else if (termin.tag && !wish && !note) status.textContent = this.say('Ihr Wunschtag ist nicht frei. Das sind die nächsten Termine.', 'Euer Wunschtag ist nicht frei. Das sind die nächsten Termine.');
 			const row = el('div', { class: 'hu-chat__times', role: 'group', 'aria-label': 'Uhrzeit' });
 			const fill = (day, all = false) => {
@@ -1074,7 +1080,7 @@ class Chat {
 					return;
 				}
 				if (code === 409 && Array.isArray(result.tage)) {
-					days = result.tage;
+					days = result.tage.filter((day) => isWeekday(day.datum));
 					times(result.error);
 					refocus();
 					return;
@@ -1104,7 +1110,7 @@ class Chat {
 					url.searchParams.set('art', termin.gespraech);
 					const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', headers });
 					const result = await response.json();
-					days = response.ok && Array.isArray(result.tage) ? result.tage : [];
+					days = response.ok && Array.isArray(result.tage) ? result.tage.filter((day) => isWeekday(day.datum)) : [];
 				} catch (error) {
 					days = [];
 				}

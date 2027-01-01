@@ -13,6 +13,11 @@ const freeDays = [
   { datum: '2027-01-05', kurz: 'Di 5. Jan.', knapp: 'Di, 5. Januar', lang: 'Dienstag, 5. Januar', zeiten: [slot(5, 10), slot(5, 11)] },
 ];
 
+const weekendDays = [
+  { datum: '2027-01-02', kurz: 'Sa 2. Jan.', zeiten: [slot(2, 9)] },
+  { datum: '2027-01-03', kurz: 'So 3. Jan.', zeiten: [slot(3, 10)] },
+];
+
 async function setup(page, { slots = { ok: true, tage: freeDays }, bookings = [], fail = false, delayed = false, home = false, body = answer, start = '/', footer = '<footer class="fuss" role="contentinfo">Kontakt <a href="/kontakt/" data-hu-chat-open>Argos fragen</a></footer>' } = {}) {
   const facade = render(start);
   const requests = [];
@@ -550,7 +555,7 @@ test('the end of the line books a call without asking the assistant and stays bo
 
 test('the assistant can open the card with a wished day; a taken time leads back to fresh ones', async ({ page }) => {
   const tool = { name: 'termin_anbieten', input: { gespraech: 'projekt', anliegen: 'Relaunch bis März.', tag: '2027-01-05', name: 'Petra', email: 'petra@example.invalid' } };
-  const taken = [409, { ok: false, error_code: 'slot_taken', error: 'Diese Zeit ist gerade vergeben worden. Bitte eine andere wählen.', tage: [freeDays[0]] }];
+  const taken = [409, { ok: false, error_code: 'slot_taken', error: 'Diese Zeit ist gerade vergeben worden. Bitte eine andere wählen.', tage: [...weekendDays, freeDays[0]] }];
   const { requests } = await setup(page, { bookings: [taken], body: `${reply('Hier sind die Zeiten.')}event: tool\ndata: ${JSON.stringify(tool)}\n\n` });
   await launcherOf(page).click();
   await page.locator('.hu-chat__input').fill('Ich möchte sprechen');
@@ -700,6 +705,14 @@ test('a running booking locks every other way and stays visible at 320 px', asyn
   await expect(page.getByRole('button', { name: 'Andere Zeit' })).toBeEnabled();
   expect(requests.filter(entry => entry === 'booking')).toHaveLength(1);
   expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem('hu-chat-v1')).pending)).toBeUndefined();
+});
+
+test('weekend wishes show available weekdays even with stale weekend slots', async ({ page }) => {
+  await setup(page, { slots: { ok: true, tage: [...weekendDays, ...freeDays] } });
+  await store(page, [{ role: 'user', text: 'Am Sonntag?' }, { role: 'assistant', termin: { gespraech: 'agentur', tag: '2027-01-03' } }]);
+  await launcherOf(page).click();
+  await expect(page.getByRole('group', { name: 'Tag' }).getByRole('button')).toHaveText(['Mo 4. Jan.', 'Di 5. Jan.']);
+  await expect(page.locator('.hu-chat__card-status')).toContainText('Am Wochenende finden keine Gespräche statt.');
 });
 
 test('a wished day beyond the shown ones is not called taken', async ({ page }) => {

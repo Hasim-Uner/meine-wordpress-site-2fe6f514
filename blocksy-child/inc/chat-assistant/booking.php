@@ -29,6 +29,11 @@ function hu_chat_berlin(): DateTimeZone {
 	return new DateTimeZone( 'Europe/Berlin' );
 }
 
+/** The local start of the appointment decides, including at a UTC date boundary. */
+function hu_chat_is_weekday( int $start ): bool {
+	return (int) ( new DateTimeImmutable( '@' . $start ) )->setTimezone( hu_chat_berlin() )->format( 'N' ) <= 5;
+}
+
 function hu_chat_booking_kind( $raw ): string {
 	return is_string( $raw ) && in_array( $raw, HU_CHAT_BOOKING_KINDS, true ) ? $raw : 'projekt';
 }
@@ -146,9 +151,22 @@ function hu_chat_free_slots( string $kind, int $max_age, int $timeout ): ?array 
 	if ( null === $cached['days'] ) {
 		return null;
 	}
+	// Apply the rule to cached answers too, before limiting the number of days.
 	$now  = time();
-	$days = array_map( static fn( array $starts ): array => array_values( array_filter( $starts, static fn( int $start ): bool => $start > $now ) ), $cached['days'] );
-	return array_slice( array_filter( $days ), 0, HU_CHAT_SLOTS_MAX_DAYS, true );
+	$days = [];
+	foreach ( $cached['days'] as $date => $starts ) {
+		if ( ! $starts || ! hu_chat_is_weekday( $starts[0] ) ) {
+			continue;
+		}
+		$future = array_values( array_filter( $starts, static fn( int $start ): bool => $start > $now ) );
+		if ( $future ) {
+			$days[ $date ] = $future;
+			if ( count( $days ) >= HU_CHAT_SLOTS_MAX_DAYS ) {
+				break;
+			}
+		}
+	}
+	return $days;
 }
 
 /** Days and times as the card shows them. */
@@ -248,6 +266,9 @@ function hu_chat_validate_booking( array $payload ) {
 	}
 	if ( null === $start ) {
 		return new WP_Error( 'invalid_start', 'Bitte eine Zeit auswählen.' );
+	}
+	if ( ! hu_chat_is_weekday( $start ) ) {
+		return new WP_Error( 'weekend', 'Am Wochenende finden keine Gespräche statt. Bitte einen anderen Tag wählen.' );
 	}
 	if ( 'telefon' === ( $payload['weise'] ?? '' ) ) {
 		$phone = hu_chat_normalize_phone( $payload['telefon'] ?? '' );

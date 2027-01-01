@@ -57,6 +57,7 @@ function check( bool $ok, string $label ): void {
 }
 $berlin = new DateTimeZone( 'Europe/Berlin' );
 $day    = static fn( int $offset ): string => ( new DateTimeImmutable( 'today', $berlin ) )->modify( "+$offset days" )->format( 'Y-m-d' );
+$weekday = static fn( int $offset ): string => ( new DateTimeImmutable( 'today', $berlin ) )->modify( "+$offset weekdays" )->format( 'Y-m-d' );
 $iso    = static fn( string $date, string $clock ): string => ( new DateTimeImmutable( "$date $clock", $berlin ) )->format( 'Y-m-d\TH:i:s.vP' );
 $slots  = static function ( array $days ) use ( $iso ): array {
 	$data = [];
@@ -82,13 +83,15 @@ check( '8:30' === hu_chat_clock( strtotime( '2027-01-05T07:30:00Z' ) ) && '9:30'
 
 // Fetching and caching.
 $many = [];
-for ( $i = 1; $i <= 10; $i++ ) $many[ $day( $i ) ] = [ '09:00', '10:00' ];
+for ( $i = 1; $i <= 14; $i++ ) $many[ $day( $i ) ] = [ '09:00', '10:00' ];
 $reset( [ $slots( [ $day( 0 ) => [ '00:00' ] ] + $many ) ] );
 $free = hu_chat_free_slots( 'projekt', 120, 4 );
 check( HU_CHAT_SLOTS_MAX_DAYS === count( $free ) && ! isset( $free[ $day( 0 ) ] ), 'past times dropped, eight days at most' );
+check( array_keys( $free ) === array_map( $weekday, range( 1, 8 ) ), 'weekends skipped before the eight-day limit' );
 [ , $url, $args ] = $http['calls'][0];
 check( str_starts_with( $url, 'https://api.cal.com/v2/slots?username=example&eventTypeSlug=projekt&start=' . $day( 0 ) . '&end=' . $day( 21 ) ) && '2024-09-04' === $args['headers']['cal-api-version'] && 4 === $args['timeout'], 'slots request derived from the booking link' );
-hu_chat_free_slots( 'projekt', 120, 4 );
+$cached_days = hu_chat_handle_slots( new WP_REST_Request( [ 'art' => 'projekt' ] ) )->data['tage'];
+check( array_column( $cached_days, 'datum' ) === array_keys( $free ), 'cached card still skips weekends' );
 check( 1 === count( $http['calls'] ), 'young answer comes from the cache' );
 $transients['hu_chat_slots_projekt']['at'] -= 300;
 hu_chat_free_slots( 'projekt', HU_CHAT_SLOTS_PROMPT_AGE, 3 );
@@ -102,8 +105,15 @@ hu_chat_free_slots( 'agentur', 600, 3 );
 check( 2 === count( $http['calls'] ), 'failure forgotten after a minute' );
 check( 503 === hu_chat_handle_slots( new WP_REST_Request( [ 'art' => 'agentur' ] ) )->status, 'broken calendar answers 503' );
 
+// A weekend-only calendar never feeds the assistant or the booking card.
+$saturday = new DateTimeImmutable( 'next saturday', $berlin );
+$weekend = [ $saturday->format( 'Y-m-d' ) => [ '09:00' ], $saturday->modify( '+1 day' )->format( 'Y-m-d' ) => [ '10:00' ] ];
+$reset( [ $slots( $weekend ) ] );
+check( ! str_contains( hu_chat_visitor_context( '/whitelabel-retainer/' ), 'FREIE TERMINE' ), 'weekend-only agency calendar has no suggestions' );
+check( [] === hu_chat_handle_slots( new WP_REST_Request( [ 'art' => 'agentur' ] ) )->data['tage'], 'weekend-only cached calendar has no times' );
+
 // Prompt block.
-$reset( [ $slots( [ $day( 1 ) => [ '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30' ], $day( 2 ) => [ '09:00' ], $day( 3 ) => [ '09:00', '14:00' ], $day( 4 ) => [ '16:45' ] ] ) ] );
+$reset( [ $slots( [ $weekday( 1 ) => [ '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30' ], $weekday( 2 ) => [ '09:00' ], $weekday( 3 ) => [ '09:00', '14:00' ], $weekday( 4 ) => [ '16:45' ] ] ) ] );
 $context = hu_chat_visitor_context( '/whitelabel-retainer/' );
 check( str_contains( $context, 'Aktuelle Seite des Besuchers: /whitelabel-retainer/' ) && str_contains( $context, 'Heute ist ' . hu_chat_day_label( new DateTimeImmutable( 'now', $berlin ) ) ), 'page and date' );
 check( str_contains( $context, ': 8:30, 9:30, 10:30, 11:30 Uhr' ) && str_contains( $context, ': 9:00, 14:00 Uhr' ) && ! str_contains( $context, '16:45' ), 'three days, up to four times spread over the day' );
@@ -122,16 +132,26 @@ foreach ( [ '0511 123456' => '+49511123456', '+49 (0)511 / 12 34-56' => '+495111
 }
 
 // Booking.
-$open  = $slots( [ $day( 2 ) => [ '10:00', '11:00' ] ] );
-$start = gmdate( 'Y-m-d\TH:i:s\Z', strtotime( $iso( $day( 2 ), '10:00' ) ) );
+$open  = $slots( [ $weekday( 2 ) => [ '10:00', '11:00' ] ] );
+$start = gmdate( 'Y-m-d\TH:i:s\Z', strtotime( $iso( $weekday( 2 ), '10:00' ) ) );
 $input = [ 'art' => 'projekt', 'name' => 'Petra Geheim', 'email' => 'petra.geheim@example.test', 'start' => $start, 'weise' => 'telefon', 'telefon' => '0511 123456', 'anliegen' => 'Vertraulicher Relaunch', 'page' => '/kontakt/' ];
 $book  = static fn( array $change = [] ) => hu_chat_handle_booking( new WP_REST_Request( array_merge( $input, $change ) ) );
 $made  = [ 'code' => 201, 'body' => '{"status":"success"}' ];
 
+$reset( [ $slots( $weekend ) ], [ $made ] );
+foreach ( array_keys( $weekend ) as $date ) {
+	$refused = $book( [ 'start' => $iso( $date, '10:00' ) ] );
+	check( 400 === $refused->status && 'weekend' === $refused->data['error_code'] && [] === $http['calls'], 'weekend rejected before contacting Cal.com' );
+}
+foreach ( [ '2027-01-01T23:30:00Z', '2027-07-02T22:30:00Z' ] as $friday ) {
+	check( 'weekend' === $book( [ 'art' => 'agentur', 'start' => $friday ] )->data['error_code'], 'Friday UTC already Saturday in Berlin' );
+}
+check( hu_chat_is_weekday( strtotime( '2027-07-04T22:30:00Z' ) ), 'Sunday UTC already Monday in Berlin' );
+
 $reset( [ $open ], [ $made ] );
 $result = $book();
 $sent   = json_decode( $posts()[0][2]['body'], true );
-check( 201 === $result->status && hu_chat_day_label( new DateTimeImmutable( $day( 2 ), $berlin ) ) . ', 10:00 Uhr' === $result->data['wann'], 'booked with a spoken time' );
+check( 201 === $result->status && hu_chat_day_label( new DateTimeImmutable( $weekday( 2 ), $berlin ) ) . ', 10:00 Uhr' === $result->data['wann'], 'booked with a spoken time' );
 check( 'https://api.cal.com/v2/bookings' === $posts()[0][1] && '2026-02-25' === $posts()[0][2]['headers']['cal-api-version'] && 12 === $posts()[0][2]['timeout'], 'booking endpoint' );
 check( $start === $sent['start'] && 'example' === $sent['username'] && 'projekt' === $sent['eventTypeSlug'] && [ 'quelle' => 'chat', 'seite' => '/kontakt/' ] === $sent['metadata'], 'booking names calendar, time and source' );
 check( [ 'type' => 'attendeePhone', 'phone' => '+49511123456' ] === $sent['location'] && '+49511123456' === $sent['attendee']['phoneNumber'] && [ 'notes' => 'Vertraulicher Relaunch' ] === $sent['bookingFieldsResponses'], 'phone call and notes' );
@@ -147,10 +167,10 @@ check( 200 === $book( [ 'company_website' => 'x' ] )->status && [] === $http['ca
 foreach ( [ [ 'name' => '' ], [ 'email' => 'nope' ], [ 'start' => 'morgen' ], [ 'telefon' => '12' ] ] as $change ) {
 	check( 400 === $book( $change )->status && [] === $http['calls'], 'incomplete: ' . key( $change ) );
 }
-$gone = $book( [ 'start' => gmdate( 'Y-m-d\TH:i:s\Z', strtotime( $iso( $day( 2 ), '12:00' ) ) ) ] );
+$gone = $book( [ 'start' => gmdate( 'Y-m-d\TH:i:s\Z', strtotime( $iso( $weekday( 2 ), '12:00' ) ) ) ] );
 check( 409 === $gone->status && 2 === count( $gone->data['tage'][0]['zeiten'] ) && [] === $posts(), 'time that is not free: 409 with new times, no booking' );
 
-$reset( [ $open, $slots( [ $day( 2 ) => [ '11:00' ] ] ) ], [ [ 'code' => 400, 'body' => 'petra.geheim@example.test no_available_users' ] ] );
+$reset( [ $open, $slots( [ $weekday( 2 ) => [ '11:00' ] ] ) ], [ [ 'code' => 400, 'body' => 'petra.geheim@example.test no_available_users' ] ] );
 check( 409 === $book()->status, 'time taken in the same moment: 409' );
 $reset( [ $open ], [ [ 'code' => 400, 'body' => 'internal detail' ] ] );
 $result = $book();
