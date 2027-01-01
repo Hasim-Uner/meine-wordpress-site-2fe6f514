@@ -32,6 +32,11 @@ const icon = (paths, size = 20, stroke = 2.2) => {
 	return svg;
 };
 const arrowIcon = () => icon(['M5 12h13M13 6l6 6-6 6']);
+const topics = {
+	inbox: ['M3 14l3.2-9h11.6l3.2 9v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', 'M3 14h5l1.5 2h5l1.5-2h5', 'M12 2v9m-3-3 3 3 3-3'],
+	site: ['M10 19H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 9h18M6 6.5h.2M9 6.5h.2', 'M13 12l8 3.5-3.5 1.7L16 21z'],
+	chart: ['M4 20v-4m5 4v-7m5 7v-4m5 4V10', 'M3 11l6-5 5 4 7-7m-5 0h5v5'],
+};
 const checkIcon = () => icon(['M5 12.5l4.5 4.5L19 7.5'], 18, 2.4);
 const calendarIcon = () => icon(['M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z', 'M4 10h16M8.5 3v4M15.5 3v4'], 18, 1.8);
 
@@ -223,7 +228,11 @@ const splitReplies = (source) => {
 
 /** A tap must not raise the on-screen keyboard over the answers. */
 const touchFirst = () => window.matchMedia('(pointer: coarse)').matches;
-const isWide = () => window.matchMedia('(min-width: 768px)').matches;
+// The server supplies a Berlin calendar date. Read it without a browser timezone shift.
+const isWeekday = (date) => {
+	const day = new Date(date + 'T00:00:00Z').getUTCDay();
+	return day >= 1 && day <= 5;
+};
 const isCalm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Short answers are set large; lists, several paragraphs and long texts one step smaller. */
@@ -279,6 +288,11 @@ class Chat {
 	}
 
 	build() {
+		this.name = el('span', { class: 'hu-chat__name' }, [el('strong', { text: 'Argos' }), ' KI-Assistent']);
+		this.meta = el('p', { class: 'hu-chat__meta' }, [
+			'Bitte keine sensiblen Daten · ',
+			el('a', { href: this.cfg.privacy, text: 'Datenschutz' }),
+		]);
 		this.greet = el('h2', { class: 'hu-chat__greet', id: 'hu-chat-greet' });
 		this.said = el('p', { class: 'hu-chat__said', id: 'hu-chat-said' });
 		this.run = el('span', { class: 'hu-chat__run' });
@@ -311,7 +325,7 @@ class Chat {
 		this.send = el('button', { type: 'submit', class: 'hu-chat__send', 'aria-label': 'Senden' }, arrowIcon());
 		this.form = el('form', { class: 'hu-chat__form', onsubmit: (event) => { event.preventDefault(); this.submit(); } }, [this.input, this.send]);
 		this.errorStatus = el('p', { class: 'hu-chat__status', role: 'status', hidden: true });
-		this.chips = el('div', { class: 'hu-chat__chips', onpointerover: (event) => this.visit(event), onfocusin: (event) => this.visit(event) });
+		this.chips = el('div', { class: 'hu-chat__chips', role: 'group', 'aria-labelledby': 'hu-chat-greet' });
 		this.resetButton = el('button', { type: 'button', class: 'hu-chat__reset', text: 'Neues Gespräch', hidden: true, onclick: () => this.reset() });
 		this.bar = el('section', {
 			id: 'hu-chat-bar',
@@ -326,23 +340,19 @@ class Chat {
 				}
 			},
 		}, [
-			this.greet,
 			this.line = el('div', { class: 'hu-chat__line' }, [
 				this.rail,
-				this.chips,
+				this.greet,
 				this.end,
 				el('button', { type: 'button', class: 'hu-chat__close', 'aria-label': 'Argos einklappen', onclick: () => this.close() }, icon(['M6 9l6 6 6-6'], 22)),
 			]),
+			this.chips,
 			this.said,
 			this.log,
 			this.form,
 			this.errorStatus,
 			el('div', { class: 'hu-chat__foot' }, [
-				el('p', { class: 'hu-chat__meta' }, [
-					el('span', { class: 'hu-chat__name', text: 'Argos, KI-Assistent' }),
-					' · bitte keine sensiblen Daten · ',
-					el('a', { href: this.cfg.privacy, text: 'Datenschutz' }),
-				]),
+				this.meta,
 				this.resetButton,
 			]),
 		]);
@@ -468,18 +478,18 @@ class Chat {
 	 */
 	place() {
 		this.finishLabel();
-		const half = this.face.offsetWidth / 2;
-		// Enlarged text on a narrow screen: the end keeps its symbol, the label gives way.
-		this.line.classList.remove('is-narrow');
-		this.line.classList.toggle('is-narrow', this.rail.clientWidth - 2 * half - 10 < STOP_GAP);
-		const width = this.rail.clientWidth;
 		const count = this.exchanges.length;
-		if (!width) return;
+		this.line.classList.remove('is-narrow');
 		if (!count) {
 			this.face.style.left = '0px';
 			this.run.style.transform = 'scaleX(0)';
 			return;
 		}
+		const half = this.face.offsetWidth / 2;
+		// Enlarged text on a narrow screen: the end keeps its symbol, the label gives way.
+		this.line.classList.toggle('is-narrow', this.rail.clientWidth - 2 * half - 10 < STOP_GAP);
+		const width = this.rail.clientWidth;
+		if (!width) return;
 		const last = this.exchanges[count - 1];
 		// A little air before the end, so the face never touches the button.
 		const span = Math.max(0, width - 2 * half - 10);
@@ -511,7 +521,10 @@ class Chat {
 	finishLabel() {
 		const done = this.closed();
 		const label = !done ? 'Termin wählen' : done.termin ? 'Termin steht' : 'Anfrage ist raus';
-		if (this.end.textContent !== label) this.end.replaceChildren(done ? checkIcon() : calendarIcon(), el('span', { text: label }));
+		if (this.end.textContent !== label) {
+			const title = done ? label : ['Termin', el('span', { text: ' wählen' })];
+			this.end.replaceChildren(done ? checkIcon() : calendarIcon(), el('span', {}, title));
+		}
 		this.end.classList.toggle('is-done', !!done);
 		// With an open card on screen its own button leads; one filled button at a time.
 		this.end.disabled = this.booking;
@@ -549,19 +562,13 @@ class Chat {
 		this.exchanges[this.at].node.querySelector('h3').focus({ preventScroll: true });
 	}
 
-	/** On wide screens the face drives to the entry under the pointer or focus. */
-	visit(event) {
-		const chip = event.target.closest('.hu-chat__chip');
-		if (!chip || !isWide()) return;
-		const ring = chip.getBoundingClientRect().left - this.rail.getBoundingClientRect().left + 9;
-		this.face.style.left = `${ring - this.face.offsetWidth / 2}px`;
-	}
-
 	/** Head, entries and reset follow the conversation state. */
 	sync() {
 		const talking = this.hasConversation();
 		this.bar.classList.toggle('is-talking', talking);
 		this.greet.hidden = talking;
+		if (talking) this.meta.prepend(this.name);
+		else this.greet.before(this.name);
 		this.resetButton.hidden = !talking;
 		this.chips.replaceChildren();
 		if (talking) return;
@@ -571,11 +578,13 @@ class Chat {
 				'data-track-action': chip.track || 'chat_starter',
 				'data-track-category': chip.href ? 'lead_gen' : 'engagement',
 				'data-track-section': 'chat_bar',
-				text: chip.label,
 			};
-			this.chips.append(chip.href
+			const entry = chip.href
 				? el('a', { ...attrs, href: chip.href, ...(isExternal(chip.href) ? { target: '_blank', rel: 'noopener' } : {}) })
-				: el('button', { ...attrs, type: 'button', onclick: () => this.submit(chip.send) }));
+				: el('button', { ...attrs, type: 'button', onclick: () => this.submit(chip.send) });
+			if (Object.hasOwn(topics, chip.icon)) entry.append(icon(topics[chip.icon], 26, 1.6));
+			entry.append(el('span', { text: chip.label }), arrowIcon());
+			this.chips.append(entry);
 		}
 	}
 
@@ -927,7 +936,8 @@ class Chat {
 			}
 			const wish = days.find((day) => day.datum === termin.tag);
 			const beyond = !!termin.tag && termin.tag > days[days.length - 1].datum;
-			if (beyond && !note) status.textContent = 'Hier stehen nur die nächsten freien Tage. Spätere Termine zeigt der ganze Kalender.';
+			if (termin.tag && !isWeekday(termin.tag) && !note) status.textContent = 'Am Wochenende finden keine Gespräche statt. Hier sind die nächsten freien Termine.';
+			else if (beyond && !note) status.textContent = 'Hier stehen nur die nächsten freien Tage. Spätere Termine zeigt der ganze Kalender.';
 			else if (termin.tag && !wish && !note) status.textContent = this.say('Ihr Wunschtag ist nicht frei. Das sind die nächsten Termine.', 'Euer Wunschtag ist nicht frei. Das sind die nächsten Termine.');
 			const row = el('div', { class: 'hu-chat__times', role: 'group', 'aria-label': 'Uhrzeit' });
 			const fill = (day, all = false) => {
@@ -1070,7 +1080,7 @@ class Chat {
 					return;
 				}
 				if (code === 409 && Array.isArray(result.tage)) {
-					days = result.tage;
+					days = result.tage.filter((day) => isWeekday(day.datum));
 					times(result.error);
 					refocus();
 					return;
@@ -1100,7 +1110,7 @@ class Chat {
 					url.searchParams.set('art', termin.gespraech);
 					const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', headers });
 					const result = await response.json();
-					days = response.ok && Array.isArray(result.tage) ? result.tage : [];
+					days = response.ok && Array.isArray(result.tage) ? result.tage.filter((day) => isWeekday(day.datum)) : [];
 				} catch (error) {
 					days = [];
 				}

@@ -66,9 +66,9 @@ function hu_chat_intro( string $path ): array {
 	$family = [
 		'greeting' => 'Wo hakt es gerade?',
 		'chips'    => [
-			[ 'label' => 'Es kommen zu wenige Anfragen', 'send' => 'Über unsere Website kommen zu wenige Anfragen.' ],
-			[ 'label' => 'Wir brauchen eine neue Website', 'send' => 'Wir brauchen eine neue Website.' ],
-			[ 'label' => 'Unklar, was die Werbung bringt', 'send' => 'Wir sehen nicht, welche Werbung uns Anfragen bringt.' ],
+			[ 'label' => 'Zu wenige Anfragen', 'icon' => 'inbox', 'send' => 'Über unsere Website kommen zu wenige Anfragen.' ],
+			[ 'label' => 'Neue Website planen', 'icon' => 'site', 'send' => 'Wir brauchen eine neue Website.' ],
+			[ 'label' => 'Was bringt meine Werbung?', 'icon' => 'chart', 'send' => 'Wir sehen nicht, welche Werbung uns Anfragen bringt.' ],
 			$costs,
 		],
 	];
