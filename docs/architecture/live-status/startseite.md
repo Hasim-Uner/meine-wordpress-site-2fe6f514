@@ -63,6 +63,9 @@ passende native Akkordeon. Person und Belege folgen der Bahn im Hero.
 Die frühere Hero-Seitennavigation entfällt. Bestehende Angebots-, Stations-,
 Beleg- und Anfrageanker bleiben trotz der neuen Reihenfolge erhalten.
 Sechs Stationen sind native exklusive Akkordeons, die erste ist offen.
+Davor steht das Erklärvideo (`.st-film`, zwei Minuten, Hook `home_video_play`):
+ausgeliefert werden nur Standbild und Link, Video und Untertitel laden erst nach
+dem Klick aus `assets/video/startseite/`; ohne JavaScript öffnet der Link die Datei.
 Der dokumentierte Fall (`#arbeiten`, `#systemprojekt`) folgt auf die Angebote:
 heller Hintergrund, Drei-Phasen-Verlauf aus dem E3-Kanon und eine dunkle
 Messtafel mit maßstäblichen CPL-Balken. Diese wachsen einmal beim Sichtkontakt

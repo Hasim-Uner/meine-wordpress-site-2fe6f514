@@ -384,6 +384,44 @@
     var messtafel = root.querySelector('[data-st-messtafel]');
     if (messtafel) messtafel.setAttribute('data-st-gesehen', '');
 
+    /* ── 3b. Film ───────────────────────────────────────────── */
+
+    // Erst der Klick laedt das Video. Ohne Skript, mit Zusatztaste oder
+    // mittlerer Maustaste oeffnet der Link die Datei wie jeder andere.
+    var filmStart = root.querySelector('[data-st-film]');
+    if (filmStart) filmStart.addEventListener('click', function (event) {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (filmStart.hidden) return;
+
+        var bild = filmStart.querySelector('img');
+        var film = document.createElement('video');
+        var spur = document.createElement('track');
+        film.className = 'st-film__video';
+        film.controls = true;
+        film.playsInline = true;
+        film.tabIndex = 0;
+        film.setAttribute('playsinline', '');
+        film.setAttribute('aria-label', 'Film, 2 Minuten, mit Untertiteln');
+        film.poster = bild.currentSrc || bild.src;
+        spur.kind = 'captions';
+        spur.srclang = 'de';
+        spur.label = 'Deutsch';
+        spur.default = true;
+        spur.src = filmStart.getAttribute('data-untertitel');
+        film.appendChild(spur);
+        film.src = filmStart.href;
+
+        filmStart.parentNode.insertBefore(film, filmStart);
+        filmStart.hidden = true;
+        film.focus({ preventScroll: true });
+        // Lehnt der Browser das Abspielen ab, bleiben die Bedienelemente stehen.
+        var start = film.play();
+        if (start && start.catch) start.catch(function () {});
+        // Der Link geht erst, wenn der Klick alle Zuhoerer am Dokument erreicht hat.
+        window.setTimeout(function () { filmStart.remove(); }, 0);
+    });
+
     /* ── 4. Kopfleiste ───────────────────────────────────────── */
 
     /* „Leistungen" zeigt auf #angebote dieser Seite und kommt ohne
