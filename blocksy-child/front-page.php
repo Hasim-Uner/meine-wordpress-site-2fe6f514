@@ -38,6 +38,7 @@ $own_shop_url   = hu_get_commercial_route( 'references' ) . '#eigener-shop';
 $github_url     = 'https://github.com/Hasim-Uner/meine-wordpress-site-2fe6f514';
 $psi_url        = 'https://pagespeed.web.dev/analysis?url=' . rawurlencode( home_url( '/' ) );
 $img_uri        = get_stylesheet_directory_uri() . '/assets/img/';
+$film_uri       = get_stylesheet_directory_uri() . '/assets/video/startseite/erklaervideo-berger';
 
 // Betrag und Einheit bleiben in einer Zeile: "490" am Zeilenende und "€" am
 // naechsten Anfang liest sich als zwei Angaben.
@@ -479,6 +480,14 @@ get_header();
 		<div class="st-inhalt">
 			<h2 class="st-h2" id="strecke-h">Sechs Stationen vom ersten Klick bis zum Auftrag. An jeder kann ein Kunde verloren gehen.</h2>
 			<p class="st-vorspann">Anfragen, die nie ankommen, stehen in keinem Bericht. Darum sieht eine Website oft gesund aus, während sie Interessenten verliert. Zu jeder Station steht hier, was dort bricht und was ich dagegen baue.</p>
+			<?php // Ohne Skript oeffnet der Link die Datei. Das Video laedt erst nach dem Klick (startseite-strecke.js). ?>
+			<figure class="st-film">
+				<a class="st-film__start" href="<?php echo esc_url( $film_uri . '.mp4' ); ?>" data-st-film data-untertitel="<?php echo esc_url( $film_uri . '.de.vtt' ); ?>" data-track-action="home_video_play" data-track-category="engagement" data-track-section="strecke">
+					<img src="<?php echo esc_url( $film_uri . '-800.webp' ); ?>" srcset="<?php echo esc_url( $film_uri . '-800.webp' ); ?> 800w, <?php echo esc_url( $film_uri . '-1600.webp' ); ?> 1600w" sizes="(min-width: 1280px) 1064px, (min-width: 768px) calc(100vw - 13rem), calc(100vw - 2.25rem)" width="1600" height="900" alt="" loading="lazy" decoding="async">
+					<span class="st-film__knopf"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22"/><path d="M17 13.5v17l14-8.5z"/></svg><span><span class="st-film__titel">Film ansehen</span> <span class="st-film__dauer">2 Minuten, mit Untertiteln</span></span></span>
+				</a>
+				<figcaption>Herr Bergers Hallentor klemmt. Er drückt auf Senden, und bei Ihnen kommt nichts an. Der Film zeigt, wo solche Anfragen verloren gehen. Die Zahlen darin sind Beispielzahlen.</figcaption>
+			</figure>
 			<?php // #angebot-funnel: frueherer Anker des Angebots "Anfragestrecken", von CRO-Links im ganzen Theme verlinkt. ?>
 			<ol class="st-stationen" id="angebot-funnel" data-st-stationen data-motion="linie" data-motion-track>
 				<?php foreach ( $stations as $i => $station ) : ?>

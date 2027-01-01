@@ -2382,6 +2382,105 @@
   }
 }
 
+/* Film vor den Stationen. Mobil steht der Startknopf als Leiste unter dem
+   Bild, ab 768 px unten links ueber dem Hinweis „Beispielzahlen" im Bild.
+   Das Video uebernimmt genau die Flaeche des Links samt Leiste. */
+.st[data-st-home] .st-film {
+  --film-leiste: 4.25rem;
+  container-type: inline-size;
+  margin: var(--s4) 0;
+}
+
+.st[data-st-home] .st-film__start {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r1);
+  background: var(--marker-tinte);
+  color: var(--marker-tinte);
+  text-decoration: none;
+}
+
+.st[data-st-home] .st-film__start[hidden] { display: none; }
+
+.st[data-st-home] .st-film__start img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.st[data-st-home] .st-film__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r1);
+  background: var(--marker-tinte);
+  object-fit: contain;
+}
+
+.st[data-st-home] .st-film__knopf {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  box-sizing: border-box;
+  min-height: var(--film-leiste);
+  padding: 0.75rem var(--s2);
+  background: var(--marker);
+  line-height: 1.25;
+  transition: background-color var(--t-mikro) var(--ease-weich);
+}
+
+.st[data-st-home] .st-film__knopf svg { flex: none; }
+.st[data-st-home] .st-film__knopf circle { fill: var(--marker-tinte); }
+.st[data-st-home] .st-film__knopf path { fill: var(--marker); }
+
+.st[data-st-home] .st-film__titel {
+  display: block;
+  font-size: var(--grad-text);
+  font-weight: 600;
+}
+
+.st[data-st-home] .st-film__dauer {
+  display: block;
+  font-size: var(--grad-klein);
+}
+
+.st[data-st-home] .st-film figcaption {
+  margin-top: var(--s2);
+  max-inline-size: 62ch;
+  font-size: var(--grad-klein);
+  line-height: 1.5;
+  color: var(--grau);
+}
+
+@media (max-width: 767px) {
+  .st[data-st-home] .st-film__video {
+    height: calc(100cqi * 9 / 16 + var(--film-leiste));
+    aspect-ratio: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .st[data-st-home] .st-film__knopf {
+    position: absolute;
+    left: 4%;
+    bottom: 13%;
+    padding-right: var(--s3);
+    border-radius: var(--r1);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .st[data-st-home] .st-film__start:hover .st-film__knopf { background: var(--papier); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st[data-st-home] .st-film__knopf { transition: none; }
+}
+
 /* 06 Übergabe */
 .st[data-st-home] .st-einwand {
   padding: var(--s2) var(--s3);

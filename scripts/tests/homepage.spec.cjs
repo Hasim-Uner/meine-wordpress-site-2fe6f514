@@ -365,3 +365,53 @@ test('homepage instrument: a direct station fragment opens its native panel', as
   ]);
   expect(errors).toEqual([]);
 });
+
+for (const width of [390, 1440]) {
+  test(`homepage film ${width}: loads on demand, swaps in place and keeps the tracking click`, async ({ page }) => {
+    const errors = [];
+    const media = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('request', request => { if (/\.(mp4|vtt)$/.test(request.url())) media.push(request.url()); });
+    await open(page, { width });
+    const figure = page.locator('#strecke .st-film');
+    const start = figure.getByRole('link', { name: 'Film ansehen 2 Minuten, mit Untertiteln' });
+    await start.scrollIntoViewIfNeeded();
+    await expect(start).toHaveAttribute('href', /\/assets\/video\/startseite\/erklaervideo-berger\.mp4$/);
+    await expect.poll(() => start.locator('img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    expect(media).toEqual([]);
+    const before = await start.boundingBox();
+    const caption = await figure.locator('figcaption').boundingBox();
+    const button = await start.locator('.st-film__knopf').boundingBox();
+    expect(button.height).toBeGreaterThanOrEqual(44);
+    // The button stays clear of the seated man in the middle of the still.
+    if (width >= 768) expect(button.x + button.width).toBeLessThan(before.x + before.width * 0.45);
+    else expect(button.y).toBeGreaterThanOrEqual(before.y + before.width * 9 / 16 - 1);
+
+    await page.evaluate(() => {
+      window.filmClicks = [];
+      document.addEventListener('click', event => {
+        const link = event.target.closest('#strecke [data-track-action]');
+        window.filmClicks.push(link && link.dataset.trackAction);
+        // Ctrl-click has to stay native; keep the test on this page.
+        if (event.ctrlKey) { window.filmNative = !event.defaultPrevented; event.preventDefault(); }
+      });
+    });
+    await start.click({ modifiers: ['Control'] });
+    expect(await page.evaluate(() => window.filmNative)).toBe(true);
+    await expect(figure.locator('video')).toHaveCount(0);
+
+    await start.focus();
+    await page.keyboard.press('Enter');
+    const video = figure.locator('video');
+    await expect(video).toBeFocused();
+    await expect(start).toHaveCount(0);
+    expect(await page.evaluate(() => window.filmClicks)).toEqual(['home_video_play', 'home_video_play']);
+    expect(await video.evaluate(el => [el.controls, el.playsInline, el.textTracks[0].kind, el.textTracks[0].language, el.textTracks[0].label, el.textTracks[0].mode])).toEqual([true, true, 'captions', 'de', 'Deutsch', 'showing']);
+    const after = await video.boundingBox();
+    for (const side of ['x', 'y', 'width', 'height']) expect(Math.abs(after[side] - before[side])).toBeLessThan(1);
+    expect(Math.abs((await figure.locator('figcaption').boundingBox()).y - caption.y)).toBeLessThan(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+    await expect.poll(() => media.some(url => url.endsWith('.mp4'))).toBe(true);
+    expect(errors).toEqual([]);
+  });
+}
