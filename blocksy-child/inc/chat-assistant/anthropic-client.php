@@ -118,7 +118,7 @@ class HU_Chat_Anthropic_Client extends HU_Chat_Client {
 	}
 
 	/** One streamed attempt plus at most one more, and only while the visitor has seen nothing. */
-	public function invoke( string $body, callable $emit, ?callable $tick = null ): string {
+	public function invoke( #[\SensitiveParameter] string $body, callable $emit, ?callable $tick = null ): string {
 		for ( $try = 0; ; $try++ ) {
 			$stream                 = new HU_Chat_Anthropic_Stream();
 			$this->attempts[ $try ] = null;
@@ -152,7 +152,7 @@ class HU_Chat_Anthropic_Client extends HU_Chat_Client {
 		}
 	}
 
-	private function stream( string $body, HU_Chat_Anthropic_Stream $stream, callable $emit, ?callable $tick ): void {
+	private function stream( #[\SensitiveParameter] string $body, HU_Chat_Anthropic_Stream $stream, callable $emit, ?callable $tick ): void {
 		$parser = new HU_Chat_SSE_Parser();
 		$relay  = static function ( string $event, array $data ) use ( $emit ): void {
 			$emit( $event, 'probe' === $event ? [ 'stage' => 'anthropic_start' ] : $data );
@@ -188,7 +188,7 @@ class HU_Chat_Anthropic_Client extends HU_Chat_Client {
 		];
 	}
 
-	private function request( string $body, ?callable $tick, callable $consume ): void {
+	private function request( #[\SensitiveParameter] string $body, ?callable $tick, callable $consume ): void {
 		if ( null !== $this->transport ) {
 			( $this->transport )( $body, true, $consume, $tick );
 			return;

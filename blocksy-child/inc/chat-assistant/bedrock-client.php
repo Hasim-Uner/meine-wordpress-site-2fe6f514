@@ -9,7 +9,7 @@ abstract class HU_Chat_Client {
 	/** Each started request has an accounting slot, null if billing is uncertain. @var array<int, array<string, int>|null> */
 	public array $attempts = [];
 
-	abstract public function invoke( string $body, callable $emit, ?callable $tick = null ): string;
+	abstract public function invoke( #[\SensitiveParameter] string $body, callable $emit, ?callable $tick = null ): string;
 }
 
 final class HU_Chat_Anthropic_Stream {
@@ -80,7 +80,7 @@ final class HU_Chat_Bedrock_Client extends HU_Chat_Client {
 	}
 
 	/** Single streamed attempt without retry; the caller decides about the next model. */
-	public function invoke_stream( string $body, callable $emit, ?callable $tick = null ): void {
+	public function invoke_stream( #[\SensitiveParameter] string $body, callable $emit, ?callable $tick = null ): void {
 		$stream           = new HU_Chat_Anthropic_Stream();
 		$this->attempts[] = null;
 		try {
@@ -101,7 +101,7 @@ final class HU_Chat_Bedrock_Client extends HU_Chat_Client {
 	 * Return transport name; never retry after a visible partial response.
 	 * $tick runs from cURL's progress callback so collected text leaves on time while Bedrock pauses.
 	 */
-	public function invoke( string $body, callable $emit, ?callable $tick = null ): string {
+	public function invoke( #[\SensitiveParameter] string $body, callable $emit, ?callable $tick = null ): string {
 		$stream = new HU_Chat_Anthropic_Stream();
 		$this->attempts[] = null;
 		try {
@@ -145,7 +145,7 @@ final class HU_Chat_Bedrock_Client extends HU_Chat_Client {
 		return 'fallback';
 	}
 
-	private function stream( string $body, HU_Chat_Anthropic_Stream $stream, callable $emit, ?callable $tick ): void {
+	private function stream( #[\SensitiveParameter] string $body, HU_Chat_Anthropic_Stream $stream, callable $emit, ?callable $tick ): void {
 		$decoder = new HU_Chat_Eventstream();
 		$this->request( $body, true, $tick, static function ( string $chunk ) use ( $decoder, $stream, $emit ): void {
 			foreach ( $decoder->push( $chunk ) as $frame ) {
@@ -170,7 +170,7 @@ final class HU_Chat_Bedrock_Client extends HU_Chat_Client {
 		}
 	}
 
-	private function request( string $body, bool $stream, ?callable $tick = null, ?callable $consume = null ): string {
+	private function request( #[\SensitiveParameter] string $body, bool $stream, ?callable $tick = null, ?callable $consume = null ): string {
 		if ( null !== $this->transport ) {
 			return ( $this->transport )( $body, $stream, $consume, $tick );
 		}

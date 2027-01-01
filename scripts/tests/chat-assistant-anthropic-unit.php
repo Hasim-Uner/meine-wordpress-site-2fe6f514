@@ -3,6 +3,8 @@
  * Hermetic tests for the direct Anthropic provider. No WordPress boot; the only
  * sockets are on 127.0.0.1 (a local mock started as `… server`).
  */
+// Traces carry arguments here, whatever the local php.ini says: the leak checks need the worst case.
+ini_set( 'zend.exception_ignore_args', '0' );
 function mock_events( array $events ): string {
 	return implode( '', array_map( static fn( $e ) => 'event: ' . $e['type'] . "\ndata: " . json_encode( $e, JSON_UNESCAPED_UNICODE ) . "\n\n", $events ) );
 }
