@@ -18,7 +18,19 @@
 .seo-angebot .seo-angebot-wege { display: grid; gap: var(--s3); width: 100%; list-style: none; padding: 0; margin: 0; }
 .seo-angebot .seo-angebot-wege li { display: grid; justify-items: start; gap: var(--s2); border-top: 1px solid var(--haar); padding-top: var(--s3); }
 
+/* KI-Suche: Prüffragen links, Auszug aus dem Befund rechts. */
+.seo-angebot .seo-angebot-ki { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s5); align-items: start; width: 100%; }
+.seo-angebot .seo-angebot-liste--stapel > div { grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
+.seo-angebot .seo-angebot-auszug { display: grid; gap: var(--s2); margin: 0; padding: clamp(1.1rem, 2.4vw, 2rem); }
+.seo-angebot .seo-angebot-auszug figcaption { font-weight: 600; }
+.seo-angebot .seo-angebot-frage { font-family: var(--serif-display); font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem); line-height: 1.2; text-wrap: balance; }
+.seo-angebot .seo-angebot-auszug dl { margin: 0; }
+.seo-angebot .seo-angebot-auszug dl > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s2); padding-block: var(--s2); border-top: 1px solid var(--haar); }
+.seo-angebot .seo-angebot-auszug dt { color: var(--grau); }
+.seo-angebot .seo-angebot-auszug dd { margin: 0; }
+
 @media (max-width: 800px) {
+  .seo-angebot .seo-angebot-ki,
   .seo-angebot .seo-angebot-raster,
   .seo-angebot .seo-angebot-liste > div,
   .seo-angebot .seo-angebot-schritte { grid-template-columns: minmax(0, 1fr); }

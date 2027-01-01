@@ -19,6 +19,16 @@ $routes      = hu_get_commercial_route_map();
 $request_url = hu_get_contact_intake_url( 'project', 'seo' );
 $article_url = home_url( '/technisches-seo-performance-fundament/' );
 $code_url    = 'https://github.com/Hasim-Uner/meine-wordpress-site-2fe6f514/blob/dc4446fbdd1fb9cd91aad05383625ec51e39c57d/scripts/tests/navigation-contract.php';
+$openai_url    = 'https://developers.openai.com/api/docs/bots';
+$google_ai_url = 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide';
+
+// Erfundenes Beispiel, auf der Seite so gekennzeichnet.
+$ai_sample = [
+	[ 'ChatGPT', 'nennt drei Mitbewerber, Ihre Firma nicht' ],
+	[ 'Google', 'verlinkt Ihre Seite als dritte Quelle' ],
+	[ 'Hindernis', 'Suchcrawler von OpenAI in der Firewall gesperrt' ],
+	[ 'Korrektur', 'Regel ändern, danach erneut abfragen' ],
+];
 
 get_header();
 ?>
@@ -52,6 +62,34 @@ get_header();
 				<div><dt>Vorlagen und Seitenstruktur</dt><dd>Titel, Beschreibungen, Überschriften, interne Links und strukturierte Daten. Ich prüfe die vereinbarten Seiten und die WordPress-Vorlagen dahinter auf widersprüchliche oder fehlende Angaben.</dd></div>
 				<div><dt>Ladezeit und mobile Darstellung</dt><dd>Ladeverhalten und technische Engpässe auf den vereinbarten Seiten. Labortests und verfügbare Nutzungsdaten werden getrennt ausgewiesen; fehlende Daten werden als solche benannt.</dd></div>
 			</dl>
+		</div>
+	</section>
+
+	<section id="ki-suche" aria-labelledby="technical-seo-ai-title">
+		<div class="blatt seo-angebot-abschnitt">
+			<div class="seo-angebot-text">
+				<p class="gegenstand">KI-Suche, auch GEO genannt</p>
+				<h2 class="kopf" id="technical-seo-ai-title">Kommt Ihre Firma in KI-Antworten vor?</h2>
+				<p>Wer ChatGPT oder Google nach einem Anbieter fragt, bekommt oft eine fertige Antwort mit wenigen Links. Der SEO-Befund prüft deshalb mit, ob Ihre Website dort auftauchen kann. Das ist im Preis enthalten.</p>
+			</div>
+			<div class="seo-angebot-ki">
+				<dl class="seo-angebot-liste seo-angebot-liste--stapel">
+					<div><dt>Dürfen KI-Dienste Ihre Seiten lesen?</dt><dd>Ich prüfe robots.txt, Firewall und die Regeln für Textauszüge. Sperrt Ihre Website den Suchcrawler von OpenAI aus, zeigt ChatGPT sie <a class="satzlink" href="<?php echo esc_url( $openai_url ); ?>" target="_blank" rel="noopener noreferrer">nicht in seinen Suchantworten<span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a>.</dd></div>
+					<div><dt>Finden sie dort Ihr Angebot?</dt><dd>Leistungen, Orte und Kontaktdaten sollten schon im ausgelieferten Text der Seite stehen. Ich prüfe, was erst ein Skript nachlädt.</dd></div>
+					<div><dt>Wen nennen sie heute?</dt><dd>Ich stelle ChatGPT und der KI-Suche von Google fünf Fragen, die Ihre Kunden stellen würden. Sie sehen, welche Firmen genannt und welche Seiten verlinkt werden.</dd></div>
+				</dl>
+				<figure class="tafel seo-angebot-auszug" aria-labelledby="technical-seo-ai-sample">
+					<figcaption id="technical-seo-ai-sample">Erfundenes Beispiel: So steht es im Befund</figcaption>
+					<p class="seo-angebot-frage">„Wer baut Gewerbehallen in Niedersachsen?“</p>
+					<dl>
+						<?php foreach ( $ai_sample as $row ) : ?>
+						<div><dt><?php echo esc_html( $row[0] ); ?></dt><dd><?php echo esc_html( $row[1] ); ?></dd></div>
+						<?php endforeach; ?>
+					</dl>
+					<p class="seo-angebot-hinweis">Im echten Befund steht das Datum jeder Abfrage dabei.</p>
+				</figure>
+			</div>
+			<p class="seo-angebot-grenze"><strong>Eine Nennung sage ich nicht zu.</strong> KI-Antworten können bei jeder Abfrage anders ausfallen. Für Google gilt: Optimierung für KI-Antworten <a class="satzlink" href="<?php echo esc_url( $google_ai_url ); ?>" target="_blank" rel="noopener noreferrer">ist weiterhin SEO<span class="nur-vorlesen"> (öffnet in neuem Tab)</span></a>. Ein eigenes GEO-Paket brauchen Sie dafür nicht.</p>
 		</div>
 	</section>
 

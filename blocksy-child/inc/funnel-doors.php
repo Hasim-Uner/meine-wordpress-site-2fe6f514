@@ -532,7 +532,7 @@ function hu_offer_header() {
 		'technisches-seo-wordpress' => [
 			'short' => 'SEO',
 			'focus' => 'seo',
-			'links' => [ 'pruefumfang' => 'Prüfumfang', 'abnahme' => 'Abnahme', 'arbeitsbeispiel' => 'Beispiel', 'abgrenzung' => 'Eignung' ],
+			'links' => [ 'pruefumfang' => 'Prüfumfang', 'ki-suche' => 'KI-Suche', 'abnahme' => 'Abnahme', 'arbeitsbeispiel' => 'Beispiel', 'abgrenzung' => 'Eignung' ],
 		],
 		'wordpress-agentur-hannover' => [
 			'short' => 'Projekt',

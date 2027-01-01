@@ -598,7 +598,9 @@ kein erneut verkaufter Übernahme-Check. Alle bisherigen Preise bleiben.
 
 Abnahme bedeutet dokumentierten technischen Zustand und wiederholbare Prüfung,
 keine garantierte Indexierung, Position, Anfragezahl oder Anzeigenersparnis.
-Labortests und verfügbare Nutzungsdaten getrennt ausweisen. Arbeitsbeispiel aus
+Der Befund prüft KI-Suche (GEO) ohne Aufpreis mit: Zugang der Suchcrawler,
+ausgelieferter Text, fünf Kundenfragen. Keine Zusage einer Nennung, kein eigenes
+GEO-Paket. Labortests und verfügbare Nutzungsdaten getrennt ausweisen. Arbeitsbeispiel aus
 der eigenen Website ausdrücklich als eigenes Projekt und ohne Wirkungszahlen
 kennzeichnen. Der Fachartikel bleibt informativ und verlinkt den konkreten
 Leistungsumfang; lokaler Agentur-Intent, WordPress-Neubau, Übernahme und

@@ -294,7 +294,7 @@ function hu_get_forced_singular_seo_map() {
 			],
 			'technisches-seo-wordpress' => [
 				'title'       => 'Technisches WordPress-SEO: Befund & Korrektur | Haşim Üner',
-				'description' => sprintf( 'Technisches SEO für bestehende WordPress-Websites: SEO-Befund für %s netto zu Indexierung, Vorlagen und Ladezeit, danach Korrekturen zum Festpreis.', hu_seo_finding_price() ),
+				'description' => sprintf( 'Technisches SEO für bestehende WordPress-Websites: SEO-Befund für %s netto zu Indexierung, Ladezeit und KI-Suche, danach Korrekturen zum Festpreis.', hu_seo_finding_price() ),
 			],
 			'referenzen' => [
 				'title'       => 'WordPress-Referenzen und Projekte | Haşim Üner',

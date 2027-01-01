@@ -829,7 +829,7 @@ function hu_get_wordpress_technical_seo_service_definition() {
         'name'          => 'Technisches SEO für WordPress',
         'description'   => 'Technischen Befund und vereinbarte Korrekturen für bestehende WordPress-Websites abgrenzen. Umfang, Preis und Abnahmekriterien stehen vor dem Auftrag fest.',
         'serviceType'   => 'Technisches SEO für WordPress',
-        'serviceOutput' => 'Befund mit betroffenen URLs, Nachweis und Prioritäten; separat vereinbarte technische Korrekturen mit dokumentierter Prüfung',
+        'serviceOutput' => 'Befund mit betroffenen URLs, Nachweis und Prioritäten, auch zur Lesbarkeit und Nennung in KI-Antworten; separat vereinbarte technische Korrekturen mit dokumentierter Prüfung',
     ];
 }
 
