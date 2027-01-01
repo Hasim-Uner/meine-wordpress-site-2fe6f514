@@ -16,6 +16,11 @@ const HU_CHAT_MAX_USER_MESSAGES   = 20;
 const HU_CHAT_MAX_USER_CHARS      = 2000;
 const HU_CHAT_MAX_ASSISTANT_CHARS = 6000;
 const HU_CHAT_HOURLY_LIMIT        = 30;
+/**
+ * Raw request cap. The longest valid history is 20 × 2000 + 22 × 6000 characters;
+ * at six bytes each (fully escaped JSON) plus keys it stays just below 1 MiB.
+ */
+const HU_CHAT_MAX_BODY_BYTES      = 1048576;
 const HU_CHAT_TOOL_NAME           = 'anfrage_uebergeben';
 const HU_CHAT_ROUTES              = [ 'projekt', 'whitelabel', 'energie', 'sonstiges' ];
 
@@ -143,10 +148,10 @@ function hu_chat_thinking_settings( string $value ): array {
 
 const HU_CHAT_THINKING_OPTION = 'hu_chat_thinking_level';
 
-/** Stufen des Admin-Schalters. @return array<string, string> */
-function hu_chat_thinking_levels(): array {
+/** Stufen des Admin-Schalters. Bei Google lässt sich das Denken nicht abschalten. @return array<string, string> */
+function hu_chat_thinking_levels( string $provider = 'bedrock' ): array {
 	return [
-		'off'        => 'Aus – schnellste Antwort',
+		'off'        => 'google' === $provider ? 'Kurz – so wenig nachdenken wie möglich, schnellste Antwort' : 'Aus – schnellste Antwort',
 		'normal'     => 'Normal – kurz nachdenken (empfohlen)',
 		'gruendlich' => 'Gründlich – länger nachdenken, langsamer und teurer',
 	];
@@ -184,9 +189,18 @@ function hu_chat_max_tokens( array $thinking ): int {
 	return HU_CHAT_MAX_TOKENS + (int) $thinking['extra_tokens'];
 }
 
-/** Anthropic Messages body with the cached system prompt and both tools. */
-function hu_chat_conversation_body( array $messages, string $page, string $system, ?array $thinking = null ): string {
-	$thinking = $thinking ?? hu_chat_thinking_settings( hu_chat_thinking_value() );
+/** Thinking settings of the configured model; the lead model has its own. */
+function hu_chat_base_thinking( #[\SensitiveParameter] array $config ): array {
+	if ( 'google' !== ( $config['provider'] ?? 'bedrock' ) ) {
+		return hu_chat_thinking_settings( hu_chat_thinking_value() );
+	}
+	$fixed = hu_chat_google_effort_fixed( $config );
+	return hu_chat_google_thinking( '' !== $fixed ? $fixed : hu_chat_thinking_value() );
+}
+
+/** Anthropic Messages body with the cached system prompt and both tools. `$config` selects the request shape. */
+function hu_chat_conversation_body( array $messages, string $page, string $system, ?array $thinking = null, #[\SensitiveParameter] array $config = [] ): string {
+	$thinking = $thinking ?? hu_chat_base_thinking( $config );
 	$body     = [
 		'anthropic_version' => 'bedrock-2023-05-31',
 		'max_tokens'        => hu_chat_max_tokens( $thinking ),
@@ -197,6 +211,9 @@ function hu_chat_conversation_body( array $messages, string $page, string $syste
 		'tools'             => [ hu_chat_tool_definition(), hu_chat_booking_tool_definition() ],
 		'messages'          => $messages,
 	];
+	if ( 'google' === ( $config['provider'] ?? 'bedrock' ) ) {
+		$body = hu_chat_google_body_base( $body['max_tokens'], $thinking ) + $body;
+	}
 	foreach ( [ 'thinking', 'output_config' ] as $key ) {
 		if ( isset( $thinking[ $key ] ) ) {
 			$body[ $key ] = $thinking[ $key ];
@@ -280,7 +297,8 @@ function hu_chat_conversation_prepare( WP_REST_Request $request ) {
 	if ( is_wp_error( $permission ) ) {
 		return $permission;
 	}
-	$data     = json_decode( $request->get_body(), true, 8 );
+	$raw      = (string) $request->get_body();
+	$data     = strlen( $raw ) <= HU_CHAT_MAX_BODY_BYTES ? json_decode( $raw, true, 8 ) : null;
 	$messages = is_array( $data ) ? hu_chat_normalize_messages( $data['messages'] ?? null ) : null;
 	if ( null === $messages ) {
 		return new WP_Error( 'chat_payload', 'Die Nachricht ist zu lang oder ungültig. Bitte kürzer formulieren oder ein neues Gespräch beginnen.', [ 'status' => 400 ] );
@@ -291,9 +309,9 @@ function hu_chat_conversation_prepare( WP_REST_Request $request ) {
 		error_log( '[hu-chat] prompt_unavailable' );
 		return new WP_Error( 'chat_unavailable', hu_chat_unavailable_text(), [ 'status' => 503 ] );
 	}
-	$thinking    = hu_chat_thinking_settings( hu_chat_thinking_value() );
-	$body        = hu_chat_conversation_body( $messages, hu_chat_normalize_page( $data['page'] ?? '/' ), $system, $thinking );
 	$config      = hu_chat_config();
+	$thinking    = hu_chat_base_thinking( $config );
+	$body        = hu_chat_conversation_body( $messages, hu_chat_normalize_page( $data['page'] ?? '/' ), $system, $thinking, $config );
 	$lead        = hu_chat_lead_job( $config, $messages, hu_chat_normalize_page( $data['page'] ?? '/' ), $system );
 	$reservation = hu_chat_budget_reserve( $config, strlen( $body ), hu_chat_max_tokens( $thinking ), $lead );
 	if ( false === $reservation && null !== $lead ) {
@@ -320,7 +338,7 @@ function hu_chat_conversation_prepare( WP_REST_Request $request ) {
  *
  * @return array{config: array<string, mixed>, body: string, bytes: int, max_tokens: int}|null
  */
-function hu_chat_lead_job( array $config, array $messages, string $page, string $system ): ?array {
+function hu_chat_lead_job( #[\SensitiveParameter] array $config, array $messages, string $page, string $system ): ?array {
 	$lead = hu_chat_lead_config( $config );
 	if ( null === $lead ) {
 		return null;
@@ -335,7 +353,7 @@ function hu_chat_lead_job( array $config, array $messages, string $page, string 
  *
  * @return string `haupt` or `basis`.
  */
-function hu_chat_conversation_run( ?HU_Chat_Bedrock_Client $lead, string $lead_body, HU_Chat_Bedrock_Client $base, string $body, callable $emit, ?callable $tick = null ): string {
+function hu_chat_conversation_run( ?HU_Chat_Bedrock_Client $lead, string $lead_body, HU_Chat_Client $base, string $body, callable $emit, ?callable $tick = null ): string {
 	if ( null !== $lead ) {
 		try {
 			$lead->invoke_stream( $lead_body, $emit, $tick );
@@ -368,13 +386,17 @@ function hu_chat_usage_summary( array $attempts ): array {
 }
 
 /** Constant error category only; never the exception text or any message. */
-function hu_chat_conversation_log_failure(): void {
-	error_log( '[hu-chat] conversation_transport_failed' );
+function hu_chat_conversation_log_failure( ?Throwable $error = null, string $provider = 'bedrock' ): void {
+	if ( 'google' === $provider && null !== $error ) {
+		hu_chat_google_record_failure( $error );
+	} else {
+		error_log( '[hu-chat] conversation_transport_failed' );
+	}
 	if ( function_exists( 'nexus_api_telemetry_append_log' ) ) {
 		nexus_api_telemetry_append_log( [
 			'timestamp'    => current_time( 'timestamp' ),
 			'route'        => '/nexus/v1/chat/messages',
-			'error_code'   => 'bedrock_transport_failed',
+			'error_code'   => $provider . '_transport_failed',
 			'http_status'  => 502,
 			'payload_keys' => [],
 		] );
@@ -400,6 +422,25 @@ function hu_chat_conversation_emitter( HU_Chat_SSE_Writer $writer ): callable {
 	};
 }
 
+/** One answer into the open stream: done or error event, failure category, settlement. */
+function hu_chat_conversation_answer( array $job, #[\SensitiveParameter] array $config, HU_Chat_Client $client, ?HU_Chat_Bedrock_Client $lead, HU_Chat_SSE_Writer $writer ): void {
+	$emit = hu_chat_conversation_emitter( $writer );
+	try {
+		$model = hu_chat_conversation_run( $lead, $job['lead']['body'] ?? '', $client, $job['body'], $emit, [ $writer, 'tick' ] );
+		$used  = 'haupt' === $model ? $lead->attempts : $client->attempts;
+		if ( 'google' === $config['provider'] ) {
+			hu_chat_google_record_success();
+		}
+		$writer->emit( 'done', [ 'anbieter' => $config['provider'], 'modell' => $model, 'ablehnung' => (int) get_transient( HU_CHAT_LEAD_PAUSE ), 'tokens' => hu_chat_usage_summary( $used ) ] );
+	} catch ( Throwable $error ) {
+		hu_chat_conversation_log_failure( $error, $config['provider'] );
+		$writer->emit( 'error', [ 'text' => hu_chat_unavailable_text() ] );
+	} finally {
+		$writer->finish();
+		hu_chat_spike_settle( $job['reservation'], $client->attempts, $config['prices'], $lead ? $lead->attempts : [], $lead ? HU_CHAT_LEAD_MODEL['prices'] : [] );
+	}
+}
+
 /** @return bool */
 function hu_chat_conversation_serve( $served, $response, $request, $server ) {
 	if ( '/nexus/v1/chat/messages' !== rtrim( $request->get_route(), '/' ) || ! isset( $GLOBALS['hu_chat_conversation'] ) || 200 !== $response->get_status() ) {
@@ -410,21 +451,7 @@ function hu_chat_conversation_serve( $served, $response, $request, $server ) {
 	$config = hu_chat_config();
 	hu_chat_stream_begin();
 	ignore_user_abort( true ); // Always settle the reservation after disconnect.
-	$writer = new HU_Chat_SSE_Writer( hu_chat_flush_pad() );
-	$emit   = hu_chat_conversation_emitter( $writer );
-	$client = new HU_Chat_Bedrock_Client( $config );
-	$lead   = isset( $job['lead'] ) ? new HU_Chat_Bedrock_Client( $job['lead']['config'] ) : null;
-	try {
-		$model = hu_chat_conversation_run( $lead, $job['lead']['body'] ?? '', $client, $job['body'], $emit, [ $writer, 'tick' ] );
-		$used  = 'haupt' === $model ? $lead->attempts : $client->attempts;
-		$writer->emit( 'done', [ 'modell' => $model, 'ablehnung' => (int) get_transient( HU_CHAT_LEAD_PAUSE ), 'tokens' => hu_chat_usage_summary( $used ) ] );
-	} catch ( Throwable $error ) {
-		hu_chat_conversation_log_failure();
-		$writer->emit( 'error', [ 'text' => hu_chat_unavailable_text() ] );
-	} finally {
-		$writer->finish();
-		hu_chat_spike_settle( $job['reservation'], $client->attempts, $config['prices'], $lead ? $lead->attempts : [], $lead ? HU_CHAT_LEAD_MODEL['prices'] : [] );
-	}
+	hu_chat_conversation_answer( $job, $config, hu_chat_client( $config ), isset( $job['lead'] ) ? new HU_Chat_Bedrock_Client( $job['lead']['config'] ) : null, new HU_Chat_SSE_Writer( hu_chat_flush_pad() ) );
 	return true;
 }
 add_filter( 'rest_pre_serve_request', 'hu_chat_conversation_serve', 10, 4 );

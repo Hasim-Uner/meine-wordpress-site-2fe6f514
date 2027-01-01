@@ -96,7 +96,52 @@ Terminlinks im Text rendert das Band als Schaltfläche („Termin mit Haşim wä
 auch wenn das Modell sie fett setzt oder als nackte Adresse schreibt.
 `cal-embed.js` öffnet sie als Overlay und gibt `metadata[quelle]=chat` mit.
 
-## Beratungsmodell und Basismodell
+## Anbieter: Bedrock oder Google Cloud
+
+`HU_CHAT_PROVIDER` in `wp-config.php` wählt den Anbieter. Nur `google`
+schaltet auf Google Cloud um, jeder andere oder fehlende Wert bleibt
+`bedrock`. Es gibt keinen Rückfall vom einen zum anderen: Gespräche gehen nur
+an den Anbieter, den die Datenschutzerklärung nennt. `page-datenschutz.php`
+liest denselben Schalter für den Abschnitt `#ki-chat` und das Standdatum.
+Der erste Aufruf nach dem Umschalten leert den Seitencache
+(`hu_chat_provider_follow()`); zur Sicherheit auch von Hand leeren.
+
+Google Cloud (`google-client.php`), Claude als von Google betriebenes Modell:
+
+- Nur der EU-Endpunkt `aiplatform.eu.rep.googleapis.com` mit `locations/eu`, fest
+  im Code, `:streamRawPredict`, Antwort als Text-SSE. Das Modell steht in der
+  Adresse, `anthropic_version` (`vertex-2023-10-16`) und `stream: true` im Body.
+- Erlaubt sind nur die Modelle der Preistabelle in `config.php`: Sonnet 5.6
+  (Standard) und Opus 5.5. Opus 5.6, Fable und Mythos nicht, weil Google dort bis
+  zu 30 Tage speichert. Kein Beratungsmodell davor.
+- Anmeldung mit Dienstkonto ohne Bibliothek: signiertes JWT (RS256) gegen ein
+  Token von `oauth2.googleapis.com`, je Antwort neu, höchstens 8 s. Schlüssel und
+  Token bleiben im Speicher, nie in Datenbank, Datei oder Log.
+- Das Modell denkt immer. Aus dem Schalter „Nachdenken“ wird `low`, `medium`
+  oder `high`, feste Budgets aus `HU_CHAT_THINKING` werden übersetzt.
+  `HU_GOOGLE_EFFORT` geht beidem vor. Ab `high` können lange Antworten an die
+  35 Sekunden stoßen.
+- Ein zweiter Versuch nur bei 5xx oder Verbindungsabbruch vor sichtbarem Text
+  oder gescheiterter Anmeldung ohne 4xx. Nie nach 4xx, Zeitüberschreitung des
+  Modellaufrufs (35 s) oder `refusal`. Ohne zustande gekommenen Modellaufruf
+  wird nichts gebucht.
+- Fehler landen als feste Kategorie im Log: `google_login_rejected_400`
+  (Schlüssel), `google_rejected_403` (Modellaufruf). Die Adminseite zeigt die
+  letzte Ablehnung in Worten. Ungültige Zugangsdaten, ein anderes Modell oder
+  fehlendes OpenSSL blenden den Chat ganz aus.
+
+Einrichtung: Projekt mit Abrechnung, Schnittstelle `aiplatform.googleapis.com` und
+Modell im Model Garden aktivieren, Dienstkonto nur mit der Rolle „Agent Platform
+User“ (`roles/aiplatform.user`), JSON-Schlüssel erzeugen. Die EU hat eigene
+Kontingente (`eu_multi_region_…`); stehen sie auf 0, antwortet Google mit 429.
+Protokollierung der Modellaufrufe und Weitergabe an Anthropic nicht einschalten,
+ebenso nicht das Cyber Verification Program: Damit speichert Google auch bei
+Sonnet und Opus 5.5 bis zu 30 Tage.
+
+Besucher sehen bei jedem Fehler beider Anbieter den Kontakttext und einen Link
+zur Kontaktseite.
+
+## Beratungsmodell und Basismodell (nur Bedrock)
 
 Claude Opus 4.6 antwortet zuerst, mit mittlerer Denkstufe. Gewünscht ist Opus 5.5
 (Haşims Wahl vom 25.12.2026), AWS hat es für das Konto aber noch nicht
@@ -128,7 +173,8 @@ lassen. Gesprächsinhalte stehen nicht darin.
 
 ## Nachdenken vor der Antwort
 
-Dieser Abschnitt gilt für das Basismodell.
+Dieser Abschnitt gilt für das Basismodell auf Bedrock, für Google Cloud
+siehe „Anbieter“.
 
 Schalter unter Werkzeuge → KI-Assistent: Aus, Normal (Standard), Gründlich.
 Bis Claude 4.5 wird daraus ein festes Budget (2048 bzw. 4096 Tokens), bei
@@ -153,7 +199,7 @@ gemeinsam wechseln.
   Nur Text, keine Tool-Blöcke. Führende Assistent-Turns (Begrüßung) fallen
   weg, gleiche Rollen werden zusammengelegt, der letzte Turn muss vom
   Besucher sein. Höchstens 20 Besucher-Turns, je 2.000 Zeichen,
-  Assistent-Turns je 6.000 Zeichen. Steuerzeichen außer Zeilenumbruch und
+  Assistent-Turns je 6.000 Zeichen, die Anfrage insgesamt 1 MiB. Steuerzeichen außer Zeilenumbruch und
   Tab werden entfernt. Die Seite ist nur ein Hinweis; alles außer einem
   relativen Pfad wird `/`.
 - Zugriff: Modus und Konfiguration, Origin bzw. Referer auf den eigenen Host.
@@ -262,77 +308,8 @@ Website. Sie ersetzt den früheren Abschnitt „Einwände“ im Systemprompt.
 
 ---
 
-# Phase eins: Admin-Transport-Spike (Historie)
-
-## Spike-Contract
-
-Dieser Stand implementiert ausschließlich den ersten, verpflichtenden Spike
-und die separat beauftragte Prompt-Vorlage samt Kanon-Ersetzung. Ein öffentlicher
-Chat, Knowledge-Builder, Tool-Aufruf und CRM-Handover sind noch nicht aktiv.
-Es gibt keinen Orb, Footer-Hook, Browser-Speicher oder öffentlichen Chat-Asset-
-Request. Bestehende Formulare, CRM- und Brevo-Strecken ändern ihren Contract nicht.
-
-Der tatsächliche Testpfad:
-
-1. Ein eingeloggter Administrator öffnet **Werkzeuge → Chat: Streaming-Test**.
-2. Erst der Klick startet einen First-Party-POST an `/wp-json/nexus/v1/chat`.
-3. Das Payload ist exakt `{}` oder `{"padding":true|false}`; der einzige
-   Schalter wählt, ob jede Sendung aufgefüllt wird (`padded`) oder zum
-   Vergleich nicht (`plain`). Nachrichten, Empfänger, Adressen und
-   frei wählbare Modell- oder Hostnamen werden nicht akzeptiert.
-4. Die Route verlangt `HU_CHAT_MODE=preview`,
-   vollständige Runtime-Konfiguration, `manage_options` und einen REST-Nonce.
-   Die WordPress-Umgebung schränkt den Durchlauf nicht ein; er ist auch auf
-   der Live-Box erlaubt. `live` und anonyme Besucher bleiben gesperrt.
-   Bei `off`, fehlender/ungültiger Konfiguration oder fehlendem cURL werden
-   weder Route noch Admin-Menü registriert. Auch ein direkter Aufruf der
-   Admin-Seite erzeugt dann kein Markup oder Skript.
-5. Vor Inferenz reserviert die Route atomar das konservative Kostenmaximum
-   für Stream **und** einen möglichen Fallback im laufenden UTC-Monat. Danach
-   folgen Stundenlimit (gesalzener IP-Hash, höchstens 30 Aufrufe) und Payload.
-6. WordPress sendet nur den festen Zähltest „Zähle langsam von 1 bis 30, jede
-   Zahl in eine eigene Zeile.“ mit `max_tokens` 200 an Bedrock Frankfurt
-   (`HU_CHAT_SPIKE_PROMPT`, `HU_CHAT_SPIKE_MAX_TOKENS` in `config.php`). Die
-   Budgetreservierung deckt diese Ausgabegrenze für Stream und Fallback ab.
-   Eigene SigV4-Signatur, cURL, TLS-Prüfung, keine Redirects und kein SDK.
-7. Binäre AWS-Frames werden inkrementell einschließlich beider CRCs geprüft.
-   Anthropic-Textdeltas werden als SSE `text` ausgegeben; Start und Transport
-   erscheinen als `probe`, Abschluss als `done`, Fehler als `error`.
-8. Ein Fallback auf `InvokeModel` erfolgt höchstens einmal und ausschließlich
-   vor sichtbarem Text. Er gilt nicht als bestandener Streaming-Test.
-9. Die endgültige Usage ersetzt bekannte Kostenreservierungen. Unterbrochene
-   oder unklare Versuche behalten ihr Kostenmaximum. Zähler speichern nur
-   Kosten und Tokenzahlen. Datenbankfehler verhindern neue Modellaufrufe.
-
-`rest_pre_serve_request` liefert SSE ohne REST-JSON-Hülle. Vor dem ersten Byte
-schaltet die Route PHP-seitige Komprimierung ab (`zlib.output_compression`,
-`brotli.output_compression`, unter Apache `no-gzip`), schließt alle
-Output-Buffer und entfernt `Content-Length` (`hu_chat_stream_begin()` in
-`sse.php`). Gesendet werden `Content-Type: text/event-stream`,
-`Cache-Control: no-store, no-transform`, `Content-Encoding: identity` und
-`X-Accel-Buffering: no`. `identity` ist keine registrierte Inhaltskodierung, aber nginx
-und viele Proxys komprimieren nicht erneut, sobald eine Kodierung gesetzt ist.
-Was danach Raidboxes (nginx, Varnish, CDN) tut, kann PHP nicht erzwingen.
-
-**Sendetakt gegen größenbasierte Proxy-Puffer** (`HU_Chat_SSE_Writer`):
-Textdeltas werden gesammelt und höchstens alle 120 ms als ein `text`-Event
-gesendet (`HU_CHAT_FLUSH_INTERVAL_MS`). Andere Events (`probe`, `done`,
-`error`) gehen sofort raus, vorher der gesammelte Text. Damit Text auch
-während einer Bedrock-Pause rechtzeitig rausgeht, prüft cURLs
-Progress-Callback den Takt ebenfalls. Jede Sendung wird mit einem
-SSE-Kommentar (`:` plus Leerzeichen) auf ganze Blöcke von `HU_CHAT_FLUSH_PAD`
-Byte aufgefüllt, danach `flush()`. Standard 4096, per `wp-config.php`
-überschreibbar, `0` schaltet das Auffüllen ab, Maximum 65536, ungültige
-Werte behalten 4096. Der Browser-Parser ignoriert Kommentare. Kosten: ein
-Block je Sendung, also bei 120 ms Takt rund 33 KB je Sekunde Antwortzeit.
-Auf der Testseite wählt die Checkbox `padded` (Standard, konfigurierter
-Block) oder `plain` (ohne Auffüllen, gleicher Takt) zum Vergleich.
-Ein Client-Disconnect verhindert die abschließende Budgetabrechnung nicht.
-
-Fehlertexte nennen nur die kanonische Kontaktadresse. `error_log` und vorhandene
-API-Telemetrie erhalten ausschließlich feste Kategorien, keine AWS-Fehlertexte,
-Nachrichten, Zugangsdaten oder Payload-Schlüssel. Die allgemeine API-Telemetrie
-überspringt `/chat` und `/chat/*`, da auch fremde JSON-Schlüssel PII enthalten können.
+Der Admin-Streaming-Test, sein Sendetakt gegen Proxy-Puffer und die Abnahme auf
+der Live-Box stehen in [chat-assistant/streaming-test.md](chat-assistant/streaming-test.md).
 
 ## Konfiguration und externe Voraussetzungen
 
@@ -342,10 +319,14 @@ Konfiguration. Keine Zugangsdaten ins Repo, PR, Testprotokoll oder Chat kopieren
 | Konstante | Voraussetzung |
 | --- | --- |
 | `HU_CHAT_MODE` | `preview`; Standard `off` |
+| `HU_CHAT_PROVIDER` | `bedrock` (Standard) oder `google` |
+| `HU_GOOGLE_SERVICE_ACCOUNT` | nur für `google`; JSON-Schlüsseldatei des Dienstkontos, am einfachsten als base64 (`base64 -w0 datei.json`) |
+| `HU_GOOGLE_MODEL_ID` | optional; `claude-sonnet-5-6` (Standard) oder `claude-opus-5-5` |
+| `HU_GOOGLE_EFFORT` | optional; `low`, `medium`, `high`, `xhigh` oder `max`, geht dem Schalter im Admin vor |
 | `HU_BEDROCK_ACCESS_KEY_ID` | IAM-Benutzer `iris`, lokal auf Raidboxes hinterlegt |
 | `HU_BEDROCK_SECRET_ACCESS_KEY` | zugehöriger privater Schlüssel |
 | `HU_BEDROCK_REGION` | ausschließlich `eu-central-1` |
-| `HU_BEDROCK_MODEL_ID` | vorerst `eu.anthropic.claude-haiku-4-5-20251001-v1:0`, explizit setzen |
+| `HU_BEDROCK_MODEL_ID` | Basismodell, EU-Profil (`eu.anthropic.…`), explizit setzen; das aktive steht unter Werkzeuge → KI-Assistent |
 | `HU_CHAT_MONTHLY_BUDGET_USD` | Standard `20` |
 | `HU_CHAT_FLUSH_PAD` | optional; Blockgröße der SSE-Auffüllung in Byte, Standard `4096`, `0` = aus |
 | `HU_CHAT_PRICE_INPUT` | verifizierter USD-Preis je Million Eingabetokens |
@@ -353,7 +334,8 @@ Konfiguration. Keine Zugangsdaten ins Repo, PR, Testprotokoll oder Chat kopieren
 | `HU_CHAT_PRICE_CACHE_WRITE` | verifizierter USD-Preis je Million Cache-Schreibtokens |
 | `HU_CHAT_PRICE_CACHE_READ` | verifizierter USD-Preis je Million Cache-Lesetokens |
 
-Die Modell-ID hat **keinen Code-Standardwert**. Das Format verlangt ein
+Die Bedrock-Modell-ID hat **keinen Code-Standardwert**. Die `HU_CHAT_PRICE_*`
+gelten nur für Bedrock. Das Format verlangt ein
 Anthropic-EU-Profil; ein späteres verifiziertes Sonnet-Profil wird ausschließlich
 über die Konstante gewählt. Die vorher im Auftrag genannte Sonnet-ID war nicht
 bestätigt. Die AWS-Konsole muss Zugriff, exakte Profil-ID und EU-Zielregionen
@@ -397,47 +379,6 @@ Regeln verbieten numerische Literale und E-Mail-Adressen gezielt in der neuen
 Prompt-Datei. `test:chat` prüft zudem jede Regel der Kanon-Sperrliste direkt gegen
 die Vorlage und verifiziert die aktuelle Kanon-Ersetzung.
 
-## Streaming-Abnahme auf der Live-Box: offen
-
-Erster Durchlauf (Hallo-Test, von Hasim gemeldet): `transport=stream`, also
-lieferte Bedrock tatsächlich einen Stream. Alle Events kamen aber in einem
-Chunk bei 630 ms an, obwohl `ready` bei `server_ms` 0 gesendet wurde. Status
-`buffering_or_timing_unresolved`.
-
-Zweiter Durchlauf (Zähltest mit einmaligem Padding nach `ready`, von Hasim
-gemeldet): Das Padding kam bei 91 ms an, alle folgenden kleinen Events
-gesammelt bei 763 ms. Befund: Die Strecke puffert größenbasiert (~4 KB).
-Daraus folgt der Sendetakt mit aufgefüllten Blöcken oben. Offen ist der
-dritte Durchlauf: `text_arrivals_distinct` muss größer als 1 sein.
-
-Nach Deploy und privater Konfiguration auf der Live-Box:
-
-1. Als Admin die Testseite öffnen; DevTools Network mit geöffnetem Timing-Panel.
-2. Je einen Durchlauf **ohne** und **mit** Padding starten, Response und
-   Event-Ankunft kontrollieren.
-3. **Protokoll herunterladen**: `chat-live-stream-plain.json` bzw.
-   `chat-live-stream-padded.json` enthalten Status, Chunk-Größen, Server- und
-   Browserzeiten sowie `headers`: `Content-Encoding`, `Content-Length`,
-   `Transfer-Encoding`, `Server`, `Via`, `Vary`, `X-Cache` und alle übrigen
-   `X-*`-Header, die der Browser sieht. Namen mit `nonce`, `token`, `auth`,
-   `key`, `secret`, `session` oder `cookie` (etwa `X-WP-Nonce`) werden
-   ausgelassen. `summary` nennt Chunk- und Textanzahl, verschiedene
-   Ankunftszeiten der Text-Events, Protokoll (`next_hop_protocol`) und
-   `encoded_body_size`/`decoded_body_size`; weichen beide ab, wurde unterwegs
-   komprimiert. Zusätzlich einen bereinigten DevTools-Ausschnitt ohne
-   Cookies/Authorization sichern.
-4. Mindestens zwei zeitlich getrennte Ankünfte nachweisen: `ready` vor dem
-   Bedrock-Abschluss und tatsächliche `text`-Events mit `done.transport=stream`.
-   `incremental_delivery_observed` verlangt zusätzlich mindestens zwei
-   verschiedene Ankunftszeiten der `text`-Events. Es ist ein Hinweis, keine
-   automatische Freigabe.
-   Fallback oder unklare Zeiten verlangen Untersuchung/Wiederholung.
-5. Ergebnis und bereinigte Protokolle am zugehörigen Spike-PR festhalten.
-   Erst nach bestandenem Gate mit dem übrigen Ausbau beginnen.
-6. Nach dem Durchlauf `HU_CHAT_MODE=off` setzen: Route und Admin-Menü
-   verschwinden. Öffentliche Seiten erhalten in diesem Stand bei jedem
-   Modus weder Orb noch Chat-Assets.
-
 ## Tests und Primärquellen
 
 `npm run test:chat` (Transport, Gespräch, Terminbuchung) läuft ohne Netz und ist in `scripts/check.py` eingebunden:
@@ -450,6 +391,7 @@ Kanon-Ersetzung. Das binäre Fixture ist **synthetisch**, unabhängig mit Python
 `struct`/`zlib` erstellt; ein echtes Bedrock-Recording ist nach dem Live-Box-
 Durchlauf zu ergänzen.
 
+- [Claude auf Google Cloud](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Datenstandort](https://docs.cloud.google.com/gemini/platform/resources/data-residency), [Speicherung](https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention), [Anmeldung mit Dienstkonto](https://developers.google.com/identity/protocols/oauth2/service-account#httprest), [Claude-Streaming](https://platform.claude.com/docs/en/build-with-claude/streaming)
 - [AWS SigV4](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-create-signed-request.html)
 - [AWS botocore get-vanilla-Vektor](https://github.com/boto/botocore/blob/develop/tests/unit/auth/aws4_testsuite/get-vanilla/get-vanilla.authz), Blob `551c0271d4a5ebf8aff478f5286eb12701a41182`; Request-Blob `0f7a9bfae3680836a2746b5bf7a33a6fa2b93c34`.
 - [AWS Event-Stream-Spezifikation](https://smithy.io/2.0/aws/amazon-eventstream.html)

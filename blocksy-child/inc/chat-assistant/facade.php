@@ -170,6 +170,7 @@ function hu_chat_render_facade(): void {
 		'intro'    => array_merge( $intro, [ 'chips' => hu_chat_entries( $intro['chips'] ) ] ),
 		'booking'  => array_values( array_unique( $urls ) ),
 		'contact'  => hu_get_contact_email(),
+		'kontakt'  => function_exists( 'nexus_get_contact_url' ) ? nexus_get_contact_url() : home_url( '/kontakt/' ),
 		'promise'  => hu_response_promise( 'value' ),
 		'projects' => home_url( '/referenzen/' ),
 		'preview'  => 'preview' === hu_chat_config()['mode'],

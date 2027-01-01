@@ -57,6 +57,8 @@ for (const seite of Object.keys(seiten)) {
             '<details name="liste"><summary>Frage aus der Datenbank</summary><p>Antwort mit <strong>Betonung</strong>.</p></details>');
         });
       }
+      // Auch mit reduzierter Bewegung laufen Farbwechsel 0,01 ms je Ebene. Erst die fertigen Farben messen.
+      await page.waitForFunction(() => !document.getAnimations().some(a => a instanceof CSSTransition));
       expect(await page.evaluate(sichtpruefung)).toEqual([]);
     });
   }

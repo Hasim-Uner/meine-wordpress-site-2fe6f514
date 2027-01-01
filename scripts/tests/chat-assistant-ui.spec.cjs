@@ -18,7 +18,7 @@ const weekendDays = [
   { datum: '2027-01-03', kurz: 'So 3. Jan.', zeiten: [slot(3, 10)] },
 ];
 
-async function setup(page, { slots = { ok: true, tage: freeDays }, bookings = [], fail = false, delayed = false, home = false, body = answer, start = '/', footer = '<footer class="fuss" role="contentinfo">Kontakt <a href="/kontakt/" data-hu-chat-open>Argos fragen</a></footer>' } = {}) {
+async function setup(page, { slots = { ok: true, tage: freeDays }, bookings = [], fail = false, delayed = false, home = false, body = answer, cut = false, start = '/', footer = '<footer class="fuss" role="contentinfo">Kontakt <a href="/kontakt/" data-hu-chat-open>Argos fragen</a></footer>' } = {}) {
   const facade = render(start);
   const requests = [];
   let release;
@@ -51,7 +51,7 @@ async function setup(page, { slots = { ok: true, tage: freeDays }, bookings = []
       await responseReady;
       return route.fulfill(fail
         ? { status: 503, contentType: 'application/json', body: JSON.stringify({ message: 'Bitte erneut versuchen.' }) }
-        : { contentType: 'text/event-stream', body });
+        : { contentType: 'text/event-stream', body: cut || body.includes('event: error') ? body : `${body}event: done\ndata: {}\n\n` });
     }
     if (url.origin !== 'https://hasimuener.de') return route.abort();
     return route.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="de"><head>
@@ -170,7 +170,8 @@ test('failed response remains visible and keeps the message for retry', async ({
   await input.fill('Meine Frage');
   await input.press('Enter');
   await expect(page.locator('.hu-chat__status')).toBeVisible();
-  await expect(page.locator('.hu-chat__status')).toHaveText('Bitte erneut versuchen.');
+  await expect(page.locator('.hu-chat__status')).toHaveText('Bitte erneut versuchen. Zur Kontaktseite');
+  await expect(page.locator('.hu-chat__status a')).toHaveAttribute('href', 'https://hasimuener.de/kontakt/');
   await expect(input).toHaveValue('Meine Frage');
   // One message, one error: neither the question nor the failure stays in the log.
   await expect(page.locator('.hu-chat__msg')).toHaveCount(1);
@@ -178,6 +179,55 @@ test('failed response remains visible and keeps the message for retry', async ({
   await page.getByRole('button', { name: 'Neues Gespräch' }).click();
   await expect(page.locator('.hu-chat__status')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Wo hakt es gerade?' })).toBeVisible();
+});
+
+const sorry = 'event: error\ndata: {"text":"Der Assistent ist gerade nicht erreichbar."}\n\n';
+for (const [label, body, kept] of [['before', sorry, false], ['after', answer + sorry, true]]) {
+  test(`an error event ${label} the first text leads to the contact page`, async ({ page }) => {
+    await setup(page, { body });
+    await launcherOf(page).click();
+    await page.locator('.hu-chat__input').fill('Ich brauche eine Website.');
+    await page.getByRole('button', { name: 'Senden' }).click();
+    const status = page.locator('.hu-chat__status');
+    await expect(status).toHaveText('Der Assistent ist gerade nicht erreichbar. Zur Kontaktseite');
+    await expect(page.locator('.hu-chat__text:visible')).toHaveCount(kept ? 1 : 0);
+    await expect(page.locator('.hu-chat__input')).toHaveValue(kept ? '' : 'Ich brauche eine Website.');
+    const link = status.getByRole('link', { name: 'Zur Kontaktseite' });
+    await expect(link).toHaveAttribute('href', 'https://hasimuener.de/kontakt/');
+    await page.locator('.hu-chat__input').focus();
+    for (let i = 0; i < 3 && !(await link.evaluate(a => a === document.activeElement)); i++) await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+    const look = await link.evaluate(a => ({ color: getComputedStyle(a).color, text: getComputedStyle(a.parentElement).color, line: getComputedStyle(a).textDecorationLine, outline: getComputedStyle(a).outlineStyle }));
+    expect(look).toEqual({ color: look.text, text: look.text, line: 'underline', outline: 'solid' });
+  });
+}
+
+test('a stream that ends without a word counts as a failure', async ({ page }) => {
+  await setup(page, { body: 'event: text\ndata: {"text":"Angefangener Satz"}\n\n', cut: true });
+  await launcherOf(page).click();
+  await page.locator('.hu-chat__input').fill('Ich brauche eine Website.');
+  await page.getByRole('button', { name: 'Senden' }).click();
+  await expect(page.locator('.hu-chat__status')).toContainText('Der Assistent ist gerade nicht erreichbar.');
+  await expect(page.locator('.hu-chat__status a')).toHaveText('Zur Kontaktseite');
+});
+
+test('a lost connection and a conversation that is too long lead to the contact page', async ({ page }) => {
+  await setup(page);
+  await store(page, talk(19));
+  await launcherOf(page).click();
+  await page.route('**/chat/messages', route => route.abort());
+  const status = page.locator('.hu-chat__status');
+  await page.locator('.hu-chat__input').fill('Noch eine Frage');
+  await page.getByRole('button', { name: 'Senden' }).click();
+  await expect(status).toHaveText('Der Assistent ist gerade nicht erreichbar. Schreiben Sie bitte an test@example.invalid. Zur Kontaktseite');
+  await page.unroute('**/chat/messages');
+  await page.getByRole('button', { name: 'Senden' }).click();
+  await expect(status).toBeHidden();
+  await expect(page.locator('.hu-chat__bar')).not.toHaveClass(/is-busy/);
+  await page.locator('.hu-chat__input').fill('Und noch eine');
+  await page.getByRole('button', { name: 'Senden' }).click();
+  await expect(status).toContainText('Dieses Gespräch ist lang geworden.');
+  await expect(status.getByRole('link', { name: 'Zur Kontaktseite' })).toBeVisible();
 });
 
 test('late answer preserves collapse and focus in another form', async ({ page }) => {

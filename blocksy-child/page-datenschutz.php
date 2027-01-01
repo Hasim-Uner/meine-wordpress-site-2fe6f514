@@ -21,6 +21,9 @@ while ( have_posts() ) :
 		? nexus_get_contact_url()
 		: home_url( '/kontakt/' );
 	$rights_url = '#rechte';
+	// KI-Abschnitt und Stand folgen dem eingestellten Anbieter (HU_CHAT_PROVIDER).
+	$ki_google = function_exists( 'hu_chat_provider' ) && 'google' === hu_chat_provider();
+	$stand     = max( strtotime( '2026-12-06 12:00 UTC' ), function_exists( 'hu_chat_provider_since' ) ? hu_chat_provider_since() : 0 );
 	?>
 	<div class="site-main privacy-page legal-page doku" data-track-section="privacy_page">
 		<div class="privacy-shell">
@@ -127,7 +130,7 @@ while ( have_posts() ) :
 						</div>
 						<div class="privacy-meta__item">
 							<span class="privacy-meta__label">Stand</span>
-							<span class="privacy-meta__value"><time datetime="2026-12-06">6. Dezember 2026</time></span>
+							<span class="privacy-meta__value"><time datetime="<?php echo esc_attr( wp_date( 'Y-m-d', $stand ) ); ?>"><?php echo esc_html( wp_date( 'j. F Y', $stand ) ); ?></time></span>
 						</div>
 					</div>
 				</aside>
@@ -402,6 +405,29 @@ while ( have_posts() ) :
 							Mengenzahlen ohne Bezug zu Ihrer Person.
 						</p>
 
+						<?php if ( $ki_google ) : ?>
+						<h3>Sprachmodell über Google Cloud</h3>
+						<p>
+							Die Antworten erzeugt ein Sprachmodell (Claude von Anthropic), das wir über
+							Google Cloud nutzen, einen Dienst der Google Cloud EMEA Limited, 70 Sir John
+							Rogerson’s Quay, Dublin 2, Irland. Unser Server übermittelt dafür den
+							Gesprächsverlauf und den Seitenpfad an Google, Ihre IP-Adresse nicht. Das
+							Sprachmodell verarbeitet die Anfragen nach Angaben von Google ausschließlich
+							in Mitgliedstaaten der Europäischen Union. Google ist für uns als
+							Auftragsverarbeiter nach Art. 28 DSGVO tätig.
+						</p>
+						<p>
+							Nach Angaben von Google werden Eingaben und Antworten bei diesem Modell nicht
+							zur Missbrauchsprüfung gespeichert und ohne unsere Zustimmung nicht zum
+							Training von Modellen verwendet. Die Protokollierung der Modellaufrufe und die
+							Weitergabe an Anthropic haben wir nicht eingeschaltet.
+						</p>
+						<p>
+							Soweit Google für Betrieb und Support Dienstleister außerhalb der Europäischen
+							Union einsetzt, gelten dafür die Angemessenheitsbeschlüsse oder
+							Standardvertragsklauseln der Europäischen Kommission nach dem <a href="https://cloud.google.com/terms/data-processing-addendum" target="_blank" rel="noopener noreferrer">Google-Cloud-Zusatz zur Datenverarbeitung</a>.
+						</p>
+						<?php else : ?>
 						<h3>Sprachmodell über Amazon Bedrock</h3>
 						<p>
 							Die Antworten erzeugt ein Sprachmodell (Claude von Anthropic), das wir über
@@ -413,6 +439,7 @@ while ( have_posts() ) :
 							zum Training von Modellen verwendet und nicht an Anthropic weitergegeben. Die
 							Protokollierung der Modellaufrufe bei AWS ist abgeschaltet.
 						</p>
+						<?php endif; ?>
 						<p>
 							Bitte geben Sie im Chat keine Gesundheitsdaten, Zugangsdaten, Zahlungsdaten
 							oder vertraulichen Geschäftsinformationen ein.

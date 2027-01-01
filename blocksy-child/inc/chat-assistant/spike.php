@@ -19,7 +19,7 @@ function hu_chat_spike_admin_page(): void {
 	?>
 	<div class="wrap">
 		<h1>Chat: Streaming-Test</h1>
-		<p>Nur Vorschau-Modus und eingeloggte Administratoren. Der Durchlauf ist auch auf der Live-Box möglich. Der Server sendet ausschließlich den festen Zähltest an Bedrock: <?php echo esc_html( HU_CHAT_SPIKE_PROMPT ); ?></p>
+		<p>Nur Vorschau-Modus und eingeloggte Administratoren. Der Durchlauf ist auch auf der Live-Box möglich. Der Server sendet ausschließlich den festen Zähltest an <?php echo 'google' === hu_chat_provider() ? 'Google Cloud' : 'Bedrock'; ?>: <?php echo esc_html( HU_CHAT_SPIKE_PROMPT ); ?></p>
 		<p>Das Ergebnis bleibt im Browser. Das heruntergeladene Protokoll enthält Zeitpunkte, Transportstatus und unkritische Antwort-Header, keine Zugangsdaten.</p>
 		<p><label><input type="checkbox" id="hu-chat-padding" checked> Jede Sendung auf volle <?php echo esc_html( (string) hu_chat_flush_pad() ); ?>-Byte-Blöcke auffüllen (<code>HU_CHAT_FLUSH_PAD</code>; Text höchstens alle <?php echo esc_html( (string) HU_CHAT_FLUSH_INTERVAL_MS ); ?> ms). Ohne Haken zum Vergleich ungepolstert.</label></p>
 		<p><button type="button" class="button button-primary" id="hu-chat-spike">Streaming testen</button>
