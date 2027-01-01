@@ -185,15 +185,12 @@ gemeinsam wechseln.
 - `booking.php` spricht mit der öffentlichen Cal.com-API v2, nur vom Server aus
   und ohne Schlüssel. Kalender je Gesprächsart (`projekt`, `agentur`) aus
   `hu_chat_booking_urls()`. Rechteprüfung wie beim Gespräch.
-- Freie Zeiten von heute bis in 21 Tagen, höchstens acht verfügbare Tage.
-  Für beide Gesprächsarten zählen ausschließlich Montag bis Freitag nach
-  Berliner Ortszeit. Das gilt auch für zwischengespeicherte Zeiten, die
-  Vorschläge im Gespräch und die erneute Auswahl nach einem Konflikt.
-  Buchungsversuche am Wochenende (Terminbeginn) beantwortet der Server
-  vor dem Aufruf von Cal.com mit HTTP 400 (`weekend`).
-  Ein gemeinsamer
-  Transient je Kalender; die Karte akzeptiert ihn zwei, der Systemblock zehn
-  Minuten, ein Fehler gilt eine Minute. Die Buchung holt immer frisch.
+- Heute bis +21 Tage, höchstens acht freie Tage. Beide Kalender zeigen
+  in Chat und Karte nur Montag bis Freitag (Beginn in Berlin), auch aus
+  dem Cache und nach Konflikten. Wochenendtermine scheitern vor dem
+  Cal.com-Aufruf mit HTTP 400 (`weekend`).
+- Cache je Kalender für Karte und Systemblock (zwei bzw. zehn Minuten),
+  bei Fehlern eine Minute. Die Buchung prüft die Zeiten immer frisch.
 - Buchung: Honeypot, eigenes Stundenlimit (5), Telefonnummer nach E.164, genau
   ein Versuch. Antwort 201 mit `wann`, 409 mit neuen Zeiten, wenn die Zeit weg
   ist. Bei Zeitüberschreitung oder 5xx ist offen, ob gebucht wurde
