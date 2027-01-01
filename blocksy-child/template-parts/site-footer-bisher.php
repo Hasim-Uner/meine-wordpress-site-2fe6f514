@@ -127,6 +127,15 @@ $chat_ready   = function_exists( 'hu_chat_visitor_allowed' )
 $directory = hu_footer_bisher_verzeichnis( (array) ( $footer_contract['directory'] ?? [] ) );
 $legal     = (array) ( $footer_contract['legal'] ?? [] );
 
+// Gemessene Seiten behalten bis zum Stichtag auch den bisherigen Ankertext.
+foreach ( $directory as $group_index => $group ) {
+	foreach ( $group['items'] as $item_index => $item ) {
+		if ( 'cta_footer_nav_performance_marketing' === $item['track'] ) {
+			$directory[ $group_index ]['items'][ $item_index ]['label'] = 'Performance Marketing';
+		}
+	}
+}
+
 /*
  * Auf der Seite, auf der die Tuer liegt, zeigt sie auf den Anker der Seite
  * statt auf sich selbst (Solar-Seite: #marktcheck, #einstieg). Auf jeder

@@ -150,11 +150,9 @@ altes HTML ausliefern kann.
 
 ### Performance Marketing
 
-`performance.css` ist seit dem Umbau von `/performance-marketing/` am
-2026-09-22 nur noch ein Delta von wenigen Zeilen auf `system.css`: Abstände im
-Dokumentkopf und im Umbruch der Ausgänge. Alle Bausteine kommen aus dem Core;
-die Datei hängt an `nexus-system-css`, steht nicht mehr in der Legacy-Baseline,
-und das alte `cluster-pillar.css` ist entfernt.
+`performance.css` ist ein Delta auf `landingpage-offer.css` (Kopf, Preis, Tabellen,
+Balken): Konto-Ansicht, Ursachen, 90-Tage-Strecke und Tabellenbreiten. Es nutzt
+nur `system.css`-Tokens; die Route lädt `design-system.css` nicht mehr.
 
 ### Landingpage erstellen lassen
 

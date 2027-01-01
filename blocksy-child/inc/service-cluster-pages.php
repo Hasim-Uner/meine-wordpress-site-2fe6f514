@@ -35,44 +35,54 @@ function nexus_get_service_cluster_page_data() {
 			'meta_title'       => 'GA4 Tracking Setup für B2B | Haşim Üner',
 			'meta_description' => 'GA4 Tracking Setup für B2B-WordPress: Messplan, GA4, GTM, Consent-Anbindung, Google Ads und geprüfte Haupt-Conversions. Server-Side, Meta und CRM bei Bedarf.',
 		],
-		// Seit 2026-09-22 rendert page-performance.php die Seite selbst im
-		// Gutachten-Layout. Das Register liefert nur noch Titel, Meta und FAQ,
-		// damit sichtbare Fragen und FAQPage-Schema aus derselben Quelle kommen.
+		// page-performance.php rendert die Seite selbst; das Register liefert Titel,
+		// Meta und FAQ. Sichtbare Fragen und FAQPage-Schema lesen dieselbe Quelle.
 		'performance-marketing' => [
-			'title'            => 'Performance Marketing',
+			'title'            => 'Google Ads Betreuung',
 			'faq_items'        => [
 				[
-					'question' => 'Übernehmen Sie auch nur die Kampagnen, ohne alles andere anzufassen?',
-					'answer'   => 'Ja, wenn Messung und Zielseite bereits tragen. Wenn nicht, sage ich das vorher. Kampagnenbetreuung auf einem Setup, das falsche Conversions meldet, kostet Budget und liefert Daten, aus denen sich nichts ableiten lässt.',
+					'key'      => 'kosten',
+					'question' => 'Was kostet ein Google Ads Freelancer?',
+					'answer'   => sprintf( 'Bei mir kostet die Betreuung %1$s netto im Monat für einen Kanal und %2$s netto für Google Ads und Meta. Der Aufbau kostet einmalig %3$s netto je Kanal. Ihr Werbebudget zahlen Sie direkt an Google oder Meta.', hu_campaign_prices()['care_one'], hu_campaign_prices()['care_two'], hu_campaign_prices()['setup'] ),
 				],
 				[
-					'question' => 'Warum zuerst das Tracking und nicht sofort mehr Budget?',
-					'answer'   => 'Weil Google Ads und Meta auf das optimieren, was gemeldet wird. Zählt jedes Formular gleich, lernt das System, billige Kontakte einzukaufen statt passender Projektanfragen. Mehr Budget verstärkt diesen Fehler, es korrigiert ihn nicht.',
+					'key'      => 'guenstiger',
+					'question' => 'Warum gibt es Betreuung auch deutlich günstiger?',
+					'answer'   => 'Vergleichen Sie drei Dinge: wie oft jemand in Ihr Konto schaut, ob die Messung geprüft wird und wer die Seite hinter der Anzeige verbessert. Brauchen Sie das nicht, reicht ein günstigeres Angebot.',
 				],
 				[
-					'question' => 'Welche Kanäle betreuen Sie – und welche nicht?',
-					'answer'   => 'Google Ads und Meta Ads im B2B-Kontext, dort wo sie an WordPress, Tracking und Conversion hängen. Nicht dabei: Mediaplanung für große Multi-Markt-Budgets, Kreativproduktion für Bewegtbild und Marktplatz-Werbung.',
+					'key'      => 'werbebudget',
+					'question' => 'Welches Werbebudget brauche ich?',
+					'answer'   => sprintf( 'Ich empfehle mindestens %s im Monat für einen Kanal. Ist Ihr Budget kleiner, sind Messung und Landingpage meist der bessere erste Schritt.', hu_campaign_prices()['min_budget'] ),
 				],
 				[
-					'question' => 'Was kostet das?',
-					'answer'   => sprintf(
-						'Die Messung beginnt mit %1$s für %2$s netto. Braucht Ihr Setup mehr, kosten die Stufen darüber: %3$s. Eine Landingpage zum Festpreis kostet %4$s netto. Der Kampagnenaufbau kostet einmalig %5$s netto je Kanal. Die Betreuung kostet %6$s netto im Monat für einen Kanal und %7$s netto für Google Ads und Meta zusammen. Ihr Werbebudget zahlen Sie direkt an Google oder Meta.',
-						hu_tracking_product_ladder()['measurement']['name'],
-						hu_tracking_price( 'measurement', 'setup' ),
-						hu_tracking_ladder_display( 2 ),
-						hu_landingpage_price(),
-						hu_campaign_prices()['setup'],
-						hu_campaign_prices()['care_one'],
-						hu_campaign_prices()['care_two']
-					),
+					'key'      => 'konto',
+					'question' => 'Wem gehört das Google-Ads-Konto?',
+					'answer'   => 'Ihnen. Es läuft auf Ihren Namen, und Sie geben mir Zugriff. Endet die Zusammenarbeit, entziehen Sie den Zugriff und behalten Kampagnen und Daten.',
 				],
 				[
-					'question' => 'Arbeiten Sie auch für Performance-Agenturen?',
-					'answer'   => 'Ja. Für Agenturen setze ich Tracking, Server-Side und Landingpages unter deren Namen um, mit Code und Zugängen in den Accounts der Agentur. Anfrage und Einstieg laufen über die White-Label-Seite.',
+					'key'      => 'uebernahme',
+					'question' => 'Übernehmen Sie ein bestehendes Konto?',
+					'answer'   => 'Ja. Ich prüfe zuerst die Messung, die Suchbegriffe und die Zielseite. Danach sage ich Ihnen, was bleiben kann und ob ein neuer Aufbau nötig ist.',
+				],
+				[
+					'key'      => 'dauer',
+					'question' => 'Wann sehe ich, ob es sich lohnt?',
+					'answer'   => 'Rechnen Sie mit rund drei Monaten, Aufbau eingerechnet. Das ist ein Erfahrungswert, keine Garantie. Anfragen oder Umsatz kann ich nicht zusagen.',
+				],
+				[
+					'key'      => 'meta',
+					'question' => 'Betreuen Sie auch Meta Ads?',
+					'answer'   => 'Ja, einzeln oder zusammen mit Google Ads. Google erreicht Menschen, die gerade suchen. Meta zeigt Ihr Angebot Menschen, die noch nicht suchen.',
+				],
+				[
+					'key'      => 'agentur',
+					'question' => 'Arbeiten Sie auch für Agenturen?',
+					'answer'   => 'Ja. Tracking, Server-Side und Landingpages setze ich unter dem Namen der Agentur um. Die Anfrage läuft über die White-Label-Seite.',
 				],
 			],
-			'meta_title'       => 'Performance Marketing B2B: erst Messung, dann Budget',
-			'meta_description' => 'Performance Marketing für B2B: erst Messung und Landingpage, dann Budget – damit Google Ads und Meta auf echte Anfragen optimieren, nicht auf Formular-Klicks.',
+			'meta_title'       => 'Google Ads Freelancer: Betreuung zum Festpreis | Haşim Üner',
+			'meta_description' => 'Google Ads Betreuung vom Freelancer: jede Woche Kontrolle, fester Monatspreis, monatlich kündbar. Werbung startet erst, wenn die Testanfrage ankommt.',
 		],
 	];
 

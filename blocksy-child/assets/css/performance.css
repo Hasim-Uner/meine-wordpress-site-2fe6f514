@@ -1,337 +1,155 @@
-/* =========================================
-   PERFORMANCE MARKETING — /performance-marketing/
-   Seitendelta auf dem Gutachten-System (system.css).
-   Zweispaltige Hero-Bühne mit Reihenfolge-Tafel, lesbare Posten-Listen
-   und kompakter Beleg-Streifen — ausschließlich mit System-Tokens.
-   ========================================= */
+/* /performance-marketing/: Delta auf landingpage-offer.css.
+   1 Kopf und Konto-Ansicht  2 Ursachen  3 Strecke  4 Tabellen  5 Verweise */
 
-/* ══ Hero-Bühne ═══════════════════════════════════════════════ */
+.perf-page h2 { max-width: 22ch; }
+.perf-page ol { margin: 0; padding: 0; list-style: none; }
+.perf-page .perf-oben { align-items: start; }
+.perf-page .perf-hinweis { padding-top: var(--s3); }
 
-.perf-page .perf-hero-grid {
+/* ══ 1 Kopf und Konto-Ansicht ═════════════════════════════════ */
+
+/* Oben ausgerichtet: Beim Schriftwechsel rutscht der Kopf nicht. */
+.perf-page .lp-kopf .blatt { align-items: start; }
+.perf-page .gegenstand { margin-bottom: var(--s1); }
+.perf-page h1 { font-size: clamp(2rem, 1.35rem + 2.1vw, 3.05rem); line-height: 1.05; text-wrap: pretty; }
+.perf-page .lp-kopf .lp-lead { margin-block: var(--s2); }
+.perf-page .perf-preiszeile { margin: 0; }
+.perf-page .lp-kopf .ausgang { margin-top: var(--s3); }
+.perf-page .perf-startzeile { padding-top: var(--s2); }
+.perf-startzeile .satzlink { display: inline-block; padding-block: 11px; }
+
+.perf-page .perf-konto { padding: clamp(1.1rem, 2.4vw, 2rem); }
+.perf-page .perf-konto figcaption { padding-bottom: var(--s2); font-weight: 600; }
+
+.perf-konto li {
   display: grid;
-  gap: clamp(2rem, 4vw, 3.75rem);
-  align-items: start;
-}
-
-@media (min-width: 1024px) {
-  .perf-page .perf-hero-grid {
-    grid-template-columns: minmax(0, 1.12fr) minmax(21rem, 0.88fr);
-  }
-}
-
-.perf-page .perf-hero-main {
-  min-width: 0;
-}
-
-.perf-page .perf-hero-main h1 {
-  max-width: 17ch;
-}
-
-.perf-page .perf-hero-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s1);
-  max-width: 28rem;
-  list-style: none;
-  margin: var(--s3) 0 0;
-  padding: 0;
-}
-
-.perf-page .perf-hero-main .ausgang {
-  margin-top: var(--s3);
-}
-
-/* Kleine Notebooks: Überschrift eine Stufe kleiner, damit der erste Knopf ohne
-   Scrollen ganz zu sehen ist. Höhere Fenster behalten den großen Grad. */
-@media (min-width: 1000px) and (max-height: 940px) {
-  .perf-page .perf-hero-main h1 { font-size: min(3.4rem, 4.2vw); }
-}
-
-.perf-page .kopfteil .mono,
-.perf-page .perf-hero-meta {
-  margin-top: var(--s2);
-}
-
-/* ══ Reihenfolge-Tafel im Hero ════════════════════════════════ */
-
-.perf-page .perf-hero-panel {
-  min-width: 0;
-  display: grid;
-  gap: var(--s2);
-  padding: var(--s3);
-  border: 1px solid color-mix(in srgb, var(--stempel) 32%, var(--haar));
-  border-top: 3px solid var(--stempel);
-  border-radius: var(--r1);
-  background-image: radial-gradient(65% 75% at 92% 0%, color-mix(in srgb, var(--marker) 16%, transparent), transparent 70%);
-  box-shadow: 0 20px 44px -26px color-mix(in srgb, var(--papier) 45%, transparent);
-}
-
-.perf-page .perf-hero-panel__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  grid-template-columns: minmax(0, 1fr) 8.6rem;
+  gap: var(--s0) var(--s2);
   align-items: center;
-  gap: var(--s1);
-}
-
-.perf-page .kopfteil .perf-hero-panel__kicker {
-  margin-top: 0;
-  color: var(--stempel);
-  letter-spacing: 0.12em;
-}
-
-.perf-page .perf-hero-steps {
-  display: grid;
-  gap: var(--s1);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.perf-page .perf-hero-steps li {
-  display: grid;
-  gap: 0.3rem;
-  padding: var(--s2);
-  border: 1px solid var(--haar);
-  border-radius: var(--r1);
-  background: var(--zone);
-}
-
-.perf-page .perf-hero-step__top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--s1);
-}
-
-.perf-page .perf-hero-step__meta {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s1);
-}
-
-.perf-page .perf-hero-step__nr {
-  font-family: var(--mono);
-  font-size: var(--mono-m);
-  font-variant-numeric: tabular-nums;
-  color: var(--matt);
-}
-
-.perf-page .perf-hero-step__price {
-  font-family: var(--mono);
-  font-size: var(--mono-m);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--stempel);
-}
-
-.perf-page .perf-hero-steps strong {
-  font-family: var(--serif-display);
-  font-size: 1.02rem;
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--tinte);
-}
-
-.perf-page .perf-hero-step__sub {
-  font-size: var(--grad-klein);
-  line-height: 1.45;
-  color: var(--grau);
-}
-
-.perf-page .perf-hero-panel__person {
-  display: grid;
-  grid-template-columns: 3.25rem minmax(0, 1fr);
-  gap: var(--s2);
-  align-items: center;
-  padding-top: var(--s2);
+  padding-block: var(--s1);
   border-top: 1px solid var(--haar);
 }
 
-.perf-page .perf-hero-panel__person img {
-  display: block;
-  width: 3.25rem;
-  height: 4rem;
-  object-fit: cover;
-  object-position: center 20%;
-  border: 1px solid var(--haar);
-  border-radius: var(--r1);
+.perf-page .perf-konto b { display: block; font-family: var(--serif-display); font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.perf-konto li p > span { display: block; color: var(--grau); font-size: 0.92rem; line-height: 1.4; }
+.perf-konto__urteil { display: flex; gap: var(--s0); align-items: center; font-size: 0.95rem; font-weight: 600; white-space: nowrap; }
+
+/* Haken und Kreuz stehen neben dem Wort, nie statt des Wortes. */
+.perf-konto__urteil::before { content: ""; flex: none; width: 11px; height: 6px; margin: 0 2px 4px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.perf-konto .ist-drin .perf-konto__urteil { color: var(--stempel); }
+.perf-konto .ist-raus .perf-konto__urteil { color: var(--grau); }
+.perf-konto .ist-raus .perf-konto__urteil::before { width: 15px; height: 12px; margin: 0; border: 0; background: linear-gradient(currentColor, currentColor) 50% / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) 50% / 2px 100% no-repeat; }
+.perf-page .perf-konto .ist-raus b { color: var(--matt); text-decoration: line-through 2px; }
+
+.perf-page .perf-konto > .lp-klein { padding-top: var(--s2); border-top: 1px solid var(--haar); }
+.perf-konto__person { display: flex; gap: var(--s2); align-items: center; padding-top: var(--s2); }
+.perf-konto__person img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; }
+.perf-page .perf-konto__person b { font-family: inherit; font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.perf-konto__person span { color: var(--grau); font-size: 0.95rem; }
+
+/* Die Entscheidungen gehen der Reihe nach auf die Zeilen. Ohne Bewegung und
+   ohne Animation steht sofort der Endzustand. */
+@media (prefers-reduced-motion: no-preference) {
+  .perf-konto li { --ab: calc(0.5s + var(--zeile, 0) * 0.28s); }
+  .perf-konto li:nth-child(2) { --zeile: 1; }
+  .perf-konto li:nth-child(3) { --zeile: 2; }
+  .perf-konto li:nth-child(4) { --zeile: 3; }
+  .perf-konto li:nth-child(5) { --zeile: 4; }
+  .perf-konto__urteil { animation: perf-urteil 0.32s var(--ease-aus) var(--ab) backwards; }
+  .perf-page .perf-konto .ist-raus b { animation: perf-streichen 0.32s var(--ease-weich) var(--ab) backwards; }
 }
 
-.perf-page .perf-hero-panel__person strong {
-  display: block;
-  font-size: var(--grad-klein);
-  font-weight: 600;
-  color: var(--tinte);
+@keyframes perf-urteil { from { opacity: 0; transform: translateX(10px); } }
+@keyframes perf-streichen { from { color: var(--tinte); text-decoration-color: transparent; } }
+
+/* ══ 2 Ursachen ═══════════════════════════════════════════════ */
+
+.perf-spalten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); padding-top: var(--s4); }
+.perf-spalten li { padding-top: var(--s2); border-top: 2px solid var(--strich); }
+.perf-spalten p { padding-top: var(--s1); color: var(--grau); }
+
+/* ══ 3 Strecke ════════════════════════════════════════════════
+   Vier Stationen an einer Linie. Die erste ist das Tor: gefüllt, mit Haken.
+   flow-szenen.js fährt Halt (i) und Linie (::before) ab. */
+
+.perf-page .perf-order-list { --halt: 34px; --linie: 3px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--s4); }
+.perf-order-list li { position: relative; padding-right: var(--s3); }
+.perf-halt { position: relative; z-index: 1; display: grid; place-items: center; width: var(--halt); height: var(--halt); margin-bottom: var(--s2); border: var(--linie) solid var(--stempel); border-radius: 50%; background: var(--papier); }
+
+.perf-order-list li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc((var(--halt) - var(--linie)) / 2);
+  left: 0;
+  width: 100%;
+  height: var(--linie);
+  background: var(--stempel);
 }
 
-.perf-page .perf-hero-panel__person span {
-  display: block;
-  margin-top: 0.15rem;
-  font-size: var(--grad-klein);
-  line-height: 1.4;
-  color: var(--grau);
-}
+.perf-order-list .ist-tor .perf-halt { background: var(--stempel); }
+.perf-order-list .ist-tor .perf-halt::after { content: ""; width: 13px; height: 7px; border: solid var(--marker); border-width: 0 0 3px 3px; transform: rotate(-45deg) translate(1px, -2px); }
+.perf-zeit { color: var(--matt); }
+.perf-page .perf-order-list h3 { font-family: var(--serif-display); font-size: clamp(1.4rem, 1.1rem + 0.8vw, 1.75rem); line-height: 1.2; }
+.perf-order-list .ist-tor h3 { width: fit-content; margin-left: -0.16em; padding-inline: 0.16em; background: var(--marker); color: var(--marker-tinte); }
+.perf-order-list h3 + p { padding-top: var(--s1); color: var(--grau); }
 
-.perf-page .perf-hero-panel__note {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: var(--mono-m);
-  line-height: 1.5;
-  letter-spacing: 0.04em;
-  color: var(--matt);
-}
+.perf-mitbringen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--s2) 0; margin-top: var(--s5); padding-top: var(--s2); border-top: 1px solid var(--haar); }
+.perf-mitbringen h3 { padding-right: var(--s3); }
+.perf-mitbringen ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.perf-mitbringen li { padding-right: var(--s3); color: var(--grau); }
 
-.perf-page .perf-hero-panel__link {
-  color: var(--stempel);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--stempel) 55%, transparent);
-  text-underline-offset: 0.2em;
-  transition: color var(--t-mikro) var(--ease-weich), text-decoration-color var(--t-mikro) var(--ease-weich);
-}
+/* ══ 4 Tabellen ═══════════════════════════════════════════════ */
 
-@media (hover: hover) and (pointer: fine) {
-  .perf-page .perf-hero-panel__link:hover {
-    color: var(--tinte);
-    text-decoration-color: var(--tinte);
-  }
-}
+.perf-page .lp-tabelle { width: 100%; }
+.perf-page .perf-preise th:first-child { width: 72%; }
+.perf-page .perf-preise small { display: block; color: var(--grau); font-family: var(--serif); font-size: 1rem; letter-spacing: 0; }
 
-/* ══ Gerahmte Meta-Zeile unter dem Hero ═══════════════════════ */
+.perf-page .perf-start th:first-child { width: 62%; }
+.perf-page .perf-start .lp-tabelle__preis { font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); line-height: 1; }
+.perf-posten { display: flex; flex-wrap: wrap; gap: 0 var(--s1); color: var(--grau); font-family: var(--serif); font-size: 1rem; font-weight: 400; letter-spacing: 0; }
+.perf-posten > span { display: inline-flex; gap: 0.35em; align-items: center; min-height: 44px; }
+.perf-posten > span:not(:last-child)::after { content: "+"; padding-left: var(--s0); color: var(--matt); }
+.perf-posten a { display: inline-flex; align-items: center; min-height: 44px; }
 
-.perf-page .kopfteil .meta {
-  margin-top: var(--s4);
-  border: 1px solid var(--haar);
-  border-top: 2px solid color-mix(in srgb, var(--tinte) 24%, var(--haar));
-  border-radius: var(--r1);
-  background: var(--papier);
-  overflow: hidden;
-}
+.perf-page .perf-vergleich { table-layout: fixed; }
+.perf-page .perf-vergleich :is(th, td):first-child { width: 19%; }
+.perf-page .perf-vergleich :is(th, td):last-child { padding-left: var(--s2); background: var(--papier); }
+.perf-page .perf-vergleich tbody td:last-child { font-weight: 500; }
+.perf-page .perf-vergleich thead th:last-child { padding-top: var(--s1); color: var(--tinte); font-weight: 600; box-shadow: inset 0 4px var(--stempel); }
 
-.perf-page .kopfteil .meta dl > div {
-  padding: var(--s2);
-}
+/* ══ 5 Verweise ═══════════════════════════════════════════════ */
 
-@media (max-width: 480px) {
-  .perf-page .kopfteil .meta dl {
-    grid-template-columns: 1fr;
-  }
+.perf-verweise { display: flex; flex-wrap: wrap; gap: 0 var(--s3); padding-top: var(--s1); }
+.perf-wege { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--s5); padding-top: var(--s4); }
+.perf-wege .satzlink { padding-block: 11px; }
 
-  .perf-page .kopfteil .meta dl > div {
-    border-right: 0;
-  }
+/* Trefferfläche 44px, ohne die Linie unter dem Text zu verschieben. */
+.perf-page .perf-verweise .textlink { margin-block: 8px; }
+.perf-verweise .textlink::before { content: ""; position: absolute; inset: -8px 0; }
 
-  .perf-page .kopfteil .meta dl > div:last-child {
-    border-bottom: 0;
-  }
-}
+@media (max-width: 960px) {
+  .perf-page .lp-paar:not(.lp-paar--person, .lp-paar--mittig) { row-gap: var(--s2); }
+  .perf-spalten, .perf-wege, .perf-mitbringen, .perf-mitbringen ul { grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
+  .perf-spalten { gap: var(--s3); }
+  .perf-page .lp-paar--person figure { order: 2; }
 
-/* ══ Lesbare Posten-Listen (Diagnose, Vorgehen, Umfang) ═══════ */
-
-.perf-page .perf-list,
-.perf-page .perf-order-list,
-.perf-page .perf-scope-list {
-  margin-top: var(--s3);
-  border-top: 1px solid var(--strich);
-}
-
-.perf-page .protokoll.posten .z {
-  grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr);
-  align-items: start;
-  padding-block: var(--s2);
-}
-
-.perf-page .protokoll.posten .z span[data-chip-tone] {
-  justify-self: start;
-  align-self: start;
-  width: fit-content;
-  padding: 4px 8px;
-  color: var(--tinte);
-  white-space: nowrap;
-}
-
-@media (max-width: 720px) {
-  .perf-page .protokoll.posten .z {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--s1);
-  }
-}
-
-/* ══ Tafeln & Beleg-Streifen ══════════════════════════════════ */
-
-.perf-page #reihenfolge .tafel,
-.perf-page .abschluss .tafel {
-  border: 1px solid color-mix(in srgb, var(--stempel) 26%, var(--haar));
-  border-top: 3px solid var(--stempel);
-}
-
-.perf-page #reihenfolge .tafel {
-  background-image: radial-gradient(55% 45% at 95% 0%, color-mix(in srgb, var(--marker) 12%, transparent), transparent 72%);
-}
-
-.perf-page .tafel .ausgang {
-  flex-wrap: wrap;
-  gap: var(--s1) var(--s3);
-}
-
-.perf-page .perf-proof-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: var(--s3) 0 0;
-  border: 1px solid var(--haar);
-  border-top: 2px solid var(--stempel);
-  border-radius: var(--r1);
-  overflow: hidden;
-  background: var(--zone);
-}
-
-.perf-page .perf-proof-metrics > div {
-  display: grid;
-  gap: var(--s0);
-  align-content: start;
-  padding: var(--s2);
-}
-
-.perf-page .perf-proof-metrics > div + div {
-  border-left: 1px solid var(--haar);
-}
-
-.perf-page .perf-proof-metrics dt {
-  font-family: var(--mono);
-  font-size: var(--mono-m);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--matt);
-}
-
-.perf-page .perf-proof-metrics dd {
-  margin: 0;
-  font-size: var(--grad-text);
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--tinte);
-}
-
-.perf-page .perf-proof-metrics dd.zahl {
-  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
-  font-weight: 500;
-  color: var(--stempel);
+  .perf-page .perf-order-list { grid-template-columns: minmax(0, 1fr); }
+  .perf-order-list li { display: grid; grid-template-columns: var(--halt) minmax(0, 1fr); column-gap: var(--s2); padding: 0 0 var(--s3); }
+  .perf-order-list li > :not(i) { grid-column: 2; }
+  .perf-halt { grid-row: 1 / 3; margin: 0; }
+  .perf-order-list li:last-child { padding-bottom: 0; }
+  .perf-order-list li:not(:last-child)::before { top: 0; left: calc((var(--halt) - var(--linie)) / 2); width: var(--linie); height: 100%; }
 }
 
 @media (max-width: 640px) {
-  .perf-page .perf-proof-metrics {
-    grid-template-columns: 1fr;
-  }
+  .perf-page .lp-tabelle :is(th, td):is(:first-child, :last-child) { width: auto; }
+  .perf-page .perf-vergleich tbody td:last-child { padding: var(--s1) var(--s2); box-shadow: inset 4px 0 var(--stempel); }
+  .perf-page .perf-start tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s2); }
+  .perf-page .perf-start th { grid-column: 1 / -1; }
+  .perf-page .lp-tabelle__preis::before { line-height: 1.5; }
 
-  .perf-page .perf-proof-metrics > div + div {
-    border-left: 0;
-    border-top: 1px solid var(--haar);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .perf-page .perf-hero-panel__link {
-    transition: none;
-  }
+  /* Suchbegriff über die ganze Breite, darunter Absicht und Entscheidung. */
+  .perf-konto li { grid-template-columns: minmax(0, 1fr) auto; }
+  .perf-konto li > p { display: contents; }
+  .perf-page .perf-konto li b { grid-column: 1 / -1; }
 }

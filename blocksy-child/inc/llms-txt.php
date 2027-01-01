@@ -172,9 +172,9 @@ function nexus_get_llms_txt_sections() {
 					'description' => sprintf( 'Server-GTM auf eigener Subdomain mit Browser-Messbasis und Paralleltest vor der Umschaltung. Das Protokoll hält fehlende und doppelte Events fest. Angebote und Preise: %s; Server-Hosting separat, Betreuung optional. Anonymisierter Praxisfall: Kosten pro Anfrage drei bis vier Tage nach dem Livegang der serverseitigen Messung %s niedriger. Beobachteter Vorher-nachher-Vergleich bei laufenden Kampagnen.', function_exists( 'hu_tracking_ladder_display' ) ? hu_tracking_ladder_display( 2 ) : '', function_exists( 'hu_e3_metric' ) ? hu_e3_metric( 'sst_effect' ) : '' ),
 				],
 				[
-					'label'       => 'Performance Marketing für B2B',
+					'label'       => 'Google Ads Betreuung',
 					'url'         => $urls['performance_marketing'] ?? home_url( '/performance-marketing/' ),
-					'description' => sprintf( 'Bezahlte Nachfrage über Google Ads und Meta in fester Reihenfolge: erst Conversion-Messung (ab %1$s netto), dann Zielseite (Landingpage %2$s netto), dann Budget. Kampagnenaufbau %3$s netto je Kanal, Betreuung ab %4$s netto im Monat ohne Budgetprovision. Performance-Agenturen werden zu White-Label weitergeführt.', function_exists( 'hu_tracking_price' ) ? hu_tracking_price( 'measurement', 'setup' ) : '', function_exists( 'hu_landingpage_price' ) ? hu_landingpage_price() : '', hu_campaign_prices()['setup'], hu_campaign_prices()['care_one'] ),
+					'description' => sprintf( 'Aufbau und Betreuung von Google Ads und Meta durch Haşim Üner zum festen Monatspreis: Betreuung %1$s netto im Monat für einen Kanal, %2$s netto für Google Ads und Meta, Aufbau einmalig %3$s netto je Kanal, monatlich kündbar, ohne Budgetprovision. Enthalten sind wöchentliche Kontrolle, ein Anzeigentest je Kanal im Monat, Bericht und Gespräch. Die Werbung startet erst, wenn eine Testanfrage ankommt; fehlen Messung oder Landingpage, kommen sie zum Festpreis dazu (Conversion-Tracking %4$s, Landingpage %5$s netto). Agenturen werden zu White-Label weitergeführt.', hu_campaign_prices()['care_one'], hu_campaign_prices()['care_two'], hu_campaign_prices()['setup'], hu_tracking_price( 'measurement', 'setup' ), hu_landingpage_price() ),
 				],
 				[
 					'label'       => 'Online Marketing Freelancer',

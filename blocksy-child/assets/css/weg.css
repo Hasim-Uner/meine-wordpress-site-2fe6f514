@@ -348,7 +348,7 @@ body.hu-weg .hu-sticky-cta .hu-sticky-cta__primary { font-family: var(--serif); 
   .ga4-ref-axis__base, .ga4-ref-axis__over, .ga4-bar-status, .ga4-verdict-card__role, .ga4-symptom-grid span, .ga4-feature-artifact span,
   .ga4-view-switch button, .ga4-p-node__nr, .ga4-p-node__role, .ga4-inspector-eyebrow, .ga4-inspector-code__label,
   .hu-tracking-proof-ledger__eyebrow, .ga4-qa-btn, .ga4-qa-btn span, .ga4-qa-id, .ga4-qa-badge, .ga4-q-group legend, .ga4-finder-stage-tag, .ga4-finder-price small,
-  .perf-hero-panel__kicker, .glossary-autolink, .glossary-autolink__popover,
+  .glossary-autolink, .glossary-autolink__popover,
   .agentur-label, .agentur-label span, .agentur-metazeile, .agentur-metazeile span, figcaption span, .agentur-klammer, .agentur-fall-balken span, .agentur-textlink, th,
   .strecke-kopf *, .formkante *, .sst-monitor__title, .sst-monitor__badge, .sst-monitor__tab, .sst-monitor__node-kicker, .sst-fit-card__price *, .sst-diff__tab, .sst-dual-btn,
   .wl-stempel__kopf, .wl-platte__name, .wl-stack__legende, .wl-angebot__badge, .wl-rechner__legende *, .st-livegang__quelle, .st-livegang__einheit, .st-link--stark, .st-ende *, .mas-fragen__tags, .mas-technik *, .mas-legende b, .mas-pfad *, .sst-hero-facts span, .sst-monitor__log *,
@@ -382,14 +382,14 @@ body.hu-weg .hu-sticky-cta .hu-sticky-cta__primary { font-family: var(--serif); 
 .hu-weg .ga4-page .ga4-m-step__state { min-height: 0; }
 
 /* Linienliste: Aufeinanderfolgende Schritte haengen an einer Linie statt in
-   einzelnen Kaesten. Startseite (sechs Stationen) und Performance. */
-.hu-weg :is([data-st-home] .st-stationen, .perf-hero-steps, .perf-order-list) {
+   einzelnen Kaesten. Startseite (sechs Stationen). */
+.hu-weg [data-st-home] .st-stationen {
   --weg-ruhe: color-mix(in srgb, var(--stempel) 28%, var(--haar));
   --weg-einzug: 2.75rem;
   --weg-mitte: 1.75rem;
 }
 
-.hu-weg :is(.st-stationen > li, .perf-page .perf-hero-steps > li, .perf-page .perf-order-list > .z) {
+.hu-weg [data-st-home] .st-stationen > li {
   position: relative;
   padding-left: var(--weg-einzug);
   border-width: 0 0 1px;
@@ -397,10 +397,10 @@ body.hu-weg .hu-sticky-cta .hu-sticky-cta__primary { font-family: var(--serif); 
   background: none;
 }
 
-.hu-weg :is(.st-stationen, .perf-hero-steps) > li:last-child { border-bottom: 0; }
+.hu-weg .st-stationen > li:last-child { border-bottom: 0; }
 
 /* Linie von Halt zu Halt; gefuellt bis zum offenen Schritt. */
-.hu-weg :is([data-st-home] .st-stationen, .perf-hero-steps, .perf-order-list) > :not(:last-child)::before {
+.hu-weg [data-st-home] .st-stationen > :not(:last-child)::before {
   content: "";
   position: absolute;
   top: var(--weg-mitte);
@@ -412,7 +412,7 @@ body.hu-weg .hu-sticky-cta .hu-sticky-cta__primary { font-family: var(--serif); 
 
 .hu-weg .st-stationen > li:not(:has(~ li [open]))::before { background-size: 100% 0; }
 
-.hu-weg :is([data-st-home] .st-stationen, .perf-hero-steps, .perf-order-list) > *::after {
+.hu-weg [data-st-home] .st-stationen > *::after {
   content: "";
   position: absolute;
   top: calc(var(--weg-mitte) - var(--weg-halt) / 2);
@@ -433,10 +433,6 @@ body.hu-weg .hu-sticky-cta .hu-sticky-cta__primary { font-family: var(--serif); 
 .hu-weg .st[data-st-home] .st-stationen::after { content: none; }
 .hu-weg .st[data-st-home] .st-station,
 .hu-weg .st[data-st-home] .st-station[open] { border: 0; padding-inline: 0; background: none; box-shadow: none; }
-
-.hu-weg .perf-page .perf-hero-steps { gap: 0; }
-.hu-weg .perf-page .protokoll.perf-list .z { grid-template-columns: 2.5rem minmax(0, 1fr); }
-.hu-weg .perf-page .perf-order-list { border-top: 0; }
 
 /* Hannover: oben reisst die Strecke bei jeder Uebergabe, unten laeuft sie durch. */
 .hu-weg .agentur-decision .agentur-stationen::before { height: var(--weg-dicke); }
@@ -469,7 +465,7 @@ body.hu-weg .hu-sticky-cta .hu-sticky-cta__primary { font-family: var(--serif); 
 }
 
 @media (max-width: 767px) {
-  .hu-weg :is([data-st-home] .st-stationen, .perf-hero-steps, .perf-order-list) { --weg-einzug: 1.9rem; }
+  .hu-weg [data-st-home] .st-stationen { --weg-einzug: 1.9rem; }
 }
 
 /* Unter 640px stellt die Route die Stationen untereinander. */
@@ -494,8 +490,8 @@ body.hu-weg .hu-sticky-cta .hu-sticky-cta__primary { font-family: var(--serif); 
 }
 
 /* Akkordeons: ueberall Plus und Minus. */
-.hu-weg :is(.perf-page, .ga4-page, .anfrage-website, .lp-offer-page, .cro-offer-page, .sst-product-page, .uebernahme) .fragen summary::before,
-.hu-weg :is(.perf-page, .ga4-page, .anfrage-website, .lp-offer-page, .cro-offer-page, .sst-product-page, .uebernahme) .fragen summary::after {
+.hu-weg :is(.ga4-page, .anfrage-website, .lp-offer-page, .cro-offer-page, .sst-product-page, .uebernahme) .fragen summary::before,
+.hu-weg :is(.ga4-page, .anfrage-website, .lp-offer-page, .cro-offer-page, .sst-product-page, .uebernahme) .fragen summary::after {
   content: "";
   position: absolute;
   top: 1.75rem;
@@ -505,8 +501,8 @@ body.hu-weg .hu-sticky-cta .hu-sticky-cta__primary { font-family: var(--serif); 
   border: 0;
   background: var(--stempel);
 }
-.hu-weg :is(.perf-page, .ga4-page, .anfrage-website, .lp-offer-page, .cro-offer-page, .sst-product-page, .uebernahme) .fragen summary::after { transform: rotate(90deg); }
-.hu-weg :is(.perf-page, .ga4-page, .anfrage-website, .lp-offer-page, .cro-offer-page, .sst-product-page, .uebernahme) .fragen details[open] > summary::after { transform: none; }
+.hu-weg :is(.ga4-page, .anfrage-website, .lp-offer-page, .cro-offer-page, .sst-product-page, .uebernahme) .fragen summary::after { transform: rotate(90deg); }
+.hu-weg :is(.ga4-page, .anfrage-website, .lp-offer-page, .cro-offer-page, .sst-product-page, .uebernahme) .fragen details[open] > summary::after { transform: none; }
 
 /* Nummerierte Halte: Ablaeufe, deren Schritte schon eine Nummer tragen.
    Die Nummer wird zum Halt, die Linie laeuft zum naechsten Schritt. */
@@ -772,8 +768,10 @@ body.hu-weg .hu-sticky-cta .hu-sticky-cta__primary { font-family: var(--serif); 
   }
   .weg-lauf .st-balken i,
   .agentur-fall-balken.weg-lauf i::after { animation: weg-zug-x 0.9s var(--ease-aus) both; transform-origin: 0 50%; }
-  .perf-order-list.weg-lauf > .z::before { animation: weg-zug-y 0.5s var(--ease-weich) both; transform-origin: 50% 0; }
-  .perf-order-list.weg-lauf > .z:nth-child(2)::before { animation-delay: 0.45s; }
+  .perf-order-list.weg-lauf > li::before { animation: weg-zug-x 0.45s linear calc(var(--weg-nr, 0) * 0.45s) both; transform-origin: 0 50%; }
+  @media (max-width: 960px) {
+    .perf-order-list.weg-lauf > li::before { animation-name: weg-zug-y; transform-origin: 50% 0; }
+  }
 
   .weg-lauf .station:not(.hinten)::after { animation: weg-zug-x 0.45s linear both; transform-origin: 0 50%; }
   .weg-lauf .station:nth-child(2)::after { animation-delay: 0.45s; }
@@ -796,7 +794,10 @@ body.hu-weg .hu-sticky-cta .hu-sticky-cta__primary { font-family: var(--serif); 
   .weg-wartet .agentur-strecke-direkt .agentur-stationen::before,
   .weg-wartet .agentur-fall-balken i::after,
   .agentur-fall-balken.weg-wartet i::after { scale: 0 1; }
-  .perf-order-list.weg-wartet > .z::before { scale: 1 0; }
+  .perf-order-list.weg-wartet > li::before { scale: 0 1; }
+  @media (max-width: 960px) {
+    .perf-order-list.weg-wartet > li::before { scale: 1 0; }
+  }
 
   @media (max-width: 640px) {
     .weg-wartet .agentur-strecke-direkt .agentur-stationen::before { scale: 1 0; }

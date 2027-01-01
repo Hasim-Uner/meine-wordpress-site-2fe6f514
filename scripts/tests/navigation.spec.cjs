@@ -381,7 +381,7 @@ for (const [width, columns] of [[390, 1], [600, 1], [820, 2], [1280, 4]]) {
     await expect(directory.getByRole('list', { name: 'Profil & Belege' }).getByRole('link')).toHaveText(['Über mich', 'Referenzen', 'PV-Fallstudie', 'Blog', 'Glossar']);
     await expect(directory.getByRole('list', { name: 'Hannover & Solar' }).getByRole('link')).toHaveText(['Webdesign Hannover', 'WordPress Agentur Hannover', 'Eigenes Anfragesystem', 'Meta Ads für PV-Betriebe']);
     await expect(directory.getByRole('list', { name: 'Website & WordPress' }).getByRole('link')).toHaveText(['WordPress-Website', 'WooCommerce-Shop', 'Landingpage', 'Übernahme & Weiterentwicklung', 'WordPress-Wartung']);
-    await expect(directory.getByRole('list', { name: 'Marketing & Messung' }).getByRole('link')).toHaveText(['Technisches SEO', 'Performance Marketing', 'Online Marketing Freelancer', 'Conversion-Tracking', 'Server-Side Tracking', 'Conversion-Optimierung']);
+    await expect(directory.getByRole('list', { name: 'Marketing & Messung' }).getByRole('link')).toHaveText(['Technisches SEO', 'Google Ads Betreuung', 'Online Marketing Freelancer', 'Conversion-Tracking', 'Server-Side Tracking', 'Conversion-Optimierung']);
     await expect(directory.getByRole('link', { name: 'Impressum' })).toHaveCount(0);
     await expect(page.getByRole('navigation', { name: 'Rechtliches' }).getByRole('link', { name: 'Impressum' })).toHaveAttribute('aria-current', 'page');
     const tracks = await directory.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);

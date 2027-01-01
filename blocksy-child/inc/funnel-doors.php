@@ -328,6 +328,7 @@ function hu_footer_register_suppressed_templates() {
 		'page-technisches-seo-wordpress.php',
 		'page-meta-ads-solar-betreuung.php',
 		'page-online-marketing-freelancer.php',
+		'page-performance.php',
 	];
 }
 
@@ -544,9 +545,9 @@ function hu_offer_header() {
 			'links' => [ 'kundenweg' => 'Kundenweg', 'domdar' => 'Shop', 'arbeiten' => 'Projekte', 'ablauf' => 'Ablauf', 'kosten' => 'Kosten', 'fragen' => 'FAQ' ],
 		],
 		'performance-marketing' => [
-			'short' => 'Projekt',
+			'short' => 'Betreuung',
 			'focus' => 'kampagnen',
-			'links' => [ 'diagnose' => 'Diagnose', 'reihenfolge' => 'Ablauf', 'umfang' => 'Umfang', 'beleg' => 'Beleg', 'fragen' => 'FAQ' ],
+			'links' => [ 'beleg' => 'Beleg', 'betreuung' => 'Umfang & Preis', 'ablauf' => '90 Tage', 'vergleich' => 'Vergleich', 'fragen' => 'FAQ' ],
 		],
 		'meta-ads-solar-betreuung' => [
 			'short' => 'Betreuung',

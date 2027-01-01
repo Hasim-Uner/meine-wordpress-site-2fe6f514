@@ -120,7 +120,7 @@ nav_check( ( $by_label['Übernahme & Weiterentwicklung'] ?? '' ) === $routes['ta
 nav_check( ( $by_label['Technisches SEO'] ?? '' ) === $routes['technical_seo'], 'footer links the technical SEO service' );
 nav_check( ( $by_label['WordPress-Wartung'] ?? '' ) === $routes['maintenance'], 'footer gives the maintenance offer its sitewide link' );
 nav_check( ( $by_label['Server-Side Tracking'] ?? '' ) === $routes['tracking_b2b'], 'specialist page keeps a sitewide link with its exact name' );
-nav_check( '/performance-marketing/' === nav_path( $by_label['Performance Marketing'] ?? '' ), 'Performance Marketing query owner is linked sitewide' );
+nav_check( '/performance-marketing/' === nav_path( $by_label['Google Ads Betreuung'] ?? '' ), 'Google Ads query owner is linked sitewide' );
 nav_check( '/online-marketing-freelancer/' === nav_path( $routes['online_marketing_freelancer'] ) && ( $by_label['Online Marketing Freelancer'] ?? '' ) === $routes['online_marketing_freelancer'], 'ongoing care offer is linked sitewide' );
 
 // Reference schema and visible project anchors share the approved source.
@@ -233,6 +233,7 @@ $expect_funnel = [
 	'conversion'    => [ 'voll', 'projekt', '' ],
 	'meta_ads_solar' => [ 'voll', 'projekt', '' ],
 	'online_marketing' => [ 'voll', 'projekt', '' ],
+	'performance'   => [ 'voll', 'projekt', '' ],
 	'not_found'     => [ 'voll', 'projekt', '' ],
 	'whitelabel'    => [ 'voll', 'aufgabe', 'whitelabel' ],
 	'solar'         => [ 'fokus', null, 'energy' ],
@@ -288,6 +289,7 @@ $expect_current = [
 	'conversion'    => [],
 	'meta_ads_solar' => [],
 	'online_marketing' => [],
+	'performance'   => [],
 	'not_found'     => [],
 	// Agency and reference pages are distinct destinations.
 	'whitelabel'    => [ 'Für Agenturen' => 'page' ],
@@ -307,7 +309,7 @@ $offer_headers = [
 	'technisches-seo-wordpress' => [ 'SEO', '/kontakt/?type=project&focus=seo', '#pruefumfang #abnahme #arbeitsbeispiel #abgrenzung' ],
 	'wordpress-agentur-hannover' => [ 'Projekt', '/kontakt/?type=project', '#belege #vergleich #zusammenarbeit #woocommerce #hannover #faq' ],
 	'webdesign-hannover' => [ 'Website', '/kontakt/?type=project&focus=website', '#kundenweg #domdar #arbeiten #ablauf #kosten #fragen' ],
-	'performance-marketing' => [ 'Projekt', '/kontakt/?type=project&focus=kampagnen', '#diagnose #reihenfolge #umfang #beleg #fragen' ],
+	'performance-marketing' => [ 'Betreuung', '/kontakt/?type=project&focus=kampagnen', '#beleg #betreuung #ablauf #vergleich #fragen' ],
 	'meta-ads-solar-betreuung' => [ 'Betreuung', '/kontakt/?type=project&focus=meta_ads_betreuung', '#bericht #zusammenarbeit #fall #uebergabe' ],
 	'online-marketing-freelancer' => [ 'Betreuung', '/kontakt/?type=project&focus=kampagnen', '#umfang #grenzen #vergleich #start #beleg #fragen' ],
 	'server-side-tracking-b2b' => [ 'Tracking', '#anfrage', '#umfang #pruefung #pakete #vertiefung #faq #anfrage' ],
@@ -346,7 +348,7 @@ foreach ( nav_test_contexts() as $context => $definition ) {
 	// three doors in one click, own way marked, not hidden.
 	nav_check( ! preg_match( '/€|\bEUR\b|Preise? netto|Marktcheck|[?&](?:utm_\w+|gclid|fbclid)=/iu', html_entity_decode( $footer_html ) ), "{$context}: no price, Marktcheck or campaign parameters anywhere in the footer" );
 	nav_check( 4 === $footer_x->query( '//nav[@class="verzeichnis"]//details/summary[@aria-controls]' )->length, "{$context}: four native group controls in the HTML" );
-	if ( in_array( $context, [ 'home', 'contact', 'conversion', 'meta_ads_solar', 'online_marketing', 'references', 'takeover', 'technical_seo' ], true ) ) {
+	if ( in_array( $context, [ 'home', 'contact', 'conversion', 'meta_ads_solar', 'online_marketing', 'performance', 'references', 'takeover', 'technical_seo' ], true ) ) {
 		nav_check( 0 === $footer_x->query( '//nav[@class="register"]' )->length, "{$context}: footer skips the door register" );
 		nav_check( 1 === $footer_x->query( '//footer[@id="footer"]' )->length && 1 === $footer_x->query( '//nav[@aria-label="Weitere Seiten"]' )->length, "{$context}: footer keeps direct line, directory and sender" );
 	} else {
@@ -383,6 +385,7 @@ foreach ( nav_test_contexts() as $context => $definition ) {
 	);
 	$expected_tracks = array_column( $footer_link_items, 'track' );
 	$rendered_tracks = array_column( $footer_nav, 'track' );
+	nav_check( ( $is_previous ? 'Performance Marketing' : 'Google Ads Betreuung' ) === trim( (string) $footer_x->query( '//nav[@class="verzeichnis"]//a[@data-track-action="cta_footer_nav_performance_marketing"]' )->item( 0 )->textContent ), "{$context}: measured pages keep their previous campaign label" );
 	if ( $is_previous ) {
 		// Gemessene Seiten bekommen neue Fussziele erst nach ihrem Stichtag.
 		$expected_tracks = array_diff( $expected_tracks, [ 'cta_footer_nav_online_marketing_freelancer' ] );

@@ -858,6 +858,9 @@ function hu_campaign_prices() {
 		'care_one'   => hu_format_eur( HU_CAMPAIGN_CARE_ONE_CHANNEL ),
 		'care_two'   => hu_format_eur( HU_CAMPAIGN_CARE_TWO_CHANNELS ),
 		'min_budget' => hu_format_eur( HU_CAMPAIGN_MIN_BUDGET ),
+		// Einmalige Startkosten, wenn Messung und Landingpage fehlen.
+		'start_google' => hu_format_eur( HU_CAMPAIGN_SETUP_PRICE + HU_LANDINGPAGE_PRICE + HU_TRACKING_MEASUREMENT_SETUP ),
+		'start_meta'   => hu_format_eur( HU_CAMPAIGN_SETUP_PRICE + HU_LANDINGPAGE_PRICE + HU_TRACKING_PRO_SETUP ),
 	];
 }
 
