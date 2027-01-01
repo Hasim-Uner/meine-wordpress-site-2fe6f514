@@ -43,6 +43,8 @@ function nav_test_contexts() {
 		'meta_ads_solar' => [ 'path' => '/meta-ads-solar-betreuung/', 'front' => false, 'page' => 'meta-ads-solar-betreuung', 'template' => 'page-meta-ads-solar-betreuung.php' ],
 		// Laufende Betreuung zum festen Monatspreis: Money Page ohne Tuerregister.
 		'online_marketing' => [ 'path' => '/online-marketing-freelancer/', 'front' => false, 'page' => 'online-marketing-freelancer', 'template' => 'page-online-marketing-freelancer.php' ],
+		// Google Ads Betreuung: Cluster-Route, Money Page ohne Tuerregister.
+		'performance'   => [ 'path' => '/performance-marketing/', 'front' => false, 'page' => 'performance-marketing', 'template' => 'page-performance.php' ],
 		'not_found'     => [ 'path' => '/gibt-es-nicht/', 'front' => false, 'page' => '', 'template' => '' ],
 		'whitelabel'    => [ 'path' => '/whitelabel-retainer/', 'front' => false, 'page' => 'whitelabel-retainer', 'template' => 'page-whitelabel-retainer.php' ],
 		// Solar-Seite: Leiste im Modus fokus (Wortmarke und Leiter der Seite).

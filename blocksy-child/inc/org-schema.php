@@ -1702,10 +1702,10 @@ function hu_output_schema()
         ],
 
         'performance-marketing' => [
-            'name'        => 'Performance Marketing für B2B',
-            'description' => 'Google Ads und Meta für B2B in fester Reihenfolge: erst Conversion-Messung, dann Landingpage, dann Budget. Kampagnenaufbau und Betreuung zum festen Preis, ohne Provision auf das Werbebudget.',
-            'serviceType' => 'Performance Marketing',
-            'serviceOutput' => 'Belastbare Conversion-Signale, eine Zielseite, die das Anzeigenversprechen einlöst, und Kampagnen, die auf qualifizierte Anfragen optimieren',
+            'name'        => 'Google Ads Betreuung',
+            'description' => 'Aufbau und persönliche Betreuung von Google Ads, auf Wunsch auch Meta: wöchentliche Kontrolle, ein Anzeigentest je Kanal im Monat, Bericht und Gespräch zum festen Monatspreis, monatlich kündbar, ohne Provision auf das Werbebudget. Die Kampagnen starten erst, wenn eine Testanfrage ankommt.',
+            'serviceType' => 'Google Ads',
+            'serviceOutput' => 'Laufende Kampagnen mit geprüfter Messung, ein Anzeigentest je Kanal und ein einseitiger Bericht im Monat sowie nach 90 Tagen die Entscheidung: ausbauen, ändern oder beenden',
             'offers'      => [
                 [
                     '@type' => 'Offer',

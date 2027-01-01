@@ -359,9 +359,6 @@
   alle('.perf-order-list, .stationen, .ablauf, .seo-angebot-schritte, .sst-process-strip ol, .wl-ablauf, .mas-strang, .mas-schritte, .wd-split > ol')
     .forEach(l => szene(l, s => strecke(s, l)));
 
-  // Performance: Im Kopf faehrt die Reihenfolge schon beim Laden einmal durch.
-  kopfszene(eins('.perf-hero-steps'), (s, l) => strecke(s, l, { ab: 700, takt: 620 }));
-
   // White-Label: Der Weg einer Aenderung bis zum Livegang.
   szene(eins('.st-livegang__stationen'), (s, l) => {
     strecke(s, l);

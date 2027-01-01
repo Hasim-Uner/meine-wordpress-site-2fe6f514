@@ -435,7 +435,7 @@ function hu_get_site_footer_navigation_contract() {
 						'category' => 'navigation',
 					],
 					[
-						'label'    => __( 'Performance Marketing', 'blocksy-child' ),
+						'label'    => __( 'Google Ads Betreuung', 'blocksy-child' ),
 						'url'      => $urls['performance_marketing'] ?? home_url( '/performance-marketing/' ),
 						'track'    => 'cta_footer_nav_performance_marketing',
 						'category' => 'navigation',

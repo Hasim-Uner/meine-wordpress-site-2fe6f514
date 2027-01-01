@@ -136,15 +136,20 @@ server-side tracking dsgvo;/server-side-tracking-b2b/;commercial;owned;gsc-expor
 serverseitiges tracking dsgvo;/server-side-tracking-b2b/;commercial;owned;gsc-export-28d-2026-07-30.csv (Pos. 85,7, 3 Impr.) — deutsche Variante;server side tracking dsgvo
 server side tracking anbieter;/server-side-tracking-b2b/;commercial;owned;gsc-export-28d-2026-07-30.csv (Pos. 71,2, 6 Impr.);server side tracking agentur
 tracking loesungen b2b;/server-side-tracking-b2b/;commercial;owned;gsc-export-28d-2026-07-30.csv (Pos. 37,0, 2 Impr.);server side tracking
-# Performance-Marketing-Intent (2026-09-22): /performance-marketing/ besitzt den
-# B2B-Kaufintent "erst Messung und Zielseite, dann Budget". Noch ohne GSC-Beleg;
-# die Zeile sichert die Zuordnung, damit kein Beitrag die Query doppelt besetzt.
+# Google-Ads-Intent (2027-01-01): /performance-marketing/ besitzt den Kaufintent
+# "Freelancer fuer Aufbau und Betreuung von Google Ads". Website, Werbung und
+# Messung aus einer Hand, laufend, bleibt bei /online-marketing-freelancer/.
+google ads freelancer;/performance-marketing/;commercial;owned;SERP-Probe und Volumen OpenSEO 01.01.2027: 1.000/260/170/140/50 im Monat;google ads betreuung|online marketing freelancer
+google ads betreuung;/performance-marketing/;commercial;owned;SERP-Probe und Volumen OpenSEO 01.01.2027: 1.000/260/170/140/50 im Monat;google ads freelancer|meta ads betreuung pv betrieb
+google ads experte;/performance-marketing/;commercial;owned;SERP-Probe und Volumen OpenSEO 01.01.2027: 1.000/260/170/140/50 im Monat;google ads freelancer
+sea freelancer;/performance-marketing/;commercial;owned;SERP-Probe und Volumen OpenSEO 01.01.2027: 1.000/260/170/140/50 im Monat;google ads freelancer|marketing freelancer
+performance marketing freelancer;/performance-marketing/;commercial;owned;SERP-Probe und Volumen OpenSEO 01.01.2027: 1.000/260/170/140/50 im Monat;performance marketing b2b|google ads freelancer|marketing freelancer
 performance marketing b2b;/performance-marketing/;commercial;owned;service-cluster-pages.php meta_title (2026-09-22);
 # Meta-Ads-Betreuung fuer PV-Betriebe (2026-12-12): /meta-ads-solar-betreuung/ besitzt
 # den Intent "laufende Meta Ads eines Photovoltaikbetriebs betreuen lassen". Der
 # Agenturwechsel ist Anlass, nicht Thema. GSC 10.09.-09.12.2026 zeigt fuer diese
 # Kombination noch keine Sichtbarkeit; daraus wird kein Volumen abgeleitet.
-# /performance-marketing/ bleibt die allgemeine B2B-Seite, /solar-waermepumpen-
+# /performance-marketing/ bleibt die allgemeine Google-Ads-Seite, /solar-waermepumpen-
 # leadgenerierung/ besitzt weiter den Aufbau eines eigenen Anfragesystems.
 meta ads photovoltaik betreuung;/meta-ads-solar-betreuung/;commercial;owned;seo-meta.php forced-map (2026-12-12), page-meta-ads-solar-betreuung.php;performance marketing b2b|leadgenerierung waermepumpe
 meta ads betreuung pv betrieb;/meta-ads-solar-betreuung/;commercial;owned;seo-meta.php forced-map (2026-12-12), page-meta-ads-solar-betreuung.php;performance marketing b2b

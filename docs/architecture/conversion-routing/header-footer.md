@@ -219,7 +219,7 @@ ohne Bedienelement sichtbar. Der Link zur aktuellen Seite trägt
 | Website & WordPress | Übernahme & Weiterentwicklung | `/wordpress-website-uebernehmen/` | `cta_footer_nav_takeover` | `navigation` |
 | Website & WordPress | WordPress-Wartung | `/wordpress-wartung/` | `cta_footer_nav_maintenance` | `navigation` |
 | Marketing & Messung | Technisches SEO | `/technisches-seo-wordpress/` | `cta_footer_nav_technical_seo` | `navigation` |
-| Marketing & Messung | Performance Marketing | `/performance-marketing/` | `cta_footer_nav_performance_marketing` | `navigation` |
+| Marketing & Messung | Google Ads Betreuung | `/performance-marketing/` | `cta_footer_nav_performance_marketing` | `navigation` |
 | Marketing & Messung | Online Marketing Freelancer | `/online-marketing-freelancer/` | `cta_footer_nav_online_marketing_freelancer` | `navigation` |
 | Marketing & Messung | Conversion-Tracking | `/ga4-tracking-setup/` | `cta_footer_nav_tracking` | `navigation` |
 | Marketing & Messung | Server-Side Tracking | `/server-side-tracking-b2b/` | `cta_footer_nav_server_side_tracking` | `navigation` |
@@ -250,8 +250,9 @@ Die Seite hatte bis dahin keinen seitenweiten Link (weder Kopf noch Fuß).
 Neu seit 2026-09-25: `cta_footer_nav_server_side_tracking` und
 `cta_footer_nav_performance_marketing`. Die Server-Side-Seite verlor mit dem
 Kopfpunkt ihren seitenweiten Link und bekommt ihn hier mit ihrem eigenen
-Ankertext zurück; `/performance-marketing/` (Query-Owner seit 2026-09-22) hatte
-bis dahin gar keinen. `cta_footer_nav_tracking` bleibt dem Link
+Ankertext zurück; `/performance-marketing/` hatte bis dahin gar keinen. Der
+Linktext heißt seit 2027-01-01 „Google Ads Betreuung“; gemessene Seiten mit dem
+bisherigen Fuß zeigen bis zum Stichtag „Performance Marketing“. `cta_footer_nav_tracking` bleibt dem Link
 „Conversion-Tracking“ vorbehalten.
 
 Neu seit 2026-09-26: `cta_footer_nav_landingpage` für das Festpreis-Angebot

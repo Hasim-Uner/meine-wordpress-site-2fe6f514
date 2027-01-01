@@ -28,7 +28,7 @@ angeboten. Es gibt keine öffentliche Auswahl aus vier Preiskarten.
 | Startseite, Angebot 04 und Station „Messung“ | Grundprodukt, technische Erweiterungen als bedarfsabhängiger Hinweis | `/kontakt/?type=project&focus=tracking` (`home_offer_tracking`) |
 | `/ga4-tracking-setup/` | fünf Lieferbausteine, Abnahmeprotokoll und ein Grundpreis; `#stufe-1` bleibt als Anker | `/kontakt/?type=project&focus=tracking` (`cta_tracking_project`) |
 | `/server-side-tracking-b2b/` | eine Server-Messstrecke mit fünf Bausteinen und einem Gesamtpreis einschließlich Browser-Messbasis; Meta/CRM und Hosting separat | eigenes Formular `#anfrage` (`cta_package_standard`); Verweis auf das Grundprodukt (`cta_package_to_measurement` → `/ga4-tracking-setup/#stufe-1`) |
-| `/performance-marketing/` | Einstiegspreis der Messung, dazu Kampagnenaufbau und Betreuung (`#betreuung`) | `/kontakt/?type=project&focus=kampagnen` |
+| `/performance-marketing/` | Kampagnenaufbau und Betreuung (`#betreuung`), dazu Conversion-Tracking, Server-Side mit Meta und Landingpage als Startkosten (`#start`, Summen aus `hu_campaign_prices()`) | `/kontakt/?type=project&focus=kampagnen` |
 | `/whitelabel-retainer/`, Margenblock | Endkundenpreis von Stufe 2 neben dem Agenturpreis | Formular `#aufgabe` |
 | `/whitelabel-retainer/`, Margen-Rechner `#rechner` | Agenturpreise aus dem Kanon gegen den Kundenpreis, den die Agentur selbst einstellt; Startwert über dem Agenturpreis nur beim Server-Side-Setup (öffentlicher Endkundenpreis) | kein eigener CTA; Engagement-Hooks `whitelabel_calc_product`, `whitelabel_calc_price` |
 

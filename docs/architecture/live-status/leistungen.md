@@ -2,16 +2,23 @@
 
 ## `/performance-marketing/`
 
-**`/performance-marketing/`** (`page-performance.php`, Gutachten-Layout):
-Performance Marketing für B2B in der Reihenfolge Messung → Zielseite →
-Betreuung mit öffentlichen Preisen (`#betreuung`, `hu_campaign_prices()`), mit eigenem Weg für Performance-Agenturen zu White-Label. Titel,
-Beschreibung und FAQ kommen aus `nexus_get_service_cluster_page_data()`,
-Service-Schema aus `inc/org-schema.php`. Query-Owner für
-`performance marketing b2b`. Seit 2026-10-30 mit der Messleiter
-(`template-parts/tracking-ladder.php`) im Abschnitt Umfang, Landingpage-
-Festpreis aus `hu_landingpage_price()` statt „nach Umfang“, und der zweite
-Belegverweis führt auf `/referenzen/` (`perf_proof_references`) statt ein
-zweites Mal auf die Fallstudie.
+**`/performance-marketing/`** (`page-performance.php`, Repo-Stand 2027-01-01):
+Google Ads Betreuung zum festen Monatspreis, auf Wunsch mit Meta. Bausteine aus
+`landingpage-offer.css`, Delta in `performance.css`. Reihenfolge: Kopf mit
+Konto-Ansicht (erfundenes Beispiel), `#diagnose`, `#beleg` (PV-Fall aus
+`hu_e3_canon()`), `#betreuung` (Umfang, Preis), `#start` (Startkosten),
+`#ablauf` (90 Tage), `#vergleich`, `#fragen`, `#anfrage`. Ohne Türregister im Fuß. Preise aus
+`hu_campaign_prices()`, Summen der Startkosten ebenfalls daraus.
+Titel, Beschreibung und FAQ kommen aus `nexus_get_service_cluster_page_data()`,
+Service-Schema aus `inc/org-schema.php`. Query-Owner für `google ads freelancer`,
+`google ads betreuung`, `google ads experte`, `sea freelancer`,
+`performance marketing freelancer` und `performance marketing b2b`.
+
+CTAs: `cta_perf_hero_project`, `cta_perf_scope_project` (neu, Preiskarte) und
+`cta_perf_close_project`. Neu sind auch `perf_hero_to_scope`, `perf_hero_to_start` und `faq_perf_open`.
+Mit dem alten Aufbau entfallen `perf_hero_to_order`, `perf_hero_to_proof`,
+`perf_hero_whitelabel` und die Messleiter samt `ladder_to_*` auf dieser Seite;
+die Anker `#reihenfolge`, `#umfang` und `#agenturen` gibt es nicht mehr.
 
 ## `/online-marketing-freelancer/`
 
@@ -29,7 +36,7 @@ FAQPage-Schema aus `nexus_get_online_marketing_freelancer_faq_items()`, Service
 mit zwei Offers in `inc/org-schema.php`. Seitenanlage über
 `nexus_get_provisioned_pages()`. Query-Owner für `online marketing freelancer`,
 `marketing freelancer` und `freelancer online marketing`. Eingehende Links:
-`/performance-marketing/#betreuung` (`perf_to_omf`) und Fuß; Seiten mit dem
+`/performance-marketing/#vergleich` (`perf_to_omf`) und Fuß; Seiten mit dem
 bisherigen Fuß zeigen den Link erst nach ihrem Stichtag.
 
 ## `/landingpage-erstellen-lassen/`

@@ -94,6 +94,7 @@ function hu_enqueue_assets() {
 	$is_webdesign = is_page( 'webdesign-hannover' );
 	$is_shop_page = is_page( 'woocommerce-agentur-hannover' );
 	$is_takeover = is_page( 'wordpress-website-uebernehmen' ) || is_page_template( 'page-wordpress-website-uebernehmen.php' );
+	$is_performance_route = is_page_template( 'page-performance.php' ) || is_page( 'performance-marketing' ) || ( function_exists( 'nexus_get_current_service_cluster_route_slug' ) && 'performance-marketing' === nexus_get_current_service_cluster_route_slug() );
 	$is_technical_seo = is_page( 'technisches-seo-wordpress' ) || is_page_template( 'page-technisches-seo-wordpress.php' );
 	$is_whitelabel = function_exists( 'nexus_is_agency_nav_context' ) && nexus_is_agency_nav_context();
 
@@ -115,7 +116,7 @@ function hu_enqueue_assets() {
 	$is_monitor_route          = function_exists( 'hu_monitor_is_route' ) && hu_monitor_is_route();
 	$is_maintenance            = function_exists( 'hu_is_maintenance_page' ) && hu_is_maintenance_page();
 	$is_meta_ads_solar         = function_exists( 'hu_is_meta_ads_solar_page' ) && hu_is_meta_ads_solar_page();
-	$uses_legacy_design_system = ! ( is_404() || is_search() || is_front_page() || hu_is_person_page() || $is_results_hub || $is_references || $is_webdesign || $is_shop_page || $is_takeover || $is_technical_seo || $is_glossary || $is_whitelabel || $is_contact_route || $is_monitor_route || $is_maintenance || $is_meta_ads_solar || is_page( 'online-marketing-freelancer' ) || is_page( 'wordpress-website-erstellen-lassen' ) || is_page_template( 'page-wordpress-website-erstellen-lassen.php' ) || $is_sst_route || $is_ga4_route || $is_case_study_route );
+	$uses_legacy_design_system = ! ( is_404() || is_search() || is_front_page() || hu_is_person_page() || $is_results_hub || $is_references || $is_webdesign || $is_shop_page || $is_takeover || $is_technical_seo || $is_glossary || $is_whitelabel || $is_contact_route || $is_monitor_route || $is_maintenance || $is_meta_ads_solar || is_page( 'online-marketing-freelancer' ) || is_page( 'wordpress-website-erstellen-lassen' ) || is_page_template( 'page-wordpress-website-erstellen-lassen.php' ) || $is_sst_route || $is_ga4_route || $is_performance_route || $is_case_study_route );
 	if ( $uses_legacy_design_system ) {
 		hu_enqueue_css( 'nexus-design-system', 'design-system.css', [ 'blocksy-child-style' ] );
 	}
@@ -556,11 +557,12 @@ function hu_enqueue_assets() {
 	}
 
 	// ── K) Template: Performance Marketing ────────────────────────
-	// Seit 2026-09-22 Gutachten-Layout: performance.css ist nur noch ein
-	// kleines Delta auf system.css. Die Route ist Cluster-Route (Meta und FAQ
-	// kommen aus dem Register), rendert aber page-performance.php.
-	if ( is_page_template( 'page-performance.php' ) || is_page( 'performance-marketing' ) || ( function_exists( 'nexus_get_current_service_cluster_route_slug' ) && 'performance-marketing' === nexus_get_current_service_cluster_route_slug() ) ) {
-		hu_enqueue_css( 'nexus-performance-css', 'performance.css', [ 'nexus-system-css' ] );
+	// performance.css ist ein Delta auf landingpage-offer.css. Die Route ist
+	// Cluster-Route (Meta und FAQ kommen aus dem Register), rendert aber
+	// page-performance.php.
+	if ( $is_performance_route ) {
+		hu_enqueue_css( 'hu-landingpage-offer', 'landingpage-offer.css', [ 'nexus-system-css' ] );
+		hu_enqueue_css( 'nexus-performance-css', 'performance.css', [ 'hu-landingpage-offer' ] );
 	}
 
 	// ── L) Template: Conversion Rate Optimization (CRO) ──────────

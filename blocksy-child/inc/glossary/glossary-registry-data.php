@@ -476,11 +476,11 @@ return [
 		],
 		'keywords_match'   => [ 'Owned Leads', 'eigene Leads', 'kontrollierte Nachfrage', 'Portal-Unabhängigkeit' ],
 		'primary_url_key'  => 'performance_marketing',
-		'primary_url_label'=> 'Performance Marketing für B2B',
+		'primary_url_label'=> 'Google Ads Betreuung',
 		'related_primary_urls' => [
 			[
 				'key' => 'performance_marketing',
-				'label' => 'Performance Marketing für B2B',
+				'label' => 'Google Ads Betreuung',
 			],
 		],
 		'related_terms'        => [ 'lead', 'crm', 'lead-qualifizierung' ],
@@ -811,11 +811,11 @@ return [
 		],
 		'mistakes' => [ 'Lebensläufe und Charaktereigenschaften ohne Datengrundlage erfinden.', 'Jobtitel mit alleiniger Entscheidungsbefugnis gleichsetzen.' ],
 		'primary_url_key' => 'performance_marketing',
-		'primary_url_label' => 'Performance Marketing für B2B',
+		'primary_url_label' => 'Google Ads Betreuung',
 		'related_primary_urls' => [
 			[
 				'key' => 'performance_marketing',
-				'label' => 'Performance Marketing für B2B',
+				'label' => 'Google Ads Betreuung',
 			],
 		],
 		'related_terms' => [ 'icp', 'customer-journey', 'message-match' ],
@@ -839,11 +839,11 @@ return [
 		],
 		'mistakes' => [ 'Das Wunschprofil allein nach Unternehmensgröße oder vermutetem Budget bauen.', 'Ein Merkmal als sichere Aussage über jeden Betrieb behandeln.' ],
 		'primary_url_key' => 'performance_marketing',
-		'primary_url_label' => 'Performance Marketing für B2B',
+		'primary_url_label' => 'Google Ads Betreuung',
 		'related_primary_urls' => [
 			[
 				'key' => 'performance_marketing',
-				'label' => 'Performance Marketing für B2B',
+				'label' => 'Google Ads Betreuung',
 			],
 		],
 		'related_terms' => [ 'buyer-persona', 'lead-scoring', 'lead-qualifizierung' ],
@@ -900,11 +900,11 @@ return [
 		],
 		'mistakes' => [ 'Reinen Anzeigen-CPL mit vollständig kalkulierten Akquisekosten vergleichen.', 'Nur niedrige Kontaktkosten optimieren und die Anfragequalität ausblenden.' ],
 		'primary_url_key' => 'performance_marketing',
-		'primary_url_label' => 'Performance Marketing für B2B',
+		'primary_url_label' => 'Google Ads Betreuung',
 		'related_primary_urls' => [
 			[
 				'key' => 'performance_marketing',
-				'label' => 'Performance Marketing für B2B',
+				'label' => 'Google Ads Betreuung',
 			],
 		],
 		'related_terms' => [ 'lead', 'lead-qualifizierung', 'conversion-rate' ],
