@@ -3,7 +3,7 @@ const { execFileSync } = require('node:child_process');
 const path = require('node:path');
 
 const theme = path.resolve(__dirname, '../../blocksy-child');
-async function openDemo(page, width) {
+async function openReadingView(page, width) {
   // The PHP test checks the locked and unlocked branches before returning the guest view.
   const html = execFileSync('php', [path.join(__dirname, 'event-demo.php'), '--guest'], { encoding: 'utf8' });
   await page.setViewportSize({ width, height: 850 });
@@ -12,7 +12,49 @@ async function openDemo(page, width) {
   for (const name of ['system', 'event-demo']) {
     await page.addStyleTag({ path: path.join(theme, 'assets/css', name + '.css') });
   }
+}
+
+async function openDemo(page, width) {
+  await openReadingView(page, width);
   await page.addScriptTag({ path: path.join(theme, 'assets/js/event-demo.js') });
+}
+
+for (const width of [320, 390, 1440]) {
+  test('Leseansicht · Tafel vor dem Skript und stabiler Einstieg bei ' + width, async ({ page }) => {
+    await openReadingView(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const stage = page.locator('.supper, .journey-steps, .scene, .scene-actions');
+    const layout = () => stage.evaluateAll((nodes) =>
+      nodes.filter((el) => !el.hidden && el.offsetHeight).map((el) => [el.offsetTop, el.offsetHeight]),
+    );
+    await expect(page.locator('.supper > svg')).toBeVisible();
+    await expect(field('table-status')).toHaveText('24 Gäste geplant');
+    await expect(field('table').locator('.booking-marks').first()).toBeHidden();
+    await expect(field('card-label')).toHaveText('Leseansicht');
+    await expect(field('question')).toHaveText('Wie findet die Firma uns?');
+    await expect(field('message')).toContainText('Kochevent für Firmen in Berlin');
+    await expect(field('card')).toBeDisabled();
+    await expect(page.locator('[data-channel="ad"]')).toBeDisabled();
+    await expect(page.locator('#hu-event-summary')).toContainText('Zahlung separat');
+    await page.locator('.scenario summary').press('Enter');
+    await expect(field('low')).toHaveText('30');
+    await expect(field('high')).toHaveText('50');
+    const before = await layout();
+    await page.addScriptTag({ path: path.join(theme, 'assets/js/event-demo.js') });
+    await expect(field('card')).toBeEnabled();
+    await expect(field('card-label')).toHaveText('Überblick öffnen');
+    await expect(page.locator('#hu-event-summary')).toBeHidden();
+    await expect(field('low')).toBeVisible();
+    expect(await layout()).toEqual(before);
+    await expect(page.locator('.art svg')).toHaveCount(0);
+    await page.locator('[data-channel="ad"]').press('Enter');
+    await expect(field('message')).toContainText('Heute kocht das ganze Büro');
+    await page.locator('[data-channel="search"]').press('Enter');
+    await expect(field('message')).toContainText('Kochevent für Firmen in Berlin');
+    for (const view of [0, 3, 0]) await page.locator('[data-v="' + view + '"]').press('Space');
+    await expect(page.locator('.art svg')).toHaveCount(1);
+    await expect(page.locator('.art svg')).toBeVisible();
+  });
 }
 
 for (const [width, channel, consent] of [
@@ -66,6 +108,20 @@ for (const [width, channel, consent] of [
     await expect(field('deals')).toHaveText('1');
     await field('return').click();
     await expect(field('table-status')).toHaveText('24 Plätze gebucht');
+    const rows = field('table').locator('.booking-marks');
+    await expect(rows).toHaveCount(2);
+    for (const row of await rows.all()) {
+      await expect(row).toBeVisible();
+      // Each row must fit all twelve repeats, even on a narrow phone.
+      expect(await row.evaluate((strip) => {
+        const pattern = document.getElementById('ed-booking');
+        const table = strip.closest('#hu-ed-table').getBoundingClientRect();
+        const bounds = strip.getBoundingClientRect();
+        return strip.width.baseVal.value / pattern.width.baseVal.value === 12 &&
+          bounds.left >= table.left && bounds.right <= table.right &&
+          bounds.top >= table.top - 1 && bounds.bottom <= table.bottom + 1;
+      })).toBe(true);
+    }
     await expect(field('message')).toContainText('0 € eingegangen');
     await fits();
     await next();
@@ -79,6 +135,7 @@ for (const [width, channel, consent] of [
     await expect(field('message')).toHaveText('1.200 € eingegangen');
     await field('again').click();
     await expect(field('table-status')).toHaveText('24 Gäste geplant');
+    await expect(field('table').locator('.booking-marks').first()).toBeHidden();
     expect(requests).toEqual([]);
   });
 }
@@ -141,7 +198,7 @@ for (const [width, consent] of [
     await expect(field('request')).toBeHidden();
     await receipt('2 Versuche', '1 Anfrage', consent ? '1 Meldung' : '0 Meldungen');
     await page.locator('[data-v="1"]').press('Enter');
-    await expect(field('origin')).toContainText('Freitag im April · Anzeige');
+    await expect(field('origin')).toContainText('Freitag, 9. April · Anzeige');
     await field('return').press('Enter');
     await field('back').press('Enter');
     await receipt('2 Versuche', '1 Anfrage', consent ? '1 Meldung' : '0 Meldungen');
@@ -177,7 +234,7 @@ for (const [width, owner] of [
     await press('forward');
     await press('forward');
     await expect(field('plan').locator('circle')).toHaveCount(24);
-    await expect(field('example')).toContainText('Freitag im April');
+    await expect(field('example')).toContainText('Freitag, 9. April');
     await press(owner === 'Zentrale' ? 'alternative' : 'decide');
     await expect(field('question')).toBeFocused();
     await expect(field('effect')).toContainText('24 Gäste zu je 50 €, insgesamt 1.200 €');
@@ -190,6 +247,7 @@ for (const [width, owner] of [
     await checkTotals('0 €', '0 €', '0');
     await press('alternative');
     await expect(field('seats')).toHaveText('24 Plätze bleiben frei');
+    await expect(field('table').locator('.booking-marks').first()).toBeHidden();
     await checkTotals('0 €', '0 €', '0');
     await press('forward');
     await expect(field('case-status')).toContainText('Kein Auftrag');
@@ -234,6 +292,7 @@ for (const [width, first] of [
         count === 2 ? '2 Bestätigungen · 1 Auftrag' : '1 Bestätigung · 1 Auftrag',
       );
       await expect(field('routes').locator('.recorded')).toHaveCount(count);
+      await expect(field('table').locator('.booking-marks').first()).toBeVisible();
       await expect(field('seats')).toHaveText('24 Plätze gebucht');
       await expect(field('deals')).toHaveText('1');
       await expect(field('value')).toHaveText('1.200 €');
@@ -247,6 +306,7 @@ for (const [width, first] of [
     await press('decide');
     await press('decide');
     await expect(field('result')).toHaveText('B-042 · 0 Aufträge');
+    await expect(field('table').locator('.booking-marks').first()).toBeHidden();
     await field(first).press('Space');
     await expect(field('question')).toBeFocused();
     await check(1);
@@ -265,6 +325,7 @@ for (const [width, first] of [
     await check(2);
     await press('decide');
     await expect(field('result')).toHaveText('B-042 · 0 Aufträge');
+    await expect(field('table').locator('.booking-marks').first()).toBeHidden();
     await expect(field('deals')).toHaveText('0');
     await press('forward');
     await press(first === 'online' ? 'case-alt' : 'case-next');
@@ -384,8 +445,13 @@ for (const [width, date, day, week] of [
     await expect(field('venue-title')).toBeFocused();
     await expect(field('week')).toContainText(week);
     await expect(berlin).toHaveText('50 %');
-    await expect(slot(0, day)).toBeDisabled();
-    await expect(slot(0, day)).toHaveAttribute('aria-pressed', 'false');
+    await expect(slot(0, day)).toHaveAccessibleName(/Frei, Firmenabend für 24 Gäste, Auftrag öffnen/);
+    await expect(slot(0, day)).not.toHaveAttribute('aria-pressed', /.*/);
+    await slot(0, day).press('Space');
+    await expect(field('question')).toBeFocused();
+    await expect(field('result')).toHaveText('B-042 · 0 Aufträge');
+    await expect(field('table').locator('.booking-marks').first()).toBeHidden();
+    await press('compare');
     await expect(field('consequence')).toContainText('8 von 16');
     await slot(1, 1).press('Space');
     await expect(row(1).locator('.load b')).toHaveText('100 %');
@@ -393,7 +459,10 @@ for (const [width, date, day, week] of [
     await slot(1, 1).press('Space');
     for (const action of ['back-to-story', 'online', 'team', 'compare']) await press(action);
     await expect(berlin).toHaveText('75 %');
-    await expect(slot(0, day)).toHaveAttribute('aria-pressed', 'true');
+    await expect(slot(0, day)).toHaveAccessibleName(/Belegt, Firmenabend für 24 Gäste, Zahlung öffnen/);
+    await expect(page.locator('.company-night')).toHaveCount(1);
+    const background = (el) => el.evaluate((node) => getComputedStyle(node).backgroundColor);
+    expect(await background(slot(0, day))).not.toEqual(await background(slot(0, 0)));
     await expect(field('deals')).toHaveText('1');
     await expect(field('consequence')).toContainText('7 von 16');
     await press('plan-ads');
@@ -459,6 +528,9 @@ for (const width of [320, 1120]) {
     await expect(field('brief-note')).toContainText('je 150 €');
     await expect(field('used')).toHaveText('600 €');
     await expect(field('planned')).toHaveText('300 €');
+    await expect(field('committed')).toHaveCSS('stroke', /hu-ed-reserve/);
+    await expect(field('committed')).toHaveAttribute('d', 'M0 5H180');
+    await expect(field('spent')).toHaveAttribute('d', 'M0 5H120');
     await expect(field('left')).toHaveText('600 €');
     await page.locator('.allocation summary').press('Enter');
     await expect(field('invest')).toHaveAttribute('aria-pressed', 'true');
@@ -608,3 +680,414 @@ test('Tischkarte · direkter Einstieg im Dashboard mit Absage und Neustart', asy
   await press('close-route');
   await expect(page.locator('#hu-ed-card')).toBeFocused();
 });
+
+for (const width of [320, 390, 1440]) {
+  test('Gedeck · Rückweg, Terminwechsel und doppelte Schriftgröße bei ' + width, async ({ page }) => {
+    await openDemo(page, width);
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%';
+    });
+    const field = (key) => page.locator('#hu-ed-' + key);
+    const press = (key) => field(key).press('Enter');
+    const marker = page.locator('.company-night');
+    const fits = async () =>
+      expect(
+        await page.evaluate(() =>
+          [
+            ...document.querySelectorAll(
+              'html, #hu-event-demo, .week-row, .evening, .allocation-key, .rowlabel',
+            ),
+          ].every((el) => el.scrollWidth <= el.clientWidth + 1),
+        ),
+      ).toBe(true);
+    await page.locator('[data-v="4"]').press('Enter');
+    await expect(marker).toHaveAccessibleName(/Donnerstag, 18. März, Frei.*Anfrage öffnen/);
+    await fits();
+    await marker.press('Enter');
+    await expect(field('question')).toBeFocused();
+    await fits();
+    await field('date').selectOption('Freitag im April');
+    await press('compare');
+    await expect(marker).toHaveAccessibleName(/Freitag, 9. April, Frei.*Anfrage öffnen/);
+    await expect(page.locator('.week-row').first().locator('[aria-pressed]')).toHaveCount(3);
+    await marker.press('Space');
+    await expect(field('attempts')).toHaveText('0 Versuche');
+    for (const key of ['forward', 'forward', 'decide', 'decide', 'online', 'compare']) await press(key);
+    await expect(marker).toHaveAccessibleName(/Freitag, 9. April, Belegt.*Zahlung öffnen/);
+    await marker.press('Enter');
+    await expect(field('bill')).toBeVisible();
+    await press('bill');
+    await press('deposit');
+    await press('compare');
+    await marker.press('Space');
+    await expect(field('berlin-due')).toHaveText('800 €');
+    await expect(field('deals')).toHaveText('1');
+    await press('compare');
+    await press('plan-ads');
+    await field('proof').check();
+    await field('slots').check();
+    await press('invest');
+    await expect(field('planned')).toHaveText('300 €');
+    await fits();
+  });
+}
+
+for (const [width, request, target, date, other] of [
+  [320, 'Donnerstag im März', 2, 'Donnerstag, 18. März', 'Freitag, 19. März'],
+  [1120, 'Freitag im April', 3, 'Freitag, 9. April', 'Donnerstag, 8. April'],
+]) {
+  test('Absage · freien Abend neu planen und Angebot wieder öffnen bei ' + width, async ({ page }) => {
+    const requests = [];
+    page.on('request', (request) => requests.push(request.url()));
+    await openDemo(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const press = (name) => field(name).press('Enter');
+    const days = field('replan').getByRole('radio');
+    const checkBudget = async (planned, left) => {
+      await expect(field('used')).toHaveText('600 €');
+      await expect(field('planned')).toHaveText(planned);
+      await expect(field('left')).toHaveText(left);
+      await expect(field('won')).toHaveText('2');
+      await expect(field('val')).toHaveText('12');
+    };
+    await page.locator('[data-step="2"]').press('Enter');
+    await field('date').selectOption(request);
+    for (const action of ['forward', 'forward', 'decide', 'decide', 'compare', 'plan-ads'])
+      await press(action);
+    await field('proof').check();
+    await field('slots').check();
+    await press('invest');
+    await expect(field('brief-title')).toContainText(other);
+    for (const action of ['resume', 'alternative', 'compare']) await press(action);
+    await expect(page.locator('.company-night')).toHaveAccessibleName(/Absage öffnen/);
+    await press('plan-ads');
+    await expect(field('review-title')).toBeFocused();
+    await expect(days.nth(0)).toBeDisabled();
+    await expect(days.nth(1)).toBeDisabled();
+    await expect(days.nth(target)).toBeChecked();
+    await expect(field('selection')).toContainText(date);
+    await expect(field('slots')).not.toBeChecked();
+    await expect(field('invest')).toBeDisabled();
+    await checkBudget('0 €', '900 €');
+    await field('slots').press('Space');
+    await press('invest');
+    await expect(field('brief-title')).toContainText(date);
+    await expect(field('copy-b')).toContainText(date.split(', ')[1]);
+    await checkBudget('300 €', '600 €');
+    await days.nth(target).press(target === 2 ? 'ArrowRight' : 'ArrowLeft');
+    await expect(days.nth(5 - target)).toBeFocused();
+    await expect(field('selection')).toContainText(other);
+    await expect(field('slots')).not.toBeChecked();
+    await expect(field('variants')).toBeHidden();
+    await checkBudget('0 €', '900 €');
+    await field('slots').check();
+    await press('invest');
+    await expect(field('brief-title')).toContainText(other);
+    await press('check-week');
+    await page
+      .locator('.week-row')
+      .first()
+      .locator('button')
+      .nth(5 - target)
+      .press('Space');
+    await press('plan-ads');
+    await expect(days.nth(5 - target)).toBeDisabled();
+    await expect(days.nth(target)).toBeChecked();
+    await checkBudget('0 €', '900 €');
+    await field('slots').check();
+    await press('invest');
+    await press('resume');
+    await expect(field('deals')).toHaveText('0');
+    await expect(field('seats')).toHaveText('24 Plätze bleiben frei');
+    await expect(field('table').locator('.booking-marks').first()).toBeHidden();
+    await press('decide');
+    await press('online');
+    await expect(field('deals')).toHaveText('1');
+    await press('compare');
+    await press('plan-ads');
+    await expect(field('replan')).toBeHidden();
+    await expect(field('invest')).toBeDisabled();
+    await expect(field('status')).toHaveText('Keine freien Abende');
+    await checkBudget('0 €', '900 €');
+    expect(requests).toEqual([]);
+  });
+}
+
+for (const width of [320, 1120]) {
+  test('Tischkarte · Werbepause und Rückkehr zur Planung bei ' + width, async ({ page }) => {
+    await openDemo(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const press = (name) => field(name).press('Enter');
+    const ads = page.locator('[data-stop="ads"]');
+    const selection = field('replan').getByRole('radio').nth(2);
+    const checkFocus = async () => {
+      await expect(field('choice-title')).toBeFocused();
+      await expect(field('choice-title')).toBeInViewport({ ratio: 1 });
+    };
+    if (width === 320) {
+      await page.setViewportSize({ width, height: 568 });
+      await page.evaluate(() => {
+        document.documentElement.style.fontSize = '200%';
+      });
+    }
+    const checkCard = async (planned, left) => {
+      await expect(ads).toHaveAttribute('aria-current', 'step');
+      await expect(ads).toContainText('Donnerstag, 8. April');
+      await expect(field('route').locator('.budget-line')).toBeVisible();
+      await expect(field('used')).toHaveText('600 €');
+      await expect(field('planned')).toHaveText(planned);
+      await expect(field('left')).toHaveText(left);
+      await expect(page.locator('.budget-line')).toHaveCount(1);
+      await expect(page.locator('[data-stop="money"]')).toContainText('Keine Rechnung');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    };
+    await page.locator('[data-step="2"]').press('Enter');
+    await field('date').selectOption('Freitag im April');
+    for (const action of ['forward', 'forward', 'decide', 'decide', 'alternative', 'compare', 'plan-ads'])
+      await press(action);
+    await selection.check();
+    await field('proof').check();
+    await field('slots').check();
+    for (const action of ['invest', 'hold', 'resume', 'card']) await press(action);
+    await expect(field('route-title')).toContainText('pausiert');
+    await checkCard('0 €', '900 €');
+    await page.keyboard.press('Escape');
+    await expect(field('card')).toBeFocused();
+    await press('card');
+    await ads.press('Enter');
+    await checkFocus();
+    await expect(page.locator('.allocation .budget-line')).toBeVisible();
+    await expect(selection).toBeChecked();
+    await field('count').press('ArrowRight');
+    await expect(field('hold')).toHaveAttribute('aria-pressed', 'true');
+    await field('proof').uncheck();
+    await press('resume');
+    await press('card');
+    await expect(field('route-note')).toContainText('Einwilligung');
+    await checkCard('0 €', '900 €');
+    await ads.press('Enter');
+    await expect(field('review-title')).toBeFocused();
+    await expect(field('invest')).toBeDisabled();
+    await field('proof').check();
+    await press('invest');
+    await expect(field('brief-note')).toContainText('je 150 €');
+    await press('resume');
+    await press('card');
+    await checkCard('300 €', '600 €');
+    await expect(field('route-note')).toContainText('beiden Anzeigen');
+    await ads.press('Space');
+    await checkFocus();
+    await press('hold');
+    await press('resume');
+    await press('again');
+    await press('card');
+    await expect(ads).toContainText('Budget prüfen');
+    await expect(field('route').locator('.budget-line')).toHaveCount(0);
+  });
+}
+
+test('Werbepause · direkter Einstieg und offene Rechnung', async ({ page }) => {
+  await openDemo(page, 390);
+  const press = (name) => page.locator('#hu-ed-' + name).press('Enter');
+  await page.locator('[data-v="2"]').press('Enter');
+  for (const step of ['hold', 'resume', 'card']) await press(step);
+  await expect(page.locator('[data-stop="ads"]')).toHaveAttribute('aria-current', 'step');
+  await page.locator('[data-stop="inbox"]').press('Enter');
+  for (const step of ['forward', 'forward', 'decide', 'decide', 'online', 'card']) await press(step);
+  await expect(page.locator('[data-stop="ads"]')).toContainText('Pausiert');
+  await expect(page.locator('[data-stop="money"]')).toHaveAttribute('aria-current', 'step');
+  await page.locator('[data-stop="money"]').press('Enter');
+  for (const step of ['bill', 'settle', 'card']) await press(step);
+  await expect(page.locator('[data-stop="ads"]')).toHaveAttribute('aria-current', 'step');
+  await expect(page.locator('#hu-ed-route-title')).toContainText('pausiert');
+  await expect(page.locator('#hu-ed-left')).toHaveText('900 €');
+});
+
+test('Abläufe · Team und Automatik bleiben bei doppelter Schrift lesbar', async ({ page }) => {
+  await openDemo(page, 320);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '200%';
+  });
+  await page.locator('[data-v="0"]').press('Enter');
+  for (const width of [320, 390, 540, 640, 1120]) {
+    await page.setViewportSize({ width, height: 680 });
+    for (const index of [0, 1, 2]) {
+      await page.locator('[data-c="' + index + '"]').press('Space');
+      const fits = await page.locator('.stage, .node, .node small').evaluateAll((nodes) =>
+        nodes.every((node) => node.scrollWidth <= node.clientWidth + 1),
+      );
+      expect(fits).toBe(true);
+    }
+  }
+});
+
+test('Diagramme · beim Öffnen aufbauen und bei der Rückkehr aktualisieren', async ({ page }) => {
+  await openDemo(page, 390);
+  const view = (index) => page.locator('[data-v="' + index + '"]').press('Enter');
+  const ticks = page.locator('#hu-ed-mark');
+  const bars = page.locator('#hu-ed-bars .bar');
+  await expect(ticks).toBeEmpty();
+  await expect(bars).toHaveCount(0);
+  await view(2);
+  await expect(ticks.locator('.on')).toHaveCount(12);
+  await expect(ticks.locator('i:nth-child(12)')).toHaveClass(/threshold/);
+  const first = await ticks.locator('i').first().elementHandle();
+  await page.locator('#hu-ed-budget').press('End');
+  await page.locator('#hu-ed-count').press('End');
+  await view(1);
+  await expect(bars).toHaveCount(0);
+  await page.locator('#hu-ed-real').press('Enter');
+  await expect(bars).toHaveCount(8);
+  await view(2);
+  expect(await first.evaluate((node) => node.isConnected)).toBe(true);
+  await expect(ticks.locator('.on')).toHaveCount(50);
+  await expect(ticks.locator('.threshold')).toHaveCount(1);
+  await expect(ticks.locator('i:nth-child(30)')).toHaveClass(/threshold/);
+  await view(1);
+  await expect(bars).toHaveCount(8);
+  await expect(bars.first()).toBeVisible();
+});
+
+for (const [width, height] of [[320, 640], [390, 844], [1440, 900]]) {
+  test('Einstieg · Auswahl, Beispiel und nächster Schritt im Blick bei ' + width, async ({ page }) => {
+    await openDemo(page, width);
+    await page.setViewportSize({ width, height });
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const step = (i) => page.locator('[data-step="' + i + '"]');
+    const channel = (key) => page.locator('[data-channel="' + key + '"]');
+    const inView = async (target) => expect(target).toBeInViewport({ ratio: 1 });
+    for (const key of ['ad', 'search']) {
+      const choice = channel(key);
+      await choice.press('Space');
+      await expect(choice).toBeFocused();
+      await expect(choice).toHaveAttribute('aria-pressed', 'true');
+      await expect(field('message')).toContainText(key === 'ad' ? 'Büro' : 'Kochevent');
+      for (const target of [choice, field('message'), field('example'), field('forward')]) await inView(target);
+      await field('forward').press('Enter');
+      await expect(field('question')).toBeFocused();
+      await expect(field('message')).toContainText(key === 'ad' ? 'Pasta von Hand' : 'Berlin für 24');
+      for (const target of [field('question'), field('message'), field('forward')]) await inView(target);
+      await field('back').press('Enter');
+    }
+    await expect(field('inbox')).toHaveText('0 Anfragen');
+    await expect(field('deals')).toHaveText('0');
+    await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+    await channel('ad').press('Enter');
+    await inView(channel('ad'));
+    await step(2).press('Enter');
+    await expect(step(2)).toBeFocused();
+    await inView(step(2));
+    await inView(field('question'));
+    await expect(field('context')).toContainText('Anzeige');
+  });
+}
+
+for (const width of [320, 1024]) {
+  test('Anfrage mit großer Schrift · Termin, Tastatur und Rückmeldung bei ' + width, async ({ page }) => {
+    await openDemo(page, width);
+    const field = (name) => page.locator('#hu-ed-' + name);
+    await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+    await page.locator('[data-channel="ad"]').press('Enter');
+    await field('forward').press('Enter');
+    await field('forward').press('Enter');
+    await expect(field('question')).toBeFocused();
+    await expect(field('question')).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press('Tab');
+    await expect(field('city')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(field('date')).toBeFocused();
+    await expect(field('date').locator('option:checked')).toHaveAccessibleName('Donnerstag, 18. März');
+    for (const name of ['city', 'date']) {
+      const room = await field(name).evaluate((select) => {
+        const style = getComputedStyle(select);
+        const ctx = document.createElement('canvas').getContext('2d');
+        ctx.font = style.font;
+        const longest = Math.max(...Array.from(select.options, (o) => ctx.measureText(o.label).width));
+        return select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - longest;
+      });
+      expect(room).toBeGreaterThanOrEqual(20); // Platz für den Pfeil des Auswahlfelds.
+    }
+    await field('date').selectOption('Freitag im April');
+    await expect(field('date').locator('option:checked')).toHaveAccessibleName('Freitag, 9. April');
+    await page.keyboard.press('Tab');
+    await expect(field('opt-in')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(field('forward')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(field('fail')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(field('date')).toHaveValue('Freitag im April');
+    await expect(field('inbox')).toHaveText('0 Anfragen');
+    await field('forward').press('Enter');
+    await expect(field('inbox')).toHaveText('1 Anfrage');
+    await expect(field('reported')).toHaveText('0 Meldungen');
+    await expect(page.locator('.scene-actions #hu-ed-forward')).toHaveText('Zum Auftrag →');
+    const lines = await field('receipt').locator('span, b').evaluateAll((nodes) =>
+      nodes.map((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return range.getClientRects().length;
+      }),
+    );
+    expect(lines).toEqual([1, 1, 1, 1, 1, 1]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
+
+for (const [width, date, label, target, other] of [
+  [320, 'Donnerstag im März', 'Donnerstag, 18. März', 2, 3],
+  [390, 'Freitag im April', 'Freitag, 9. April', 3, 2],
+  [1440, 'Freitag im April', 'Freitag, 9. April', 3, 2],
+]) {
+  test('Angebot · derselbe Berliner Abend bis zur Rechnung bei ' + width, async ({ page }) => {
+    await openDemo(page, width);
+    if (width === 320) await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const press = (name) => field(name).press('Enter');
+    const days = field('evenings').locator('li');
+    const week = async (free, status) => {
+      await expect(field('example')).toContainText(label);
+      await expect(field('occupancy')).toHaveText('Berlin · ' + (4 - free) * 25 + ' % belegt');
+      await expect(field('available')).toHaveText(free === 1 ? '1 Abend frei' : free + ' Abende frei');
+      await expect(days).toHaveCount(4);
+      await expect(days.nth(target)).toHaveClass(/requested/);
+      await expect(days.nth(target).locator('b')).toHaveText(status);
+      await expect(field('evenings').locator('.taken')).toHaveCount(4 - free);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    };
+    await page.locator('[data-step="2"]').press('Enter');
+    await field('date').selectOption(date);
+    await press('forward');
+    await expect(field('example')).toContainText(label);
+    for (const name of ['forward', 'decide', 'decide']) await press(name);
+    await week(2, 'Frei');
+    if (width === 320) {
+      const first = await field('online').boundingBox();
+      const second = await field('team').boundingBox();
+      expect(second.y).toBeGreaterThanOrEqual(first.y + first.height);
+    }
+    await press('alternative');
+    await week(2, 'Frei');
+    await press('decide');
+    await press('online');
+    await week(1, 'Gebucht');
+    await press('team');
+    await week(1, 'Gebucht');
+    await press('compare');
+    await page.locator('.week-row').first().locator('button').nth(other).press('Space');
+    await press('back-to-story');
+    await week(0, 'Gebucht');
+    await press('card');
+    await expect(page.locator('[data-stop="inbox"]')).toContainText(label);
+    await page.keyboard.press('Escape');
+    await press('forward');
+    await press('bill');
+    await expect(field('context')).toContainText(label);
+    await expect(field('context')).toContainText('Rechnung R-042');
+    await press('deposit');
+    await expect(field('origin')).toContainText(label);
+    await press('back');
+    await week(0, 'Gebucht');
+    await expect(field('paid')).toHaveText('400 €');
+  });
+}

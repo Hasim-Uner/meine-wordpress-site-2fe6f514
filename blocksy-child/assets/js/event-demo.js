@@ -16,7 +16,10 @@
     shapes[i] +
     '"/></svg>';
   const many = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
-  const svg = `<svg viewBox="0 0 350 280">
+  function showPlate() {
+    const art = get('.art');
+    if (art.firstElementChild) return;
+    art.innerHTML = `<svg viewBox="0 0 350 280">
 <defs>
 <linearGradient id="lcsilver" x2="1" y2="0"><stop stop-color="#b48949"/><stop offset=".23" stop-color="#ffedbd"/><stop offset=".51" stop-color="#d5aa64"/><stop offset=".8" stop-color="#ffedbf"/><stop offset="1" stop-color="#98723a"/></linearGradient>
 <radialGradient id="lcplate" cx=".46" cy=".41"><stop stop-color="#fffff8"/><stop offset=".7" stop-color="#fff5db"/><stop offset=".8" stop-color="#ddd4b8"/><stop offset=".86" stop-color="#ffffed"/><stop offset="1" stop-color="#ede7cb"/></radialGradient>
@@ -48,7 +51,7 @@ ${many(6, (i) => '<use href="#lcleaf" transform="rotate(' + (i * 60 + 17) + ') t
 ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (15 + (i % 11) * 6) + ') rotate(' + i * 41 + ')" d="M0 0l' + (i % 4 ? 2 : 6) + ' 1" stroke="' + (i % 4 ? '#5c441c' : '#fff8dd') + '" stroke-width="' + (i % 4 ? 1.1 : 2.4) + '"/>')}
 </g>
 </svg>`;
-  get('.art').innerHTML = svg;
+  }
   const names = ['Firmenabend', 'Kurskauf', 'Gutschein'];
   const paths = [
     [
@@ -150,11 +153,10 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   const channels = {
     search: {
       name: 'Google-Suche',
-      caption: 'Suchergebnis · Berlin',
-      headline: '„Kochevent für Firmen in Berlin“',
-      copy: 'Gemeinsam kochen in Berlin. Menü, Ablauf und freie Termine für Teams entdecken.',
-      reason:
-        'Die Firma sucht schon einen Kochabend. Wenn die Seite Stadt und Anlass klar benennt, erkennt das Team den passenden Treffer.',
+      caption: id('context').textContent,
+      headline: id('message').textContent,
+      copy: id('example').textContent,
+      reason: id('effect').textContent,
     },
     ad: {
       name: 'Anzeige',
@@ -179,6 +181,11 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     const failed = !received && attempts > 0;
     const draft = !received && state.step === 2;
     id('receipt').hidden = state.step !== 2;
+    // Keep the same button and keyboard action next to the fields until the request arrives.
+    if (draft !== id('request').contains(id('forward'))) {
+      if (draft) id('fail').before(id('forward'));
+      else get('.scene-actions').append(id('forward'));
+    }
     id('request').hidden = !draft;
     id('fail').hidden = !draft || missing || failed;
     id('city').value = city;
@@ -206,7 +213,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         'Berlin hat die Anfrage einmal erhalten. ' + permission,
         'Posteingang · Berlin',
         'B-042 · Pastakurs für 24',
-        date + ' · ' + origin,
+        requestedEvening() + ' · ' + origin,
         'Zum Auftrag →',
       ];
     }
@@ -218,7 +225,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       ? inputHint
       : failed
         ? 'Die Anfrage ließ sich nicht speichern. Versuche es mit den gleichen Angaben noch einmal.'
-        : 'Die Firma plant einen Pastakurs für 24 Gäste. Probiere aus, was bei einer fehlenden Angabe oder einem Speicherfehler passiert.';
+        : 'Wo und wann kochen die 24 Gäste?';
     const note = missing
       ? 'Der Entwurf bleibt hier, bis Stadt und Termin feststehen.'
       : failed
@@ -227,7 +234,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
           ? 'Nach dem Speichern erhält die Werbeplattform im Beispiel eine Meldung.'
           : !ad && optIn
             ? 'Die Firma kam über die Suche. Es gibt keine Anzeige, der die Anfrage zugerechnet wird.'
-            : 'Die Anfrage erreicht Berlin auch ohne Werbeeinwilligung.';
+            : 'Auch ohne Werbemessung kommt die Anfrage in Berlin an.';
     return [
       missing ? 'Was fehlt noch?' : failed ? 'Hat der Klick gereicht?' : 'Was braucht das Team?',
       effect,
@@ -298,7 +305,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   }
 
   function salesScene() {
-    const { step, origin, stage, owner, acceptedVia, sent, paid, date } = state;
+    const { step, origin, stage, owner, acceptedVia, sent, paid } = state;
     const active = step === 3 && Boolean(origin);
     const booked = Boolean(acceptedVia);
     const lost = stage === 'lost';
@@ -366,12 +373,12 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       ],
       offered: [
         'Wie sagt die Firma zu?',
-        'Online bucht das System die Plätze automatisch. Bei einer telefonischen Zusage bestätigt das Team den Auftrag mit einem Klick.',
+        'Online bucht das System sofort. Am Telefon trägt das Team die Zusage ein.',
         'Angebot über ' + price,
       ],
       lost: [
         'Was bleibt nach der Absage?',
-        'Die Anfrage bleibt für die Auswertung erhalten. Das Team kann den Termin wieder anbieten.',
+        'Die Anfrage zählt weiter. Unter „Freie Abende ansehen“ kannst du den Termin für eine neue Anzeige auswählen.',
         'Absage · kein Auftrag',
       ],
     };
@@ -394,7 +401,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       effect,
       'B-042 · ' + (owner || 'Berlin · Noch nicht vergeben'),
       title,
-      date + ' · Pastakurs',
+      requestedEvening() + ' · Pastakurs',
       booked ? 'Zur Zahlung →' : 'Im Dashboard ansehen →',
     ];
   }
@@ -499,7 +506,9 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     return [
       question,
       effect,
-      acceptedVia && !ready ? 'Berlin · B-042 · Rechnung R-042' : 'Berlin · Firmenabend',
+      state.origin
+        ? 'Berlin · B-042 · ' + requestedEvening() + (acceptedVia && !ready ? ' · Rechnung R-042' : '')
+        : 'Berlin · Firmenabend',
       euro(paid) + ' eingegangen',
       !acceptedVia
         ? 'Kein offener Betrag für Berlin.'
@@ -525,6 +534,8 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   const route = id('route');
   const card = id('card');
   const stops = all('[data-stop]');
+  // Share the actual bar and labels so both views always show the same budget.
+  const budgetView = [get('.budget-line'), get('.allocation-key')];
   const destinations = {
     start: () => visit(0),
     site: () => visit(1),
@@ -532,19 +543,31 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     order: () => visit(3),
     money: () => visit(4),
     week: showWeek,
-    ads: showPlanning,
+    ads: () => {
+      showPlanning();
+      if (state.decision && !id('invest').disabled) {
+        id('choice-title').focus({ preventScroll: true });
+        id('choice-title').scrollIntoView({ block: 'start' });
+      }
+    },
   };
 
   function showRoute(open) {
     route.hidden = !open;
     card.setAttribute('aria-expanded', open);
     storyText('card-label', open ? 'Überblick schließen' : 'Überblick öffnen');
-    if (!open) return;
-    const { stage, origin, attempts, owner, acceptedVia, paid, decision, date, channel, drafting } = state;
+    if (!open) {
+      if (route.contains(budgetView[0])) get('.brief').before(...budgetView);
+      return;
+    }
+    const { stage, origin, attempts, owner, acceptedVia, paid, decision, channel, drafting } = state;
     const direct = origin === 'Beispiel ab Eingang';
     const booked = Boolean(acceptedVia);
     const due = amount - paid;
-    const free = schedule().rows[0].filter((taken) => !taken).length;
+    const week = schedule();
+    const free = week.rows[0].filter((taken) => !taken).length;
+    const day = advertisingDay(week);
+    const evening = day < 0 ? '' : eveningDate(week, day);
     const sales = {
       new: 'Noch nicht übernommen',
       assigned: owner + ' übernimmt',
@@ -554,7 +577,11 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     const summary = {
       start: direct ? 'Herkunft unbekannt' : origin || channels[channel].name,
       site: direct ? 'Weg unbekannt' : 'Pastakurs in Berlin',
-      inbox: origin ? 'B-042 · ' + date : attempts ? 'Speichern fehlgeschlagen' : 'Noch kein Eingang',
+      inbox: origin
+        ? 'B-042 · ' + eveningDate(week, week.target)
+        : attempts
+          ? 'Speichern fehlgeschlagen'
+          : 'Noch kein Eingang',
       order: booked ? '1 Auftrag · ' + euro(amount) : origin ? sales[stage] : 'Noch kein Auftrag',
       money:
         stage === 'won'
@@ -565,9 +592,9 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       week: 'Berlin · ' + free + ' von 4 Abenden frei',
       ads:
         decision === 'invest'
-          ? id('planned').textContent + ' eingeplant'
+          ? id('planned').textContent + ' eingeplant · ' + evening
           : decision === 'hold'
-            ? 'Pausiert'
+            ? 'Pausiert' + (evening ? ' · ' + evening : '')
             : 'Budget prüfen',
     };
     const next = {
@@ -605,16 +632,10 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       settled: [
         'ads',
         'Der Abend ist bezahlt.',
-        decision === 'hold'
-          ? 'Die Werbung pausiert. Im Berlin-Test kannst du die Planung noch einmal prüfen.'
-          : decision === 'invest'
-            ? 'Für den nächsten freien Abend sind ' +
-              id('planned').textContent +
-              ' eingeplant. Unter „Werbung“ findest du beide Anzeigen.'
-            : 'Prüfe vor der nächsten Werberunde, wie viele Abende in Berlin noch frei sind.',
+        'Prüfe vor der nächsten Werberunde, wie viele Abende in Berlin noch frei sind.',
       ],
     };
-    const [target, title, note] = origin
+    let [target, title, note] = origin
       ? next[stage]
       : attempts
         ? [
@@ -633,6 +654,17 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
               'Wie wird aus Interesse ein Auftrag?',
               'Wähle einen Einstieg und begleite die Firma bis zur Zahlung. Jede Zeile führt zur passenden Entscheidung.',
             ];
+    // A pending request, offer or payment takes priority over ad planning.
+    const planningOnly = !origin && !attempts && !drafting && state.step === 0;
+    if (decision && (planningOnly || stage === 'lost' || stage === 'settled')) {
+      const paused = decision === 'hold';
+      target = 'ads';
+      title = paused ? 'Die Werbung pausiert.' : 'Die nächste Runde ist geplant.';
+      note = 'Am ' + evening + ', ist noch Platz. Unter „Werbung“ ' +
+        (paused ? 'kannst du die nächste Runde planen.' : 'findest du die beiden Anzeigen.');
+      if (paused && id('invest').disabled) note = id('action').textContent;
+      id('route-note').after(...budgetView);
+    }
     storyText('route-title', title);
     storyText('route-note', note);
     stops.forEach((button) => {
@@ -690,6 +722,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     );
     storyText('table-status', !received && state.attempts ? 'Eingang fehlt' : status);
     get('.placecard').classList.toggle('reserved', booked);
+    id('table').classList.toggle('booked', booked);
 
     const progress = stage === 'settled' ? 5 : booked ? 4 : received ? 3 : 0;
     all('[data-step]').forEach((button, i) => {
@@ -716,7 +749,9 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         'Passt der Abend zum Team?',
         website,
         'Website · Berlin',
-        'Pasta von Hand. Ein Abend für 24.',
+        !direct && source === channels.search
+          ? 'Kochevent in Berlin für 24 Personen'
+          : 'Pasta von Hand. Ein Abend für 24.',
         'Gemeinsam Teig kneten, Ravioli füllen und am Ende zusammen essen. Welche Termine passen euch?',
         'Anfrage ansehen →',
       ],
@@ -739,23 +774,54 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     const fields = ['question', 'effect', 'context', 'message', 'example', 'forward'];
     fields.forEach((field, i) => storyText(field, scenes[step][i]));
   }
+  // Show the result and the next action together. If space is tight, keep the choice in view.
+  function revealExample(anchor) {
+    const actions = get('.scene-actions');
+    const top = anchor.getBoundingClientRect().top;
+    const bottom = actions.getBoundingClientRect().bottom;
+    const inset = parseFloat(getComputedStyle(anchor).scrollMarginTop);
+    if (top < inset || bottom - top > window.innerHeight - inset) {
+      anchor.scrollIntoView({ block: 'start', behavior: 'instant' });
+    } else if (bottom > window.innerHeight) {
+      actions.scrollIntoView({ block: 'end', behavior: 'instant' });
+    }
+  }
   function visit(step, patch = {}) {
     set({ v: 3, step, ...patch });
     id('question').focus({ preventScroll: true });
-    get(step >= 2 ? '.journey-steps' : '.supper').scrollIntoView({ block: 'nearest' });
+    revealExample(get(step <= 2 ? '.scene' : '.journey-steps'));
   }
   all('[data-step]').forEach((button) => {
-    button.onclick = () => set({ step: Number(button.dataset.step) });
+    button.onclick = () => {
+      const step = Number(button.dataset.step);
+      set({ step });
+      revealExample(get('.journey-steps'));
+    };
   });
   all('[data-channel]').forEach((el) => {
-    el.onclick = () => set({ channel: el.dataset.channel });
+    el.onclick = () => {
+      // A source comparison affects the story only. Once saved, its origin is fixed.
+      if (state.origin) return;
+      if (!route.hidden) showRoute(false);
+      state.channel = el.dataset.channel;
+      renderJourney();
+      revealExample(get('.scene'));
+    };
   });
   id('opt-in').onchange = (event) => set({ optIn: event.target.checked });
   for (const key of ['city', 'date']) id(key).onchange = (event) => set({ [key]: event.target.value });
   id('fail').onclick = () => sendExample(true);
   id('back').onclick = () => visit(state.step - 1);
   id('again').onclick = () => {
-    set({ ...startVisit, ...emptyCase, actions: 0, last: 4, calendars: weeks.map(freshWeek), slots: false });
+    set({
+      ...startVisit,
+      ...emptyCase,
+      actions: 0,
+      last: 4,
+      calendars: weeks.map(freshWeek),
+      slots: false,
+      decision: '',
+    });
     get('[data-channel="search"]').focus();
   };
   id('forward').onclick = (event) => {
@@ -773,12 +839,8 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   };
   id('return').onclick = () => visit(state.acceptedVia ? 4 : state.origin ? 3 : 0);
   const testBudget = Number(id('budget').max);
-  const lowCount = Math.floor(testBudget / 50);
-  id('budget-limit').textContent = euro(testBudget);
-  id('low').textContent = lowCount;
-  id('high').textContent = Math.floor(testBudget / 30);
   id('try-budget').onclick = () => {
-    set({ v: 2, budget: testBudget, count: lowCount });
+    set({ v: 2, budget: testBudget, count: Number(id('low').textContent) });
     id('budget').focus();
   };
   function renderCase() {
@@ -882,6 +944,14 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     { month: 'März', start: 16, target: 2 },
     { month: 'April', start: 6, target: 3 },
   ];
+  // Use the calendar's dates even in a narrow select. Keep the original values for the story.
+  weeks.forEach((week, index) => {
+    const option = id('date').options[index];
+    option.value = option.text;
+    option.textContent =
+      weekdays[week.target].slice(0, 2) + '., ' + (week.start + week.target) + '. ' + week.month;
+    option.setAttribute('aria-label', eveningDate(week, week.target));
+  });
   const venueRows = all('.week-row').map((row) => ({
     name: row.getAttribute('aria-label'),
     buttons: [...row.querySelectorAll('.evening')],
@@ -894,8 +964,15 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     [false, true, false, false],
     [true, false, false, true],
   ];
+  function requestWeekIndex() {
+    return state.date === id('date').options[1].value ? 1 : 0;
+  }
+  function requestedEvening() {
+    const week = weeks[requestWeekIndex()];
+    return eveningDate(week, week.target);
+  }
   function schedule() {
-    const index = state.date === id('date').options[1].value ? 1 : 0;
+    const index = requestWeekIndex();
     const week = weeks[index];
     const rows = state.calendars[index].map((days) => days.slice());
     rows[0][week.target] = Boolean(state.acceptedVia);
@@ -934,7 +1011,10 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     buttons.forEach((button, day) => {
       button.onclick = () => {
         const { index, target, rows } = schedule();
-        if (!city && day === target) return;
+        if (city === 0 && day === target) {
+          // The marker opens the case. Only a confirmation in the case can take this evening.
+          return visit(state.acceptedVia ? 4 : state.origin ? 3 : 2);
+        }
         const calendars = state.calendars.slice();
         const updated = calendars[index].slice();
         updated[city] = updated[city].slice();
@@ -947,30 +1027,58 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
 
   function renderSchedule(week) {
     const { rows, start, target, month, berlinFull } = week;
-    const date = (day) => weekdays[day] + ', ' + (start + day) + '. ' + month;
+    const date = (day) => eveningDate(week, day);
     const berlinFree = rows[0].filter((taken) => !taken).length;
     const occupied = rows[0].length - berlinFree;
-    id('compare').hidden = state.step < 3;
+    id('compare').hidden = state.step < 2;
+    const lost = state.stage === 'lost';
+    storyText('compare', lost ? 'Freie Abende ansehen' : 'Standorte vergleichen');
+    storyText('plan-ads', lost ? 'Abend für Werbung wählen →' : 'Zum Berlin-Test →');
     id('slots').disabled = berlinFull;
     storyText('check-week', berlinFree + ' von 4 Abenden frei · Termine ansehen →');
+    // The offer and the venue comparison share the same four evenings.
+    if (state.v === 3 && state.step === 3 && state.origin) {
+      storyText('occupancy', 'Berlin · ' + occupied * 25 + '\u00a0% belegt');
+      storyText('available', berlinFree === 1 ? '1 Abend frei' : berlinFree + ' Abende frei');
+      all('#hu-ed-evenings li').forEach((item, day) => {
+        const taken = rows[0][day];
+        const selected = day === target;
+        item.classList.toggle('taken', taken);
+        item.classList.toggle('requested', selected);
+        item.querySelector('span').textContent = weekdays[day].slice(0, 2) + ' ' + (start + day) + '.';
+        item.querySelector('b').textContent = taken ? (selected ? 'Gebucht' : 'Belegt') : 'Frei';
+      });
+    }
     if (state.v !== 4) return;
     storyText('week', 'Beispielwoche · ' + start + '. bis ' + (start + 3) + '. ' + month + ' 2027');
-    const note = !state.date
-      ? 'Ohne Terminwunsch zeigen wir die Märzwoche als Beispiel. Der Donnerstag ist noch frei.'
+    const destination = lost
+      ? 'Absage'
       : state.acceptedVia
-        ? 'Am ' +
-          weekdays[target] +
-          ' kommen 24 Gäste. Berlins Auslastung steigt von ' +
+        ? 'Zahlung'
+        : state.origin
+          ? 'Auftrag'
+          : 'Anfrage';
+    const note = !state.date
+      ? 'Der Donnerstag ist ein Beispiel. In der Anfrage kannst du den Termin wählen.'
+      : state.acceptedVia
+        ? '24 Gäste am ' +
+          date(target) +
+          '. Der Auftrag hebt die Auslastung in Berlin von ' +
           (occupied - 1) * 25 +
           '\u00a0% auf ' +
           occupied * 25 +
           '\u00a0%.'
-        : state.stage === 'lost'
+        : lost
           ? 'Die Firma hat abgesagt. Der ' + weekdays[target] + ' bleibt in Berlin frei.'
-          : 'Der ' +
-            weekdays[target] +
-            ' ist in Berlin noch frei. Erst die Zusage für 24 Gäste belegt den Abend.';
+          : 'Für 24 Gäste ist am ' + date(target) + ' noch Platz. Erst die Zusage belegt den Abend.';
     storyText('booking-note', note);
+    storyText(
+      'week-guide',
+      'Das Gedeck öffnet ' +
+        (destination === 'Auftrag' ? 'den ' : 'die ') +
+        destination +
+        '. Die anderen Abende kannst du belegen oder freigeben.',
+    );
     all('.week-head b').forEach((el, i) => (el.textContent = start + i + '.'));
     let totalFree = 0;
     venueRows.forEach(({ name, buttons, rate, free }, city) => {
@@ -981,18 +1089,27 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       buttons.forEach((button, day) => {
         const reserved = rows[city][day];
         const special = city === 0 && day === target;
-        button.disabled = special;
-        button.setAttribute('aria-pressed', reserved);
+        const status = reserved ? 'Belegt' : 'Frei';
+        button.classList.toggle('company-night', special);
+        if (special) button.removeAttribute('aria-pressed');
+        else button.setAttribute('aria-pressed', reserved);
         button.setAttribute(
           'aria-label',
           name +
             ', ' +
             date(day) +
-            (special ? ', Firmenabend für 24 Gäste' : '') +
-            (reserved ? ', belegt' : ', frei'),
+            ', ' +
+            status +
+            (special ? ', Firmenabend für 24 Gäste, ' + destination + ' öffnen' : ''),
         );
-        button.querySelector('span').textContent = reserved ? 'Belegt' : 'Frei';
-        button.querySelector('path').setAttribute('d', reserved ? 'M4 12l5 5L20 6' : 'M5 12h14M12 5v14');
+        button.querySelector('small').textContent = weekdays[day].slice(0, 2) + ' ' + (start + day) + '.';
+        button.querySelector('span').textContent = status;
+        button
+          .querySelector('path')
+          .setAttribute(
+            'd',
+            special ? id('setting').getAttribute('d') : reserved ? 'M4 12l5 5L20 6' : 'M5 12h14M12 5v14',
+          );
       });
     });
     const { city, day } = state.changed || { city: 0, day: target };
@@ -1049,21 +1166,65 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     ];
   }
 
+  const adDates = all('.ad-dates input');
+  adDates.forEach((radio, index) => {
+    radio.onchange = () => {
+      if (radio.checked) set({ adDay: index, slots: false });
+    };
+  });
+
+  function eveningDate(week, day) {
+    return weekdays[day] + ', ' + (week.start + day) + '. ' + week.month;
+  }
+
+  function advertisingDay(week) {
+    if (state.stage === 'lost') return state.adDay ?? week.target;
+    const pending = state.origin && !state.acceptedVia;
+    return week.rows[0].findIndex((taken, index) => !taken && !(pending && index === week.target));
+  }
+
   function renderPlanning(week) {
     const { count, orders, budget, decision, acceptedVia, stage, origin } = state;
     const free = week.rows[0].filter((occupied) => !occupied).length;
     const pending = origin && !acceptedVia && stage !== 'lost';
-    const day = week.rows[0].findIndex((taken, index) => !taken && !(pending && index === week.target));
+    const lost = stage === 'lost';
+    const day = advertisingDay(week);
     const cost = orders
       ? (budget / orders).toLocaleString('de-DE', { maximumFractionDigits: 2 }) + ' €'
       : '–';
     const [title, action, limit = 0] = recommendation(week, day, cost);
     const planned = decision === 'invest' ? limit : 0;
-    const date = day < 0 ? '' : weekdays[day] + ', ' + (week.start + day) + '. ' + week.month;
+    const date = day < 0 ? '' : eveningDate(week, day);
+    id('replan').hidden = !lost;
+    if (lost) {
+      adDates.forEach((radio, index) => {
+        radio.disabled = week.rows[0][index];
+        radio.checked = day === index;
+        const label = radio.nextElementSibling;
+        label.querySelector('b').textContent = eveningDate(week, index).replace('. ', '.\u00a0');
+        label.querySelector('small').textContent = radio.disabled
+          ? 'Belegt'
+          : index === week.target
+            ? 'Frei nach Absage'
+            : 'Frei';
+      });
+      storyText(
+        'selection',
+        date +
+          ' · ' +
+          (planned
+            ? 'Zwei Anzeigen mit je ' + euro(planned / 2) + ' sind eingeplant.'
+            : decision === 'hold'
+              ? 'Die Werbung pausiert.'
+              : !state.slots
+                ? 'Prüfe unten den Termin und die Zuständigkeit.'
+                : 'Der Abend bleibt bis zur Buchung frei.'),
+      );
+    }
     const booking = acceptedVia
       ? 'Der Firmenabend für 24 Gäste ist gebucht.'
-      : stage === 'lost'
-        ? 'Die Firma hat abgesagt.'
+      : lost
+        ? 'Die Firma hat abgesagt. Die Anfrage kam erst nach den zwei Wochen im Rückblick.'
         : pending
           ? 'Die Zusage für 24 Gäste steht aus.'
           : 'Der Firmenabend für 24 Gäste ist noch in Planung.';
@@ -1135,7 +1296,9 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         hold
           ? 'Für neue Anzeigen sind 0 € eingeplant. Das Team kann jetzt die bisherigen Anfragen auswerten.'
           : limit
-            ? 'Nächster freier Termin für die Werbung ist ' + date + '.'
+            ? (lost ? 'Ausgewählt für die Werbung ist ' : 'Nächster freier Termin für die Werbung ist ') +
+              date +
+              '.'
             : 'Du kannst die Werbung pausieren oder die Annahmen oben ändern.',
       );
     }
@@ -1151,6 +1314,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     n: 0,
     proof: false,
     slots: false,
+    adDay: null,
     count: 12,
     orders: 2,
     decision: '',
@@ -1162,6 +1326,9 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   };
   const state = { ...initial };
   function render() {
+    // Keep shared totals current, but draw each chart only in its own view.
+    if (state.v === 0) renderProcess();
+    if (state.v === 1 && state.real) showBars();
     const real = state.real;
     id('day').setAttribute('aria-pressed', !real);
     id('real').setAttribute('aria-pressed', real);
@@ -1177,7 +1344,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     id('origin').textContent = !state.origin
       ? '0 Anfragen'
       : 'Anfrage B-042 · 24 Gäste · ' +
-        state.date +
+        requestedEvening() +
         ' · ' +
         state.origin +
         (state.owner ? ' · ' + state.owner : '');
@@ -1221,6 +1388,13 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
             }[state.last];
     all('[data-page]').forEach((el) => (el.hidden = Number(el.dataset.page) !== state.v));
     all('[data-v]').forEach((el) => el.setAttribute('aria-pressed', Number(el.dataset.v) === state.v));
+    for (const k of ['slots', 'proof']) id(k).checked = state[k];
+    if (state.v === 2) renderCost();
+    // The overview can also show a paused or planned campaign.
+    renderPlanning(week);
+  }
+  function renderProcess() {
+    showPlate();
     all('[data-c]').forEach((el, i) => el.setAttribute('aria-pressed', i === state.c));
     all('[data-n]').forEach((el, i) => {
       const entry = paths[state.c][i],
@@ -1243,12 +1417,14 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     id('title').textContent = entry[1];
     id('note').textContent = entry[2];
     id('next').textContent = state.n === 3 ? 'Zum Dashboard →' : 'Weiter →';
-    for (const k of ['consent', 'slots', 'proof']) id(k).checked = state[k];
+    id('consent').checked = state.consent;
     id('permission').textContent = state.consent
       ? state.c === 0
         ? 'Bei einer Anzeige kann die Werbeplattform mit Zustimmung eine Meldung erhalten.'
         : 'Mit Werbeeinwilligung kann Google Ads den bestätigten Kauf zuordnen.'
       : 'Ohne Werbeeinwilligung läuft der Vorgang intern weiter. Die Werbeplattform erhält keine Meldung.';
+  }
+  function renderCost() {
     const n = state.count;
     const minCount = Math.ceil(state.budget / 50);
     id('spend').textContent = state.budget.toLocaleString('de-DE') + ' €';
@@ -1257,8 +1433,12 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     id('budget').value = state.budget;
     id('count').value = n;
     id('val').textContent = n;
-    id('mark').innerHTML = many(Number(id('count').max), (i) => (i < n ? '<i class="on"></i>' : '<i></i>'));
-    id('mark').children[minCount - 1].classList.add('threshold');
+    const mark = id('mark');
+    if (!mark.firstElementChild) mark.innerHTML = '<i></i>'.repeat(Number(id('count').max));
+    [...mark.children].forEach((tick, i) => {
+      tick.classList.toggle('on', i < n);
+      tick.classList.toggle('threshold', i === minCount - 1);
+    });
     id('price').textContent = n
       ? (state.budget / n).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) +
         ' €'
@@ -1273,24 +1453,23 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
           : state.budget / n < 30
             ? 'Unter 30 €. Qualität der Anfragen nochmals prüfen.'
             : 'Im Zielbereich von 30 bis 50 €.';
-    renderPlanning(week);
   }
   function set(patch) {
     if (!route.hidden) showRoute(false);
-    if ('date' in patch && patch.date !== state.date) {
-      state.changed = null;
+    const dateChanged = 'date' in patch && patch.date !== state.date;
+    if (dateChanged || 'acceptedVia' in patch) state.changed = null;
+    // A changed offer or Berlin calendar needs a fresh check of the advertised evening.
+    const berlinChanged =
+      patch.calendars && patch.calendars[schedule().index][0] !== state.calendars[schedule().index][0];
+    const declineChanged = 'stage' in patch && (patch.stage === 'lost') !== (state.stage === 'lost');
+    if (declineChanged || berlinChanged || dateChanged) {
+      state.adDay = null;
       state.slots = false;
     }
-    if ('acceptedVia' in patch) state.changed = null;
-    // Never carry an earlier budget choice over to a different result or availability.
-    if (
-      ['budget', 'count', 'orders', 'proof', 'slots', 'date', 'origin', 'acceptedVia'].some(
-        (key) => key in patch && patch[key] !== state[key],
-      ) ||
-      (patch.calendars && patch.calendars[schedule().index][0] !== state.calendars[schedule().index][0]) ||
-      ('stage' in patch && (patch.stage === 'lost') !== (state.stage === 'lost'))
-    )
-      state.decision = '';
+    // Recheck a commitment after changes. A deliberate pause lasts until a new plan or restart.
+    const planChanged = ['budget', 'count', 'orders', 'proof', 'slots', 'date', 'origin', 'acceptedVia', 'adDay']
+      .some((key) => key in patch && patch[key] !== state[key]);
+    if (state.decision === 'invest' && (planChanged || berlinChanged || declineChanged)) state.decision = '';
     Object.assign(state, patch);
     state.orders = Math.min(state.orders, state.count);
     if (state.slots && schedule().berlinFull) state.slots = false;
@@ -1312,7 +1491,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   id('day').onclick = () => set({ real: false });
   id('real').onclick = () => set({ real: true });
   id('case-restart').onclick = () => {
-    set({ ...emptyCase, ...startVisit });
+    set({ ...emptyCase, ...startVisit, decision: '' });
     id('case-next').focus();
   };
   function toggleExample(i) {
@@ -1333,39 +1512,43 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     id('source').setAttribute('aria-expanded', !el.hidden);
     id('source').textContent = 'Zur Simulation ' + (el.hidden ? '＋' : '−');
   };
-  id('bars').innerHTML = [
-    ['Aug.', 60, 65],
-    ['Sept.', 75, 70],
-    ['Okt.', 90, 55],
-    ['Nov.', 80, 40],
-  ]
-    .map(
-      ([m, a, b]) =>
-        '<div class="group"><b>' +
-        m +
-        '</b><div>' +
-        [a, b]
-          .map(
-            (val, i) =>
-              '<div class="bar" role="img" aria-label="' +
-              m +
-              ' ' +
-              (2025 + i) +
-              ', ' +
-              val +
-              ' Anfragen"><i class="year' +
-              (i + 1) +
-              '" style="width:' +
-              (val / 90) * 80 +
-              '%"></i>' +
-              val +
-              '</div>',
-          )
-          .join('') +
-        '</div></div>',
-    )
-    .join('');
+  function showBars() {
+    if (id('bars').firstElementChild) return;
+    id('bars').innerHTML = [
+      ['Aug.', 60, 65],
+      ['Sept.', 75, 70],
+      ['Okt.', 90, 55],
+      ['Nov.', 80, 40],
+    ]
+      .map(
+        ([m, a, b]) =>
+          '<div class="group"><b>' +
+          m +
+          '</b><div>' +
+          [a, b]
+            .map(
+              (val, i) =>
+                '<div class="bar" role="img" aria-label="' +
+                m +
+                ' ' +
+                (2025 + i) +
+                ', ' +
+                val +
+                ' Anfragen"><i class="year' +
+                (i + 1) +
+                '" style="width:' +
+                (val / 90) * 80 +
+                '%"></i>' +
+                val +
+                '</div>',
+            )
+            .join('') +
+          '</div></div>',
+      )
+      .join('');
+  }
   render();
-  app.hidden = false;
+  storyText('card-label', 'Überblick öffnen');
+  app.disabled = false;
   document.getElementById('hu-event-summary').hidden = true;
 })();

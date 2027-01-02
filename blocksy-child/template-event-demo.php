@@ -58,17 +58,8 @@ get_header();
             <code><?php echo esc_html( hu_event_guest_password() ); ?></code>
         </details>
     <?php endif; ?>
-    <section id="hu-event-summary">
-        <h1><?php echo esc_html( $demo_title ); ?></h1>
-        <p>Vom ersten Klick an die Tafel. Im Beispiel findet eine Firma über die Suche oder eine Anzeige einen Kochabend in Berlin. Sie fragt für 24 Gäste an.</p>
-        <ul>
-            <li>Firmenabend · Nur eine gespeicherte Anfrage zählt. Auch ohne Werbeeinwilligung erreicht sie den Standort. Das Team bestätigt den Auftrag. Die Buchhaltung prüft die Zahlung separat.</li>
-            <li>Kurs · Erst nach dem Zahlungseingang wird die Buchung bestätigt.</li>
-            <li>Gutschein · Die Einlösung erzeugt keinen zweiten Geldeingang.</li>
-        </ul>
-        <p>Für die interaktive Ansicht ist JavaScript erforderlich.</p>
-    </section>
-    <div id="hu-event-demo" lang="de" hidden>
+    <?php $demo_ad_budget = 1500; ?>
+    <fieldset id="hu-event-demo" lang="de" aria-label="Firmenabend in Berlin" disabled>
         <div class="top row split">
           <div class="brand">
             <svg aria-hidden="true" viewBox="0 0 40 40">
@@ -96,9 +87,9 @@ get_header();
           <div class="supper">
             <?php require __DIR__ . '/template-parts/event-table.php'; ?>
             <button type="button" class="placecard" id="hu-ed-card" aria-expanded="false" aria-controls="hu-ed-route">
-              <span id="hu-ed-reservation"></span>
-              <strong id="hu-ed-table-status" aria-live="polite"></strong>
-              <span id="hu-ed-card-label">Überblick öffnen</span>
+              <span id="hu-ed-reservation">Berlin · Google-Suche</span>
+              <strong id="hu-ed-table-status" aria-live="polite">24 Gäste geplant</strong>
+              <span id="hu-ed-card-label">Leseansicht</span>
             </button>
           </div>
           <nav id="hu-ed-route" aria-labelledby="hu-ed-route-title" hidden>
@@ -131,20 +122,20 @@ get_header();
             <button type="button" id="hu-ed-close-route">← Zurück zur Szene</button>
           </nav>
           <nav class="journey-steps" aria-label="Weg zum Firmenabend">
-            <button type="button" data-step="0"><span>01</span>Entdecken</button>
-            <button type="button" data-step="1"><span>02</span>Website</button>
-            <button type="button" data-step="2"><span>03</span>Anfrage</button>
-            <button type="button" data-step="3"><span>04</span>Auftrag</button>
-            <button type="button" data-step="4"><span>05</span>Zahlung</button>
+            <button type="button" data-step="0" aria-pressed="true"><span>01</span>Entdecken</button>
+            <button type="button" data-step="1" aria-pressed="false"><span>02</span>Website</button>
+            <button type="button" data-step="2" aria-pressed="false"><span>03</span>Anfrage</button>
+            <button type="button" data-step="3" aria-pressed="false"><span>04</span>Auftrag</button>
+            <button type="button" data-step="4" aria-pressed="false"><span>05</span>Zahlung</button>
           </nav>
           <div class="scene">
             <div>
-              <h2 id="hu-ed-question" tabindex="-1"></h2>
+              <h2 id="hu-ed-question" tabindex="-1">Wie findet die Firma uns?</h2>
               <div class="channels" role="group" aria-label="Einstieg auswählen">
-                <button type="button" data-channel="search">Bei Google gefunden</button>
-                <button type="button" data-channel="ad">Anzeige gesehen</button>
+                <button type="button" data-channel="search" aria-pressed="true">Bei Google gefunden</button>
+                <button type="button" data-channel="ad" aria-pressed="false">Anzeige gesehen</button>
               </div>
-              <p id="hu-ed-effect"></p>
+              <p id="hu-ed-effect">Die Firma sucht schon einen Kochabend. Wenn die Seite Stadt und Anlass klar benennt, erkennt das Team den passenden Treffer.</p>
               <div class="payment-actions" id="hu-ed-payments" role="group" aria-labelledby="hu-ed-question" hidden>
                 <button type="button" id="hu-ed-bill">Rechnung zuordnen</button>
                 <button type="button" id="hu-ed-deposit"></button>
@@ -194,6 +185,7 @@ get_header();
                   </select>
                 </label>
                 <label id="hu-ed-allow"><input type="checkbox" id="hu-ed-opt-in" /> Werbemessung erlauben (freiwillig)</label>
+                <button type="button" id="hu-ed-fail" hidden>Speicherfehler simulieren</button>
               </div>
               <details id="hu-ed-method" hidden>
                 <summary>Wie wird die Anfrage gezählt?</summary>
@@ -202,9 +194,9 @@ get_header();
               </details>
             </div>
             <div class="scene-example" aria-live="polite">
-              <div class="eyebrow" id="hu-ed-context"></div>
-              <strong id="hu-ed-message"></strong>
-              <p id="hu-ed-example"></p>
+              <div class="eyebrow" id="hu-ed-context">Suchergebnis · Berlin</div>
+              <strong id="hu-ed-message">„Kochevent für Firmen in Berlin“</strong>
+              <p id="hu-ed-example">Gemeinsam kochen in Berlin. Menü, Ablauf und freie Termine für Teams entdecken.</p>
               <div id="hu-ed-balance" hidden>
                 <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
                   <defs>
@@ -239,6 +231,17 @@ get_header();
                   <div><dt>Auftragswert</dt><dd id="hu-ed-value"></dd></div>
                   <div><dt>Geld eingegangen</dt><dd id="hu-ed-paid"></dd></div>
                 </dl>
+                <div class="order-week">
+                  <div class="row split">
+                    <b id="hu-ed-occupancy"></b>
+                    <span id="hu-ed-available"></span>
+                  </div>
+                  <ol id="hu-ed-evenings" aria-label="Berliner Beispielwoche">
+                    <?php for ( $night = 0; $night < 4; $night++ ) : ?>
+                      <li><span></span> <b></b></li>
+                    <?php endfor; ?>
+                  </ol>
+                </div>
               </div>
               <ol id="hu-ed-receipt" aria-label="Weg der Beispielanfrage" hidden>
                 <li>
@@ -284,14 +287,13 @@ get_header();
             </div>
           </section>
           <div class="scene-actions row split">
-            <button type="button" id="hu-ed-back">← Zurück</button>
+            <button type="button" id="hu-ed-back" hidden>← Zurück</button>
             <button type="button" id="hu-ed-compare" hidden>Standorte vergleichen</button>
-            <button type="button" id="hu-ed-fail" hidden>Speicherfehler simulieren</button>
-            <button type="button" class="next" id="hu-ed-forward"></button>
+            <button type="button" class="next" id="hu-ed-forward">Zur Website →</button>
           </div>
           <details class="scenario">
-            <summary>Was könnten <span id="hu-ed-budget-limit"></span> Werbung bringen?</summary>
-            <p>Bei 50 € pro passender Anfrage ergeben sich <span id="hu-ed-low"></span> Anfragen, bei 30 € sind es <span id="hu-ed-high"></span>. Das ist eine Beispielrechnung. Wie viele Firmen buchen, hängt auch vom Angebot und von freien Terminen ab.</p>
+            <summary>Was könnten <span id="hu-ed-budget-limit"><?php echo esc_html( number_format( $demo_ad_budget, 0, ',', '.' ) ); ?> €</span> Werbung bringen?</summary>
+            <p>Bei 50 € pro passender Anfrage ergeben sich <span id="hu-ed-low"><?php echo (int) intdiv( $demo_ad_budget, 50 ); ?></span> Anfragen, bei 30 € sind es <span id="hu-ed-high"><?php echo (int) intdiv( $demo_ad_budget, 30 ); ?></span>. Das ist eine Beispielrechnung. Wie viele Firmen buchen, hängt auch vom Angebot und von freien Terminen ab.</p>
             <button type="button" id="hu-ed-try-budget">Im Berlin-Test nachrechnen →</button>
           </details>
         </section>
@@ -434,7 +436,7 @@ get_header();
           </div>
           <h1 id="hu-ed-venue-title" tabindex="-1">Wo ist noch <em>ein Abend frei?</em></h1>
           <p id="hu-ed-booking-note"></p>
-          <p class="week-guide">Klicke auf einen anderen Abend, um ihn zu belegen oder wieder freizugeben.</p>
+          <p class="week-guide" id="hu-ed-week-guide"></p>
           <div class="week-grid">
             <div class="week-head" aria-hidden="true">
               <span>Standort</span>
@@ -457,6 +459,7 @@ get_header();
                 </h2>
                 <?php for ( $evening = 0; $evening < 4; $evening++ ) : ?>
                   <button type="button" class="evening">
+                    <small aria-hidden="true"></small>
                     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
                     <span></span>
                   </button>
@@ -466,7 +469,8 @@ get_header();
             <?php endforeach; ?>
           </div>
           <div class="week-key">
-            <span>＋ Frei</span><span>✓ Belegt</span><span>Orange · Berliner Firmenabend</span>
+            <span>＋ Frei</span><span>✓ Belegt</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path id="hu-ed-setting" d="M12 6a5 6 0 1 1 0 12 5 6 0 1 1 0-12ZM2 3v5q2 3 4 0V3M4 3v18M21 21V3q-3 2-2 10h2"/></svg>Firmenabend für 24</span>
           </div>
           <div class="week-feedback" role="status" aria-atomic="true">
             <strong id="hu-ed-free"></strong>
@@ -486,11 +490,23 @@ get_header();
           <div class="eyebrow">Berlin · Geschäftsführung · Beispieldaten</div>
           <h1 id="hu-ed-review-title" tabindex="-1">Reicht es für <em>die nächste Runde?</em></h1>
           <p id="hu-ed-capacity"></p>
+          <fieldset id="hu-ed-replan" hidden>
+            <legend>Welchen freien Abend wollen wir bewerben?</legend>
+            <div class="ad-dates">
+              <?php for ( $hu_day = 0; $hu_day < 4; $hu_day++ ) : ?>
+                <label>
+                  <input type="radio" name="hu-ed-ad-date" />
+                  <span><b></b><small></small></span>
+                </label>
+              <?php endfor; ?>
+            </div>
+            <p id="hu-ed-selection" role="status"></p>
+          </fieldset>
           <div class="boards">
             <div class="panel">
               <div class="eyebrow">Werbung · Zwei Wochen Rückblick</div>
               <label class="rowlabel" for="hu-ed-budget">Werbeausgaben <output id="hu-ed-spend"></output></label>
-              <input id="hu-ed-budget" type="range" min="100" max="1500" step="50" value="600" />
+              <input id="hu-ed-budget" type="range" min="100" max="<?php echo (int) $demo_ad_budget; ?>" step="50" value="600" />
               <label class="rowlabel" for="hu-ed-count">Passende Anfragen <output id="hu-ed-val"></output></label>
               <input id="hu-ed-count" type="range" min="0" max="50" value="12" />
               <label class="rowlabel" for="hu-ed-orders">Davon gebucht <output id="hu-ed-won"></output></label>
@@ -524,7 +540,7 @@ get_header();
             <div class="row split">
               <div>
                 <div class="eyebrow" id="hu-ed-envelope"></div>
-                <h2 id="hu-ed-choice-title">Was planen wir für Berlin?</h2>
+                <h2 id="hu-ed-choice-title" tabindex="-1">Was planen wir für Berlin?</h2>
               </div>
               <div class="row" role="group" aria-labelledby="hu-ed-choice-title">
                 <button type="button" id="hu-ed-hold" aria-pressed="false">Pausieren</button>
@@ -532,6 +548,12 @@ get_header();
               </div>
             </div>
             <svg class="budget-line" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <pattern id="hu-ed-reserve" patternUnits="userSpaceOnUse" width="5" height="5">
+                  <rect width="5" height="5"/>
+                  <path d="M-1 1l2-2M0 5l5-5M4 6l2-2"/>
+                </pattern>
+              </defs>
               <path d="M0 5H300"/>
               <path id="hu-ed-committed"/>
               <path id="hu-ed-spent"/>
@@ -586,7 +608,17 @@ get_header();
             </ul>
           </div>
         </div>
-    </div>
+    </fieldset>
+    <section id="hu-event-summary">
+        <h2>Wie geht es weiter?</h2>
+        <p>Vom ersten Klick an die Tafel. Im Beispiel findet eine Firma über die Suche oder eine Anzeige einen Kochabend in Berlin. Sie fragt für 24 Gäste an.</p>
+        <ul>
+            <li>Firmenabend · Nur eine gespeicherte Anfrage zählt. Auch ohne Werbeeinwilligung erreicht sie den Standort. Das Team bestätigt den Auftrag. Die Buchhaltung prüft die Zahlung separat.</li>
+            <li>Kurs · Erst nach dem Zahlungseingang wird die Buchung bestätigt.</li>
+            <li>Gutschein · Die Einlösung erzeugt keinen zweiten Geldeingang.</li>
+        </ul>
+        <p>Für die interaktive Ansicht ist JavaScript erforderlich.</p>
+    </section>
 <?php endif; ?>
 </main>
 <?php get_footer(); ?>

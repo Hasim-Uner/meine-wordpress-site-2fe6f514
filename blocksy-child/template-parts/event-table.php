@@ -2,7 +2,7 @@
 /** Draufsicht der Beispieltafel mit zweimal zwölf Gedecken. */
 defined( 'ABSPATH' ) || exit;
 ?>
-<svg viewBox="0 0 1200 300" role="img" aria-label="Illustration einer langen Tafel mit 24 Gedecken, Kräutern und Kerzen" preserveAspectRatio="xMidYMid slice">
+<svg id="hu-ed-table" role="img" aria-label="Illustration einer langen Tafel mit 24 Gedecken, Kräutern und Kerzen">
   <defs>
     <linearGradient id="ed-wood" x2="0" y2="1">
       <stop stop-color="#855137"/><stop offset=".5" stop-color="#b0774d"/><stop offset="1" stop-color="#785035"/>
@@ -42,14 +42,22 @@ defined( 'ABSPATH' ) || exit;
         <path stroke="#f6d197" d="M-12-2h24M-12 1h24M-12 4h24" stroke-width="1.5"/>
         <use href="#ed-sprig" transform="translate(0 -5) rotate(-75) scale(.45)"/>
       </g>
-      <circle cx="38" cy="-41" r="11" stroke="#f4dbb4" fill="#faf3d4" fill-opacity=".18"/>
-      <circle cx="38" cy="-41" r="8" stroke="#fff4de" stroke-dasharray="17 6 8 20" fill="#623124" fill-opacity=".48"/>
+      <circle cx="37" cy="-41" r="11" stroke="#f4dbb4" fill="#faf3d4" fill-opacity=".18"/>
+      <circle cx="37" cy="-41" r="8" stroke="#fff4de" stroke-dasharray="17 6 8 20" fill="#623124" fill-opacity=".48"/>
     </g>
-    <g id="ed-row">
-      <?php for ( $seat = 0; $seat < 12; ++$seat ) : ?>
-        <use href="#ed-place" x="<?php echo (int) ( 61 + $seat * 98 ); ?>" />
-      <?php endfor; ?>
-    </g>
+    <!-- One pair per repeat, with an upright booking mark on both sides. -->
+    <pattern id="ed-pair" x="12" width="98" height="300" patternUnits="userSpaceOnUse" viewBox="0 0 98 300">
+      <g filter="url(#ed-shadow)">
+        <use href="#ed-place" transform="translate(49 51) rotate(180)"/>
+        <use href="#ed-place" transform="translate(49 249)"/>
+      </g>
+    </pattern>
+    <pattern id="ed-booking" x="12" width="98" height="300" patternUnits="userSpaceOnUse" viewBox="0 0 98 300">
+      <g fill="#233d32" stroke="#fffdf6" stroke-width="2">
+        <circle cx="49" cy="51" r="16"/><circle cx="49" cy="249" r="16"/>
+        <path d="M41 51l5 5 11-11M41 249l5 5 11-11" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </pattern>
     <g id="ed-candle">
       <circle r="15" fill="#8e5528"/><circle r="12" fill="#fff8d4"/><circle r="8" fill="#df9746"/>
       <circle r="57" fill="url(#ed-light)"/><ellipse rx="3" ry="6" fill="white"/>
@@ -75,14 +83,21 @@ defined( 'ABSPATH' ) || exit;
       <use href="#ed-candle" x="385" y="150"/>
     </g>
   </defs>
-  <rect width="1200" height="300" fill="url(#ed-wood)"/>
-  <rect width="1200" height="300" fill="url(#ed-grain)"/>
-  <rect y="95" width="1200" height="110" fill="#233d32"/>
-  <rect y="95" width="1200" height="110" fill="url(#ed-flax)"/>
-  <path d="M0 100h1200M0 200h1200" stroke="#e4bc77" stroke-dasharray="4 3" opacity=".8"/>
-  <g filter="url(#ed-shadow)">
-    <use href="#ed-row" transform="translate(0 249)"/>
-    <use href="#ed-row" transform="translate(1200 51) rotate(180)"/>
+  <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="1200" height="300" fill="url(#ed-wood)"/>
+    <rect width="1200" height="300" fill="url(#ed-grain)"/>
+    <rect y="95" width="1200" height="110" fill="#233d32"/>
+    <rect y="95" width="1200" height="110" fill="url(#ed-flax)"/>
+    <path d="M0 100h1200M0 200h1200" stroke="#e4bc77" stroke-dasharray="4 3" opacity=".8"/>
     <use href="#ed-centre"/><use href="#ed-centre" transform="rotate(180 600 150)"/>
-  </g>
+  </svg>
+  <!-- Only the runner can be cropped. Both rows always fit the full table width. -->
+  <svg height="50%" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMin meet">
+    <rect x="12" width="1176" height="150" fill="url(#ed-pair)"/>
+    <rect class="booking-marks" x="12" width="1176" height="150" fill="url(#ed-booking)"/>
+  </svg>
+  <svg y="50%" height="50%" viewBox="0 150 1200 150" preserveAspectRatio="xMidYMax meet">
+    <rect x="12" y="150" width="1176" height="150" fill="url(#ed-pair)"/>
+    <rect class="booking-marks" x="12" y="150" width="1176" height="150" fill="url(#ed-booking)"/>
+  </svg>
 </svg>
