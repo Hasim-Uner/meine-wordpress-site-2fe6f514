@@ -231,6 +231,17 @@ get_header();
                   <div><dt>Auftragswert</dt><dd id="hu-ed-value"></dd></div>
                   <div><dt>Geld eingegangen</dt><dd id="hu-ed-paid"></dd></div>
                 </dl>
+                <div class="order-week">
+                  <div class="row split">
+                    <b id="hu-ed-occupancy"></b>
+                    <span id="hu-ed-available"></span>
+                  </div>
+                  <ol id="hu-ed-evenings" aria-label="Berliner Beispielwoche">
+                    <?php for ( $night = 0; $night < 4; $night++ ) : ?>
+                      <li><span></span> <b></b></li>
+                    <?php endfor; ?>
+                  </ol>
+                </div>
               </div>
               <ol id="hu-ed-receipt" aria-label="Weg der Beispielanfrage" hidden>
                 <li>

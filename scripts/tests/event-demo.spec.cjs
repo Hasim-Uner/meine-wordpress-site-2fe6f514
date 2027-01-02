@@ -198,7 +198,7 @@ for (const [width, consent] of [
     await expect(field('request')).toBeHidden();
     await receipt('2 Versuche', '1 Anfrage', consent ? '1 Meldung' : '0 Meldungen');
     await page.locator('[data-v="1"]').press('Enter');
-    await expect(field('origin')).toContainText('Freitag im April · Anzeige');
+    await expect(field('origin')).toContainText('Freitag, 9. April · Anzeige');
     await field('return').press('Enter');
     await field('back').press('Enter');
     await receipt('2 Versuche', '1 Anfrage', consent ? '1 Meldung' : '0 Meldungen');
@@ -234,7 +234,7 @@ for (const [width, owner] of [
     await press('forward');
     await press('forward');
     await expect(field('plan').locator('circle')).toHaveCount(24);
-    await expect(field('example')).toContainText('Freitag im April');
+    await expect(field('example')).toContainText('Freitag, 9. April');
     await press(owner === 'Zentrale' ? 'alternative' : 'decide');
     await expect(field('question')).toBeFocused();
     await expect(field('effect')).toContainText('24 Gäste zu je 50 €, insgesamt 1.200 €');
@@ -1031,5 +1031,63 @@ for (const width of [320, 1024]) {
     );
     expect(lines).toEqual([1, 1, 1, 1, 1, 1]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
+
+for (const [width, date, label, target, other] of [
+  [320, 'Donnerstag im März', 'Donnerstag, 18. März', 2, 3],
+  [390, 'Freitag im April', 'Freitag, 9. April', 3, 2],
+  [1440, 'Freitag im April', 'Freitag, 9. April', 3, 2],
+]) {
+  test('Angebot · derselbe Berliner Abend bis zur Rechnung bei ' + width, async ({ page }) => {
+    await openDemo(page, width);
+    if (width === 320) await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+    const field = (name) => page.locator('#hu-ed-' + name);
+    const press = (name) => field(name).press('Enter');
+    const days = field('evenings').locator('li');
+    const week = async (free, status) => {
+      await expect(field('example')).toContainText(label);
+      await expect(field('occupancy')).toHaveText('Berlin · ' + (4 - free) * 25 + ' % belegt');
+      await expect(field('available')).toHaveText(free === 1 ? '1 Abend frei' : free + ' Abende frei');
+      await expect(days).toHaveCount(4);
+      await expect(days.nth(target)).toHaveClass(/requested/);
+      await expect(days.nth(target).locator('b')).toHaveText(status);
+      await expect(field('evenings').locator('.taken')).toHaveCount(4 - free);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    };
+    await page.locator('[data-step="2"]').press('Enter');
+    await field('date').selectOption(date);
+    await press('forward');
+    await expect(field('example')).toContainText(label);
+    for (const name of ['forward', 'decide', 'decide']) await press(name);
+    await week(2, 'Frei');
+    if (width === 320) {
+      const first = await field('online').boundingBox();
+      const second = await field('team').boundingBox();
+      expect(second.y).toBeGreaterThanOrEqual(first.y + first.height);
+    }
+    await press('alternative');
+    await week(2, 'Frei');
+    await press('decide');
+    await press('online');
+    await week(1, 'Gebucht');
+    await press('team');
+    await week(1, 'Gebucht');
+    await press('compare');
+    await page.locator('.week-row').first().locator('button').nth(other).press('Space');
+    await press('back-to-story');
+    await week(0, 'Gebucht');
+    await press('card');
+    await expect(page.locator('[data-stop="inbox"]')).toContainText(label);
+    await page.keyboard.press('Escape');
+    await press('forward');
+    await press('bill');
+    await expect(field('context')).toContainText(label);
+    await expect(field('context')).toContainText('Rechnung R-042');
+    await press('deposit');
+    await expect(field('origin')).toContainText(label);
+    await press('back');
+    await week(0, 'Gebucht');
+    await expect(field('paid')).toHaveText('400 €');
   });
 }

@@ -1167,6 +1167,48 @@
   font: 600 var(--mono-l) / 1.5 var(--mono);
   margin: 0;
 }
+#hu-event-demo .order-week {
+  border-top: 1px dashed var(--matt);
+  padding-top: var(--s1);
+  margin-top: var(--s1);
+  container-type: inline-size;
+}
+#hu-event-demo #hu-ed-evenings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: var(--s1) 0 0;
+  padding: 0;
+  gap: var(--s0);
+}
+#hu-event-demo #hu-ed-evenings li {
+  margin: 0;
+  padding-block: var(--s0);
+  border-top: 3px solid var(--line);
+  text-align: center;
+}
+#hu-event-demo #hu-ed-evenings .taken {
+  border-color: var(--ink);
+  background: var(--zone2);
+}
+#hu-event-demo #hu-ed-evenings b {
+  display: block;
+}
+#hu-event-demo #hu-ed-evenings .requested span {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#hu-event-demo #hu-ed-evenings .requested {
+  background: var(--marker);
+  color: var(--marker-tinte);
+  border-color: currentColor;
+}
+@container (max-width: 17rem) {
+  #hu-event-demo #hu-ed-evenings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @container (max-width: 470px) {
   #hu-event-demo #hu-ed-sales button {
     flex: 1 1 100%;
@@ -1183,6 +1225,9 @@
 }
 
 /* Zwei Bestätigungen können zum gleichen Angebot gehören. */
+#hu-event-demo #hu-ed-routes {
+  container-type: inline-size;
+}
 #hu-event-demo .reply-paths {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1261,6 +1306,30 @@
 }
 #hu-event-demo #hu-ed-sales.replay {
   margin-top: 0;
+}
+@container (max-width: 470px) {
+  #hu-event-demo .reply-paths {
+    margin-block: var(--s1) 0;
+  }
+  #hu-event-demo .reply-paths button {
+    padding-block: var(--s0);
+  }
+  #hu-event-demo #hu-ed-plan .seating {
+    margin-block: var(--s1);
+  }
+  #hu-event-demo .order-week {
+    margin-top: var(--s0);
+    padding-top: var(--s0);
+  }
+}
+@container (max-width: 17rem) {
+  #hu-event-demo .reply-paths {
+    grid-template-columns: 1fr;
+    row-gap: var(--s1);
+  }
+  #hu-event-demo .merge-path {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   #hu-event-demo .reply-paths button {

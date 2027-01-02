@@ -213,7 +213,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
         'Berlin hat die Anfrage einmal erhalten. ' + permission,
         'Posteingang · Berlin',
         'B-042 · Pastakurs für 24',
-        date + ' · ' + origin,
+        requestedEvening() + ' · ' + origin,
         'Zum Auftrag →',
       ];
     }
@@ -305,7 +305,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
   }
 
   function salesScene() {
-    const { step, origin, stage, owner, acceptedVia, sent, paid, date } = state;
+    const { step, origin, stage, owner, acceptedVia, sent, paid } = state;
     const active = step === 3 && Boolean(origin);
     const booked = Boolean(acceptedVia);
     const lost = stage === 'lost';
@@ -373,7 +373,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       ],
       offered: [
         'Wie sagt die Firma zu?',
-        'Online bucht das System die Plätze automatisch. Bei einer telefonischen Zusage bestätigt das Team den Auftrag mit einem Klick.',
+        'Online bucht das System sofort. Am Telefon trägt das Team die Zusage ein.',
         'Angebot über ' + price,
       ],
       lost: [
@@ -401,7 +401,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       effect,
       'B-042 · ' + (owner || 'Berlin · Noch nicht vergeben'),
       title,
-      date + ' · Pastakurs',
+      requestedEvening() + ' · Pastakurs',
       booked ? 'Zur Zahlung →' : 'Im Dashboard ansehen →',
     ];
   }
@@ -506,7 +506,9 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     return [
       question,
       effect,
-      acceptedVia && !ready ? 'Berlin · B-042 · Rechnung R-042' : 'Berlin · Firmenabend',
+      state.origin
+        ? 'Berlin · B-042 · ' + requestedEvening() + (acceptedVia && !ready ? ' · Rechnung R-042' : '')
+        : 'Berlin · Firmenabend',
       euro(paid) + ' eingegangen',
       !acceptedVia
         ? 'Kein offener Betrag für Berlin.'
@@ -558,7 +560,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
       if (route.contains(budgetView[0])) get('.brief').before(...budgetView);
       return;
     }
-    const { stage, origin, attempts, owner, acceptedVia, paid, decision, date, channel, drafting } = state;
+    const { stage, origin, attempts, owner, acceptedVia, paid, decision, channel, drafting } = state;
     const direct = origin === 'Beispiel ab Eingang';
     const booked = Boolean(acceptedVia);
     const due = amount - paid;
@@ -575,7 +577,11 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     const summary = {
       start: direct ? 'Herkunft unbekannt' : origin || channels[channel].name,
       site: direct ? 'Weg unbekannt' : 'Pastakurs in Berlin',
-      inbox: origin ? 'B-042 · ' + date : attempts ? 'Speichern fehlgeschlagen' : 'Noch kein Eingang',
+      inbox: origin
+        ? 'B-042 · ' + eveningDate(week, week.target)
+        : attempts
+          ? 'Speichern fehlgeschlagen'
+          : 'Noch kein Eingang',
       order: booked ? '1 Auftrag · ' + euro(amount) : origin ? sales[stage] : 'Noch kein Auftrag',
       money:
         stage === 'won'
@@ -958,8 +964,15 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     [false, true, false, false],
     [true, false, false, true],
   ];
+  function requestWeekIndex() {
+    return state.date === id('date').options[1].value ? 1 : 0;
+  }
+  function requestedEvening() {
+    const week = weeks[requestWeekIndex()];
+    return eveningDate(week, week.target);
+  }
   function schedule() {
-    const index = state.date === id('date').options[1].value ? 1 : 0;
+    const index = requestWeekIndex();
     const week = weeks[index];
     const rows = state.calendars[index].map((days) => days.slice());
     rows[0][week.target] = Boolean(state.acceptedVia);
@@ -1023,6 +1036,19 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     storyText('plan-ads', lost ? 'Abend für Werbung wählen →' : 'Zum Berlin-Test →');
     id('slots').disabled = berlinFull;
     storyText('check-week', berlinFree + ' von 4 Abenden frei · Termine ansehen →');
+    // The offer and the venue comparison share the same four evenings.
+    if (state.v === 3 && state.step === 3 && state.origin) {
+      storyText('occupancy', 'Berlin · ' + occupied * 25 + '\u00a0% belegt');
+      storyText('available', berlinFree === 1 ? '1 Abend frei' : berlinFree + ' Abende frei');
+      all('#hu-ed-evenings li').forEach((item, day) => {
+        const taken = rows[0][day];
+        const selected = day === target;
+        item.classList.toggle('taken', taken);
+        item.classList.toggle('requested', selected);
+        item.querySelector('span').textContent = weekdays[day].slice(0, 2) + ' ' + (start + day) + '.';
+        item.querySelector('b').textContent = taken ? (selected ? 'Gebucht' : 'Belegt') : 'Frei';
+      });
+    }
     if (state.v !== 4) return;
     storyText('week', 'Beispielwoche · ' + start + '. bis ' + (start + 3) + '. ' + month + ' 2027');
     const destination = lost
@@ -1318,7 +1344,7 @@ ${many(68, (i) => '<path transform="rotate(' + i * 137.5 + ') translate(0 ' + (1
     id('origin').textContent = !state.origin
       ? '0 Anfragen'
       : 'Anfrage B-042 · 24 Gäste · ' +
-        state.date +
+        requestedEvening() +
         ' · ' +
         state.origin +
         (state.owner ? ' · ' + state.owner : '');
